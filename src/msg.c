@@ -1,0 +1,195 @@
+/* Messages: errors, warnings and the banner.
+
+   Copyright (c) 2026 Joseph DiGiovanni
+   SPDX-License-Identifier: MIT */
+
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "msg.h"
+#include "util.h"
+
+#define VERSION "1.8.19.316"
+
+/* Printed text uses the line ends of a Windows text stream, wherever the
+   program runs; on Windows the C library adds the CR itself. */
+#ifdef _WIN32
+const char *msg_newline = "\n";
+#else
+const char *msg_newline = "\r\n";
+#endif
+
+static FILE *out_stream;
+static int warnings_off;
+static int nerrors;
+
+static struct srcpos cur_pos;
+static const struct srcpos *cur_chain;
+static int cur_nchain;
+
+void msg_init(void)
+{
+    out_stream = stderr;
+    /* A message is printed in pieces and flushed when it is complete;
+       with a buffer it reaches the standard error in one write. */
+    setvbuf(stderr, NULL, _IOFBF, BUFSIZ);
+}
+
+void msg_use_stdout(void)
+{
+    out_stream = stdout;
+}
+
+void msg_disable_warnings(void)
+{
+    warnings_off = 1;
+}
+
+void msg_banner_stdout(void)
+{
+    printf("ps2eeas version  %s%s", VERSION, msg_newline);
+    fflush(stdout);
+}
+
+void msg_set_pos(const char *file, unsigned long line)
+{
+    cur_pos.file = file;
+    cur_pos.line = line;
+}
+
+void msg_set_chain(const struct srcpos *calls, int n)
+{
+    cur_chain = calls;
+    cur_nchain = n;
+}
+
+struct srcpos msg_pos(void)
+{
+    return cur_pos;
+}
+
+/* The file name S, which a line marker may have given a new line. */
+static void put_name(const char *s)
+{
+    for (; *s; s++)
+        if (*s == '\n')
+            fputs(msg_newline, out_stream);
+        else
+            putc(*s, out_stream);
+}
+
+static void vreport(struct srcpos pos, int calls, const char *kind,
+                    const char *fmt, va_list ap)
+{
+    int i;
+    if (pos.file) {
+        put_name(pos.file);
+        fprintf(out_stream, "(%ld) : %s : ", (long)(int32_t)pos.line, kind);
+    } else {
+        fprintf(out_stream, "(COMMAND LINE) : %s : ", kind);
+    }
+    vfprintf(out_stream, fmt, ap);
+    fputs(msg_newline, out_stream);
+    /* A message at the current statement names the macro calls it
+       comes from. */
+    if (calls)
+        for (i = 0; i < cur_nchain; i++) {
+            fputs("  in macro called from ", out_stream);
+            put_name(cur_chain[i].file);
+            fprintf(out_stream, "(%ld)%s", (long)(int32_t)cur_chain[i].line, msg_newline);
+        }
+    fflush(out_stream);
+}
+
+void (*msg_before_error)(void);
+
+void msg_error(const char *fmt, ...)
+{
+    va_list ap;
+    if (msg_before_error)
+        msg_before_error();
+    va_start(ap, fmt);
+    vreport(cur_pos, 1, "Error", fmt, ap);
+    va_end(ap);
+    nerrors++;
+}
+
+void msg_warning(const char *fmt, ...)
+{
+    va_list ap;
+    if (warnings_off)
+        return;
+    va_start(ap, fmt);
+    vreport(cur_pos, 1, "Warning", fmt, ap);
+    va_end(ap);
+}
+
+void msg_error_alone(const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    vreport(cur_pos, 1, "Error", fmt, ap);
+    va_end(ap);
+    nerrors++;
+}
+
+void msg_cmdline_error(const char *fmt, ...)
+{
+    struct srcpos none = {NULL, 0};
+    va_list ap;
+    va_start(ap, fmt);
+    vreport(none, 0, "Error", fmt, ap);
+    va_end(ap);
+    nerrors++;
+}
+
+void msg_error_at(struct srcpos pos, const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    vreport(pos, 0, "Error", fmt, ap);
+    va_end(ap);
+    nerrors++;
+}
+
+void msg_warning_at(struct srcpos pos, const char *fmt, ...)
+{
+    va_list ap;
+    if (warnings_off)
+        return;
+    va_start(ap, fmt);
+    vreport(pos, 0, "Warning", fmt, ap);
+    va_end(ap);
+}
+
+void msg_print(const char *text)
+{
+    printf("%s%s", text, msg_newline);
+    fflush(stdout);
+}
+
+static const char *object;
+
+void msg_set_object(const char *name)
+{
+    object = name;
+}
+
+void msg_exit(void)
+{
+    if (object)
+        delete_file(object);
+    exit(3);
+}
+
+void msg_out_of_memory(void)
+{
+    msg_error_alone("Out of memory");
+    msg_exit();
+}
+
+int msg_errors(void)
+{
+    return nerrors;
+}
