@@ -1,0 +1,117 @@
+/* The symbol table.
+
+   Symbols are kept in the order they were first named, which is the
+   order of the object's symbol table.  A label is a symbol with a
+   section and an offset in it; an equate is a symbol set to a value
+   with "=" or .set; a symbol named only by .globl, .extern or a
+   reference is undefined.
+
+   The registers' names ($3, $sp, $f3) are symbols too, defined as the
+   registers from the start (insn_name_registers): "$3 = 4" makes $3 a
+   number, no longer a register.
+
+   Copyright (c) 2026 Joseph DiGiovanni
+   SPDX-License-Identifier: MIT */
+
+#ifndef SYM_H
+#define SYM_H
+
+#include <stddef.h>
+#include <stdint.h>
+
+#include "i128.h"
+
+struct section;
+struct expr;
+
+#define STT_NOTYPE 0
+#define STT_OBJECT 1
+#define STT_FUNC 2
+
+enum symkind {
+    SYM_UNDEF,      /* named but not defined */
+    SYM_LABEL,      /* section + offset */
+    SYM_EQU,        /* set to a constant */
+    SYM_COMMON,     /* .comm */
+    SYM_WEAKEXT,    /* .weakext NAME,NAME2 */
+    SYM_MACRO,      /* .macro: named in lower case */
+    SYM_STRING,     /* the variable of .irp or .irpc */
+    SYM_REG         /* a register: class REGCLASS, number VALUE */
+};
+
+enum regclass {
+    REG_NONE,
+    REG_GPR,        /* a general register */
+    REG_FPR         /* a floating point register */
+};
+
+struct macro;
+
+struct symbol {
+    char *name;
+    unsigned hash;          /* of the name, for the table */
+    enum symkind kind;
+    struct symbol *hnext;
+    struct symbol *next;    /* in order of creation */
+    struct section *sect;   /* SYM_LABEL */
+    unsigned section : 1;   /* the name of the section SECT itself */
+    struct section *named;  /* that section, whatever the name became */
+    uint32_t value;         /* offset, the alignment of a common, a register's
+                               number, or what sym_place gave before an
+                               equate */
+    enum regclass regclass; /* SYM_REG */
+    i128 ival;              /* SYM_EQU */
+    double fval;
+    struct symbol *version; /* the definition in force: a copy, which keeps it */
+    struct symbol *orig;    /* of a copy: the symbol */
+    struct symbol *weakext; /* SYM_WEAKEXT: the symbol .weakext named, or NULL
+                               if NAME2 is no symbol */
+    uint32_t size;          /* what .size or .lcomm gave */
+    int size_set;
+    uint32_t common_size;   /* SYM_COMMON: what .comm gave */
+    int type;               /* STT_* */
+    unsigned global : 1;    /* named by .globl */
+    unsigned weak : 1;      /* named by .weak or .weakext */
+    unsigned referenced : 1;
+    unsigned local_label : 1;   /* $- and @-names and numeric labels: omitted */
+    unsigned extern_seen : 1;
+    unsigned extern_size_set : 1;
+    unsigned lcomm : 1;             /* defined by .lcomm */
+    int vtype;              /* SYM_EQU: the value's type (expr.h) */
+    uint32_t extern_size;   /* the size the first .extern gave */
+    int elf_index;
+    unsigned scope;         /* sym_scope when first named */
+    int fdr;                /* the .mdebug file descriptor when first named */
+    char *str;              /* SYM_STRING: its value */
+    struct macro *macro;    /* SYM_MACRO */
+};
+
+extern struct symbol *symbols;
+
+struct symbol *sym_find(const char *name);
+struct symbol *sym_get(const char *name);
+struct symbol *sym_find_n(const char *name, size_t len);
+struct symbol *sym_getn(const char *name, size_t len);
+
+/* The class of the register that the symbol NAME (LEN characters)
+   stands for, with its number in *NUM. */
+enum regclass sym_register(const char *name, size_t len, int *num);
+
+/* The offset of SYM, or the size of a common or external one; of an
+   equate, what it was before. */
+uint32_t sym_place(const struct symbol *sym);
+
+/* The scope of the names that start with '@': those named in another one
+   are other symbols, but macros and repeats' variables. */
+extern unsigned sym_scope;
+
+/* Numeric local labels "N:" and their references "Nb" and "Nf". */
+struct symbol *sym_numeric_define(unsigned n);
+struct symbol *sym_numeric_ref(unsigned n, int forward);
+/* Count a definition of N that is skipped, which makes no symbol; how
+   many there are now. */
+unsigned sym_numeric_count(unsigned n);
+/* The number of the digits at P, its low 32 bits. */
+unsigned sym_number(const char *p);
+
+#endif
