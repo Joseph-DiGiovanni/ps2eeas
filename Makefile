@@ -41,3 +41,9 @@ clean:
 	rm -rf build ps2eeas ps2eeas.exe
 
 .PHONY: all install clean
+
+# The instruction table is generated from data/opcodes.tsv.
+optab: tools/optab.py data/opcodes.tsv data/unavailable.txt
+	$(PYTHON) tools/optab.py data/opcodes.tsv src/optab.c data/unavailable.txt
+
+.PHONY: optab

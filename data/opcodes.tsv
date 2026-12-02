@@ -1,0 +1,1361 @@
+# The instruction table of the assembler: one row per form of a mnemonic,
+# the rows of a mnemonic in the order they are tried.  tools/optab.py
+# turns it into src/optab.c; data/README.md documents the columns.
+#mnemonic	group	kind	operands	match	mask	flags	ranges	dest
+abs	macro	macro	gpr					
+abs	macro	macro	gpr,gpr					
+abs.s	fpu	insn	fpr:fd,fpr:fs	46000005	ffff003f	cop1		
+add	mips1	insn	gpr:rd+rs,gpr:rt	00000020	fc0007ff			
+add	mips1	insn	gpr:rd,gpr:rs,gpr:rt	00000020	fc0007ff			
+add	mips1	insn	gpr:rs+rt,int:imm16	20000000	fc000000		op2=-32768..32767	
+add	mips1	insn	gpr:rt,gpr:rs,int:imm16	20000000	fc000000		op3=-32768..32767	
+add	macro	macro	gpr,sym					
+add	macro	macro	gpr,gpr,sym					
+add	macro	macro	gpr,int					
+add	macro	macro	gpr,gpr,int					
+add.s	fpu	insn	fpr:fd+fs,fpr:ft	46000000	ffe0003f	cop1		
+add.s	fpu	insn	fpr:fd,fpr:fs,fpr:ft	46000000	ffe0003f	cop1		
+adda.s	fpu	insn	fpr:fs,fpr:ft	46000018	ffe007ff	cop1		
+addi	mips1	insn	gpr:rs+rt,int:imm16	20000000	fc000000		op2=-32768..32767	
+addi	mips1	insn	gpr:rt,gpr:rs,int:imm16	20000000	fc000000		op3=-32768..32767	
+addi	macro	macro	gpr,sym					
+addi	macro	macro	gpr,gpr,sym					
+addi	macro	macro	gpr,int					
+addi	macro	macro	gpr,gpr,int					
+addiu	mips1	insn	gpr:rs+rt,int:imm16	24000000	fc000000		op2=-32768..32767	
+addiu	mips1	insn	gpr:rt,gpr:rs,int:imm16	24000000	fc000000		op3=-32768..32767	
+addiu	macro	macro	gpr,sym					
+addiu	macro	macro	gpr,gpr,sym					
+addiu	macro	macro	gpr,int					
+addiu	macro	macro	gpr,gpr,int					
+addu	mips1	insn	gpr:rd+rs,gpr:rt	00000021	fc0007ff			
+addu	mips1	insn	gpr:rd,gpr:rs,gpr:rt	00000021	fc0007ff			
+addu	mips1	insn	gpr:rs+rt,int:imm16	24000000	fc000000		op2=-32768..32767	
+addu	mips1	insn	gpr:rt,gpr:rs,int:imm16	24000000	fc000000		op3=-32768..32767	
+addu	macro	macro	gpr,sym					
+addu	macro	macro	gpr,gpr,sym					
+addu	macro	macro	gpr,int					
+addu	macro	macro	gpr,gpr,int					
+and	mips1	insn	gpr:rd+rs,gpr:rt	00000024	fc0007ff			
+and	mips1	insn	gpr:rd,gpr:rs,gpr:rt	00000024	fc0007ff			
+and	mips1	insn	gpr:rs+rt,int:imm16	30000000	fc000000		op2=0..65535	
+and	mips1	insn	gpr:rt,gpr:rs,int:imm16	30000000	fc000000		op3=0..65535	
+and	macro	macro	gpr,sym					
+and	macro	macro	gpr,gpr,sym					
+and	macro	macro	gpr,int					
+and	macro	macro	gpr,gpr,int					
+andi	mips1	insn	gpr:rs+rt,int:imm16	30000000	fc000000		op2=0..65535	
+andi	mips1	insn	gpr:rt,gpr:rs,int:imm16	30000000	fc000000		op3=0..65535	
+andi	macro	macro	gpr,sym					
+andi	macro	macro	gpr,gpr,sym					
+andi	macro	macro	gpr,int					
+andi	macro	macro	gpr,gpr,int					
+b	macro	insn	label:off16	10000000	ffff0000	branch,delay		
+bal	macro	insn	label:off16	04110000	ffff0000	branch,link,delay		
+ball	mips2	insn	label:off16	04130000	ffff0000	branch,likely,link,delay		
+bc0f	cop0	insn	label:off16	41000000	ffff0000	branch,delay,cop0		
+bc0fl	cop0	insn	label:off16	41020000	ffff0000	branch,likely,delay,cop0		
+bc0t	cop0	insn	label:off16	41010000	ffff0000	branch,delay,cop0		
+bc0tl	cop0	insn	label:off16	41030000	ffff0000	branch,likely,delay,cop0		
+bc1f	fpu	insn	label:off16	45000000	ffff0000	branch,delay,cop1		
+bc1fl	mips2	insn	label:off16	45020000	ffff0000	branch,likely,delay,cop1		
+bc1t	fpu	insn	label:off16	45010000	ffff0000	branch,delay,cop1		
+bc1tl	mips2	insn	label:off16	45030000	ffff0000	branch,likely,delay,cop1		
+bc2f	vu0	insn	label:off16	49000000	ffff0000	branch,delay,cop2		
+bc2fl	vu0	insn	label:off16	49020000	ffff0000	branch,likely,delay,cop2		
+bc2t	vu0	insn	label:off16	49010000	ffff0000	branch,delay,cop2		
+bc2tl	vu0	insn	label:off16	49030000	ffff0000	branch,likely,delay,cop2		
+beq	mips1	insn	gpr:rs,gpr:rt,label:off16	10000000	fc000000	branch,delay		
+beq	macro	macro	gpr,int,label					
+beq	macro	macro	gpr,sym,label					
+beql	mips2	insn	gpr:rs,gpr:rt,label:off16	50000000	fc000000	branch,likely,delay		
+beql	macro	macro	gpr,int,label					
+beql	macro	macro	gpr,sym,label					
+beqz	macro	insn	gpr:rs,label:off16	10000000	fc1f0000	branch,delay		
+beqzl	mips2	insn	gpr:rs,label:off16	50000000	fc1f0000	branch,likely,delay		
+bge	macro	macro	gpr,gpr,label					
+bge	macro	macro	gpr,int,label					
+bge	macro	macro	gpr,sym,label					
+bgel	mips2	macro	gpr,gpr,label					
+bgel	mips2	macro	gpr,int,label					
+bgel	mips2	macro	gpr,sym,label					
+bgeu	macro	macro	gpr,gpr,label					
+bgeu	macro	macro	gpr,int,label					
+bgeu	macro	macro	gpr,sym,label					
+bgeul	mips2	macro	gpr,gpr,label					
+bgeul	mips2	macro	gpr,int,label					
+bgeul	mips2	macro	gpr,sym,label					
+bgez	mips1	insn	gpr:rs,label:off16	04010000	fc1f0000	branch,delay		
+bgezal	mips1	insn	gpr:rs,label:off16	04110000	fc1f0000	branch,link,delay		
+bgezall	mips2	insn	gpr:rs,label:off16	04130000	fc1f0000	branch,likely,link,delay		
+bgezl	mips2	insn	gpr:rs,label:off16	04030000	fc1f0000	branch,likely,delay		
+bgt	macro	macro	gpr,gpr,label					
+bgt	macro	macro	gpr,int,label					
+bgt	macro	macro	gpr,sym,label					
+bgtl	mips2	macro	gpr,gpr,label					
+bgtl	mips2	macro	gpr,int,label					
+bgtl	mips2	macro	gpr,sym,label					
+bgtu	macro	macro	gpr,gpr,label					
+bgtu	macro	macro	gpr,int,label					
+bgtu	macro	macro	gpr,sym,label					
+bgtul	mips2	macro	gpr,gpr,label					
+bgtul	mips2	macro	gpr,int,label					
+bgtul	mips2	macro	gpr,sym,label					
+bgtz	mips1	insn	gpr:rs,label:off16	1c000000	fc1f0000	branch,delay		
+bgtzl	mips2	insn	gpr:rs,label:off16	5c000000	fc1f0000	branch,likely,delay		
+bl	macro	insn	label:off16	04030000	ffff0000	branch,likely,delay		
+ble	macro	macro	gpr,gpr,label					
+ble	macro	macro	gpr,int,label					
+ble	macro	macro	gpr,sym,label					
+blel	mips2	macro	gpr,gpr,label					
+blel	mips2	macro	gpr,int,label					
+blel	mips2	macro	gpr,sym,label					
+bleu	macro	macro	gpr,gpr,label					
+bleu	macro	macro	gpr,int,label					
+bleu	macro	macro	gpr,sym,label					
+bleul	mips2	macro	gpr,gpr,label					
+bleul	mips2	macro	gpr,int,label					
+bleul	mips2	macro	gpr,sym,label					
+blez	mips1	insn	gpr:rs,label:off16	18000000	fc1f0000	branch,delay		
+blezl	mips2	insn	gpr:rs,label:off16	58000000	fc1f0000	branch,likely,delay		
+blt	macro	macro	gpr,gpr,label					
+blt	macro	macro	gpr,int,label					
+blt	macro	macro	gpr,sym,label					
+bltl	mips2	macro	gpr,gpr,label					
+bltl	mips2	macro	gpr,int,label					
+bltl	mips2	macro	gpr,sym,label					
+bltu	macro	macro	gpr,gpr,label					
+bltu	macro	macro	gpr,int,label					
+bltu	macro	macro	gpr,sym,label					
+bltul	mips2	macro	gpr,gpr,label					
+bltul	mips2	macro	gpr,int,label					
+bltul	mips2	macro	gpr,sym,label					
+bltz	mips1	insn	gpr:rs,label:off16	04000000	fc1f0000	branch,delay		
+bltzal	mips1	insn	gpr:rs,label:off16	04100000	fc1f0000	branch,link,delay		
+bltzall	mips2	insn	gpr:rs,label:off16	04120000	fc1f0000	branch,likely,link,delay		
+bltzl	mips2	insn	gpr:rs,label:off16	04020000	fc1f0000	branch,likely,delay		
+bne	mips1	insn	gpr:rs,gpr:rt,label:off16	14000000	fc000000	branch,delay		
+bne	macro	macro	gpr,int,label					
+bne	macro	macro	gpr,sym,label					
+bnel	mips2	insn	gpr:rs,gpr:rt,label:off16	54000000	fc000000	branch,likely,delay		
+bnel	macro	macro	gpr,int,label					
+bnel	macro	macro	gpr,sym,label					
+bnez	macro	insn	gpr:rs,label:off16	14000000	fc1f0000	branch,delay		
+bnezl	mips2	insn	gpr:rs,label:off16	54000000	fc1f0000	branch,likely,delay		
+break	mips1	insn	int:code20	0000000d	fc00003f		op1=0..1048575	
+break	mips1	insn	int:code10h,int:code10	0000000d	fc00003f		op1=0..1023 op2=0..1048575	
+break	mips1	insn		0000000d	ffffffff			
+c.eq.s	fpu	insn	fpr:fs,fpr:ft	46000032	ffe007ff	cop1		
+c.f.s	fpu	insn	fpr:fs,fpr:ft	46000030	ffe007ff	cop1		
+c.le.s	fpu	insn	fpr:fs,fpr:ft	46000036	ffe007ff	cop1		
+c.lt.s	fpu	insn	fpr:fs,fpr:ft	46000034	ffe007ff	cop1		
+c.ole.s	macro	insn	fpr:fs,fpr:ft	46000036	ffe007ff	cop1		
+c.olt.s	macro	insn	fpr:fs,fpr:ft	46000034	ffe007ff	cop1		
+cache	r5900	insn	int:op5,int:imm16(gpr:rs)	bc000000	fc000000		op1=0..31 op2=-32768..32767	
+cache	r5900	insn	int:op5,(gpr:rs)	bc000000	fc00ffff		op1=0..31	
+cfc1	fpu	insn	gpr:rt,gpr:rd	44400000	ffe007ff	cop1		
+cfc1	fpu	insn	gpr:rt,fpr:fs	44400000	ffe007ff	cop1		
+cfc2	vu0	insn	gpr:rt,gpr:rd	48400000	ffe007ff	cop2		
+cfc2	vu0	insn	any:rt,vi:is	48400000	ffe007ff	cop2		
+cfc2.i	vu0	insn	gpr:rt,gpr:rd	48400001	ffe007ff	cop2		
+cfc2.i	vu0	insn	any:rt,vi:is	48400001	ffe007ff	cop2		
+cfc2.ni	vu0	insn	gpr:rt,gpr:rd	48400000	ffe007ff	cop2		
+cfc2.ni	vu0	insn	any:rt,vi:is	48400000	ffe007ff	cop2		
+cop0	cop0	insn	int:cofun25	42000000	fe000000	cop0	op1=0..33554431	
+cop1	fpu	insn	int:cofun25	46000000	fe000000	cop1	op1=0..33554431	
+cop2	vu0	insn	int:cofun25	4a000000	fe000000	cop2	op1=0..33554431	
+ctc1	fpu	insn	gpr:rt,gpr:rd	44c00000	ffe007ff	cop1		
+ctc1	fpu	insn	gpr:rt,fpr:fs	44c00000	ffe007ff	cop1		
+ctc2	vu0	insn	gpr:rt,gpr:rd	48c00000	ffe007ff	cop2		
+ctc2	vu0	insn	any:rt,vi:is	48c00000	ffe007ff	cop2		
+ctc2.i	vu0	insn	gpr:rt,gpr:rd	48c00001	ffe007ff	cop2		
+ctc2.i	vu0	insn	any:rt,vi:is	48c00001	ffe007ff	cop2		
+ctc2.ni	vu0	insn	gpr:rt,gpr:rd	48c00000	ffe007ff	cop2		
+ctc2.ni	vu0	insn	any:rt,vi:is	48c00000	ffe007ff	cop2		
+cvt.s.d	macro	insn	fpr:fd,fpr:fs	46800020	ffff003f	cop1		
+cvt.s.s	macro	insn	fpr:fd,fpr:fs	46800020	ffff003f	cop1		
+cvt.s.w	fpu	insn	fpr:fd,fpr:fs	46800020	ffff003f	cop1		
+cvt.w.s	fpu	insn	fpr:fd,fpr:fs	46000024	ffff003f	cop1		
+dabs	mips3	macro	gpr					
+dabs	mips3	macro	gpr,gpr					
+dadd	mips3	insn	gpr:rd+rs,gpr:rt	0000002c	fc0007ff			
+dadd	mips3	insn	gpr:rd,gpr:rs,gpr:rt	0000002c	fc0007ff			
+dadd	mips3	insn	gpr:rs+rt,int:imm16	60000000	fc000000		op2=-32768..32767	
+dadd	mips3	insn	gpr:rt,gpr:rs,int:imm16	60000000	fc000000		op3=-32768..32767	
+dadd	macro	macro	gpr,sym					
+dadd	macro	macro	gpr,gpr,sym					
+dadd	macro	macro	gpr,int					
+dadd	macro	macro	gpr,gpr,int					
+daddi	mips3	insn	gpr:rs+rt,int:imm16	60000000	fc000000		op2=-32768..32767	
+daddi	mips3	insn	gpr:rt,gpr:rs,int:imm16	60000000	fc000000		op3=-32768..32767	
+daddi	macro	macro	gpr,sym					
+daddi	macro	macro	gpr,gpr,sym					
+daddi	macro	macro	gpr,int					
+daddi	macro	macro	gpr,gpr,int					
+daddiu	mips3	insn	gpr:rs+rt,int:imm16	64000000	fc000000		op2=-32768..32767	
+daddiu	mips3	insn	gpr:rt,gpr:rs,int:imm16	64000000	fc000000		op3=-32768..32767	
+daddiu	macro	macro	gpr,sym					
+daddiu	macro	macro	gpr,gpr,sym					
+daddiu	macro	macro	gpr,int					
+daddiu	macro	macro	gpr,gpr,int					
+daddu	mips3	insn	gpr:rd+rs,gpr:rt	0000002d	fc0007ff			
+daddu	mips3	insn	gpr:rd,gpr:rs,gpr:rt	0000002d	fc0007ff			
+daddu	mips3	insn	gpr:rs+rt,int:imm16	64000000	fc000000		op2=-32768..32767	
+daddu	mips3	insn	gpr:rt,gpr:rs,int:imm16	64000000	fc000000		op3=-32768..32767	
+daddu	macro	macro	gpr,sym					
+daddu	macro	macro	gpr,gpr,sym					
+daddu	macro	macro	gpr,int					
+daddu	macro	macro	gpr,gpr,int					
+di	cop0	insn		42000039	ffffffff	cop0		
+div	mips1	insn	$0,gpr:rs,gpr:rt	0000001a	fc00ffff	div		
+div	macro	macro	gpr,gpr					
+div	macro	macro	gpr,gpr,gpr					
+div	macro	macro	gpr,int					
+div	macro	macro	gpr,gpr,int					
+div.s	fpu	insn	fpr:fd+fs,fpr:ft	46000003	ffe0003f	cop1		
+div.s	fpu	insn	fpr:fd,fpr:fs,fpr:ft	46000003	ffe0003f	cop1		
+div1	r5900	insn	gpr:rs,gpr:rt	7000001a	fc00ffff	div		
+div1	r5900	insn	$0,gpr:rs,gpr:rt	7000001a	fc00ffff	div		
+divu	mips1	insn	$0,gpr:rs,gpr:rt	0000001b	fc00ffff	div		
+divu	macro	macro	gpr,gpr					
+divu	macro	macro	gpr,gpr,gpr					
+divu	macro	macro	gpr,int					
+divu	macro	macro	gpr,gpr,int					
+divu1	r5900	insn	gpr:rs,gpr:rt	7000001b	fc00ffff	div		
+divu1	r5900	insn	$0,gpr:rs,gpr:rt	7000001b	fc00ffff	div		
+dla	mips3	macro	gpr,sym					
+dla	mips3	macro	gpr,int					
+dla	mips3	macro	gpr,int(gpr)					
+dla	mips3	macro	gpr,(gpr)					
+dli	mips3	macro	gpr,sym					
+dli	mips3	macro	gpr,int					
+dli	mips3	macro	gpr,sym					
+dneg	mips3	insn	gpr:rd+rt	0000002e	ffe007ff			
+dneg	mips3	insn	gpr:rd,gpr:rt	0000002e	ffe007ff			
+dnegu	mips3	insn	gpr:rd+rt	0000002f	ffe007ff			
+dnegu	mips3	insn	gpr:rd,gpr:rt	0000002f	ffe007ff			
+dsll	mips3	insn	gpr:rd+rt,gpr:rs	00000014	fc0007ff			
+dsll	mips3	insn	gpr:rd,gpr:rt,gpr:rs	00000014	fc0007ff			
+dsll	mips3	insn	gpr:rd+rt,int:sa	00000038	ffe0003f		op2=0..31	
+dsll	mips3	insn	gpr:rd,gpr:rt,int:sa	00000038	ffe0003f		op3=0..31	
+dsll	macro	macro	gpr,int					
+dsll	macro	macro	gpr,gpr,int					
+dsll32	mips3	insn	gpr:rd+rt,int:sa	0000003c	ffe0003f		op2=0..31	
+dsll32	mips3	insn	gpr:rd,gpr:rt,int:sa	0000003c	ffe0003f		op3=0..31	
+dsllv	mips3	insn	gpr:rd+rt,gpr:rs	00000014	fc0007ff			
+dsllv	mips3	insn	gpr:rd,gpr:rt,gpr:rs	00000014	fc0007ff			
+dsra	mips3	insn	gpr:rd+rt,gpr:rs	00000017	fc0007ff			
+dsra	mips3	insn	gpr:rd,gpr:rt,gpr:rs	00000017	fc0007ff			
+dsra	mips3	insn	gpr:rd+rt,int:sa	0000003b	ffe0003f		op2=0..31	
+dsra	mips3	insn	gpr:rd,gpr:rt,int:sa	0000003b	ffe0003f		op3=0..31	
+dsra	macro	macro	gpr,int					
+dsra	macro	macro	gpr,gpr,int					
+dsra32	mips3	insn	gpr:rd+rt,int:sa	0000003f	ffe0003f		op2=0..31	
+dsra32	mips3	insn	gpr:rd,gpr:rt,int:sa	0000003f	ffe0003f		op3=0..31	
+dsrav	mips3	insn	gpr:rd+rt,gpr:rs	00000017	fc0007ff			
+dsrav	mips3	insn	gpr:rd,gpr:rt,gpr:rs	00000017	fc0007ff			
+dsrl	mips3	insn	gpr:rd+rt,gpr:rs	00000016	fc0007ff			
+dsrl	mips3	insn	gpr:rd,gpr:rt,gpr:rs	00000016	fc0007ff			
+dsrl	mips3	insn	gpr:rd+rt,int:sa	0000003a	ffe0003f		op2=0..31	
+dsrl	mips3	insn	gpr:rd,gpr:rt,int:sa	0000003a	ffe0003f		op3=0..31	
+dsrl	macro	macro	gpr,int					
+dsrl	macro	macro	gpr,gpr,int					
+dsrl32	mips3	insn	gpr:rd+rt,int:sa	0000003e	ffe0003f		op2=0..31	
+dsrl32	mips3	insn	gpr:rd,gpr:rt,int:sa	0000003e	ffe0003f		op3=0..31	
+dsrlv	mips3	insn	gpr:rd+rt,gpr:rs	00000016	fc0007ff			
+dsrlv	mips3	insn	gpr:rd,gpr:rt,gpr:rs	00000016	fc0007ff			
+dsub	mips3	insn	gpr:rd+rs,gpr:rt	0000002e	fc0007ff			
+dsub	mips3	insn	gpr:rd,gpr:rs,gpr:rt	0000002e	fc0007ff			
+dsub	mips3	insn	gpr:rs+rt,int:imm16.neg	60000000	fc000000		op2=-32767..32768	
+dsub	mips3	insn	gpr:rt,gpr:rs,int:imm16.neg	60000000	fc000000		op3=-32767..32768	
+dsub	macro	macro	gpr,sym					
+dsub	macro	macro	gpr,gpr,sym					
+dsub	macro	macro	gpr,int					
+dsub	macro	macro	gpr,gpr,int					
+dsubi	mips3	insn	gpr:rs+rt,int:imm16.neg	60000000	fc000000		op2=-32767..32768	
+dsubi	mips3	insn	gpr:rt,gpr:rs,int:imm16.neg	60000000	fc000000		op3=-32767..32768	
+dsubi	mips3	macro	gpr,sym					
+dsubi	mips3	macro	gpr,gpr,sym					
+dsubi	mips3	macro	gpr,int					
+dsubi	mips3	macro	gpr,gpr,int					
+dsubiu	mips3	insn	gpr:rs+rt,int:imm16.neg	64000000	fc000000		op2=-32767..32768	
+dsubiu	mips3	insn	gpr:rt,gpr:rs,int:imm16.neg	64000000	fc000000		op3=-32767..32768	
+dsubiu	mips3	macro	gpr,sym					
+dsubiu	mips3	macro	gpr,gpr,sym					
+dsubiu	mips3	macro	gpr,int					
+dsubiu	mips3	macro	gpr,gpr,int					
+dsubu	mips3	insn	gpr:rd+rs,gpr:rt	0000002f	fc0007ff			
+dsubu	mips3	insn	gpr:rd,gpr:rs,gpr:rt	0000002f	fc0007ff			
+dsubu	mips3	insn	gpr:rs+rt,int:imm16.neg	64000000	fc000000		op2=-32767..32768	
+dsubu	mips3	insn	gpr:rt,gpr:rs,int:imm16.neg	64000000	fc000000		op3=-32767..32768	
+dsubu	macro	macro	gpr,sym					
+dsubu	macro	macro	gpr,gpr,sym					
+dsubu	macro	macro	gpr,int					
+dsubu	macro	macro	gpr,gpr,int					
+ei	cop0	insn		42000038	ffffffff	cop0		
+eret	cop0	insn		42000018	ffffffff	cop0		
+j	mips1	insn	gpr:rs	00000008	fc1fffff	jump,delay		
+j	mips1	insn	int:target26/4	08000000	fc000000	jump,delay	op1=-32768..32767	
+j	mips1	insn	sym:target26	08000000	ffffffff	jump,delay		
+jal	mips1	insn	gpr:rs	0000f809	fc1fffff	jump,link,delay	op1=0..30	
+jal	mips1	insn	gpr:rd,gpr:rs	00000009	fc1f07ff	jump,link,delay		
+jal	mips1	insn	int:target26/4	0c000000	fc000000	jump,link,delay	op1=-32768..32767	
+jal	mips1	insn	sym:target26	0c000000	ffffffff	jump,link,delay		
+jalr	mips1	insn	gpr:rs	0000f809	fc1fffff	jump,link,delay	op1=0..30	
+jalr	mips1	insn	gpr:rd,gpr:rs	00000009	fc1f07ff	jump,link,delay		
+jr	mips1	insn	gpr:rs	00000008	fc1fffff	jump,delay		
+l.d	macro	insn	fpr:ft,int:imm16(gpr:rs)	d4000000	fc000000	load,cop1	op2=-32768..32767	
+l.d	macro	insn	fpr:ft,(gpr:rs)	d4000000	fc00ffff	load,cop1		
+l.d	macro	insn	fpr:ft,int:imm16	d4000000	ffe00000	load,cop1	op2=-32768..32767	
+l.d	macro	macro	fpr,int(gpr)					
+l.d	macro	macro	fpr,int					
+l.d	macro	macro	fpr,sym					
+l.s	macro	insn	fpr:ft,int:imm16(gpr:rs)	c4000000	fc000000	load,cop1	op2=-32768..32767	
+l.s	macro	insn	fpr:ft,(gpr:rs)	c4000000	fc00ffff	load,cop1		
+l.s	macro	insn	fpr:ft,int:imm16	c4000000	ffe00000	load,cop1	op2=-32768..32767	
+l.s	macro	macro	fpr,int(gpr)					
+l.s	macro	macro	fpr,int					
+l.s	macro	macro	fpr,sym					
+la	macro	macro	gpr,sym					
+la	macro	macro	gpr,int					
+la	macro	macro	gpr,int(gpr)					
+la	macro	macro	gpr,(gpr)					
+lb	mips1	insn	gpr:rt,int:imm16	80000000	ffe00000	load	op2=-32768..32767	
+lb	mips1	insn	gpr:rt,int:imm16(gpr:rs)	80000000	fc000000	load	op2=-32768..32767	
+lb	mips1	insn	gpr:rt,(gpr:rs)	80000000	fc00ffff	load		
+lb	macro	macro	gpr,sym					
+lb	macro	macro	gpr,int					
+lb	macro	macro	gpr,int(gpr)					
+lbu	mips1	insn	gpr:rt,int:imm16	90000000	ffe00000	load	op2=-32768..32767	
+lbu	mips1	insn	gpr:rt,int:imm16(gpr:rs)	90000000	fc000000	load	op2=-32768..32767	
+lbu	mips1	insn	gpr:rt,(gpr:rs)	90000000	fc00ffff	load		
+lbu	macro	macro	gpr,sym					
+lbu	macro	macro	gpr,int					
+lbu	macro	macro	gpr,int(gpr)					
+ld	mips3	insn	gpr:rt,int:imm16	dc000000	ffe00000	load	op2=-32768..32767	
+ld	mips3	insn	gpr:rt,int:imm16(gpr:rs)	dc000000	fc000000	load	op2=-32768..32767	
+ld	mips3	insn	gpr:rt,(gpr:rs)	dc000000	fc00ffff	load		
+ld	macro	macro	gpr,sym					
+ld	macro	macro	gpr,int					
+ld	macro	macro	gpr,int(gpr)					
+ldl	mips3	insn	gpr:rt,int:imm16	68000000	ffe00000	load	op2=-32768..32767	
+ldl	mips3	insn	gpr:rt,int:imm16(gpr:rs)	68000000	fc000000	load	op2=-32768..32767	
+ldl	mips3	insn	gpr:rt,(gpr:rs)	68000000	fc00ffff	load		
+ldl	macro	macro	gpr,sym					
+ldl	macro	macro	gpr,int					
+ldl	macro	macro	gpr,int(gpr)					
+ldr	mips3	insn	gpr:rt,int:imm16	6c000000	ffe00000	load	op2=-32768..32767	
+ldr	mips3	insn	gpr:rt,int:imm16(gpr:rs)	6c000000	fc000000	load	op2=-32768..32767	
+ldr	mips3	insn	gpr:rt,(gpr:rs)	6c000000	fc00ffff	load		
+ldr	macro	macro	gpr,sym					
+ldr	macro	macro	gpr,int					
+ldr	macro	macro	gpr,int(gpr)					
+lh	mips1	insn	gpr:rt,int:imm16	84000000	ffe00000	load	op2=-32768..32767	
+lh	mips1	insn	gpr:rt,int:imm16(gpr:rs)	84000000	fc000000	load	op2=-32768..32767	
+lh	mips1	insn	gpr:rt,(gpr:rs)	84000000	fc00ffff	load		
+lh	macro	macro	gpr,sym					
+lh	macro	macro	gpr,int					
+lh	macro	macro	gpr,int(gpr)					
+lhu	mips1	insn	gpr:rt,int:imm16	94000000	ffe00000	load	op2=-32768..32767	
+lhu	mips1	insn	gpr:rt,int:imm16(gpr:rs)	94000000	fc000000	load	op2=-32768..32767	
+lhu	mips1	insn	gpr:rt,(gpr:rs)	94000000	fc00ffff	load		
+lhu	macro	macro	gpr,sym					
+lhu	macro	macro	gpr,int					
+lhu	macro	macro	gpr,int(gpr)					
+li	macro	macro	gpr,int					
+li	macro	macro	gpr,sym					
+li.d	macro	macro	gpr,float					
+li.d	macro	macro	fpr,float					
+li.s	macro	macro	fpr,float					
+li.s	macro	macro	gpr,float					
+lq	r5900	insn	gpr:rt,int:imm16	78000000	ffe00000	load	op2=-32768..32767	
+lq	r5900	insn	gpr:rt,int:imm16(gpr:rs)	78000000	fc000000	load	op2=-32768..32767	
+lq	r5900	insn	gpr:rt,(gpr:rs)	78000000	fc00ffff	load		
+lq	macro	macro	gpr,sym					
+lq	macro	macro	gpr,int					
+lq	macro	macro	gpr,int(gpr)					
+lqc2	vu0	insn	gpr:rt,int:imm16	d8000000	ffe00000	load,cop2	op2=-32768..32767	
+lqc2	vu0	insn	gpr:rt,int:imm16(gpr:rs)	d8000000	fc000000	load,cop2	op2=-32768..32767	
+lqc2	vu0	insn	gpr:rt,(gpr:rs)	d8000000	fc00ffff	load,cop2		
+lqc2	vu0	insn	vf:ft,int:imm16(gpr:rs)	d8000000	fc000000	load,cop2	op2=-32768..32767	
+lqc2	vu0	insn	vf:ft,(gpr:rs)	d8000000	fc00ffff	load,cop2		
+lqc2	vu0	insn	vf:ft,int:imm16	d8000000	ffe00000	load,cop2	op2=-32768..32767	
+lqc2	macro	macro	gpr,sym					
+lqc2	macro	macro	vf,sym					
+lqc2	macro	macro	gpr,int					
+lqc2	macro	macro	gpr,int(gpr)					
+lqc2	macro	macro	vf,int(gpr)					
+lqc2	macro	macro	vf,int					
+lui	mips1	insn	gpr:rt,int:imm16	3c000000	ffe00000		op2=-32768..65535	
+lw	mips1	insn	gpr:rt,int:imm16	8c000000	ffe00000	load	op2=-32768..32767	
+lw	mips1	insn	gpr:rt,int:imm16(gpr:rs)	8c000000	fc000000	load	op2=-32768..32767	
+lw	mips1	insn	gpr:rt,(gpr:rs)	8c000000	fc00ffff	load		
+lw	macro	macro	gpr,sym					
+lw	macro	macro	gpr,int					
+lw	macro	macro	gpr,int(gpr)					
+lwc1	fpu	insn	fpr:ft,int:imm16(gpr:rs)	c4000000	fc000000	load,cop1	op2=-32768..32767	
+lwc1	fpu	insn	fpr:ft,(gpr:rs)	c4000000	fc00ffff	load,cop1		
+lwc1	fpu	insn	fpr:ft,int:imm16	c4000000	ffe00000	load,cop1	op2=-32768..32767	
+lwc1	macro	macro	fpr,int(gpr)					
+lwc1	macro	macro	fpr,int					
+lwc1	macro	macro	fpr,sym					
+lwl	mips1	insn	gpr:rt,int:imm16	88000000	ffe00000	load	op2=-32768..32767	
+lwl	mips1	insn	gpr:rt,int:imm16(gpr:rs)	88000000	fc000000	load	op2=-32768..32767	
+lwl	mips1	insn	gpr:rt,(gpr:rs)	88000000	fc00ffff	load		
+lwl	macro	macro	gpr,sym					
+lwl	macro	macro	gpr,int					
+lwl	macro	macro	gpr,int(gpr)					
+lwr	mips1	insn	gpr:rt,int:imm16	98000000	ffe00000	load	op2=-32768..32767	
+lwr	mips1	insn	gpr:rt,int:imm16(gpr:rs)	98000000	fc000000	load	op2=-32768..32767	
+lwr	mips1	insn	gpr:rt,(gpr:rs)	98000000	fc00ffff	load		
+lwr	macro	macro	gpr,sym					
+lwr	macro	macro	gpr,int					
+lwr	macro	macro	gpr,int(gpr)					
+lwu	mips3	insn	gpr:rt,int:imm16	9c000000	ffe00000	load	op2=-32768..32767	
+lwu	mips3	insn	gpr:rt,int:imm16(gpr:rs)	9c000000	fc000000	load	op2=-32768..32767	
+lwu	mips3	insn	gpr:rt,(gpr:rs)	9c000000	fc00ffff	load		
+lwu	macro	macro	gpr,sym					
+lwu	macro	macro	gpr,int					
+lwu	macro	macro	gpr,int(gpr)					
+madd	r5900	insn	gpr:rs,gpr:rt	70000000	fc00ffff	mult		
+madd	r5900	insn	gpr:rd,gpr:rs,gpr:rt	70000000	fc0007ff	mult		
+madd.s	fpu	insn	fpr:fd+fs,fpr:ft	4600001c	ffe0003f	cop1		
+madd.s	fpu	insn	fpr:fd,fpr:fs,fpr:ft	4600001c	ffe0003f	cop1		
+madd1	r5900	insn	gpr:rs,gpr:rt	70000020	fc00ffff	mult		
+madd1	r5900	insn	gpr:rd,gpr:rs,gpr:rt	70000020	fc0007ff	mult		
+madda.s	fpu	insn	fpr:fs,fpr:ft	4600001e	ffe007ff	cop1		
+maddu	r5900	insn	gpr:rs,gpr:rt	70000001	fc00ffff	mult		
+maddu	r5900	insn	gpr:rd,gpr:rs,gpr:rt	70000001	fc0007ff	mult		
+maddu1	r5900	insn	gpr:rs,gpr:rt	70000021	fc00ffff	mult		
+maddu1	r5900	insn	gpr:rd,gpr:rs,gpr:rt	70000021	fc0007ff	mult		
+max.s	fpu	insn	fpr:fd+fs,fpr:ft	46000028	ffe0003f	cop1		
+max.s	fpu	insn	fpr:fd,fpr:fs,fpr:ft	46000028	ffe0003f	cop1		
+mfc0	cop0	insn	gpr:rt,gpr:rd	40000000	ffe007ff	cop0		
+mfc1	fpu	insn	gpr:rt,gpr:rd	44000000	ffe007ff	cop1		
+mfc1	fpu	insn	gpr:rt,fpr:fs	44000000	ffe007ff	cop1		
+mfdab	cop0	insn	gpr:rt	4000c004	ffe0ffff	cop0		
+mfdabm	cop0	insn	gpr:rt	4000c005	ffe0ffff	cop0		
+mfdvb	cop0	insn	gpr:rt	4000c006	ffe0ffff	cop0		
+mfdvbm	cop0	insn	gpr:rt	4000c007	ffe0ffff	cop0		
+mfhi	mips1	insn	gpr:rd	00000010	ffff07ff	mfhilo		
+mfhi1	r5900	insn	gpr:rd	70000010	ffff07ff	mfhilo		
+mfiab	cop0	insn	gpr:rt	4000c002	ffe0ffff	cop0		
+mfiabm	cop0	insn	gpr:rt	4000c003	ffe0ffff	cop0		
+mflo	mips1	insn	gpr:rd	00000012	ffff07ff	mfhilo		
+mflo1	r5900	insn	gpr:rd	70000012	ffff07ff	mfhilo		
+mfpbc	cop0	insn	gpr:rt	4000c000	ffe0ffff	cop0		
+mfpc	cop0	insn	gpr:rt,int:pcr	4000c801	ffe0ffc1	cop0	op2=0..31	
+mfps	cop0	insn	gpr:rt,int:pcr	4000c800	ffe0ffc1	cop0	op2=0..31	
+mfsa	r5900	insn	gpr:rd	00000028	ffff07ff			
+min.s	fpu	insn	fpr:fd+fs,fpr:ft	46000029	ffe0003f	cop1		
+min.s	fpu	insn	fpr:fd,fpr:fs,fpr:ft	46000029	ffe0003f	cop1		
+mov.s	fpu	insn	fpr:fd,fpr:fs	46000006	ffff003f	cop1		
+move	macro	insn	gpr:rd,gpr:rs	0000002d	fc1f07ff			
+movn	mips4	insn	gpr:rd,gpr:rs,gpr:rt	0000000b	fc0007ff			
+movz	mips4	insn	gpr:rd,gpr:rs,gpr:rt	0000000a	fc0007ff			
+msub.s	fpu	insn	fpr:fd+fs,fpr:ft	4600001d	ffe0003f	cop1		
+msub.s	fpu	insn	fpr:fd,fpr:fs,fpr:ft	4600001d	ffe0003f	cop1		
+msuba.s	fpu	insn	fpr:fs,fpr:ft	4600001f	ffe007ff	cop1		
+mtbpc	cop0	insn	gpr:rt	4080c000	ffe0ffff	cop0		
+mtc0	cop0	insn	gpr:rt,gpr:rd	40800000	ffe007ff	cop0		
+mtc1	fpu	insn	gpr:rt,gpr:rd	44800000	ffe007ff	cop1		
+mtc1	fpu	insn	gpr:rt,fpr:fs	44800000	ffe007ff	cop1		
+mtdab	cop0	insn	gpr:rt	4080c004	ffe0ffff	cop0		
+mtdabm	cop0	insn	gpr:rt	4080c005	ffe0ffff	cop0		
+mtdvb	cop0	insn	gpr:rt	4080c006	ffe0ffff	cop0		
+mtdvbm	cop0	insn	gpr:rt	4080c007	ffe0ffff	cop0		
+mthi	mips1	insn	gpr:rs	00000011	fc1fffff	mthilo		
+mthi1	r5900	insn	gpr:rs	70000011	fc1fffff	mthilo		
+mtiab	cop0	insn	gpr:rt	4080c002	ffe0ffff	cop0		
+mtiabm	cop0	insn	gpr:rt	4080c003	ffe0ffff	cop0		
+mtlo	mips1	insn	gpr:rs	00000013	fc1fffff	mthilo		
+mtlo1	r5900	insn	gpr:rs	70000013	fc1fffff	mthilo		
+mtpc	cop0	insn	gpr:rt,int:pcr	4080c801	ffe0ffc1	cop0	op2=0..31	
+mtps	cop0	insn	gpr:rt,int:pcr	4080c800	ffe0ffc1	cop0	op2=0..31	
+mtsa	r5900	insn	gpr:rs	00000029	fc1fffff			
+mtsab	r5900	insn	gpr:rs,int:imm16	04180000	fc1f0000		op2=-32768..65535	
+mtsah	r5900	insn	gpr:rs,int:imm16	04190000	fc1f0000		op2=-32768..65535	
+mul	macro	macro	gpr,gpr					
+mul	macro	macro	gpr,gpr,gpr					
+mul	macro	macro	gpr,int					
+mul	macro	macro	gpr,gpr,int					
+mul.s	fpu	insn	fpr:fd+fs,fpr:ft	46000002	ffe0003f	cop1		
+mul.s	fpu	insn	fpr:fd,fpr:fs,fpr:ft	46000002	ffe0003f	cop1		
+mula.s	fpu	insn	fpr:fs,fpr:ft	4600001a	ffe007ff	cop1		
+mulo	macro	macro	gpr,gpr					
+mulo	macro	macro	gpr,gpr,gpr					
+mulo	macro	macro	gpr,int					
+mulo	macro	macro	gpr,gpr,int					
+mulou	macro	macro	gpr,gpr					
+mulou	macro	macro	gpr,gpr,gpr					
+mulou	macro	macro	gpr,int					
+mulou	macro	macro	gpr,gpr,int					
+mult	mips1	insn	gpr:rs,gpr:rt	00000018	fc00ffff	mult		
+mult	mips1	insn	gpr:rd,gpr:rs,gpr:rt	00000018	fc0007ff	mult		
+mult1	r5900	insn	gpr:rs,gpr:rt	70000018	fc00ffff	mult		
+mult1	r5900	insn	gpr:rd,gpr:rs,gpr:rt	70000018	fc0007ff	mult		
+multu	mips1	insn	gpr:rs,gpr:rt	00000019	fc00ffff	mult		
+multu	mips1	insn	gpr:rd,gpr:rs,gpr:rt	00000019	fc0007ff	mult		
+multu1	r5900	insn	gpr:rs,gpr:rt	70000019	fc00ffff	mult		
+multu1	r5900	insn	gpr:rd,gpr:rs,gpr:rt	70000019	fc0007ff	mult		
+neg	macro	insn	gpr:rd+rt	00000022	ffe007ff			
+neg	macro	insn	gpr:rd,gpr:rt	00000022	ffe007ff			
+neg.s	fpu	insn	fpr:fd,fpr:fs	46000007	ffff003f	cop1		
+negu	macro	insn	gpr:rd+rt	00000023	ffe007ff			
+negu	macro	insn	gpr:rd,gpr:rt	00000023	ffe007ff			
+nop	macro	insn		00000000	ffffffff			
+nor	mips1	insn	gpr:rd+rs,gpr:rt	00000027	fc0007ff			
+nor	mips1	insn	gpr:rd,gpr:rs,gpr:rt	00000027	fc0007ff			
+nor	macro	macro	gpr,int					
+nor	macro	macro	gpr,gpr,int					
+nor	macro	macro	gpr,sym					
+nor	macro	macro	gpr,gpr,sym					
+nori	macro	macro	gpr,int					
+nori	macro	macro	gpr,gpr,int					
+nori	macro	macro	gpr,sym					
+nori	macro	macro	gpr,gpr,sym					
+not	macro	insn	gpr:rd+rs	00000027	fc1f07ff			
+not	macro	insn	gpr:rd,gpr:rs	00000027	fc1f07ff			
+or	mips1	insn	gpr:rd+rs,gpr:rt	00000025	fc0007ff			
+or	mips1	insn	gpr:rd,gpr:rs,gpr:rt	00000025	fc0007ff			
+or	mips1	insn	gpr:rs+rt,int:imm16	34000000	fc000000		op2=0..65535	
+or	mips1	insn	gpr:rt,gpr:rs,int:imm16	34000000	fc000000		op3=0..65535	
+or	macro	macro	gpr,sym					
+or	macro	macro	gpr,gpr,sym					
+or	macro	macro	gpr,int					
+or	macro	macro	gpr,gpr,int					
+ori	mips1	insn	gpr:rs+rt,int:imm16	34000000	fc000000		op2=0..65535	
+ori	mips1	insn	gpr:rt,gpr:rs,int:imm16	34000000	fc000000		op3=0..65535	
+ori	macro	macro	gpr,sym					
+ori	macro	macro	gpr,gpr,sym					
+ori	macro	macro	gpr,int					
+ori	macro	macro	gpr,gpr,int					
+pabsh	mmi	insn	gpr:rd+rt	70000168	ffe007ff			
+pabsh	mmi	insn	gpr:rd,gpr:rt	70000168	ffe007ff			
+pabsw	mmi	insn	gpr:rd+rt	70000068	ffe007ff			
+pabsw	mmi	insn	gpr:rd,gpr:rt	70000068	ffe007ff			
+paddb	mmi	insn	gpr:rd+rs,gpr:rt	70000208	fc0007ff			
+paddb	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000208	fc0007ff			
+paddh	mmi	insn	gpr:rd+rs,gpr:rt	70000108	fc0007ff			
+paddh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000108	fc0007ff			
+paddsb	mmi	insn	gpr:rd+rs,gpr:rt	70000608	fc0007ff			
+paddsb	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000608	fc0007ff			
+paddsh	mmi	insn	gpr:rd+rs,gpr:rt	70000508	fc0007ff			
+paddsh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000508	fc0007ff			
+paddsw	mmi	insn	gpr:rd+rs,gpr:rt	70000408	fc0007ff			
+paddsw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000408	fc0007ff			
+paddub	mmi	insn	gpr:rd+rs,gpr:rt	70000628	fc0007ff			
+paddub	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000628	fc0007ff			
+padduh	mmi	insn	gpr:rd+rs,gpr:rt	70000528	fc0007ff			
+padduh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000528	fc0007ff			
+padduw	mmi	insn	gpr:rd+rs,gpr:rt	70000428	fc0007ff			
+padduw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000428	fc0007ff			
+paddw	mmi	insn	gpr:rd+rs,gpr:rt	70000008	fc0007ff			
+paddw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000008	fc0007ff			
+padsbh	mmi	insn	gpr:rd+rs,gpr:rt	70000128	fc0007ff			
+padsbh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000128	fc0007ff			
+pand	mmi	insn	gpr:rd+rs,gpr:rt	70000489	fc0007ff			
+pand	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000489	fc0007ff			
+pceqb	mmi	insn	gpr:rd+rs,gpr:rt	700002a8	fc0007ff			
+pceqb	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700002a8	fc0007ff			
+pceqh	mmi	insn	gpr:rd+rs,gpr:rt	700001a8	fc0007ff			
+pceqh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700001a8	fc0007ff			
+pceqw	mmi	insn	gpr:rd+rs,gpr:rt	700000a8	fc0007ff			
+pceqw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700000a8	fc0007ff			
+pcgtb	mmi	insn	gpr:rd+rs,gpr:rt	70000288	fc0007ff			
+pcgtb	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000288	fc0007ff			
+pcgth	mmi	insn	gpr:rd+rs,gpr:rt	70000188	fc0007ff			
+pcgth	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000188	fc0007ff			
+pcgtw	mmi	insn	gpr:rd+rs,gpr:rt	70000088	fc0007ff			
+pcgtw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000088	fc0007ff			
+pcpyh	mmi	insn	gpr:rd+rt	700006e9	ffe007ff			
+pcpyh	mmi	insn	gpr:rd,gpr:rt	700006e9	ffe007ff			
+pcpyld	mmi	insn	gpr:rd+rs,gpr:rt	70000389	fc0007ff			
+pcpyld	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000389	fc0007ff			
+pcpyud	mmi	insn	gpr:rd+rs,gpr:rt	700003a9	fc0007ff			
+pcpyud	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700003a9	fc0007ff			
+pdivbw	mmi	insn	gpr:rs,gpr:rt	70000749	fc00ffff	div		
+pdivuw	mmi	insn	gpr:rs,gpr:rt	70000369	fc00ffff	div		
+pdivw	mmi	insn	gpr:rs,gpr:rt	70000349	fc00ffff	div		
+pexch	mmi	insn	gpr:rd+rt	700006a9	ffe007ff			
+pexch	mmi	insn	gpr:rd,gpr:rt	700006a9	ffe007ff			
+pexcw	mmi	insn	gpr:rd+rt	700007a9	ffe007ff			
+pexcw	mmi	insn	gpr:rd,gpr:rt	700007a9	ffe007ff			
+pexeh	mmi	insn	gpr:rd+rt	70000689	ffe007ff			
+pexeh	mmi	insn	gpr:rd,gpr:rt	70000689	ffe007ff			
+pexew	mmi	insn	gpr:rd+rt	70000789	ffe007ff			
+pexew	mmi	insn	gpr:rd,gpr:rt	70000789	ffe007ff			
+pext5	mmi	insn	gpr:rd+rt	70000788	ffe007ff			
+pext5	mmi	insn	gpr:rd,gpr:rt	70000788	ffe007ff			
+pextlb	mmi	insn	gpr:rd+rs,gpr:rt	70000688	fc0007ff			
+pextlb	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000688	fc0007ff			
+pextlh	mmi	insn	gpr:rd+rs,gpr:rt	70000588	fc0007ff			
+pextlh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000588	fc0007ff			
+pextlw	mmi	insn	gpr:rd+rs,gpr:rt	70000488	fc0007ff			
+pextlw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000488	fc0007ff			
+pextub	mmi	insn	gpr:rd+rs,gpr:rt	700006a8	fc0007ff			
+pextub	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700006a8	fc0007ff			
+pextuh	mmi	insn	gpr:rd+rs,gpr:rt	700005a8	fc0007ff			
+pextuh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700005a8	fc0007ff			
+pextuw	mmi	insn	gpr:rd+rs,gpr:rt	700004a8	fc0007ff			
+pextuw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700004a8	fc0007ff			
+phmadh	mmi	insn	gpr:rd+rs,gpr:rt	70000449	fc0007ff	mult		
+phmadh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000449	fc0007ff	mult		
+phmsbh	mmi	insn	gpr:rd+rs,gpr:rt	70000549	fc0007ff	mult		
+phmsbh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000549	fc0007ff	mult		
+pinteh	mmi	insn	gpr:rd+rs,gpr:rt	700002a9	fc0007ff			
+pinteh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700002a9	fc0007ff			
+pinth	mmi	insn	gpr:rd+rs,gpr:rt	70000289	fc0007ff			
+pinth	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000289	fc0007ff			
+plzcw	mmi	insn	gpr:rd+rs	70000004	fc1f07ff			
+plzcw	mmi	insn	gpr:rd,gpr:rs	70000004	fc1f07ff			
+pmaddh	mmi	insn	gpr:rd+rs,gpr:rt	70000409	fc0007ff	mult		
+pmaddh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000409	fc0007ff	mult		
+pmadduw	mmi	insn	gpr:rd+rs,gpr:rt	70000029	fc0007ff	mult		
+pmadduw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000029	fc0007ff	mult		
+pmaddw	mmi	insn	gpr:rd+rs,gpr:rt	70000009	fc0007ff	mult		
+pmaddw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000009	fc0007ff	mult		
+pmaxh	mmi	insn	gpr:rd+rs,gpr:rt	700001c8	fc0007ff			
+pmaxh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700001c8	fc0007ff			
+pmaxw	mmi	insn	gpr:rd+rs,gpr:rt	700000c8	fc0007ff			
+pmaxw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700000c8	fc0007ff			
+pmfhi	mmi	insn	gpr:rd	70000209	ffff07ff	mfhilo		
+pmfhl.lh	mmi	insn	gpr:rd	700000f0	ffff07ff	mfhilo		
+pmfhl.lw	mmi	insn	gpr:rd	70000030	ffff07ff	mfhilo		
+pmfhl.sh	mmi	insn	gpr:rd	70000130	ffff07ff	mfhilo		
+pmfhl.slw	mmi	insn	gpr:rd	700000b0	ffff07ff	mfhilo		
+pmfhl.uw	mmi	insn	gpr:rd	70000070	ffff07ff	mfhilo		
+pmflo	mmi	insn	gpr:rd	70000249	ffff07ff	mfhilo		
+pminh	mmi	insn	gpr:rd+rs,gpr:rt	700001e8	fc0007ff			
+pminh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700001e8	fc0007ff			
+pminw	mmi	insn	gpr:rd+rs,gpr:rt	700000e8	fc0007ff			
+pminw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700000e8	fc0007ff			
+pmsubh	mmi	insn	gpr:rd+rs,gpr:rt	70000509	fc0007ff	mult		
+pmsubh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000509	fc0007ff	mult		
+pmsubw	mmi	insn	gpr:rd+rs,gpr:rt	70000109	fc0007ff	mult		
+pmsubw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000109	fc0007ff	mult		
+pmthi	mmi	insn	gpr:rd+rs,gpr:rt	70000229	fc0007ff	mthilo		
+pmthi	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000229	fc0007ff	mthilo		
+pmthl.lw	mmi	insn	gpr:rs	70000031	fc1fffff	mthilo		
+pmtlo	mmi	insn	gpr:rs	70000269	fc1fffff	mthilo		
+pmulth	mmi	insn	gpr:rd+rs,gpr:rt	70000709	fc0007ff	mult		
+pmulth	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000709	fc0007ff	mult		
+pmultuw	mmi	insn	gpr:rd+rs,gpr:rt	70000329	fc0007ff	mult		
+pmultuw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000329	fc0007ff	mult		
+pmultw	mmi	insn	gpr:rd+rs,gpr:rt	70000309	fc0007ff	mult		
+pmultw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000309	fc0007ff	mult		
+pnor	mmi	insn	gpr:rd+rs,gpr:rt	700004e9	fc0007ff			
+pnor	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700004e9	fc0007ff			
+por	mmi	insn	gpr:rd+rs,gpr:rt	700004a9	fc0007ff			
+por	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700004a9	fc0007ff			
+ppac5	mmi	insn	gpr:rd+rt	700007c8	ffe007ff			
+ppac5	mmi	insn	gpr:rd,gpr:rt	700007c8	ffe007ff			
+ppacb	mmi	insn	gpr:rd+rs,gpr:rt	700006c8	fc0007ff			
+ppacb	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700006c8	fc0007ff			
+ppach	mmi	insn	gpr:rd+rs,gpr:rt	700005c8	fc0007ff			
+ppach	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700005c8	fc0007ff			
+ppacw	mmi	insn	gpr:rd+rs,gpr:rt	700004c8	fc0007ff			
+ppacw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700004c8	fc0007ff			
+pref	mips4	insn	int:op5,int:imm16(gpr:rs)	cc000000	fc000000		op1=0..31 op2=-65536..32767	
+pref	mips4	insn	int:op5,(gpr:rs)	cc000000	fc00ffff		op1=0..31	
+prevh	mmi	insn	gpr:rd+rt	700006c9	ffe007ff			
+prevh	mmi	insn	gpr:rd,gpr:rt	700006c9	ffe007ff			
+prot3w	mmi	insn	gpr:rd+rt	700007c9	ffe007ff			
+prot3w	mmi	insn	gpr:rd,gpr:rt	700007c9	ffe007ff			
+psllh	mmi	insn	gpr:rd+rt,int:sa	70000034	ffe0003f		op2=0..31	
+psllh	mmi	insn	gpr:rd,gpr:rt,int:sa	70000034	ffe0003f		op3=0..31	
+psllvw	mmi	insn	gpr:rd+rt,gpr:rs	70000089	fc0007ff			
+psllvw	mmi	insn	gpr:rd,gpr:rt,gpr:rs	70000089	fc0007ff			
+psllw	mmi	insn	gpr:rd+rt,int:sa	7000003c	ffe0003f		op2=0..31	
+psllw	mmi	insn	gpr:rd,gpr:rt,int:sa	7000003c	ffe0003f		op3=0..31	
+psrah	mmi	insn	gpr:rd+rt,int:sa	70000037	ffe0003f		op2=0..31	
+psrah	mmi	insn	gpr:rd,gpr:rt,int:sa	70000037	ffe0003f		op3=0..31	
+psravw	mmi	insn	gpr:rd+rs,gpr:rt	700000e9	fc0007ff			
+psravw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700000e9	fc0007ff			
+psraw	mmi	insn	gpr:rd+rt,int:sa	7000003f	ffe0003f		op2=0..31	
+psraw	mmi	insn	gpr:rd,gpr:rt,int:sa	7000003f	ffe0003f		op3=0..31	
+psrlh	mmi	insn	gpr:rd+rt,int:sa	70000036	ffe0003f		op2=0..31	
+psrlh	mmi	insn	gpr:rd,gpr:rt,int:sa	70000036	ffe0003f		op3=0..31	
+psrlvw	mmi	insn	gpr:rd+rt,gpr:rs	700000c9	fc0007ff			
+psrlvw	mmi	insn	gpr:rd,gpr:rt,gpr:rs	700000c9	fc0007ff			
+psrlw	mmi	insn	gpr:rd+rt,int:sa	7000003e	ffe0003f		op2=0..31	
+psrlw	mmi	insn	gpr:rd,gpr:rt,int:sa	7000003e	ffe0003f		op3=0..31	
+psubb	mmi	insn	gpr:rd+rs,gpr:rt	70000248	fc0007ff			
+psubb	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000248	fc0007ff			
+psubh	mmi	insn	gpr:rd+rs,gpr:rt	70000148	fc0007ff			
+psubh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000148	fc0007ff			
+psubsb	mmi	insn	gpr:rd+rs,gpr:rt	70000648	fc0007ff			
+psubsb	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000648	fc0007ff			
+psubsh	mmi	insn	gpr:rd+rs,gpr:rt	70000548	fc0007ff			
+psubsh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000548	fc0007ff			
+psubsw	mmi	insn	gpr:rd+rs,gpr:rt	70000448	fc0007ff			
+psubsw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000448	fc0007ff			
+psubub	mmi	insn	gpr:rd+rs,gpr:rt	70000668	fc0007ff			
+psubub	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000668	fc0007ff			
+psubuh	mmi	insn	gpr:rd+rs,gpr:rt	70000568	fc0007ff			
+psubuh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000568	fc0007ff			
+psubuw	mmi	insn	gpr:rd+rs,gpr:rt	70000468	fc0007ff			
+psubuw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000468	fc0007ff			
+psubw	mmi	insn	gpr:rd+rs,gpr:rt	70000048	fc0007ff			
+psubw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000048	fc0007ff			
+pxor	mmi	insn	gpr:rd+rs,gpr:rt	700004c9	fc0007ff			
+pxor	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700004c9	fc0007ff			
+qfsrv	mmi	insn	gpr:rd+rs,gpr:rt	700006e8	fc0007ff			
+qfsrv	mmi	insn	gpr:rd,gpr:rs,gpr:rt	700006e8	fc0007ff			
+qmfc2	vu0	insn	gpr:rt,gpr:rd	48200000	ffe007ff	cop2		
+qmfc2	vu0	insn	any:rt,vf:fs	48200000	ffe007ff	cop2		
+qmfc2	vu0	insn	any:rt,vi:is	48200000	ffe007ff	cop2		
+qmfc2.i	vu0	insn	gpr:rt,gpr:rd	48200001	ffe007ff	cop2		
+qmfc2.i	vu0	insn	any:rt,vf:fs	48200001	ffe007ff	cop2		
+qmfc2.i	vu0	insn	any:rt,vi:is	48200001	ffe007ff	cop2		
+qmfc2.ni	vu0	insn	gpr:rt,gpr:rd	48200000	ffe007ff	cop2		
+qmfc2.ni	vu0	insn	any:rt,vf:fs	48200000	ffe007ff	cop2		
+qmfc2.ni	vu0	insn	any:rt,vi:is	48200000	ffe007ff	cop2		
+qmtc2	vu0	insn	gpr:rt,gpr:rd	48a00000	ffe007ff	cop2		
+qmtc2	vu0	insn	any:rt,vf:fs	48a00000	ffe007ff	cop2		
+qmtc2	vu0	insn	any:rt,vi:is	48a00000	ffe007ff	cop2		
+qmtc2.i	vu0	insn	gpr:rt,gpr:rd	48a00001	ffe007ff	cop2		
+qmtc2.i	vu0	insn	any:rt,vf:fs	48a00001	ffe007ff	cop2		
+qmtc2.i	vu0	insn	any:rt,vi:is	48a00001	ffe007ff	cop2		
+qmtc2.ni	vu0	insn	gpr:rt,gpr:rd	48a00000	ffe007ff	cop2		
+qmtc2.ni	vu0	insn	any:rt,vf:fs	48a00000	ffe007ff	cop2		
+qmtc2.ni	vu0	insn	any:rt,vi:is	48a00000	ffe007ff	cop2		
+rem	macro	insn	$0,gpr:rs,gpr:rt	0000001a	fc00ffff			
+rem	macro	macro	gpr,gpr					
+rem	macro	macro	gpr,gpr,gpr					
+rem	macro	macro	gpr,int					
+rem	macro	macro	gpr,gpr,int					
+remu	macro	insn	$0,gpr:rs,gpr:rt	0000001b	fc00ffff			
+remu	macro	macro	gpr,gpr					
+remu	macro	macro	gpr,gpr,gpr					
+remu	macro	macro	gpr,int					
+remu	macro	macro	gpr,gpr,int					
+rol	macro	macro	gpr,gpr					
+rol	macro	macro	gpr,gpr,gpr					
+rol	macro	macro	gpr,int					
+rol	macro	macro	gpr,gpr,int					
+ror	macro	macro	gpr,gpr					
+ror	macro	macro	gpr,gpr,gpr					
+ror	macro	macro	gpr,int					
+ror	macro	macro	gpr,gpr,int					
+rsqrt.s	fpu	insn	fpr:fd+fs,fpr:ft	46000016	ffe0003f	cop1		
+rsqrt.s	fpu	insn	fpr:fd,fpr:fs,fpr:ft	46000016	ffe0003f	cop1		
+s.d	macro	insn	fpr:ft,int:imm16(gpr:rs)	f4000000	fc000000	store,cop1	op2=-32768..32767	
+s.d	macro	insn	fpr:ft,(gpr:rs)	f4000000	fc00ffff	store,cop1		
+s.d	macro	insn	fpr:ft,int:imm16	f4000000	ffe00000	store,cop1	op2=-32768..32767	
+s.d	macro	macro	fpr,int(gpr)					
+s.d	macro	macro	fpr,int					
+s.d	macro	macro	fpr,sym					
+s.s	macro	insn	fpr:ft,int:imm16(gpr:rs)	e4000000	fc000000	store,cop1	op2=-32768..32767	
+s.s	macro	insn	fpr:ft,(gpr:rs)	e4000000	fc00ffff	store,cop1		
+s.s	macro	insn	fpr:ft,int:imm16	e4000000	ffe00000	store,cop1	op2=-32768..32767	
+s.s	macro	macro	fpr,int(gpr)					
+s.s	macro	macro	fpr,int					
+s.s	macro	macro	fpr,sym					
+sb	mips1	insn	gpr:rt,int:imm16	a0000000	ffe00000	store	op2=-32768..32767	
+sb	mips1	insn	gpr:rt,int:imm16(gpr:rs)	a0000000	fc000000	store	op2=-32768..32767	
+sb	mips1	insn	gpr:rt,(gpr:rs)	a0000000	fc00ffff	store		
+sb	macro	macro	gpr,sym					
+sb	macro	macro	gpr,int					
+sb	macro	macro	gpr,int(gpr)					
+sd	mips3	insn	gpr:rt,int:imm16	fc000000	ffe00000	store	op2=-32768..32767	
+sd	mips3	insn	gpr:rt,int:imm16(gpr:rs)	fc000000	fc000000	store	op2=-32768..32767	
+sd	mips3	insn	gpr:rt,(gpr:rs)	fc000000	fc00ffff	store		
+sd	macro	macro	gpr,sym					
+sd	macro	macro	gpr,int					
+sd	macro	macro	gpr,int(gpr)					
+sdl	mips3	insn	gpr:rt,int:imm16	b0000000	ffe00000	store	op2=-32768..32767	
+sdl	mips3	insn	gpr:rt,int:imm16(gpr:rs)	b0000000	fc000000	store	op2=-32768..32767	
+sdl	mips3	insn	gpr:rt,(gpr:rs)	b0000000	fc00ffff	store		
+sdl	macro	macro	gpr,sym					
+sdl	macro	macro	gpr,int					
+sdl	macro	macro	gpr,int(gpr)					
+sdr	mips3	insn	gpr:rt,int:imm16	b4000000	ffe00000	store	op2=-32768..32767	
+sdr	mips3	insn	gpr:rt,int:imm16(gpr:rs)	b4000000	fc000000	store	op2=-32768..32767	
+sdr	mips3	insn	gpr:rt,(gpr:rs)	b4000000	fc00ffff	store		
+sdr	macro	macro	gpr,sym					
+sdr	macro	macro	gpr,int					
+sdr	macro	macro	gpr,int(gpr)					
+seq	macro	macro	gpr,gpr,gpr					
+seq	macro	macro	gpr,gpr,int					
+seq	macro	macro	gpr,gpr,sym					
+seqi	macro	macro	gpr,gpr,int					
+seqi	macro	macro	gpr,gpr,sym					
+sge	macro	macro	gpr,gpr,gpr					
+sge	macro	macro	gpr,gpr,int					
+sge	macro	macro	gpr,gpr,sym					
+sgei	macro	macro	gpr,gpr,int					
+sgei	macro	macro	gpr,gpr,sym					
+sgeiu	macro	macro	gpr,gpr,int					
+sgeiu	macro	macro	gpr,gpr,sym					
+sgeu	macro	macro	gpr,gpr,gpr					
+sgeu	macro	macro	gpr,gpr,int					
+sgeu	macro	macro	gpr,gpr,sym					
+sgt	macro	insn	gpr:rd,gpr:rt,gpr:rs	0000002a	fc0007ff			
+sgt	macro	macro	gpr,gpr,int					
+sgt	macro	macro	gpr,gpr,sym					
+sgti	macro	macro	gpr,gpr,int					
+sgti	macro	macro	gpr,gpr,sym					
+sgtiu	macro	macro	gpr,gpr,int					
+sgtiu	macro	macro	gpr,gpr,sym					
+sgtu	macro	insn	gpr:rd,gpr:rt,gpr:rs	0000002b	fc0007ff			
+sgtu	macro	macro	gpr,gpr,int					
+sgtu	macro	macro	gpr,gpr,sym					
+sh	mips1	insn	gpr:rt,int:imm16	a4000000	ffe00000	store	op2=-32768..32767	
+sh	mips1	insn	gpr:rt,int:imm16(gpr:rs)	a4000000	fc000000	store	op2=-32768..32767	
+sh	mips1	insn	gpr:rt,(gpr:rs)	a4000000	fc00ffff	store		
+sh	macro	macro	gpr,sym					
+sh	macro	macro	gpr,int					
+sh	macro	macro	gpr,int(gpr)					
+sle	macro	insn	gpr:rt,gpr:rs,int:imm16+1	28000000	fc000000		op3=-32769..32766	
+sle	macro	macro	gpr,gpr,gpr					
+sle	macro	macro	gpr,gpr,sym					
+sle	macro	macro	gpr,gpr,int					
+slei	macro	insn	gpr:rt,gpr:rs,int:imm16+1	28000000	fc000000		op3=-32769..32766	
+slei	macro	macro	gpr,gpr,sym					
+slei	macro	macro	gpr,gpr,int					
+sleiu	macro	insn	gpr:rt,gpr:rs,int:imm16+1	2c000000	fc000000		op3=-1..65534	
+sleiu	macro	macro	gpr,gpr,sym					
+sleiu	macro	macro	gpr,gpr,int					
+sleu	macro	insn	gpr:rt,gpr:rs,int:imm16+1	2c000000	fc000000		op3=-1..65534	
+sleu	macro	macro	gpr,gpr,gpr					
+sleu	macro	macro	gpr,gpr,sym					
+sleu	macro	macro	gpr,gpr,int					
+sll	mips1	insn	gpr:rd+rt,gpr:rs	00000004	fc0007ff			
+sll	mips1	insn	gpr:rd,gpr:rt,gpr:rs	00000004	fc0007ff			
+sll	mips1	insn	gpr:rd+rt,int:sa	00000000	ffe0003f		op2=0..31	
+sll	mips1	insn	gpr:rd,gpr:rt,int:sa	00000000	ffe0003f		op3=0..31	
+sllv	mips1	insn	gpr:rd+rt,gpr:rs	00000004	fc0007ff			
+sllv	mips1	insn	gpr:rd,gpr:rt,gpr:rs	00000004	fc0007ff			
+slt	mips1	insn	gpr:rd,gpr:rs,gpr:rt	0000002a	fc0007ff			
+slt	mips1	insn	gpr:rt,gpr:rs,int:imm16	28000000	fc000000		op3=-32768..32767	
+slt	macro	macro	gpr,gpr,sym					
+slt	macro	macro	gpr,gpr,int					
+slti	mips1	insn	gpr:rt,gpr:rs,int:imm16	28000000	fc000000		op3=-32768..32767	
+slti	macro	macro	gpr,gpr,sym					
+slti	macro	macro	gpr,gpr,int					
+sltiu	mips1	insn	gpr:rt,gpr:rs,int:imm16	2c000000	fc000000		op3=0..65535	
+sltiu	macro	macro	gpr,gpr,sym					
+sltiu	macro	macro	gpr,gpr,int					
+sltu	mips1	insn	gpr:rd,gpr:rs,gpr:rt	0000002b	fc0007ff			
+sltu	mips1	insn	gpr:rt,gpr:rs,int:imm16	2c000000	fc000000		op3=0..65535	
+sltu	macro	macro	gpr,gpr,sym					
+sltu	macro	macro	gpr,gpr,int					
+sne	macro	macro	gpr,gpr,gpr					
+sne	macro	macro	gpr,gpr,int					
+sne	macro	macro	gpr,gpr,sym					
+snei	macro	macro	gpr,gpr,int					
+snei	macro	macro	gpr,gpr,sym					
+sq	r5900	insn	gpr:rt,int:imm16	7c000000	ffe00000	store	op2=-32768..32767	
+sq	r5900	insn	gpr:rt,int:imm16(gpr:rs)	7c000000	fc000000	store	op2=-32768..32767	
+sq	r5900	insn	gpr:rt,(gpr:rs)	7c000000	fc00ffff	store		
+sq	macro	macro	gpr,sym					
+sq	macro	macro	gpr,int					
+sq	macro	macro	gpr,int(gpr)					
+sqc2	vu0	insn	gpr:rt,int:imm16	f8000000	ffe00000	store,cop2	op2=-32768..32767	
+sqc2	vu0	insn	gpr:rt,int:imm16(gpr:rs)	f8000000	fc000000	store,cop2	op2=-32768..32767	
+sqc2	vu0	insn	gpr:rt,(gpr:rs)	f8000000	fc00ffff	store,cop2		
+sqc2	vu0	insn	vf:ft,int:imm16(gpr:rs)	f8000000	fc000000	store,cop2	op2=-32768..32767	
+sqc2	vu0	insn	vf:ft,(gpr:rs)	f8000000	fc00ffff	store,cop2		
+sqc2	vu0	insn	vf:ft,int:imm16	f8000000	ffe00000	store,cop2	op2=-32768..32767	
+sqc2	macro	macro	gpr,sym					
+sqc2	macro	macro	vf,sym					
+sqc2	macro	macro	gpr,int					
+sqc2	macro	macro	gpr,int(gpr)					
+sqc2	macro	macro	vf,int(gpr)					
+sqc2	macro	macro	vf,int					
+sqrt.s	fpu	insn	fpr:fd,fpr:ft	46000004	ffe0f83f	cop1		
+sra	mips1	insn	gpr:rd+rt,gpr:rs	00000007	fc0007ff			
+sra	mips1	insn	gpr:rd,gpr:rt,gpr:rs	00000007	fc0007ff			
+sra	mips1	insn	gpr:rd+rt,int:sa	00000003	ffe0003f		op2=0..31	
+sra	mips1	insn	gpr:rd,gpr:rt,int:sa	00000003	ffe0003f		op3=0..31	
+srav	mips1	insn	gpr:rd+rt,gpr:rs	00000007	fc0007ff			
+srav	mips1	insn	gpr:rd,gpr:rt,gpr:rs	00000007	fc0007ff			
+srl	mips1	insn	gpr:rd+rt,gpr:rs	00000006	fc0007ff			
+srl	mips1	insn	gpr:rd,gpr:rt,gpr:rs	00000006	fc0007ff			
+srl	mips1	insn	gpr:rd+rt,int:sa	00000002	ffe0003f		op2=0..31	
+srl	mips1	insn	gpr:rd,gpr:rt,int:sa	00000002	ffe0003f		op3=0..31	
+srlv	mips1	insn	gpr:rd+rt,gpr:rs	00000006	fc0007ff			
+srlv	mips1	insn	gpr:rd,gpr:rt,gpr:rs	00000006	fc0007ff			
+sub	mips1	insn	gpr:rd+rs,gpr:rt	00000022	fc0007ff			
+sub	mips1	insn	gpr:rd,gpr:rs,gpr:rt	00000022	fc0007ff			
+sub	mips1	insn	gpr:rs+rt,int:imm16.neg	20000000	fc000000		op2=-32767..32768	
+sub	mips1	insn	gpr:rt,gpr:rs,int:imm16.neg	20000000	fc000000		op3=-32767..32768	
+sub	macro	macro	gpr,sym					
+sub	macro	macro	gpr,gpr,sym					
+sub	macro	macro	gpr,int					
+sub	macro	macro	gpr,gpr,int					
+sub.s	fpu	insn	fpr:fd+fs,fpr:ft	46000001	ffe0003f	cop1		
+sub.s	fpu	insn	fpr:fd,fpr:fs,fpr:ft	46000001	ffe0003f	cop1		
+suba.s	fpu	insn	fpr:fs,fpr:ft	46000019	ffe007ff	cop1		
+subi	macro	insn	gpr:rs+rt,int:imm16.neg	20000000	fc000000		op2=-32767..32768	
+subi	macro	insn	gpr:rt,gpr:rs,int:imm16.neg	20000000	fc000000		op3=-32767..32768	
+subi	macro	macro	gpr,sym					
+subi	macro	macro	gpr,gpr,sym					
+subi	macro	macro	gpr,int					
+subi	macro	macro	gpr,gpr,int					
+subiu	macro	insn	gpr:rs+rt,int:imm16.neg	24000000	fc000000		op2=-32767..32768	
+subiu	macro	insn	gpr:rt,gpr:rs,int:imm16.neg	24000000	fc000000		op3=-32767..32768	
+subiu	macro	macro	gpr,sym					
+subiu	macro	macro	gpr,gpr,sym					
+subiu	macro	macro	gpr,int					
+subiu	macro	macro	gpr,gpr,int					
+subu	mips1	insn	gpr:rd+rs,gpr:rt	00000023	fc0007ff			
+subu	mips1	insn	gpr:rd,gpr:rs,gpr:rt	00000023	fc0007ff			
+subu	mips1	insn	gpr:rs+rt,int:imm16.neg	24000000	fc000000		op2=-32767..32768	
+subu	mips1	insn	gpr:rt,gpr:rs,int:imm16.neg	24000000	fc000000		op3=-32767..32768	
+subu	macro	macro	gpr,sym					
+subu	macro	macro	gpr,gpr,sym					
+subu	macro	macro	gpr,int					
+subu	macro	macro	gpr,gpr,int					
+sw	mips1	insn	gpr:rt,int:imm16	ac000000	ffe00000	store	op2=-32768..32767	
+sw	mips1	insn	gpr:rt,int:imm16(gpr:rs)	ac000000	fc000000	store	op2=-32768..32767	
+sw	mips1	insn	gpr:rt,(gpr:rs)	ac000000	fc00ffff	store		
+sw	macro	macro	gpr,sym					
+sw	macro	macro	gpr,int					
+sw	macro	macro	gpr,int(gpr)					
+swc1	fpu	insn	fpr:ft,int:imm16(gpr:rs)	e4000000	fc000000	store,cop1	op2=-32768..32767	
+swc1	fpu	insn	fpr:ft,(gpr:rs)	e4000000	fc00ffff	store,cop1		
+swc1	fpu	insn	fpr:ft,int:imm16	e4000000	ffe00000	store,cop1	op2=-32768..32767	
+swc1	macro	macro	fpr,int(gpr)					
+swc1	macro	macro	fpr,int					
+swc1	macro	macro	fpr,sym					
+swl	mips1	insn	gpr:rt,int:imm16	a8000000	ffe00000	store	op2=-32768..32767	
+swl	mips1	insn	gpr:rt,int:imm16(gpr:rs)	a8000000	fc000000	store	op2=-32768..32767	
+swl	mips1	insn	gpr:rt,(gpr:rs)	a8000000	fc00ffff	store		
+swl	macro	macro	gpr,sym					
+swl	macro	macro	gpr,int					
+swl	macro	macro	gpr,int(gpr)					
+swr	mips1	insn	gpr:rt,int:imm16	b8000000	ffe00000	store	op2=-32768..32767	
+swr	mips1	insn	gpr:rt,int:imm16(gpr:rs)	b8000000	fc000000	store	op2=-32768..32767	
+swr	mips1	insn	gpr:rt,(gpr:rs)	b8000000	fc00ffff	store		
+swr	macro	macro	gpr,sym					
+swr	macro	macro	gpr,int					
+swr	macro	macro	gpr,int(gpr)					
+sync	mips2	insn		0000000f	ffffffff			
+sync.l	mips2	insn		0000000f	ffffffff			
+sync.p	mips2	insn		0000040f	ffffffff			
+syscall	mips1	insn	int:code20	0000000c	fc00003f		op1=0..1048575	
+syscall	mips1	insn		0000000c	ffffffff			
+teq	mips2	insn	gpr:rs,gpr:rt	00000034	fc00ffff			
+teq	mips2	insn	gpr:rs,int:imm16	040c0000	fc1f0000		op2=-32768..65535	
+teq	mips2	insn	gpr:rs,gpr:rt,int:code10	00000034	fc00003f		op3=0..1023	
+teq	macro	macro	gpr,int					
+teq	macro	macro	gpr,sym					
+teq	macro	macro	gpr,int,int				op3=0..1023	
+teq	macro	macro	gpr,sym,int				op3=0..1023	
+teqi	mips2	insn	gpr:rs,int:imm16	040c0000	fc1f0000		op2=-32768..65535	
+teqi	macro	macro	gpr,int					
+teqi	macro	macro	gpr,sym					
+teqi	macro	macro	gpr,int,int				op3=0..1023	
+teqi	macro	macro	gpr,sym,int				op3=0..1023	
+tge	mips2	insn	gpr:rs,gpr:rt	00000030	fc00ffff			
+tge	mips2	insn	gpr:rs,int:imm16	04080000	fc1f0000		op2=-32768..65535	
+tge	mips2	insn	gpr:rs,gpr:rt,int:code10	00000030	fc00003f		op3=0..1023	
+tge	macro	macro	gpr,int					
+tge	macro	macro	gpr,sym					
+tge	macro	macro	gpr,int,int				op3=0..1023	
+tge	macro	macro	gpr,sym,int				op3=0..1023	
+tgei	mips2	insn	gpr:rs,int:imm16	04080000	fc1f0000		op2=-32768..65535	
+tgei	macro	macro	gpr,int					
+tgei	macro	macro	gpr,sym					
+tgei	macro	macro	gpr,int,int				op3=0..1023	
+tgei	macro	macro	gpr,sym,int				op3=0..1023	
+tgeiu	mips2	insn	gpr:rs,int:imm16	04090000	fc1f0000		op2=-32768..65535	
+tgeiu	macro	macro	gpr,int					
+tgeiu	macro	macro	gpr,sym					
+tgeiu	macro	macro	gpr,int,int				op3=0..1023	
+tgeiu	macro	macro	gpr,sym,int				op3=0..1023	
+tgeu	mips2	insn	gpr:rs,gpr:rt	00000031	fc00ffff			
+tgeu	mips2	insn	gpr:rs,int:imm16	04090000	fc1f0000		op2=-32768..65535	
+tgeu	mips2	insn	gpr:rs,gpr:rt,int:code10	00000031	fc00003f		op3=0..1023	
+tgeu	macro	macro	gpr,int					
+tgeu	macro	macro	gpr,sym					
+tgeu	macro	macro	gpr,int,int				op3=0..1023	
+tgeu	macro	macro	gpr,sym,int				op3=0..1023	
+tgt	mips2	macro	gpr,gpr					
+tgt	mips2	macro	gpr,gpr,int					
+tgt	mips2	macro	gpr,int					
+tgt	mips2	macro	gpr,sym					
+tgt	mips2	macro	gpr,int,int				op3=0..1023	
+tgt	mips2	macro	gpr,sym,int				op3=0..1023	
+tgti	mips2	macro	gpr,int					
+tgti	mips2	macro	gpr,sym					
+tgti	mips2	macro	gpr,int,int				op3=0..1023	
+tgti	mips2	macro	gpr,sym,int				op3=0..1023	
+tgtiu	mips2	macro	gpr,int					
+tgtiu	mips2	macro	gpr,sym					
+tgtiu	mips2	macro	gpr,int,int				op3=0..1023	
+tgtiu	mips2	macro	gpr,sym,int				op3=0..1023	
+tgtu	mips2	macro	gpr,gpr					
+tgtu	mips2	macro	gpr,gpr,int					
+tgtu	mips2	macro	gpr,int					
+tgtu	mips2	macro	gpr,sym					
+tgtu	mips2	macro	gpr,int,int				op3=0..1023	
+tgtu	mips2	macro	gpr,sym,int				op3=0..1023	
+tlbp	cop0	insn		42000008	ffffffff	cop0		
+tlbr	cop0	insn		42000001	ffffffff	cop0		
+tlbwi	cop0	insn		42000002	ffffffff	cop0		
+tlbwr	cop0	insn		42000006	ffffffff	cop0		
+tle	mips2	macro	gpr,gpr					
+tle	mips2	macro	gpr,gpr,int					
+tle	mips2	macro	gpr,int					
+tle	mips2	macro	gpr,sym					
+tle	mips2	macro	gpr,int,int				op3=0..1023	
+tle	mips2	macro	gpr,sym,int				op3=0..1023	
+tlei	mips2	macro	gpr,int					
+tlei	mips2	macro	gpr,sym					
+tlei	mips2	macro	gpr,int,int				op3=0..1023	
+tlei	mips2	macro	gpr,sym,int				op3=0..1023	
+tleiu	mips2	macro	gpr,int					
+tleiu	mips2	macro	gpr,sym					
+tleiu	mips2	macro	gpr,int,int				op3=0..1023	
+tleiu	mips2	macro	gpr,sym,int				op3=0..1023	
+tleu	mips2	macro	gpr,gpr					
+tleu	mips2	macro	gpr,gpr,int					
+tleu	mips2	macro	gpr,int					
+tleu	mips2	macro	gpr,sym					
+tleu	mips2	macro	gpr,int,int				op3=0..1023	
+tleu	mips2	macro	gpr,sym,int				op3=0..1023	
+tlt	mips2	insn	gpr:rs,gpr:rt	00000032	fc00ffff			
+tlt	mips2	insn	gpr:rs,int:imm16	040a0000	fc1f0000		op2=-32768..65535	
+tlt	mips2	insn	gpr:rs,gpr:rt,int:code10	00000032	fc00003f		op3=0..1023	
+tlt	macro	macro	gpr,int					
+tlt	macro	macro	gpr,sym					
+tlt	macro	macro	gpr,int,int				op3=0..1023	
+tlt	macro	macro	gpr,sym,int				op3=0..1023	
+tlti	mips2	insn	gpr:rs,int:imm16	040a0000	fc1f0000		op2=-32768..65535	
+tlti	macro	macro	gpr,int					
+tlti	macro	macro	gpr,sym					
+tlti	macro	macro	gpr,int,int				op3=0..1023	
+tlti	macro	macro	gpr,sym,int				op3=0..1023	
+tltiu	mips2	insn	gpr:rs,int:imm16	040b0000	fc1f0000		op2=-32768..65535	
+tltiu	macro	macro	gpr,int					
+tltiu	macro	macro	gpr,sym					
+tltiu	macro	macro	gpr,int,int				op3=0..1023	
+tltiu	macro	macro	gpr,sym,int				op3=0..1023	
+tltu	mips2	insn	gpr:rs,gpr:rt	00000033	fc00ffff			
+tltu	mips2	insn	gpr:rs,int:imm16	040b0000	fc1f0000		op2=-32768..65535	
+tltu	mips2	insn	gpr:rs,gpr:rt,int:code10	00000033	fc00003f		op3=0..1023	
+tltu	macro	macro	gpr,int					
+tltu	macro	macro	gpr,sym					
+tltu	macro	macro	gpr,int,int				op3=0..1023	
+tltu	macro	macro	gpr,sym,int				op3=0..1023	
+tne	mips2	insn	gpr:rs,gpr:rt	00000036	fc00ffff			
+tne	mips2	insn	gpr:rs,int:imm16	040e0000	fc1f0000		op2=-32768..65535	
+tne	mips2	insn	gpr:rs,gpr:rt,int:code10	00000036	fc00003f		op3=0..1023	
+tne	macro	macro	gpr,int					
+tne	macro	macro	gpr,sym					
+tne	macro	macro	gpr,int,int				op3=0..1023	
+tne	macro	macro	gpr,sym,int				op3=0..1023	
+tnei	mips2	insn	gpr:rs,int:imm16	040e0000	fc1f0000		op2=-32768..65535	
+tnei	macro	macro	gpr,int					
+tnei	macro	macro	gpr,sym					
+tnei	macro	macro	gpr,int,int				op3=0..1023	
+tnei	macro	macro	gpr,sym,int				op3=0..1023	
+uld	mips3	macro	gpr,int					
+uld	mips3	macro	gpr,int(gpr)					
+uld	mips3	macro	gpr,(gpr)					
+uld	mips3	macro	gpr,sym					
+ulh	macro	macro	gpr,int					
+ulh	macro	macro	gpr,int(gpr)					
+ulh	macro	macro	gpr,(gpr)					
+ulh	macro	macro	gpr,sym					
+ulhu	macro	macro	gpr,int					
+ulhu	macro	macro	gpr,int(gpr)					
+ulhu	macro	macro	gpr,(gpr)					
+ulhu	macro	macro	gpr,sym					
+ulw	macro	macro	gpr,int					
+ulw	macro	macro	gpr,int(gpr)					
+ulw	macro	macro	gpr,(gpr)					
+ulw	macro	macro	gpr,sym					
+ulwu	mips3	macro	gpr,int					
+ulwu	mips3	macro	gpr,int(gpr)					
+ulwu	mips3	macro	gpr,(gpr)					
+ulwu	mips3	macro	gpr,sym					
+usd	mips3	macro	gpr,int					
+usd	mips3	macro	gpr,int(gpr)					
+usd	mips3	macro	gpr,(gpr)					
+usd	mips3	macro	gpr,sym					
+ush	macro	macro	gpr,int					
+ush	macro	macro	gpr,int(gpr)					
+ush	macro	macro	gpr,(gpr)					
+ush	macro	macro	gpr,sym					
+usw	macro	macro	gpr,int					
+usw	macro	macro	gpr,int(gpr)					
+usw	macro	macro	gpr,(gpr)					
+usw	macro	macro	gpr,sym					
+vabs.dest	vu0	insn	vf:ft,vf:fs	4a0001fd	fe0007ff	cop2		any
+vabs.dest	vu0	insn	vf:fs+ft	4a0001fd	fe0007ff	cop2		any
+vadd.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000028	fe00003f	cop2		any
+vadd.dest	vu0	insn	vf:fd+fs,vf:ft	4a000028	fe00003f	cop2		any
+vadd.dest	vu0	insn	vf:fd,vf:fs,I	4a000022	fe1f003f	cop2		any
+vadd.dest	vu0	insn	vf:fd+fs,I	4a000022	fe1f003f	cop2		any
+vadd.dest	vu0	insn	vf:fd,vf:fs,Q	4a000020	fe1f003f	cop2		any
+vadd.dest	vu0	insn	vf:fd+fs,Q	4a000020	fe1f003f	cop2		any
+vadd.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0002bc	fe0007ff	cop2		any
+vadd.dest	vu0	insn	ACC,vf:fs+ft	4a0002bc	fe0007ff	cop2		any
+vadd.dest	vu0	insn	ACC,vf:fs,I	4a00023e	fe1f07ff	cop2		any
+vadd.dest	vu0	insn	ACC,vf:fs,Q	4a00023c	fe1f07ff	cop2		any
+vadda.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0002bc	fe0007ff	cop2		any
+vadda.dest	vu0	insn	ACC,vf:fs+ft	4a0002bc	fe0007ff	cop2		any
+vadda.dest	vu0	insn	ACC,vf:fs,I	4a00023e	fe1f07ff	cop2		any
+vadda.dest	vu0	insn	ACC,vf:fs,Q	4a00023c	fe1f07ff	cop2		any
+vaddai.dest	vu0	insn	ACC,vf:fs,I	4a00023e	fe1f07ff	cop2		any
+vaddaq.dest	vu0	insn	ACC,vf:fs,Q	4a00023c	fe1f07ff	cop2		any
+vaddaw.dest	vu0	insn	ACC,vf:fs,vf:ft	4a00003f	fe0007ff	cop2		any
+vaddax.dest	vu0	insn	ACC,vf:fs,vf:ft	4a00003c	fe0007ff	cop2		any
+vadday.dest	vu0	insn	ACC,vf:fs,vf:ft	4a00003d	fe0007ff	cop2		any
+vaddaz.dest	vu0	insn	ACC,vf:fs,vf:ft	4a00003e	fe0007ff	cop2		any
+vaddi.dest	vu0	insn	vf:fd,vf:fs,I	4a000022	fe1f003f	cop2		any
+vaddi.dest	vu0	insn	vf:fd+fs,I	4a000022	fe1f003f	cop2		any
+vaddi.dest	vu0	insn	ACC,vf:fs,I	4a00023e	fe1f07ff	cop2		any
+vaddq.dest	vu0	insn	vf:fd,vf:fs,Q	4a000020	fe1f003f	cop2		any
+vaddq.dest	vu0	insn	vf:fd+fs,Q	4a000020	fe1f003f	cop2		any
+vaddq.dest	vu0	insn	ACC,vf:fs,Q	4a00023c	fe1f07ff	cop2		any
+vaddw.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000003	fe00003f	cop2		any
+vaddw.dest	vu0	insn	vf:fd+fs,vf:ft	4a000003	fe00003f	cop2		any
+vaddx.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000000	fe00003f	cop2		any
+vaddx.dest	vu0	insn	vf:fd+fs,vf:ft	4a000000	fe00003f	cop2		any
+vaddy.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000001	fe00003f	cop2		any
+vaddy.dest	vu0	insn	vf:fd+fs,vf:ft	4a000001	fe00003f	cop2		any
+vaddz.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000002	fe00003f	cop2		any
+vaddz.dest	vu0	insn	vf:fd+fs,vf:ft	4a000002	fe00003f	cop2		any
+vcallms	vu0	insn	int:imm15/8	4a000038	ffe0003f	cop2	op1=0..262143	
+vcallms	vu0	insn	$vi27	4a000038	ffffffff	cop2		
+vcallmsr	vu0	insn	$vi27	4a00d839	ffffffff	cop2		
+vcallmsr	vu0	insn		4a00d839	ffffffff	cop2		
+vclipw.dest	vu0	insn	vf:fs,vf:ft	4a0001ff	fe0007ff	cop2		xyz
+vdiv	vu0	insn	Q,vf.fsf:fs,vf.ftf:ft	4a0003bc	fe0007ff	cop2		
+vftoi0.dest	vu0	insn	vf:ft,vf:fs	4a00017c	fe0007ff	cop2		any
+vftoi0.dest	vu0	insn	vf:fs+ft	4a00017c	fe0007ff	cop2		any
+vftoi12.dest	vu0	insn	vf:ft,vf:fs	4a00017e	fe0007ff	cop2		any
+vftoi12.dest	vu0	insn	vf:fs+ft	4a00017e	fe0007ff	cop2		any
+vftoi15.dest	vu0	insn	vf:ft,vf:fs	4a00017f	fe0007ff	cop2		any
+vftoi15.dest	vu0	insn	vf:fs+ft	4a00017f	fe0007ff	cop2		any
+vftoi4.dest	vu0	insn	vf:ft,vf:fs	4a00017d	fe0007ff	cop2		any
+vftoi4.dest	vu0	insn	vf:fs+ft	4a00017d	fe0007ff	cop2		any
+viadd	vu0	insn	vi:id,vi:is,vi:it	4a000030	ffe0003f	cop2		
+viadd	vu0	insn	vi:id+is,vi:it	4a000030	ffe0003f	cop2		
+viadd	vu0	insn	vi:it,vi:is,int:imm5	4a000032	ffe0003f	cop2	op3=-16..15	
+viadd	vu0	insn	vi:is+it,int:imm5	4a000032	ffe0003f	cop2	op2=-16..15	
+viaddi	vu0	insn	vi:it,vi:is,int:imm5	4a000032	ffe0003f	cop2	op3=-16..15	
+viaddi	vu0	insn	vi:is+it,int:imm5	4a000032	ffe0003f	cop2	op2=-16..15	
+viand	vu0	insn	vi:id,vi:is,vi:it	4a000034	ffe0003f	cop2		
+viand	vu0	insn	vi:id+is,vi:it	4a000034	ffe0003f	cop2		
+vilwr.dest	vu0	insn	vi:it,(vi):is	4a0003fe	fe0007ff	cop2		one
+vior	vu0	insn	vi:id,vi:is,vi:it	4a000035	ffe0003f	cop2		
+vior	vu0	insn	vi:id+is,vi:it	4a000035	ffe0003f	cop2		
+visub	vu0	insn	vi:id,vi:is,vi:it	4a000031	ffe0003f	cop2		
+visub	vu0	insn	vi:id+is,vi:it	4a000031	ffe0003f	cop2		
+visub	vu0	insn	vi:it,vi:is,int:imm5.neg	4a000032	ffe0003f	cop2	op3=-15..16	
+visub	vu0	insn	vi:is+it,int:imm5.neg	4a000032	ffe0003f	cop2	op2=-15..16	
+visubi	vu0	insn	vi:it,vi:is,int:imm5.neg	4a000032	ffe0003f	cop2	op3=-15..16	
+visubi	vu0	insn	vi:is+it,int:imm5.neg	4a000032	ffe0003f	cop2	op2=-15..16	
+viswr.dest	vu0	insn	vi:it,(vi):is	4a0003ff	fe0007ff	cop2		one
+vitof0.dest	vu0	insn	vf:ft,vf:fs	4a00013c	fe0007ff	cop2		any
+vitof0.dest	vu0	insn	vf:fs+ft	4a00013c	fe0007ff	cop2		any
+vitof12.dest	vu0	insn	vf:ft,vf:fs	4a00013e	fe0007ff	cop2		any
+vitof12.dest	vu0	insn	vf:fs+ft	4a00013e	fe0007ff	cop2		any
+vitof15.dest	vu0	insn	vf:ft,vf:fs	4a00013f	fe0007ff	cop2		any
+vitof15.dest	vu0	insn	vf:fs+ft	4a00013f	fe0007ff	cop2		any
+vitof4.dest	vu0	insn	vf:ft,vf:fs	4a00013d	fe0007ff	cop2		any
+vitof4.dest	vu0	insn	vf:fs+ft	4a00013d	fe0007ff	cop2		any
+vlqd.dest	vu0	insn	vf:ft,(--vi):is	4a00037e	fe0007ff	cop2		any
+vlqi.dest	vu0	insn	vf:ft,(vi++):is	4a00037c	fe0007ff	cop2		any
+vmadd.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000029	fe00003f	cop2		any
+vmadd.dest	vu0	insn	vf:fd+fs,vf:ft	4a000029	fe00003f	cop2		any
+vmadd.dest	vu0	insn	vf:fd,vf:fs,I	4a000023	fe1f003f	cop2		any
+vmadd.dest	vu0	insn	vf:fd+fs,I	4a000023	fe1f003f	cop2		any
+vmadd.dest	vu0	insn	vf:fd,vf:fs,Q	4a000021	fe1f003f	cop2		any
+vmadd.dest	vu0	insn	vf:fd+fs,Q	4a000021	fe1f003f	cop2		any
+vmadd.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0002bd	fe0007ff	cop2		any
+vmadd.dest	vu0	insn	ACC,vf:fs+ft	4a0002bd	fe0007ff	cop2		any
+vmadd.dest	vu0	insn	ACC,vf:fs,I	4a00023f	fe1f07ff	cop2		any
+vmadd.dest	vu0	insn	ACC,vf:fs,Q	4a00023d	fe1f07ff	cop2		any
+vmadda.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0002bd	fe0007ff	cop2		any
+vmadda.dest	vu0	insn	ACC,vf:fs+ft	4a0002bd	fe0007ff	cop2		any
+vmadda.dest	vu0	insn	ACC,vf:fs,I	4a00023f	fe1f07ff	cop2		any
+vmadda.dest	vu0	insn	ACC,vf:fs,Q	4a00023d	fe1f07ff	cop2		any
+vmaddai.dest	vu0	insn	ACC,vf:fs,I	4a00023f	fe1f07ff	cop2		any
+vmaddaq.dest	vu0	insn	ACC,vf:fs,Q	4a00023d	fe1f07ff	cop2		any
+vmaddaw.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0000bf	fe0007ff	cop2		any
+vmaddax.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0000bc	fe0007ff	cop2		any
+vmadday.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0000bd	fe0007ff	cop2		any
+vmaddaz.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0000be	fe0007ff	cop2		any
+vmaddi.dest	vu0	insn	vf:fd,vf:fs,I	4a000023	fe1f003f	cop2		any
+vmaddi.dest	vu0	insn	vf:fd+fs,I	4a000023	fe1f003f	cop2		any
+vmaddi.dest	vu0	insn	ACC,vf:fs,I	4a00023f	fe1f07ff	cop2		any
+vmaddq.dest	vu0	insn	vf:fd,vf:fs,Q	4a000021	fe1f003f	cop2		any
+vmaddq.dest	vu0	insn	vf:fd+fs,Q	4a000021	fe1f003f	cop2		any
+vmaddq.dest	vu0	insn	ACC,vf:fs,Q	4a00023d	fe1f07ff	cop2		any
+vmaddw.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00000b	fe00003f	cop2		any
+vmaddw.dest	vu0	insn	vf:fd+fs,vf:ft	4a00000b	fe00003f	cop2		any
+vmaddx.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000008	fe00003f	cop2		any
+vmaddx.dest	vu0	insn	vf:fd+fs,vf:ft	4a000008	fe00003f	cop2		any
+vmaddy.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000009	fe00003f	cop2		any
+vmaddy.dest	vu0	insn	vf:fd+fs,vf:ft	4a000009	fe00003f	cop2		any
+vmaddz.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00000a	fe00003f	cop2		any
+vmaddz.dest	vu0	insn	vf:fd+fs,vf:ft	4a00000a	fe00003f	cop2		any
+vmax.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00002b	fe00003f	cop2		any
+vmax.dest	vu0	insn	vf:fd+fs,vf:ft	4a00002b	fe00003f	cop2		any
+vmax.dest	vu0	insn	vf:fd,vf:fs,I	4a00001d	fe1f003f	cop2		any
+vmax.dest	vu0	insn	vf:fd+fs,I	4a00001d	fe1f003f	cop2		any
+vmaxi.dest	vu0	insn	vf:fd,vf:fs,I	4a00001d	fe1f003f	cop2		any
+vmaxi.dest	vu0	insn	vf:fd+fs,I	4a00001d	fe1f003f	cop2		any
+vmaxw.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000013	fe00003f	cop2		any
+vmaxw.dest	vu0	insn	vf:fd+fs,vf:ft	4a000013	fe00003f	cop2		any
+vmaxx.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000010	fe00003f	cop2		any
+vmaxx.dest	vu0	insn	vf:fd+fs,vf:ft	4a000010	fe00003f	cop2		any
+vmaxy.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000011	fe00003f	cop2		any
+vmaxy.dest	vu0	insn	vf:fd+fs,vf:ft	4a000011	fe00003f	cop2		any
+vmaxz.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000012	fe00003f	cop2		any
+vmaxz.dest	vu0	insn	vf:fd+fs,vf:ft	4a000012	fe00003f	cop2		any
+vmfir.dest	vu0	insn	vf:ft,vi:is	4a0003fd	fe0007ff	cop2		any
+vmini.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00002f	fe00003f	cop2		any
+vmini.dest	vu0	insn	vf:fd+fs,vf:ft	4a00002f	fe00003f	cop2		any
+vmini.dest	vu0	insn	vf:fd,vf:fs,I	4a00001f	fe1f003f	cop2		any
+vmini.dest	vu0	insn	vf:fd+fs,I	4a00001f	fe1f003f	cop2		any
+vminii.dest	vu0	insn	vf:fd,vf:fs,I	4a00001f	fe1f003f	cop2		any
+vminii.dest	vu0	insn	vf:fd+fs,I	4a00001f	fe1f003f	cop2		any
+vminiw.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000017	fe00003f	cop2		any
+vminiw.dest	vu0	insn	vf:fd+fs,vf:ft	4a000017	fe00003f	cop2		any
+vminix.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000014	fe00003f	cop2		any
+vminix.dest	vu0	insn	vf:fd+fs,vf:ft	4a000014	fe00003f	cop2		any
+vminiy.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000015	fe00003f	cop2		any
+vminiy.dest	vu0	insn	vf:fd+fs,vf:ft	4a000015	fe00003f	cop2		any
+vminiz.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000016	fe00003f	cop2		any
+vminiz.dest	vu0	insn	vf:fd+fs,vf:ft	4a000016	fe00003f	cop2		any
+vmove.dest	vu0	insn	vf:ft,vf:fs	4a00033c	fe0007ff	cop2		any
+vmove.dest	vu0	insn	vf:fs+ft	4a00033c	fe0007ff	cop2		any
+vmr32.dest	vu0	insn	vf:ft,vf:fs	4a00033d	fe0007ff	cop2		any
+vmr32.dest	vu0	insn	vf:fs+ft	4a00033d	fe0007ff	cop2		any
+vmsub.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00002d	fe00003f	cop2		any
+vmsub.dest	vu0	insn	vf:fd+fs,vf:ft	4a00002d	fe00003f	cop2		any
+vmsub.dest	vu0	insn	vf:fd,vf:fs,I	4a000027	fe1f003f	cop2		any
+vmsub.dest	vu0	insn	vf:fd+fs,I	4a000027	fe1f003f	cop2		any
+vmsub.dest	vu0	insn	vf:fd,vf:fs,Q	4a000025	fe1f003f	cop2		any
+vmsub.dest	vu0	insn	vf:fd+fs,Q	4a000025	fe1f003f	cop2		any
+vmsub.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0002fd	fe0007ff	cop2		any
+vmsub.dest	vu0	insn	ACC,vf:fs+ft	4a0002fd	fe0007ff	cop2		any
+vmsub.dest	vu0	insn	ACC,vf:fs,I	4a00027f	fe1f07ff	cop2		any
+vmsub.dest	vu0	insn	ACC,vf:fs,Q	4a00027d	fe1f07ff	cop2		any
+vmsuba.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0002fd	fe0007ff	cop2		any
+vmsuba.dest	vu0	insn	ACC,vf:fs+ft	4a0002fd	fe0007ff	cop2		any
+vmsuba.dest	vu0	insn	ACC,vf:fs,I	4a00027f	fe1f07ff	cop2		any
+vmsuba.dest	vu0	insn	ACC,vf:fs,Q	4a00027d	fe1f07ff	cop2		any
+vmsubai.dest	vu0	insn	ACC,vf:fs,I	4a00027f	fe1f07ff	cop2		any
+vmsubaq.dest	vu0	insn	ACC,vf:fs,Q	4a00027d	fe1f07ff	cop2		any
+vmsubaw.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0000ff	fe0007ff	cop2		any
+vmsubax.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0000fc	fe0007ff	cop2		any
+vmsubay.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0000fd	fe0007ff	cop2		any
+vmsubaz.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0000fe	fe0007ff	cop2		any
+vmsubi.dest	vu0	insn	vf:fd,vf:fs,I	4a000027	fe1f003f	cop2		any
+vmsubi.dest	vu0	insn	vf:fd+fs,I	4a000027	fe1f003f	cop2		any
+vmsubi.dest	vu0	insn	ACC,vf:fs,I	4a00027f	fe1f07ff	cop2		any
+vmsubq.dest	vu0	insn	vf:fd,vf:fs,Q	4a000025	fe1f003f	cop2		any
+vmsubq.dest	vu0	insn	vf:fd+fs,Q	4a000025	fe1f003f	cop2		any
+vmsubq.dest	vu0	insn	ACC,vf:fs,Q	4a00027d	fe1f07ff	cop2		any
+vmsubw.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00000f	fe00003f	cop2		any
+vmsubw.dest	vu0	insn	vf:fd+fs,vf:ft	4a00000f	fe00003f	cop2		any
+vmsubx.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00000c	fe00003f	cop2		any
+vmsubx.dest	vu0	insn	vf:fd+fs,vf:ft	4a00000c	fe00003f	cop2		any
+vmsuby.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00000d	fe00003f	cop2		any
+vmsuby.dest	vu0	insn	vf:fd+fs,vf:ft	4a00000d	fe00003f	cop2		any
+vmsubz.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00000e	fe00003f	cop2		any
+vmsubz.dest	vu0	insn	vf:fd+fs,vf:ft	4a00000e	fe00003f	cop2		any
+vmtir	vu0	insn	vi:it,vf.fsf:fs	4a0003fc	ff8007ff	cop2		
+vmul.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00002a	fe00003f	cop2		any
+vmul.dest	vu0	insn	vf:fd+fs,vf:ft	4a00002a	fe00003f	cop2		any
+vmul.dest	vu0	insn	vf:fd,vf:fs,I	4a00001e	fe1f003f	cop2		any
+vmul.dest	vu0	insn	vf:fd+fs,I	4a00001e	fe1f003f	cop2		any
+vmul.dest	vu0	insn	vf:fd,vf:fs,Q	4a00001c	fe1f003f	cop2		any
+vmul.dest	vu0	insn	vf:fd+fs,Q	4a00001c	fe1f003f	cop2		any
+vmul.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0002be	fe0007ff	cop2		any
+vmul.dest	vu0	insn	ACC,vf:fs+ft	4a0002be	fe0007ff	cop2		any
+vmul.dest	vu0	insn	ACC,vf:fs,I	4a0001fe	fe1f07ff	cop2		any
+vmul.dest	vu0	insn	ACC,vf:fs,Q	4a0001fc	fe1f07ff	cop2		any
+vmula.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0002be	fe0007ff	cop2		any
+vmula.dest	vu0	insn	ACC,vf:fs+ft	4a0002be	fe0007ff	cop2		any
+vmula.dest	vu0	insn	ACC,vf:fs,I	4a0001fe	fe1f07ff	cop2		any
+vmula.dest	vu0	insn	ACC,vf:fs,Q	4a0001fc	fe1f07ff	cop2		any
+vmulai.dest	vu0	insn	ACC,vf:fs,I	4a0001fe	fe1f07ff	cop2		any
+vmulaq.dest	vu0	insn	ACC,vf:fs,Q	4a0001fc	fe1f07ff	cop2		any
+vmulaw.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0001bf	fe0007ff	cop2		any
+vmulax.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0001bc	fe0007ff	cop2		any
+vmulay.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0001bd	fe0007ff	cop2		any
+vmulaz.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0001be	fe0007ff	cop2		any
+vmuli.dest	vu0	insn	vf:fd,vf:fs,I	4a00001e	fe1f003f	cop2		any
+vmuli.dest	vu0	insn	vf:fd+fs,I	4a00001e	fe1f003f	cop2		any
+vmuli.dest	vu0	insn	ACC,vf:fs,I	4a0001fe	fe1f07ff	cop2		any
+vmulq.dest	vu0	insn	vf:fd,vf:fs,Q	4a00001c	fe1f003f	cop2		any
+vmulq.dest	vu0	insn	vf:fd+fs,Q	4a00001c	fe1f003f	cop2		any
+vmulq.dest	vu0	insn	ACC,vf:fs,Q	4a0001fc	fe1f07ff	cop2		any
+vmulw.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00001b	fe00003f	cop2		any
+vmulw.dest	vu0	insn	vf:fd+fs,vf:ft	4a00001b	fe00003f	cop2		any
+vmulx.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000018	fe00003f	cop2		any
+vmulx.dest	vu0	insn	vf:fd+fs,vf:ft	4a000018	fe00003f	cop2		any
+vmuly.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000019	fe00003f	cop2		any
+vmuly.dest	vu0	insn	vf:fd+fs,vf:ft	4a000019	fe00003f	cop2		any
+vmulz.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00001a	fe00003f	cop2		any
+vmulz.dest	vu0	insn	vf:fd+fs,vf:ft	4a00001a	fe00003f	cop2		any
+vnop	vu0	insn		4a0002ff	ffffffff	cop2		
+vopmsub.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00002e	fe00003f	cop2		xyz
+vopmula.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0002fe	fe0007ff	cop2		xyz
+vrget.dest	vu0	insn	vf:ft,R	4a00043d	fe00ffff	cop2		any
+vrinit	vu0	insn	R,vf.fsf:fs	4a00043e	ff9f07ff	cop2		
+vrnext.dest	vu0	insn	vf:ft,R	4a00043c	fe00ffff	cop2		any
+vrsqrt	vu0	insn	Q,vf.fsf:fs,vf.ftf:ft	4a0003be	fe0007ff	cop2		
+vrxor	vu0	insn	R,vf.fsf:fs	4a00043f	ff9f07ff	cop2		
+vsqd.dest	vu0	insn	vf:fs,(--vi):it	4a00037f	fe0007ff	cop2		any
+vsqi.dest	vu0	insn	vf:fs,(vi++):it	4a00037d	fe0007ff	cop2		any
+vsqrt	vu0	insn	Q,vf.ftf:ft	4a0003bd	fe60ffff	cop2		
+vsub.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a00002c	fe00003f	cop2		any
+vsub.dest	vu0	insn	vf:fd+fs,vf:ft	4a00002c	fe00003f	cop2		any
+vsub.dest	vu0	insn	vf:fd,vf:fs,I	4a000026	fe1f003f	cop2		any
+vsub.dest	vu0	insn	vf:fd+fs,I	4a000026	fe1f003f	cop2		any
+vsub.dest	vu0	insn	vf:fd,vf:fs,Q	4a000024	fe1f003f	cop2		any
+vsub.dest	vu0	insn	vf:fd+fs,Q	4a000024	fe1f003f	cop2		any
+vsub.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0002fc	fe0007ff	cop2		any
+vsub.dest	vu0	insn	ACC,vf:fs+ft	4a0002fc	fe0007ff	cop2		any
+vsub.dest	vu0	insn	ACC,vf:fs,I	4a00027e	fe1f07ff	cop2		any
+vsub.dest	vu0	insn	ACC,vf:fs,Q	4a00027c	fe1f07ff	cop2		any
+vsuba.dest	vu0	insn	ACC,vf:fs,vf:ft	4a0002fc	fe0007ff	cop2		any
+vsuba.dest	vu0	insn	ACC,vf:fs+ft	4a0002fc	fe0007ff	cop2		any
+vsuba.dest	vu0	insn	ACC,vf:fs,I	4a00027e	fe1f07ff	cop2		any
+vsuba.dest	vu0	insn	ACC,vf:fs,Q	4a00027c	fe1f07ff	cop2		any
+vsubai.dest	vu0	insn	ACC,vf:fs,I	4a00027e	fe1f07ff	cop2		any
+vsubaq.dest	vu0	insn	ACC,vf:fs,Q	4a00027c	fe1f07ff	cop2		any
+vsubaw.dest	vu0	insn	ACC,vf:fs,vf:ft	4a00007f	fe0007ff	cop2		any
+vsubax.dest	vu0	insn	ACC,vf:fs,vf:ft	4a00007c	fe0007ff	cop2		any
+vsubay.dest	vu0	insn	ACC,vf:fs,vf:ft	4a00007d	fe0007ff	cop2		any
+vsubaz.dest	vu0	insn	ACC,vf:fs,vf:ft	4a00007e	fe0007ff	cop2		any
+vsubi.dest	vu0	insn	vf:fd,vf:fs,I	4a000026	fe1f003f	cop2		any
+vsubi.dest	vu0	insn	vf:fd+fs,I	4a000026	fe1f003f	cop2		any
+vsubi.dest	vu0	insn	ACC,vf:fs,I	4a00027e	fe1f07ff	cop2		any
+vsubq.dest	vu0	insn	vf:fd,vf:fs,Q	4a000024	fe1f003f	cop2		any
+vsubq.dest	vu0	insn	vf:fd+fs,Q	4a000024	fe1f003f	cop2		any
+vsubq.dest	vu0	insn	ACC,vf:fs,Q	4a00027c	fe1f07ff	cop2		any
+vsubw.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000007	fe00003f	cop2		any
+vsubw.dest	vu0	insn	vf:fd+fs,vf:ft	4a000007	fe00003f	cop2		any
+vsubx.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000004	fe00003f	cop2		any
+vsubx.dest	vu0	insn	vf:fd+fs,vf:ft	4a000004	fe00003f	cop2		any
+vsuby.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000005	fe00003f	cop2		any
+vsuby.dest	vu0	insn	vf:fd+fs,vf:ft	4a000005	fe00003f	cop2		any
+vsubz.dest	vu0	insn	vf:fd,vf:fs,vf:ft	4a000006	fe00003f	cop2		any
+vsubz.dest	vu0	insn	vf:fd+fs,vf:ft	4a000006	fe00003f	cop2		any
+vwaitq	vu0	insn		4a0003bf	ffffffff	cop2		
+xor	mips1	insn	gpr:rd+rs,gpr:rt	00000026	fc0007ff			
+xor	mips1	insn	gpr:rd,gpr:rs,gpr:rt	00000026	fc0007ff			
+xor	mips1	insn	gpr:rs+rt,int:imm16	38000000	fc000000		op2=0..65535	
+xor	mips1	insn	gpr:rt,gpr:rs,int:imm16	38000000	fc000000		op3=0..65535	
+xor	macro	macro	gpr,sym					
+xor	macro	macro	gpr,gpr,sym					
+xor	macro	macro	gpr,int					
+xor	macro	macro	gpr,gpr,int					
+xori	mips1	insn	gpr:rs+rt,int:imm16	38000000	fc000000		op2=0..65535	
+xori	mips1	insn	gpr:rt,gpr:rs,int:imm16	38000000	fc000000		op3=0..65535	
+xori	macro	macro	gpr,sym					
+xori	macro	macro	gpr,gpr,sym					
+xori	macro	macro	gpr,int					
+xori	macro	macro	gpr,gpr,int					
