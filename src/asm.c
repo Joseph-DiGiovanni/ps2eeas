@@ -1,0 +1,1157 @@
+/* The assembly of statements: labels, equates, directives and
+   instructions.
+
+   Copyright (c) 2026 Joseph DiGiovanni
+   SPDX-License-Identifier: MIT */
+
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "asm.h"
+#include "dir.h"
+#include "expr.h"
+#include "input.h"
+#include "insn.h"
+#include "mdebug.h"
+#include "sect.h"
+#include "sym.h"
+#include "util.h"
+
+struct options opt = {8, 0, 0};
+struct asm_state st;
+
+/* The last label defined, which an alignment of its section still at
+   its place moves, whatever sections were switched to in between. */
+static struct symbol *last_label;
+
+static struct fixup *fixups;
+static int nfixups, capfixups;
+
+struct srcpos asm_pos(void)
+{
+    return msg_pos();
+}
+
+int asm_define_label(struct symbol *sym)
+{
+    struct section *s = sect_cur();
+    if (sym->kind != SYM_UNDEF) {
+        msg_error("Label %s multiply defined", sym->name);
+        return 0;
+    }
+    dir_check_assumed(sym, s->name);
+    sym->kind = SYM_LABEL;
+    sym->sect = s;
+    sym->value = sect_offset(s);
+    last_label = sym;
+    return 1;
+}
+
+void asm_align(struct section *s, unsigned power, int fill)
+{
+    uint32_t before = sect_offset(s);
+    sect_align(s, power, fill);
+    if (last_label && last_label->sect == s && last_label->value == before)
+        last_label->value = sect_offset(s);
+    mdebug_align(before, sect_offset(s));
+}
+
+/* Records of the second pass, in the order they were made. */
+static struct fixup *new_record(enum fixkind kind, struct section *s, uint32_t offset)
+{
+    struct fixup *f;
+    if (nfixups == capfixups) {
+        capfixups = capfixups ? capfixups * 2 : 64;
+        fixups = xrealloc(fixups, capfixups * sizeof *fixups);
+    }
+    f = &fixups[nfixups++];
+    memset(f, 0, sizeof *f);
+    f->kind = kind;
+    f->sect = s;
+    f->offset = offset;
+    f->at = s->data.len;
+    f->hole = -1;
+    f->pos = asm_pos();
+    return f;
+}
+
+void asm_late_error(const char *text)
+{
+    struct section *s = sect_cur();
+    new_record(FIX_ERROR, s, sect_offset(s))->late_error = text;
+}
+
+int asm_fixup_mark(void)
+{
+    return nfixups;
+}
+
+void asm_fixup_release(int mark)
+{
+    if (nfixups > mark)
+        nfixups = mark;
+}
+
+void asm_add_fixup(struct section *s, uint32_t offset, int size, int rtype,
+                   const struct value *v)
+{
+    struct fixup *f = new_record(FIX_FIELD, s, offset);
+    f->size = size;
+    f->rtype = rtype;
+    f->v = *v;
+}
+
+/* The integer a field of SIZE bytes holds for the number V.  A double
+   is truncated: for up to 8 bytes as a 64-bit integer, which comes out
+   as its most negative value when the double is beyond it.  For 16
+   bytes a negative double gives its magnitude negated a 32-bit word at
+   a time, in the narrowest of 32, 64 or 128 bits that holds the
+   magnitude. */
+static i128 field_int(const struct value *v, int size)
+{
+    double d = v->f;
+    i128 m, n;
+    if (v->type != T_FLOAT)
+        return v->i;
+    if (size < 16 || d >= 0) {
+        if (size < 16 && !(d > -9223372036854775808.0 - 1.0 && d < 9223372036854775808.0))
+            return i128_from_u64((uint64_t)1 << 63);
+        return size < 16 ? i128_from_i64((int64_t)d) : i128_from_double(d);
+    }
+    m = i128_from_double(-d);
+    n = i128_neg_words(m);
+    return i128_fits_u(m, 32) ? i128_zext(n, 32) : i128_fits_u(m, 64) ? i128_zext(n, 64) : n;
+}
+
+int asm_value_fits(const struct value *v, int size)
+{
+    i128 n = value_int(v);
+    unsigned bits = (unsigned)size * 8;
+    if (v->kind != V_CONST)
+        return 1;
+    if (size == 16)
+        return v->type != T_FLOAT ||
+               (v->f >= -170141183460469231731687303715884105728.0 &&
+                v->f < 340282366920938463463374607431768211456.0);
+    if (v->type == T_FLOAT) {
+        /* It is truncated, but must not lie below the least signed
+           value even by a fraction. */
+        double lim = size == 8 ? 18446744073709551616.0 : (double)((uint64_t)1 << bits);
+        return v->f >= -lim / 2 && v->f < lim;
+    }
+    return asm_fits(v->type == T_I128, n, bits, 0) || asm_fits(v->type == T_I128, n, bits, 1);
+}
+
+int asm_fits(int wide, i128 n, unsigned bits, int is_unsigned)
+{
+    if (wide && i128_is_neg(n))
+        return !is_unsigned && !i128_fits_s(n, bits);
+    return is_unsigned ? i128_fits_u(n, bits) : i128_fits_s(n, bits);
+}
+
+static void put_bytes(unsigned char *p, int size, uint64_t v)
+{
+    int i;
+    for (i = 0; i < size; i++)
+        p[i] = (unsigned char)(v >> (8 * i));
+}
+
+/* A 128-bit field (.octa): the low then the high 64 bits. */
+static void put_i128(unsigned char *p, i128 n)
+{
+    put_bytes(p, 8, n.lo);
+    put_bytes(p + 8, 8, n.hi);
+}
+
+/* The relocation of a data field of SIZE bytes; none fits a byte or
+   128 bits. */
+static int data_rtype(int size)
+{
+    return size == 2 ? R_MIPS_16 : size == 4 ? R_MIPS_32 : size == 8 ? R_MIPS_64 : R_MIPS_NONE;
+}
+
+void asm_emit_value(struct section *s, int size, const struct value *v)
+{
+    unsigned char b[16];
+    i128 n = i128_from_u64(0);
+    uint32_t off = sect_offset(s);
+    if (v->kind == V_CONST)
+        n = field_int(v, size);
+    else
+        asm_add_fixup(s, off, size, data_rtype(size), v);
+    if (size == 16)
+        put_i128(b, n);
+    else
+        put_bytes(b, size, n.lo);
+    sect_emit(s, b, (uint32_t)size);
+}
+
+/* The bytes of a floating point number. */
+static void put_float(unsigned char *p, int size, const struct value *v)
+{
+    if (size == 4) {
+        float f = value_to_float(v);
+        uint32_t w;
+        memcpy(&w, &f, 4);
+        put_bytes(p, 4, w);
+    } else {
+        /* A double too small to be normal is zero. */
+        double d = value_to_double(v);
+        uint64_t w;
+        if (d > -2.2250738585072014e-308 && d < 2.2250738585072014e-308)
+            d = copysign(0, d);
+        memcpy(&w, &d, 8);
+        put_bytes(p, 8, w);
+    }
+}
+
+void asm_emit_float(struct section *s, int size, const struct value *v)
+{
+    unsigned char b[8] = {0};
+    if (v->kind == V_CONST)
+        put_float(b, size, v);
+    else
+        asm_add_fixup(s, sect_offset(s), size, FIELD_FLOAT, v);
+    sect_emit(s, b, (uint32_t)size);
+}
+
+/* The most bytes a constant fill puts in the contents; a larger one is
+   a hole. */
+#define FILL_KEPT 256
+
+int asm_fill_fits(int32_t count, int size, const struct value *v)
+{
+    return (int64_t)count * size > FILL_KEPT || asm_value_fits(v, size);
+}
+
+/* The pattern of a fill value of SIZE bytes. */
+static void fill_pattern(struct hole *h, int size, const struct value *v)
+{
+    i128 n = field_int(v, size);
+    h->unit = size;
+    if (size == 16)
+        put_i128(h->pat, n);
+    else
+        put_bytes(h->pat, size, n.lo);
+}
+
+void asm_fill(struct section *s, uint32_t count, int size, const struct value *v)
+{
+    struct fixup *f;
+    uint64_t total = (uint64_t)count * (uint64_t)size;
+    if (v->kind == V_CONST && total <= FILL_KEPT) {
+        unsigned char b[16];
+        uint32_t k;
+        i128 n = field_int(v, size);
+        if (size == 16)
+            put_i128(b, n);
+        else
+            put_bytes(b, size, n.lo);
+        for (k = 0; k < count; k++)
+            sect_emit(s, b, (uint32_t)size);
+        return;
+    }
+    f = new_record(FIX_FILL, s, sect_offset(s));
+    f->size = size;
+    f->count = count;
+    f->v = *v;
+    f->hole = sect_add_hole(s, (uint32_t)total);
+}
+
+uint32_t asm_reserve(struct section *s, unsigned power, uint32_t size)
+{
+    struct fixup *f = new_record(FIX_SPACE, s, sect_offset(s));
+    uint32_t a = (uint32_t)1 << power, pad = (0 - sect_offset(s)) & (a - 1);
+    /* Reserved space names its section even if it is 0 bytes. */
+    s->keep_empty = 1;
+    f->hole = sect_add_hole(s, pad + size);
+    if (s->align < a)
+        s->align = a;
+    return f->offset + pad;
+}
+
+static uint64_t get_bytes(const unsigned char *p, int size)
+{
+    uint64_t v = 0;
+    int k;
+    for (k = size - 1; k >= 0; k--)
+        v = v << 8 | p[k];
+    return v;
+}
+
+void asm_whole_number(struct value *v)
+{
+    if (!v->reloc)
+        return;
+    if (v->tree && !v->tree_reloc) {
+        /* The half the kept expression takes at its top. */
+        enum reloc_op half;
+        v->tree = expr_top_half(v->tree, &half);
+        v->half = half;
+    } else {
+        v->half = v->tree ? v->tree_reloc : v->reloc;
+    }
+    v->reloc = v->tree_reloc = RELOC_NONE;
+    /* What an expansion adds to the value comes after the half. */
+    if (!v->tree)
+        v->tree_addend = v->i;
+}
+
+/* Does the 16-bit field of the instruction at P take an unsigned number, as
+   that of sltiu, andi, ori and xori does, not a signed one? */
+static int takes_unsigned(const unsigned char *p)
+{
+    uint32_t op = get_le32(p) >> 26;
+    return op == 0x0b || op == 0x0c || op == 0x0d || op == 0x0e;
+}
+
+/* Add N to the field a relocation of type RTYPE patches at P.  The
+   field of a GPREL16 relocation must hold N: otherwise it is an error
+   of the second pass, which quotes nothing. */
+static void add_in_place(unsigned char *p, int size, int rtype, uint64_t n)
+{
+    uint32_t w;
+    if (rtype == R_MIPS_GPREL16 && size == 4 && !i128_fits_s(i128_from_i64((int64_t)n), 16)) {
+        msg_error_alone("Value out of range");
+        return;
+    }
+    switch (rtype) {
+    case R_DVP_U15_S3:
+        /* The addend of the address in bytes is kept as it is. */
+        w = get_le32(p);
+        put_le32(p, (w & ~(0x7fffu << 6)) | (uint32_t)(n & 0x7fff) << 6);
+        break;
+    case R_MIPS_26:
+        w = get_le32(p);
+        put_le32(p, (w & 0xfc000000) | ((w + (uint32_t)(n >> 2)) & 0x03ffffff));
+        break;
+    case R_MIPS_HI16:
+        /* The high half, adjusted for the sign of the low half. */
+        w = get_le32(p);
+        put_le32(p, (w & 0xffff0000) | ((((uint32_t)n + 0x8000) >> 16) & 0xffff));
+        break;
+    case R_MIPS_PC16:
+    case R_MIPS_LO16:
+    case R_MIPS_GPREL16:
+    case R_MIPS_16:
+        if (size != 4)
+            goto bytes;
+        w = get_le32(p);
+        put_le32(p, (w & 0xffff0000) | ((w + (uint32_t)n) & 0xffff));
+        break;
+    default:
+    bytes:
+        put_bytes(p, size, get_bytes(p, size) + n);
+        break;
+    }
+}
+
+/* Work out the value of a record at the end of the input, which
+   replaces the value as read. */
+static int evaluate(struct fixup *f)
+{
+    struct value fin;
+    /* What an expansion added to the value. */
+    i128 added = i128_sub(f->v.i, f->v.tree_addend);
+    if (f->v.tree) {
+        struct expr *e = f->v.tree;
+        enum reloc_op half = RELOC_NONE;
+        /* A half the kept expression takes at its top is the field's
+           to take, as one written in the operand is. */
+        if (f->v.reloc && !f->v.tree_reloc && !f->v.half)
+            e = expr_top_half(e, &half);
+        if (!expr_eval_final(e, &fin))
+            return 0;
+        if (half && fin.kind != V_BAD) {
+            if (fin.kind != V_CONST && fin.reloc)
+                fin.kind = V_BAD;
+            else
+                fin.reloc = half;
+        }
+        if (!f->v.half && fin.kind != V_BAD && !i128_is_zero(added)) {
+            if (fin.type == T_FLOAT)
+                fin.f += i128_to_double_s(added);
+            fin.i = i128_add(fin.i, added);
+        }
+        if (f->v.tree_reloc && fin.kind != V_BAD) {
+            /* No relocation stands for a half of a half of a symbol. */
+            if (fin.kind != V_CONST && fin.reloc)
+                fin.kind = V_BAD;
+            else
+                fin.reloc = f->v.tree_reloc;
+        }
+    } else {
+        fin = f->v;
+        if (f->v.half)
+            fin.i = f->v.tree_addend;
+        if (!expr_value_final(&fin))
+            return 0;
+    }
+    if (f->rtype == R_MIPS_GPREL16 && (f->v.kind == V_LATE || f->v.half) &&
+        fin.kind == V_CONST)
+        /* A number known only at the end is no place off $gp. */
+        fin.kind = V_BAD;
+    if (f->v.half && fin.kind != V_BAD) {
+        /* The half of a number is a number; there is no relocation
+           for a half of a symbol inside the field's own. */
+        if (fin.kind == V_CONST) {
+            enum reloc_op r = fin.reloc;
+            if (fin.type == T_FLOAT) {
+                msg_error_alone("Cannot perform operation on a floating point value");
+                return 0;
+            }
+            fin = value_hi_lo(f->v.half, &fin);
+            fin.i = i128_add(fin.i, added);
+            fin.reloc = r;
+        } else {
+            fin.kind = V_BAD;
+        }
+    }
+    f->v = fin;
+    f->settled = 1;
+    return 1;
+}
+
+/* Is V a place in section S?  Its offset in *OFF. */
+static int place_in(const struct value *v, struct section *s, uint32_t *off)
+{
+    if (v->reloc)
+        return 0;
+    if (v->kind == V_SECT && v->sect == s) {
+        *off = (uint32_t)v->i.lo;
+        return 1;
+    }
+    /* A label with a constant added (even 0) is a symbol plus an
+       addend, which no branch is relocated against. */
+    if (v->kind == V_SYM && v->form == F_SYM && v->sym->kind == SYM_LABEL && v->sym->sect == s) {
+        *off = (uint32_t)value_addend(v).lo + v->sym->value;
+        return 1;
+    }
+    return 0;
+}
+
+#define PATCH_HIGH_ZERO \
+    "Patching high word with zero, would a 16 bit instruction be better here ?"
+
+/* %hi or %lo of a number in a field that takes all of it: the half. */
+static int take_half(struct value *v)
+{
+    if (!v->reloc)
+        return 1;
+    if (v->type == T_FLOAT) {
+        msg_error_alone("Cannot perform operation on a floating point value");
+        return 0;
+    }
+    *v = value_hi_lo(v->reloc, v);
+    return 1;
+}
+
+/* Put a number in the field of a fixup.  The high half of an address
+   (HI16) warns when it comes out all zeros or all ones, since a 16-bit
+   instruction would have done; it and the low half must come from a
+   32-bit value. */
+static void patch(struct fixup *f, unsigned char *p)
+{
+    struct value *v = &f->v;
+    i128 n;
+    if (f->rtype != R_MIPS_HI16 && f->rtype != R_MIPS_LO16 && !take_half(v))
+        return;
+    n = f->rtype == R_MIPS_32 || f->rtype == R_MIPS_64 || f->rtype == R_MIPS_NONE || f->size != 4
+            ? field_int(v, f->size) : value_int(v);
+    if (f->rtype == FIELD_FLOAT) {
+        put_float(p, f->size, v);
+        return;
+    }
+    if (f->rtype == FIELD_NEG16) {
+        /* A floating point number is negated before it is truncated. */
+        n = i128_neg(n);
+        if (v->type == T_FLOAT ? !(-v->f >= -32768.0 && -v->f < 32768.0) : !i128_fits_s(n, 16)) {
+            msg_error_alone("Value out of range");
+            return;
+        }
+        put_le32(p, get_le32(p) | (uint32_t)(n.lo & 0xffff));
+        return;
+    }
+    if (f->rtype == FIELD_HALF_HI || f->rtype == FIELD_HALF_LO) {
+        /* li's halves of a number of 0..0xffffffff, the high one
+           reporting a number beyond them. */
+        if (v->type == T_FLOAT) {
+            /* The halves are a shift and a mask of the number. */
+            msg_error_alone(f->rtype == FIELD_HALF_HI ? "Can only shift integer values"
+                              : "Cannot perform bitwise operation on a floating point value");
+            return;
+        }
+        if (i128_is_neg(n) || !i128_fits_u(n, 32)) {
+            if (f->rtype == FIELD_HALF_HI)
+                msg_error_alone("Value out of range");
+            return;
+        }
+        put_le32(p, get_le32(p) | (uint32_t)(f->rtype == FIELD_HALF_HI ? n.lo >> 16 : n.lo & 0xffff));
+        return;
+    }
+    if (f->size == 16) {
+        if (!asm_value_fits(v, 16)) {
+            msg_error_alone("Value out of range");
+            return;
+        }
+        put_i128(p, n);
+        return;
+    }
+    if (f->rtype == R_DVP_U15_S3) {
+        /* A number is an address in bytes, of which the field takes
+           the eighths (a fraction dropped). */
+        i128 q, r;
+        if (v->type == T_FLOAT && v->f < 0) {
+            msg_error_alone("Value out of range");
+            return;
+        }
+        if (v->type == T_I128)
+            q = i128_quotient(n, i128_from_u64(8));
+        else
+            i128_divmod_s(n, i128_from_u64(8), &q, &r);
+        if (i128_is_neg(q) || i128_cmp_s(q, i128_from_u64(0x7fff)) > 0) {
+            msg_error_alone("Value out of range");
+            return;
+        }
+        put_le32(p, get_le32(p) | (uint32_t)q.lo << 6);
+        return;
+    }
+    switch (f->rtype) {
+    case R_MIPS_HI16: {
+        /* The offset of pref and cache takes the high half as it is. */
+        uint32_t high = (uint32_t)(n.lo >> 16) & 0xffff, op = get_le32(p) >> 26;
+        int hint = op == 0x33 || op == 0x2f;
+        int warn = !hint && (high == 0 || high == 0xffff);
+        if (v->type == T_FLOAT) {
+            /* A floating point number is no half of an address, once
+               within 32 bits. */
+            if (!hint && !(v->f >= -2147483648.0 && v->f < 4294967296.0)) {
+                msg_error_alone("Value out of range");
+                return;
+            }
+            if (warn)
+                msg_warning_at(f->pos, PATCH_HIGH_ZERO);
+            msg_error_alone("Cannot perform operation on a floating point value");
+            return;
+        }
+        if (!hint && !asm_value_fits(v, 4)) {
+            msg_error_alone("Value out of range");
+            return;
+        }
+        if (warn)
+            msg_warning_at(f->pos, PATCH_HIGH_ZERO);
+        break;
+    }
+    case R_MIPS_LO16:
+        if (f->size == 4 && v->type == T_FLOAT) {
+            msg_error_alone("Cannot perform operation on a floating point value");
+            return;
+        }
+        /* The half is worked out as the first token of a statement. */
+        if (v->type == T_I128) {
+            expr_statement();
+            n = expr_low_token(v).i;
+        }
+        break;
+    case R_MIPS_16:
+        /* A floating point number goes in truncated, if it lies within the
+           range before that. */
+        if (f->size == 4 && v->type == T_FLOAT &&
+            !(takes_unsigned(p) ? v->f >= 0.0 && v->f < 65536.0
+                                : v->f >= -32768.0 && v->f < 32768.0)) {
+            msg_error_alone("Value out of range");
+            return;
+        }
+        break;
+    default:
+        break;
+    }
+    if (f->size != 4 || f->rtype == R_MIPS_32) {
+        if (!asm_value_fits(v, f->size)) {
+            msg_error_alone("Value out of range");
+            return;
+        }
+    }
+    /* The 16-bit field of an instruction must hold the number. */
+    if (f->rtype == R_MIPS_16 && f->size == 4 && 
+        !asm_fits(v->type == T_I128, n, 16, takes_unsigned(p))) {
+        msg_error_alone("Value out of range");
+        return;
+    }
+    add_in_place(p, f->size, f->rtype, n.lo);
+}
+
+/* The first step of the second pass for a field: work out its value;
+   put a number in place, or a branch to its own section. */
+static void settle_value(struct fixup *f)
+{
+    unsigned char *p;
+    uint32_t to;
+    if (!evaluate(f))
+        return;
+    p = f->sect->data.p + f->at;
+    if (f->rtype == R_MIPS_PC16 && place_in(&f->v, f->sect, &to)) {
+        int32_t d = (int32_t)(to - (f->offset + 4));
+        if (d < -0x20000 || d > 0x1fffc) {
+            msg_error_alone("Value out of range");
+            return;
+        }
+        /* In words, rounded towards zero for a label not on a word. */
+        add_in_place(p, 4, R_MIPS_PC16, (uint64_t)(uint32_t)(d / 4));
+        f->v.kind = V_CONST;
+        f->v.reloc = RELOC_NONE;
+        f->rtype = R_MIPS_NONE;
+        return;
+    }
+    if (f->v.kind != V_CONST)
+        return;
+    if (f->rtype == R_MIPS_PC16 || f->rtype == R_MIPS_26 || f->rtype == R_MIPS_GPREL16) {
+        take_half(&f->v);
+        return;
+    }
+    patch(f, p);
+}
+
+/* Does the addend N, of the 128-bit type if WIDE, fit in place in a field
+   that takes LEAST up to MOST?  Two negative numbers of the 128-bit type
+   compare the wrong way round, as they do in an expression, and the field
+   gets the low 32 bits. */
+static int addend_fits(int wide, i128 n, int32_t least, int32_t most)
+{
+    if (i128_is_neg(n) && wide)
+        return i128_cmp_s(n, i128_from_i64(least)) < 0 &&
+               (int32_t)n.lo >= least && (int32_t)n.lo <= most;
+    return i128_cmp_s(n, i128_from_i64(least)) >= 0 && i128_cmp_s(n, i128_from_i64(most)) <= 0;
+}
+
+/* Set once the second pass cannot go on. */
+static int stopped;
+
+/* Is the label SYM not in the object's symbol table, so that relocations
+   are against its section? */
+static int by_section(const struct symbol *sym)
+{
+    return sym->section || (sym->local_label && !opt.keep_locals);
+}
+
+/* The second step for a field: the relocation for a symbol or a place.
+   A local label becomes a relocation against its section with the
+   label's offset added in place; anything else is relocated against
+   its symbol. */
+static void relocate_field(struct fixup *f)
+{
+    struct value *v = &f->v;
+    unsigned char *p = f->sect->data.p + f->at;
+    /* The place in a NOBITS section leaves out the space reserved there. */
+    uint32_t offset = f->sect->type == SHT_NOBITS ? (uint32_t)f->at : f->offset;
+    struct symbol *sym;
+    int wide = v->type == T_I128, local;
+    i128 n, whole;
+    uint64_t addend;
+    if (!f->settled)
+        return;
+    if (v->kind == V_CONST) {
+        /* A jump or a branch to a number, or an address off $gp of a
+           symbol that became one. */
+        if (f->rtype == R_MIPS_PC16 || f->rtype == R_MIPS_26 || f->rtype == R_MIPS_GPREL16)
+            msg_error_alone("Required relocation can't be represented in ELF format");
+        return;
+    }
+    /* The high half of a symbol as the offset of pref has no
+       relocation that would pair. */
+    if (v->kind == V_BAD || f->size == 16 || f->rtype < 0 ||
+        f->rtype == R_MIPS_NONE || f->rtype == R_MIPS_PC16 ||
+        (f->rtype == R_MIPS_HI16 && get_le32(p) >> 26 == 0x33) ||
+        (v->reloc && (f->rtype == R_MIPS_32 || f->rtype == R_MIPS_64 ||
+                      f->rtype == R_DVP_U15_S3 || (f->rtype == R_MIPS_16 && f->size == 2)))) {
+        msg_error_alone("Required relocation can't be represented in ELF format");
+        return;
+    }
+    /* WHOLE counts from the start of the section for a label relocated
+       against that. */
+    local = v->kind == V_SYM && v->sym->kind == SYM_LABEL && by_section(v->sym);
+    n = value_addend(v);
+    /* A number of 32 bits is as good signed as unsigned. */
+    if (i128_fits_u(n, 32))
+        n = i128_sext(n, 32);
+    whole = local ? i128_add(n, i128_from_u64(v->sym->value)) : n;
+    /* The field of a jump holds it in words. */
+    if (f->rtype == R_MIPS_26 &&
+        (i128_is_neg(whole) || (whole.lo & 3) ||
+         i128_cmp_s(whole, i128_from_u64(0x0fffffff)) > 0)) {
+        msg_error_alone("Value out of range");
+        return;
+    }
+    /* That of vcallms holds it as it is, a negative one of the 128-bit
+       type by its low 32 bits. */
+    if (f->rtype == R_DVP_U15_S3 &&
+        (i128_is_neg(whole) ? !wide || (uint32_t)whole.lo > 0x7fff
+                            : i128_cmp_s(whole, i128_from_u64(0x7fff)) > 0)) {
+        msg_error_alone("Value out of range");
+        return;
+    }
+    if ((f->rtype == R_MIPS_GPREL16 && v->kind == V_SYM && v->form != F_SYM &&
+         !addend_fits(wide, whole, -0x8000, 0x7fff)) ||
+        (f->rtype == R_MIPS_16 &&
+         !(f->size == 2 ? addend_fits(wide, whole, -0x8000, 0xffff)
+           : takes_unsigned(p) ? addend_fits(wide, whole, 0, 0xffff)
+                               : addend_fits(wide, whole, -0x8000, 0x7fff))) ||
+        (v->kind == V_SYM &&
+         (f->rtype == R_MIPS_32 || f->rtype == R_MIPS_64 || f->rtype == R_MIPS_HI16 ||
+          f->rtype == R_MIPS_LO16) &&
+         !addend_fits(wide, n, INT32_MIN, INT32_MAX))) {
+        msg_error_alone("Value out of range");
+        return;
+    }
+    /* A doubleword holds the 32-bit addend sign-extended. */
+    addend = (uint64_t)(int64_t)(int32_t)(uint32_t)whole.lo;
+    if (v->kind == V_SECT) {
+        add_in_place(p, f->size, f->rtype, addend - (f->rtype == R_MIPS_GPREL16 ? 0x4000 : 0));
+        sect_add_reloc(f->sect, offset, f->rtype, NULL, v->sect, (uint32_t)addend);
+        return;
+    }
+    sym = v->sym;
+    if (f->rtype == R_MIPS_GPREL16 && sym->global &&
+        (sym->kind == SYM_COMMON || (sym->kind == SYM_UNDEF && sym->extern_seen && sym->extern_size_set))) {
+        /* A common symbol, or an external one of a given size, declared
+           global as well is addressed from $gp as a label of no
+           section: relocated against the null symbol, with its size in
+           place. */
+        uint32_t size = sym->kind == SYM_COMMON ? sym->common_size : sym->extern_size;
+        add_in_place(p, f->size, f->rtype, (uint64_t)(int64_t)(int32_t)size);
+        sect_add_reloc(f->sect, offset, f->rtype, NULL, NULL, size);
+        return;
+    }
+    if (f->rtype == R_MIPS_GPREL16 && v->form == F_SYM && i128_is_zero(n) &&
+        sym->kind == SYM_UNDEF && sym->global && !sym->extern_seen) {
+        /* A global symbol addressed from $gp must be defined here. */
+        msg_error_alone("Undefined local label '%s'", sym->name);
+        return;
+    }
+    if (f->rtype == R_MIPS_GPREL16 && v->form == F_SYM && i128_is_zero(n) &&
+        (!sym->extern_seen || sym->kind == SYM_LABEL) &&
+        sym->kind != SYM_COMMON) {
+        /* Small data is addressed from $gp, which the object takes to
+           be 0x4000 past the start of the small data.  A $-label or a
+           global label is relocated against its section with its
+           offset in place; another label, or a symbol not defined,
+           against itself (an external one defined here too).  A
+           common symbol, an external one not defined here, or a
+           symbol with an addend (even 0) is relocated
+           against itself with no offset from $gp (below). */
+        if (sym->kind == SYM_LABEL &&
+            (by_section(sym) || sym->global)) {
+            add_in_place(p, f->size, f->rtype, (uint64_t)sym->value - 0x4000);
+            sect_add_reloc(f->sect, offset, f->rtype, NULL, sym->sect, sym->value);
+        } else {
+            add_in_place(p, f->size, f->rtype, (uint64_t)0 - 0x4000);
+            sym->referenced = 1;
+            sect_add_reloc(f->sect, offset, f->rtype, sym, NULL, 0);
+        }
+        return;
+    }
+    add_in_place(p, f->size, f->rtype, addend);
+    if (!local)
+        sym->referenced = 1;
+    sect_add_reloc(f->sect, offset, f->rtype, local ? NULL : sym, local ? sym->sect : NULL,
+                   (uint32_t)addend);
+}
+
+/* So for the record F.  The word of vcallms goes in with its relocation:
+   after an error it is 0. */
+static void relocate(struct fixup *f)
+{
+    int errors = msg_errors();
+    relocate_field(f);
+    if (f->rtype == R_DVP_U15_S3 && msg_errors() != errors)
+        put_le32(f->sect->data.p + f->at, 0);
+}
+
+/* The second step for a fill: its value repeated over its hole. */
+static void fill(struct fixup *f)
+{
+    struct hole *h = &f->sect->holes[f->hole];
+    struct value *v = &f->v;
+    if (!f->settled)
+        return;
+    if (v->kind != V_CONST) {
+        msg_error_alone("Relocation patch cannot be represented in ELF file format");
+        return;
+    }
+    if (!asm_value_fits(v, f->size)) {
+        msg_error_alone("Value out of range");
+        return;
+    }
+    if (f->sect->type == SHT_NOBITS) {
+        if (!value_is_zero(v))
+            msg_error_alone("Non zero data in bss section");
+        return;
+    }
+    fill_pattern(h, f->size, v);
+}
+
+static void set_line(const struct fixup *f)
+{
+    msg_set_pos(f->pos.file, f->pos.line);
+}
+
+/* The second step for a section: relocations, fills, and the contents
+   of a NOBITS section, which must hold nothing but zeros.  Its contents
+   are checked a part at a time: each fill or reserved area takes the
+   part before it, and the rest goes last; once a part held data, every
+   part after it is in error too, and the fills are left alone.  ITS
+   are the indices of its N records, in order.  Returns 0 if the
+   section held data. */
+static int finish_section(struct section *s, const int *its, int n)
+{
+    int i, nobits = s->type == SHT_NOBITS, bad_data = 0;
+    uint32_t from = 0;
+    size_t kept = 0;
+    for (i = 0; i < n && !stopped; i++) {
+        struct fixup *f = &fixups[its[i]];
+        set_line(f);
+        switch (f->kind) {
+        case FIX_FIELD:
+            relocate(f);
+            break;
+        case FIX_ERROR:
+            msg_error_alone("%s", f->late_error);
+            break;
+        case FIX_FILL:
+        case FIX_SPACE:
+            if (nobits && f->offset > from &&
+                (bad_data || sect_nonzero(s, kept, f->at))) {
+                msg_error_alone("Initialised data in bss section");
+                bad_data = 1;
+            }
+            from = f->offset;
+            kept = f->at;
+            if (f->kind == FIX_FILL && !bad_data)
+                fill(f);
+            /* An area of 2 GB or more cannot be written, which stops
+               the second pass unless an error already has. */
+            if (!nobits && s->holes[f->hole].size >= 0x80000000u && msg_errors() == 0) {
+                msg_error_alone("Error writing output file. Disk full?");
+                stopped = 1;
+            }
+            break;
+        }
+    }
+    if (stopped)
+        return 1;
+    if (nobits && s->size > from && (bad_data || sect_nonzero(s, kept, s->data.len))) {
+        msg_error_alone("Initialised data in bss section");
+        bad_data = 1;
+    }
+    if (!sect_pair_hi_lo(s))
+        msg_error_alone("Could not pair all HI relocs with LOs");
+    return !bad_data;
+}
+
+/* The records of the second pass by section: those of LIST[K] are the
+   indices from ORDER[START[K]] up to ORDER[START[K + 1]], in the order
+   they were made. */
+static struct section **list;
+static int nlist, *order, *start;
+
+static void group_records(void)
+{
+    int *rank, *at, k, i, nseq = 0;
+    nlist = sect_ordered(&list);
+    for (k = 0; k < nlist; k++)
+        if (list[k]->seq >= nseq)
+            nseq = list[k]->seq + 1;
+    /* The rank of each section in LIST, by the order it was named. */
+    rank = xmalloc((size_t)nseq * sizeof *rank);
+    for (k = 0; k < nlist; k++)
+        rank[list[k]->seq] = k;
+    start = xcalloc((size_t)nlist + 1, sizeof *start);
+    for (i = 0; i < nfixups; i++)
+        start[rank[fixups[i].sect->seq] + 1]++;
+    for (k = 0; k < nlist; k++)
+        start[k + 1] += start[k];
+    at = xmalloc(((size_t)nlist + 1) * sizeof *at);
+    memcpy(at, start, ((size_t)nlist + 1) * sizeof *at);
+    order = xmalloc(((size_t)nfixups + 1) * sizeof *order);
+    for (i = 0; i < nfixups; i++)
+        order[at[rank[fixups[i].sect->seq]]++] = i;
+    free(at);
+    free(rank);
+}
+
+int asm_settle(void)
+{
+    int i;
+    group_records();
+    /* What each record comes to, the numbers put in place and the
+       branches resolved, section by section. */
+    for (i = 0; i < nfixups; i++) {
+        struct fixup *f = &fixups[order[i]];
+        set_line(f);
+        if (f->kind == FIX_FIELD)
+            settle_value(f);
+        else if (f->kind == FIX_FILL && evaluate(f) && f->v.kind == V_CONST &&
+                 !take_half(&f->v))
+            f->settled = 0;
+    }
+    if (msg_errors())
+        return 0;
+    mdebug_late_line();
+    mdebug_finish();
+    mdebug_check_lines();
+    return 1;
+}
+
+/* The object is written in blocks of this many bytes. */
+#define BLOCK 4096
+
+/* Does a full block of the NOBITS section S hold data before its first
+   area?  ITS are the indices of its N records. */
+static int full_block_bad(const struct section *s, const int *its, int n)
+{
+    size_t len = s->data.len;
+    int i;
+    if (s->type != SHT_NOBITS)
+        return 0;
+    for (i = 0; i < n; i++) {
+        const struct fixup *f = &fixups[its[i]];
+        if (f->kind == FIX_FILL || f->kind == FIX_SPACE) {
+            len = f->at;
+            break;
+        }
+    }
+    return len > BLOCK && sect_nonzero(s, 0, (len - 1) / BLOCK * BLOCK);
+}
+
+int asm_relocate(void)
+{
+    int k;
+    for (k = 0; k < nlist && !stopped; k++) {
+        if (full_block_bad(list[k], order + start[k], start[k + 1] - start[k])) {
+            /* The records left only move on the line this is reported at. */
+            if (start[k] < start[nlist])
+                set_line(&fixups[order[start[nlist] - 1]]);
+            msg_error_alone("Initialised data in bss section");
+            break;
+        }
+        if (!finish_section(list[k], order + start[k], start[k + 1] - start[k]))
+            break;
+    }
+    return msg_errors() == 0;
+}
+
+/* A copy of the definition SYM has now, which what refers to it from
+   here on refers to. */
+static void new_version(struct symbol *sym)
+{
+    struct symbol *v = xmalloc(sizeof *v);
+    *v = *sym;
+    v->next = v->hnext = NULL;
+    v->version = NULL;
+    v->orig = sym;
+    sym->version = v;
+}
+
+void asm_set_constant(struct symbol *sym, const struct value *v)
+{
+    sym->value = sym_place(sym);
+    sym->kind = SYM_EQU;
+    sym->vtype = v->type;
+    sym->ival = v->i;
+    sym->fval = v->f;
+    new_version(sym);
+}
+
+/* "NAME = EXPR" (HOW 0), ".equ NAME,EXPR" (1) and ".equiv NAME,EXPR"
+   (2), which may not set a symbol already defined (a label, a common
+   symbol, an equate, a register, a macro) or named by .extern; the
+   directives take nothing after the expression, though NAME is set
+   even then.  The expression is
+   worked out now: a number makes NAME a constant and a place a label
+   there; a symbol alone makes NAME a copy of that symbol as it stands,
+   a label at the same place, a common symbol of the same size, or a
+   symbol still undefined (which it stays, whatever the other is set to
+   later).  Anything else, a register too, is no value NAME can hold. */
+int asm_equate(const char *name, size_t len, const char **p, int how)
+{
+    struct value v;
+    int rest_ok;
+    /* NAME is named before the symbols of its expression. */
+    struct symbol *sym = sym_getn(name, len);
+    struct expr *e = expr_read(p);
+    if (!e)
+        return 0;
+    if (!expr_eval(e, &v)) {
+        expr_free(e);
+        return 0;
+    }
+    if (how == 2 && (sym->kind != SYM_UNDEF || sym->extern_seen)) {
+        msg_error("Cannot redefine symbol %s", sym->name);
+        expr_free(e);
+        return 0;
+    }
+    if (!(v.kind == V_SYM && !v.reloc && v.form == F_SYM) && v.kind != V_CONST
+        && !(v.kind == V_SECT && !v.reloc)) {
+        msg_error("Value could not be calculated");
+        expr_free(e);
+        return 0;
+    }
+    /* Text after the expression is an error, but NAME is set. */
+    rest_ok = how == 0 || dir_check_end(*p);
+    if (v.kind == V_SYM && !v.reloc && v.form == F_SYM) {
+        struct symbol *t = v.sym;
+        expr_free(e);
+        t->referenced = 1;
+        sym->section = 0;
+        sym->version = NULL;
+        switch (t->kind) {
+        case SYM_LABEL:
+            sym->kind = SYM_LABEL;
+            sym->sect = t->sect;
+            sym->value = t->value;
+            break;
+        case SYM_COMMON:
+            sym->kind = SYM_COMMON;
+            sym->value = t->value;
+            sym->common_size = t->common_size;
+            break;
+        case SYM_WEAKEXT:
+            sym->kind = SYM_WEAKEXT;
+            sym->weakext = t->weakext;
+            break;
+        default:
+            /* What .extern gave the other goes with it. */
+            sym->kind = SYM_UNDEF;
+            sym->referenced = 1;
+            sym->extern_seen = t->extern_seen;
+            sym->extern_size_set = t->extern_size_set;
+            sym->extern_size = t->extern_size;
+            break;
+        }
+        return rest_ok;
+    } else if (v.kind == V_CONST) {
+        sym->section = 0;
+        asm_set_constant(sym, &v);
+    } else {
+        sym->section = 0;
+        sym->kind = SYM_LABEL;
+        sym->sect = v.sect;
+        sym->value = (uint32_t)v.i.lo;
+        sym->version = NULL;
+        expr_free(e);
+        return rest_ok;
+    }
+    expr_free(e);
+    return rest_ok;
+}
+
+void asm_defsym(const char *name, size_t len, int32_t value)
+{
+    char text[16];
+    const char *p = text;
+    sprintf(text, "%ld", (long)value);
+    expr_statement();
+    asm_equate(name, len, &p, 0);
+}
+
+static void statement(char *s)
+{
+    const char *p = s, *word;
+    size_t len;
+    int labelled = 0;
+    expr_statement();
+    if (is_blank((unsigned char)*p))
+        p++;
+    if (!*p)
+        return;
+    mdebug_statement();
+    /* A label, whose colon a blank may part from a name that does not
+       start with a digit and has no dot inside: "foo :" and even
+       ".word :" are labels. */
+    word = p;
+    p += word_length(p);
+    if (p > word && is_blank((unsigned char)*p) && p[1] == ':' &&
+        !(word[0] >= '0' && word[0] <= '9') &&
+        dir_name_len(word, (size_t)(p - word)) == (size_t)(p - word))
+        p++;
+    if (p > word && *p == ':') {
+        struct symbol *sym;
+        len = (size_t)(p - word);
+        while (len && is_blank((unsigned char)word[len - 1]))
+            len--;
+        if (word[0] >= '0' && word[0] <= '9') {
+            size_t i;
+            for (i = 0; i < len && word[i] >= '0' && word[i] <= '9'; i++)
+                ;
+            /* A name starting with a digit is a numeric label or none;
+               the rest of the statement is not read. */
+            if (i != len) {
+                msg_error("Illegal local label name");
+                return;
+            }
+            sym = sym_numeric_define(sym_number(word));
+        } else {
+            sym = sym_getn(word, len);
+        }
+        p++;
+        if (is_blank((unsigned char)*p))
+            p++;
+        /* An instruction is aligned before its label is defined, which
+           moves the label before it too. */
+        if (insn_exists(p, word_length(p)))
+            asm_align(sect_cur(), 2, 0);
+        if (!asm_define_label(sym))
+            return;
+        labelled = 1;
+        if (!*p || (is_blank((unsigned char)*p) && !p[1]))
+            return;
+        word = p;
+        p += word_length(p);
+    }
+    if (p == word || !is_name_start((unsigned char)*word)) {
+        /* After a label, the rest is text left over. */
+        msg_error(labelled ? "Unexpected text at end of line" : "Syntax Error");
+        return;
+    }
+    len = (size_t)(p - word);
+    {
+        const char *q = p, *args;
+        size_t kl;
+        /* One blank parts the operands from the name (the text is
+           squeezed, but what a substitution gave may have more). */
+        if (is_blank((unsigned char)*q))
+            q++;
+        if (!labelled && q[0] == '=') {
+            const char *e = q + 1;
+            asm_equate(word, len, &e, 0);
+            return;
+        }
+        /* A directive or instruction, else a macro or a section of that
+           name.  What follows a '.' in the name of a directive or section
+           is operand text. */
+        kl = dir_name_len(word, len);
+        args = kl < len ? word + kl : q;
+        if (word[0] == '.') {
+            /* The directives of the input (conditionals, repeats,
+               macros, .include) are named in no other table. */
+            if (!dir_run(word, kl, args)) {
+                if (input_directive(word, kl, args))
+                    return;
+                if (!input_macro_call(word, len, p) && !dir_run_section(word, kl, args))
+                    msg_error("Unrecognised opcode");
+            }
+        } else if (insn_exists(word, len) ||
+                   (!input_macro_call(word, len, p) && !dir_run_section(word, kl, args))) {
+            insn_assemble(word, len, q);
+        }
+    }
+}
+
+void asm_run(void)
+{
+    char *s;
+    while ((s = input_next()) != NULL)
+        statement(s);
+}
