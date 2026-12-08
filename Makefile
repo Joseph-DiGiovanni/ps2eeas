@@ -2,6 +2,7 @@
 #
 #   make                    build ./ps2eeas with the system C compiler
 #   make CC=i686-w64-mingw32-gcc EXE=.exe   build ps2eeas.exe for Windows
+#   make check              run the tests
 #   make install PREFIX=/usr/local
 
 CC ?= cc
@@ -31,6 +32,10 @@ $(OBJDIR)/%.o: src/%.c $(HDRS) | $(OBJDIR)
 $(OBJDIR):
 	mkdir -p $@
 
+# The tests run each statement list of tests/lists through the program.
+check: $(PROG)
+	$(PYTHON) tests/run.py --as $(PROG) --out build/check-results -j $(JOBS)
+
 install: $(PROG)
 	mkdir -p $(DESTDIR)$(BINDIR)
 	cp $(PROG) $(DESTDIR)$(BINDIR)/ps2eeas$(EXE)
@@ -38,7 +43,7 @@ install: $(PROG)
 clean:
 	rm -rf build ps2eeas ps2eeas.exe
 
-.PHONY: all install clean
+.PHONY: all check install clean
 
 # The instruction table is generated from data/opcodes.tsv.
 optab: tools/optab.py data/opcodes.tsv data/unavailable.txt
