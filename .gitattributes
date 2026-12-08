@@ -1,0 +1,3 @@
+# The expected results of the tests are recorded output, not source.
+tests/lists/*.l  linguist-generated
+tests/lists/*.ob linguist-generated binary

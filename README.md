@@ -30,6 +30,16 @@ installs `PREFIX/bin/ps2eeas` (`ps2eeas.exe` with `EXE=.exe`).
 after the input with its extension replaced by `.o`.  Messages have the
 form `FILE(LINE) : Error : TEXT`; the exit status is 3 after an error.
 
+## Testing
+
+    make check
+
+builds the program and runs the statement lists of `tests/lists`
+through it (`tests/run.py`, which needs Python 3).  Every test is a
+short assembly whose messages, exit status and object must equal the
+recorded ones byte for byte; the results of failing tests are left in
+`build/check-results`.
+
 ## Licence
 
 MIT; see `LICENSE`.
