@@ -1,6 +1,6 @@
 # ps2eeas: an assembler for the Emotion Engine of the PlayStation 2.
 #
-#   make                    build the modules with the system C compiler
+#   make                    build ./ps2eeas with the system C compiler
 #   make CC=i686-w64-mingw32-gcc EXE=.exe   build ps2eeas.exe for Windows
 #   make install PREFIX=/usr/local
 
@@ -20,9 +20,7 @@ SRCS = $(wildcard src/*.c)
 HDRS = $(wildcard src/*.h)
 OBJS = $(SRCS:src/%.c=$(OBJDIR)/%.o)
 
-# The program is linked once its driver, src/main.c, is written; until
-# then the modules are compiled on their own.
-all: $(OBJS)
+all: $(PROG)
 
 $(PROG): $(OBJS)
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(OBJS) $(LIBS) -lm

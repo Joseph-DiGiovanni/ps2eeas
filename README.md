@@ -10,10 +10,25 @@ existing builds.
 
 ## Building
 
-    make                       # the modules, with the system C compiler
+    make                       # ./ps2eeas, with the system C compiler
     make CC=i686-linux-gnu-gcc # any C99 compiler
+    make CC=i686-w64-mingw32-gcc EXE=.exe   # ps2eeas.exe for Windows
 
 Objects are kept under `build/`, one directory per compiler.
+
+## Installing
+
+    make install PREFIX=/usr/local
+
+installs `PREFIX/bin/ps2eeas` (`ps2eeas.exe` with `EXE=.exe`).
+
+## Usage
+
+    ps2eeas [options] input.s [-o output.o]
+
+`ps2eeas --help` lists the options.  Without `-o` the object is named
+after the input with its extension replaced by `.o`.  Messages have the
+form `FILE(LINE) : Error : TEXT`; the exit status is 3 after an error.
 
 ## Licence
 
