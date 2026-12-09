@@ -1,0 +1,111 @@
+# Names of registers after a VU0 register's name, the forms of pmthi, equates after a loop.
+pmthi $2,$3,$4,$5
+pmthi 2,$3,$4
+pmtlo $2
+pmtlo $2,$3
+pmtlo $2,$3,$4
+pmthi.uw $2,$3
+pmthi $2,3,$4
+pmthi $2,$3,4
+pmthi $2,$3,x
+pmfhi $2,$3
+pmfhi $2,$3,$4
+pmthi $2 $3,$4
+pmthi ,$3,$4
+pmthi $2,,$4
+pmthi $2,$3,
+pmthi $f2,$3,$4
+pmthi $2,$f3,$4
+vi1vi1=$3;cfc2 2,vi1vi1
+vi1vi1=$3;cfc2 $2,vi1vi1
+vi1vi1=5;cfc2 $2,vi1vi1
+vi1x=$3;cfc2 $2,vi1x
+vi1x=$f3;ctc2 $2,vi1x
+vi1x=$3;qmfc2 $2,vi1x
+vf1x=$3;qmfc2 $2,vf1x
+vf1x=$3;cfc2 $2,vf1x
+vf1q=$3;qmtc2 $2,vf1q
+vf1q=$3;lqc2 vf1q,4($3)
+vf1x=$3;lqc2 vf1x,4($3)
+vi1x=$3;lqc2 vi1x,4($3)
+vi1x=$3;viadd vi1x,vi1,vi2
+vi1x=$3;cfc2 $2,vi1x,$1
+$vi1x=$3;cfc2 $2,$vi1x
+$vf1x=$3;qmfc2 $2,$vf1x
+vi1x=$3;cfc2 vi1x,$2
+vi40=$3;cfc2 $2,vi40
+t=(x)+1;x=5;z=z+1;.file 1;.file 1;.word t
+t=x+1;x=5;z=z+1;.file 1;.file 1;.word t
+t=(x);x=5;z=z+1;.file 1;.file 1;.word t
+t=x*2;x=5;z=z+1;.file 1;.file 1;.word t
+t=x-1;x=5;z=z+1;.file 1;.file 1;.word t
+t=-x;x=5;z=z+1;.file 1;.file 1;.word t
+t=x+1;x=5;z=z+1;.file 1;.file 1;.word t+1
+t=x+1;x=5;z=z+1;.file 1;.file 1;.word x
+t=x+1;x=5;z=z+1;.file 1;.file 1;.word -t
+t=x+1;x=5;z=z+1;.file 1;.file 1;u=t
+t=x+1;x=5;z=z+1;.file 1;.file 1;addiu $2,$3,t
+t=x+1;x=5;z=z+1;.file 1;.file 1;b t
+t=x+1;x=5;z=z+1;.file 1;.file 1;.word t;.word t
+t=x+1;x=5;z=z+1;.word z;.word t
+t=x+1;x=5;z=z+1;.file 1;.file 1;.word x+t
+t=x+1;u=t+1;x=5;z=z+1;.file 1;.file 1;.word u
+t=x+1;x=5;z=z+1;.file 1;.file 1;.if t;.endif
+t=x+1;x=5;z=z+1;.file 1;.file 1;li $2,t
+t=x+1;x=q;z=z+1;.file 1;.file 1;.word t
+pmthi $2,$3,$4
+pmthi $2,$3,$4,$5
+pmthi $0,$3,$4
+pmthi 2,$3,$4
+pmtlo $2
+pmtlo $2,$3
+pmtlo $2,$3,$4
+pmthi.uw $2,$3
+pmthi $2,3,$4
+pmthi $2,$3,4
+pmthi $2,$3,x
+pmfhi $2,$3
+pmfhi $2,$3,$4
+pmthi $2 $3,$4
+pmthi ,$3,$4
+pmthi $2,,$4
+pmthi $2,$3,
+pmthi $f2,$3,$4
+pmthi $2,$f3,$4
+vi1vi1=$3;cfc2 2,vi1vi1
+vi1vi1=$3;cfc2 $2,vi1vi1
+vi1vi1=5;cfc2 $2,vi1vi1
+vi1x=$3;cfc2 $2,vi1x
+vi1x=$f3;ctc2 $2,vi1x
+vi1x=$3;qmfc2 $2,vi1x
+vf1x=$3;qmfc2 $2,vf1x
+vf1x=$3;cfc2 $2,vf1x
+vf1q=$3;qmtc2 $2,vf1q
+vf1q=$3;lqc2 vf1q,4($3)
+vf1x=$3;lqc2 vf1x,4($3)
+vi1x=$3;lqc2 vi1x,4($3)
+vi1x=$3;viadd vi1x,vi1,vi2
+vi1x=$3;cfc2 $2,vi1x,$1
+$vi1x=$3;cfc2 $2,$vi1x
+$vf1x=$3;qmfc2 $2,$vf1x
+vi1x=$3;cfc2 vi1x,$2
+vi40=$3;cfc2 $2,vi40
+t=(x)+1;x=5;z=z+1;.file 1;.file 1;.word t
+t=x+1;x=5;z=z+1;.file 1;.file 1;.word t
+t=(x);x=5;z=z+1;.file 1;.file 1;.word t
+t=x*2;x=5;z=z+1;.file 1;.file 1;.word t
+t=x-1;x=5;z=z+1;.file 1;.file 1;.word t
+t=-x;x=5;z=z+1;.file 1;.file 1;.word t
+t=x+1;x=5;z=z+1;.file 1;.file 1;.word t+1
+t=x+1;x=5;z=z+1;.file 1;.file 1;.word x
+t=x+1;x=5;z=z+1;.file 1;.file 1;.word -t
+t=x+1;x=5;z=z+1;.file 1;.file 1;u=t
+t=x+1;x=5;z=z+1;.file 1;.file 1;addiu $2,$3,t
+t=x+1;x=5;z=z+1;.file 1;.file 1;b t
+t=x+1;x=5;z=z+1;.file 1;.file 1;.word t;.word t
+t=x+1;x=5;z=z+1;.word z;.word t
+t=x+1;x=5;z=z+1;.file 1;.file 1;.word x+t
+t=x+1;u=t+1;x=5;z=z+1;.file 1;.file 1;.word u
+t=x+1;x=5;z=z+1;.file 1;.file 1;.if t;.endif
+t=x+1;x=5;z=z+1;.file 1;.file 1;li $2,t
+t=x+1;x=q;z=z+1;.file 1;.file 1;.word t

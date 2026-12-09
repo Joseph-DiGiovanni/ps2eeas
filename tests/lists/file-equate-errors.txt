@@ -1,0 +1,111 @@
+# Equates that cannot be worked out, and names of registers, at .file.
+x1=y+1;x2=x1+1;y=5;L1=foo+9;.file 1;.file 2"";.file 3
+x1=y+1;x2=x1+1;y=5;L1=foo+9;.file 1;.file 2"";.file 3;.file 4
+x1=y+1;x2=x1+1;y=5;L1=foo+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;x2=x1+1;y=5;.word foo+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;x2=x1+1;.word foo+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;x2=x1+1;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;L1=foo+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+L1=foo+9;L2=bar+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;L1=foo+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;x2=x1+1;y=5;L1=foo;.word 1,2,L1;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;x2=x1+1;y=5;.word 1,2,foo;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;x2=x1+1;y=5;.word 1,2,foo;L1=bar+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;x2=x1+1;y=5;L1=bar+9;.word 1,2,foo;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;x2=x1+1;y=5;L1=bar+9;.word 1,2,3;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;x2=x1+1;L1=bar+9;.word 1,2,3;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+1;x2=x1+1;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+(foo+9);L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+(foo+9);y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=(foo+9)+y;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=(foo+9)+y;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=foo+y;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y+foo;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y-foo;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=y*foo;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=(foo+9)-y;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=(foo+9)*y;L1=bar+9;y=1;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=foo*y;L1=bar+9;y=1;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+x1=foo*y;L1=bar+9;y=2;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
+t=(bar+z)+w;z=1;w=1;.file 1"";.file 2;.file 3;.file 4
+t=(bar+z+1);z=1;.file 1;.file 2"";.file 3;.file 4
+t=bar+z;z=1;.file 1;.file 2"";.file 3;.file 4
+t=(bar+z+1);L=foo+1;z=1;.file 1;.file 2"";.file 3;.file 4
+t=(bar+z)+w;L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
+t=(bar+z)+w;u=t;L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
+t=(bar+z)+w;L=t+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
+t=(bar+z)+w;L=t+v;z=1;w=1;v=1;.file 1;.file 2"";.file 3;.file 4;.file 5;.file 6
+t=(z+bar)+w;L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
+t=w+(bar+z);L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
+t=w+(z+bar);L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
+t=(bar-z)+w;L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
+t=(bar-z)-w;L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
+t=(bar+z)-w;L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
+t=bar+z+w+v;L=foo+1;z=1;w=1;v=1;.file 1;.file 2"";.file 3;.file 4;.file 5
+x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-x($3)
+x=y;y=$3;w=w;.file 1"";.file 1;sw $2,x($3)
+x=y;y=$3;w=w;.file 1"";.file 1;sw $2,y($3)
+x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-y($3)
+x=y;y=$3;w=w;.file 1"";.file 1;.word -x
+x=y;y=$3;w=w;.file 1"";.file 1;.word -y
+x=y;y=$3;w=w;.file 1"";.file 1;.word -q
+x=y;y=$3;w=w;.file 1"";.file 1;.word x
+x=y;y=$3;w=w;.file 1"";.file 1;.word q
+x=y;y=$3;w=w;.file 1"";.file 1;.word 1
+x=y;y=$3;w=w;.file 1"";.file 1;.word w
+x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-x($3)
+x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-x
+x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-y
+x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-q
+x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-q($3)
+x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-$3
+x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,-x
+x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,-$3
+x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,-y
+x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,x
+x=y;y=$3;w=w;.file 1"";.file 1;b x
+x=y;y=$3;w=w;.file 1"";.file 1;b y
+x=y;y=$3;w=w;.file 1"";.file 1;b q
+x=y;y=$3;w=w;.file 1"";.file 1;j x
+x=y;y=$3;w=w;.file 1"";.file 1;u=x
+x=y;y=$3;w=w;.file 1"";.file 1;u=-x
+x=y;y=$3;w=w;.file 1"";.file 1;li $2,x
+x=y;y=$3;w=w;.file 1"";.file 1;li $2,-x
+x=y;y=$3;w=w;.file 1"";.file 1;la $2,-x
+x=y;y=5;w=w;.file 1"";.file 1;sw $2,-x($3)
+x=y;y=5;w=w;.file 1"";.file 1;.word x
+x=y;y=foo;w=w;.file 1"";.file 1;.word x
+x=y;y=foo;w=w;.file 1"";.file 1;.word -x
+x=y;y=foo;w=w;.file 1"";.file 1;sw $2,-x($3)
+x=y;w=w;.file 1"";.file 1;sw $2,-x($3)
+w=w;.file 1"";.file 1;sw $2,-x($3)
+w=w;.file 1"";.file 1;x=y;y=$3;sw $2,-x($3)
+x=y;y=$3;w=w;.word w;sw $2,-x($3)
+x=y;y=$3;sw $2,-x($3)
+x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-x($3);sw $2,-x($3)
+x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-x($3);sw $2,-y($3);sw $2,-q($3)
+x=y;y=$3;.file 1"a";.file 2"b";y=$4;addu $2,x,x
+x=y;y=$3;.file 1"a";.file 2"b";.file 3"c";y=$4;addu $2,x,x
+x=y;y=$3;y=$4;addu $2,x,x
+x=y;y=$3;addu $2,x,x;y=$4;addu $2,x,x
+x=y;y=$3;.file 1"a";.file 2"b";.word x
+x=y;y=$3;.file 1"a";.file 2"b";y=5;.word x
+x=y;y=$3;y=5;.word x
+x=y;y=$3;.file 1"a";.file 2"b";y=q;.word x
+w=w;x=y;y=$3;.file 1"";.file 1;.word -x
+y=$3;w=w;.file 1"";.file 1;.word -y
+y=$3;x=y;w=w;.file 1"";.file 1;.word -x
+x=y;y=z;z=$3;w=w;.file 1"";.file 1;.word -x
+x=y;y=z;z=$3;w=w;.file 1"";.file 1;.word -y
+x=y;w=w;y=$3;.file 1"";.file 1;.word -x
+x=y;.word y;w=w;y=$3;.file 1"";.file 1;.word -x
+x=y;y=z;w=w;z=$3;.file 1"";.file 1;.word -x
+.word y;w=w;x=y;y=$3;.file 1"";.file 1;.word -x
+x=y;y=$f3;w=w;.file 1"";.file 1;.word -x
+x=y;y=$vf3;w=w;.file 1"";.file 1;.word -x
+x=y+1;y=$3;w=w;.file 1"";.file 1;.word -x
+x=y;y=$3;w=w;.file 1"";.word -x;.file 1
+x=y;y=$3;w=w;.file 1"";.word w;.word -x;.file 1
+x=y;y=$3;x=x;.file 1"";.file 1;.word -x
+x=y;y=$3;w=w;.file 1"";.file 1;.globl x;.word -x

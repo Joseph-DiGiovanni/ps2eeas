@@ -1,0 +1,63 @@
+# Equates set to a name that a section takes later, and high halves in
+# sections of zeros.
+.bss;.word x
+.bss; lui $4,%hi(5)
+lui $4,%hi(x)
+x=foo;.section foo
+x=foo;.section foo;.word 1
+x=foo;.section foo;.word x
+x=foo;.section foo;.word foo
+.word foo;.section foo;.word 1
+x=foo;y=x;.section foo
+x=foo;.section foo;x=5
+x=foo;.word x;.section foo;.word 1
+x=foo;.globl x;.section foo
+x=foo;.globl foo;.section foo
+x=foo;.globl foo
+x=foo+4;.section foo
+x=foo;.section foo,"aw"
+x=foo;.data
+x=.data
+x=.foo;.section .foo
+.globl foo;.section foo
+x=foo;.pushsection foo
+x=.sdata;.sdata
+x=foo;foo:
+x=foo;.comm foo,4
+x=4+foo;.section foo
+x=foo-4;.section foo
+x=foo+0;.section foo
+x=foo+4+y;.section foo;y=5
+x=foo+y;.section foo;y=5
+x=foo+y;.section y;foo=4
+x=foo+y;.section y;foo:
+x=foo+4;.section foo;.globl x
+x=foo+0x100000000;.section foo
+x=foo+1.;.section foo
+x=foo*1;.section foo
+x=foo*2;.section foo
+x=%lo(foo);.section foo
+x=foo;.section foo;.file 1"a";.file 2"b";.word x
+x=foo+4;.section foo;.file 1"a";.file 2"b";.word x
+x=y;y=foo;.section foo;.word x,y
+x=y+4;y=.
+x=foo;.weak x;.section foo
+x=foo;.type x,@object;.size x,4;.section foo;.word 1
+x=foo-4;foo=9
+x=foo-4;foo:
+x=foo-4;foo=.
+x=y-4;y=foo-4;.section foo
+x=foo-y;y=4;.section foo
+x=foo-y;y=4
+x=foo-foo;.section foo
+x=.-foo;.section foo
+x=foo-4-4;.section foo
+x=foo+4-4;.section foo
+x=foo-4+4;.section foo
+x=foo-4+4;foo:
+x=foo-4;.section foo;.file 1"a";.file 2"b"
+x=q-4;.file 1"a";.file 2"b"
+x=foo-4;y=foo+2;z=1;.section foo;.word 1
+x=y-4;y=.+3
+x=y-4;y=x+8
+x=y-4;y=q;.word 1,2,3;q=5

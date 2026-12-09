@@ -1,0 +1,97 @@
+x=x;.word x
+  exit 0
+  object 796
+x=x+0;.word x
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=x+1;.word x
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=y;y=x;.word x
+  exit 0
+  object 832
+x=y+1;y=x;.word y
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=x
+  exit 0
+  object 672
+x=x;nop
+  exit 0
+  object 740
+x=x;li $2,x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+x=x;lw $2,x
+  exit 0
+  object 808
+x=x;j x
+  exit 0
+  object 796
+x=x;.word 1
+  exit 0
+  object 740
+x=-x;.word x
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=x*2;.word x
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=x;.space x
+  msg p.s(3) : Error : Constant integer expression required
+  exit 3
+x=x;.globl x
+  exit 0
+  object 672
+x=%lo(x);.word x
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+z=x;x=x;.word z
+  exit 0
+  object 832
+x=x;addiu $2,$3,x
+  exit 0
+  object 812
+x=x;lui $2,%hi(x)
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
+  exit 3
+x=x;.word x,x
+  exit 0
+  object 808
+x=x;.word x;.word x
+  exit 0
+  object 808
+x=x;x=x
+  exit 0
+  object 672
+x=x;y=x;.word 1
+  exit 0
+  object 776
+x=x;.word 1+x
+  exit 0
+  object 796
+x=x;.float x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+x=x;.byte x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+x=x;beq $2,$3,x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+x=x;vcallms x
+  exit 0
+  object 796
+x=x;.align x
+  msg p.s(3) : Error : Constant integer expression required
+  exit 3
+x=x;break x
+  msg p.s(3) : Error : Operand must be a constant
+  exit 3
+x=x;.word y;y=x
+  exit 0
+  object 832
+a=b;b=c;c=a;.word a
+  exit 0
+  object 868

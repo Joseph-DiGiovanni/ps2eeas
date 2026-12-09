@@ -1,0 +1,549 @@
+.float 0x100000100000000000000001
+  exit 0
+  object 704
+.float 0x100000100000000000000000
+  exit 0
+  object 704
+.float 0x1000001000000000000000000000000
+  exit 0
+  object 704
+.float 0x1000001000000000000000000000001
+  exit 0
+  object 704
+.float 0x100000100000000000000000000001
+  exit 0
+  object 704
+.float -0x100000100000000000000001
+  exit 0
+  object 704
+.float 0x1000000FFFFFFFFFFFFFFF
+  exit 0
+  object 704
+.float 0x10000010000000000000001
+  exit 0
+  object 704
+.float 0x1000000FFFFFFFFFFFFFFFF
+  exit 0
+  object 704
+.float 0x1000000FFFFFFFFFFFFFFFFF
+  exit 0
+  object 704
+.float 0x1000002FFFFFFFFFFFFFFFFF
+  exit 0
+  object 704
+.double 0x100000000000008000000001
+  exit 0
+  object 712
+.double 0x100000000000008000000000
+  exit 0
+  object 712
+.double 0x1000000000000080000000001
+  exit 0
+  object 712
+.double 0x10000000000000800000000000000001
+  exit 0
+  object 712
+.double 0x1000000000000080000000000001
+  exit 0
+  object 712
+.double 9007199254740993
+  exit 0
+  object 712
+.double 0x4000000000000201
+  exit 0
+  object 712
+.double 0x7ffffffffffffdff
+  exit 0
+  object 712
+.float x;x=528143108957798399
+  exit 0
+  object 720
+.float x-528143108957798399;x=0
+  exit 0
+  object 720
+.double x;x=9007199254740993
+  exit 0
+  object 728
+.float 528143108957798399+0.0
+  exit 0
+  object 704
+.float 528143108957798399*1
+  exit 0
+  object 704
+.float 0xffffff7fffffffff
+  exit 0
+  object 704
+.float 0xffffff8000000000
+  exit 0
+  object 704
+.float 0xffffff7fffffffffffffffffffffffff
+  exit 0
+  object 704
+.float 1.00000005960464477539062501
+  exit 0
+  object 704
+li.s $2,528143108957798399
+  exit 0
+  object 708
+li.s $f2,-528143108957798399
+  exit 0
+  object 712
+li.s $2,0x1000001000000000000000001
+  exit 0
+  object 708
+.word 528143108957798399+0.0
+  msg p.s(2) : Error : Value out of range
+  exit 3
+.word 9007199254740993*1.0>>4
+  msg p.s(2) : Error : Can only shift integer values
+  exit 3
+.float 0x1000001
+  exit 0
+  object 704
+.float -2232597889
+  exit 0
+  object 704
+.float 34833402167297
+  exit 0
+  object 704
+.float 558710049
+  exit 0
+  object 704
+.float -166626402303
+  exit 0
+  object 704
+.float -445219717119
+  exit 0
+  object 704
+.float 30516167311360
+  exit 0
+  object 704
+.float -3690482053888868351
+  exit 0
+  object 704
+.float -3690482053888868352
+  exit 0
+  object 704
+.float -14199013167333375
+  exit 0
+  object 704
+.float 14199013167333376
+  exit 0
+  object 704
+.float 9405166256128
+  exit 0
+  object 704
+.float 501814181889
+  exit 0
+  object 704
+.float 347811266561
+  exit 0
+  object 704
+.float -347811266561
+  exit 0
+  object 704
+.float -4824195328
+  exit 0
+  object 704
+.float -230071751
+  exit 0
+  object 704
+.float -115800249729025
+  exit 0
+  object 704
+.float -8496566566387712
+  exit 0
+  object 704
+.float -26389945253889
+  exit 0
+  object 704
+.float 2165811682738177
+  exit 0
+  object 704
+.float -2165811682738177
+  exit 0
+  object 704
+.float 1007735177217
+  exit 0
+  object 704
+.float -4387651846143
+  exit 0
+  object 704
+.float 892121572746199039
+  exit 0
+  object 704
+.float -8896026979074048
+  exit 0
+  object 704
+.float -12893261504970751
+  exit 0
+  object 704
+.float -12893261504970752
+  exit 0
+  object 704
+.float -404471761
+  exit 0
+  object 704
+.float -754854830282899456
+  exit 0
+  object 704
+.float -754854830282899457
+  exit 0
+  object 704
+.float -4487343578808320
+  exit 0
+  object 704
+.float -7879391969281
+  exit 0
+  object 704
+.float 3617117965159235584
+  exit 0
+  object 704
+.float 3775584128
+  exit 0
+  object 704
+.float 68324698113
+  exit 0
+  object 704
+.float -23082482467340289
+  exit 0
+  object 704
+.float -262728727920641
+  exit 0
+  object 704
+.float -648498621972479
+  exit 0
+  object 704
+.float -3876411776
+  exit 0
+  object 704
+.float -1817750994944
+  exit 0
+  object 704
+.float 1221545117672800256
+  exit 0
+  object 704
+.float 4056212077281280
+  exit 0
+  object 704
+.float -1598616445665673215
+  exit 0
+  object 704
+.float 1598616445665673217
+  exit 0
+  object 704
+.float -1984274881
+  exit 0
+  object 704
+.float 4423964061754982399
+  exit 0
+  object 704
+.float 5674481532010495
+  exit 0
+  object 704
+.float -118184332
+  exit 0
+  object 704
+.float -2317599124976828417
+  exit 0
+  object 704
+.float -35718711738367
+  exit 0
+  object 704
+.float 235324472
+  exit 0
+  object 704
+.float -98150187
+  exit 0
+  object 704
+.float 4504250400815185921
+  exit 0
+  object 704
+.float 1908417245478913
+  exit 0
+  object 704
+.float -6648045928185855
+  exit 0
+  object 704
+.float -636589473792
+  exit 0
+  object 704
+.float 84943325626369
+  exit 0
+  object 704
+.float 1138445368875286528
+  exit 0
+  object 704
+.float -327361350336513
+  exit 0
+  object 704
+.float -149301633025
+  exit 0
+  object 704
+.float -3082365042687
+  exit 0
+  object 704
+.float -196770727
+  exit 0
+  object 704
+.float -525103568
+  exit 0
+  object 704
+.float 553133285572609
+  exit 0
+  object 704
+.float 62519823564800
+  exit 0
+  object 704
+.float 3030314846781440
+  exit 0
+  object 704
+.float -322730869187936256
+  exit 0
+  object 704
+.float 1075992887296
+  exit 0
+  object 704
+.float -6757946625097728
+  exit 0
+  object 704
+.float 305571856365125631
+  exit 0
+  object 704
+.float -131622154272769
+  exit 0
+  object 704
+.float -1025913618432
+  exit 0
+  object 704
+.float -686363433490186240
+  exit 0
+  object 704
+.float 1818467137
+  exit 0
+  object 704
+.float 194107285504
+  exit 0
+  object 704
+.float -116550442942464
+  exit 0
+  object 704
+.float -103825158145
+  exit 0
+  object 704
+.float 970192032
+  exit 0
+  object 704
+.float 1246581547193073663
+  exit 0
+  object 704
+.float 2414871534632961
+  exit 0
+  object 704
+.float -343415144448
+  exit 0
+  object 704
+.float 1201799263227478016
+  exit 0
+  object 704
+.float 2170166242705408
+  exit 0
+  object 704
+.float -22925013933883391
+  exit 0
+  object 704
+.float 168209885954049
+  exit 0
+  object 704
+.float -785256601668812800
+  exit 0
+  object 704
+.float 15171365375
+  exit 0
+  object 704
+.float -362272604159
+  exit 0
+  object 704
+.float 880511135
+  exit 0
+  object 704
+.float -4044584319
+  exit 0
+  object 704
+.float 4044584321
+  exit 0
+  object 704
+.float -46455789568
+  exit 0
+  object 704
+.float -31048539832320
+  exit 0
+  object 704
+.float 868813850382696447
+  exit 0
+  object 704
+.float -32263057178623
+  exit 0
+  object 704
+.float -16444545549991935
+  exit 0
+  object 704
+.float -375185904
+  exit 0
+  object 704
+.float -369410490367
+  exit 0
+  object 704
+.float -369410490368
+  exit 0
+  object 704
+.float 504797315071
+  exit 0
+  object 704
+.float 504797315073
+  exit 0
+  object 704
+.float -18213902483456
+  exit 0
+  object 704
+.float -2750941055
+  exit 0
+  object 704
+.float 592209435305181184
+  exit 0
+  object 704
+.float 20112454656
+  exit 0
+  object 704
+.float 2051284417
+  exit 0
+  object 704
+.float -2051284417
+  exit 0
+  object 704
+.float -427207159709696
+  exit 0
+  object 704
+.float 427207159709697
+  exit 0
+  object 704
+.float 1723795707049017344
+  exit 0
+  object 704
+.float 1723795707049017345
+  exit 0
+  object 704
+.float 35330878792007681
+  exit 0
+  object 704
+.float 1338770786818719743
+  exit 0
+  object 704
+.float 526488977407
+  exit 0
+  object 704
+.float -112611874045952
+  exit 0
+  object 704
+.float -1973103951871
+  exit 0
+  object 704
+.float 234869942648832
+  exit 0
+  object 704
+.float -3333570683908128768
+  exit 0
+  object 704
+.float 4253695737855
+  exit 0
+  object 704
+.float 367597583
+  exit 0
+  object 704
+.float -367597585
+  exit 0
+  object 704
+.float -387967792
+  exit 0
+  object 704
+.float 384027404009472
+  exit 0
+  object 704
+.float -3812123777
+  exit 0
+  object 704
+.float 210983848
+  exit 0
+  object 704
+.float 507484661874687
+  exit 0
+  object 704
+.float 8118511733833727
+  exit 0
+  object 704
+.float -4114858513530879
+  exit 0
+  object 704
+.float -1199155899835351041
+  exit 0
+  object 704
+.float 1065007819025022975
+  exit 0
+  object 704
+.float 1536078835617890303
+  exit 0
+  object 704
+.float -1536078835617890303
+  exit 0
+  object 704
+.float -1536078835617890304
+  exit 0
+  object 704
+.float -14871103999
+  exit 0
+  object 704
+.float 93835347
+  exit 0
+  object 704
+.float 6094119887884517376
+  exit 0
+  object 704
+.float 428031856
+  exit 0
+  object 704
+.float -428031856
+  exit 0
+  object 704
+.float -428031857
+  exit 0
+  object 704
+.float 256458537
+  exit 0
+  object 704
+.float 133600842350591
+  exit 0
+  object 704
+.float -398028861431873536
+  exit 0
+  object 704
+.float -4904298741761
+  exit 0
+  object 704
+.float -200004840980479
+  exit 0
+  object 704
+.float -1591734005923839
+  exit 0
+  object 704
+.float -2778321025
+  exit 0
+  object 704
+.float 1571524842618880
+  exit 0
+  object 704
+.float 62282843325202431
+  exit 0
+  object 704
+.float 8127182308584194048
+  exit 0
+  object 704

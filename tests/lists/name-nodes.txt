@@ -1,0 +1,46 @@
+a=b;.byte a=1.;.weak a;.ifdef x;.endif;b=99
+a=b;.byte a;.weak a;b=99
+a=b;.weak a;b=99
+a=b;.weak a;.word 1;b=99
+a=b;.weak a;b=99;.word 1
+a=b;.globl a;b=99
+a=b;.word a;.globl a;b=99
+a=b;.word a;.weak a;b=99
+a=b;.weak a;.word a;b=99
+a=b;.word a;.weak a;b:
+a=b;.word a;.type a,@function;b=99
+a=b;.word a;.size a,4;b=99
+a=b+1;.word a;.weak a;b=99
+a=b;.weak a;b=1.5
+b=99;a=b;.weak a
+b=99;a=b;.word a;.weak a
+a=b;.weak a;b=99;b=98
+a=b;.weak a;.word a;b=1.5
+a=b;.byte a=1.;.weak a;b=99
+a=b;.byte 1.=a;.weak a;b=99
+a=b;.word a=1;.weak a;b=99
+a=b;.word a*2;.weak a;b=99
+a=b;.word a+1.5;.weak a;b=99
+a=b;.word b=1.;.weak a;b=99
+a=b;.word 1.;.weak a;b=99
+.if 0+;.word y-x
+.dword y-x;.if 0+
+.word y-x;.byte 0+
+.word y-x
+.dword y-x
+.dword y-x;x=1
+.octa 'abc\;.if 0+
+.word '4\;.if 000000+
+.word '4\
+blezl $1,fwd sgtiu $5,:,$7;.if 0000+
+blezl $1,fwd sgtiu $5,:,$7
+blezl $1,fwd x $5,:,$7
+a=b;.word a+1.5;.weak a;.globl b;b=99
+a=b;.word a+1.5;.word a;.weak a;.globl b;b=99
+a=b;.word b+1.5;.word a;.weak a;.globl b;b=99
+a=b;.word b+1.5;.word b;.weak a;.globl b;b=99
+a=b;.word a+1.5;.word b;.weak a;.globl b;b=99
+a=b;c=a;.word a+1.5;.word c;.weak a;.globl c;b=99
+a=b;c=a;.word c+1.5;.word a;.weak a;.globl c;b=99
+a=b;.word a+1.5;.half b;.byte a;.weak a;.globl b;b=99
+a=b;.word a+1.5,a+1;.weak a;b=99

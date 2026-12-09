@@ -1,0 +1,233 @@
+## header: \t.set noreorder
+addu $zero,$at,$v0
+addu $v1,$a0,$a1
+addu $a2,$a3,$t0
+addu $t1,$t2,$t3
+addu $t4,$t5,$t6
+addu $t7,$s0,$s1
+addu $s2,$s3,$s4
+addu $s5,$s6,$s7
+addu $t8,$t9,$k0
+addu $k1,$gp,$sp
+addu $fp,$s8,$ra
+addu $kt0,$kt1,$31
+addu $A0,$V0,$SP
+addu a0,a1,a2
+addu $r4,$r5,$r6
+addu $4,$5,$a8
+lw $2,0($sp)
+lwc1 $f0,0($a0)
+add.s $f0,$f1,$f31
+mfc0 $2,$12
+mfc0 $a0,$12
+lw $2,($sp)
+lw $2,4 ( $sp )
+.set noat;addu $1,$at,$1
+$$vf1=$f31;vadd $$vf1,vf2
+$$vf1=$f31;vadd $$vf1,$vf2
+$$vf1=$f31;vadd $$vf1,$vf2,$vf3
+$$vf1=$3;vadd $$vf1,$vf2,$vf3
+$$vf1=5;vadd $$vf1,$vf2,$vf3
+$$vf1=x;vadd $$vf1,$vf2,$vf3
+$vf1=$3;vadd $vf1,$vf2,$vf3
+$vf1=$f3;vadd $vf1,$vf2,$vf3
+vf1=$f3;vadd vf1,$vf2,$vf3
+vf1=$3;vadd $vf2,vf1,$vf3
+$$vf1=$f3;vadd $vf2,$$vf1,$vf3
+$$vf1=$f3;vmove $$vf1,$vf2
+$$vi1=$3;viadd $$vi1,$vi2,$vi3
+$vi1=$3;viadd $vi1,$vi2,$vi3
+$vi1=$3;viadd $vi2,$vi1,$vi3
+$vf1=$3;vlqd. $vf1(
+$vf1=$3;vlqd $vf1(
+$vf1=$3;vlqd $vf1(1
+$vf1=$3;vlqd $vf1 (1)
+$vf1=$3;vlqd $vf1
+$vf1=$3;vlqd $vf1,
+$vf1=$3;vadd $vf1(
+$vf1=$3;vadd $vf1+1
+$vf1=$3;vadd $vf1,$vf2+
+$vf2=$3;vadd $vf1,$vf2(
+$vf1=5;vlqd $vf1(
+vlqd $vf1(
+$vf1=$3;vlqd $vf1(,(--$vi2)
+$vf1=$3;vadd $vf1x(,$vf1,$vf2
+$$vf1=$f31;vadd $$vf1(
+$$vf1=$f31;vlqd $$vf1,(--$vi1)
+$$vf1=$f31;vaddx $$vf1,$vf2,$vf3x
+$vi1=$3;cfc2 $2,$vi1
+$vf1=$3;qmfc2 $2,$vf1
+$vf1=$3;qmtc2 $2,$vf1
+$vf1=$3;lqc2 $vf1,4($3)
+$vf1=$3;lqc2 $2,$vf1
+$vi1=$3;ctc2 $vi1,$vi1
+$vf1=$3;addu $vf1,$vf1,$vf1
+$ACC=$3;vadda $ACC,$vf1,$vf2
+ACC=$3;vadda ACC,$vf1,$vf2
+Q=$3;vaddq $vf1,$vf2,Q
+$Q=$3;vaddq $vf1,$vf2,$Q
+$Q=5;vaddq $vf1,$vf2,$Q
+$vf40=$3;vadd $vf1,$vf2,$vf40
+$vf1x=$3;vaddx $vf1,$vf2,$vf1x
+$vi1=$3;vlqi $vf1,($vi1++)
+$3=$vi1;vlqi $vf1,($3++)
+$vf1=$3;vmove $vf1 x,$vf2
+.equr $3,$4;addu $2,$3,$3
+.equr $3,$4;.equr $3,$5;addu $2,$3,$3
+.equr $sp,$4;addu $2,$sp,$3
+.equr $f3,$4;addu $2,$f3,$3
+.equr $3,$f4;add.s $f2,$3,$f1
+.equr x,$4;.equr x,$5;addu $2,x,x
+x:;.equr x,$5
+.word x;.equr x,$5
+.extern x;.equr x,$5
+.globl x;.equr x,$5;addu $2,x,x
+.equr $3,$3;.word $3
+$3=5;.equr $3,$4;addu $2,$3,$3
+$3=$5;.equr $3,$4;addu $2,$3,$3
+.equr .x,$3;addu $2,.x,.x
+m .macro;.endm;.equr m,$3
+.equr $at,$3;addu $2,$at,$at
+.equr $zero,$3;addu $2,$0,$zero
+x=$4;.equr x,$5;addu $2,x,x
+.equr x,$4;x=$5;addu $2,x,x
+.equr x,$4;y=x;.equr x,$5;addu $2,x,y
+x=$4;y=x;.equr x,$5;addu $2,x,y
+y=x;.equr x,$4;addu $2,y,x;.equr x,$5;addu $2,y,x
+y=x;.equr x,$4;.equr x,$5;addu $2,y,x
+y=x;.equr y,$4;addu $2,y,x
+y=x;x=$3;.equr y,$4;addu $2,y,x
+.equr $3,$4;addu $2,$3,$03
+.equr $3,$4;addu $2,$3,$v1
+.equr $3,$4;x=$3;.equr $3,$5;addu $2,$3,x
+.equr $3,$4;$3=5;.word $3
+.equr x,$4;x=5;.word x
+.equr x,$4;x=5;.equr x,$4
+.equr x,$4;.set x,$6;addu $2,x,x
+.equr x,$4;.equ x,$6;addu $2,x,x
+.equr x,$4;.equiv x,$6;addu $2,x,x
+.equr x,$f4;.equr x,$5;addu $2,x,x
+.equr x,$4;x:
+.equr x,$4;lw $2,4(x);.equr x,$5;lw $2,4(x)
+.equr x,$4;.globl x;.equr x,$5
+.word x;.equr x,$5;addu $2,x,x
+x=5;.equr x,
+x=5;.equr x ,
+x=5;.equr x,,
+x=5;.equr x,$33
+x=5;.equr x,$f1
+x=5;.equr x,$vf1
+x=5;.equr y,$3
+x=5;.equr y,$33
+x=5;.equr y,4
+x=5;.equr y,$vf1
+x=5;.equr y,(
+x=5;.equr y $3
+x=5;.equr $3 ,
+x=5;.equr $3,$f1
+x=5;.equr $3,$vf1
+x=5;.equr $3,"a"
+x=5;.equr $3,(
+x=5;.equr .x
+x=5;.equr .x,$3
+x=5;.equr .x,4
+x=5;.equr .x,$3 x
+x=5;.equr .x,$vf1
+x=5;.equr .x,1+
+x=5;.equr 1 ,
+x=5;.equr 1,,
+x=5;.equr 1,$33
+x=5;.equr 1,y
+x=5;.equr 1,$3 x
+x=5;.equr 1,"a"
+x=5;.equr  ,
+x=5;.equr ,4
+x=5;.equr ,y
+x=5;.equr ,"a"
+x=5;.equs x ,
+x=5;.equs x,,
+x=5;.equs x,y
+x=5;.equs x,$f1
+x=5;.equs x,"a"
+x=5;.equs x,(
+x=5;.equs y
+x=5;.equs y ,
+x=5;.equs y,y
+x=5;.equs y,$f1
+x=5;.equs y,$vf1
+x=5;.equs y,x
+x=5;.equs y,(
+x=5;.equs $3 ,
+x=5;.equs $3,,
+x=5;.equs $3,$vf1
+x=5;.equs $3,"a"
+x=5;.equs $3,1+
+x=5;.equs $3,(
+x=5;.equs $3 $3
+x=5;.equs .x,
+x=5;.equs .x ,
+x=5;.equs .x,$33
+x=5;.equs .x,4
+x=5;.equs .x,$f1
+x=5;.equs .x,$vf1
+x=5;.equs .x,x
+x=5;.equs .x,1+
+x=5;.equs 1
+x=5;.equs 1,,
+x=5;.equs 1,4
+x=5;.equs 1,$f1
+x=5;.equs 1,$3 x
+x=5;.equs 1,"a"
+x=5;.equs 1,1+
+x=5;.equs 1,(
+x=5;.equs 1 $3
+x=5;.equs ,
+x=5;.equs ,$33
+x=5;.equs ,$vf1
+x=5;.equs ,x
+x=5;.equs ,1+
+x=5;.equs ,(
+x=5;.reg x,
+x=5;.reg x ,
+x=5;.reg x,$3
+x=5;.reg x,$f1
+x=5;.reg y
+x=5;.reg y,
+x=5;.reg y,,
+x=5;.reg y,$3
+x=5;.reg y,$33
+x=5;.reg y,$3 x
+x=5;.reg y,$vf1
+x=5;.reg y,x
+x=5;.reg y,"a"
+x=5;.reg y,1+
+x=5;.reg y,(
+x=5;.reg $3,
+x=5;.reg $3 ,
+x=5;.reg $3,,
+x=5;.reg $3,$f1
+x=5;.reg $3,$3 x
+x=5;.reg $3,(
+x=5;.reg $3 $3
+x=5;.reg .x
+x=5;.reg .x,$33
+x=5;.reg .x,(
+x=5;.reg 1,
+x=5;.reg 1,,
+x=5;.reg 1,$3
+x=5;.reg 1,$33
+x=5;.reg 1,4
+x=5;.reg 1,y
+x=5;.reg 1,$f1
+x=5;.reg 1,x
+x=5;.reg 
+x=5;.reg ,
+x=5;.reg  ,
+x=5;.reg ,,
+x=5;.reg ,$3
+x=5;.reg ,$33
+x=5;.reg ,y
+x=5;.reg ,$3 x
+x=5;.reg ,x
+x=5;.reg ,1+
+x=5;.reg ,(

@@ -1,0 +1,76 @@
+x=y+4; .word x;x=3
+x=y+4; .word x;x=3;y=7
+x=y+4; .word x;x=z+3
+x=y+4;y=a; .word x;x=3
+x=y+4; .word x;y=a;x=3
+x=y+4; .word x;y=a;x=3;y=9
+x=y+4;y=8; .word x;x=3
+x=y+4; .word x;y=8;x=3
+x=y+4; .word x;y=8
+x=y; .word x;y=8;x=5
+x=y*2; .word x;y=8;x=5
+x=-y; .word x;y=8;x=5
+x=y+4;z=x+1; .word z;x=5;y=1
+x=y+4;z=x+1;x=5; .word z;y=1
+x=y*4;z=x*2;x=5; .word z;y=1
+x=y*4;z=x*2; .word z;x=5;y=1
+x=y*4;z=x*2; .word z;z=5;y=1
+x=y*4;z=x; .word z;x=5;y=1
+x=y*4;z=x;x=5; .word z;y=1
+x=y*4; .word x+1;x=5;y=1
+x=y*4; .word -x;x=5;y=1
+x=y*4; .word -x;x=q;y=1
+x=y*4; .word -x;y=1
+ .word -x;x=y*4; .word -x;x=5; .word -x;y=1
+.word bar+(z%0
+.word %hi(x*0.0
+.word (z/0
+.word (z/0) x
+.word z/0+(
+.word 1+(z/0),(
+.word (z*0.0+
+.word (-(z*0.0)
+.word (z>0.5
+.word (z*z
+.word (z*z)
+.word (5/0
+.word z<<(
+z=z+1;.word (z
+z=z+1;.word z+
+z=z+1;.word (z+1
+z=z+1;.word (z+1)+
+z=z+1;.word -z+
+x=y+4;.word %lo(%hi(x)
+.macro m;.endm fwd:
+.macro m;.endm fwd;nop
+.macro m;.endm x y;bad
+x=y;y=a==4;.word x;y=5
+x=y;y=a==4;.word x
+x=y;y=a*4;.word x;y=5
+x=y;y=a+4;.word x;y=5
+x=y;.word x;y=5
+x=y;.word x;y=a+4;y=5
+x:;x=y;.word x
+x=y;y=x+1;.word x
+x=y;y=5;.word x;y=a+6
+x=y;.word x;y=a+6;.word x;y=6;.word x
+x=y;y=a+6;u=x+1;y=6;.word u
+x=y;z=x;y=a+6;u=z+1;y=6;.word u
+ .set noreorder; b 1f; bge $2,0x123456789012345678,1f;1: nop
+ bge $2,0x123456789012345678,1f;1: nop
+ .set noreorder; b 1f; ble $2,'abcdefghi',1f;1: nop
+ .set noreorder; b 1f; bge $2,'abcdefghi',1f;1: nop
+ .set noreorder; b 1f; beq $2,'abcdefghi',1f;1: nop
+ bge $2,'abcdefghi',1f;1: nop
+ .set noreorder; .set nomacro; b 1f; bge $2,'abcdefghi',1f;1: nop
+ .set nomacro; bge $2,'abcdefghi',1f;1: nop
+t=%hi(x); addiu $2,$3,t;t=5;x=0x18000
+ li. $f1,1
+x=3; .weakext x
+ .weak x;x=1.5
+ .weak x;x=3
+x=3; .weak x
+x=3; .globl x
+ .weak x;x=y;y=5
+x=y+4;y=a;a:; .word x;x=5
+x=a+4;a:; .word -x;x=5
