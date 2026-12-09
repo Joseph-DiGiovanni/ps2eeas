@@ -1,0 +1,550 @@
+.lcomm x,0x80000000
+  exit 0
+  object 748
+.lcomm x,0x7fffffff
+  exit 0
+  object 748
+.lcomm x,0x80000000;.lcomm y,4
+  exit 0
+  object 800
+.lcomm x,0xffffffff
+  exit 0
+  object 748
+.lcomm x,-1
+  exit 0
+  object 748
+.lcomm x,-4;.lcomm y,4
+  exit 0
+  object 800
+.lcomm x,0x100000000
+  exit 0
+  object 748
+.lcomm x,0x80000000;.word 1
+  exit 0
+  object 812
+.lcomm x,0x80000001;.lcomm y,1
+  exit 0
+  object 800
+.lcomm x,9;.lcomm y,0x80000000
+  exit 0
+  object 860
+.lcomm x,0xfffffffc;.lcomm y,8
+  exit 0
+  object 800
+.lcomm x,-8;.lcomm y,4;.lcomm z,16
+  exit 0
+  object 908
+.lcomm x,0x80000000;.lcomm y,0x80000000;.lcomm z,4
+  exit 0
+  object 848
+.lcomm x,0x80000000;la $2,x
+  exit 0
+  object 872
+.lcomm x,0x80000000;.lcomm y,4;la $2,y
+  exit 0
+  object 924
+.lcomm x,-4;.lcomm y,4;lw $2,y
+  exit 0
+  object 924
+.lcomm x,-4,16;.lcomm y,4
+  exit 0
+  object 800
+.lcomm x,0x80000000;.sbss;.word 1
+  msg p.s(2) : Error : Initialised data in bss section
+  exit 3
+.lcomm x,0x80000000;.sbss;.space 4;.lcomm y,4
+  exit 0
+  object 800
+.lcomm x,-4;.lcomm y,4;.word y
+  exit 0
+  object 924
+.lcomm x,-2;.lcomm y,1;.lcomm z,2
+  exit 0
+  object 848
+.lcomm x,0x80000000;x=.;.word x
+  exit 0
+  object 872
+.lcomm x,-4;.size x,4
+  exit 0
+  object 748
+.comm x,8;.size x,y-x
+  msg p.s(3) : Error : Constant integer expression required
+  exit 3
+.comm x,8;.size x,4
+  exit 0
+  object 672
+.comm x,8;.size x,x-x
+  msg p.s(3) : Error : Constant integer expression required
+  exit 3
+.comm x,8;.size x,y
+  msg p.s(3) : Error : Constant integer expression required
+  exit 3
+.comm x,8;y:;.size x,y-x
+  msg p.s(4) : Error : Constant integer expression required
+  exit 3
+.comm x,8;.word y-x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.word x-y
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.word x-x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.word x+1
+  exit 0
+  object 796
+.comm x,8;y:;.word y-x
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.word .-x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.lcomm x,8;.size x,y-x
+  msg p.s(3) : Error : Constant integer expression required
+  exit 3
+.comm x,8;.size y,y-x
+  msg p.s(3) : Error : Constant integer expression required
+  exit 3
+.comm x,8;.half y-x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;la $2,y-x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.dword y-x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.word x-x+4
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.word (x-x)
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.word 4+x-x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.word x-4
+  exit 0
+  object 796
+.comm x,8;.word x-x;x=4
+  exit 0
+  object 720
+.comm x,8;.word y-x;y:
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.word y-x;y=x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.word x-y;y=x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.space y-x
+  msg p.s(3) : Error : Constant integer expression required
+  exit 3
+.comm x,8;.if y-x;.endif
+  msg p.s(3) : Error : Constant integer expression required
+  msg p.s(4) : Error : Unexpected .endif
+  exit 3
+.comm x,8;addiu $2,$3,y-x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;li $2,x-x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;z=y-x;.word z
+  msg p.s(3) : Error : Value could not be calculated
+  exit 3
+.comm x,8;.comm y,4;.word y-x
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.comm y,4;.size x,y-x
+  msg p.s(4) : Error : Constant integer expression required
+  exit 3
+.comm x,8;.extern y;.word y-x
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.float y-x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.byte x-x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.word x-x,1
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;lw $2,x-x($3)
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.word %hi(x-x)
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.comm x,8;.size x,x-x;.word 1 y
+  msg p.s(3) : Error : Constant integer expression required
+  msg p.s(4) : Error : Unexpected text at end of line
+  exit 3
+.comm x,8;.fill 1,4,x-x
+  msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
+  exit 3
+.comm x,8;.align x-x
+  msg p.s(3) : Error : Constant integer expression required
+  exit 3
+.comm x,8;.org x-x
+  exit 0
+  object 672
+.comm x,8;.word x-x-y
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.word %hi(y-y)
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+x=5;.word %hi(x-x)
+  exit 0
+  object 720
+a:;.word %hi(a-a)
+  exit 0
+  object 752
+.octa x;x=-1
+  exit 0
+  object 736
+.octa x+1;x=0x80000000
+  exit 0
+  object 736
+.octa x;x=0x123456789
+  exit 0
+  object 736
+.octa -x;x=1
+  exit 0
+  object 736
+.octa x;x=1.5
+  exit 0
+  object 736
+.octa x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.octa x;x=y;y=2
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.data;.octa x;x=3
+  exit 0
+  object 736
+.octa x*2;x=3
+  exit 0
+  object 736
+.octa x>>1;x=4
+  exit 0
+  object 736
+.octa x;x:
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.octa 1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.octa x y
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+.octa x,y;x=1;y=2
+  exit 0
+  object 768
+.octa x;x=0x7fffffff
+  exit 0
+  object 736
+.octa x;x=0xffffffff
+  exit 0
+  object 736
+.octa x;x=-0x80000000
+  exit 0
+  object 736
+.octa x;.comm x,4
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.octa x;.extern x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.octa x-y;x:;y:
+  exit 0
+  object 816
+.octa %hi(x);x=0x12345678
+  exit 0
+  object 736
+.octa x;x=$3
+  msg p.s(3) : Error : Value could not be calculated
+  exit 3
+.octa x;x='a'
+  exit 0
+  object 736
+.octa x;x=.
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.octa x;.equ x,5
+  exit 0
+  object 736
+.bss;.octa x;x=1
+  msg p.s(3) : Error : Initialised data in bss section
+  exit 3
+.octa x-.;x=.+4
+  exit 0
+  object 768
+.word 2&x;x=1.5
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
+  exit 3
+.word 2%x;x=1.5
+  exit 0
+  object 720
+.word 2<<x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.word x<<2;x=1.5
+  msg p.s(2) : Error : Can only shift integer values
+  exit 3
+.word 2
+  exit 0
+  object 704
+.word ~x;x=1.5
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
+  exit 3
+.word 2/x;x=0
+  msg p.s(2) : Error : Division by zero
+  exit 3
+.word 2>>x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.word 2<<x;x=y;y=1.5
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+y=2<<x;.word y;x=1.5
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+.byte 2<<x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.half 2<<x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.dword 2<<x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+li $2,2<<x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.word 2<<x,3<<x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.word 2<<x;.word 3<<x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  msg p.s(3) : Error : Shift count must be an integer
+  exit 3
+.space 2<<x;x=1.5
+  msg p.s(2) : Error : Constant integer expression required
+  exit 3
+.float 2<<x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.word 1<<y;y=2.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.word 1>>y;y=0.0
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.word 2<<x;x=2
+  exit 0
+  object 720
+.word x*2;x=1.5
+  exit 0
+  object 720
+.float x*2;x=1.5
+  exit 0
+  object 720
+.word 2^x;x=1.5
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
+  exit 3
+.word !x;x=1.5
+  exit 0
+  object 720
+.word x&&1;x=1.5
+  msg p.s(2) : Error : Syntax error in expression
+  exit 3
+.word 2<<x;.word 1/0;x=1.5
+  msg p.s(3) : Error : Division by zero
+  exit 3
+.word 1<<x;.word z;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.word y<<x;x=1.5
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+addiu $2,$3,2<<x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+lw $2,2<<x($3);x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.word 2<<x;x=1.5;.word 3 y
+  msg p.s(4) : Error : Unexpected text at end of line
+  exit 3
+.word 2<<x;.word y<<z;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.octa 2<<x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.fill 2,4,2<<x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.word %lo(2<<x);x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+.word x<<x;x=1.5
+  msg p.s(2) : Error : Shift count must be an integer
+  exit 3
+cop2 $1
+  msg p.s(2) : Warning : Use of AT register
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+cop2 $k1,$1
+  msg p.s(2) : Warning : Use of AT register
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+cop0 $29
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+cop1 $10
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+cop2 $14,$0
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+cop2 x
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cop2 0x2000000
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
+cop2 0x123456789abcdef
+  msg p.s(2) : Error : Value out of range
+  exit 3
+cop2 0x7fffffff
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
+cop0 0x100000000
+  msg p.s(2) : Error : Value out of range
+  exit 3
+cop2 -1
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
+cop2 0x1ffffff
+  exit 0
+  object 704
+cop2 $vf1
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cop3 1
+  msg p.s(2) : Error : Opcode not available for this processor
+  exit 3
+cop2 0xffffffff
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
+cop2 -0x80000000
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
+cop2 -0x80000001
+  msg p.s(2) : Error : Value out of range
+  exit 3
+cop2 1.5
+  exit 0
+  object 704
+cop2 $f1
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+cop2 $vi1
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cop2 x;x=5
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cop2 1 2
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+cop2 0x2000000 x
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
+cop2
+  msg p.s(2) : Error : Unexpected end of line in expression
+  exit 3
+cop1 0x1ffffff
+  exit 0
+  object 704
+cop0 -1
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
+cop2 'a'
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+c2 1
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+cop2 $3+1
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+.section .reginfo;.word 1
+  exit 0
+  object 708
+.section .reginfo;.word 1,2,3,4,5,6,7
+  exit 0
+  object 732
+.section .reginfo
+  exit 0
+  object 636
+.section .reginfo;.word 1;addu $3,$4,$5
+  exit 0
+  object 712
+.section .reginfo,"a";.word 1
+  exit 0
+  object 708
+.data;.word 2;.section .reginfo;.word 1;.section .foo;.word 3
+  exit 0
+  object 836
+.section .reginfo,"ax";.word 1
+  exit 0
+  object 708
+.section .reginfo;x:;.word x
+  exit 0
+  object 816
+.section .reginfo;.word y
+  exit 0
+  object 804
+.section .reginfo;.space 4;.bss;.section .reginfo;.word 2
+  exit 0
+  object 712
+.section .reginfo,"w",@nobits;.space 8
+  exit 0
+  object 704
+.section .REGINFO;.word 1
+  exit 0
+  object 708
+.section .reginfo;.byte 1
+  exit 0
+  object 704
+.section .mdebug;.word 1
+  exit 0
+  object 704
+.section .pdr;.word 1
+  exit 0
+  object 704
+.section .MIPS.options;.word 1
+  exit 0
+  object 712
+.reginfo;.word 1
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+.section .reginfo;.align 4;.word 1
+  exit 0
+  object 724

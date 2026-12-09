@@ -1,0 +1,14 @@
+# A backslash ending the line in a string is an unknown escape, then the
+# string is unterminated.
+.ascii "ab\
+.asciz "ab\
+.ascii "\
+.byte 'a\
+.word "ab\
+.ascii "ab\\
+.ascii "ab\x
+.ascii "ab\0
+.print "ab\
+.data;.ascii "ab\
+.ascii "a","b\
+.ascii "ab\ " x

@@ -1,0 +1,768 @@
+div $2,$3, ~(0xae1deb0900000001)
+  exit 0
+  object 712
+div $2,$3, ~(0xae1deb0900000000)
+  exit 0
+  object 712
+div $2,$3, ~(0xfe1deb0900000000)
+  exit 0
+  object 712
+div $2,$3, ~(0x8000000000000000)
+  exit 0
+  object 712
+li $2,~(0xae1deb0900000001)
+  exit 0
+  object 704
+dli $2,~(0xae1deb0900000001)
+  exit 0
+  object 728
+dli $2,~(0xae1deb0900000000)
+  exit 0
+  object 728
+subu $2,$3,~(0xae1deb0900000001)
+  exit 0
+  object 708
+div $2,$3,~(0x1ae1deb0900000001)
+  exit 0
+  object 712
+div $2,$3,~(0x1ffffffff00000000)
+  exit 0
+  object 712
+div $2,$3,~0
+  exit 0
+  object 704
+rem $2,$3,~(0xffffffff00000000)
+  exit 0
+  object 712
+div $2,$3,0xffffffffffffffff-0x10000000000000000
+  msg p.s(2) : Error : Value out of range
+  exit 3
+div $2,$3,-0x10000000000000001
+  msg p.s(2) : Error : Value out of range
+  exit 3
+div $2,$3,-0x100000000000000000001
+  msg p.s(2) : Error : Value out of range
+  exit 3
+.word (1/0x10000000000000000);lw $2,%lo(((0x10000000000000000/1))*(0x400000000000000000000000000000))($3)
+  exit 0
+  object 708
+.octa (0x1ffffffffffffffffffffff)/((0x1)%((0x10000000000000000/1)));.octa (0x10000000000000000/1)*0x400000000000000000000000000000
+  exit 0
+  object 736
+.octa (0x1ffffffffffffffffffffff)%((0x1)%((0x10000000000000000/1)));.octa (0x10000000000000000/1)*0x400000000000000000000000000000
+  exit 0
+  object 736
+.octa (0x1fffffffffffffffffffffff)/1;.octa 0x10000000000000000*0x400000000000000000000000000000
+  exit 0
+  object 736
+.octa 0x10000000000000000*0x400000000000000000000000000000
+  exit 0
+  object 720
+lw $2,%lo(0x10000000000000000*0x400000000000000000000000000000)($3)
+  exit 0
+  object 704
+nop;lw $2,%lo(0x10000000000000000)($3)
+  exit 0
+  object 708
+.octa (0x1fffffffffffffffffffffff)/1;lw $2,%lo(0x10000000000000000)($3)
+  exit 0
+  object 736
+.octa (0x1fffffffffffffffffffffff)/1;lw $2,%lo(5)($3)
+  exit 0
+  object 736
+.octa 0/0x10000000000000000;lw $2,%lo(0x10000000000000000*0x400000000000000000000000000000)($3)
+  exit 0
+  object 736
+break;lw $2,%lo(((0x10000000000000000/1))*(0x400000000000000000000000000000))($3)
+  exit 0
+  object 708
+break 0;lw $2,%lo(0x10000000000000000)($3)
+  exit 0
+  object 708
+break ((((0x10000000000000000/-1))/((0x10000000000000000/-1)))*((0x8000010)/(4294967006)))==(((0x1fffffffffffffffffffffff)+(21))/((0x1)%((0x10000000000000000/1))));.octa 0x10000000000000000;.octa 0x10000000000000000/1;.octa 0x400000000000000000000000000000;.octa (0x10000000000000000/1)*0x400000000000000000000000000000;.octa 0x10000000000000000*0x400000000000000000000000000000;.octa 0x10000000000000000*0x4000000000000000000000000000
+  exit 0
+  object 816
+break 0x1fffffffffffffffffffffff/1;.octa (0x10000000000000000/1)*0x400000000000000000000000000000
+  msg p.s(2) : Error : Value out of range
+  exit 3
+break 0==0x1fffffffffffffffffffffff;.octa (0x10000000000000000/1)*0x400000000000000000000000000000
+  exit 0
+  object 736
+break 0==(0x1fffffffffffffffffffffff/1);.octa (0x10000000000000000/1)*0x400000000000000000000000000000
+  exit 0
+  object 736
+break (0x8000010/4294967006)==(0x1fffffffffffffffffffffff/1);.octa (0x10000000000000000/1)*0x400000000000000000000000000000
+  exit 0
+  object 736
+break ((0x10000000000000000/-1)/(0x10000000000000000/-1))==1;.octa (0x10000000000000000/1)*0x400000000000000000000000000000
+  exit 0
+  object 736
+break ((0x10000000000000000/-1)/(0x10000000000000000/-1));.octa (0x10000000000000000/1)*0x400000000000000000000000000000
+  exit 0
+  object 736
+break (0x1fffffffffffffffffffffff+21)/(0x1%(0x10000000000000000/1))==0;.octa (0x10000000000000000/1)*0x400000000000000000000000000000
+  exit 0
+  object 736
+li $2,0x1000000000*-0x8000000
+  exit 0
+  object 708
+dli $2,0x1000000000*-0x8000000
+  exit 0
+  object 708
+beq $2,0x1000000000*-0x8000000,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+blt $2,0x1000000000*-0x8000000,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+bgt $2,0x1000000000*-0x8000000,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+lw $2,0x1000000000*-0x8000000
+  exit 0
+  object 708
+lw $2,0x1000000000*-0x8000000($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+sw $2,0x1000000000*-0x8000000($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+addu $2,$3,0x1000000000*-0x8000000
+  exit 0
+  object 712
+addiu $2,$3,0x1000000000*-0x8000000
+  exit 0
+  object 712
+slt $2,$3,0x1000000000*-0x8000000
+  exit 0
+  object 712
+sgt $2,$3,0x1000000000*-0x8000000
+  exit 0
+  object 712
+div $2,$3,0x1000000000*-0x8000000
+  exit 0
+  object 716
+divu $2,$3,0x1000000000*-0x8000000
+  exit 0
+  object 716
+mul $2,$3,0x1000000000*-0x8000000
+  exit 0
+  object 716
+la $2,0x1000000000*-0x8000000
+  exit 0
+  object 708
+la $2,0x1000000000*-0x8000000($3)
+  exit 0
+  object 712
+and $2,$3,0x1000000000*-0x8000000
+  exit 0
+  object 712
+daddiu $2,$3,0x1000000000*-0x8000000
+  exit 0
+  object 712
+.word 0x1000000000*-0x8000000
+  msg p.s(2) : Error : Value out of range
+  exit 3
+.half 0x1000000000*-0x8000000
+  msg p.s(2) : Error : Value out of range
+  exit 3
+.dword 0x1000000000*-0x8000000
+  exit 0
+  object 712
+.byte 0x1000000000*-0x8000000
+  msg p.s(2) : Error : Value out of range
+  exit 3
+seq $2,$3,0x1000000000*-0x8000000
+  exit 0
+  object 716
+li $2,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 704
+dli $2,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 708
+beq $2,(0x8000000000000000*2)-0x10000000080000000,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+blt $2,(0x8000000000000000*2)-0x10000000080000000,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+bgt $2,(0x8000000000000000*2)-0x10000000080000000,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+lw $2,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 704
+lw $2,(0x8000000000000000*2)-0x10000000080000000($3)
+  exit 0
+  object 704
+sw $2,(0x8000000000000000*2)-0x10000000080000000($3)
+  exit 0
+  object 704
+addu $2,$3,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 704
+addiu $2,$3,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 704
+slt $2,$3,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 704
+sgt $2,$3,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 708
+div $2,$3,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 712
+divu $2,$3,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 712
+mul $2,$3,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 712
+la $2,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 704
+la $2,(0x8000000000000000*2)-0x10000000080000000($3)
+  exit 0
+  object 704
+and $2,$3,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 708
+daddiu $2,$3,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 704
+.word (0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 704
+.half (0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 704
+.dword (0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 712
+.byte (0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 704
+seq $2,$3,(0x8000000000000000*2)-0x10000000080000000
+  exit 0
+  object 712
+li $2,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 704
+dli $2,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 712
+beq $2,(0x8000000000000000*2)-0x10000000000008000,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+blt $2,(0x8000000000000000*2)-0x10000000000008000,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+bgt $2,(0x8000000000000000*2)-0x10000000000008000,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+lw $2,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 704
+lw $2,(0x8000000000000000*2)-0x10000000000008000($3)
+  exit 0
+  object 704
+sw $2,(0x8000000000000000*2)-0x10000000000008000($3)
+  exit 0
+  object 704
+addu $2,$3,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 704
+addiu $2,$3,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 704
+slt $2,$3,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 704
+sgt $2,$3,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 708
+div $2,$3,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 712
+divu $2,$3,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 712
+mul $2,$3,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 712
+la $2,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 704
+la $2,(0x8000000000000000*2)-0x10000000000008000($3)
+  exit 0
+  object 704
+and $2,$3,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 708
+daddiu $2,$3,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 704
+.word (0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 704
+.half (0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 704
+.dword (0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 712
+.byte (0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 704
+seq $2,$3,(0x8000000000000000*2)-0x10000000000008000
+  exit 0
+  object 712
+li $2,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 708
+dli $2,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 712
+beq $2,(0x8000000000000000*2)-0x10000000080000000+1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+blt $2,(0x8000000000000000*2)-0x10000000080000000+1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+bgt $2,(0x8000000000000000*2)-0x10000000080000000+1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+lw $2,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 704
+lw $2,(0x8000000000000000*2)-0x10000000080000000+1($3)
+  exit 0
+  object 704
+sw $2,(0x8000000000000000*2)-0x10000000080000000+1($3)
+  exit 0
+  object 704
+addu $2,$3,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 704
+addiu $2,$3,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 704
+slt $2,$3,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 704
+sgt $2,$3,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 712
+div $2,$3,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 716
+divu $2,$3,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 716
+mul $2,$3,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 716
+la $2,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 708
+la $2,(0x8000000000000000*2)-0x10000000080000000+1($3)
+  exit 0
+  object 704
+and $2,$3,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 712
+daddiu $2,$3,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 704
+.word (0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 704
+.half (0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 704
+.dword (0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 712
+.byte (0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 704
+seq $2,$3,(0x8000000000000000*2)-0x10000000080000000+1
+  exit 0
+  object 716
+li $2,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 708
+dli $2,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 716
+beq $2,(0x8000000000000000*2)-0x10000000080000000-1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+blt $2,(0x8000000000000000*2)-0x10000000080000000-1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+bgt $2,(0x8000000000000000*2)-0x10000000080000000-1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+lw $2,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 704
+lw $2,(0x8000000000000000*2)-0x10000000080000000-1($3)
+  exit 0
+  object 704
+sw $2,(0x8000000000000000*2)-0x10000000080000000-1($3)
+  exit 0
+  object 704
+addu $2,$3,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 704
+addiu $2,$3,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 704
+slt $2,$3,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 704
+sgt $2,$3,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 712
+div $2,$3,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 716
+divu $2,$3,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 716
+mul $2,$3,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 716
+la $2,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 708
+la $2,(0x8000000000000000*2)-0x10000000080000000-1($3)
+  exit 0
+  object 704
+and $2,$3,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 712
+daddiu $2,$3,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 704
+.word (0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 704
+.half (0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 704
+.dword (0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 712
+.byte (0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 704
+seq $2,$3,(0x8000000000000000*2)-0x10000000080000000-1
+  exit 0
+  object 716
+li $2,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 708
+dli $2,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 708
+beq $2,(0x8000000000000000*2)-0x10000000000008000-1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+blt $2,(0x8000000000000000*2)-0x10000000000008000-1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+bgt $2,(0x8000000000000000*2)-0x10000000000008000-1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+lw $2,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 704
+lw $2,(0x8000000000000000*2)-0x10000000000008000-1($3)
+  exit 0
+  object 704
+sw $2,(0x8000000000000000*2)-0x10000000000008000-1($3)
+  exit 0
+  object 704
+addu $2,$3,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 704
+addiu $2,$3,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 704
+slt $2,$3,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 704
+sgt $2,$3,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 712
+div $2,$3,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 716
+divu $2,$3,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 716
+mul $2,$3,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 716
+la $2,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 708
+la $2,(0x8000000000000000*2)-0x10000000000008000-1($3)
+  exit 0
+  object 704
+and $2,$3,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 712
+daddiu $2,$3,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 704
+.word (0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 704
+.half (0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 704
+.dword (0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 712
+.byte (0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 704
+seq $2,$3,(0x8000000000000000*2)-0x10000000000008000-1
+  exit 0
+  object 716
+li $2,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 704
+dli $2,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 712
+beq $2,(0x8000000000000000*2)-0x10000000000008000+1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+blt $2,(0x8000000000000000*2)-0x10000000000008000+1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+bgt $2,(0x8000000000000000*2)-0x10000000000008000+1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+lw $2,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 704
+lw $2,(0x8000000000000000*2)-0x10000000000008000+1($3)
+  exit 0
+  object 704
+sw $2,(0x8000000000000000*2)-0x10000000000008000+1($3)
+  exit 0
+  object 704
+addu $2,$3,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 704
+addiu $2,$3,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 704
+slt $2,$3,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 704
+sgt $2,$3,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 708
+div $2,$3,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 712
+divu $2,$3,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 712
+mul $2,$3,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 712
+la $2,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 704
+la $2,(0x8000000000000000*2)-0x10000000000008000+1($3)
+  exit 0
+  object 704
+and $2,$3,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 708
+daddiu $2,$3,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 704
+.word (0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 704
+.half (0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 704
+.dword (0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 712
+.byte (0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 704
+seq $2,$3,(0x8000000000000000*2)-0x10000000000008000+1
+  exit 0
+  object 712
+li $2,0x1000000000*-0x8000000+1
+  exit 0
+  object 712
+dli $2,0x1000000000*-0x8000000+1
+  exit 0
+  object 712
+beq $2,0x1000000000*-0x8000000+1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+blt $2,0x1000000000*-0x8000000+1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+bgt $2,0x1000000000*-0x8000000+1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+lw $2,0x1000000000*-0x8000000+1
+  exit 0
+  object 708
+lw $2,0x1000000000*-0x8000000+1($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+sw $2,0x1000000000*-0x8000000+1($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+addu $2,$3,0x1000000000*-0x8000000+1
+  exit 0
+  object 716
+addiu $2,$3,0x1000000000*-0x8000000+1
+  exit 0
+  object 716
+slt $2,$3,0x1000000000*-0x8000000+1
+  exit 0
+  object 716
+sgt $2,$3,0x1000000000*-0x8000000+1
+  exit 0
+  object 716
+div $2,$3,0x1000000000*-0x8000000+1
+  exit 0
+  object 720
+divu $2,$3,0x1000000000*-0x8000000+1
+  exit 0
+  object 720
+mul $2,$3,0x1000000000*-0x8000000+1
+  exit 0
+  object 720
+la $2,0x1000000000*-0x8000000+1
+  exit 0
+  object 712
+la $2,0x1000000000*-0x8000000+1($3)
+  exit 0
+  object 716
+and $2,$3,0x1000000000*-0x8000000+1
+  exit 0
+  object 716
+daddiu $2,$3,0x1000000000*-0x8000000+1
+  exit 0
+  object 716
+.word 0x1000000000*-0x8000000+1
+  msg p.s(2) : Error : Value out of range
+  exit 3
+.half 0x1000000000*-0x8000000+1
+  msg p.s(2) : Error : Value out of range
+  exit 3
+.dword 0x1000000000*-0x8000000+1
+  exit 0
+  object 712
+.byte 0x1000000000*-0x8000000+1
+  msg p.s(2) : Error : Value out of range
+  exit 3
+seq $2,$3,0x1000000000*-0x8000000+1
+  exit 0
+  object 720
+li $2,0x1000000000*-0x8000000-1
+  exit 0
+  object 708
+dli $2,0x1000000000*-0x8000000-1
+  exit 0
+  object 708
+beq $2,0x1000000000*-0x8000000-1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+blt $2,0x1000000000*-0x8000000-1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+bgt $2,0x1000000000*-0x8000000-1,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+lw $2,0x1000000000*-0x8000000-1
+  exit 0
+  object 708
+lw $2,0x1000000000*-0x8000000-1($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+sw $2,0x1000000000*-0x8000000-1($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+addu $2,$3,0x1000000000*-0x8000000-1
+  exit 0
+  object 712
+addiu $2,$3,0x1000000000*-0x8000000-1
+  exit 0
+  object 712
+slt $2,$3,0x1000000000*-0x8000000-1
+  exit 0
+  object 712
+sgt $2,$3,0x1000000000*-0x8000000-1
+  exit 0
+  object 712
+div $2,$3,0x1000000000*-0x8000000-1
+  exit 0
+  object 716
+divu $2,$3,0x1000000000*-0x8000000-1
+  exit 0
+  object 716
+mul $2,$3,0x1000000000*-0x8000000-1
+  exit 0
+  object 716
+la $2,0x1000000000*-0x8000000-1
+  exit 0
+  object 708
+la $2,0x1000000000*-0x8000000-1($3)
+  exit 0
+  object 712
+and $2,$3,0x1000000000*-0x8000000-1
+  exit 0
+  object 712
+daddiu $2,$3,0x1000000000*-0x8000000-1
+  exit 0
+  object 712
+.word 0x1000000000*-0x8000000-1
+  msg p.s(2) : Error : Value out of range
+  exit 3
+.half 0x1000000000*-0x8000000-1
+  msg p.s(2) : Error : Value out of range
+  exit 3
+.dword 0x1000000000*-0x8000000-1
+  exit 0
+  object 712
+.byte 0x1000000000*-0x8000000-1
+  msg p.s(2) : Error : Value out of range
+  exit 3
+seq $2,$3,0x1000000000*-0x8000000-1
+  exit 0
+  object 716
+ .octa 549755813888<<70
+  exit 0
+  object 720
+ .octa (549755813888<<70)+8
+  exit 0
+  object 720
+ .octa 0x10000000000000000/-1
+  exit 0
+  object 720
+ .octa 0x10000000000000000/1
+  exit 0
+  object 720
+ .octa 0xf&0x1590e45770a455b0822a27
+  exit 0
+  object 720

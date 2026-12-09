@@ -1,0 +1,66 @@
+.set noat;x=y+1;x=x+1;y=4;li.s $f2,5;.file 2
+.set noat;x=y+1;x=x+1;y=4;li.s $f2,5
+.set noat;x=y+1;x=x+1;y=4;li.s $f2,5;nop
+.set noat;x=y+1;y=4;li.s $f2,5;nop
+.set noat;x=y+1;y=4;li.s $f2,5;.word x
+.set noat;x=y+2;y=4;li.s $f2,5;.word x
+.set noat;x=y+1;x=x+2;li.s $f2,5;.word x
+.set noat;x=a+b;x=x+c;a=1;b=2;c=3;li.s $f2,5;.word x
+.set noat;x=y+1;x=x+1;y=4;la $2,q;.word x
+.set noat;x=y+1;x=x+1;y=4;lw $2,q;.word x
+.set noat;x=y+1;x=x+1;y=4;li $2,0x12345678;.word x
+.set noat;x=y+1;x=x+1;y=4;lwc1 $f2,q;.word x
+.set noat;x=y+1;x=x+1;y=100;li.s $f2,5
+.set noat;x=y+3;x=x+1;y=100;li.s $f2,5
+.set noat;x=y+3;x=x+20;y=100;li.s $f2,5
+.set noat;.lit4;.word 1,2;.text;x=y+3;x=x+20;y=100;li.s $f2,5
+.set noat;nop;nop;x=y+3;x=x+20;y=100;li.s $f2,5
+.set noat;x=y+3;x=x+20;y=100;li.s $f2,5;li.s $f2,6
+.set noat;x=y+3;x=x+20;y=100;li.d $f2,5
+.set noat;x=y+3;x=x+20;y=100;li.s $f2,5;.data;.word 1
+.set noat;x=y+3;x=x+20;x=x+20;y=100;li.s $f2,5;.data;.word 1
+.set noat;.data;.word 1;x=y+3;x=x+20;y=100;.text;li.s $f2,5
+.set noat;x=1+y;x=x+20;y=100;li.s $f2,5
+.set noat;x=y+1;x=20+x;y=100;li.s $f2,5
+.set noat;x=y+1;x=20*x;y=100;li.s $f2,5
+.set noat;x=y+1;x=x+x;y=100;li.s $f2,5
+.set noat;x=y+1;x=-x;y=100;li.s $f2,5
+.set noat;x=y+1;x=(x);y=100;li.s $f2,5
+.set noat;x=y+1;x=x+z;y=100;z=3;li.s $f2,5
+.set noat;x=y+1;x=x+1;li.s $f2,5
+.set noat;x=y+1;x=x+z;li.s $f2,5
+.set noat;x=y+1;x=x+1;.globl x;y=100;li.s $f2,5
+x=y+1;y=.+q;q=4;nop
+x=y+1;x=x+1;y=.+q;q=4;nop
+x=y+1;x=x+1;x=x+1;y=.+q;q=4;nop
+x=y;y=.+q;q=4;nop
+x=y+1;y=z;z=.+q;q=4;nop
+x=y-1;y=.+q;q=4;nop
+.set noat;x=y+3;x=x+20;li.s $f2,5
+.set noat;x=y+3;x=x+20;li.s $f2,5;y=100
+.set noat;x=y+3;x=x+20;li.s $f2,5;y=100+q;q=1
+.set noat;x=y+3;x=x+20;li.s $f2,5;y=.+q;q=1
+.set noat;x=y+3;x=x+20;li.s $f2,5;y:
+.set noat;x=y+3;x=x+20;y=z;z=100;li.s $f2,5
+.set noat;x=y+3;x=x-20;y=100;li.s $f2,5
+.set noat;x=y-3;x=x+20;y=100;li.s $f2,5
+.set noat;x=y-3;x=x-20;y=100;li.s $f2,5
+x=y+3;x=x+20;y=100;.word 1,.
+x=y+3;x=x+20;y=100;.word 1,2,.
+x=y+3;x=x+20;y=100;.word 1,2,.+4
+x=y+3;x=x+20;y=100;.word 1,.+4
+x=y+3;x=x+20;y=100;.word 1,2,.;nop
+x=y+3;x=x+20;y=100;.word 1,2,q;.word x
+x=y+3;x=x+20;y=100;.word 1,2,q;nop
+x=y+3;x=x+20;y=100;.word 1,2,q;nop;q:
+x=y+3;x=x+20;y=100;.word 1,2,q;nop;q=9
+x=3+y;x=x+20;y=100;.word 1,2,.;nop
+x=3+y;x=20+x;y=100;.word 1,2,.+4;nop
+x=y+3;x=x+20;q=100;.word 1,2,q;nop;y=.+w;w=4
+x=3+y;x=x+20;q=100;.word 1,2,q;nop;y=.+w;w=4
+x=3+y;x=x+20;.word 1,2,q;nop;y=.+w;w=4;q=100
+x=y+3;x=x+20;.word 1,2,q;nop;y=.+w;w=4;q=100
+x=y+3;x=x+20;.word 1,2,.;nop;y=.+w;w=4
+x=y+3;x=x+20;.word 1,2,.;nop;y:
+x=y+3;x=x+20;.word 1,2,.;nop;y=1.5
+x=y+3;x=x+20;.word 1,2,.;nop;y=0x10000000000000000

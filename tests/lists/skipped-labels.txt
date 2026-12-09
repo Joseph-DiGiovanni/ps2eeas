@@ -1,0 +1,25 @@
+.if 0;1001: nop;.endif;.word 1001b
+1001: nop;.word 1001b
+1001: nop;.word 1001b;1001: nop;.word 1001b
+1000: nop;.word 1000b;1000: nop;.word 1000b
+999: nop;.word 999b;999: nop;.word 999b
+.word 1001f;1001: nop
+4294967297: nop;.word 1b
+.if 0;4294967297: nop;.endif;.word 1b
+.if 0;1:;.endif;.word 1b
+.if 0;1:;2:;.endif;.word 1b
+.if 0;1:;2:;.endif;.word 1b;.word 2b
+.if 0;1:;2:;.endif;.globl x;.word 1b
+.if 0;1:;2:;.endif;.globl x;.word 2b
+small: .octa 8;.lcomm small,4;.word small
+small: .octa 8;.lcomm small,4;.size small,.-small
+small: .octa 8;.lcomm small,4;.word .-small
+small: .octa 8;.lcomm small,4;x=.-small
+small: .octa 8;.lcomm small,4;.bss;.space small
+small: .octa 8;.lcomm small,4;.bss;.lcomm small,4;.space .-small
+small=4;.lcomm small,4;.word .-small
+.if 0;2: nop;.endif;b 2b
+.if 0;2: nop;2x: nop;.endif;2: b 2b;nop;.word 2f-2b;2:
+.if 0;2;.endif;2: b 2b
+.if 0;2:;.endif;$2A1: nop;2: b 2b
+.if 0;2 :;.endif;2: b 2b

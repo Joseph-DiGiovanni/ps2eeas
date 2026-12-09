@@ -1,0 +1,12 @@
+# A backslash ending a character constant left open
+.word 'ab\
+.word 'a\
+.word '\
+.word 'abc\
+.word 1,'ab\
+.byte 'ab\
+.half 'ab\
+.word "ab\
+.word 'ab\\
+.word 'ab\ # c
+.word 0x12;.word 4;.word 'b\

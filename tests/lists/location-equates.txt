@@ -1,0 +1,59 @@
+# "." set to a register or an expression
+.=$3;li .,5
+.=$3;addu .,$2,$4
+.=$3;addu $2,.,$4
+.=$3;addu $2,$4,.
+.=$3;addu $2,.
+.=$3;lw $2,4(.)
+.=$3;lw $2,(.)
+.=$3;lw $2,.
+.=$3;lw .,4($2)
+.=$3;move $2,.
+.=$3;b .
+.=$3;b *
+.=$3;j .
+.=$3;jr .
+.=$3;jal .,$4
+.=$3;beq .,$2,8
+.=$3;beq $2,.,8
+.=$3;x=.;addu $2,$4,x
+.=$3;x=.;addu $2,x,$4
+.=$3;x=.+4;.word x
+.=$3;x=*;addu $2,$4,x
+.=$3;x=.;li x,5
+.=$f3;add.s $f1,$f2,.
+.=$f3;add.s .,$f2,$f1
+.=$f3;mtc1 $2,.
+.=$3;mfc0 $2,.
+.=$3;mtc1 .,$f2
+.=$3;sll $2,$4,.
+.=$3;break .
+.=$3;.frame .,0,$31
+.=$3;.frame $sp,0,.
+.=$3;.extern x,.
+.=5;.word .
+.=x;.word .
+.=x;b .
+.=.+4;.word .
+.=$3;.=.+4;.word .
+.=$3;teq $2,.
+.=$3;teq .,$2
+.=$3;vcallms .
+.=$3;ctc2 $2,.
+.=$3;mtc0 $2,.
+.=$3;div .,$2
+.=$3;la $2,.
+.=$3;.word .;.globl .
+.equ .,$3;b .
+.equiv .,$3;b .
+.set .,$3;b .
+.equr .,$3;b .
+.equr .,$3;addu $2,$4,.
+.equr .,$3;addu .,$2,$4
+.reg .,$3;b .
+.=vi3;viaddi .,vi2,1
+.equr .,vf3;vadd vf1,vf2,.
+.=$3;.word .-.
+.=$3;.word (.)
+.=$3;li $2,.
+.=$3;li $2,(.)

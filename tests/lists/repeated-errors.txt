@@ -1,0 +1,144 @@
+# Values that are wrong each time they are used
+w=(b-16)<<b;b=8.;w=w+; .fail w
+w=(b-16)<<b;b=8.; .fail w
+w=(b-16)<<b;b=8.;w=w+1; .fail w
+w=16<<b;b=8.;w=w+; .fail w
+w=(b-16)<<b;b=8.;w=w; .fail w
+w=(b-16)<<b;b=8.; .word w; .fail w
+w=(b-16)<<b;b=8.;.fail 1+;.fail w
+w=(b-16)<<b;b=8.;w=w+; .word w
+w=(b-16)<<b;b=8.;w=w+; .if w;.endif
+w=(b-16)<<b;b=8.;.word w+; .fail w
+w=(b-16)<<b;b=8.;.word w+;.fail w;.fail w
+w=(b-16)*b;b=8.;w=w+; .fail w
+w=(b-16)>>b;b=8.;w=w+; .fail w
+w=b<<b;b=8.;w=w+; .fail w
+w=b&1;b=8.;w=w+; .fail w
+w=~b;b=8.;w=w+; .fail w
+w=b%2;b=8.;w=w+; .fail w
+daddiu $2,$4,%hi(%hi($+z))
+daddiu $2,$4,%hi(%hi(z))
+daddiu $2,$4,%hi(%hi(z+1))
+daddiu $2,$4,%hi(z)
+daddiu $2,$4,%hi(.)
+daddiu $2,$4,%hi(%lo(z))
+daddiu $2,$4,%lo(%hi(z))
+daddiu $2,$4,%hi(%hi($))
+daddiu $2,$4,%hi(%hi(.+z))
+daddiu $2,$4,%hi(%hi(y+z))
+daddiu $2,$4,%hi(y+z)
+addiu $2,$4,%hi(%hi($+z))
+lw $2,%hi(%hi($+z))
+lw $2,%hi(%hi($+z))($4)
+li $2,%hi(%hi($+z))
+la $2,%hi(%hi($+z))
+daddiu $2,$4,%hi(%hi($+z));nop
+daddiu $2,$4,%hi(%hi($+z));z=5
+ori $2,$4,%hi(%hi($+z))
+.word %hi(%hi($+z))
+sll $2,$3,%hi(%hi($+z))
+sub $2,$3,%hi(%hi($+z))
+break %hi(%hi($+z))
+pref 1,%hi(%hi($+z))($2)
+daddiu $2,$4,%hi(-($+z))
+daddiu $2,$4,%hi($+z)
+daddiu $2,$4,%hi(%hi($-z))
+daddiu $2,$4,%hi(-$)
+daddiu $2,$4,%hi(-z)
+daddiu $2,$4,%hi(z*2)
+daddiu $2,$4,%hi(%hi(z*2))
+.file 1;x=((q)|4)+.;q=1.; .file 2""; .file 2
+.file 1;x=(q|4)+.;q=1.; .file 2""; .file 2
+.file 1;x=(q|4)+1;q=1.; .file 2""; .file 2
+.file 1;x=q+.;q=1.; .file 2""; .file 2
+.file 1;x=(q|4)+l;q=1.;l:; .file 2""; .file 2
+.file 1;x=(q|4)+l;q=1.; .file 2""; .file 2
+.file 1;x=(q|4)+.;q=1.; .file 2""; .file 2; .file 3
+.file 1;x=(q|4)+.;q=1.; .file 2; .file 3
+.file 1;x=(q|4)-.;q=1.; .file 2""; .file 2
+.file 1;x=(q<<4)+.;q=1.; .file 2""; .file 2
+.file 1;x=(~q)+.;q=1.; .file 2""; .file 2
+.file 1;x=.+(q|4);q=1.; .file 2""; .file 2
+.file 1;x=(q%4)+.;q=1.; .file 2""; .file 2
+li $2,2<(x); la $2,(w+2)*%lo(y);w=-1
+la $2,(w+2)*%lo(y);w=-1
+la $2,(w+2)*%lo(y);w=1
+li $2,x; la $2,(w+2)*%lo(y);w=-1
+li $2,2<x; la $2,(w+2)*%lo(y);w=-1
+li $2,2<x; la $2,w*%lo(y);w=1
+li $2,2<x; la $2,%lo(y)
+nop; la $2,(w+2)*%lo(y);w=-1
+li $2,2<x; lw $2,(w+2)*%lo(y);w=-1
+li $2,2<x; li $2,(w+2)*%lo(y);w=-1
+li $2,2<x; la $2,(w+2)*y;w=-1
+li $2,2<x; la $2,(w+2)*%hi(y);w=-1
+.word 2<x; la $2,(w+2)*%lo(y);w=-1
+li $2,2+x; la $2,(w+2)*%lo(y);w=-1
+daddiu $2,$4,%lo(%lo($+z))
+daddiu $2,$4,%lo($+z)
+daddiu $2,$4,%lo(%hi($+z))
+daddiu $2,$4,%hi(%lo($+z))
+daddiu $2,$4,$+z
+daddiu $2,$4,y+z
+daddiu $2,$4,%hi(%hi(%hi($+z)))
+daddiu $2,$4,%hi(-%hi($+z))
+daddiu $2,$4,%hi(1+%hi($+z))
+daddiu $2,$4,1+%hi($+z)
+daddiu $2,$4,x;x=%hi($+z)
+daddiu $2,$4,%hi(x);x=%hi($+z)
+daddiu $2,$4,%hi(x);x=$+z
+x=%hi($+z);daddiu $2,$4,%hi(x)
+.file 1;x=.-(q|4);q=1.; .file 2; .file 3
+.file 1;x=(q|4)-.;q=1.; .file 2; .file 3
+.file 1;x=(q|4);q=1.; .file 2;.word x+.
+.file 1;x=(q|4);q=1.; .file 2;.word .-x
+.file 1;x=(q|4)+.;q=1.; .file 2;.word .-x
+.file 1;x=(q|4)+.;q=1.; .file 2;.word x
+x=(q|4);q=1.;.word x;.word x+.
+x=1<<(q|4);q=1.;.word x;.word x+1;.word x
+x=1.<<(q|4);q=1.;.word x;.word x+1;.word x
+x=q<<(q|4);q=1.;.word x;.word x+1;.word x
+x=q<<2;q=1.;.word x;.word x+1;.word x
+x=q<<q;q=1.;.word x;.word x+1;.word x
+x=(q|1)<<q;q=1.;.word x;.word x+1;.word x
+x=2<<q;q=1.;.word x;.word x+1;.word x
+x=q|1;lw $2,x;z=1.;q=z
+x=q|1;lw $2,x;q=1.
+x=q|1;la $2,x;q=1.
+x=q|1;li $2,x;q=1.
+x=q|1;lw $2,x($3);q=1.
+x=q|1;sw $2,x;q=1.
+x=q|1;ulw $2,x;q=1.
+x=q|1;addu $2,$2,x;q=1.
+x=q|1;lui $2,x;q=1.
+x=q|1;.word x;q=1.
+x=q|1;l.s $f1,x;q=1.
+x=q|1;ulh $2,x;q=1.
+x=q|1;ush $2,x;q=1.
+x=q|1;beq $2,x,.;q=1.
+x=q<<1;lw $2,x;q=1.
+x=1<<q;lw $2,x;q=1.
+lw $2,x;x=q|1;q=1.
+lw $2,q|1;q=1.
+lw $2,q|1;q=1.;x=q|1
+x=q%2;lw $2,x;q=1.
+x=~q;lw $2,x;q=1.
+x=q|1;lw $2,x+4;q=1.
+x=q|1;lw $2,%lo(x)($2);q=1.
+x=q|1;lw $2,%lo(x)($2);lw $2,%lo(x)($2);q=1.
+x=q|1;lw $2,%lo(x)($2);lw $2,%lo(x)($2);lw $2,%lo(x)($2);q=1.
+x=q|1;.word x;lw $2,%lo(x)($2);q=1.
+x=q|1;.word x;.word %hi(x);.word %hi(x);q=1.
+x=q|1;.word %hi(x);.word %hi(x);q=1.
+x=q+1;lw $2,x;q=1.
+x=q+1;lw $2,x;lw $2,x;q=1.
+x=q+1;lw $2,%lo(x)($2);lw $2,%lo(x)($2);q=1.
+x=%lo(q|1);lw $2,x;q=1.
+x=%lo(q|1);lw $2,x;lw $2,x;q=1.
+x=q|1;y=x;lw $2,y;q=1.
+x=q|1;y=x;lw $2,y+4;q=1.
+x=%lo(q|1);lw $2,%lo(x)($2);lw $2,%lo(x)($2);q=1.
+x=%lo(q|1);lw $2,x;lw $2,%lo(x)($2);q=1.
+x=%lo(q|1);lw $2,x;.word x;q=1.
+x=%lo(q|1);lw $2,x;lui $2,%hi(x);q=1.
+x=%hi(q|1);lw $2,x;lw $2,x;q=1.

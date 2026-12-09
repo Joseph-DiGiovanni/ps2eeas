@@ -1,0 +1,187 @@
+# What a statement reads once an equate refers to itself
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;.word x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,3
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu x,2
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu $2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu $2,$3,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,$3,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;lw $2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;lw 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;lw x,$2
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;lw x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;lw x,4
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;pref 1,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;pref x,1
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;b x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;b x,1
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;b 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;bc1f x,x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;li $2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;li x,2
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;la x,2
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;move $2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;move x,$2
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;move 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;add.s x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;add.s $f1,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;add.s $f1,$f2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;mult x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;mult $2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;div $2,x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;jalr x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;jalr x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;jr x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;tge $2,x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;tge x,$2
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;lui x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;lui $2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;sll $2,$3,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;sll $2,x,$3
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;sll x,3
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;seq 3,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;seq 3,4
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;syscall x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;break x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;break x,x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;cache x,0($2)
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;cache 1,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;ld x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;sd x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;vadd x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;lqc2 x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;ulw 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;dmove 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;abs 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;neg 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;not 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;blt 2,x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;blt 2,3,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;bgtz 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;beqz 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;beqz x,2
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;abs x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;abs x,2
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;ulw x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;rol 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;rol 2,3,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu w,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,w
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,w;addu 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,w;.word w
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;.word w
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,w;.word w;addu 2,w
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;.word w;addu 2,w
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;.word x;addu 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,x;addu 2,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,x+1
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,x-x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,(x)
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,%lo(x)
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,w+1
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;addu 2,c
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;c=9;addu 2,c
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;c=9;.word c;addu 2,c
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;c=q;.word c;addu 2,c
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;c=q+1;.word c;addu 2,c
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;c=q+1;addu 2,c
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;c=x+1;.word c;addu 2,c
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;c=q-w;addu 2,c
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;c=$3;addu 2,c
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;c=$3;addu $2,$2,c;addu 2,c
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;c=r;r=$3;addu $2,$2,c;addu 2,c
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;c=r;r=$3;addu 2,c
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;.space x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;.align x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;.if x;.endif
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;.byte x,x
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;lw $2,x($3)
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;lw $2,x(3)
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;lw 2,x($3)
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;sw 2,4(x)
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;sw 2,4(3)
+x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;sw 2,4(c)
+x=y;y=$3;addu *3,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu 3,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu $3,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu x,3;y=$f4;addu $2,$3,x
+x=y;y=$3;addu x,$f3;y=$f4;addu $2,$3,x
+x=y;y=$3;addu $f3,x;y=$f4;addu $2,$3,x
+x=y;y=$3;add.s $f3,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu $3,x,$f3;y=$f4;addu $2,$3,x
+x=y;y=$3;addu *3,$3,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu $3,*3,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu $3,3,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu *,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu $2,$2,x x;y=$f4;addu $2,$3,x
+x=y;y=$3;.word x;y=$f4;addu $2,$3,x
+x=y;y=$3;bogus x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu *3,x;y=5;.word x
+x=y;y=$3;addu x,*3;y=$f4;addu $2,$3,x
+x=y;y=$3;addu +3,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu (3),x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu %lo(3),x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu *$2,x;y=$f4;addu $2,$3,x
+x=y;y=$3;lw *3,x;y=$f4;addu $2,$3,x
+x=y;y=$3;lw *3,4(x);y=$f4;addu $2,$3,x
+x=y;y=$3;.ifdef x;.endif;y=$f4;addu $2,$3,x
+x=y;y=$3;.irp x,1;.endr;y=$f4;addu $2,$3,x
+x=y;y=$3;lw $2,4(x);y=$f4;addu $2,$3,x
+x=y;y=$3;lw $2,4(x)x;y=$f4;addu $2,$3,x
+x=y;y=$3;add.s $f3,$f3,$f3 x;y=$f4;addu $2,$3,x
+x=y;y=$3;b l,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu $2,$3,$4,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu q q,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu $2,q@,x;y=$f4;addu $2,$3,x
+x=y;y=$3;mfc1 x,3;y=$f4;addu $2,$3,x
+x=y;y=$3;cfc2 x,$vi3;y=$f4;addu $2,$3,x
+x=y;y=$3;qmtc2 x,$vf3;y=$f4;addu $2,$3,x
+x=y;y=$3;blt x,3,q;y=$f4;addu $2,$3,x
+x=y;y=$3;li x,3;y=$f4;addu $2,$3,x
+x=y;y=$3;jalr x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu $2,,x;y=$f4;addu $2,$3,x
+x=y;y=$3;addu $2,x,;y=$f4;addu $2,$3,x
+z=z+1;.word z;x=y;y=$3;addu $2,$3,x
+z=z+1;.word z;x=y;y=$3;lw $2,4(x)
+z=z+1;x=y;y=$3;addu $2,$3,x;.word z;addu $2,$3,x
+z=z+1;x=y;y=$3;addu $2,$3,x;.word z;addu $2,*3,x
+z=z+1;x=$3;.word z;addu $2,$3,x;lw $2,4(x)
+z=z+1;x=y;y=$3;.word z;li x,2
+z=z+1;x=y;y=$3;.word z;cfc2 x,$vi3
+z=z+1;x=y;y=$3;.word z;.ifdef x;.endif
+z=z+1;x=y;y=$3;.word z;.set noat;w=x
+z=z+1;x=y;y=$3;.word z;w=x;addu $2,$3,w
+z=z+1;x=y;y=$3;.word z;.word x
+z=z+1;x=y;y=$3;.word z;.frame x,0,x
+z=z+1;x=y;y=$at;.word z;addu $2,$3,x
+z=z+1;x=y;y=$at;.word z;addu $2,x,x
+z=z+1;x=$at;.word z;addu $2,x,x
+z=z+1;x=y;y=$3;.word z;addu $2,@,x
+z=z+1;x=y;y=$3;.word z;addu $2,x,@
+q:nop;ctc1 $2,$31;bc1f z@;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;bc1f z@;.set nomacro;beql $3,$6,q
+q:nop;ctc1 $2,$31;bc1f z@;nop;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;bc1f z@;nop;nop;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;bc1f z@;nop;nop;nop;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;nop;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;nop;nop;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;nop;nop;nop;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;x=x;.word x;bc1f 1f;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;x=x;.word x;bc1f 1f;nop;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;x=x;.word x;bc1f 1f;nop;nop;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;x=x;bc1f x;nop;nop;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;x=x;bc1f x;.set nomacro;bleul $3,$6,q
+q:nop;ctc1 $2,$31;bc1f z;.set nomacro;bleul $3,$6,q
+q:nop;c.lt.s $f1,$f2;x=x;bc1f x;.set nomacro;bleul $3,$6,q
+q:nop;x=x;bc1f x;.set nomacro;bleul $3,$6,q
+q:nop;x=x;beq $2,$3,x;.set nomacro;bleul $3,$6,q
+q:nop;x=x;.word x;beq $2,$3,1f;.set nomacro;bleul $3,$6,q
+q:nop;x=x;.word x;beq $2,$3,1f;nop;nop;.set nomacro;bleul $3,$6,q
+q:nop;x=x;.word x;beq $2,$3,1f;nop;.set nomacro;bleul $3,$6,q
+q:nop;x=x;.word x;nop;beq $2,$3,1f;nop;.set nomacro;bleul $3,$6,q
+q:nop;x=x;.word x;nop;bc1f 1f;nop;.set nomacro;bleul $3,$6,q
+q:nop;x=x;.word x;bc1f 1f;.set nomacro;bleul $3,$6,q
+q:nop;x=x;nop;.word x;bc1f 1f;.set nomacro;bleul $3,$6,q
+q:nop;x=x;nop;nop;.word x;bc1f 1f;.set nomacro;bleul $3,$6,q

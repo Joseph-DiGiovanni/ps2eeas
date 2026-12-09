@@ -1,0 +1,329 @@
+# What the operands of a statement leave to an equate that shares their sum.
+li.s $f2,((0xffffffffffffffff)*1)-1;lw $2,0xffffffffffffffff
+li.s $f2,(0xffffffffffffffff*1)-1;lw $2,0xffffffffffffffff
+li.s $f2,0xffffffffffffffff-1;lw $2,0xffffffffffffffff
+li.s $f2,0xffffffffffffffff*1;lw $2,0xffffffffffffffff
+li.s $f2,0xffffffffffffffff;lw $2,0xffffffffffffffff
+li.s $f2,1.;lw $2,0xffffffffffffffff
+li.s $f2,1;lw $2,0xffffffffffffffff
+li.s $f2,-0xffffffffffffffff;lw $2,0xffffffffffffffff
+li.s $f2,-1;lw $2,0xffffffffffffffff
+li.s $f2,1+1;lw $2,0xffffffffffffffff
+li.s $f2,1-1;lw $2,0xffffffffffffffff
+li.d $f2,((0xffffffffffffffff)*1)-1;lw $2,0xffffffffffffffff
+li.d $f2,0xffffffffffffffff-1;lw $2,0xffffffffffffffff
+li $2,((0xffffffffffffffff)*1)-1;lw $2,0xffffffffffffffff
+dli $2,((0xffffffffffffffff)*1)-1;lw $2,0xffffffffffffffff
+li.s $2,((0xffffffffffffffff)*1)-1;lw $2,0xffffffffffffffff
+.octa ((0xffffffffffffffff)*1)-1;lw $2,0xffffffffffffffff
+.octa 0xffffffffffffffff-1;lw $2,0xffffffffffffffff
+.octa 0xffffffffffffffff-1-1;lw $2,0xffffffffffffffff
+.octa 0xffffffffffffffff*1;lw $2,0xffffffffffffffff
+.word 0;lw $2,0xffffffffffffffff
+li.s $f2,((0xffffffffffffffff)*1)-1;lw $2,0xfffffffffffffffe
+li.s $f2,((0xffffffffffffffff)*1)-1;lw $2,0xffffffffffff1234
+li.s $f2,((0xffffffffffff1234)*1)-1;lw $2,0xffffffffffffffff
+li.s $f2,((0xffffffffffff1234)*1)-0x11;lw $2,0xffffffffffffffff
+li.s $f2,((0xffffffffffff1234)*1)-0x11;lw $2,0xffffffffffff4567
+li.s $f2,((0xffffffffffff1234)*1);lw $2,0xffffffffffff4567
+li.s $f2,1.,;lw $2,0xffffffffffff4567
+.double ((0xffffffffffff1234)*1)-0x11;lw $2,0xffffffffffff4567
+.float ((0xffffffffffff1234)*1)-0x11;lw $2,0xffffffffffff4567
+.octa ((0xffffffffffff1234)*1)-0x11;lw $2,0xffffffffffff4567
+.set noat;li.s $f2,((0xffffffffffff1234)*1)-0x11;lw $2,0xffffffffffff4567
+lw $2,((0xffffffffffff1234)*1)-0x11;lw $2,0xffffffffffff4567
+li.s $f2,0xffffffffffff1234-0x11-0x22;lw $2,0xffffffffffff4567
+li.s $f2,0xffffffffffff1234+0x11;lw $2,0xffffffffffff4567
+li.s $f2,(0xffffffffffff1234*1)+0x11;lw $2,0xffffffffffff4567
+li.s $f2,(0xffffffffffff1234*1)&0x11;lw $2,0xffffffffffff4567
+li.s $f2,(0xffffffffffff1234/1)-0x11;lw $2,0xffffffffffff4567
+li.s $f2,(0xffffffffffff1234*2)-0x11;lw $2,0xffffffffffff4567
+li.s $f2,-(0xffffffffffff1234*1);lw $2,0xffffffffffff4567
+li.s $f2,-0xffffffffffff1234;lw $2,0xffffffffffff4567
+li.s $f2,0xffffffffffff1234*(1-0x11);lw $2,0xffffffffffff4567
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr. ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr. $5,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr $5,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr. ;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.,;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr ,;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.x,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.,$6;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.,4($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.,4;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.,x;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr .,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr .;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr .,.;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;lw.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;lw.x $5,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;lw ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;lw .,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;add.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;add.,$5,$6;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;add.,4,5;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;add ,4,5;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;add. $4,$5,$6;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sync.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;nop.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;nop ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;nop ($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;nop 1;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;nop 1,2,3;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;nop.x 1,2,3;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sync 1,2,3;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;eret 1,2,3;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;vadd.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;vadd.x,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;vadd.x $vf1,,;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;vadd .,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;jr.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;jr ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;mul.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;la.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;la ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;li.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;li.s ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;li.s,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sge.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sge ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;ulw.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;ulw ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;ulw $5,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;bc1f.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;c.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;add.s,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;add.s ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;mfc1.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;cache ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;cache 1,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;cache.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;pref.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;pref ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;lqc2.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sqc2 ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;padd.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;padd ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;teq.,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;teq ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;.word ,($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.();.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr. ($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr ($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr ($6),($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr ($6),4($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr 4($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr 4($6),4($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr $5,4($6;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr $5,(4)($6);.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr $5,$6,$7;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr 5,6,7;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr 5,($6),7;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr ,,7;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr ,7,;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr 1,,7;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr 1,,;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr ,($6),;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.,($6),;.set nomacro;li $2,x
+x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.,($6),7;.set nomacro;li $2,x
+a=z+5;.half a+16;z=(z)*1;x=y;a=86;b:
+a=z+5;.half a+16;w=(q)*1;a=86;b:
+a=z+5;.half a+16;w=(q)*1;w=86;b:
+a=z+5;.half a+16;w=(q)*1;w=86
+a=z+5;.half a+16;w=(q)*1;w=86;nop
+a=z+5;.half a+16;w=(z)*1;w=86
+a=z+5;.half a+16;z=(z)*1;w=86
+a=z+5;.half a+16;z=(q)*1;w=86
+a=z+5;.word a+16;w=(q)*1;w=86
+a=z+5;.word a+16;w=(q)/1;w=86
+a=z+5;.word a+16;w=1*(q);w=86
+a=z+5;.word a+16;w=(q)*0;w=86
+a=z+5;.word a+16;w=(q)+0;w=86
+a=z+5;.word a+16;w=(q)+1;w=86
+a=z+5;.word a+16;w=q-1;w=86
+a=z+5;.word a+16;w=q*2;w=86
+a=z+5;.word a+16;w=-(-q);w=86
+a=z+5;.word a+16;w=(q)*1
+a=z+5;.word a+16;w=(86)*1
+a=z+5;.word a+16;w=(q)*1;q=86
+a=z+5;.word a+16;w=(q)*1;w=86.
+a=z+5;.word a+16;w=(q)*1;w=86;w=87
+a=z+5;.word a+16;w=(q)*1;w=.
+a=z+5;.word a+16;w=(q)*1;w=z
+a=z+5;.word a+16;w=(q)*1;w=y;y=86
+a=z+5;.word a+16;w=(q)*1;.word 86,2
+a=z+5;.word a+16;.word (q)*1;.word 86
+a=z+5;.word a+16;.word (q)*1;.word 86,2
+a=z+5;.word a+16;.word (q)*2;.word 86,2
+a=z+5;.word a+16;.word (86)*r;.word 86;r=1
+a=z+5;.word a+16;.word (86)*r;.word 87;r=1
+a=z+5;.word a+16;.word (86)*r;.word 87;r=2
+a=z+5;.word a+16;.word (86)*r;.word 87,88;r=2
+a=z+5;.word a+16;.word (86)+r;.word 87;r=2
+a=z+5;.word a+16;.word (86)-r;.word 87;r=2
+a=z+5;.word a;.word (86)-r;.word 87;r=2
+a=z+5;b=a+16;.word a;.word (q)*1;.word 86
+a=z+5;.word a+16;.word a;.word (q)*1;.word 86
+a=z+5;.word a+16;z=1;.word (q)*1;.word 86
+a=z+5;.word a+16;.word q*1;.word 86;z=1
+a=z+5;.half a+16;w=(q)*1;a=86
+a=z+5;.word a+16;w=(q)*1;a=86
+a=z+5;.byte a+16;w=(q)*1;a=86
+a=z+5;.dword a+16;w=(q)*1;a=86
+a=z+5;.half a+16;a=86
+a=z+5;.half a+16;a=86*1
+a=z+5;.half a+16;a=86*2
+a=z+5;.half a+16;a=86+3
+a=z+5;.half a+16;a=80;.half 1,2,3
+a=z+5;.half a+16;a=80;.word 1,2,3
+a=z+5;.half a+16;.word (q)*1;a=86
+a=z+5;.half a+16;.half (q)*1;a=86
+a=z+5;.half a;.half (q)*1;a=86
+a=z+5;.half a+16;.half (q)*1;a=1
+a=z+5;.half a+16;.half (q)*1;a=1;z=2
+a=z+5;.half a+16;.half q+1;a=1
+a=z+5;.half a+16;.half q*2;a=1
+a=z+5;.half a+16;.half q-1;a=1
+a=z+5;.half a+16;.half -q;a=1
+a=z+5;.half a+16;.half 1,2,q;a=1
+a=z+5;.half a+16;.half 1,2,3;a=1
+a=z+5;.half a+16;.half q*2;a=1;q=2
+a=z+5;.half a+16;.half q*1;a=1;q=2
+a=z+5;.half a+16;.half q*1;a=1;.half 7
+a=z+5;.half a+16;.half q*1;a=1;nop
+a=z+5;.half a+16;w=q*1;w=1;a=1
+a=z+5;.half a+16;w=q*1;a=1;w=2
+a=z+5;.half a+16;w=q*1;a=1;w=q
+a=z+5;addiu $2,$3,a+16;w=(q)*1;a=86
+.set nomacro;a=z+5;addiu $2,$3,a+16;w=(q)*1;a=86
+.set nomacro;a=z+5;lw $2,a+16($3);w=(q)*1;a=86
+a=z+5;lw $2,a+16($3);w=(q)*1;a=86
+a=z+5;lw $2,a+16;w=(q)*1;a=86
+a=z+5;la $2,a+16;w=(q)*1;a=86
+a=z+5;li $2,a+16;w=(q)*1;a=86
+a=z+5;j a+16;w=(q)*1;a=86
+a=z+5;b a+16;w=(q)*1;a=86
+z=1;a=q+5;.half a+16;w=z*1;a=86
+a=z+5;.half a+16;w=q*2;a=86;b:
+a=z+5;.half a+16;w=(q)*1;a=86;nop
+a=z+5;.half a+16;w=q*2;a=86;nop
+a=z+5;.half a+16;w=(q)*1;a=86;b:;nop
+a=z+5;.half a+16;w=q*2;a=86;b:;nop
+a=z+5;.half a+16;w=(q)*1;a=86;b: nop
+a=z+5;.half a+16;w=q*2;a=86;b: nop
+a=z+5;.half a+16;w=(q)*1;a=86;b:;.word 5
+a=z+5;.half a+16;w=q*2;a=86;b:;.word 5
+a=z+5;.half a+16;w=(q)*1;a=86;b: .word 5
+a=z+5;.half a+16;w=q*2;a=86;b: .word 5
+a=z+5;.half a+16;w=(q)*1;a=86;1:
+a=z+5;.half a+16;w=q*2;a=86;1:
+a=z+5;.half a+16;w=(q)*1;a=86;b:;c:
+a=z+5;.half a+16;w=q*2;a=86;b:;c:
+a=z+5;.half a+16;w=(q)*1;a=86;.text
+a=z+5;.half a+16;w=q*2;a=86;.text
+a=z+5;.half a+16;w=(q)*1;a=86;.set nomacro
+a=z+5;.half a+16;w=q*2;a=86;.set nomacro
+a=z+5;.half a+16;w=(q)*1;a=86;.align 2
+a=z+5;.half a+16;w=q*2;a=86;.align 2
+a=z+5;.half a+16;w=(q)*1;a=86;.globl q
+a=z+5;.half a+16;w=q*2;a=86;.globl q
+a=z+5;.half a+16;w=(q)*1;a=86;#x
+a=z+5;.half a+16;w=q*2;a=86;#x
+a=z+5;.half a+16;w=(q)*1;a=86;b:;#x
+a=z+5;.half a+16;w=q*2;a=86;b:;#x
+a=z+5;.half a+16;w=(q)*1;a=86;b: #x
+a=z+5;.half a+16;w=q*2;a=86;b: #x
+a=z+5;.half a+16;w=(q)*1;a=86;.ent b
+a=z+5;.half a+16;w=q*2;a=86;.ent b
+a=z+5;.half a+16;w=(q)*1;a=86;.word
+a=z+5;.half a+16;w=q*2;a=86;.word
+a=z+5;.half a+16;w=(q)*1;a=86;lab
+a=z+5;.half a+16;w=q*2;a=86;lab
+a=z+5;.half a+16;w=(q)*1;a=86;b: 
+a=z+5;.half a+16;w=q*2;a=86;b: 
+a=z+5;.half a+16;w=(q)*1;a=86; b:
+a=z+5;.half a+16;w=q*2;a=86; b:
+a=z+5;.half a+16;w=(q)*1;a=86;b:;.text
+a=z+5;.half a+16;w=q*2;a=86;b:;.text
+a=z+5;.half a+16;w=(q)*1;a=86;b:;.align 2
+a=z+5;.half a+16;w=q*2;a=86;b:;.align 2
+a=z+5;.half a+16;w=(q)*1;a=86;b:;.globl q
+a=z+5;.half a+16;w=q*2;a=86;b:;.globl q
+a=z+5;.half a+16;w=(q)*1;a=86;b:;d=5
+a=z+5;.half a+16;w=q*2;a=86;b:;d=5
+a=z+5;.half a+16;w=(q)*1;a=86;b:;d=q
+a=z+5;.half a+16;w=q*2;a=86;b:;d=q
+a=z+5;.half a+16;w=(q)*1;a=86;b:;d=1+1
+a=z+5;.half a+16;w=q*2;a=86;b:;d=1+1
+a=z+5;.half a+16;w=(q)*1;a=86;syscall
+a=z+5;.half a+16;w=q*2;a=86;syscall
+a=z+5;.half a+16;w=(q)*1;a=86;eret
+a=z+5;.half a+16;w=q*2;a=86;eret
+a=z+5;.half a+16;w=(q)*1;a=86;addu $2,$3,$4
+a=z+5;.half a+16;w=q*2;a=86;addu $2,$3,$4
+a=z+5;.half a+16;w=(q)*1;a=86;.space 0
+a=z+5;.half a+16;w=q*2;a=86;.space 0
+a=z+5;.half a+16;w=(q)*1;a=86;.macro m;.endm
+a=z+5;.half a+16;w=q*2;a=86;.macro m;.endm
+a=z+5;.half a+16;w=(q)*1;a=86;.if 1;.endif
+a=z+5;.half a+16;w=q*2;a=86;.if 1;.endif
+a=z+5;.half a+16;w=(q)*1;a=86;.if 0;.endif
+a=z+5;.half a+16;w=q*2;a=86;.if 0;.endif
+a=z+5;.half a+16;w=(q)*1;a=86;b:;.if 0;.endif
+a=z+5;.half a+16;w=q*2;a=86;b:;.if 0;.endif
+a=z+5;.half a+16;w=(q)*1;a=86;b:;.macro m;.endm
+a=z+5;.half a+16;w=q*2;a=86;b:;.macro m;.endm
+a=z+5;.half a+16;w=(q)*1;a=86;.macro m;b:;.endm;m
+a=z+5;.half a+16;w=q*2;a=86;.macro m;b:;.endm;m
+a=z+5;.half a+16;w=(q)*1;a=86;.rept 1;b:;.endr
+a=z+5;.half a+16;w=q*2;a=86;.rept 1;b:;.endr
+a=z+5;.half a+16;w=(q)*1;a=86;.rept 1;nop;.endr
+a=z+5;.half a+16;w=q*2;a=86;.rept 1;nop;.endr
+a=z+5;.half a+16;w=(q)*1;a=86;.rept 1;b:;.endr;nop
+a=z+5;.half a+16;w=q*2;a=86;.rept 1;b:;.endr;nop
+a=z+5;.half a+16;w=(q)*1;a=86;.include "p2"
+a=z+5;.half a+16;w=q*2;a=86;.include "p2"
+a=z+5;.half a+16;w=(q)*1;a=86;.end
+a=z+5;.half a+16;w=q*2;a=86;.end
+a=z+5;.half a+16;w=(q)*1;a=86;b:;.end
+a=z+5;.half a+16;w=q*2;a=86;b:;.end
+a=z+5;.half a+16;w=(q)*1;a=86;add
+a=z+5;.half a+16;w=q*2;a=86;add
+a=z+5;.half a+16;w=(q)*1;a=86;.data
+a=z+5;.half a+16;w=q*2;a=86;.data
+a=z+5;.half a+16;w=(q)*1;a=86;b:;.data;c:
+a=z+5;.half a+16;w=q*2;a=86;b:;.data;c:
+a=z+5;.half a+16;w=(q)*1;a=86;.data;c:
+a=z+5;.half a+16;w=q*2;a=86;.data;c:
+a=z+5;.half a+16;w=(q)*1;a=86;nop;c: .word 5
+.half .;b:;b 3
+b 3
+b 3;b:
+.byte x;nop
+b:;.byte x;nop
+.half %lo(x);b:
+a=z+5;.word a+16;w=(q)*1;a=86;break
+a=z+5;.word a+16;w=(q)*1;a=86;break 8
+a=z+5;.word a+16;w=(q)*1;a=86;break 8,9
+a=z+5;.word a+16;w=(q)*1;a=86;syscall
+a=z+5;.word a+16;w=(q)*1;a=86;syscall 3
+a=z+5;.word a+16;w=(q)*1;a=86;visubi $vi1,$vi2,8
+a=z+5;.word a+16;w=(q)*1;a=86;visub $vi1,8
+a=z+5;.word a+16;w=(q)*1;a=86;cfc2 $2,$3
+a=z+5;.word a+16;w=(q)*1;a=86;qmtc2 $2,$vf1
+a=z+5;.word a+16;w=(q)*1;a=86;teq $2,$3
+a=z+5;.word a+16;w=1*(q);a=86;break
+a=z+5;.word a+16;w=1*(q);a=86;break 8
+a=z+5;.word a+16;w=1*(q);a=86;break 8,9
+a=z+5;.word a+16;w=1*(q);a=86;syscall
+a=z+5;.word a+16;w=1*(q);a=86;syscall 3
+a=z+5;.word a+16;w=1*(q);a=86;visubi $vi1,$vi2,8
+a=z+5;.word a+16;w=1*(q);a=86;visub $vi1,8
+a=z+5;.word a+16;w=1*(q);a=86;cfc2 $2,$3
+a=z+5;.word a+16;w=1*(q);a=86;qmtc2 $2,$vf1
+a=z+5;.word a+16;w=1*(q);a=86;teq $2,$3

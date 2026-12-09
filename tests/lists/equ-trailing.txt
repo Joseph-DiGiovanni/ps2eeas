@@ -1,0 +1,14 @@
+# .equ and .equiv set their symbol though text after the expression is
+# an error.
+.equ y,1 x;y:
+.equiv y,1 x;y:
+.equ y,1 x;.word y
+.equ y,z x;.word y;z=2
+.equ y,z+1 x;.word y;z=2
+.data;a:;.equ y,a x;y:
+.equ y,$2 x;.word y
+.equ y,1,2;y:
+.equiv y,1 x;.equiv y,2
+.equ y,1 x
+y=1 x;y:
+.set y,1 x;y:

@@ -1,0 +1,21 @@
+# Shifts of and by what a wrong operator left
+q=4&l;l=1.;z=y&q;m=2.<<q
+q=4&l;l=1.;z=y&q;m=q<<2.
+q=4&l;l=1.;z=y&q;m=q<<q;n=m<<2
+q=4&l;l=1.;z=y&q;m=2<<q;n=m+1
+q=4&l;l=1.;z=y&q;m=2<<q;n=2<<m
+q=4&l;l=1.;z=y&q;m=2<<q;.word m
+q=4&l;l=1.;z=y&q;.word 2<<q;.word 2>>q
+q=4&l;l=1.;z=y&q;.word 2<<%lo(q)
+q=4&l;l=1.;z=y&q;.word x<<q
+q=4&l;l=1.;z=y&q;.word x<<q;x=4
+q=4&l;l=1.;z=y&q;.word 2<<q+x;x=4
+q=4&l;l=1.;z=y&q;sll $2,$3,2<<q
+q=~l;l=1.;z=y&q;.word 2<<q
+q=l<<4;l=1.;z=y&q;.word 2<<q
+q=l<<4;l=1.;z=y&q;.word q<<q
+q=l/0;l=1.;z=y&q;.word 2<<q
+q=l%3;l=1.;z=y&q;.word 2<<q
+q=l%3;l=1.;z=y&q;.word q<<q;.word q<<2
+q=%lo(l);l=1.;z=y&q;.word q<<q;.word 2<<q
+q=-l;l=1.;z=y&q;.word q<<q;.word 2<<q

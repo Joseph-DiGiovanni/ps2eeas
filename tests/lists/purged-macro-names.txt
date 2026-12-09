@@ -1,0 +1,27 @@
+.macro b;.endm;.purgem b
+.macro b;.endm;.purgem b;.word b;b:
+.macro b;.endm;.purgem b;b=5
+a: .space 6;.ent b;.size b,0;b:
+a: .space 6;.ent b;b:;.size b,0
+.lcomm .L2,3;.lcomm $L1,4,0
+.lcomm .L2,3;.lcomm $L1,4,1
+.lcomm .L2,3;.lcomm $L1,4,4
+.lcomm .L2,3;.lcomm b,1;.lcomm c,8,0;.sbss;.space 3;.word 0;.lcomm d,1,0;.lcomm e,4,0;.word 0
+.lcomm .L2,3;.lcomm $L1,8,0;.sbss;x:
+.macro b;.endm;.purgem b;lw $2,b
+.macro b;.endm;.purgem b;lw $2,b;.sdata;b: .word 1
+.macro b;.endm;.purgem b;.bss;b: .space 4
+.extern b,0;.bss;b: .space 4
+.extern b,0;lw $2,b
+.macro b;.endm;.purgem b;.ifdef b;.err;.endif;.ifndef b;.err;.endif
+.macro b;.endm;.purgem b;.extern b,4;lw $2,b
+.macro b;.endm;.purgem b;.globl b;lw $2,b
+.macro b;.endm;.purgem b;.comm b,4;lw $2,b
+.macro b;.endm;.purgem b;.equiv b,4
+.macro b;.endm;.purgem b;.ent b;nop;.end b
+.macro b;.endm;.purgem b;.macro b;.endm;b;.purgem b;.word b
+nop;.type f2,@function;.size f2,12;.ent f2;f2:nop
+nop;.size f2,12;.ent f2;f2:nop
+.sbss;.space 4;.word x;.lcomm a,4,0;.word y;x: .space 1
+.sbss;x: .space 4;.lcomm a,4,0;y: .space 1;.lcomm b,3;.sdata;.word x,y,a,b
+.sbss;.space 100;.lcomm a,4,0;.space 3

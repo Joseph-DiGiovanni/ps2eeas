@@ -1,0 +1,168 @@
+# Equates set to a name that becomes a macro or a repeat's variable.
+y=x;.irp x,a;nop;.endr
+y=x;.irp x,a;.word x;.endr
+y=x;.irp x,5;.word x;.endr
+y=x;.irp x,a,b;.word 1;.endr
+y=x;.irp x,a,b;.word 1;.endr;.word y
+.word x;.irp x,a;nop;.endr
+y=x+1;.irp x,a;nop;.endr
+y=x;.irpc x,a;nop;.endr
+y=x;.irpc x,ab;.word 1;.endr
+y=x;.rept 1;nop;.endr
+y=x;z=y;.irp x,a;nop;.endr
+.irp x,a;nop;.endr;y=x
+.irp x,a;nop;.endr;y=x;.word y
+.irp x,a;y=x;nop;.endr
+.irp x,a;y=\x;nop;.endr
+y=x;.irp x,a;nop;.endr;x=5
+x=5;y=x;.irp x,a;nop;.endr
+x=5;y=x;.irp x,a;nop;.endr;.word y
+x=5;.irp x,a;nop;.endr;.word x
+.irp x,a;nop;.endr;.word x
+.irp x,a;nop;.endr;x=5;.word x
+.irp x,a;nop;.endr;x:
+x:;.irp x,a;nop;.endr
+.globl x;.irp x,a;nop;.endr
+.globl y;y=x;.irp x,a;nop;.endr
+y=x;.macro x a;nop;.endm;x 1
+y=a;.macro x a;nop;.endm;x 1
+y=a;.macro x a;nop;.endm
+.macro x a;nop;.endm;x 1;y=a
+y=x;.irp x,a;nop
+y=x;.irp x,;nop;.endr
+y=x;.irp x;nop;.endr
+y=x;.irp X,a;nop;.endr
+y=X;.irp x,a;nop;.endr
+y=x;.irp x,"a";nop;.endr
+y=x*2;.irp x,a;nop;.endr
+y=-x;.irp x,a;nop;.endr
+y=%lo(x);.irp x,a;nop;.endr
+y=w+x;.irp x,a;nop;.endr
+y=x;x=z;.irp x,a;nop;.endr
+.word y;y=x;.irp x,a;nop;.endr
+li $2,x;.irp x,a;nop;.endr
+li $2,y;y=x;.irp x,a;nop;.endr
+b x;.irp x,a;nop;.endr
+.type x,@function;.irp x,a;nop;.endr
+.size x,4;.irp x,a;nop;.endr
+.size f,x;f:;.irp x,a;nop;.endr
+.extern x,4;.irp x,a;nop;.endr
+.set y,x;.irp x,a;nop;.endr
+y=x;.if 0;.irp x,a;nop;.endr;.endif
+y=x;z=x;.irp x,a;nop;.endr
+y=x;z=w/0;.irp x,a;nop;.endr
+z=w/0;y=x;.irp x,a;nop;.endr
+z=1/0+w;y=x;.irp x,a;nop;.endr
+y=x;.irp x,a;nop;.endr;.file 1 "a"
+y=x;.irp x,a;nop;.endr;.file 1 "a";.word y
+y=x;.irp x,a;nop;.endr;.file 1 "a";x=5
+y=x;.irp x,a;nop;.endr;.file 1 "a";.file 2 "b"
+y=x;.macro x;nop;.endm;.file 1 "a"
+y=x;.macro x;nop;.endm;.purgem x;.file 1 "a"
+y=x;.macro x;nop;.endm;.purgem x
+y=x;.macro x a;nop;.endm
+y=x;.macro x a;nop;.endm;.word y
+y=a;.macro x a;.word y;.endm;x 1
+y=a;.macro x a;.word y;.file 1 "z";.endm;x 1
+y=x;.rept 2;y=x;.endr;.irp x,a;nop;.endr
+.word 1/w;y=x;.irp x,a;nop;.endr
+y=x;.irp x,a;nop;.endr;.byte 300;.word y+3
+y=x;.irp x,a;nop;.endr;.globl y
+y=x;.irp x,a;nop;.endr;.ent f;f:
+y=x;.irp x,a;nop;.endr;bad
+y=$2;.irp $2,a;nop;.endr
+y=x;.irp x,a;nop;.endr;y=5
+y=x;.irp x,a;nop;.endr;y=z
+y=x;y=5;.irp x,a;nop;.endr
+.equ y,x;.irp x,a;nop;.endr
+.equr y,x;.irp x,a;nop;.endr
+y=y;.irp x,a;nop;.endr
+y=x;x=y;.irp x,a;nop;.endr
+y=.text;.irp x,a;nop;.endr
+y=1b;.irp x,a;nop;.endr
+y=x;.irp x,a;nop;.endr;.section foo;.word 1,q
+.equ x,y;y=q&v
+x=y;y=q&v
+.equiv x,y;y=q&v
+.equ x,y;.equ y,q&v
+x=y;z=x;y=q&v
+y=q&v;x=y
+.equ x,y;.equ z,x;y=q&v
+.equ z,1;.equ x,y;y=q&v
+.word x;x=y;y=q&v
+.word x;.equ x,y;y=q&v
+.word y;.equ x,y;y=q&v
+.word y;x=y;y=q&v
+.equ x,y;y=q&v;.file 1;.file 2
+.equ x,y+1;y=q&v
+.equ x,y+1;y=5
+.equ x,y;y=5;.word x
+.equ x,y;.word x;.word y
+.globl y;.equ x,y;y=q&v
+.globl x;.equ x,y;y=q&v
+.equ x,y;y=a*1.5;a=1;.word x&1
+.equ x,y;.globl x;.globl y;.equ z,q;.globl z
+x=y;.globl x;.globl y;z=q;.globl z
+.equ x,q+
+.equ x,q+;.word 1
+.equ x,;.globl x
+.equ a,b;.equ c,d;.globl a;.globl b;.globl c;.globl d
+.equ x,1b
+.equ x,$2
+.equ x,x
+.equ x,x;y=x
+.equiv x,x
+.equiv x,x+1
+.equ x,x+1
+.equ $l,y;y=q&v
+.equiv x,5;.equiv x,6
+.equ x,5 6
+.end x
+.end x;.word 1
+.end x;.word x
+.end x;.globl x
+.word 1;.end x
+.end x;q=(5)*v;x=q;.file 1;.file 2
+.ent f;f:;.end x
+.ent f;f:;.end x;q=(5)*v;x=q;.file 1;.file 2
+.ent f;f:;.end;q=(5)*v;x=q;.file 1;.file 2
+.ent x;q=(5)*v;x=q;.file 1;.file 2
+.globl x;q=(5)*v;x=q;.file 1;.file 2
+.type x,@object;q=(5)*v;x=q;.file 1;.file 2
+.size x,4;q=(5)*v;x=q;.file 1;.file 2
+.weak x;q=(5)*v;x=q;.file 1;.file 2
+.extern x;q=(5)*v;x=q;.file 1;.file 2
+.extern x,4;q=(5)*v;x=q;.file 1;.file 2
+.purgem x;q=(5)*v;x=q;.file 1;.file 2
+.ifdef x;.endif;q=(5)*v;x=q;.file 1;.file 2
+.ifndef x;.endif;q=(5)*v;x=q;.file 1;.file 2
+.if def(x);.endif;q=(5)*v;x=q;.file 1;.file 2
+.comm x;q=(5)*v;x=q;.file 1;.file 2
+.lcomm x;q=(5)*v;x=q;.file 1;.file 2
+.weakext x;q=(5)*v;x=q;.file 1;.file 2
+.stabs "x",100,0,0,x;q=(5)*v;x=q;.file 1;.file 2
+.frame $2,4,$3;.mask 0,x;q=(5)*v;x=q;.file 1;.file 2
+.loc 1 x;q=(5)*v;x=q;.file 1;.file 2
+.bgnb x;q=(5)*v;x=q;.file 1;.file 2
+.macro x;.endm;.purgem x;q=(5)*v;x=q;.file 1;.file 2
+.macro m x;.endm;q=(5)*v;x=q;.file 1;.file 2
+.ent x+;q=(5)*v;x=q;.file 1;.file 2
+.word x+;q=(5)*v;x=q;.file 1;.file 2
+.word x x;q=(5)*v;x=q;.file 1;.file 2
+.word 1 x;q=(5)*v;x=q;.file 1;.file 2
+.space x;q=(5)*v;x=q;.file 1;.file 2
+.section x;q=(5)*v;x=q;.file 1;.file 2
+.set x,1;q=(5)*v;x=q;.file 1;.file 2
+.set x;q=(5)*v;x=q;.file 1;.file 2
+x;q=(5)*v;x=q;.file 1;.file 2
+.gpword x;q=(5)*v;x=q;.file 1;.file 2
+.err x;q=(5)*v;x=q;.file 1;.file 2
+.cpload x;q=(5)*v;x=q;.file 1;.file 2
+.frame x,4,$31;q=(5)*v;x=q;.file 1;.file 2
+.livereg x,4;q=(5)*v;x=q;.file 1;.file 2
+.alias x,$2;q=(5)*v;x=q;.file 1;.file 2
+.aent x;q=(5)*v;x=q;.file 1;.file 2
+.def x;q=(5)*v;x=q;.file 1;.file 2
+lw x;q=(5)*v;x=q;.file 1;.file 2
+lw $2 x;q=(5)*v;x=q;.file 1;.file 2
+add $2,x,$3;q=(5)*v;x=q;.file 1;.file 2

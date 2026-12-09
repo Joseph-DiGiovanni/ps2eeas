@@ -1,0 +1,474 @@
+y=x+2.;.byte y;.word 0,0,0,y+70000;.word 0,0,0,0,0,0x11111111111111111111;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Value out of range
+  exit 3
+y=x+2.;.byte y;.byte 0,0,0,y+65500;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=2.;.word ext,ext,ext,ext,ext,ext;z=w+1;.dword 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+y=x+2;.word y;.word 0,0,0,y+0x500000000;bne $2,y,l;x=4
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=2.;.word 0,0,0,0,0,-5;z=w+1;.dword 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.word 0,0,0,y+2;.word 0,0,0,0,0,0x11111111111111111111;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Value out of range
+  exit 3
+y=x+2;.word y;.word 0,y+0x500;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.half y;.word 0,0,0,y+2;.word 0,0,0,0,0,5;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.half y;.word 0,0,0,y+70000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.byte 0,0,0,y+-300;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=2.;.dword 0,0,0,0,0,0x4100000000000000;z=w+1;.byte 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+x=2.;.word ext,ext,ext,ext,ext,ext;z=w+1;.word 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.dword 0,0,0,y+-300;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.word 0,0,0,y+70000;.word 0,0,0,2+3;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=2.;.word ext,ext,ext,ext,ext,ext;z=w+1;.half 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.half y;.word 0,0,0,y+-300;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.word 0,0,0,0,y;.word 0,0,0,y+0x500000000;bne $2,3,l;x=4
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.word 0,0,0,y+65500;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.word 0,0,0,y+70000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.half y;.word 0,0,0,y+2;.word 0,0,0,0,0,-1;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.word y;.word 0,0,0,y+5000000000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.word y;.word 0,0,0,y+300;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.dword 0,0,0,y+0x100000000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.byte 0,0,0,y+-100;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.word 0,0,0,y+70000;.word 0,0,0,0,0,300.;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.word y;.word 0,0,0,y+200;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=2.;.dword 0,0,0,0,0,0x4024000000000000;z=w+1;.dword 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.byte 0,0,0,y+-40000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2;.word y;.word 0,0,0,y+0x500;bne $2,y,l;x=4
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.word y;.word 0,0,0,y+0x500000000;beq $2,x,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.half 0,0,0,y+300;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.dword 0,0,0,y+5000000000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.half y;.word 0,0,0,y+2;.word 0,0,0,0,0,ext;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.word y;.word 0,0,0,y+0x500000000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.dword 0,0,0,y+-40000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.word 0,0,0,0,y;.word 0,0,0,y+0x500000000;bne $2,y,l;x=4
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.half 0,0,0,y+-40000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.word y;.word 0,0,0,y+2000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.half 0,0,0,y+-100;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=2.;.octa 0,0,0,0,0,0x11111111111111111111;z=w+1;.half 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.word 0,0,0,y+300;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=2.;.word 0,0,0,0,0,5;z=w+1;.dword 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.half y;.word 0,0,0,y+0x100000000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=2.;.word ext,ext,ext,ext,ext,ext;z=w+1;.byte 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.half y;.word 0,0,0,y+2000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=2.;.dword 0,0,0,0,0,0x4024000000000000;z=w+1;.word 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.half 0,0,0,y+2000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.dword 0,0,0,y+300;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.dword 0,0,0,y+-100;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=2.;.word 0,0,0,0,0,-5;z=w+1;.half 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.byte 0,0,0,y+70000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.dword 0,0,0,y+65500;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=2.;.word 0,0,0,0,0,5;z=w+1;.word 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.word y;.word 0,0,0,y+0x100000000;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.word 0,0,0,0,y;.word 0,0,0,y+0x500000000;bne $2,$3,l;x=4
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.half y;.word 0,0,0,y+70000;.word 0,0,0,0,0,0x100000005;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Value out of range
+  exit 3
+y=x+2.;.byte y;.word 0,0,0,y+70000;.word 0,0,0,0,0,-1;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+x=2.;.word 0,0,0,0,0,5;z=w+1;.byte 0,0,0,z+2;beq $2,z,l;w=4.;l:
+  msg p.s(4) : Error : Value could not be calculated
+  exit 3
+y=x+2.;.byte y;.word 0,0,0,y+200;beq $2,y,l;x=4;l:
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.half q;.word 0,0,0,0,-ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.dword q;.word 0,0,0,0,%hi(ofs);x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.half q;.word 0,0,0,2%ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,q+(0x12345);.half q;li $2,ofs*0x500;addiu $2,$2,%lo(q+3);.word 0,0,0,0,1.;x=1;ofs=1
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.word q;.word 0,0,0,ofs>>1;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.half q;.word 0,0,0,0,-ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.float q;.word 0,0,0,0,%lo(ofs);x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.half q;.word 0,0,0,ofs>>1;x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.byte q;.word 0,0,0,ofs%2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.half q;.word 0,0,0,ofs&3;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.word q;.word 0,0,0,ofs>>1;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.byte q;.word 0,0,0,0,-ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.word q;.word 0,0,0,ofs&3;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.byte q;.word 0,0,0,ofs/0;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Division by zero
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.word q;.word 0,0,0,ofs&3;x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.half q;.word 0,0,0,ofs/2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,q+(0x12345);.half q;.word 0,0,0,0,16;addiu $2,$2,%lo(q+3);.word 0,0,0,0,0;x=1
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.byte q;.word 0,0,0,0,~ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.half q;.word 0,0,0,3&ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.half q;.word 0,0,0,0,!ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.byte -q;.word 0,0,0,ofs/x;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.half q;.word 0,0,0,ofs%2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.word q;.word 0,0,0,ofs>>1;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.float q;.word 0,0,0,0,%hi(ofs);x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.word q;.word 0,0,0,ofs<<2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.half q;.word 0,0,0,ofs<<2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.byte -q;.word 0,0,0,ofs%2;x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.byte q;.word 0,0,0,ofs<<2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.fill 2,4,q+(0x12345);.byte q;li $2,ofs*0x500;addiu $2,$2,%lo(q+3);.word 0,0,0,0,1.;x=1
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,q+(0x12345);.byte q;.word 0,0,0,0,16;addiu $2,$2,%lo(q+3);.word 0,0,0,0,1.;x=1
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.byte q;.word 0,0,0,0,~ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.byte q;.word 0,0,0,ofs%0;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Remainder by zero
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.byte -q;.word 0,0,0,ofs>>1;x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.float q;.word 0,0,0,ofs>>1;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.word q;.word 0,0,0,0,!ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.half q;.word 0,0,0,0,%lo(ofs);x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.word q;.word 0,0,0,1+ofs*0;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.byte -q;.word 0,0,0,1+ofs*0;x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.word q;.word 0,0,0,ofs/0;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Division by zero
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.half q;.word 0,0,0,1+ofs*0;x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.byte q;.word 0,0,0,ofs%2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.dword q;.word 0,0,0,0,!ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,q+(0x12345);.byte q;li $2,ofs;addiu $2,$2,%lo(q+3);.word 0,0,0,0,1.;x=1;ofs=1
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.dword q;.word 0,0,0,0,%hi(ofs);x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.word q;.word 0,0,0,3&ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.word q;.word 0,0,0,ofs/2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.byte -q;.word 0,0,0,ofs<<2;x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.dword q;.word 0,0,0,0,-ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.byte -q;.word 0,0,0,0,%hi(ofs);x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.word q;.word 0,0,0,2>>ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.byte q;.word 0,0,0,ofs>>1;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.half q;.word 0,0,0,3&ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.dword q;.word 0,0,0,0,!ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.word q;.word 0,0,0,0,!ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.word q;.word 0,0,0,2%ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.half q;.word 0,0,0,ofs<<ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,70000.;.byte q;.word 0,0,0,0,%hi(ofs);x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,70000.;.word q;.word 0,0,0,0,%hi(ofs);x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.float q;.word 0,0,0,ofs>>1;x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,q+(0x12345);.word q;li $2,ofs*0x500;addiu $2,$2,%lo(q+3);.word 0;x=1;ofs=1
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.half q;.word 0,0,0,ofs>>1;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.half q;.word 0,0,0,ofs/x;x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.byte q;.word 0,0,0,2>>ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.byte q;.word 0,0,0,ofs>>1;x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.byte q;.word 0,0,0,0,-ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.half q;.word 0,0,0,0,%hi(ofs);x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.byte q;.word 0,0,0,ofs/2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.byte q;.word 0,0,0,ofs&3;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.word q;.word 0,0,0,ofs>>1;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.dword q;.word 0,0,0,0,~ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.word q;.word 0,0,0,0,%hi(ofs);x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.float q;.word 0,0,0,0,~ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.half q;.word 0,0,0,ofs/2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.float q;.word 0,0,0,ofs%2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,q+(0x12345);.byte q;.word 0,0,0,0,16;addiu $2,$2,%lo(q+3);.word 0,0,0,0,0;x=1
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.half q;.word 0,0,0,ofs&3;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.word q;.word 0,0,0,ofs/x;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.byte q;.word 0,0,0,ofs|2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.byte -q;.word 0,0,0,1+ofs*0;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,q+(0x12345);.word q;.word 0,0,0,0,16;addiu $2,$2,%lo(q+3);.word 0,0,0,0,1.;x=1
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.byte q;.word 0,0,0,0,!ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.half q;.word 0,0,0,ofs%2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.half q;.word 0,0,0,2%ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.word q;.word 0,0,0,ofs<<ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.float q;.word 0,0,0,ofs/x;x=0;ofs=300.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.byte q;.word 0,0,0,2%ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,5000000000.;.byte q;.word 0,0,0,ofs|2;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.word q;.word 0,0,0,2%ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,300.;.word q;.word 0,0,0,0,~ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+q=x+4;.word 0,0,0,q+(0x12345);.dword 0,0,0,0,0,0x500000000;.byte q;.word 0,0,0,ofs<<ofs;x=0;ofs=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+.dword 0,0,0,0,5000000000.;y=~(x+1);.word y;x=1.
+  msg p.s(3) : Error : Value could not be calculated
+  exit 3
+.dword 0,0,0,0,5000000000.;y=~(x+1);.word 0,y+5;.byte y;x=1.
+  msg p.s(3) : Error : Value could not be calculated
+  exit 3
+.dword 0,0,0,5000000000.;y=(x+1)<<2;.word y;.byte y;.word 1.+y;x=1.
+  msg p.s(3) : Error : Value could not be calculated
+  exit 3
+.dword 0,0,0,0,5000000000.;y=(x+1)<<2;.word y;.byte y;.word 1.+y;x=1.
+  msg p.s(3) : Error : Value could not be calculated
+  exit 3
+y=z+1;.word 0,0,0,y+5000000000.;li $2,(x+1)<<2;.word y;z=0;x=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=z+1;.word 0,0,0,y+5000000000.;li $2,~(x+1);.word y;z=0;x=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
+y=z+1;.word 0,0,0,y+5000000000.;li $2,(x+1)<<2;.byte 0,0,0,0,0;.word y;z=0;x=1.
+  msg p.s(2) : Error : Value could not be calculated
+  exit 3
