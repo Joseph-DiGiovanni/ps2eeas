@@ -1,0 +1,162 @@
+# Places in sections nothing was put in.
+b .sdata
+li.s $f5,.sdata
+.set nomacro;b .sdata+0
+addiu $5,$28,%gp_rel(.sdata+0)
+.set nomacro;.octa .sdata+0
+.set nomacro;.gpword .sdata+0
+cache 1,.sdata+0
+.set nomacro;pref 1,.sdata+0
+.set nomacro;la $5,.sdata+0x100
+li $5,.sdata+0x100
+.set nomacro;.byte .sdata+0x100
+.set nomacro;b .sdata+0x100
+.octa .sdata+0x100
+.set nomacro;sub $5,$6,.sdata+0x3fff
+.set nomacro;seq $5,$6,.sdata+0x3fff
+.set nomacro;.byte .sdata+0x3fff
+li.s $f5,.sdata+0x3fff
+.set nomacro;li.s $f5,.sdata+0x3fff
+.gpword .sdata+0x3fff
+.set nomacro;sub $5,$6,.sdata+0x4000
+.set nomacro;la $5,.sdata+0x4000
+.set nomacro;b .sdata+0x4000
+.set nomacro;addiu $5,$28,%gp_rel(.sdata+0x4000)
+li.s $f5,.sdata+0x4000
+.gpword .sdata+0x4000
+pref 1,.sdata+0x4000
+.set nomacro;li $5,.sdata+0xbfff
+.set nomacro;.byte .sdata+0xbfff
+addiu $5,$28,%gp_rel(.sdata+0xbfff)
+.set nomacro;.octa .sdata+0xbfff
+.set nomacro;.gpword .sdata+0xbfff
+vcallms .sdata+0xbfff
+sub $5,$6,.sdata+0xc000
+lw $5,.sdata+0xc000
+.set nomacro;lw $5,.sdata+0xc000
+.set nomacro;b .sdata+0xc000
+.set nomacro;addiu $5,$28,%gp_rel(.sdata+0xc000)
+li.s $f5,.sdata+0xc000
+.set nomacro;subu $5,.sdata+0x12345
+addiu $5,$6,.sdata+0x12345
+.set nomacro;sw $5,.sdata+0x12345
+.set nomacro;blt $5,.sdata+0x12345,.
+.byte .sdata+0x12345
+.set nomacro;.byte .sdata+0x12345
+b .sdata+0x12345
+ld $5,.sdata+0x12345
+lqc2 $vf5,.sdata+0x12345
+.set nomacro;ulw $5,.sdata+0x12345
+li.s $f5,.sdata+0x12345
+.set nomacro;pref 1,.sdata+0x12345
+.set nomacro;li.s $f5,.sdata-0x4000
+.set nomacro;.octa .sdata-0x4000
+.gpword .sdata-0x4000
+.set nomacro;pref 1,.sdata-0x4000
+sub $5,.sdata-0x4001
+sub $5,$6,.sdata-0x4001
+lw $5,.sdata-0x4001
+.set nomacro;lwc1 $f5,.sdata-0x4001
+.set nomacro;sgt $5,$6,.sdata-0x4001
+.byte .sdata-0x4001
+.set nomacro;.byte .sdata-0x4001
+j .sdata-0x4001
+b .sdata-0x4001
+.set nomacro;lq $5,.sdata-0x4001
+.set nomacro;sub $5,.sdata-1
+.set nomacro;la $5,.sdata-1($6)
+.set nomacro;.byte .sdata-1
+.set nomacro;b .sdata-1
+li.s $f5,.sdata-1
+.set nomacro;vcallms .sdata-1
+addu $5,.sdata-0x100000
+la $5,.sdata-0x100000
+.set nomacro;la $5,.sdata-0x100000
+la $5,.sdata-0x100000($6)
+.set nomacro;seq $5,$6,.sdata-0x100000
+.half .sdata-0x100000
+.byte .sdata-0x100000
+addiu $5,$28,%gp_rel(.sdata-0x100000)
+.set nomacro;lq $5,.sdata-0x100000
+lqc2 $vf5,.sdata-0x100000
+.set nomacro;lqc2 $vf5,.sdata-0x100000
+.set nomacro;vcallms .sdata-0x100000
+.set nomacro;subu $5,.sdata+0x80000000
+.set nomacro;addiu $5,$6,.sdata+0x80000000
+.set nomacro;la $5,.sdata+0x80000000
+.set nomacro;sgt $5,$6,.sdata+0x80000000
+.set nomacro;seq $5,$6,.sdata+0x80000000
+.set nomacro;blt $5,.sdata+0x80000000,.
+.set nomacro;li $5,.sdata+0x80000000
+ld $5,.sdata+0x80000000
+.set nomacro;lq $5,.sdata+0x80000000
+ulw $5,.sdata+0x80000000
+.set nomacro;ulw $5,.sdata+0x80000000
+.set nomacro;sgt $5,$6,.sdata+0x100000000
+.set nomacro;blt $5,.sdata+0x100000000,.
+li $5,.sdata+0x100000000
+.byte .sdata+0x100000000
+.set nomacro;b .sdata+0x100000000
+subu $5,.sdata+0xffffffffffffffff
+addu $5,.sdata+0xffffffffffffffff
+la $5,.sdata+0xffffffffffffffff
+.set nomacro;la $5,.sdata+0xffffffffffffffff($6)
+.set nomacro;.half .sdata+0xffffffffffffffff
+.set nomacro;j .sdata+0xffffffffffffffff
+.set nomacro;b .sdata+0xffffffffffffffff
+.set nomacro;addiu $5,$6,%lo(.sdata+0xffffffffffffffff)
+addiu $5,$28,%gp_rel(.sdata+0xffffffffffffffff)
+.set nomacro;lqc2 $vf5,.sdata+0xffffffffffffffff
+cache 1,.sdata+0xffffffffffffffff
+sub $5,.sbss+0x12345
+la $5,.sbss+0x12345($6)
+.half .sbss+0x12345
+j .sbss-0x4001
+la $5,.sbss-0x100000($6)
+la $5,.sbss+0xffffffffffffffff($6)
+.half .data+0x12345
+j .data+0x80000000
+sub $5,.data+0xffffffffffffffff
+.word .data+0xffffffffffffffff
+la $5,.text
+.half .text
+sub $5,$6,.text+0x100
+la $5,.text+0x100($6)
+j .text+0x100
+la $5,.text+0x3fff
+la $5,.text+0x4000
+lw $5,.text+0x4000($6)
+la $5,.text+0xbfff
+.word .text+0xbfff
+lw $5,.text+0xc000
+sub $5,.text+0x12345
+lw $5,.text+0x12345
+.half .text+0x12345
+la $5,.text-0x4000($6)
+lw $5,.text-0x4001
+lw $5,.text-0x4001($6)
+lw $5,.text-1
+.word .text-1
+sub $5,.text-0x100000
+la $5,.text-0x100000
+la $5,.text+0x80000000($6)
+sub $5,$6,.text+0x100000000
+la $5,.text+0x100000000($6)
+.half .text+0x100000000
+sub $5,.text+0xffffffffffffffff
+lw $5,.text+0xffffffffffffffff
+lw $5,.text+0xffffffffffffffff($6)
+j .lit4+0x3fff
+sub $5,$6,.lit4+0x12345
+.half .lit4+0x12345
+sub $5,$6,.lit4-0x4001
+j .lit4-0x100000
+la $5,.lit4+0x80000000
+la $5,.lit8+0xc000($6)
+la $5,.lit8+0x12345($6)
+j .lit8+0x12345
+sub $5,$6,.lit8-0x4001
+sub $5,.lit8-0x100000
+sub $5,$6,.lit8-0x100000
+la $5,.lit8+0x80000000($6)
+.half .lit8+0xffffffffffffffff

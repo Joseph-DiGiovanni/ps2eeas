@@ -1,0 +1,20 @@
+# The boundary of .align, .p2align and .balign is checked before any text
+# after the operands.
+.balign 3 x
+.balign 3,0 x
+.balign 3,0,1 x
+.balign 4 x
+.balign 0x80000000 x
+.balign 0x100000 x
+.balign 0x10000 x
+.align 20 x
+.align 16 x
+.align 15 x
+.align 3 x
+.align 0 x
+.p2align 20 x
+.p2align 3 x
+.align 20,1 x
+.balign 6;.word 1
+.align 17
+.text;.word 1;.align 20 x;.word 2

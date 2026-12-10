@@ -1,0 +1,681 @@
+.rept 2;.word 1;.endr x
+  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line
+  exit 3
+.rept 3;.word 1;.endr x
+  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line
+  exit 3
+.rept 2;.word 1;.word 2;.endr x
+  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(5) : Error : Unexpected text at end of line
+  exit 3
+.rept 1;.word 1;.endr x
+  msg p.s(4) : Error : Unexpected text at end of line
+  exit 3
+.rept 0;.word 1;.endr x
+  msg p.s(4) : Error : Unexpected text at end of line
+  exit 3
+.if 1;.rept 2;.endif;.endr
+  exit 0
+  object 636
+.if 1;.rept 2;.endif;.endr;.word 5
+  exit 0
+  object 704
+.if 1;.rept 2;.endif;.word 3;.endr;.word 5
+  exit 0
+  object 712
+.if 0;.rept 2;.endif;.word 3;.endr;.word 5
+  msg p.s(4) : Error : Expecting .endr to match directive at p.s(3) but found .endif
+  exit 3
+.rept 2;.if 1;.endr;.word 7;.endif
+  exit 0
+  object 704
+.rept 2;.if 1;.endr;.word 7;.endif;.endif
+  msg p.s(7) : Error : Unexpected .endif
+  exit 3
+.rept 2;.include "nofile";.endr
+  msg p.s(3) : Error : Could not open file nofile
+  exit 3
+.rept 2;.include "nofile";.word 4;.endr
+  msg p.s(3) : Error : Could not open file nofile
+  exit 3
+.include "nofile";.word 4
+  msg p.s(2) : Error : Could not open file nofile
+  exit 3
+.rept 2;x: .endr;.word 1
+  msg p.s(3) : Error : Label x multiply defined
+  exit 3
+.rept 2;x: .endr
+  msg p.s(3) : Error : Label x multiply defined
+  exit 3
+.rept 2;.word x;x: .endr
+  msg p.s(4) : Error : Label x multiply defined
+  exit 3
+.include "nofile";.word x y
+  msg p.s(2) : Error : Could not open file nofile
+  exit 3
+.rept 2;.word 1;.include "nofile";.word 2;.endr
+  msg p.s(4) : Error : Could not open file nofile
+  exit 3
+.rept 3;.word 1;.include "nofile";.endr;.word 9 z
+  msg p.s(4) : Error : Could not open file nofile
+  exit 3
+.rept 2;.word 1;.endr;.include "nofile";.word 2 x
+  msg p.s(5) : Error : Could not open file nofile
+  exit 3
+.irpc x,1 2;.word \x;.endr
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.irpc x,1 2;.word 0\x;.endr
+  exit 0
+  object 712
+.irpc x,12;.word \x;.endr
+  exit 0
+  object 708
+.irpc x,1 2;.byte 0\x;.endr
+  exit 0
+  object 704
+.irpc x,"1 2";.byte 0\x;.endr
+  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line
+  exit 3
+.irp x,1, 2;.byte 0\x;.endr
+  exit 0
+  object 704
+.irpc x,;.word 5\x;.endr
+  exit 0
+  object 704
+.irpc x;.word 5\x;.endr
+  exit 0
+  object 704
+.irpc x;.word \x;.endr
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.irpc x;.word \x ;.endr
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.irp x;.word \x;.endr
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.irp x,;.word \x;.endr
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.rept 2;.word ;.endr
+  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.irpc x,1 2;.word 0\x+5;.endr
+  exit 0
+  object 712
+.irpc x;.word 0\x+5;.endr
+  exit 0
+  object 704
+.irpc x,;.word 0\x+5;.endr
+  exit 0
+  object 704
+.irpc x,1 2;.word \x 5;.endr
+  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Unexpected text at end of line
+  exit 3
+.irpc x,1  2;.word 0\x+5;.endr
+  exit 0
+  object 712
+.irp x,1, 2 ,3;.word 0\x+5;.endr
+  exit 0
+  object 712
+.irpc x,a b;.ascii "\x";.endr
+  exit 0
+  object 704
+.irpc x,1 2;.word  \x;.endr
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.irpc x,1 2;.word \x\x;.endr
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.irpc x,1 2;.word \x,\x;.endr
+  msg p.s(3) : Error : Syntax error in expression
+  exit 3
+.irpc x,1 ;.word \x;.endr
+  exit 0
+  object 704
+.irpc x, 1;.word \x;.endr
+  exit 0
+  object 704
+.irpc x,;.ascii "a\xb";.endr
+  exit 0
+  object 704
+.irp x,1, ,2;.word \x;.endr
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.irp x,1 , 2 ;.ascii "<\x>";.endr
+  exit 0
+  object 708
+.irp x, "a b" ;.ascii "<\x>";.endr
+  msg p.s(3) : Error : Unexpected text at end of line
+  exit 3
+.irpc x,1 2;.word \x\x\x;.endr
+  msg p.s(3) : Error : Syntax error in expression
+  exit 3
+.macro m a;.word \a;.endm;m
+  msg p.s(3) : Error : Unexpected end of line in expression
+  msg   in macro called from p.s(5)
+  exit 3
+.irp x,a,b;.word \x\x;.endr
+  exit 0
+  object 848
+.irpc x,1  2;.word \x+\x;.endr
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.macro m;.word \x;.endm;.irp x,1,2;m;.endr
+  exit 0
+  object 708
+.irp x,1,2;.irp y,3,4;.word \x\y;.endr;.endr
+  exit 0
+  object 716
+.irp x,1,2;.macro m\x;.word \x;.endm;.endr;m1;m2
+  exit 0
+  object 708
+.irp x,1,2;.word \x;.rept 2;.word \x;.endr;.endr
+  exit 0
+  object 724
+.rept 2;.word x y;.endr
+  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line
+  exit 3
+.rept 2;.rept 2;.word x y;.endr;.endr
+  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line
+  exit 3
+.macro m;.word x y;.endm;.rept 2;m;.endr
+  msg p.s(3) : Error : Unexpected text at end of line
+  msg   in macro called from p.s(6)
+  msg p.s(3) : Error : Unexpected text at end of line
+  msg   in macro called from p.s(6)
+  exit 3
+.macro m;.rept 2;.word x y;.endr;.endm;m
+  msg p.s(4) : Error : Unexpected text at end of line
+  msg   in macro called from p.s(7)
+  msg p.s(4) : Error : Unexpected text at end of line
+  msg   in macro called from p.s(7)
+  exit 3
+.rept 2;.rept 2;.endr x;.endr y
+  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(5) : Error : Unexpected text at end of line
+  exit 3
+.if 1;.rept 2;.else;.word 1;.endif;.endr;.word 9
+  exit 0
+  object 704
+.if 0;.else;.rept 2;.else;.word 1;.endif;.endr;.word 9
+  exit 0
+  object 704
+.rept 2;.if 0;.endr;.word 7;.endif
+  msg p.s(4) : Error : Expecting .else or .endif to match directive at p.s(3) but found .endr
+  exit 3
+.rept 2;.if 0;.endr;.word 7;.endif;.endr
+  msg p.s(4) : Error : Expecting .else or .endif to match directive at p.s(3) but found .endr
+  msg p.s(4) : Error : Expecting .else or .endif to match directive at p.s(3) but found .endr
+  exit 3
+.rept 2;.if 1;.word 1;.else;.endr;.word 7;.endif
+  msg p.s(6) : Error : Expecting .else or .endif to match directive at p.s(3) but found .endr
+  exit 3
+.rept 2;.if 0;.word 1;.else;.endr;.word 7;.endif
+  exit 0
+  object 704
+.if 1;.rept 3;.word 4;.endif;.endif;.endr
+  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(6) : Error : Unexpected .endif
+  exit 3
+.if 1;.if 1;.rept 3;.word 4;.endif;.endif;.endr
+  exit 0
+  object 712
+.if 1;.if 1;.rept 2;.word 4;.endif;.endif;.endr;.endif
+  msg p.s(9) : Error : Unexpected .endif
+  exit 3
+.rept 2;.word 4;.endr;.endr
+  msg p.s(5) : Error : Unexpected .endr
+  exit 3
+.macro m;.endr;.word 3;.endm;.rept 2;.word 1;m;.word 2
+  exit 0
+  object 716
+.macro m;.word 3;.endr;.endm;.rept 2;.word 1;m;.word 2
+  exit 0
+  object 720
+.macro m;.rept 2;.endm;m;.word 1;.endr;.word 2
+  exit 0
+  object 712
+.macro m;.rept 2;.word 5;.endm;m;.word 1;.endr;.word 2
+  exit 0
+  object 720
+.macro m;.rept 2;.word 5;.endm;m;.word 1;.endr x;.word 2
+  msg p.s(3) : Error : Unexpected text at end of line
+  msg   in macro called from p.s(6)
+  msg p.s(8) : Error : Unexpected text at end of line
+  exit 3
+.irp x,5;.endr;.word \x
+  exit 0
+  object 704
+.irp x,5,6;.endr;.word \x
+  exit 0
+  object 704
+.irp x,5;.endr;.macro m;.word \x;.endm;m
+  exit 0
+  object 704
+.irpc x,56;.endr;.word \x
+  exit 0
+  object 704
+.irp x;.endr;.word \x
+  msg p.s(4) : Error : Unexpected end of line in expression
+  exit 3
+.irp x,5;.endr;.word x
+  msg p.s(4) : Error : Illegal use of string in expression
+  exit 3
+.irp x,5;.endr;.word \x;.irp x,7;.endr;.word \x
+  exit 0
+  object 708
+.irp x,5;.endr;.macro m x;.word \x;.endm;m 3
+  exit 0
+  object 704
+.rept 0;.irp x,5;.endr;.endr;.word \x
+  msg p.s(6) : Error : Syntax error in expression
+  exit 3
+.irp x,5;.word \y;.endr
+  msg p.s(3) : Error : Syntax error in expression
+  exit 3
+.irp x,5;.endr;.irp y,\x\x;.word \y;.endr
+  exit 0
+  object 704
+.irp x,5;.endr;.ascii "\x"
+  exit 0
+  object 704
+.irp x,5;.endr;.if 0;.word \x;.endif
+  exit 0
+  object 636
+.rept 0;.if 1;.endr;.word 5;.endif
+  msg p.s(4) : Error : Expecting .else or .endif to match directive at p.s(3) but found .endr
+  exit 3
+.rept 0;.if 1;.endif;.endr;.word 5
+  exit 0
+  object 704
+.rept 0;.endif;.endr;.word 5
+  msg p.s(3) : Error : Expecting .endr to match directive at p.s(2) but found .endif
+  exit 3
+.rept 0;.else;.endr;.word 5
+  msg p.s(3) : Error : Expecting .endr to match directive at p.s(2) but found .else
+  exit 3
+.rept 0;.macro m;.endr;.endm;.endr;.word 5
+  exit 0
+  object 704
+.rept 0;.word x y;.endr;.word 5
+  exit 0
+  object 704
+.rept 0;"abc";.endr;.word 5
+  msg p.s(3) : Error : Syntax Error
+  exit 3
+.rept 0;.rept 2;.endr;.word 1;.endr;.word 5
+  exit 0
+  object 704
+.rept -1;.word 1;.endr;.word 5
+  exit 0
+  object 704
+.rept 0;.endm;.endr
+  msg p.s(3) : Error : Not legal outside macro expansion
+  exit 3
+.rept 0;.exitm;.endr
+  msg p.s(3) : Error : Not legal outside macro expansion
+  exit 3
+.rept 0;.word 1;.endr x;.word 5
+  msg p.s(4) : Error : Unexpected text at end of line
+  exit 3
+.rept 0;.word 1
+  exit 0
+  object 636
+.irp x;.endr
+  exit 0
+  object 636
+.rept 0;.include "nofile";.endr;.word 5
+  exit 0
+  object 704
+.if 1;.rept 0;.endif;.endr;.word 5
+  msg p.s(4) : Error : Expecting .endr to match directive at p.s(3) but found .endif
+  exit 3
+.irp x,endif;.endr;.if 0;.\x;.word 1
+  exit 0
+  object 704
+.irp x,endr;.endr;.rept 2;.word 1;.\x;.word 2
+  exit 0
+  object 712
+.irp x,5;.endr;.word \xy
+  msg p.s(4) : Error : Syntax error in expression
+  exit 3
+.irp x,5;.endr;.word \X
+  msg p.s(4) : Error : Syntax error in expression
+  exit 3
+.irp x,5;.endr;x=3;.word \x
+  msg p.s(5) : Error : Syntax error in expression
+  exit 3
+.irp x,5;.endr;.word \x+x
+  msg p.s(4) : Error : Illegal use of string in expression
+  exit 3
+.if 1;.rept 2;.endif;.if 0;.endr;.word 5;.endif;.word 6
+  msg p.s(6) : Error : Expecting .else or .endif to match directive at p.s(5) but found .endr
+  exit 3
+.if 1;.rept 2;.endif;.if 0;.endr;.word 5;.endif;.word 6;.endif
+  msg p.s(6) : Error : Expecting .else or .endif to match directive at p.s(5) but found .endr
+  msg p.s(10) : Error : Unexpected .endif
+  exit 3
+.rept 2;.macro m;.endm;.endr
+  msg p.s(3) : Error : Attempt to redefine m as a macro
+  msg p.s(4) : Error : Not legal outside macro expansion
+  exit 3
+.word x;.include "nofile"
+  msg p.s(3) : Error : Could not open file nofile
+  exit 3
+.word 1;.include "nofile";.word 2
+  msg p.s(3) : Error : Could not open file nofile
+  exit 3
+.macro m;.rept 2;.word 1;.exitm;.endr;.endm;m;.word 2
+  exit 0
+  object 708
+.macro m;.rept 2;.word 1;.exitm;.word 3;.endm;m;.word 2;.endr;.word 4
+  exit 0
+  object 720
+.rept 2;.irp x,1,2;.word \x;.endr;.endr
+  exit 0
+  object 716
+.irp x,a,b;.irp x,c;.endr;.ascii "\x";.endr
+  exit 0
+  object 704
+.irp x,1,2;.word \x;.endr junk
+  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line
+  exit 3
+.irp x,1,2;.word \x;.endr junk\x
+  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line
+  exit 3
+.irpc x,ab;.ascii "\x";.endr \x
+  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line
+  exit 3
+.if 1;.rept 2;.else;.endr;.endif;.if 1;.endr;.endif
+  msg p.s(5) : Error : Expecting .else or .endif to match directive at p.s(2) but found .endr
+  msg p.s(5) : Error : Expecting .else or .endif to match directive at p.s(2) but found .endr
+  exit 3
+.if 1;.if 1;.rept 2;.endif;.endif;.if 1;.else;.endr;.endif;.word 1
+  msg p.s(9) : Error : Expecting .else or .endif to match directive at p.s(7) but found .endr
+  exit 3
+.if 1;.rept 2;.word 1;.else;.endif;.if 1;.endr;.endif;.word 2
+  exit 0
+  object 708
+.if 0;.rept 2;.word 1;.else;.word 3;.endif;.if 1;.endr;.endif;.word 2
+  msg p.s(5) : Error : Expecting .endr to match directive at p.s(3) but found .else
+  msg p.s(7) : Error : Expecting .endr to match directive at p.s(3) but found .endif
+  msg p.s(9) : Error : Expecting .else or .endif to match directive at p.s(8) but found .endr
+  exit 3
+.rept 2;.if 1;.word 1;.endr;.else;.word 3;.endif;.word 2
+  exit 0
+  object 712
+.rept 3;.if 0;.else;.word 3;.endr;.word 4;.endif;.word 2
+  exit 0
+  object 720
+.macro m;.include "nofile";.word 1 x;.endm;m;.word 2 y
+  msg p.s(3) : Error : Could not open file nofile
+  msg   in macro called from p.s(6)
+  exit 3
+.ent f;.include "nofile"
+  msg p.s(3) : Error : Could not open file nofile
+  exit 3
+.if 1;.include "nofile"
+  msg p.s(3) : Error : Could not open file nofile
+  exit 3
+.macro m;.endm;.macro n;.include "nofile"
+  msg p.s(4) : Error : Unexpected end of file search for end of macro definition
+  exit 3
+.macro m;.irp x,0,1;.if \x;.exitm;.endif;.word 5;.endm;m;.word 6;.endr;.word 7
+  msg p.s(11) : Error : Expecting .else or .endif to match directive at p.s(4) but found .endr
+  exit 3
+.macro m;.word \@;.endm;.rept 2;m;.endr
+  exit 0
+  object 708
+.macro m;.rept 2;.word \@;.endm;m;.endr;m;.endr
+  exit 0
+  object 716
+.ifc a ,a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a ,a ;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a, a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a,  a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a,a ;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a b,a b;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a  b,a b;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a	b,a b;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a,a	;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a	,a	;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc  a,a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a  ,a  ;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a ,a  ;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a , a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a+b , a+b;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a + b,a + b;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a + b,a+b;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a,a # c;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a,b ,c;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a,b , c;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a ,a,;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc "a b" ,"a b";.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc "a  b","a b";.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a ,'a;.word 1;.else;.word 2;.endif
+  msg p.s(2) : Error : Missing / misplaced comma
+  msg p.s(4) : Error : Unexpected .else
+  msg p.s(6) : Error : Unexpected .endif
+  exit 3
+.ifc a(b) ,a(b);.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a( b),a(b);.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc $2 ,$2;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a ,;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc ,;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc  ,;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a b;.word 1;.else;.word 2;.endif
+  msg p.s(2) : Error : Second string missing
+  msg p.s(4) : Error : Unexpected .else
+  msg p.s(6) : Error : Unexpected .endif
+  exit 3
+.ifnc a ,a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifeqs "a" ,"a";.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifnes a , a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.IFC a ,a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+x: .ifc a ,a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 752
+.if 0;.ifc a ,a;.word 1;.else;.word 2;.endif;.endif
+  exit 0
+  object 636
+.macro m;.ifc a ,a;.word 1;.else;.word 2;.endif;.endm;m
+  exit 0
+  object 704
+.macro m p;.ifc \p,a;.word 1;.else;.word 2;.endif;.endm;m a
+  exit 0
+  object 704
+.irp x,a;.ifc \x,a;.word 1;.else;.word 2;.endif;.endr
+  exit 0
+  object 704
+.rept 2;.ifc a ,a;.word 1;.else;.word 2;.endif;.endr
+  exit 0
+  object 708
+.rept 2;.ifc a,a;.word 1;.else;.word 2;.endif;.endr
+  exit 0
+  object 708
+.ifc a,a;.word 1;.ifc b ,b;.word 3;.endif;.endif
+  exit 0
+  object 704
+.ifc "a",a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a,'a';.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a','a';.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a',"a";.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a b','a b';.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a  b','a b';.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a',a ;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a' ,a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a',a b;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a,a;.word 1;.else;.word 2;.endif
+  msg p.s(2) : Error : First string not terminated
+  msg p.s(4) : Error : Unexpected .else
+  msg p.s(6) : Error : Unexpected .endif
+  exit 3
+.ifc a,'a;.word 1;.else;.word 2;.endif
+  msg p.s(2) : Error : Second string not terminated
+  msg p.s(4) : Error : Unexpected .else
+  msg p.s(6) : Error : Unexpected .endif
+  exit 3
+.ifc a,'a'b;.word 1;.else;.word 2;.endif
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+.ifc 'a'b,ab;.word 1;.else;.word 2;.endif
+  msg p.s(2) : Error : Missing / misplaced comma
+  msg p.s(4) : Error : Unexpected .else
+  msg p.s(6) : Error : Unexpected .endif
+  exit 3
+.ifc '',;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a''b',a'b;.word 1;.else;.word 2;.endif
+  msg p.s(2) : Error : Missing / misplaced comma
+  msg p.s(4) : Error : Unexpected .else
+  msg p.s(6) : Error : Unexpected .endif
+  exit 3
+.ifc 'a\'b',a'b;.word 1;.else;.word 2;.endif
+  msg p.s(2) : Error : Missing / misplaced comma
+  msg p.s(4) : Error : Unexpected .else
+  msg p.s(6) : Error : Unexpected .endif
+  exit 3
+.ifc 'a\nb',a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a,'a' ;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a,'a' x;.word 1;.else;.word 2;.endif
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+.ifc 'A',a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifeqs 'a',a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc ,'';.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a','a',x;.word 1;.else;.word 2;.endif
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+.ifc "a  b","a  b";.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a	b','a b';.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc a,'a'	;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifnc 'a',a;.word 1;.else;.word 2;.endif
+  exit 0
+  object 704
+.ifc 'a ,'a';.word 1;.else;.word 2;.endif
+  msg p.s(2) : Error : Missing / misplaced comma
+  msg p.s(4) : Error : Unexpected .else
+  msg p.s(6) : Error : Unexpected .endif
+  exit 3

@@ -1,0 +1,20 @@
+.dcb.b 3,%hi(b);.octa 1f;b=1.5
+.fill 3,1,%hi(b);b=1.5
+.dcb.b 3,%hi(b);b=1.5
+.dcb.b 3,%hi(b);.byte 1f;b=1.5
+.space 3,%hi(b);.byte 1f;b=1.5
+.space 3,b;.byte 1f;b=1000
+.space 3,b;.word b;.byte %hi(b);.byte 1f;b=1.5
+.space 3,1f;.byte 1f
+a: .word 1;.L2: .word 1;b (a);a=.L2-.L2
+a: .word 1;b a;nop;a=0
+a: .word 1;b a;nop;a=5
+b a;nop;a=5
+a: .word 1;j a;nop;a=5
+a: .word 1;beq $2,$3,a;nop;.word a;lw $2,a;a=8
+a: .word 1;.data;x: .word a;.text;beq $2,$3,a;a=x
+.file 1 "a.c";a=1b;.file 1 "a.c";.ent a
+.file 1 "a.c";a=1f;.file 2 "a.c";.ent a;1:
+.file 1 "a.c";.word a;.file 2 "a.c";.ent a;.end a
+.file 1 "a.c";.globl a;.file 2 "a.c";.ent a;a:;.end a
+.globl a;.file 2 "a.c";.file 2 "a.c";.ent a;a:;.end a

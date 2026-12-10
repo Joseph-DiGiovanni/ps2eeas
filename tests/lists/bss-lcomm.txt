@@ -1,0 +1,4 @@
+.sbss;x: .space 6;.lcomm a,4,0;.lcomm b,4;.align 3;y:
+.sbss;x: .space 6;.lcomm a,4,0;.data;.word x,a;.sbss;.word x
+.sbss;.ent f;.word 0,0;.lcomm a,4,0;.word 0;.end f
+.bss;.word 0,0;.lcomm a,40,0;.word x

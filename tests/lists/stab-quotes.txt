@@ -1,0 +1,62 @@
+.stabs"\w"
+.stabs"\w",1
+.stabs"a\w"
+.stabs"a\wb"
+.stabs"a\nb"
+.stabs"a\\b"
+.stabs"a\"b"
+.stabs"a\101b"
+.stabs"a\x41b"
+.stabs"a\w"x
+.stabs "a\w"
+.stabs "a\w",128,0,0
+.stabs "abc\w\w"
+.stabs "abc\w\w",x+
+.stabn "a\w"
+.ascii "a\w
+.stabs "a;b\w"
+.stabs "a\;b"
+.stabs "a\w",
+.stabs "a\w",100
+.stabs "\n"
+.stabs "\n",
+.stabs "\\"
+.stabs "\w\n\w"
+.macro m a,b;.word \a;.endm;m a",
+.macro m a,b;.word \a;.endm;m a"
+.macro m a,b;.word \a;.endm;m a",b
+.macro m a,b;.word \a;.endm;m "a",
+.macro m a,b;.word \a;.endm;m "a",b
+.macro m a,b;.word \a;.endm;m "a
+.macro m a,b;.word \a;.endm;m a"b
+.macro m a,b;.word \a;.endm;m a"b,c
+.macro m a,b;.word \a;.endm;m a"b,
+.macro m a,b;.word \a+\b+;.endm;m a"b,c
+.macro m a,b;.word \a+,\b;.endm;m a",b
+.macro m a,b;.word \a+,\b;.endm;m 1",2
+.macro m a,b;.word \a+;.endm;m 1,
+.macro m a,b;.word \a+\b+;.endm;m 1,
+.macro m a,b;.word \a+,\b;.endm;m a"
+.macro m a;.word \a;.endm;m a",
+.macro m a;.word \a;.endm;m a"b,c
+.macro m a,b;.print "\a";.endm;m a",
+.macro m a,b;.word \a;.word \b;.endm;m 1",
+.macro m a,b;foo \a;.endm;m a",
+.macro m a,b;foo \a;.endm;m 1",
+.macro m a,b;foo \a;.endm;m 1",2",
+.macro m a,b;foo \a,\b;.endm;m 1",2",
+.macro m a,b;foo \a \b x;.endm;m 1",
+x=a*2;a=x;.stabs"",36,0,0,a
+x=a*2;a=x;.stabs"",32,0,0,a
+x=a*2;a=x;.stabs"",38,0,0,a
+x=a*2;a=x;.stabs"",68,0,0,a
+x=a*2;a=x;.stabs"f",36,0,0,a
+x=x;.stabs"f",36,0,0,x
+x=u+1;.stabs"f",36,0,0,x
+x=u*2;.stabs"f",36,0,0,x
+x=u*2;.stabs"f",36,0,0,x;u=4
+.stabs"f",36,0,0,u*2;u=4
+x=u*2;.stabs"f",36,0,0,x*3;u=4
+x=x*2;.stabs"f",36,0,0,x*3
+x=x*2;.stabs"f",36,0,0,5;.word x
+x=x*2;.stabs"f",36,0,x,5

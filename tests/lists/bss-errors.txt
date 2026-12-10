@@ -1,0 +1,23 @@
+# Relocations that cannot be made in sections of zeros and before them.
+lwc1 $f4,%lo(x)($5);.bss;a=w;.comm b,4;vcallms a*0xffff=0xffff
+.bss;vcallms a*0xffff=0xffff
+.bss;vcallms a*2
+.bss;vcallms 8
+vcallms a*0xffff=0xffff
+.word x;.bss;.word a*2
+lwc1 $f4,%lo(x)($5);.bss;.word a*2
+.word x;.bss;.word 0;.word a*2
+.word x;.section foo;.word 1,a*2
+.word x;.data;.word 1,a*2
+.bss;.word 0;vcallms a*2
+.bss;vcallms a*2;.word 0
+.bss;vcallms a*2;.space 4
+.bss;vcallms a*2;.word a
+.bss;vcallms %lo(a)
+.bss;vcallms a+0x100000
+.bss;vcallms a-1
+.bss;vcallms a;a=0x100000
+.bss;vcallms a*2;a=8000000
+.bss;vcallms $2
+.bss;vcallms a*2;nop;.data;.word 1
+.bss;.extern a,4;vcallms a*2

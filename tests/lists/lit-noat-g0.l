@@ -1,0 +1,6 @@
+li.s $f2,1.0
+  msg p.s(3) : Error : Assembler does not have AT register available
+  exit 3
+li.d $f2,1.0
+  msg p.s(3) : Error : Assembler does not have AT register available
+  exit 3

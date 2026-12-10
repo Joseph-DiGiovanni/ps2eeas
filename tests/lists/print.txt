@@ -1,0 +1,15 @@
+# Text printed by .print comes without the banner.
+.print ""
+.print "a"
+.print "a";.print ""
+.print "";.print "a"
+.print "a";bad
+bad;.print "a"
+.print "a";nop
+.print " "
+.print "a\n"
+.print "%s"
+.print
+.print a
+.print "a"x
+.print "a";.word -foo

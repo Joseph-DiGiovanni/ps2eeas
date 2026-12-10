@@ -1,0 +1,275 @@
+.if 1;.else;.macro ;.endif;nop
+.if 1;.else;.macro ;':.endif;nop
+.if 1;.else;.macro ;':x;.endif;nop
+.if 1;.else;':.endif;nop
+.if 1;.else;.macro ;, .endm;.endif;nop
+.if 1;.else;.macro ;=.endm;.endif;nop
+.if 1;.else;.macro ;a=.endm;.endif;nop
+.if 1;.else;.rept 2;':.endr;.endif;nop
+.macro q;':.endm;.endm;nop
+.if 0;':.endm;.endm;.endif;nop
+.rept 2;':.endm;.endm;.endr;nop
+.if 0;.macro q;':.macro z;.endm;.endif;nop
+.macro q;':.macro z;.endm;nop
+.if 0;':.macro z;.endm;.endif;nop
+.rept 2;':.macro z;.endm;.endr;nop
+.macro q;'a:.endm;.endm;nop
+.if 0;'a:.endm;.endm;.endif;nop
+.rept 2;'a:.endm;.endm;.endr;nop
+.if 0;.macro q;'a:.macro z;.endm;.endif;nop
+.macro q;'a:.macro z;.endm;nop
+.if 0;'a:.macro z;.endm;.endif;nop
+.rept 2;'a:.macro z;.endm;.endr;nop
+.macro q;(:.endm;.endm;nop
+.if 0;(:.endm;.endm;.endif;nop
+.rept 2;(:.endm;.endm;.endr;nop
+.if 0;.macro q;(:.macro z;.endm;.endif;nop
+.macro q;(:.macro z;.endm;nop
+.if 0;(:.macro z;.endm;.endif;nop
+.rept 2;(:.macro z;.endm;.endr;nop
+.macro q;x:.endm;.endm;nop
+.if 0;x:.endm;.endm;.endif;nop
+.rept 2;x:.endm;.endm;.endr;nop
+.if 0;.macro q;x:.macro z;.endm;.endif;nop
+.macro q;x:.macro z;.endm;nop
+.rept 2;x:.macro z;.endm;.endr;nop
+.macro q;x :.endm;.endm;nop
+.macro q;x :.macro z;.endm;nop
+.macro q;x: .endm;.endm;nop
+.if 0;x: .endm;.endm;.endif;nop
+.rept 2;x: .endm;.endm;.endr;nop
+.if 0;.macro q;x: .macro z;.endm;.endif;nop
+.macro q;x: .macro z;.endm;nop
+.rept 2;x: .macro z;.endm;.endr;nop
+.macro q;1:.endm;.endm;nop
+.if 0;1:.endm;.endm;.endif;nop
+.rept 2;1:.endm;.endm;.endr;nop
+.if 0;.macro q;1:.macro z;.endm;.endif;nop
+.macro q;1:.macro z;.endm;nop
+.rept 2;1:.macro z;.endm;.endr;nop
+.macro q;'' :.endm;.endm;nop
+.if 0;'' :.endm;.endm;.endif;nop
+.rept 2;'' :.endm;.endm;.endr;nop
+.macro q;'' :.macro z;.endm;nop
+.if 0;'' :.macro z;.endm;.endif;nop
+.rept 2;'' :.macro z;.endm;.endr;nop
+.macro q;a b:.endm;.endm;nop
+.if 0;a b:.endm;.endm;.endif;nop
+.rept 2;a b:.endm;.endm;.endr;nop
+.macro q;a b:.macro z;.endm;nop
+.if 0;a b:.macro z;.endm;.endif;nop
+.rept 2;a b:.macro z;.endm;.endr;nop
+.macro q;a b: .endm;.endm;nop
+.if 0;a b: .endm;.endm;.endif;nop
+.rept 2;a b: .endm;.endm;.endr;nop
+.macro q;a b: .macro z;.endm;nop
+.if 0;a b: .macro z;.endm;.endif;nop
+.rept 2;a b: .macro z;.endm;.endr;nop
+.macro q;x:y:.endm;.endm;nop
+.if 0;x:y:.endm;.endm;.endif;nop
+.rept 2;x:y:.endm;.endm;.endr;nop
+.macro q;x:y:.macro z;.endm;nop
+.if 0;x:y:.macro z;.endm;.endif;nop
+.rept 2;x:y:.macro z;.endm;.endr;nop
+.macro q;': .endm;.endm;nop
+.if 0;': .endm;.endm;.endif;nop
+.rept 2;': .endm;.endm;.endr;nop
+.if 0;.macro q;': .macro z;.endm;.endif;nop
+.macro q;': .macro z;.endm;nop
+.if 0;': .macro z;.endm;.endif;nop
+.rept 2;': .macro z;.endm;.endr;nop
+.macro q;=:.endm;.endm;nop
+.if 0;=:.endm;.endm;.endif;nop
+.rept 2;=:.endm;.endm;.endr;nop
+.if 0;.macro q;=:.macro z;.endm;.endif;nop
+.macro q;=:.macro z;.endm;nop
+.if 0;=:.macro z;.endm;.endif;nop
+.rept 2;=:.macro z;.endm;.endr;nop
+.macro q;a=:.endm;.endm;nop
+.if 0;a=:.endm;.endm;.endif;nop
+.rept 2;a=:.endm;.endm;.endr;nop
+.if 0;.macro q;a=:.macro z;.endm;.endif;nop
+.macro q;a=:.macro z;.endm;nop
+.if 0;a=:.macro z;.endm;.endif;nop
+.rept 2;a=:.macro z;.endm;.endr;nop
+.macro q;.foo:.endm;.endm;nop
+.if 0;.foo:.endm;.endm;.endif;nop
+.rept 2;.foo:.endm;.endm;.endr;nop
+.if 0;.macro q;.foo:.macro z;.endm;.endif;nop
+.macro q;.foo:.macro z;.endm;nop
+.rept 2;.foo:.macro z;.endm;.endr;nop
+.if 0;.macro q;.macro:.endm;.endm;.endif;nop
+.macro q;.macro:.endm;.endm;nop
+.if 0;.macro:.endm;.endm;.endif;nop
+.rept 2;.macro:.endm;.endm;.endr;nop
+.if 0;.macro q;.macro:.macro z;.endm;.endif;nop
+.macro q;.macro:.macro z;.endm;nop
+.rept 2;.macro:.macro z;.endm;.endr;nop
+.macro q;.endm:.endm;.endm;nop
+.if 0;.endm:.endm;.endm;.endif;nop
+.rept 2;.endm:.endm;.endm;.endr;nop
+.macro q;.endm:.macro z;.endm;nop
+.rept 2;.endm:.macro z;.endm;.endr;nop
+.macro q;:.endm;.endm;nop
+.if 0;:.endm;.endm;.endif;nop
+.rept 2;:.endm;.endm;.endr;nop
+.if 0;.macro q;:.macro z;.endm;.endif;nop
+.macro q;:.macro z;.endm;nop
+.if 0;:.macro z;.endm;.endif;nop
+.rept 2;:.macro z;.endm;.endr;nop
+.macro q;: .endm;.endm;nop
+.if 0;: .endm;.endm;.endif;nop
+.rept 2;: .endm;.endm;.endr;nop
+.if 0;.macro q;: .macro z;.endm;.endif;nop
+.macro q;: .macro z;.endm;nop
+.if 0;: .macro z;.endm;.endif;nop
+.rept 2;: .macro z;.endm;.endr;nop
+.macro q;::.endm;.endm;nop
+.if 0;::.endm;.endm;.endif;nop
+.rept 2;::.endm;.endm;.endr;nop
+.macro q;::.macro z;.endm;nop
+.if 0;::.macro z;.endm;.endif;nop
+.rept 2;::.macro z;.endm;.endr;nop
+.macro q;a::.endm;.endm;nop
+.if 0;a::.endm;.endm;.endif;nop
+.rept 2;a::.endm;.endm;.endr;nop
+.macro q;a::.macro z;.endm;nop
+.if 0;a::.macro z;.endm;.endif;nop
+.rept 2;a::.macro z;.endm;.endr;nop
+.macro q;'.endm;.endm;nop
+.if 0;'.endm;.endm;.endif;nop
+.rept 2;'.endm;.endm;.endr;nop
+.macro q;'.macro z;.endm;nop
+.if 0;'.macro z;.endm;.endif;nop
+.rept 2;'.macro z;.endm;.endr;nop
+.if 0;.macro q;".endm;.endm;.endif;nop
+.macro q;".endm;.endm;nop
+.if 0;".endm;.endm;.endif;nop
+.rept 2;".endm;.endm;.endr;nop
+.if 0;.macro q;".macro z;.endm;.endif;nop
+.macro q;".macro z;.endm;nop
+.if 0;".macro z;.endm;.endif;nop
+.rept 2;".macro z;.endm;.endr;nop
+.macro q;"a b":.endm;.endm;nop
+.if 0;"a b":.endm;.endm;.endif;nop
+.rept 2;"a b":.endm;.endm;.endr;nop
+.macro q;"a b":.macro z;.endm;nop
+.if 0;"a b":.macro z;.endm;.endif;nop
+.rept 2;"a b":.macro z;.endm;.endr;nop
+.macro q;'a b':.endm;.endm;nop
+.if 0;'a b':.endm;.endm;.endif;nop
+.rept 2;'a b':.endm;.endm;.endr;nop
+.macro q;'a b':.macro z;.endm;nop
+.if 0;'a b':.macro z;.endm;.endif;nop
+.rept 2;'a b':.macro z;.endm;.endr;nop
+.macro q;,:.endm;.endm;nop
+.if 0;,:.endm;.endm;.endif;nop
+.rept 2;,:.endm;.endm;.endr;nop
+.if 0;.macro q;,:.macro z;.endm;.endif;nop
+.macro q;,:.macro z;.endm;nop
+.if 0;,:.macro z;.endm;.endif;nop
+.rept 2;,:.macro z;.endm;.endr;nop
+.macro q;a,b:.endm;.endm;nop
+.if 0;a,b:.endm;.endm;.endif;nop
+.rept 2;a,b:.endm;.endm;.endr;nop
+.if 0;.macro q;a,b:.macro z;.endm;.endif;nop
+.macro q;a,b:.macro z;.endm;nop
+.if 0;a,b:.macro z;.endm;.endif;nop
+.rept 2;a,b:.macro z;.endm;.endr;nop
+.macro q;-:.endm;.endm;nop
+.if 0;-:.endm;.endm;.endif;nop
+.rept 2;-:.endm;.endm;.endr;nop
+.if 0;.macro q;-:.macro z;.endm;.endif;nop
+.macro q;-:.macro z;.endm;nop
+.if 0;-:.macro z;.endm;.endif;nop
+.rept 2;-:.macro z;.endm;.endr;nop
+.macro q;$:.endm;.endm;nop
+.if 0;$:.endm;.endm;.endif;nop
+.rept 2;$:.endm;.endm;.endr;nop
+.if 0;.macro q;$:.macro z;.endm;.endif;nop
+.macro q;$:.macro z;.endm;nop
+.rept 2;$:.macro z;.endm;.endr;nop
+.macro q;%:.endm;.endm;nop
+.if 0;%:.endm;.endm;.endif;nop
+.rept 2;%:.endm;.endm;.endr;nop
+.if 0;.macro q;%:.macro z;.endm;.endif;nop
+.macro q;%:.macro z;.endm;nop
+.if 0;%:.macro z;.endm;.endif;nop
+.rept 2;%:.macro z;.endm;.endr;nop
+.macro q;\:.endm;.endm;nop
+.if 0;\:.endm;.endm;.endif;nop
+.rept 2;\:.endm;.endm;.endr;nop
+.if 0;.macro q;\:.macro z;.endm;.endif;nop
+.macro q;\:.macro z;.endm;nop
+.if 0;\:.macro z;.endm;.endif;nop
+.rept 2;\:.macro z;.endm;.endr;nop
+.macro q;/:.endm;.endm;nop
+.if 0;/:.endm;.endm;.endif;nop
+.rept 2;/:.endm;.endm;.endr;nop
+.if 0;.macro q;/:.macro z;.endm;.endif;nop
+.macro q;/:.macro z;.endm;nop
+.if 0;/:.macro z;.endm;.endif;nop
+.rept 2;/:.macro z;.endm;.endr;nop
+.macro q;L1:.endm;.endm;nop
+.if 0;L1:.endm;.endm;.endif;nop
+.rept 2;L1:.endm;.endm;.endr;nop
+.if 0;.macro q;L1:.macro z;.endm;.endif;nop
+.macro q;L1:.macro z;.endm;nop
+.rept 2;L1:.macro z;.endm;.endr;nop
+.macro q;.endm x:.endm;.endm;nop
+.if 0;.endm x:.endm;.endm;.endif;nop
+.rept 2;.endm x:.endm;.endm;.endr;nop
+.macro q;.endm x:.macro z;.endm;nop
+.if 0;.endm x:.macro z;.endm;.endif;nop
+.rept 2;.endm x:.macro z;.endm;.endr;nop
+.macro q;.x .endm;.endm;nop
+.if 0;.x .endm;.endm;.endif;nop
+.rept 2;.x .endm;.endm;.endr;nop
+.macro q;.x .macro z;.endm;nop
+.if 0;.x .macro z;.endm;.endif;nop
+.rept 2;.x .macro z;.endm;.endr;nop
+.macro q;x .endm;.endm;nop
+.if 0;x .endm;.endm;.endif;nop
+.rept 2;x .endm;.endm;.endr;nop
+.macro q;x .macro z;.endm;nop
+.if 0;x .macro z;.endm;.endif;nop
+.rept 2;x .macro z;.endm;.endr;nop
+.macro q;9:.endm;.endm;nop
+.if 0;9:.endm;.endm;.endif;nop
+.rept 2;9:.endm;.endm;.endr;nop
+.if 0;.macro q;9:.macro z;.endm;.endif;nop
+.macro q;9:.macro z;.endm;nop
+.rept 2;9:.macro z;.endm;.endr;nop
+.macro q;9.endm;.endm;nop
+.if 0;9.endm;.endm;.endif;nop
+.rept 2;9.endm;.endm;.endr;nop
+.macro q;9.macro z;.endm;nop
+.if 0;9.macro z;.endm;.endif;nop
+.rept 2;9.macro z;.endm;.endr;nop
+.macro q;a	:.endm;.endm;nop
+.macro q;a	:.macro z;.endm;nop
+.macro q;a	.endm;.endm;nop
+.if 0;a	.endm;.endm;.endif;nop
+.rept 2;a	.endm;.endm;.endr;nop
+.macro q;a	.macro z;.endm;nop
+.if 0;a	.macro z;.endm;.endif;nop
+.rept 2;a	.macro z;.endm;.endr;nop
+.macro q;	: .endm;.endm;nop
+.if 0;	: .endm;.endm;.endif;nop
+.rept 2;	: .endm;.endm;.endr;nop
+.if 0;.macro q;	: .macro z;.endm;.endif;nop
+.macro q;	: .macro z;.endm;nop
+.if 0;	: .macro z;.endm;.endif;nop
+.rept 2;	: .macro z;.endm;.endr;nop
+.macro q;	x:	.endm;.endm;nop
+.if 0;	x:	.endm;.endm;.endif;nop
+.rept 2;	x:	.endm;.endm;.endr;nop
+.if 0;.macro q;	x:	.macro z;.endm;.endif;nop
+.macro q;	x:	.macro z;.endm;nop
+.rept 2;	x:	.macro z;.endm;.endr;nop
+.macro q;'a':'b':.endm;.endm;nop
+.if 0;'a':'b':.endm;.endm;.endif;nop
+.rept 2;'a':'b':.endm;.endm;.endr;nop
+.macro q;'a':'b':.macro z;.endm;nop
+.if 0;'a':'b':.macro z;.endm;.endif;nop
+.rept 2;'a':'b':.macro z;.endm;.endr;nop
