@@ -1,0 +1,102 @@
+.file "y.c";nop
+  msg p.s(2) : Error : Decimal number expected
+  exit 3
+.file x "y.c";nop
+  msg p.s(2) : Error : Decimal number expected
+  exit 3
+.file 1 y.c;nop
+  exit 0
+  object 652
+.file 1,"y.c";nop
+  exit 0
+  object 652
+.file 1x "y.c";nop
+  exit 0
+  object 656
+.file 1;nop
+  exit 0
+  object 648
+.file;nop
+  msg p.s(2) : Error : Decimal number expected
+  exit 3
+.type x,@FUNCTION;x: nop
+  exit 0
+  object 740
+.type x,@Object;x: nop
+  exit 0
+  object 752
+.type x,%function;x: nop
+  msg p.s(2) : Error : Unrecognised type
+  exit 3
+.type x,STT_FUNC;x: nop
+  msg p.s(2) : Error : Unrecognised type
+  exit 3
+.type x @function;x: nop
+  msg p.s(2) : Error : Missing / misplaced comma
+  exit 3
+.type x,@function junk;x: nop
+  msg p.s(2) : Error : Unrecognised type
+  exit 3
+.type x;x: nop
+  msg p.s(2) : Error : Missing / misplaced comma
+  exit 3
+.type 1,@function;x: nop
+  msg p.s(2) : Error : Illegal name specified
+  exit 3
+.stabs "s" ,128,0,0,0
+  msg p.s(2) : Error : Missing / misplaced comma
+  exit 3
+.stabs "s",128 ,0,0,0
+  exit 0
+  object 668
+.stabs "s;t",128,0,0,0;nop
+  exit 0
+  object 736
+.stabs "s;nop;nop
+  msg p.s(5) : Error : Unterminated string
+  exit 3
+.stabn "ab",68,0,5,L
+  msg p.s(2) : Error : Unsupported stabn type 6162
+  exit 3
+f: g: nop
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+f: g:
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+1: f: nop
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+f: .L1: nop
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+f: 1: nop
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+.section .foo,"",@nobits;.word 0
+  exit 0
+  object 700
+.section .foo,"w",@nobits;.space 4
+  exit 0
+  object 700
+.section .foo,"x",@nobits;.word 0
+  exit 0
+  object 700
+.section .foo,"",@progbits;.word 0
+  exit 0
+  object 704
+.weak r;.comm r,4
+  exit 0
+  object 672
+.weak r;.comm r,4;lw $2,r
+  exit 0
+  object 796
+.comm r,4;.weak r
+  exit 0
+  object 672
+.weak r;.lcomm r,4
+  exit 0
+  object 736
+.globl r;.comm r,4;sw $3,r
+  exit 0
+  object 796

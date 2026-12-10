@@ -1,0 +1,17 @@
+# Named arguments are parted at every comma, in a string too.
+.macro m a,b;.ascii "\a\b";.endm;m a="x,y",b="z"
+.macro m a,b;.ascii "\a\b";.endm;m a="xy",b="z"
+.macro m a,b;.ascii "\a";.endm;m a="x,y"
+.macro m a,b;.ascii "\a\b";.endm;m "x,y","z"
+.macro m a,b;.ascii "\a\b";.endm;m b="z",a="x,y"
+.macro m a,b;.ascii "\a\b";.endm;m a=x"q,r",b=1
+.macro m a,b;.word \a;.endm;m a='x,b=1
+.macro m a,b;.ascii "\a";.endm;m a="x\",y",b=1
+.macro m a,b;.ascii "\a";.endm;m a = "x,y" ,b=1
+.macro m a,b,c;.ascii "\a";.endm;m a="x,y",b="1,2",c=3
+.macro m a,b;.ascii "\a";.endm;m "x,b=2"
+.macro m a,b;.ascii "\a";.endm;m "x",b="2,3"
+.macro m a,b;.ascii "\a";.endm;m a="2,3"
+.macro m a,b;.ascii "\a";.endm;m a="2",b="3"
+.macro m a,b;.word \a;.endm;m a=1,b=2,
+.macro m a,b;.word \a;.endm;m a=1,,b=2

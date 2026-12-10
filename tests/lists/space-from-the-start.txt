@@ -1,0 +1,26 @@
+# .lcomm with an alignment of 0 after data, and blocks of data in .bss
+.bss;sltu $5,$6,ls;.lcomm a,40,3
+.bss;.word ls;.lcomm a,40,0
+.bss;nop;.lcomm a,40,0
+.bss;.word 0;.lcomm a,40,0;.word 0
+.bss;.word 0;.space 4;.word 0;.lcomm a,40,0
+.bss;.space 4;.word 0;.lcomm a,40,0
+.bss;.word 0;.rept 1100;.word 0;.endr;.lcomm a,40,0
+.bss;.word 5;.rept 1100;.word 0;.endr;.lcomm a,40,0
+.bss;.lcomm a,40,0;.lcomm b,40,0
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "",36,0,0,u2
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.section .foo;.word u2
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.section .foo;.word u2;.section .bar;.word u2
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.section .foo;.word u2
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.section .foo;.word 0
+.section .foo;.word u2;.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr
+.section .foo;.word u2;.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "",36,0,0,5
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "a",36,0,0,u2;.stabs "a",36,0,0,u2
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.stabs "a",36,0,0,u2;.stabs "a",36,0,0,u2
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "a",36,0,0,u2;nop;u2=5
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "a",36,0,0,u2;.text;u2:
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "a",36,0,0,u2;.stabs "a",192,0,0,u2;.text;u2:
+.stabs "a",36,0,0,5;.section .foo;.word 5;.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr
+.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabn 192,0,0,u2;.word u3;.stabn 224,0,0,u4;.text;u2:;u4:

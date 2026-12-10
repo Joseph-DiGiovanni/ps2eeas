@@ -1,0 +1,111 @@
+# Jumps to a symbol less a number of 128 bits
+.dword ext-0x1000000000000000000000000
+v=8+ofs;q=v+1;la $4, ext-0xfffffffc;.word 0x10+ofs,0,v;ofs=8;x=ext
+lab:;nop;jal lab-0x1000000000000000000000004
+lab:;.byte lab-0x100000000000000000000000000000004
+.extern ext,4;lw $2, ext-0x1000000000000000000000000
+lab:;nop;jal .-0x40000000000000000000000100000000
+lui $2,%lo( ext+0x10000000000000004)
+lab:;nop;jal .-0x1000000000000000000000000000001
+v=8+ofs;q=v+1;.word ext+0xfffffffc;.word 0x10+ofs,0,v;ofs=8;x=ext
+.byte ext-0x1000000000000000000000000
+lui $2,%lo( ext+(-0xfffffffffffffffc))
+.set nomacro;addiu $2,$3, ext+(-0x10000000080000000)
+.word ext+0x1000000000000000000000001
+lab:;nop;jal .-0x2000000000000000000000000
+lab:;nop;jal ext-0x1000000000000000000000100000000
+.word z-0xfffffffc;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
+lab:;nop;jal .-0x1fffffffffffffffffffffffc
+lab:;nop;jal lab-0x80000000000000000000000100000000
+.half ext+(-0x1000000000000000f0000000)
+jal ext-0x7ffffffffffffffffffffffffffffffc
+v=8+ofs;q=v+1;.byte ext-0x100000000000000000000000000000004;.word 0x10+ofs,0,v;ofs=8;x=ext
+.word ext+(-0x10000000000000000)
+v=8+ofs;q=v+1;jal ext-0x80000001;.word 0x10+ofs,0,v;ofs=8;x=ext
+lab:;nop;jal ext-0x3ffffffffffffffffffffffffffc
+la $4, z+0x80000004;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
+jal ext+0x100000000f0000004
+lab:;nop;jal .-0x10000000000000000000000004
+.word ext-0x1000000007ffffffc
+.word ext-0xffffffff00000000fffffffc
+.set nomacro;addiu $2,$3, ext+(-0x100000000000000000000000000000)
+lab:;.word lab-0x1000000000000000000000000
+lab:;la $2, lab-0x100000000000000000000000000000004
+lab:;nop;jal .-0x800000000000000000000000000000
+la $2, ext-0x100000000000000000000000000000
+la $2, ext+0x100000000000000000000000000000
+.word ext-0x10000000000000000
+lui $2,%lo( ext-0x10000000000000000)
+.set nomacro;addiu $2,$3, ext+(-0x800000000000000000000000000000000)
+jal z-0x80000001;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
+.word ext+0x1000000007ffffffc
+.half ext+0x1000000007ffffffc
+lab:;nop;jal .-0x10000000000000001
+lab:;nop;jal ext-0x40000000000000000000004
+lui $2,%lo( ext-0x800000000000000000000000000000000)
+lab:;nop;jal ext-0x7ffffffffffffffffffffffffffffffc
+la $2, ext-0x1000000000000000000000000
+lui $2,%lo( ext+0x800000000000000000000000000000000)
+addiu $2,$3, ext-0x100000000000000000000000000000004
+la $2, ext-0x800000000000000000000000000000000
+lab:;nop;jal .-0x2000000000000000100000000
+lab:;nop;jal .-0x100000000000000000000
+.set nomacro;addiu $2,$3, ext-0x10000000000000004
+lab:;nop;jal ext-0x1000000000000000000000001
+lab:;nop;jal lab-0x200000000000000000000000000000
+lab:;.word lab-0x100000000000000000000000000000004
+lui $2,%lo( ext-0x10000000080000000)
+jal z+0x100000000;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
+jal ext+(-0xffffffffffffffff0)
+lab:;nop;jal ext-0x400000000000000000000001
+lab:;nop;jal .-0x100000000000000000004
+jal ext-0x8000000000000000f0000000
+jal ext-0x7ffffffffffffffffffffffef0000004
+la $2, ext-0x10000000000000000
+jal ext-0x100000000010000000000
+lab:;nop;jal lab-0x400000000000000100000000
+.word ext+(-0xffffffffffffffff0)
+lab:;nop;jal .-0x100000000000100000000
+lab:;nop;jal ext-0x1000000000000000000000000
+lab:;nop;jal lab-0xfffffffffffffffffffc
+lab:;nop;jal ext-0x1fffffffffffffffffffffffffffffc
+lab:;nop;jal .-0x40000000000000000000004
+la $2, ext+0x100000000f0000004
+lab:;lw $2, lab-0x1000000000000000000000000
+lab:;nop;jal ext-0x2000000000000000000000000000000
+jal ext-0x100000000f0000004
+.set nomacro;addiu $2,$3, ext-0xffffffffffffffff0
+la $4, z+0xfffffffc;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
+lui $2,%lo( ext-0x10000000000000004)
+lab:;nop;jal ext-0x1000000000000000000000004
+lab:;nop;jal .-0x4000000000000000000000000004
+jal ext-0x10000000000000004
+jal ext-0xc00000000000000000000000
+lab:;nop;jal .-0x200000000000000000000000000004
+lab:;nop;jal .-0xfffffffffffffffffffffffc
+lab:;nop;jal lab-0x2000000000000000000000001
+jal ext-0x7ffffffefffffffffffffffff0000004
+la $2, ext+0x10000000000000000
+lab:;nop;jal lab-0x7ffffffffffffffffffffffffffffc
+lui $2,%lo( ext+0xfffffffffffffffc)
+lui $2,%lo( ext-0x100000000f0000004)
+lab:;.byte lab-0x1000000000000000000000000
+.word ext+(-0x1000000000000000000000001)
+v=8+ofs;q=v+1;la $4, ext+0xffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
+lab:;nop;jal .-0x1000000000000000000000000000004
+lab:;nop;jal lab-0x800000000000000000000004
+lab:;nop;jal .-0x1ffffffffffffffffffffffffffffffc
+addiu $2,$3, ext-0x1000000000000000000000000
+lab:;nop;jal ext-0x3ffffffffffffffffffffffffffffffc
+jal z-0xfffffffc;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
+jal ext-0x7ffffffffffffffef0000004
+.half ext-0x1000000000000000000000001
+jal ext-0x400000007ffffffffffffffffffffffc
+lab:;nop;jal lab-0x1000000000000000100000000
+lab:;nop;jal .-0x10000000100000000
+.word ext-0xfffffffffffffffc
+lab:;nop;jal .-0x400000000000000000000000000004
+la $2, ext-0x1000000000000000f0000000
+la $2, ext+(-0x800000000000000000000000000000000)
+lab:;nop;jal ext-0x800000000000000000000000
+lab:;nop;jal ext-0x20000000000000000000000100000000

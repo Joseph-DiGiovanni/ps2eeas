@@ -1,0 +1,11 @@
+# The smallest number that --defsym gives
+## opt: --defsym x=-0x80000000
+.word x*2
+.word x+x
+y=x*2;.word y
+.dword x*2;.fail x*2+1
+x;.word x*2
+li $4,x
+.word x-1
+.word -x
+.word x/2

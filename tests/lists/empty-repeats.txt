@@ -1,0 +1,13 @@
+# Repeats of nothing, and names set again
+.rept 3;.endr;nop
+.rept 3;;.endr;nop
+.rept 2;.rept 3;.endr;nop;.endr
+.irp x,1,2,3;.endr;.word \\x
+.irp x,1,2,3;.endr;.word 1
+.rept 4;x: .endr
+.rept 4;1:;.endr; b 1b
+.rept 2;/* */;.endr;nop
+.rept 0xffffffff;nop;.endr;.word 1
+.irp x,a,b;.rept 3;.endr;.endr;.word 1
+.rept 2;x=1;x=2;.word x;.endr;x=3
+x=1;.word x;x=2;.word x;x=$3;addu $2,$2,x;x=4;.word x

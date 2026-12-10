@@ -1,0 +1,31 @@
+## header: \t.set noreorder
+.include 'x'
+.include "nonexist";.word 1
+.include "nonexist" x
+.include "nonexist",
+.include "."
+.include "non"exist"
+.include "a\"b"
+.include "nonexist
+.include x"nonexist"
+.ifndef d;d=1;.include "p.s";.endr
+.ifndef d;d=1;.include "p.s";.endif
+.ifndef d;d=1;.include "p.s";.else
+.ifndef d;d=1;.include "p.s"
+.if 1;nop
+.ifndef d;d=1;.include "p.s";.endif;bad
+.ifndef d;d=1;.include "p.s";.endif;.if 1
+.ifndef d;d=1;.include "./p.s";.endif;.if 1
+.ifndef d;d=1;.include "p.s";.endif;.endr
+.ifndef d;d=1;.include "p.s";.endif;.endm
+.ifndef d;d=1;.include "p.s";.endif;.macro x
+.ifndef d;d=1;.include "p.s";.endif;.rept 5
+.ifndef d;d=1;.include "p.s";.endif;.ent f
+.endr;.ifndef d;d=1;.include "p.s";.endif
+bad;.ifndef d;d=1;.include "p.s";.endif
+.ifndef d;d=1;.include "p.s";.endif;.word q-3-w
+.macro x;.ifndef d;d=1;.include "p.s";.endif;.endm;x
+.ifndef d;d=1;.include "P.S";.word 7;.endif;.word d
+.ifndef d;d=1;.include "p.s";.word 7;.endif;.word d
+.ifndef d;d=1;.include "./P.s";.endif;.word d
+.include "Q.S";.word 1

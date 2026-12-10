@@ -1,0 +1,367 @@
+# The operands of .rsb and its kin, and the units of .dc, .dcb and .ds.
+## opt: -sn
+.rsb 
+lab .rsb 1,
+lab .rsb 1, 
+.rsb 1,x
+lab .rsb 1,x
+lab .rsb 1 x
+lab .rsb x,
+.rsb x,1,
+lab .rsb 1,"a"
+.rsb ,
+.rsb ,1
+.rsb 1,x,
+.rsb 1,x,y
+.rsb 1,+
+lab .rsb 1,.
+.rsb (1),
+lab .rsh 1
+.rsh 1, 
+lab .rsh 1, 
+lab .rsh 1,,
+.rsh 1 x
+lab .rsh 1 x
+.rsh 1,1
+.rsh x,
+.rsh 1,x y
+lab .rsh 1,+
+.rsh (1),
+lab .rsh 1,(x)
+.rsh 1,.x
+lab .rsh 1,1x
+.rsh -1,x
+lab .rsw 1
+lab .rsw 1,
+.rsw 1,,
+lab .rsw 1,x
+.rsw 1 x
+lab .rsw 1 x
+.rsw 1,1
+.rsw x
+lab .rsw x
+.rsw x,1
+lab .rsw x,1
+.rsw x,
+lab .rsw x,
+lab .rsw 1,"a"
+lab .rsw ,
+.rsw ,1
+lab .rsw 1,x,
+.rsw 1,x,y
+.rsw 1,+
+.rsw 1,.
+.rsw 1,x1
+lab .rsw 1,x1
+.rsw (1),
+.rsw -1,x
+.rsq 
+lab .rsq 1,
+.rsq 1 x
+lab .rsq 1 x
+.rsq 1,1
+lab .rsq 1,1
+.rsq x
+lab .rsq x
+.rsq x,1
+.rsq x,
+lab .rsq 1,$3
+.rsq ,
+.rsq ,1
+lab .rsq ,1
+lab .rsq 1,x y
+.rsq 1,+
+lab .rsq 1,+
+.rsq 1,.
+.rsq 1,x1
+lab .rsq (1),
+lab .rsq 1,(x)
+.rsq 1,1x
+.rsd 1,x
+.rsd 1 x
+lab .rsd x
+lab .rsd x,1
+.rsd x,
+lab .rsd x,1,
+lab .rsd ,
+lab .rsd 1,x,
+.rsd 1,x y
+lab .rsd 1,x y
+.rsd 1,x,y
+.rsd 1,(x)
+lab .rso 
+.rso 1
+.rso 1,
+lab .rso 1,
+.rso 1, 
+.rso 1,x
+.rso 1,1
+.rso x
+lab .rso x
+.rso x,
+.rso x,1,
+.rso 1,"a"
+lab .rso 1,x,
+lab .rso 1,x,y
+.rso 1,x1
+.rso (1),
+lab .rso (1),
+lab .rso 1,(x)
+lab .rso 1,.x
+lab .rso 1,1x
+.rsreset 1
+lab .rsreset 1
+lab .rsreset 1, 
+.rsreset 1,,
+.rsreset 1 x
+lab .rsreset 1 x
+lab .rsreset 1,1
+.rsreset x,
+.rsreset ,
+lab .rsreset ,
+.rsreset ,1
+.rsreset 1,x,
+.rsreset 1,x y
+.rsreset 1,(x)
+lab .rsreset 1,1x
+.rsreset -1,x
+lab .rsset 
+.rsset 1,
+lab .rsset 1,
+lab .rsset 1, 
+.rsset 1,,
+.rsset 1,1
+lab .rsset 1,1
+lab .rsset x,1,
+lab .rsset 1,"a"
+lab .rsset ,
+.rsset ,1
+.rsset 1,x,y
+lab .rsset 1,x,y
+.rsset 1,x1
+lab .rsset 1,x1
+.rsset 1,(x)
+.rsset 1,.x
+.rsset 1,1x
+lab .rsset 1,1x
+.rsset -1,x
+.rs 
+lab .rs 1,
+.rs 1, 
+.rs 1,x
+lab .rs 1,x
+.rs 1 x
+lab .rs 1,1
+.rs x
+.rs 1,$3
+lab .rs 1,$3
+.rs 1,"a"
+lab .rs ,1
+lab .rs 1,x,
+lab .rs 1,x y
+.rs 1,x,y
+.rs 1,+
+.rs 1,.
+lab .rs 1,x1
+.rs (1),
+lab .rs 1,1x
+.rs -1,x
+lab .rseven 
+.rseven 1
+.rseven 1, 
+lab .rseven 1, 
+lab .rseven 1,,
+.rseven 1 x
+lab .rseven 1 x
+.rseven 1,1
+lab .rseven 1,1
+.rseven x
+.rseven x,1
+.rseven x,
+.rseven x,1,
+lab .rseven x,1,
+.rseven 1,"a"
+lab .rseven 1,"a"
+.rseven ,1
+lab .rseven ,1
+.rseven 1,.
+.rseven (1),
+lab .rseven 1,.x
+.rseven -1,x
+lab .rseven -1,x
+lab .equr 
+lab .equr 1,
+.equr 1,,
+.equr 1 x
+lab .equr 1 x
+.equr 1,1
+lab .equr 1,1
+.equr x,
+lab .equr x,1,
+lab .equr 1,$3
+lab .equr ,1
+lab .equr 1,x,
+.equr 1,x,y
+.equr 1,.
+lab .equr 1,(x)
+.equr 1,.x
+lab .equr 1,.x
+.equr 1,1x
+.equr -1,x
+lab .equr -1,x
+.equs 
+lab .equs 1
+.equs 1, 
+lab .equs 1,x
+.equs 1,1
+lab .equs x
+lab .equs x,1
+lab .equs x,
+.equs x,1,
+lab .equs x,1,
+.equs 1,$3
+lab .equs 1,"a"
+.equs ,
+.equs ,1
+lab .equs ,1
+lab .equs 1,x,
+.equs 1,x y
+lab .equs 1,x y
+.equs 1,x,y
+.equs 1,+
+lab .equs 1,+
+.equs 1,.
+.equs 1,x1
+lab .equs 1,x1
+.equs (1),
+lab .equs 1,(x)
+.equs 1,.x
+lab .equs 1,.x
+lab .equs -1,x
+.alias 
+lab .alias 1,
+.alias 1, 
+.alias 1,,
+.alias 1 x
+lab .alias 1 x
+.alias 1,1
+lab .alias 1,1
+lab .alias 1,$3
+lab .alias ,
+.alias ,1
+.alias 1,x,y
+lab .alias 1,x,y
+.alias 1,+
+lab .alias 1,x1
+lab .alias 1,(x)
+.alias 1,1x
+lab .alias -1,x
+.ds.b 
+lab .ds.b 1
+lab .ds.b 1,,
+lab .ds.b 1,x
+.ds.b x
+lab .ds.b x,1
+lab .ds.b 1,$3
+lab .ds.b 1,"a"
+.ds.b ,
+.ds.b ,1
+lab .ds.b ,1
+lab .ds.b 1,x y
+.ds.b 1,.
+lab .ds.b 1,.
+.ds.b 1,x1
+.ds.b (1),
+.ds.b 1,1x
+.dc.b 1
+lab .dc.b 1
+.dc.b 1,x
+.dc.b 1 x
+lab .dc.b 1 x
+.dc.b x
+lab .dc.b x,1,
+.dc.b 1,"a"
+lab .dc.b 1,x y
+.dc.b 1,.
+lab .dc.b 1,.
+.dc.b 1,x1
+.dc.b 1,(x)
+lab .dc.b 1,1x
+.dc.b -1,x
+lab .dcb.b 1
+lab .dcb.b 1,
+.dcb.b 1,,
+.dcb.b 1 x
+lab .dcb.b 1 x
+.dcb.b x,1
+lab .dcb.b x,1
+.dcb.b x,
+lab .dcb.b x,
+.dcb.b x,1,
+lab .dcb.b ,
+lab .dcb.b ,1
+.dcb.b 1,x y
+lab .dcb.b 1,x y
+.dcb.b 1,+
+lab .dcb.b 1,.
+lab .dcb.b (1),
+.dcb.b 1,(x)
+.dcb.b 1,1x
+lab .dcb.b 1,1x
+lab .dcb.b -1,x
+.rsb y+1,2
+.rsb $3,1
+.rsb %lo(4),x
+.rsb z ,1
+.rsb z , 1
+.rsb 1/0,3
+.rsb 1+1,x
+.rsb z,1,2
+.rsb z,1 2
+.rsd (y),2
+.rsd z ,1
+.rsd 1+,2
+.rsd z,1,2
+.rsd z,,1
+.rsd z,y,1
+s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,1;.word z
+s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw 1f,1;.word z
+s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw s,1;.word z
+s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw m,1;.word z
+s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw .text,1;.word z
+s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,z+1;.word z
+.dc.b \;1
+.dc.b \;x
+.dc.b \; x
+.dc.b\;x
+.dc.b x\;,y
+.dc.b 1,\;x
+.dc.b 1,\; x
+.dc.b 1, \; x
+.dc\;.b x
+.dcb.b \; 2,x
+.dcb.b 2,\; x
+.ds.b \; 4
+.ds.b \; x
+.dc \; x
+.ds \; 4
+.dc.w \; \; x
+.word \; \; x
+.word \; x
+.dc.b 1 \;+1
+.dc.b " \;a"
+.dc.b  \; x
+.dc.b \;  x
+.dc \; .b x
+.dc.b\; x
+.dc.b\;  x
+.dc \; \; x
+.dc.b \; \; x
+.ds.b \; \; 4
+.ds.b \; \; \; 4
+.dc.b \; \; \; x
+.dcb.b \; \; 2,3
+.ds \; \; 4
+.word \; \; \; x
+.dc.b \; x,\; y
+.dc.b \; x,\; \; y

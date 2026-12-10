@@ -1,0 +1,32 @@
+.irp x, "a b" ;.ascii "ab\x;addu $2,x,$5
+.irp x, "a b";.ascii "ab\x;addu $2,x,$5
+.irp x,"ab";.ascii "cd\x;nop
+.irp x,"ab";.ascii "cd\x";nop
+.irp x,"ab";.ascii \x";nop
+.irp x,ab;.ascii "cd\x;nop
+.irp x,"ab";.ascii "cd\x;nop;.endr
+.irp x,"ab" ;.ascii "cd\x;nop;.endr
+.irp x,"ab" ;.ascii "cd\x 
+.irp x,"ab";.ascii "cd\x x
+.irp x,"a b";.ascii "cd\x x"
+.irp x,"a b";.byte "cd\x x",3
+.irp x,"a b";.ascii "cd\x;nop";nop
+.irp x,5;.word \x\;1;.endr
+.irp x,5;.word \x\;y;.endr
+.macro m a;.word \a\;1;.endm;m 5
+.macro m a;.ascii "c\a;b";.endm;m 5
+.macro m a;.ascii "c\1;2";.endm;m 5
+.macro m a;.ascii "c\@;2";.endm;m 5
+.irp x,5;.ascii "c\x;y";.endr
+.irp x,5;.ascii "c\;x";.endr
+.irp x,5;.word \;x;.endr
+.irp x,5;.word \\;x;.endr
+.ascii "a\x4;1"
+.ascii "a\1;2"
+.ascii "a\;n"
+.word 1\;2
+.wo\;rd 12
+xy=3;.word x\;y
+.irp xy,5;.word \x\;y;.endr
+.irp xy,5;.ascii "\x;y";.endr
+.macro m a;.ascii "c\a;b";.word 5;.endm;m 5

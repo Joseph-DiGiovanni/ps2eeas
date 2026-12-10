@@ -1,0 +1,173 @@
+# Strings that a backslash ends, which go on in the text left over
+.ascii "ab";.include "a/b\
+.word 1,2,3,4,5,6,"7";.incbin"\
+.word 12345678901234567890123456789;.include "a\
+.word 1,2,3,4,5,6,"7";.elseif "a\
+.word 12345678901234567890123456789;.macro m a="a\
+.ascii "ab";.float "a\
+.word 12345678901234567890123456789;.li.s $f2,"a\
+.word 12345678901234567890123456789;.include"\
+.ascii "ab";.ident "\
+.err  "12345678901234'67890123";.section .d,"\
+.ascii "abcdefghijklmnopqrstuvw";.file 1 "\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";# 5 "a\
+.word 12345678901234567890123456789;.section .d,"\
+.word 1,2,3,4,5,6,"7";.include "a\
+.ascii "ab";.title "a\
+.ascii "abcdefghijklmnopqrstuvw";.ifc "a","a\
+.ascii "abcdefghijklmnopqrstuvw;.title "a\
+.ascii "abcdefghijklmnopqrstuvw";.elseif "a\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.include "a\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.loc "a\
+.word 1,2,3,4,5,6,"7";.include"\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.incbin "a\
+.err  "12345678901234'67890123";.ifc "a","a\
+.ascii "abcdefghijklmnopqrstuvw";.li.s $f2,"a\
+.err  "12345678901234'67890123";.stabn "a\
+.word 12345678901234567890123456789;# 5 "a\
+.ascii "abcdefghijklmnopqrstuvw";.incbin "a\\
+.ascii "ab";.rept "a\
+.ascii "abcdefghijklmnopqrstuvw;.include\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.section .d,"\
+.word 1,2,3,4,5,6,"7";.title "a\
+.ascii "abcdefghijklmnopqrstuvw;.irp a,"b\
+.word 12345678901234567890123456789;.file 1 "\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.ascii "a\
+.ascii "abcdefghijklmnopqrstuvw;.ident "\
+.word 12345678901234567890123456789;.word "a\
+.ascii "abcdefghijklmnopqrstuvw";.half "a\
+.ascii "abcdefghijklmnopqrstuvw;.print "a\
+.ascii "ab";.include "a\
+.word 12345678901234567890123456789;.if 1;.include"\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.float "a\
+.ascii "abcdefghijklmnopqrstuvw;.include "a\
+.ascii "abcdefghijklmnopqrstuvw;.incbin"\
+.ascii "abcdefghijklmnopqrstuvw";.include"\
+.ascii "abcdefghijklmnopqrstuvw";.include "a\\
+.ascii "abcdefghijklmnopqrstuvw;.globl "a\
+.word 12345678901234567890123456789;.def "a\
+.ascii "abcdefghijklmnopqrstuvw;.stabs "\
+.ascii "abcdefghijklmnopqrstuvw;.stabs "a\
+.word 1,2,3,4,5,6,"7";.stabs "a\
+.word 1,2,3,4,5,6,"7";.def "a\
+.ascii "abcdefghijklmnopqrstuvw;.float "a\
+.err  "12345678901234'67890123";.if 1;.include"\
+.ascii "ab";.irpc a,"b\
+.ascii "ab";.incbin "a\
+.ascii "abcdefghijklmnopqrstuvw;.stabn "a\
+.word 12345678901234567890123456789;.irep a,"b\
+.word 12345678901234567890123456789;.elseif "a\
+.ascii "abcdefghijklmnopqrstuvw;.dword "a\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.print "\
+.word 1,2,3,4,5,6,"7";.ifc "a","a\
+.ascii "abcdefghijklmnopqrstuvw";.word "\
+.word 1,2,3,4,5,6,"7";.if "a\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.err "\
+.word 12345678901234567890123456789;.file 1 "a\
+.ascii "abcdefghijklmnopqrstuvw;.word "\
+.word 1,2,3,4,5,6,"7";.ascii "\
+.ascii "abcdefghijklmnopqrstuvw";.irpc a,b\
+.word 1,2,3,4,5,6,"7";.ent "a\
+.word 1,2,3,4,5,6,"7";.ifeqs "a","a\
+.err  "12345678901234'67890123";.comm "a\
+.err  "12345678901234'67890123";#1 "a\
+.ascii "abcdefghijklmnopqrstuvw";.include "a\
+.err  "12345678901234'67890123";li $2,"a\
+.word 12345678901234567890123456789;.ascii "\
+.ascii "ab";.include\
+.word 1,2,3,4,5,6,"7";.include\
+.ascii "ab";.if "a\
+.word 1,2,3,4,5,6,"7";.irpc a,"b\
+.word 1,2,3,4,5,6,"7";.align "a\
+.word 1,2,3,4,5,6,"7";.irp a,"b\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.elseif "a\
+.ascii "ab";.stabn "a\
+.word 1,2,3,4,5,6,"7";.byte "a\
+.ascii "abcdefghijklmnopqrstuvw;.irep a,"b\
+.ascii "ab";.globl "a\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.li.s $f2,"a\
+.ascii "abcdefghijklmnopqrstuvw;.ifc 'a\
+.ascii "abcdefghijklmnopqrstuvw";.macro m a="a\
+.word 1,2,3,4,5,6,"7";.incbin "a\
+.word 12345678901234567890123456789;.sdata "a\
+.word 12345678901234567890123456789;.rept "a\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.title "a\
+.ascii "abcdefghijklmnopqrstuvw";.ascii "\
+.err  "12345678901234'67890123";.macro m a="a\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.ifc "a\
+.word 1,2,3,4,5,6,"7";.dc.b "a\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.include "a/b\
+.err  "12345678901234'67890123";.globl "a\
+.ascii "abcdefghijklmnopqrstuvw";.incbin"\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.stabd "a\
+.ascii "abcdefghijklmnopqrstuvw";.err "\
+.ascii "abcdefghijklmnopqrstuvw;.macro m a="a\
+.ascii "ab";.incbin"\
+.word 12345678901234567890123456789;.incbin"\
+.ascii "abcdefghijklmnopqrstuvw";.sdata "a\
+.ascii "abcdefghijklmnopqrstuvw;.endfile "a\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.include\
+.word 1,2,3,4,5,6,"7";.line "a\
+.err  "12345678901234'67890123";.ascii "a\
+.ascii "ab";.equ "a\
+.err  "12345678901234'67890123";.title "\
+.word 1,2,3,4,5,6,"7";.include "a\\
+.word 12345678901234567890123456789;.space "a\
+.ascii "abcdefghijklmnopqrstuvw";.align "a\
+.err  "12345678901234'67890123";# 5 "a\
+.word 1,2,3,4,5,6,"7";.endfile "a\
+.word 1,2,3,4,5,6,"7";.ifc "a\
+.ascii "abcdefghijklmnopqrstuvw";.ident "\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.irpc a,"b\
+.ascii "abcdefghijklmnopqrstuvw";.equ "a\
+.ascii "abcdefghijklmnopqrstuvw;.ent "a\
+.word 1,2,3,4,5,6,"7";#1 "a\
+.ascii "ab";.title "\
+.err  "12345678901234'67890123";.sdata "a\
+.word 1,2,3,4,5,6,"7";.rept "a\
+.ascii "abcdefghijklmnopqrstuvw;.word "a\
+.word 12345678901234567890123456789;.endfile "a\
+.word 1,2,3,4,5,6,"7";.file 1 "a\
+.err  "12345678901234'67890123";.ifc 'a\
+.ascii "abcdefghijklmnopqrstuvw";.include\
+.word 1,2,3,4,5,6,"7";.irpc a,b\
+.word 1,2,3,4,5,6,"7";.half "a\
+.ascii "ab";.set "a\
+.word 12345678901234567890123456789;.incbin "a\
+.ascii "abcdefghijklmnopqrstuvw";.string "a\
+.ascii "abcdefghijklmnopqrstuvw;.word '\
+.ascii "ab";.line "a\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.if "a\
+.ascii "abcdefghijklmnopqrstuvw;.section .d,"\
+.ascii "abcdefghijklmnopqrstuvw";.if 1;.include"\
+.ascii "abcdefghijklmnopqrstuvw";.stabn "a\
+.err  "12345678901234'67890123";.stabs "\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.ident "\
+.ascii "abcdefghijklmnopqrstuvw";.title "\
+.ascii "abcdefghijklmnopqrstuvw;.if "a\
+.word 12345678901234567890123456789;#1 "a\
+.ascii "ab";.word '\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.globl "a\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.ifc "a","a\
+.ascii "ab";.sdata "a\
+.ascii "abcdefghijklmnopqrstuvw";.ifeqs "a","a\
+.ascii "ab";.ifc 'a\
+.err  "12345678901234'67890123";.include"\
+.word 1,2,3,4,5,6,"7";.set "a\
+.ascii "ab";.stabs "a\
+.ascii "abcdefghijklmnopqrstuvw;.include "a/b\
+.word 12345678901234567890123456789;.section .d,"w\
+.ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.stabs "a\
+.file 1\
+.word 1;.file 1\
+("aa5()\")"\;.file 1\
+("aa5(abcdefghijkl)"\;.file 1\
+.ascii "abcdefghijkl";.file 1\
+.ascii "abcdefghijkl";.file 1 \
+.ascii "abcdefghijkl";.file 1 a\
+.ascii "abcdefghijkl";.file 1 ab\
+.ascii "abcdefghijkl";.file 1 abc\
+.ascii "abcdefghnjkl";.file 1 \;.word 1
+.ascii "abcdefghijkl";.file 1 a \
+.ascii "abcdefghijkl";.file 1 a\b\
+.ascii "abnxefghijkl";.file 1\

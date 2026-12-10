@@ -1,0 +1,53 @@
+# Divisions by zero and by large numbers
+l:z=y;.word q/0/%hi(1.
+l:z=y;.word q/0/(1
+l:z=y;.word q/0+(1
+l:z=y;.word q/0+1 x
+l:z=y;.word q/0
+l:z=y;.word q/0*
+l:z=y;.word q%0+(1
+l:z=y;.word q%0.0+(1
+l:z=y;.word q/0.0+(1
+l:z=y;.word (q/0)+(1
+l:z=y;.word 1+q/0+(1
+l:z=y;.word q/0,(1
+l:z=y;.word q/!(0xffffffff)/%hi(1.
+l:z=y;lwu q/!(0xffffffff)/%hi(1.
+l:z=y;lw $2,q/0+(1
+l:z=y;lw $2,q/0(3
+l:z=y;.word q/0+1/0+(1
+l:z=y;.word $3/0+(1
+l:z=y;.word $3%0+(1
+l:z=y;.word (q+4)/0+(1
+l:z=y;.word q/r/0+(1
+l:z=y;.word q/1/0+(1
+l:z=y;.word q*0/0+(1
+l:z=y;.word ./0+(1
+l:z=y;.word l/0+(1
+l:z=y;.word z/0+(1
+l:z=y;.word z/0
+l:z=y;.if q/0+(1
+l:z=y;.if q/0;.endif
+l:z=y;x=q/0+(1
+l:z=y;x=q/0
+l:z=y;x=q/0;.word x
+l:z=y;.word -(q/0)+(1
+l:z=y;.word q/x+(1;x=0
+l:z=y;.word 0*(q/0)+(1
+l:z=y;.word 0*(q/0)
+z=y;y=z;.word z/0
+z=y;y=z;.word z/0+%hi(1.)
+z=y;y=z;.word z/0+(1
+z=y;y=z;.word 1/0+(1
+z=y;y=z;.word z+1/0+(1
+.word (0.5&1)/0
+.word (0.5&q)/0
+.word (0.5&q)/0/%hi(1.
+.word (0.5&q)/0/(1
+.word (0.5&q)/%hi(1.
+.word ((1)<<q)/0
+.word (1.5<<q)/0/%hi(1.
+.word %hi(.)/0/%hi(1.
+.word %hi(1.5+q)/0
+.word %hi(1.5+q)/0/%hi(1.
+.word 0f/0/%hi(1.

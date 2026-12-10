@@ -1,0 +1,92 @@
+.ent f;.if 0;div. $
+.ent f;.if 0;div. $;.byte 1
+.ent f;.if 0;div. $;foo bar
+.ent f;.if 0;div.s $f1,$f2
+.ent f;.if 0;div.x 1
+.ent f;.if 0;div 1
+.ent f;.if 0;div .x 1
+.ent f;.if 0;foo. $
+.ent f;.if 0;foo.x $
+.ent f;.if 0;lab:div. $
+.ent f;.if 0;lab: div. $
+.ent f;.if 0; div. $
+.ent f;.if 0;li. $
+.ent f;.if 0;li.. $
+.ent f;.if 0;add.s. $
+.ent f;.if 0;add.. $
+.ent f;.if 0;li.x. $
+.ent f;.if 0;vadd. $
+.ent f;.if 0;vadd.x $
+.ent f;.if 0;vadd.xyzw $
+.ent f;.if 0;vadd.xx $
+.ent f;.if 0;vadd.x. $
+.ent f;.if 0;vadda. $
+.ent f;.if 0;.word. $
+.ent f;.if 0;.word.x $
+.ent f;.if 0;.byte $
+.ent f;.if 0;.byte. $
+.ent f;.if 0;ld. $
+.ent f;.if 0;b. $
+.ent f;.if 0;b.x $
+.ent f;.if 0;c.eq. $
+.ent f;.if 0;c.eq.s $
+.ent f;.if 0;c.eq $
+.ent f;.if 0;c.foo $
+.ent f;.if 0;c. $
+.ent f;.if 0;x. = 5
+.ent f;.if 0;x.=5
+.ent f;.if 0;div.=5
+.ent f;.if 0;div.: nop
+.ent f;.if 0;div.$x
+.ent f;.if 0;div.\x
+.ent f;.if 0;div.,5
+.ent f;.if 0;vadd.,5
+.ent f;.if 0;vadd.x,5
+.ent f;.if 0;DIV. $
+.ent f;.if 0;li.s $
+.ent f;.if 0;li.d. $
+.ent f;.macro div. ;.endm;.if 0;div. $
+.ent f;.macro m;div. $
+.ent f;.rept 0;div. $
+.ent f;.rept 2;div. $
+.ent f;div. $;.if 0
+.ent f/*
+.ent f/*;
+.ent f/*;;
+.ent f;/*;;
+.ent f;/*;*/;
+.ent f;/**/;
+.ent f; ;
+.ent f;#x
+.ent f /*;
+.ent f/*x;y
+.ent f;/*x;y
+.ent f;nop/*x;y
+.ent f;nop;/*x
+.ent f;nop;/*x;
+.ent f;nop;/*x;;;
+.ent f;foo/*;;*/
+.ent f;foo/*;;*/;
+.ent f;.byte 1/*;;*/;;
+.ent./*;;
+.ent./*
+.ent f;.if 1/*;;
+.ent f;.if 1;;
+.ent f/*;x
+.ent f/*;x*/
+.ent f/*;x*/;
+.ent f/*;;;*/
+.ent f/*;;;*/;;
+.ent f/*;;;*/nop
+.ent f/*;;;*/;nop/*;;
+.ent f;/*;;x
+nop;.ent f;/*;*/;;
+.ent f/*a*/;;
+.ent f/*a*/;/*b*/
+.ent f/*a*/;/*b*/;
+.ent f/*a*/;/*b;*/;
+.ent f/*a;*/;/*b*/;
+.ent f/*a;*/;#b;
+.ent f/*a;*/;*b;
+.ent f;*b;
+.ent f;*b

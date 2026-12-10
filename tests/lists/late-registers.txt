@@ -1,0 +1,33 @@
+# Equates that turn out to be a register at the end of the input
+t=$31*z;z=1
+t=$31*z;z=1;addu $1,$2,t
+t=$31*z;z=1;.word t
+t=$31*z;z=1;.fail t
+t=$31*z;z=y;y=1
+t=$31*z;z=y;y=1;addu $1,$2,t
+t=$31*z;z=y;y=1;.word t
+t=$31*z;z=y;y=1;.fail t
+t=$31/z;z=1
+t=$31/z;z=1;addu $1,$2,t
+t=$31/z;z=1;.word t
+t=$31/z;z=1;.fail t
+t=z*$31;z=1
+t=z*$31;z=1;addu $1,$2,t
+t=z*$31;z=1;.word t
+t=z*$31;z=1;.fail t
+t=$31*z;z=2
+t=$31*z;z=2;addu $1,$2,t
+t=$31*z;z=2;.word t
+t=$31*z;z=2;.fail t
+t=$31+z;z=0
+t=$31+z;z=0;addu $1,$2,t
+t=$31+z;z=0;.word t
+t=$31+z;z=0;.fail t
+t=$31*1
+t=$31*1;addu $1,$2,t
+t=$31*1;.word t
+t=$31*1;.fail t
+t=$f3*z;z=1
+t=$f3*z;z=1;addu $1,$2,t
+t=$f3*z;z=1;.word t
+t=$f3*z;z=1;.fail t

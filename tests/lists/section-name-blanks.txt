@@ -1,0 +1,46 @@
+# Blanks and quotes around the names of sections
+.section"word ""
+nop;.section"word ""
+.section "word ""
+.section "word" "
+.section "word"x
+.section "word "x
+.section "word","
+.section "word ",
+.section "word x"
+.section "word ","
+.section ".word ""
+.section "a ""
+.section "word"
+.section "word "
+.section "nop "
+.section " word "
+.section "word  "
+.section "word a" "
+.section word "
+.section "word" ,"aw"
+.section "word"  ,"aw"
+.section "word" , "aw"
+.section "word ", "aw"
+.section "word ","aw" ,@nobits
+.section "word " 
+.section "word "/**/,"aw"
+.section word ,"aw"
+.section word  ,"aw"
+.section "word ";.word 1
+.section "word ",aw;.word 1
+.section "word ","aw";.word 1
+.section "word " ,"aw";.word 1
+.section "word;.word 1
+.section "word ;.word 1
+.section "" ;.word 1
+.section " " ;.word 1
+.section " word" ;.word 1
+.section .data ;.word 1
+.section ".data " ;.word 1
+.section ".bss " ;.space 1
+.section "wo rd" ;.word 1
+.section "a","aw","b ";.word 1
+.section "a ","aw";.word 1;.section "a","aw";.word 2
+.section "a ","aw";.word 1;.section a;.word 2
+.section 'a ';.word 1

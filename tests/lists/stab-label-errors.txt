@@ -1,0 +1,5 @@
+# .stabn with a name that is no label
+.stabn 68,0,1,x;a=z+5;x=y+4;.file 1
+.stabn 68,0,1,x;x=y+4;a=z+5;.file 1
+.stabn 68,0,1,x;.word a;.word x
+.stabn 68,0,1,x;x=5;.word x

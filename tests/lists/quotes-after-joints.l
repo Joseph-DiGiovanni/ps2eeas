@@ -1,0 +1,28 @@
+.ascii "b\;";.word 5
+  msg p.s(3) : Error : Unterminated string literal
+  exit 3
+.ascii "b\;";.word 5";.word 6
+  msg p.s(3) : Error : Unterminated string literal
+  msg p.s(6) : Error : Unexpected text at end of line
+  exit 3
+.ascii "b\;",1;.word 5
+  msg p.s(3) : Error : Unterminated string literal
+  exit 3
+li $2,'--bc%"(\xe9\xe9,/\xe9\",a1ab "c" 1xa+bc\qab "c" .word 1+"(aba%)"\.word 1a\%'ab "c" nx=2
+  msg p.s(3) : Error : Illegal addressing mode
+  exit 3
+li $2,'--bc(a)
+  msg p.s(2) : Error : Error in base register specification
+  exit 3
+li $2,'--bc,(a)
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+li $2,'--b,/a\",a1
+  msg p.s(3) : Error : Syntax error in expression
+  exit 3
+li $2,'--b"(aa,/a\",a1
+  msg p.s(3) : Error : Unexpected text at end of line
+  exit 3
+li $2,'--b"(aa,/a\",a1b"(a%)
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3

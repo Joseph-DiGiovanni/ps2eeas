@@ -1,0 +1,121 @@
+.macro .word;:q;.endm;.if 0;.word
+  exit 0
+  object 636
+.macro .word;:q;.endm;.ifeqs ,a;.word
+  exit 0
+  object 636
+.macro .align;:q;.endm;.if 0;.align
+  exit 0
+  object 636
+.macro .align;:q;.endm;.ifeqs ,a;.align
+  exit 0
+  object 636
+.macro .if;:q;.endm;.if 0;.if
+  exit 0
+  object 636
+.macro .if;:q;.endm;.ifeqs ,a;.if
+  exit 0
+  object 636
+.macro .text;:q;.endm;.if 0;.text
+  msg p.s(2) : Error : Attempt to redefine .text as a macro
+  msg p.s(3) : Error : Syntax Error
+  msg p.s(4) : Error : Not legal outside macro expansion
+  exit 3
+.macro .text;:q;.endm;.ifeqs ,a;.text
+  msg p.s(2) : Error : Attempt to redefine .text as a macro
+  msg p.s(3) : Error : Syntax Error
+  msg p.s(4) : Error : Not legal outside macro expansion
+  exit 3
+.macro .set;:q;.endm;.if 0;.set
+  exit 0
+  object 636
+.macro .set;:q;.endm;.ifeqs ,a;.set
+  exit 0
+  object 636
+.macro .m;:q;.endm;.if 0;.m
+  msg p.s(3) : Error : Syntax Error
+  msg   in macro called from p.s(6)
+  exit 3
+.macro .m;:q;.endm;.ifeqs ,a;.m
+  msg p.s(3) : Error : Syntax Error
+  msg   in macro called from p.s(6)
+  exit 3
+.macro m;:q;.endm;.if 0;m
+  msg p.s(3) : Error : Syntax Error
+  msg   in macro called from p.s(6)
+  exit 3
+.macro m;:q;.endm;.ifeqs ,a;m
+  msg p.s(3) : Error : Syntax Error
+  msg   in macro called from p.s(6)
+  exit 3
+.macro lw;:q;.endm;.if 0;lw
+  exit 0
+  object 636
+.macro lw;:q;.endm;.ifeqs ,a;lw
+  exit 0
+  object 636
+.macro nop;:q;.endm;.if 0;nop
+  exit 0
+  object 636
+.macro nop;:q;.endm;.ifeqs ,a;nop
+  exit 0
+  object 636
+.macro .macro;:q;.endm;.if 0;.macro
+  msg p.s(6) : Error : Unexpected end of file search for end of macro definition
+  exit 3
+.macro .macro;:q;.endm;.ifeqs ,a;.macro
+  msg p.s(6) : Error : Unexpected end of file search for end of macro definition
+  exit 3
+.macro .rept;:q;.endm;.if 0;.rept
+  exit 0
+  object 636
+.macro .rept;:q;.endm;.ifeqs ,a;.rept
+  exit 0
+  object 636
+.macro .include;:q;.endm;.if 0;.include
+  exit 0
+  object 636
+.macro .incbin;:q;.endm;.if 0;.incbin
+  msg p.s(3) : Error : Syntax Error
+  msg   in macro called from p.s(6)
+  exit 3
+.macro .local;:q;.endm;.if 0;.local
+  msg p.s(3) : Error : Syntax Error
+  msg   in macro called from p.s(6)
+  exit 3
+.macro .purgem;:q;.endm;.if 0;.purgem
+  exit 0
+  object 636
+.macro .end;:q;.endm;.if 0;.end
+  exit 0
+  object 636
+.macro .irp;:q;.endm;.if 0;.irp
+  exit 0
+  object 636
+.macro .file;:q;.endm;.if 0;.file
+  exit 0
+  object 636
+.macro .equ;:q;.endm;.if 0;.equ
+  exit 0
+  object 636
+.macro .data;:q;.endm;.if 0;.data
+  msg p.s(2) : Error : Attempt to redefine .data as a macro
+  msg p.s(3) : Error : Syntax Error
+  msg p.s(4) : Error : Not legal outside macro expansion
+  exit 3
+.macro .sdata;:q;.endm;.if 0;.sdata
+  msg p.s(2) : Error : Attempt to redefine .sdata as a macro
+  msg p.s(3) : Error : Syntax Error
+  msg p.s(4) : Error : Not legal outside macro expansion
+  exit 3
+.macro .abort;:q;.endm;.if 0;.abort
+  exit 0
+  object 636
+.macro .shift;:q;.endm;.if 0;.shift
+  msg p.s(3) : Error : Syntax Error
+  msg   in macro called from p.s(6)
+  exit 3
+.macro .vu;:q;.endm;.if 0;.vu
+  msg p.s(3) : Error : Syntax Error
+  msg   in macro called from p.s(6)
+  exit 3

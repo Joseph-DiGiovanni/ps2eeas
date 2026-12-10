@@ -1,0 +1,298 @@
+# Lines that are refused and what comes after them
+.macro x;.Endm 2
+.macro x;.endm 2
+.macro x;.endm x
+.macro x;.ENDM
+.macro x;.Endm
+.macro x;.Endm;nop
+.macro x;.Endm 2;nop
+.macro x;.endm 2;nop
+.macro x;.Endm 2;.endm
+.macro x;.endm2
+.macro x;.Endm 2;x
+.macro x;.eNdm;x
+.macro x; .Endm 2
+.macro x; .endm 2
+.macro x;nop;.Endm 2
+.macro x;nop;.endm 2;x
+.macro x;.macro y;.Endm;.Endm;x;y
+.macro x;.Macro y;.Endm;.endm;x;y
+.if 0;.Endif;nop
+.if 0;.Endif 2;nop
+.if 0;.endif 2;nop
+.if 0;.Else;nop;.endif
+.if 0;.Else 2;nop;.Endif 5
+.if 0;.If 1;.Endif;.Endif;nop
+.rept 2;nop;.Endr
+.rept 2;nop;.Endr 5
+.rept 0;nop;.Endr 5;nop
+.rept 0;nop;.Endr;nop
+.ascii "\x";.ascii"\
+.ascii "a";.ascii"\
+.ascii"\
+.word 1;.ascii"\
+.ascii "abcdef";.ascii"\
+.ascii "abcdefghi";.ascii"\
+.ascii "\x";.ascii "\
+.ascii "\x"; .ascii"\
+.ascii "ab";.ascii "\
+.ascii "";.ascii "\
+.ascii "a"";.ascii"\
+.asciiz "\x";.ascii"\
+.ascii "\n";.ascii"\
+.word "\n";.ascii"\
+.set nomacro;sw $5,%lo(s-0.);s=0xffff
+.set nomacro;sw $5,%lo(s-0.);s=0x7fff
+.set nomacro;sw $5,%lo(s-0.);s=5.5
+.set nomacro;sw $5,%lo(s+1.);s=0xffff
+.set nomacro;sw $5,%lo(s*1.);s=0xffff
+.set nomacro;sw $5,%lo(s-0.)($3);s=0xffff
+.set nomacro;sw $5,%hi(s-0.);s=0xffff
+.set nomacro;sw $5,%lo(s-0.);s:
+.set nomacro;sw $5,%lo(s-0.)
+.set nomacro;sw $5,%lo(s-0);s=0xffff
+.set nomacro;sw $5,%lo(s);s=0xffff
+.set nomacro;sw $5,%lo(s);s=1.5
+.set nomacro;sw $5,%lo(s-0.);s=x
+sw $5,%lo(s-0.);s=0xffff
+sw $5,%hi(s-0.);s=0xffff
+lui $5,%hi(s-0.);s=0xffff
+.word %lo(s-0.);s=0xffff
+addiu $5,$5,%lo(s-0.);s=0xffff
+.set nomacro;lw $5,%lo(s-0.);s=0xffff
+.set nomacro;swc1 $f5,%lo(s-0.);s=0xffff
+.set nomacro;sw $5,%lo(s-0.);.globl s;s=0xffff
+.set nomacro;sw $5,%lo(q);q=s-0.;s=0xffff
+.macro x;.MACRO y;.endm;.endm;x;y 1
+.macro x;.Macro y;.endm;x;y 1
+.macro x;.MACRO y;.ENDM;.ENDM;x;y 1
+.MACRO x;.ENDM;x
+.Macro x;.ENDM;x
+.macro x;.Exitm;.endm;x
+.macro x;.if 0;.Endm;.endif;.endm;x
+.macro x;.if 0;.endm;.endif;.endm;x
+.if 0;.macro x;.Endm;.endif;nop
+.if 0;.Macro x;.endif;nop
+.if 0;.MACRO x;.endif;nop
+.if 0;.macro x;.endif;nop
+.if 0;.macro x;.endif;.Endm;nop
+.if 0;.macro x;.macro y;.Endm;.endm;.endif;nop
+.rept 0;.macro x;.Endm;.endr;nop
+.rept 0;.Macro x;.endr;nop
+.if 0;.Endm;.endif;nop
+.if 0;.endm;.endif;nop
+.if 0;.Endr;.endif;nop
+.if 0;.Rept 1;.endif;nop
+.if 0;.Rept 1;.Endr;.endif;nop
+.if 0;.Irp x,1;.Endr;.endif;nop
+.if 0;.If 1;.Endif;.endif;nop
+.If 0;.ElseIf 1;nop;.EndIf
+.if 1;.ElseIf 1;nop;.EndIf
+.if 0;.eLSE;nop;.eNDIF
+.macro x;l:.Endm;.endm;x
+.macro x;l:.endm;x
+.macro x;l:.ENDM;x
+.macro x;l:.endm 5;x
+.macro x;.eNDM;.endm;x
+.macro x;.endM;.endm;x
+.macro x;.Endm.;.endm;x
+.macro x; .Endm ;.endm;x
+.macro x;.if 1;.Endm;.endif;.endm;x
+.Endm
+.Endm 5
+.Endr
+.Endif
+.macro x;nop;.endm;x;.Endm
+.macro x;nop;.Exitm;nop;.endm;x
+.macro x;l:.macro y;.endm;.endm;x
+.macro x;l:.MACRO y;.endm;.endm;x
+.macro x;l:.Macro y;.endm;.endm;x
+.macro x;l: .endm;x
+.macro x;l :.endm;x
+.macro x; l:.endm;x
+.macro x;1:.endm;x
+.macro x;$l:.endm;x
+.macro x;l:m:.endm;x
+.macro x;.endm:;.endm;x
+.macro x;.endm.;.endm;x
+.macro x;.endm$;.endm;x
+.macro x;.endmx;.endm;x
+.macro x;.endm,;.endm;x
+.macro x;.endm(;x
+.macro x;.endm'a;x
+.macro x;.endm";x
+.macro x;.endm\a;x
+.macro x;.ENDM5;.endm;x
+.macro x;.ENDM:;.endm;x
+.macro x;.endm=5;.endm;x
+.macro x;.endm =5;.endm;x
+.macro x;a b:.endm;.endm;x
+.file 1 "a";j=w+4;x=x+4;.file 2
+.file 1 "a";x=x+4;j=w+4;.file 2
+.size x;.file 1 "a";j=w+4;x=x+4;.file 2
+.size x;.file 1 "a";x=x+4;j=w+4;.file 2
+.globl x;.file 1 "a";j=w+4;x=x+4;.file 2
+.word x;.file 1 "a";j=w+4;x=x+4;.file 2
+.size x,4;.file 1 "a";j=w+4;x=x+4;.file 2
+.file 1 "a";.size x;j=w+4;x=x+4;.file 2
+.file 1 "a";.size x,4;j=w+4;x=x+4;.file 2
+.file 1 "a";.globl x;j=w+4;x=x+4;.file 2
+.file 1 "a";.word x;j=w+4;x=x+4;.file 2
+.size x;j=w+4;x=x+4;.file 2
+.size x;.word 1;j=w+4;x=x+4;.file 2
+.size q;.size x;.file 1 "a";j=w+4;x=x+4;.file 2
+.size x;.file 1 "a";j=w+4;x=v+4;.file 2
+.size x;.file 1 "a";j=w+4;x=j+4;.file 2
+.size x;.file 1 "a";j=x+4;x=j+4;.file 2
+.size x;.file 1 "a";j=x+4;x=x+4;.file 2
+.size x;.file 1 "a";j=w+4;x=x+4
+.size j;.file 1 "a";j=w+4;x=x+4;.file 2
+.size x;.file 1 "a";j=4;x=x+4;.file 2
+.size x;.file 1 "a";j=w;x=x+4;.file 2
+.size x;.file 1 "a";j=w+4;x=x;.file 2
+.size x;.file 1 "a";j=w+4;.word x;x=x+4;.file 2
+.size x;.file 1 "a";w:;j=w+4;x=x+4;.file 2
+.lw x;.file 1;.ent x;x=%lo(y);.file 2
+lw x;.file 1;.ent x;x=%lo(y);.file 2
+.file 1;.ent x;x=%lo(y);.file 2
+.file 1;x=%lo(y);.file 2
+.file 1;x=y+4;.file 2
+.file 1;.ent x;x=y+4;.file 2
+.file 1;.globl x;x=y+4;.file 2
+.word x;.file 1;x=y+4;.file 2
+.word x;.file 1;.ent x;x=y+4;.file 2
+.word x;.file 1;.ent x;x=y+4;.file 2;.end x
+.word x;.file 1;.ent x;x=y+4;.end x;.file 2
+.ent x;x=y+4;.end x;.file 2
+.ent x;x=y+4;.file 2
+.ent x;x:;x=y+4;.file 2
+.word x;.file 1;.ent x;y=x+4;.file 2
+.word x;.file 1;.ent x;x=5;.file 2
+.word x;.file 1;.ent x;x=y;.file 2
+.word x;.file 1;.ent x;z=y+4;.file 2
+.word x;.ent x;z=y+4;.file 2
+.word x;.ent x;x=y+4;.file 2
+.file 1""; lw x; .file 1; .ent x;x=%lo(y); .file 2
+.file 1""; .file 1; .ent x;x=%lo(y); .file 2
+.file 1""; lw x; .file 1; .ent x;x=y+4; .file 2
+.file 1"";x=%lo(y); .file 2
+.file 1"";.word x;x=%lo(y); .file 2
+.file 1"";lw x;x=%lo(y); .file 2
+lw x;.file 1;x=%lo(y); .file 2
+lw x;.file 1;.ent x;x=%lo(y); .file 2
+.file 1"a"; lw x; .file 1; .ent x;x=%lo(y); .file 2
+.file 1""; foo x; .file 1; .ent x;x=%lo(y); .file 2
+.file 1""; .word x; .file 1; .ent x;x=%lo(y); .file 2
+.file 1""; .word x; .file 1;x=%lo(y); .file 2
+.file 1""; lw x; .file 1;x=%lo(y); .file 2
+.file 1""; lw x; .file 1; .ent z;x=%lo(y); .file 2
+.file 1""; lw $2,x; .file 1; .ent x;x=%lo(y); .file 2
+.file 1""; lw x; .file 1; .ent x;x=%lo(4); .file 2
+.file 1""; lw x; .file 1; .ent x;z=%lo(y); .file 2
+.file 1""; lw x; .file 1;.word x;x=%lo(y); .file 2
+.file 1"";w=z;z=q; .file 1;z=text;q=""%x
+.file 1"";w=z;z=q; .file 1;z=text;q=1%x
+.file 1"";w=z;z=q; .file 1;z=text;q=x+4
+.file 1"";w=z;z=q; .file 1;z=text;q=5
+.file 1"";w=z;z=q; .file 1;z=text
+.file 1"";w=z; .file 1;z=t;q=x+4
+.file 1"";w=q; .file 1;q=x+4
+.file 1"";z=q; .file 1;z=text;q=x+4
+.file 1"";w=z;z=q;z=text;q=x+4
+.file 1"";w=z;z=q; .file 1;q=x+4
+.file 1"";w=z;z=q; .file 1;z=4;q=x+4
+.file 1"";w=z;z=q; .file 1;z=text;q=x+4;.file 2
+.file 1"";w=z+4;z=q; .file 1;z=text;q=x+4
+.file 1"";w=z;z=q; .file 1;z=text;q=%lo(x)
+.file 1"";w=z;z=q; .file 1;z=text;q=%lo(5)
+.file 1"";w=z;z=q; .file 1;q=%lo(x)
+.file 1"";w=z;z=q; .file 1;z=text;.word w
+.file 1"";w=z;z=q; .file 1;z=5;.word w
+.file 1"";w=z;z=q; .file 1;z=5;.word w;q=3
+.file 1"";w=z;z=q; .file 1;z=text;q=1;.word w
+.file 1"";w=z;z=q; .file 1;q=1;.word w
+.file 1"";w=z;z=q;v=w; .file 1;z=5;.word v;q=3
+.file 1"";w=z;z=q;v=w; .file 1;w=5;.word v;q=3
+.file 1"";w=z;z=q;v=w; .file 1;q=9;w=5;.word v;q=3
+.file 1"";z=q;w=z; .file 1;z=text;.word w;q=3
+.file 1"";z=q;w=z; .file 1;z=text;q=x+4
+.file 1"";w=z;z=q; .file 1;z=text;q=x+4;.word w
+.file 1"";w=z;z=q; .file 1;z=text;q=x+4;x=5;.word w
+.file 1"";w=z;z=q; .file 1;z=text;q=x+4;x=5
+.file 1"";w=z;z=q; .file 1;z=text;.globl w
+.file 1"";w=z;z=q; .file 1;z=text;.globl w;.globl q
+.file 1"";w=z;z=q; .file 1;z=text;q:;.globl w
+.file 1"";w=z;z=q; .file 1;z=text;q:;.word w
+.file 1"";w=z;z=q; .word w; .file 1;z=text;q:;.word w
+.file 1"";w=z;z=q; .file 1; .file 2;z=text;q:;.word w
+.file 1"";w=z;z=q; .file 1;z=text; .file 2;.word w
+.file 1"";w=z;z=q; .file 1;z=text; .file 2;q=5;.word w
+.file 1"";w=z;z=q; .file 1;z=text;q=1;x=w;.word x
+.file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;.word w;.weak w
+.file 1"";w=z;z=q; .file 1;z=5;.word w;.weak w
+.file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=1;.word w;.weak w
+.file 1"";w=z;z=q; .file 1;q=1;.word w;.weak w
+.file 1"";z=q;w=z; .file 1;z=text;.data;text:.text;.word w;q=3
+.file 1"";z=q;w=z; .file 1;z=text;.data;text:.text;q=x+4
+.file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;.word w;.weak w
+.file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;x=5;.word w;.weak w
+.file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;x=5
+.file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;.globl w
+.file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;.globl w;.globl q
+.file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q:;.globl w
+.file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q:;.word w;.weak w
+.file 1"";w=z;z=q; .word w; .file 1;z=text;.data;text:.text;q:;.word w;.weak w
+.file 1"";w=z;z=q; .file 1; .file 2;z=text;.data;text:.text;q:;.word w;.weak w
+.file 1"";w=z;z=q; .file 1;z=text;.data;text:.text; .file 2;.word w;.weak w
+.file 1"";w=z;z=q; .file 1;z=text;.data;text:.text; .file 2;q=5;.word w;.weak w
+.file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=1;x=w;.word x
+.file 1"";w=z;z=q;v=w+4; .file 1;z=text;.word v;q=3
+.file 1"";w=z;z=q;.word w+4; .file 1;z=5;q=3
+.file 1"";v=w+4;w=z;z=q; .file 1;z=5;.word v;q=3
+.file 1"";v=w;w=z;z=q; .file 1;w=5;.word v;q=3
+.file 1"";v=w;w=z;z=q; .file 1;z=5;.word v;q=3
+.file 1"";v=w;w=z;z=q; .file 1;z=5;w=6;.word v;q=3
+.file 1"";w=z;z=q;z=r; .file 1;z=5;.word w;q=3;r=4
+.file 1"";w=z;z=q; .file 1;z=5;w=7;.word w;q=3;r=4
+.file 1"";w=z;z=.text; .file 1;z=5;.word w
+.file 1"";w=z;z=$3; .file 1;z=5;.word w
+.file 1"";w=z;z=$3; .file 1;z=5;addu $2,$2,w
+.file 1"";w=z;z=l;l:nop; .file 1;z=5;.word w
+.file 1"";w=z;z=l;l:nop; .file 1;l=5;.word w
+.file 1"";w=z;z=foo;.comm foo,4; .file 1;z=5;.word w
+.file 1"";w=z;z=foo;.globl foo; .file 1;z=5;.word w
+.file 1"";w=z;z=w; .file 1
+.file 1"";.word w;w=z; .file 1;z=5
+.file 1"";.word w;w=z;z=q; .file 1;z=5;q=6
+.file 1"";.word w;w=z;z=q+4; .file 1;z=5;q=6
+mtc0 $3,+$fp
+mtc0 $3,+$31
+mtc0 $3,+$3
+mtc0 $3,-$3
+mtc0 $3,($3)
+mtc0 $3,+$zero
+mtc0 $3,+$sp
+mfc0 $3,+$fp
+mtc0 +$fp,$3
+mtc1 $3,+$fp
+mtc1 $3,+$31
+mtc0 $3,+$a0
+mtc0 $3,+$t0
+mtc0 $3,+$f3
+mtc0 $3,+x
+mtc0 $3,+5
+mtc0 $3,+$at
+mtc0 $3,+ $fp
+mtc0 $3,~$fp
+mtc0 $3,1+$fp
+mtc0 $3,$fp+1
+mtc0 $3,+$fp+0
+mtc0 $3,+$fp x
+addu $2,$3,+$fp
+addu $2,$3,+$31
+mtc0 $3,+r;.equr r,$5
+x=$fp;mtc0 $3,+x
+x=$fp;mtc0 $3,x
+ctc1 $3,+$fp
+ctc0 $3,+$fp
+mtps $3,+$fp

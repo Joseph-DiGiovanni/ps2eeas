@@ -1,0 +1,81 @@
+# What a .section with an error leaves
+.section .foo,"z";.section .foo@
+.section .foo,"z";.section .foo;nop
+.section .foo,"z";.section .foo x
+.section .foo,"z";nop;.section .foo x
+.section .foo,"z";.section .foo,"a"
+.section .foo,"z";.section .foo,"z"
+.section .foo,"z";.section .foo,"a" x
+.section .foo,"z";.section .foo,"a",@bogus
+.section .foo,"z";.section .foo,1
+.section .foo;.section .foo x
+.section .foo;.section .foo@
+.section .foo,"z";.section .bar x
+.section .foo,"z";.section .foo x;.section .foo x;.section .foo x
+.section .foo,"z";.section .foo;.section .foo x
+.section .foo,"a",@bogus;.section .foo x
+.section .foo,"a" x;.section .foo x
+.section .foo x;.section .foo x
+.section .foo,;.section .foo x
+.section .foo,"a"x;.section .foo,,x
+.word x@;.section .foo x
+.section .foo,"z";nop
+.section .foo,"z";.word .foo
+.section .foo,"z";.section .foo,"a";.section .foo x
+.section .foo,"z";.bogus;.section .foo x
+.section .foo,"z";.section .foo x;.bogus
+.section .foo,"z";.section .foo x;.section .bar x;.section .foo x
+.section .foo,"z";.section .bar;.section .foo x
+.section .foo,"z";.section .foo;.section .bar,"z";.section .foo x
+.section .text,"z";.section .text x
+.section .foo,"a";.section .foo,"z";.section .foo x
+.section .foo;.section .foo,"z";.section .foo x
+.section .foo,"az";.section .foo x
+.section .foo,"z";.section .foo;nop;.section .foo,"z"
+.section .foo,"z";.section .foo;.word 1
+.section .foo,"z";.section .foo x;.word 1;.word x@
+.section .foo,"z";.word x@;.section .foo x
+.section .foo,"z",@nobits;.section .foo x
+.section .foo,"z";.section .foo,"a",@nobits;.word 1
+.section .foo,"z";.section .foo,"y"
+.section .foo,"z";.section .foo,"y";.section .foo,"b"
+.section .foo,"z";.section .foo y;.section .foo,"y";.section .foo,"b"
+.section .foo,"z;.section .foo x
+.section .foo,"a;.section .foo x
+.section .foo,"z";.foo:
+.section .foo,"z";.foo=1
+.section .foo,"a;.word .foo;x=.foo;.globl .foo;.comm .foo,4;.extern .foo
+.section .foo,"z";.macro .foo;.endm;.foo
+.section .bss,"z";.word 1;.section .foo;nop
+.bss;.section .foo,"z";.word 1
+.section "a b","z";.section "a b"x
+.section .foo,"z";.previous;.previous;.section .foo x
+.macro m a;.section "\a";.endm;m a\
+.macro m a;.section "\a";.endm;m a
+.macro m a;.section \a;.endm;m a\
+.macro m a;.section "\a;.endm;m a
+.section "a\"
+.section "a\""
+.section "a\"b"
+.section "a
+.section "a"b
+.section "a"b"
+.section "\"
+.section "\""
+.section a"
+.section a\
+.section a\"
+.section a"b"
+.section "a\\"
+.section "a\" ;.word 1
+.section "a\,b"
+.section "a\nb"
+.section "a\\";nop
+.macro a;.endm;.section "a
+.macro a;.endm;.section "a\"
+.section "a\"  
+.section "a\"x
+.section "a\" x"
+.section "
+.section "a'
+.section "a\"";nop

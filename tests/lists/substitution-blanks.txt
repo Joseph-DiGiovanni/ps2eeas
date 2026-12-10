@@ -1,0 +1,26 @@
+## header: \t.set noreorder
+.irpc x,1 2;.word \x 5;.endr
+.irpc x,1 2;.word \x\x\x;.endr
+.irpc x,1 2;.word 3+\x 2;.endr
+.irpc x,1 2;.word 3 \x+2;.endr
+.irpc x,1 2;.word 3,\x 2;.endr
+.irpc x,1 2;.word 3 \x  ;.endr
+.irpc x,1 2;.word 3 \x , 4;.endr
+.irpc x,1 2;.word (\x 5);.endr
+.irpc x,1 2;.word\x 5;.endr
+.irpc x,1 2;.align \x 2;.endr
+.irpc x,1 2;.globl \x a;.endr
+.irpc x,1 2;.ascii \x "a";.endr
+.irpc x,1 2;.set \x noat;.endr
+.irpc x,1 2;.space \x 4;.endr
+.irpc x,1 2;.if 1 \x ;.endif;.endr
+.irpc x,1 2;.text \x ;.endr
+.irpc x,1 2;addu $2,\x $3,$4;.endr
+.irpc x,1 2;addu \x $2,$3,$4;.endr
+.irpc x,1 2;addu $2\x ,$3,$4;.endr
+.irpc x,1 2;lw $2,\x 4($3);.endr
+.irpc x,1 2;lw $2,4(\x $3);.endr
+.irpc x,1 2;li $2,\x 5;.endr
+.irpc x,1 2;addiu $2,$3,\x 5;.endr
+.macro m a;.word \a;.endm;m  5
+.macro m a;.word  \a;.endm;m 5

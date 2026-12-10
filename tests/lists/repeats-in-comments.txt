@@ -1,0 +1,15 @@
+# Repeats that start or end in a comment
+/;.rept 2/*;.print"a"*/.endr
+.rept 3/*;.print "a";*/.print "b";.endr
+.rept 3/*;.print "a"*/;.print "b";.endr
+.rept 3/* x */;.print "b";.endr
+.rept 3/*;*/ .endr
+.irp x,1,2/*;.print "\x"*/;.print "b\x";.endr
+.rept 2/*;.rept 2/*;*/.print "i";.endr;.endr
+.macro m a/*;.print "z"*/;.print "q";.endm;m 1;m 2
+.rept 2/*;*/.print "u"/*;*/.endr
+.rept 2 ;/*;.print "u"*/.endr
+.rept 2/*;*/.endr;.rept 2/*;.print "k" */ .endr;nop
+.rept 0/*;.print "a"*/.endr
+x=3;.rept x;#7"";.endr;.print"\a"/*
+a;.rept 2;#7"v.s"; .endr/*; */.endr

@@ -1,0 +1,447 @@
+.ascii "A";.sbss;not $5;bc2f 1f
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.ascii "A";.sbss;bc2f 1f
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.ascii "A";bc2f 1f;.data;.word 2;.sbss;.word 1
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Initialised data in bss section
+  exit 3
+.ascii "A";.data;.word 2;.word %hi(x)*2;.rdata;.word 3;.sbss;.word 1
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.ascii "A";.data;.word 2;.rdata;.word 3;.word %hi(x)*2;.sbss;.word 1
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Initialised data in bss section
+  exit 3
+addu $2,$3,$4;.data;.word 2;.rdata;.word 3;.sbss;.word 1;.sdata;.word %hi(x)*2
+  msg p.s(10) : Error : Required relocation can't be represented in ELF format
+  msg p.s(10) : Error : Initialised data in bss section
+  exit 3
+x=1;.word 1;y: .word 1;.data;.word y;.sbss;.word 1;.sdata;.word %hi(z)*2
+  msg p.s(10) : Error : Required relocation can't be represented in ELF format
+  msg p.s(10) : Error : Initialised data in bss section
+  exit 3
+.word 1;.word x*y;.sbss;.word 1
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Initialised data in bss section
+  exit 3
+.word 1;.sbss;.word 1;.bss;.word 2
+  msg p.s(7) : Error : Initialised data in bss section
+  exit 3
+.word 1;.bss;.word 1;.sbss;.word 2
+  msg p.s(7) : Error : Initialised data in bss section
+  exit 3
+.word x;.data;.word y*2;.bss;.word 1
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.word x*2;.data;.word y;.bss;.word 1
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.word x;.data;.word y;.bss;.word 1
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.word x;.data;.word y;.sbss;.word x*3;.bss;.word 1
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Initialised data in bss section
+  exit 3
+.word 1;.data;.double x;.sbss;.word 1
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.word 1;.data;.double 1.5;.sbss;.word 1;.double y
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Initialised data in bss section
+  exit 3
+.word 1;.data;.fill 2,4,y;.sbss;.word 1
+  msg p.s(4) : Error : Relocation patch cannot be represented in ELF file format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.word 1;.data;.fill 2,4,y;y=3;.sbss;.word 1
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.word 1;.rdata;.word 1b;.sbss;.word 1
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+1: .word 1;.data;.word 1b;.word 2b;.sbss;.word 1
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.word 1;.section .foo;.word 2;.word x*2;.sbss;.word 1
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.word 1;.section .foo;.word 2;.sbss;.word 1
+  msg p.s(7) : Error : Initialised data in bss section
+  exit 3
+.section .foo;.word 2;.word x*2;.text;.word 1;.sbss;.word 1
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.word 1;.lit4;.word x*2;.sbss;.word 1
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.word 1;.sdata;.word x*2;.lit8;.word 5;.sbss;.word 1
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.word 1;.sbss;.word 1;.sdata;.word x*2
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.text;.word x*2
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.bss;.double x
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.sbss;.double x;.bss;.word 1
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Initialised data in bss section
+  exit 3
+.bss;.word 1;.sbss;.double x
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.fill 2,4,x
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.fill 2,4,x;.word 1
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.fill 2,4,x;.fill 1,4,y
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(5) : Error : Initialised data in bss section
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.sbss;.space 4;.fill 2,4,x
+  msg p.s(4) : Error : Relocation patch cannot be represented in ELF file format
+  exit 3
+.sbss;.word 1;.fill 0x20000,4,x
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.fill 2,4,x;x=1
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.fill 2,4,x;x=0
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.fill 2,4,x*2;x=0
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.fill 2,4,1.5*x
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.bss;.word 1;.fill 2,4,x
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 0;.fill 2,4,x
+  msg p.s(4) : Error : Relocation patch cannot be represented in ELF file format
+  exit 3
+.sbss;.byte 1;.fill 2,1,x
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.fill 2,4,x;.fill 2,4,y;.word 1
+  msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
+  msg p.s(4) : Error : Relocation patch cannot be represented in ELF file format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.space 4,x
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.space 4,x;.word 2
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.skip 4,x
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.word 1;.sbss;.word 1;.text;nop;bc2f 1f
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Initialised data in bss section
+  exit 3
+.word 1;.sbss;.word 1;.data;.word 1f
+  msg p.s(6) : Error : Initialised data in bss section
+  exit 3
+.word 1;.data;.word 1f;.word 1;.sbss;.word 1;.bss;.word 3
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.word 1;.data;.word x;.word 1;.sbss;.word 1;.text;.word y*2
+  msg p.s(9) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.double +1f,'ab'
+  msg p.s(3) : Error : Unexpected text at end of line
+  exit 3
+.sbss;.double 1.5
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.double 1.5;nop
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.sbss;.float 1.5;nop
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.sbss;.double 1f;nop
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.sbss;.double 1f
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.sbss;.double x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.sbss;.double x;nop
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.sbss;.double 'ab'
+  msg p.s(3) : Error : Unexpected text at end of line
+  exit 3
+.sbss;.double 'ab';nop
+  msg p.s(3) : Error : Unexpected text at end of line
+  exit 3
+.sbss;.float x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.sbss;.float 'ab'
+  msg p.s(3) : Error : Unexpected text at end of line
+  exit 3
+.sbss;.float 1;.word 2
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.double 2
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.double x
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.double x;.word 1
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Initialised data in bss section
+  exit 3
+.sbss;.space 4;.double x
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.sbss;.space 4;.double 1.5
+  msg p.s(3) : Error : Initialised data in bss section
+  exit 3
+.bss;.double x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.bss;.double 1.5;.text;nop
+  msg p.s(6) : Error : Initialised data in bss section
+  exit 3
+.sbss;.double 0
+  exit 0
+  object 700
+.sbss;.double 0.0;nop
+  exit 0
+  object 700
+.sbss;.float 0;nop
+  exit 0
+  object 700
+.sbss;.dword x
+  exit 0
+  object 792
+.sbss;.dword 1.5
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.half x
+  exit 0
+  object 792
+.sbss;.byte x
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.sbss;li.d $f2,1.5
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;li.s $f2,x
+  msg p.s(3) : Error : Operand must be a constant
+  exit 3
+.sbss;.double x;.data;.word 1
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.data;.word 1;.sbss;.double x;.text;nop;nop
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.sbss;.double x,y
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.sbss;.space 4;.double x;.space 4
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  exit 3
+.sbss;.word 1;.double x;.space 4
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Initialised data in bss section
+  msg p.s(5) : Error : Initialised data in bss section
+  exit 3
+.sbss;.double x;.space 4;.word 1
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.float x;.word 2
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.fill 2,4,x;.word 1
+  msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
+  msg p.s(3) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.space x;x=4
+  msg p.s(4) : Error : Constant integer expression required
+  exit 3
+.sbss;.word 1;.space 4,x;x=1
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.space 4,x;x=0
+  msg p.s(4) : Error : Initialised data in bss section
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.double x;x=1.5
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.double x;x=0
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.double x;.word 1;x=0
+  msg p.s(3) : Error : Initialised data in bss section
+  exit 3
+.sbss;.double x;.word 1;x=2;nop
+  msg p.s(3) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word x;.double y;.word 1
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.double y;.word x;.word 1
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.double 1.5*x
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;li.d $f2,x
+  msg p.s(4) : Error : Operand must be a constant
+  exit 3
+.sbss;.word 1;.double x;.text;nop;nop
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.double x;.data;.word y
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.bss;.double x;.sbss;.word 1
+  msg p.s(3) : Error : Initialised data in bss section
+  exit 3
+.sbss;.word 1;.double x;.bss;.word 2
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Initialised data in bss section
+  exit 3
+.comm x,8;.type x,@function
+  exit 0
+  object 672
+.type x,@function;.comm x,8
+  exit 0
+  object 672
+.comm x,8;.type x,@notype
+  msg p.s(3) : Error : Unrecognised type
+  exit 3
+.comm x,8;.type x,@object
+  exit 0
+  object 672
+.comm x,8;.type x,function
+  msg p.s(3) : Error : Unrecognised type
+  exit 3
+.comm x,8;.type x,@file
+  msg p.s(3) : Error : Unrecognised type
+  exit 3
+.comm x,8;.type x,@section
+  msg p.s(3) : Error : Unrecognised type
+  exit 3
+.comm x,8;.type x,@tls_object
+  msg p.s(3) : Error : Unrecognised type
+  exit 3
+.comm x,8;.type x,@gnu_indirect_function
+  msg p.s(3) : Error : Unrecognised type
+  exit 3
+.comm x,8;.type x,@foo
+  msg p.s(3) : Error : Unrecognised type
+  exit 3
+.extern x,4;.type x,@function
+  exit 0
+  object 672
+.type x,@function;.extern x,4
+  exit 0
+  object 672
+.comm x,8;.type x,@function;.globl x
+  exit 0
+  object 672
+.comm x,8;.type x,@function;.size x,4
+  exit 0
+  object 672
+.comm x,8;.type x,@function;la $2,x
+  exit 0
+  object 796
+.comm x,0;.type x,@function
+  exit 0
+  object 672
+.comm x,8;.type x,@function;.lcomm x,4
+  msg p.s(4) : Error : Label x multiply defined
+  exit 3
+.lcomm x,4;.comm x,8;.type x,@function
+  exit 0
+  object 736
+.comm x,8;.weak x;.type x,@function
+  exit 0
+  object 672
+.comm x,8;.type x,@function;.type x,@object
+  exit 0
+  object 672
+.comm x,8;.type x,@function;x:
+  msg p.s(4) : Error : Label x multiply defined
+  exit 3
+x:;.comm x,8;.type x,@function
+  exit 0
+  object 672
+.comm x,8;.type x,@function;.word x
+  exit 0
+  object 796
+.comm x,8;.type x,@function;.local x
+  msg p.s(4) : Error : Unrecognised opcode
+  exit 3
+.local x;.comm x,8;.type x,@function
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+.comm x,8;.type x , @function
+  exit 0
+  object 672
+.comm x,8;.type x,%function
+  msg p.s(3) : Error : Unrecognised type
+  exit 3
+.comm x,8;.type x,STT_FUNC
+  msg p.s(3) : Error : Unrecognised type
+  exit 3
+.comm x,8;.type x,#function
+  msg p.s(3) : Error : Unrecognised type
+  exit 3

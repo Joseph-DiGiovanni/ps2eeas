@@ -1,0 +1,16 @@
+# A name after a backslash ends at a '.': "\x.y" is \x then ".y".
+.macro m x;.word \x.y;.endm;y=1;m 2
+.macro m x;\x.word 1;.endm;m 
+.macro m x;.word \x.1;.endm;m 2
+.macro m x;.word \x.;.endm;m 2
+.macro m x;.word \x.\x;.endm;m 2
+.macro m x;.word \x..y;.endm;y=1;m 2
+.macro m x.y;.word \x.y;.endm;m 2
+.macro m x;.word \x$;.endm;x$=7;m 2
+.macro m x;.word \x_y;.endm;m 2
+.macro m x;lw $2,\x.y($3);.endm;m 4
+.macro m x,y;.word \x.\y;.endm;m 1,2
+.irp x,1,2;.word \x.0;.endr
+.rept 1;.word 1;.endr
+.macro m x;.ascii "\x.\x";.endm;m a
+.macro m x;.word \x.y;.endm;m

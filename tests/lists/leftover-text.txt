@@ -1,0 +1,151 @@
+# Text left over from an earlier statement
+a3=z0+5; .word a3+16;y=q+3; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; lw $2,1e10;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; lw $2,1e9;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; lw $2,1e5;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; lw $2,-1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; lw $2,-1e9;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; lw $2,1e30($5);z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; lw $2,1e5($5);z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; sw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; sw $2,1e5;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; lwc1 $f2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; la $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; li $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; ulw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; addiu $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; addu $2,1e5;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; j 1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;y=q+3; b 1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; lw $2,1e10;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; lw $2,1e9;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; lw $2,1e5;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; lw $2,-1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; lw $2,-1e9;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; lw $2,1e30($5);z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; lw $2,1e5($5);z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; sw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; sw $2,1e5;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; lwc1 $f2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; la $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; li $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; ulw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; addiu $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; addu $2,1e5;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; j 1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;x=1; b 1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); lw $2,1e10;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); lw $2,1e9;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); lw $2,1e5;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); lw $2,-1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); lw $2,-1e9;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); lw $2,1e30($5);z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); lw $2,1e5($5);z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); sw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); sw $2,1e5;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); lwc1 $f2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); la $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); li $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); ulw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); addiu $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); addu $2,1e5;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); j 1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16;lw $2,4($3); b 1e30;z0=0; .fail a3
+.word 1,2,3;a3=z0+5; .word a3+16; .word 1,2,7;y=q+3; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,7;y=q+3; .word x+y; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,1.5;y=q+3; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,1.5; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,7; .word 1,2,1.5; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .dword 1,2,0x123456789a;y=q+3; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .octa 1,2,0x123456789abcdef0123;y=q+3; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .octa 1,2,0x123456789abcdef0123;y=q+3; lw $2,1e30;z0=0; .octa a3
+a3=z0+5; .word a3+16; .word 1,2,foo; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,.; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,.+4; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 0,0,0;.word 1,2,.+4; lw $2,1e30;z0=0; .fail a3
+.word 1,2;a3=z0+5; .word a3+16; .word 1,2,9; .word .+4,.; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,9; .word 1+4; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,9; .word foo-foo; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,9;l:nop;m: .word m-l; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,9; .word 1.5+4; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,9; .word -5; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,9; .word 1,-5; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,9; .word 1,-foo; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,9; .word 1,%lo(foo); lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,9; lw $2,foo; lw $2,1e30;z0=0; .fail a3
+a3=z0+5; .word a3+16; .word 1,2,9; lw $2,foo; lw $2,1e30;z0=0; .word a3
+a3=z0+5; .word a3+16; .word 1,2,9; .word 1.5+4; lw $2,1e30;z0=0; .float a3
+a3=z0+5; .word a3+16; .word 1,2,9; .word 1,2,1.5; lw $2,1e30;z0=0; .float a3
+a3=z0+5; .word a3+16;y=q+3; lw $2,1e30; lw $2,4($3); lw $2,1e30;z0=0; .fail a3
+a4=z0+5; .word 1,a4+16; .word 1,2,3,4; .word 1,q+3; lw $2,1e30;z0=0; .fail a4
+a4=z0+5; .word 1,a4+16; .word 1,2,3,4; .word 1,q+3; uld $2,1e30;z0=0; .fail a4
+a3=z0+5; .word a3+16;y=q+3; sw $2,1e30; .word 1,2;z0=0; .fail a3
+lw $2,"  
+lw $2,"   
+lw $2,"a 
+lw $2,"a  
+addiu $2,$3,"  
+addiu $2,$3,"a  
+li $2,"a  
+li $2,"a   
+b "a  
+lw $2,"a  ($3)
+lw $2,"a  "
+sll $2,$3,"  
+j "a  
+.word "a  
+lui $2,"a  
+.print "a"; .word '
+.print "abc"; .word '
+.print "abc"; .if '
+.print "abcdefgh"; .word '
+.print "abcdefgh"; .word 'x
+.print "abcdefgh" x; .word 'x
+.print "abcdefgh; .word 'x
+.print "ab"cdefgh"; .word 'x
+.print "ab\"cdefgh"; .word 'x
+.print "abcdefg""; .word 'x
+.print "a\ncdefg"; .word 'x
+.print abcdefghi; .word 'x
+.print 'abcdefg'; .word 'x
+.print "abcdefg"; .print "xyz"; .word 'x
+.error "abcdefg"; .word 'x
+.include "abcdefg"; .word 'x
+.section "abcdefg"; .word 'x
+.ascii "abcdefg"; .word 'x
+.stabs "abcdefg",36,0,1,2; .word 'x
+.ident "abcdefg"; .word 'x
+.file 1 "abcdefg"; .word 'x
+.fail "abcdefg"; .word 'x
+.ifeqs "a","abcdefg";.endif; .word 'x
+.ifc a,abcdefg;.endif; .word 'x
+.ascii "abcdefg"; .word '
+.error "abcdefg"; .word '
+.fail "abcdefg"; .word '
+.file 1 "abcdefg"; .word '
+.ident "abcdefg"; .word '
+.ifc a,abcdefg; .word '
+.ifeqs "a","abcdefg"; .word '
+.include "abcdefg"; .word '
+.print "a\ncdefg"; .word '
+.print "ab"cdefgh"; .word '
+.print "ab\"cdefgh"; .word '
+.print "abcdefg""; .word '
+.print "abcdefg"; .word '
+.print "qqqq" x; .word '
+.print "qqqq"; .word '
+.print "qqqq; .word '
+.print "qqqqq" x; .word '
+.print "qqqqq"; .word '
+.print "qqqqq; .word '
+.print "qqqqqq" x; .word '
+.print "qqqqqq"; .word '
+.print "qqqqqq; .word '
+.print 'abcdefg'; .word '
+.print qqqqi; .word '
+.print qqqqqi; .word '
+.print qqqqqqi; .word '
+.section "abcdefg"; .word '
+.stabs "abcdefg",36,0,1,2; .word '

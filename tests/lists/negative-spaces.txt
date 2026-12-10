@@ -1,0 +1,33 @@
+# Distances over a space of a negative size
+l4:.space -16;l7:;.fail l7-l4
+l4:.space -16;l7:;.fail l4-l7
+l4:.space -16;l7:;.fail (l4-l7)/2
+l4:.space -16;l7:;.fail (l7-l4)/2
+l4:.space -16;l7:;.fail (l7-l4)>>40
+l4:.space -16;l7:;.fail (l4-l7)>>1
+l4:.space -16;l7:;.if l4>l7;.print "gt";.endif;foo
+l4:.space -16;l7:;.if l4-l7>0;.print "gt";.endif;foo
+l4:.space -16;l7:;.if l4-l7==16;.print "gt";.endif;foo
+l4:.space -16;.fail .-l4
+l4:.space -16;.fail l4-.
+l4:.space -16;.if .-l4==-16;.print "eq";.endif;foo
+l4:.space -16;.if .-l4==0xfffffff0;.print "eq";.endif;foo
+l4:.space -16;l7:foo;.half l4-l7
+l4:.space -16;l7:foo;.byte l4-l7
+l4:.space -16;l7:foo;.half l7-l4
+l4:.space -16;l7:foo;.word l7-l4
+l4:.space -16;l7:foo;.dword l7-l4
+l4:.space -16;l7:foo;.word l5-l7;l5:
+l4:.space -16;l7:foo;addiu $2,$3,l4-l7
+l4:.space -16;l7:foo;.data;.word l4-l7
+l4:.space -16;l7:foo;.data;.word l7-l4
+l4:.space -16;l7:;.data;foo;.float l4-l7
+l4:.space -16;l7:;.data;foo;.byte l4-l7
+l4:.space -16;l7:;.data;foo;.half l7-l4
+l4:.space -16;l7:;x=l4-l7;.fail x
+l4:.space -16;l7:;.fail l7-l4+1.5
+l4:.space -16;l7:;.fail (l7-l4)*0x10000
+l4:.space -16;l7:;.fail (l4-l7)*0x10000000
+l4:.space -16;l7:;.space 32;.fail (l4-l7)*0x10000000
+l4:.space -16;l7:;.space 32;.fail .-l7
+l4:.space -16;l7:;.space 32;.fail l7-.

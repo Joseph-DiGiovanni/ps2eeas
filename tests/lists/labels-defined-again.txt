@@ -1,0 +1,54 @@
+# Labels defined twice, before padding
+b:.space 5;a:;b:;.half;.space 524292;.fail.-a
+b:.space 5;a:;b:;.half;.space 524292;.fail .-a
+.space 5;a:;.half;.space 524292;.fail .-a
+.space 5;a:;.half 1;.space 524292;.fail .-a
+.space 5;a:;.half;.fail .-a
+.space 5;a:;.half;.space 4;.fail .-a
+.space 5;a:;.half;.space 262144;.fail .-a
+.space 5;a:;.half;.space 524284;.fail .-a
+.space 5;a:;.half;.space 524286;.fail .-a
+.space 5;a:;.half;.space 524287;.fail .-a
+.space 5;a:;.half;.space 524288;.fail .-a
+.space 5;a:;.half;.space 524289;.fail .-a
+.space 5;a:;.half;.space 524290;.fail .-a
+.space 5;a:;.half;.space 1048576;.fail .-a
+.space 5;a:;.half;.space 65536;.space 65536;.fail .-a
+.space 5;a:;b:;.half;.space 524292;.fail .-a
+.space 5;b:;a:;.half;.space 524292;.fail .-a
+b:;.space 5;a:;b:;.half;.space 524292;.fail .-a
+b:;.space 5;a:;b:;.half;.space 4;.fail .-a
+b:;.space 5;a:;b:;.half;.fail .-a
+b:;.space 5;b:;.half;.fail .-b
+b:;.space 5;b:;.space 524292;.fail .-b
+b:;.space 5;a:;b:;.align 1;.space 524292;.fail .-a
+b:;.space 5;a:;b:;.align 1;.space 52;.fail .-a
+b:;.space 5;a:;b:;.align 1;.fail .-a
+.byte 1;b:;b:;.align 2;.fail .-b
+.byte 1;b:;a:;b:;.align 2;.fail .-b
+.byte 1;b:;a:;b:;.align 2;.fail .-a
+b:;.byte 1;a:;b:;.align 2;.fail .-a
+b=5;.byte 1;a:;b:;.align 2;.fail .-a
+b=q;.byte 1;a:;b:;.align 2;.fail .-a
+b=$3;.byte 1;a:;b:;.align 2;.fail .-a
+.comm b,4;.byte 1;a:;b:;.align 2;.fail .-a
+.extern b,4;.byte 1;a:;b:;.align 2;.fail .-a
+.macro b;.endm;.byte 1;a:;b:;.align 2;.fail .-a
+.byte 1;a:;$3:;.align 2;.fail .-a
+.byte 1;a:;3x:;.align 2;.fail .-a
+.byte 1;a:;1:;.align 2;.fail .-a
+.byte 1;a:;1:;1:;.align 2;.fail .-a
+.byte 1;a:;.text:;.align 2;.fail .-a
+b:;.byte 1;a:;b:nop;.fail .-a
+b:;.byte 1;a:;b: .word 1;.fail .-a
+b:;.byte 1;a:;b: .align 2;.fail .-a
+.data;b:;.text;.byte 1;a:;b:;.align 2;.fail .-a
+.data;.byte 1;b:;.text;.byte 1;a:;b:;.align 2;.fail .-a
+b:;.byte 1;a:;b:;.word 1;.fail .-a
+b:;.byte 1;a:;b:;nop;.fail .-a
+b:;.byte 1;a:;b:;c:;.align 2;.fail .-a
+b:;.byte 1;a:;b:;c:;.align 2;.fail .-c
+b:;.byte 1;a:;.lcomm b,4;.align 2;.fail .-a
+b:;.byte 1;a:;.comm b,4;.align 2;.fail .-a
+b:;.byte 1;a:;foo;.align 2;.fail .-a
+b:;.byte 1;a:;.globl b;.align 2;.fail .-a

@@ -1,0 +1,16 @@
+# What a string directive leaves of a string with an error in it
+1:.ascii "cd\x";.fail .-1b
+1:.ascii "cd\xz";.fail .-1b
+1:.ascii "cd\x","ab";.fail .-1b
+1:.ascii "cd","\x";.fail .-1b
+1:.asciiz "cd\x";.fail .-1b
+1:.asciz "cd\x";.fail .-1b
+1:.string "cd\x";.fail .-1b
+1:.ascii "cd;.fail .-1b
+1:.ascii "cd",5;.fail .-1b
+1:.ascii "cd" 5;.fail .-1b
+1:.ascii "cd\q";.fail .-1b
+1:.ascii "cd\\x;.fail .-1b
+1:.ascii "cd\x;.fail .-1b
+1:.asciiz "cd;.fail .-1b
+1:.ascii "ab","cd;.fail .-1b

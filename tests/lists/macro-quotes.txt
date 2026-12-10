@@ -1,0 +1,42 @@
+.macro m x,y;foo \x|\y|\2;.endm;m "a,b",c
+.macro m x,y;foo \x|\y|\2;.endm;m "a,b"c,d
+.macro m x,y;foo \x|\y|\2;.endm;m "a,b"c"d,e",f
+.macro m x,y;foo \x|\y|\2;.endm;m "a,b" c,d
+.macro m x,y;foo \x|\y|\2;.endm;m a "b,c",d
+.macro m x,y;foo \x|\y|\2;.endm;m a"b,c",d
+.macro m x,y;foo \x|\y|\2;.endm;m  "a,b",c
+.macro m x,y;foo \x|\y|\2;.endm;m c, "a,b"
+.macro m x,y;foo \x|\y|\2;.endm;m c,"a,b"
+.macro m x,y;foo \x|\y|\2;.endm;m c,"a
+.macro m x,y;foo \x|\y|\2;.endm;m c,"a,b
+.macro m x,y;foo \x|\y|\2;.endm;m "a\"b,c",d
+.macro m x,y;foo \x|\y|\2;.endm;m "a\\",d
+.macro m x,y;foo \x|\y|\2;.endm;m "a\",d
+.macro m x,y;foo \x|\y|\2;.endm;m 'a,b',c
+.macro m x,y;foo \x|\y|\2;.endm;m '"',c
+.macro m x,y;foo \x|\y|\2;.endm;m "a""b,c",d
+.macro m x,y;foo \x|\y|\2;.endm;m "a" "b,c",d
+.macro m x,y;foo \x|\y|\2;.endm;m x="a,b",y=c
+.macro m x,y;foo \x|\y|\2;.endm;m x="a,y=c
+.macro m x,y;foo \x|\y|\2;.endm;m x=1,y="a
+.macro m x,y;foo \x|\y|\2;.endm;m "x"=1,y=2
+.macro m x,y;foo \x|\y|\2;.endm;m "x,y=2
+.macro m x,y;foo \x|\y|\2;.endm;m "a,x=1"
+.macro m x,y;foo \x|\y|\2;.endm;m "a,x=1",2
+.macro m x,y;foo \x|\y|\2;.endm;m a",x=1
+.macro m x,y;foo \x|\y|\2;.endm;m "a,x=1
+.macro m x,y;foo \x|\y|\2;.endm;m a"b,x=1
+.macro m x,y;foo \x|\y|\2;.endm;m "",b
+.macro m x,y;foo \x|\y|\2;.endm;m "
+.macro m x,y;foo \x|\y|\2;.endm;m a,"
+.macro m x,y;foo \x|\y|\2;.endm;m ",",",",","
+.macro m x,y;foo \x|\y|\2;.endm;m "a,b"
+.macro m x,y;foo \x|\y|\2;.endm;m "a,b",
+.macro m x,y;foo \x|\y|\2;.endm;m "a,b"x="c,d"
+.macro m x,y;foo \x|\y|\2;.endm;m 1,2,"a,b
+.macro m x,y;foo \x|\y|\2;.endm;m "a\,b",c
+.macro m x,y;foo \x|\y|\2;.endm;m a\,b,c
+.macro m x,y;foo \x|\y|\2;.endm;m "a;b",c
+.macro m x,y;foo \x|\y|\2;.endm;m a";b",c
+.macro m x,y;foo \x|\y|\2;.endm;m a'b,c',d
+.macro m x,y;foo \x|\y|\2;.endm;m 'a","b',d

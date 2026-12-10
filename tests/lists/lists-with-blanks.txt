@@ -1,0 +1,111 @@
+# Lists of repeats with blanks for values
+.irp y,' ';.irp a,b,"c"\y\y,\y\y;.print "[\a]";.endr;.endr
+.irp y,"";.irep a,b,\y,\y ;.print "[\a]";.endr;.endr
+.irp y,' ';.irp a\y\y,b;.print "[\a]";.endr;.endr
+.irp y," ";.irp a,\y ;.print "[\a]";.endr;.endr
+.irpc y,x z;.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
+.irp y, ;.irpc a,\y\yb\y\y;.print "[\a]";.endr;.endr
+.irp y,"";.irp a,"b\y\y";.print "[\a]";.endr;.endr
+.irp y,"";.irp a,"b,\y;.print "[\a]";.endr;.endr
+.irp y, ;.irpc a,b\y\y\y;.print "[\a]";.endr;.endr
+.irp y,"";.irp a,b\y\y,c;.print "[\a]";.endr;.endr
+.irp y, ;.irep a,,\y ;.print "[\a]";.endr;.endr
+.irp y,' ';.irp a,\y\y\y;.print "[\a]";.endr;.endr
+.irp y,' ';.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
+.irpc y,x z;.irep a,b,\y,\y ;.print "[\a]";.endr;.endr
+.irpc y,x z;.irp a,"b\y\y";.print "[\a]";.endr;.endr
+.irpc y,x z;.irep a,b,\y ;.print "[\a]";.endr;.endr
+.irp y," ";.irep a,\y ;.print "[\a]";.endr;.endr
+.irp y,' ';.irep a,b\y ;.print "[\a]";.endr;.endr
+.irp y,"";.irp a,\y ;.print "[\a]";.endr;.endr
+.irp y," ";.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
+.irp y," ";.irp a,"b,\y;.print "[\a]";.endr;.endr
+.irp y, ;.irp a,\y ;.print "[\a]";.endr;.endr
+.irp y,' ';.irp a,b\y\y,c;.print "[\a]";.endr;.endr
+.irp y, ;.irep a,b\y ;.print "[\a]";.endr;.endr
+.irp y, ;.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
+.irp y, ;.irp a,"b\y\y";.print "[\a]";.endr;.endr
+.irpc y,x z;.irep a,,\y ;.print "[\a]";.endr;.endr
+.irp y,"";.irep a\y ;.print "[\a]";.endr;.endr
+.irp y,"";.irp a,\y\y;.print "[\a]";.endr;.endr
+.irp y," ";.irep a,b,\y,c\y ;.print "[\a]";.endr;.endr
+.irp y, ;.irep a,\y ;.print "[\a]";.endr;.endr
+.irp y,' ';.irp a,\y ;.print "[\a]";.endr;.endr
+.irp y, ;.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
+.irp y,' ';.irep a,b,\y ;.print "[\a]";.endr;.endr
+.irp y,"";.irep a, b, \y ;.print "[\a]";.endr;.endr
+.irp y,' ';.irp a,"b,\y;.print "[\a]";.endr;.endr
+.irpc y,x z;.irp a,\y\y\y;.print "[\a]";.endr;.endr
+.irpc y,x z;.irep a, b, \y ;.print "[\a]";.endr;.endr
+.irp y,"";.irp a,b,"c"\y\y,\y\y;.print "[\a]";.endr;.endr
+.irp y," ";.irep a,,\y ;.print "[\a]";.endr;.endr
+.irp y," ";.irp a,b,"c"\y\y,\y\y;.print "[\a]";.endr;.endr
+.irpc y,x z;.irep a\y ;.print "[\a]";.endr;.endr
+.irp y,"";.irpc a,\y\yb\y\y;.print "[\a]";.endr;.endr
+.irpc y,x z;.irep a,\y ;.print "[\a]";.endr;.endr
+.irpc y,x z;.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
+.irp y,"";.irep a,b,\y,c\y ;.print "[\a]";.endr;.endr
+.irp y," ";.irp a,b,\y ;.print "[\a]";.endr;.endr
+.irp y," ";.irep a\y ;.print "[\a]";.endr;.endr
+.irp y," ";.irp a\y\y,b;.print "[\a]";.endr;.endr
+.irp y,' ';.irpc a,b\y\y\y;.print "[\a]";.endr;.endr
+.irp y," ";.irp a,"b\y\y";.print "[\a]";.endr;.endr
+.irp y," ";.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
+.irp y,' ';.irep a, b, \y ;.print "[\a]";.endr;.endr
+.irp y,' ';.irp a,"b\y\y";.print "[\a]";.endr;.endr
+.irp y," ";.irp a,b\y\y,c;.print "[\a]";.endr;.endr
+.irpc y,x z;.irp a,b\y\y,c;.print "[\a]";.endr;.endr
+.irp y," ";.irep a,b\y ;.print "[\a]";.endr;.endr
+.irpc y,x z;.irpc a,b\y\y\y;.print "[\a]";.endr;.endr
+.irpc y,x z;.irp a,b,"c"\y\y,\y\y;.print "[\a]";.endr;.endr
+.irp y,' ';.irep a,,\y ;.print "[\a]";.endr;.endr
+.irp y," ";.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
+.irp y,"";.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
+.irpc y,x z;.irpc a,\y\yb\y\y;.print "[\a]";.endr;.endr
+.irp y, ;.irep a,b,\y,c\y ;.print "[\a]";.endr;.endr
+.irp y,"";.irp a\y\y,b;.print "[\a]";.endr;.endr
+.irp y,' ';.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
+.irpc y,x z;.irp a,\y\y;.print "[\a]";.endr;.endr
+.irp y, ;.irp a,b,\y ;.print "[\a]";.endr;.endr
+.irpc y,x z;.irp a,"b,\y;.print "[\a]";.endr;.endr
+.irp y,' ';.irp a,\y\y;.print "[\a]";.endr;.endr
+.irp y," ";.irp a,\y\y\y;.print "[\a]";.endr;.endr
+.irp y, ;.irp a,\y\y;.print "[\a]";.endr;.endr
+.irp y,"";.irep a,\y ;.print "[\a]";.endr;.endr
+.irpc y,x z;.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
+.irp y," ";.irep a,b,\y,\y ;.print "[\a]";.endr;.endr
+.irp y,"";.irpc a,b\y\y\y;.print "[\a]";.endr;.endr
+.irpc y,x z;.irep a,b\y ;.print "[\a]";.endr;.endr
+.irp y, ;.irp a,b\y\y,c;.print "[\a]";.endr;.endr
+.irp y," ";.irp a,\y\y;.print "[\a]";.endr;.endr
+.irp y, ;.irp a\y\y,b;.print "[\a]";.endr;.endr
+.irp y,' ';.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
+.irp y, ;.irp a,b,"c"\y\y,\y\y;.print "[\a]";.endr;.endr
+.irpc y,x z;.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
+.irp y,"";.irp a,b,\y ;.print "[\a]";.endr;.endr
+.irp y,"";.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
+.irp y,"";.irep a,b\y ;.print "[\a]";.endr;.endr
+.irp y, ;.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
+.irp y," ";.irpc a,b\y\y\y;.print "[\a]";.endr;.endr
+.irp y,' ';.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
+.irpc y,x z;.irp a\y\y,b;.print "[\a]";.endr;.endr
+.irp y," ";.irpc a,\y\yb\y\y;.print "[\a]";.endr;.endr
+.irp y,' ';.irep a\y ;.print "[\a]";.endr;.endr
+.irp y, ;.irep a, b, \y ;.print "[\a]";.endr;.endr
+.irp y, ;.irep a\y ;.print "[\a]";.endr;.endr
+.irp y,"";.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
+.irp y, ;.irp a,"b,\y;.print "[\a]";.endr;.endr
+.irp y," ";.irep a,b,\y ;.print "[\a]";.endr;.endr
+.irp y,"";.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
+.irp y,' ';.irep a,b,\y,\y ;.print "[\a]";.endr;.endr
+.irp y,"";.irep a,b,\y ;.print "[\a]";.endr;.endr
+.irp y,' ';.irep a,b,\y,c\y ;.print "[\a]";.endr;.endr
+.irp y, ;.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
+.irp y," ";.irep a, b, \y ;.print "[\a]";.endr;.endr
+.irp y,' ';.irpc a,\y\yb\y\y;.print "[\a]";.endr;.endr
+.irp y, ;.irep a,b,\y ;.print "[\a]";.endr;.endr
+.irp y,' ';.irep a,\y ;.print "[\a]";.endr;.endr
+.irp y, ;.irp a,\y\y\y;.print "[\a]";.endr;.endr
+.irp y,' ';.irp a,b,\y ;.print "[\a]";.endr;.endr
+.irpc y,x z;.irep a,b,\y,c\y ;.print "[\a]";.endr;.endr
+.irp y, ;.irep a,b,\y,\y ;.print "[\a]";.endr;.endr

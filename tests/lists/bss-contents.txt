@@ -1,0 +1,32 @@
+.bss;.space 4;.word 0;.word x;.space 8,0;.word y;.align 4;.word y;.lcomm q,100;.word y
+.bss;.word x;.align 4;.word y
+.bss;.word x;.align 4;.word y;.align 4;.word 0,0;.word y
+.bss;.half 0;.word y
+.bss;.word x;.space 12,0;.word y;.lcomm x2,4
+.bss;.word x;.space 12,0;.word y;.space 4;.word x
+.bss;.word x;.space 12,0;.word y;.word 0,0,0,0;.word x
+.bss;.word x;.fill 3,4,0;.word y;.fill 65,4,0;.word x
+.bss;.word x;.space 300,0;.word y
+.bss;.word x;.space 256,0;.word y
+.bss;.word x;.space 200,0;.word y;.space 57,0;.word x
+.bss;.space 1;.lcomm d,9;.word x
+ .bss; .word 1
+ .bss;1: .word 1
+ .bss; .word $L2
+ .bss; .word 1;.stabn 192,0,0,eq2
+.stabn 192,0,0,eq2; .bss; .word 1
+ .bss;x: .word 1;.stabn 192,0,0,x
+.data; .word 5;.bss; .word 1
+ .ent f;f:; .end f;.bss; .word 1
+.ent f;.if 0;.macro x
+.ent f;.macro x;.endm;bad
+.ent f;.irp x,1;.macro y
+t=x+q;.macro y;nop
+.half x;.macro y;nop
+ .bss; .word 1; nop
+ .bss; .irp x,$4,$5; addu $2,$3,\x
+ .bss; .ent f2; addu $2,$3,$4; .end f2
+ .bss; .ent f2; addu $2,$3,$4
+ .bss; .irp x,1; .word 1; nop
+ .bss; .irp x,1; .word 1; .endr; nop
+ .bss; .if 1; .word 1; nop

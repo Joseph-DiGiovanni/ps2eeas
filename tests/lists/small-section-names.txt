@@ -1,0 +1,12 @@
+.extern es,100;.bss=5;.lcomm cs,100;nop
+.extern es,100;.bss=5;.sbss=5;.lcomm cs,100;nop
+.extern es,4;.bss=5;.lcomm cs,100;nop
+.extern es,4;.bss=5;.sbss=5;.lcomm cs,100;nop
+.extern es;.sbss=5;.lcomm cs,4;nop
+.extern es,0;.sbss=5;.lcomm cs,4;nop
+.extern es,100;.sbss=5;.lcomm cs,4;nop
+.sbss=5;.extern es,4;nop
+.sbss=5;.extern es,100;nop
+.bss=5;.extern es,100;nop
+.bss=5;.sbss=5;.comm es,100;nop
+.bss=5;.sbss=5;.comm es,4;nop

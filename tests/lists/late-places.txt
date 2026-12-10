@@ -1,0 +1,22 @@
+# Equates that a later name makes a place, in the .mdebug section
+## opt: -g
+.ent f;f:nop;y=q+.;.end f;q=1
+.file 1"";y=.+1
+.file 1"";y=q+.;q=1
+.file 1"";y=q+1;q=1
+.file 1"a.c";q=1;y=q+.
+.file 1"a.c";y=.
+.file 1"a.c";y=l+4;l:nop
+.file 1"a.c";y=l;l:nop
+.file 1"a.c";y=q+.;q=1
+.file 1"a.c";y=q+.;q=1;.file 2"b.c"
+.file 1"a.c";y=q+l;l:nop;q=1
+.file 1;y=q+.;q=1
+y=.+4
+y=.;q=1
+y=l;l:nop
+y=q+.;q=1
+y=q+.;q=1;.globl y
+y=q+.;q=1;.word y
+y=q+l;l:nop;q=1
+y=q-4+l;l:nop;q=4

@@ -1,0 +1,54 @@
+.print ""
+  exit 0
+  object 636
+.print "a"
+  msg a
+  exit 0
+  object 636
+.print "a";.print ""
+  msg a
+  exit 0
+  object 636
+.print "";.print "a"
+  msg 
+  msg a
+  exit 0
+  object 636
+.print "a";bad
+  msg a
+  msg p.s(3) : Error : Unrecognised opcode
+  exit 3
+bad;.print "a"
+  msg a
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+.print "a";nop
+  msg a
+  exit 0
+  object 704
+.print " "
+  msg  
+  exit 0
+  object 636
+.print "a\n"
+  msg a\n
+  exit 0
+  object 636
+.print "%s"
+  msg %s
+  exit 0
+  object 636
+.print
+  msg p.s(2) : Error : Expecting quoted string
+  exit 3
+.print a
+  msg p.s(2) : Error : Expecting quoted string
+  exit 3
+.print "a"x
+  msg a
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+.print "a";.word -foo
+  msg a
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3

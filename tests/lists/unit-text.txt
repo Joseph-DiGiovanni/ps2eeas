@@ -1,0 +1,25 @@
+# What is left of a skipped .dc, .dcb or .ds
+## opt: -sn
+.ent f;.if 0;.dcb. 2;.word 5
+.ent f;.if 0;.dcb. 2;.endif
+.ent f;.if 0;.dcb. 2,"a
+.ent f;.if 0;.dcb. 2
+.ent f;.if 0;.dcb 2
+.ent f;.if 0;.dcb.b 2;foo 2
+.ent f;.if 0;.rept. 2
+.ent f;.if 0;.endif. 2
+.ent f;.if 0;.dc.w 2,3 /* x
+.ent f;.if 0;.ds
+.ent f;.if 0;.dsb. 2
+.ent f;.if 0;.word.w 2
+.ent f;.if 0;.dcb.b 2;.else
+.ent f;.if 0;.if. 2
+.ent f;.if 0;.even.a 2
+.ent f;.if 0;.rsb. 2
+.ent f;.if 0;.dcb. 2 x
+.ent f;.dcb.b
+.ent f;.dcb.b 2,3
+.ent f;.dcb. 2 
+.ent f;.if 0;.DCB.b 2
+.ent f;.if 0;.dcb.b.c 2
+.ent f;.if 0; .dcb.b 2

@@ -1,0 +1,10 @@
+# Quotes at the start of a line that a string goes on in
+.ascii "b\;";.word 5
+.ascii "b\;";.word 5";.word 6
+.ascii "b\;",1;.word 5
+li $2,'--bc%"(\xe9\xe9,/\xe9\",a1ab "c" 1xa+bc\qab "c" .word 1+"(aba%)"\.word 1a\%'ab "c" nx=2
+li $2,'--bc(a)
+li $2,'--bc,(a)
+li $2,'--b,/a\",a1
+li $2,'--b"(aa,/a\",a1
+li $2,'--b"(aa,/a\",a1b"(a%)

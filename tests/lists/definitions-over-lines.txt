@@ -1,0 +1,106 @@
+# Definitions of macros with lines joined by a backslash
+.macro m2; l:; \; k:.ENDM:;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;3: \; .ENDM:;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3; \; k: \; .MACRO x \; y;.word 5;.endm;.word 6;.endm
+.macro m2; l:;k: /* */ .macro x \; y;.word 5;.endm;.word 6;.endm
+.macro m2; l:;k : \; .macro x:;.word 5;.endm;.word 6;.endm
+.macro m2;k:\; .ENDM:;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;k \; : .MACRO x \; y;.word 5;.endm;.word 6;.endm
+.macro m2; l:;k : \; .endm \; ;.word 5;.endm;.word 6;.endm
+.macro m2; k: \; .ENDM \; y;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;\; .endm \; ;.word 5;.endm;.word 6;.endm
+.macro m2;3: \; .macro x:;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k : \; .ENDM \; ;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;k \; : .ENDM;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k \; :.ENDM:;.word 5;.endm;.word 6;.endm
+.macro m2;k \; : .endm;.word 5;.endm;.word 6;.endm
+.macro m2; l:; \; \; .macro x:;.word 5;.endm;.word 6;.endm
+.macro m2; \; \; .ENDM \; y;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1; \; k: \; .ENDM:;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k: /* */ .endm:;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;k:/* */ /**/ .MACRO x;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;k: \; \; .macro x;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k \; : .MACRO x \; ;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;\; .macro x \; y;.word 5;.endm;.word 6;.endm
+.macro m2; \; k: \; .endm:;.word 5;.endm;.word 6;.endm
+.macro m2;k:/* */ /**/ .MACRO x;.word 5;.endm;.word 6;.endm
+.macro m2; l:; \; k:.endm \; ;.word 5;.endm;.word 6;.endm
+.macro m2; l:; \; k:.endm;.word 5;.endm;.word 6;.endm
+.macro m2;k: /* */ .endm:;.word 5;.endm;.word 6;.endm
+.macro m2;k: /* */ .MACRO x \; y;.word 5;.endm;.word 6;.endm
+.macro m2; \; .endm:;.word 5;.endm;.word 6;.endm
+.macro m2; \; .ENDM \; y;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1; \; k: .MACRO x;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1; \; k: \; .ENDM \; ;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;k:\; .endm:;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;k:\; .macro x;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3; \; \; .endm;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k: \; .endm \; y;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1; \; k:.macro x:;.word 5;.endm;.word 6;.endm
+.macro m2; l:;3: \; .MACRO x;.word 5;.endm;.word 6;.endm
+.macro m2; l:; \; k: .endm \; ;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1; \; k: .endm:;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1; \; k:.endm:;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k \; : .endm;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;\; .endm:;.word 5;.endm;.word 6;.endm
+.macro m2;\; .MACRO x;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k :\; .endm:;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k:/* */ /**/ .endm \; ;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1; \; .ENDM \; y;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;/**/ /**/.MACRO x;.word 5;.endm;.word 6;.endm
+.macro m2; \; k: .macro x \; ;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3; k: \; .macro x:;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;\; .ENDM \; ;.word 5;.endm;.word 6;.endm
+.macro m2; l:;k: \; \; .endm:;.word 5;.endm;.word 6;.endm
+.macro m2; l:;k:\; .endm;.word 5;.endm;.word 6;.endm
+.macro m2; \; .macro x \; y;.word 5;.endm;.word 6;.endm
+.macro m2; l:;k: \; .macro x;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3; \; k:.macro x;.word 5;.endm;.word 6;.endm
+.macro m2; \; k: .macro x:;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k:\; .ENDM \; y;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3; \; k: \; .macro x:;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k:\; .endm \; y;.word 5;.endm;.word 6;.endm
+.macro m2; l:;k:/* */ /**/ .endm \; y;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k: \; .macro x \; y;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;k: \; \; .ENDM \; y;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;k: \; .ENDM;.word 5;.endm;.word 6;.endm
+.macro m2; \; k:.macro x;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;3: \; .MACRO x;.word 5;.endm;.word 6;.endm
+.macro m2;\; .MACRO x \; y;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3; \; k: \; .MACRO x;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;/**/ /**/.ENDM:;.word 5;.endm;.word 6;.endm
+.macro m2;\; .macro x \; ;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k:/* */ /**/ .ENDM \; ;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k :\; .MACRO x \; ;.word 5;.endm;.word 6;.endm
+.macro m2/*;*/ .word 3;k \; :.endm \; y;.word 5;.endm;.word 6;.endm
+.macro m2; l:;\; .endm;.word 5;.endm;.word 6;.endm
+.macro m2; \; \; .endm \; y;.word 5;.endm;.word 6;.endm
+.macro m2;k: \; \; .MACRO x:;.word 5;.endm;.word 6;.endm
+.macro m2;.word 1;k: \; \; .endm \; y;.word 5;.endm;.word 6;.endm
+.macro m2; l:; \; k:.MACRO x \; ;.word 5;.endm;.word 6;.endm
+.macro m2/*; */\;.macro x;.endm;.word 1;.endm
+.macro m2/*; */ \;.macro x;.endm;.word 1;.endm
+.macro m2/*; */ .mac\;ro x;.endm;.word 1;.endm
+.macro m2/*; */ .macro x;.endm;.word 1;.endm
+.macro m2; \;.macro x;.endm;.word 1;.endm
+.macro m2; \; .macro x;.endm;.word 1;.endm
+.macro m2;\; .macro x;.endm;.word 1;.endm
+.macro m2; \; .word 6;.endm;.word 1;m2
+.macro m2/*;*/ \; .word 6;.endm;.word 1;m2
+.macro m2/*;*/ \; .endm;.word 1;m2
+.macro m2/*;*/ \; .endm;.word 1
+.macro m2; \; .endm;.word 1
+.rept 2/*;*/ \; .endr;.word 1
+.rept 2/*;*/ \; .rept 3;.word 5;.endr;.word 1;.endr
+.if 0/*;*/ \; .if 1;.word 5;.endif;.word 1;.endif
+.if 0/*;*/ \; .endif;.word 5
+.if 0;/*;*/ \; .endif;.word 5
+.if 0;.word 1/*;*/ \; .endif;.word 5
+.macro m2;.word 1/*;*/ \; .endm;.word 5
+.macro m2;.word 1/*;*/ \; .endm;.word 5;.endm
+.macro m2/*;*/ \; .endm;.word 5;.endm
+.macro m2/*;*/ \; .endm;.word 5;.endm;m2
+.macro m2 a/*;*/ \; ,b;.word \a+\b;.endm;m2 5,6
+.macro m2/*;*/ \; .endm;.word 5;.endm;m2;.word 9
+.macro m2/*;*/.word 3 \; .endm;.word 5;.endm;m2;.word 9
+.macro m2/*;*/.word 3+\; .endm;.word 5;.endm;m2;.word 9
