@@ -1,0 +1,41 @@
+# The types of sync, and suffixes of other instructions, by .set mips1.
+.set mips0;sync.x
+.set mips2;sync.x
+.set mips2;sync.l
+.set mips3;sync.x
+.set mips1;sync.x
+.set mips1;sync.l
+.set mips1;sync.p
+.set mips1;sync
+.set mips1;ldx.x $2
+.set mips1;c.x $f1,$f2
+.set mips1;ld.x $2,4($3)
+.set mips1;bc1tl.x 1f
+.set mips1;.word 1;sync.zz 1
+.set mips1;sync.s
+.set mips1;sync.
+.set mips1;ld
+.set mips1;ld.x
+.set mips1;ld.l
+.set mips1;ld.s
+.set mips1;ld.
+.set mips1;ll
+.set mips1;ll.x
+.set mips1;ll.l
+.set mips1;ll.s
+.set mips1;ll.
+.set mips1;c
+.set mips1;c.x
+.set mips1;c.l
+.set mips1;c.s
+.set mips1;c.
+.set mips1;add
+.set mips1;add.x
+.set mips1;add.l
+.set mips1;add.s
+.set mips1;add.
+.set mips1;sqrt
+.set mips1;sqrt.x
+.set mips1;sqrt.l
+.set mips1;sqrt.s
+.set mips1;sqrt.

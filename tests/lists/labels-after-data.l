@@ -1,0 +1,253 @@
+.half 100;f1:;1: nop
+  exit 0
+  object 756
+.half 100;f1:;nop
+  exit 0
+  object 756
+.half 100;f1:;$L1: nop
+  exit 0
+  object 756
+.half 100;f1:;g1: nop
+  exit 0
+  object 812
+.half 100;f1:;1: ;2: nop
+  exit 0
+  object 756
+.half 100;1: ;f1: nop
+  exit 0
+  object 756
+.half 100;$L1: ;f1: nop
+  exit 0
+  object 756
+.half 100;$L1: ;1: nop;b 1b
+  exit 0
+  object 716
+.comm f2,16,16; .ent f2;nop
+  exit 0
+  object 804
+.comm f2,16,16; .ent f2;nop;.end f2
+  exit 0
+  object 828
+nop;.comm f2,16,16; .ent f2
+  exit 0
+  object 804
+nop;.extern f2,16; .ent f2
+  exit 0
+  object 804
+nop;.type f2,@function;.size f2,12;.ent f2;nop
+  exit 0
+  object 808
+1: nop;.if 0;1: nop;.endif;2: b 1b
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  exit 3
+1: nop;.if 0;1: nop;.endif;b 1f;nop;1:
+  exit 0
+  object 716
+b 1f;nop;.if 0;1: nop;.endif;1: nop
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+b 1f;nop;.if 0;1: nop;1: nop;.endif;1: nop;1: nop
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+1:;.if 0;$L1: x=1;f1:;.endif;b $L1;b f1;nop
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  exit 3
+1: nop;.rept 0;1: nop;.endr;b 1b
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  exit 3
+1: nop;.macro m;1: nop;.endm;b 1b
+  exit 0
+  object 712
+.half 9;f1:;g1:;nop
+  exit 0
+  object 812
+.half 9;f1:;g1:;h1:;nop
+  exit 0
+  object 868
+.half 9;f1:;x=1;nop
+  exit 0
+  object 776
+.half 9;f1:;x=1;g1: nop
+  exit 0
+  object 832
+.half 9;f1:;.set noat;g1: nop
+  exit 0
+  object 812
+.half 9;f1:;.data;.text;nop
+  exit 0
+  object 756
+.half 9;f1:;.data;.text;g1: nop
+  exit 0
+  object 812
+.half 9;f1:;;g1: nop
+  exit 0
+  object 812
+.half 9;f1:;g1: x=1;nop
+  msg p.s(4) : Error : Unrecognised opcode
+  exit 3
+.half 9;f1:;g1: x=1;h1: nop
+  msg p.s(4) : Error : Unrecognised opcode
+  exit 3
+.half 9;f1:;g1: .set noat;nop
+  exit 0
+  object 812
+.half 9;f1:;g1:;.align 2
+  exit 0
+  object 808
+.half 9;f1:;g1: .align 2
+  exit 0
+  object 808
+.half 9;f1:;g1: .align 2;h1:nop
+  exit 0
+  object 868
+.half 9;f1:;g1: .word 1
+  exit 0
+  object 812
+.half 9;f1: .byte 1;g1: .word 1
+  exit 0
+  object 812
+.half 9;f1:;g1: .half 1;h1: .word 1
+  exit 0
+  object 868
+.half 9;f1: .space 0;g1: .word 1
+  exit 0
+  object 812
+.half 9;f1:;.data;.half 1;g1: .word 1
+  exit 0
+  object 876
+.half 9;.data;.half 1;d1:;.text;g1: nop
+  exit 0
+  object 876
+.half 9;.data;.half 1;d1:;.text;g1: nop;.data;.word 1
+  exit 0
+  object 880
+.half 9;.data;.half 1;d1:;.text;.data;g1: .word 1
+  exit 0
+  object 876
+.half 9;.data;.half 1;d1:;d2:;.text;.data;.word 1
+  exit 0
+  object 876
+.half 9;.data;.half 1;d1:;.text;t1:;.data;.word 1
+  exit 0
+  object 876
+.half 9;.data;.half 1;d1:;.text;t1:;t2:;.data;.word 1
+  exit 0
+  object 932
+.half 9;.data;.half 1;d1:;.text;t1:;.data;d2: .word 1
+  exit 0
+  object 932
+.half 9;f1:;f2=f1;g1: nop
+  exit 0
+  object 868
+.half 9;f1:;f2=.;g1: nop
+  exit 0
+  object 868
+.half 9;f2=.;nop
+  exit 0
+  object 756
+.half 9;f2=.;g1: nop
+  exit 0
+  object 812
+.half 9;f1:;.lcomm a,8;nop
+  exit 0
+  object 872
+.half 9;f1:;.lcomm a,8;g1: nop
+  exit 0
+  object 924
+.half 9;f1:;g1:;.lcomm a,8;nop
+  exit 0
+  object 924
+.half 9;.macro m;h1: nop;.endm;f1:;g1: m
+  exit 0
+  object 868
+.half 9;f1:;.if 1;g1: nop;.endif
+  exit 0
+  object 812
+.half 9;f1:;.ent g1;g1: nop;.end g1
+  exit 0
+  object 884
+.half 9;f1:;.globl g1;g1: nop
+  exit 0
+  object 796
+.half 9;f1: li $2,0x12345678
+  exit 0
+  object 760
+.half 9;f1:;g1: li $2,0x12345678
+  exit 0
+  object 816
+.half 9;f1:;g1: .float 1
+  exit 0
+  object 812
+.half 9;f1:;g1: .dword 1
+  exit 0
+  object 820
+.half 9;f1: .half 1;g1: .dword 1
+  exit 0
+  object 820
+.half 9;f1:;.section .text;nop
+  exit 0
+  object 756
+.half 9;f1:;.section foo;nop;.text;nop
+  exit 0
+  object 820
+.half 9;f1:;.section foo;x1: nop;.text;nop
+  exit 0
+  object 876
+.half 9;f1:;.section foo;x1:;x2:;nop;.text;nop
+  exit 0
+  object 932
+.half 9;f1:;.set noreorder;.set nomacro;g1: nop
+  exit 0
+  object 812
+.half 9;f1:;g1:nop
+  exit 0
+  object 812
+.half 9;f1:;   g1:  nop
+  exit 0
+  object 812
+.half 9;f1:;g1:;h1:nop
+  exit 0
+  object 868
+.half 9;f1:;g1:;h1:;.align 2
+  exit 0
+  object 864
+.half 9;f1:;g1:;h1:; .word 1
+  exit 0
+  object 868
+.half 9;f1:;.word 1
+  exit 0
+  object 756
+.half 9;f1:;g1:; .word 1;
+  exit 0
+  object 812
+.half 1;lw $2,.
+  exit 0
+  object 776
+.half 1;g1: lw $2,.
+  exit 0
+  object 824
+.half 1;x=.;g1: .word .;.half 2;.word .
+  exit 0
+  object 884
+.half 1;g1: b .
+  exit 0
+  object 760
+.if 0;1: 1: nop;1 : nop;1:nop;1:nop;.endif;.word 1b
+  msg p.s(4) : Error : Syntax Error
+  exit 3
+.if 0;1 : nop;.endif;.word 1b
+  msg p.s(3) : Error : Syntax Error
+  exit 3
+.if 0;1001: nop; 01: nop;.endif;.word 1b;.word 1001b
+  exit 0
+  object 864
+.if 0;1:;.word 1b;.endif;.word 1f;.word 2b
+  exit 0
+  object 860
+.if 0;1:;2: .set x;.endif;.globl x;.word 1b;.word 2b;.globl y
+  exit 0
+  object 932

@@ -1,0 +1,140 @@
+# Macro instructions: jump, one test per class of operand.
+## header:
+.text;j ext;fwd:
+.text;j ext+4;fwd:
+.text;j ext+0x8000;fwd:
+.text;j ext-4;fwd:
+.text;j ext+0x7fff;fwd:
+.text;j ext+0x12345;fwd:
+.data;.word 0;ld:	.word 0;.text;j ld+0x12345;fwd:
+absq = 0x12345;.text;j absq;fwd:
+.extern es,4;.text;j es;fwd:
+.extern es,4;.text;j es+4;fwd:
+.extern eb,16;.text;j eb;fwd:
+.comm cs,4;.text;j cs;fwd:
+.comm cs,4;.text;j cs+4;fwd:
+.comm cb,16;.text;j cb;fwd:
+.lcomm ls,4;.text;j ls;fwd:
+.lcomm lb,16;.text;j lb;fwd:
+.data;.word 0;ld:	.word 0;.text;j ld;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;j lsd;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;j lsd+4;fwd:
+.text;j fwd;fwd:
+abss = 0x10;.text;j abss;fwd:
+.text;.set noreorder;j ext;fwd:
+.text;.set noreorder;j ext+4;fwd:
+.text;.set noreorder;j ext+0x8000;fwd:
+.text;.set noreorder;j ext-4;fwd:
+.text;.set noreorder;j ext+0x7fff;fwd:
+.text;.set noreorder;j ext+0x12345;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;j ld+0x12345;fwd:
+absq = 0x12345;.text;.set noreorder;j absq;fwd:
+.extern es,4;.text;.set noreorder;j es;fwd:
+.extern es,4;.text;.set noreorder;j es+4;fwd:
+.extern eb,16;.text;.set noreorder;j eb;fwd:
+.comm cs,4;.text;.set noreorder;j cs;fwd:
+.comm cs,4;.text;.set noreorder;j cs+4;fwd:
+.comm cb,16;.text;.set noreorder;j cb;fwd:
+.lcomm ls,4;.text;.set noreorder;j ls;fwd:
+.lcomm lb,16;.text;.set noreorder;j lb;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;j ld;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;j lsd;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;j lsd+4;fwd:
+.text;.set noreorder;j fwd;fwd:
+abss = 0x10;.text;.set noreorder;j abss;fwd:
+.text;j $5;fwd:
+.text;.set noreorder;j $5;fwd:
+.text;jal ext;fwd:
+.text;jal ext+4;fwd:
+.text;jal ext+0x8000;fwd:
+.text;jal ext-4;fwd:
+.text;jal ext+0x7fff;fwd:
+.text;jal ext+0x12345;fwd:
+.data;.word 0;ld:	.word 0;.text;jal ld+0x12345;fwd:
+absq = 0x12345;.text;jal absq;fwd:
+.extern es,4;.text;jal es;fwd:
+.extern es,4;.text;jal es+4;fwd:
+.extern eb,16;.text;jal eb;fwd:
+.comm cs,4;.text;jal cs;fwd:
+.comm cs,4;.text;jal cs+4;fwd:
+.comm cb,16;.text;jal cb;fwd:
+.lcomm ls,4;.text;jal ls;fwd:
+.lcomm lb,16;.text;jal lb;fwd:
+.data;.word 0;ld:	.word 0;.text;jal ld;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;jal lsd;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;jal lsd+4;fwd:
+.text;jal fwd;fwd:
+abss = 0x10;.text;jal abss;fwd:
+.text;.set noreorder;jal ext;fwd:
+.text;.set noreorder;jal ext+4;fwd:
+.text;.set noreorder;jal ext+0x8000;fwd:
+.text;.set noreorder;jal ext-4;fwd:
+.text;.set noreorder;jal ext+0x7fff;fwd:
+.text;.set noreorder;jal ext+0x12345;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;jal ld+0x12345;fwd:
+absq = 0x12345;.text;.set noreorder;jal absq;fwd:
+.extern es,4;.text;.set noreorder;jal es;fwd:
+.extern es,4;.text;.set noreorder;jal es+4;fwd:
+.extern eb,16;.text;.set noreorder;jal eb;fwd:
+.comm cs,4;.text;.set noreorder;jal cs;fwd:
+.comm cs,4;.text;.set noreorder;jal cs+4;fwd:
+.comm cb,16;.text;.set noreorder;jal cb;fwd:
+.lcomm ls,4;.text;.set noreorder;jal ls;fwd:
+.lcomm lb,16;.text;.set noreorder;jal lb;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;jal ld;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;jal lsd;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;jal lsd+4;fwd:
+.text;.set noreorder;jal fwd;fwd:
+abss = 0x10;.text;.set noreorder;jal abss;fwd:
+.text;jal $5;fwd:
+.text;.set noreorder;jal $5;fwd:
+.text;.set noat;j ext;fwd:
+.text;.set noat;j ext+0x8000;fwd:
+.comm cs,4;.text;.set noat;j cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;j ld;fwd:
+.text;.set nomacro;j ext;fwd:
+.text;.set nomacro;j ext+0x8000;fwd:
+.comm cs,4;.text;.set nomacro;j cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;j ld;fwd:
+.text;.set noreorder;.set noat;j ext;fwd:
+.text;.set noreorder;.set noat;j ext+0x8000;fwd:
+.comm cs,4;.text;.set noreorder;.set noat;j cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;j ld;fwd:
+.text;.set noat;j $5;fwd:
+.text;.set nomacro;j $5;fwd:
+.text;.set noreorder;.set noat;j $5;fwd:
+.text;j $0;fwd:
+.text;.set noreorder;j $0;fwd:
+.text;.set noat;j $0;fwd:
+.text;.set nomacro;j $0;fwd:
+.text;.set noreorder;.set noat;j $0;fwd:
+.text;j $1;fwd:
+.text;.set noreorder;j $1;fwd:
+.text;.set noat;j $1;fwd:
+.text;.set nomacro;j $1;fwd:
+.text;.set noreorder;.set noat;j $1;fwd:
+.text;.set noat;jal ext;fwd:
+.text;.set noat;jal ext+0x8000;fwd:
+.comm cs,4;.text;.set noat;jal cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;jal ld;fwd:
+.text;.set nomacro;jal ext;fwd:
+.text;.set nomacro;jal ext+0x8000;fwd:
+.comm cs,4;.text;.set nomacro;jal cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;jal ld;fwd:
+.text;.set noreorder;.set noat;jal ext;fwd:
+.text;.set noreorder;.set noat;jal ext+0x8000;fwd:
+.comm cs,4;.text;.set noreorder;.set noat;jal cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;jal ld;fwd:
+.text;.set noat;jal $5;fwd:
+.text;.set nomacro;jal $5;fwd:
+.text;.set noreorder;.set noat;jal $5;fwd:
+.text;jal $0;fwd:
+.text;.set noreorder;jal $0;fwd:
+.text;.set noat;jal $0;fwd:
+.text;.set nomacro;jal $0;fwd:
+.text;.set noreorder;.set noat;jal $0;fwd:
+.text;jal $1;fwd:
+.text;.set noreorder;jal $1;fwd:
+.text;.set noat;jal $1;fwd:
+.text;.set nomacro;jal $1;fwd:
+.text;.set noreorder;.set noat;jal $1;fwd:

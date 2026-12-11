@@ -1,0 +1,129 @@
+vadd.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vadd.xyzw vf3,vf1,Q
+  exit 0
+  object 704
+vaddi.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vaddq.xyzw vf3,vf1,Q
+  exit 0
+  object 704
+vsub.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vsub.xyzw vf3,vf1,Q
+  exit 0
+  object 704
+vsubi.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vsubq.xyzw vf3,vf1,Q
+  exit 0
+  object 704
+vmul.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vmul.xyzw vf3,vf1,Q
+  exit 0
+  object 704
+vmuli.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vmulq.xyzw vf3,vf1,Q
+  exit 0
+  object 704
+vmadd.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vmadd.xyzw vf3,vf1,Q
+  exit 0
+  object 704
+vmaddi.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vmaddq.xyzw vf3,vf1,Q
+  exit 0
+  object 704
+vmsub.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vmsub.xyzw vf3,vf1,Q
+  exit 0
+  object 704
+vmsubi.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vmsubq.xyzw vf3,vf1,Q
+  exit 0
+  object 704
+vmax.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vmax.xyzw vf3,vf1,Q
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+vmaxi.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vmaxq.xyzw vf3,vf1,Q
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+vmini.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vmini.xyzw vf3,vf1,Q
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+vminii.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vminiq.xyzw vf3,vf1,Q
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+vadda.xyzw ACC,vf1,I
+  exit 0
+  object 704
+vadda.xyzw ACC,vf1,Q
+  exit 0
+  object 704
+vadda.xyzw ACC,vf1,vf2
+  exit 0
+  object 704
+vsuba.xyzw ACC,vf1,I
+  exit 0
+  object 704
+vsuba.xyzw ACC,vf1,Q
+  exit 0
+  object 704
+vsuba.xyzw ACC,vf1,vf2
+  exit 0
+  object 704
+vmula.xyzw ACC,vf1,I
+  exit 0
+  object 704
+vmula.xyzw ACC,vf1,Q
+  exit 0
+  object 704
+vmula.xyzw ACC,vf1,vf2
+  exit 0
+  object 704
+vmadda.xyzw ACC,vf1,I
+  exit 0
+  object 704
+vmadda.xyzw ACC,vf1,Q
+  exit 0
+  object 704
+vmadda.xyzw ACC,vf1,vf2
+  exit 0
+  object 704
+vmsuba.xyzw ACC,vf1,I
+  exit 0
+  object 704
+vmsuba.xyzw ACC,vf1,Q
+  exit 0
+  object 704
+vmsuba.xyzw ACC,vf1,vf2
+  exit 0
+  object 704

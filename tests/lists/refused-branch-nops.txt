@@ -1,0 +1,284 @@
+# The nops of bc1f and bc1t that are refused, and what they leave
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1fl .+4;vdiv
+.set noreorder;beq $2,$3,8;bc1fl .+4;vdiv
+.set noreorder;beq $2,$3,8;b .;vdiv
+.set noreorder;beq $2,$3,8;b .-8;vdiv
+.set noreorder;beq $2,$3,8;b 32;vdiv
+.set noreorder;beq $2,$3,8;b .-64;vdiv
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f 32;vdiv
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-64;vdiv
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;vdiv
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;b .;vdiv
+.set noreorder;beq $2,$3,8;j -1;vdiv
+.set noreorder;beq $2,$3,8;b .;nop;vdiv
+.set noreorder;beq $2,$3,8;b .;nop;nop;vdiv
+.set noreorder;beq $2,$3,8;b .;nop;nop;nop;nop;nop;nop;vdiv
+.set nomacro;nop;b .;vdiv
+.set nomacro;nop;b .-8;nop;vdiv
+.set nomacro;ctc1 $2,$31;bc1f .-8;nop;vdiv
+.set nomacro;ctc1 $2,$31;bc1f 32;nop;vdiv
+.set nomacro;ctc1 $2,$31;bc1f 32;vdiv
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;nop;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .+4;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .+4;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .+4;nop;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .+4;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .+4;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .+4;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .+4;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .+4;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .+4;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .+4;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .+4;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-4;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-4;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-4;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-4;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-4;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-8;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-8;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-8;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-8;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-8;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-12;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-12;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-12;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-12;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-12;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-16;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-16;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-16;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-20;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-20;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-20;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-20;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-20;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-20;nop;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-20;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-20;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-20;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-20;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-20;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-20;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-20;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-20;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-20;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-20;nop;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f 32;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f 32;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f 32;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f 32;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f 32;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f 32;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f 32;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f 32;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f 32;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f 32;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f foo;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f foo;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f foo;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f foo;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f foo;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f foo;nop;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f foo;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f foo;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f foo;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f foo;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f foo;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f foo;nop;nop;nop;nop;nop;nop;vdiv.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f 32;.fail .-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f 32;.fail .-l;.fail .-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f 32;bc1f 32;.fail .-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f 32;bc1f 32;bc1f 32;.fail .-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f .;.fail .-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f .-16;.fail .-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f foo;.fail .-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f foo x;.fail .-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:nop;bc1f foo;.fail .-l
+.set noreorder;c.lt.s $f1,$f2;beq $2,$3,8;l:bc1f foo;.fail .-l
+.set noreorder;.set nomacro;ctc1 $2,$31;beq $2,$3,8;l:bc1f foo;.fail .-l
+.set noreorder;ctc1 $2,$31;jr $31;l:bc1f foo;.fail .-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f 32;b .;.fail .-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f 32;nop;.fail .-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f 32;div $2,$3;.fail .-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,1,1,a+16;l:bc1f 32;z=0;.fail a-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,1,1,a+16;l:bc1f 32;z=0;.fail a
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word a+16;l:bc1f 32;z=0;.fail a-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,a+16;l:bc1f 32+0;z=0;.fail a
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;z=0;.word a
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a-.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail .-a
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail l-a
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a-a
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a-a+7
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a+1
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a==l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;bc1f 32+0;.fail a-.
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;l:a=z+5;.word 1,1,a+16;bc1f 32+0;.fail a-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f .;.fail a-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f foo;.fail a-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f x;.fail a-l
+.set noreorder;a=z+5;.word 1,1,a+16;l:b 32+0;z=0;.fail a-l
+.set noreorder;a=z+5;.word 1,a+16;l:b 32+0;z=0;.fail a-l
+ctc1 $2,$31;a=z+5;.word 1,1,a+16;l:bc1f 32+0;z=0;.fail a-l
+ctc1 $2,$31;a=z+5;.word 1,a+16;l:bc1f 32+0;z=0;.fail a-l
+c.lt.s $f1,$f2;a=z+5;.word 1,1,a+16;l:bc1f 32+0;z=0;.fail a-l
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f x;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f x+1;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f %lo(x);.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f %hi(x);.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f .;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f .+4;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f -1;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f 0x12345;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f 0x123456789a;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f 0xffffffffffffffff;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f 1.5;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f (1);.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f 1+1;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f q-1;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f $3;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f (x+1);.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f -x;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f ;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl .;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl .+4;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f .-8;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl .-8;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f .-16;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl .-16;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f .-64;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl .-64;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f 32;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl 32;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f foo;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl foo;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl x;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f x+4;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl x+4;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl $3;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl 1.5;.fail .-1b
+.set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl %lo(x);.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f x;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f x+1;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f %lo(x);.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f %hi(x);.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f .;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f .+4;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f -1;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f 0x12345;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f 0x123456789a;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f 0xffffffffffffffff;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f 1.5;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f (1);.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f 1+1;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f q-1;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f $3;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f (x+1);.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f -x;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f ;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1tl .;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1tl .+4;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f .-8;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1tl .-8;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f .-16;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1tl .-16;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f .-64;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1tl .-64;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f 32;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1tl 32;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f foo;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1tl foo;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1tl x;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1f x+4;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1tl x+4;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1tl $3;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1tl 1.5;.fail .-1b
+.set nomacro;ctc1 $2,$31;1:bc1tl %lo(x);.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f x;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f x+1;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f %lo(x);.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f %hi(x);.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f .;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f .+4;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f -1;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f 0x12345;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f 0x123456789a;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f 0xffffffffffffffff;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f 1.5;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f (1);.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f 1+1;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f q-1;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f $3;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f (x+1);.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f -x;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f ;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1tl .;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1tl .+4;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f .-8;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1tl .-8;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f .-16;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1tl .-16;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f .-64;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1tl .-64;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f 32;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1tl 32;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f foo;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1tl foo;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1tl x;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1f x+4;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1tl x+4;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1tl $3;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1tl 1.5;.fail .-1b
+.set nomacro;c.lt.s $f1,$f2;1:bc1tl %lo(x);.fail .-1b

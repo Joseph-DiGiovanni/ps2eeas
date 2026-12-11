@@ -1,0 +1,34 @@
+.set noat;.set nomacro;.lit4;li.s $f0,1
+.set noat;.set nomacro;.lit4;li.s $f0,1;li.s $f1,1
+.set noat;.set nomacro;.lit4;.byte 1;li.s $f0,1
+.set noat;.set nomacro;.lit8;li.d $f0,1
+.set noat;.set nomacro;.lit8;.word 1;li.d $f0,1
+.set nomacro;.lit4;li.s $f0,1
+.lit4;li.s $f0,1
+.lit8;li.d $f0,1
+.set noat;.lit4;li.s $f0,1
+.set noat;.lit8;li.d $f0,1
+.set noat;.lit8;li.s $f0,1
+.set noat;.lit4;li.d $f0,1
+.set noat;.set noreorder;.lit4;b x;li.s $f0,1
+.set noat;.set noreorder;b x;li.s $f0,1
+.set noat;.set noreorder;.lit8;b x;li.d $f0,1
+.set noat;.lit4;li.s $f0,1;1:li.s $f1,2
+.set noat;.lit4;li.s $f0,1;li.s $f1,1
+.set noat;.set nomacro;.lit4;mtc1 $0,$f1;li.s $f0,1
+.set noat;.lit8;.word 1;.text;li.d $f0,1
+.set noat;.lit4;.byte 1;.text;li.s $f0,1
+.set noat;.lit4;.half 1;.text;li.s $f0,1
+.lit8;.word 1;.text;li.d $f0,1.1
+.lit8;.word 1;.text;dli $2,x;x=5
+.lit8;.byte 1;.text;dla $2,x;x=5
+.lit8;.word 1;li.d $f0,1.1
+.lit8;.word 1;dli $2,x;x=5
+.lit8;.word 1;dla $2,x;x=5
+.lit4;.word 1;li.d $f0,1.1
+.set noat;.set nomacro;.lit8;li.d $f0,1;li.d $f1,1
+.set noat;.lit8;li.d $f0,1;li.d $f1,1
+.set noat;.lit4;.space 2;li.s $f0,1
+.set noat;.lit8;.space 2;li.d $f0,1
+.set noat;.lit8;.word 1,2,3;li.d $f0,1
+.set noat;.lit8;nop;1:li.d $f0,1;.word 1b

@@ -1,0 +1,277 @@
+# Immediates of 128 bits that are negated
+visubi vi2,vi3,~0xffffffffffffffff
+visubi vi2,vi3,~0xffffffffffffffff x
+visubi vi2,vi3,-0x10000000000000000
+visubi vi2,vi3,-0x10000000000000000 x
+visubi vi2,vi3,0xffffffffffffffff0000000000000000
+visubi vi2,vi3,0xffffffffffffffff0000000000000000 x
+visubi vi2,vi3,0x10000000000000000
+visubi vi2,vi3,0x10000000000000000 x
+visubi vi2,vi3,0x1ffffffffffffffff
+visubi vi2,vi3,0x1ffffffffffffffff x
+visubi vi2,vi3,0xffffffffffffffffffffffffffffffff
+visubi vi2,vi3,0xffffffffffffffffffffffffffffffff x
+visubi vi2,vi3,0xfffffffffffffffffffffffffffffff0
+visubi vi2,vi3,0xfffffffffffffffffffffffffffffff0 x
+visubi vi2,vi3,0xffffffffffffffffffffffffffffffe0
+visubi vi2,vi3,0xffffffffffffffffffffffffffffffe0 x
+visubi vi2,vi3,~0xffffffff
+visubi vi2,vi3,~0xffffffff x
+visubi vi2,vi3,~0xfffffffffffffff
+visubi vi2,vi3,~0xfffffffffffffff x
+visubi vi2,vi3,0xffffffff00000000
+visubi vi2,vi3,0xffffffff00000000 x
+visubi vi2,vi3,~0x7fffffffffffffff
+visubi vi2,vi3,~0x7fffffffffffffff x
+visubi vi2,vi3,0xffffffff000000000000000000000000
+visubi vi2,vi3,0xffffffff000000000000000000000000 x
+visubi vi2,vi3,0xffffffff00000000000000000000000f
+visubi vi2,vi3,0xffffffff00000000000000000000000f x
+visubi vi2,vi3,0xffffffffffffffff0000000000000003
+visubi vi2,vi3,0xffffffffffffffff0000000000000003 x
+visubi vi2,vi3,0xffffffffffffffff000000000000001f
+visubi vi2,vi3,0xffffffffffffffff000000000000001f x
+visubi vi2,vi3,0xffffffffffffffff0000000000000011
+visubi vi2,vi3,0xffffffffffffffff0000000000000011 x
+visubi vi2,vi3,0xffffffffffffffffffffffff00000000
+visubi vi2,vi3,0xffffffffffffffffffffffff00000000 x
+visubi vi2,vi3,0x80000000000000000000000000000000
+visubi vi2,vi3,0x80000000000000000000000000000000 x
+visubi vi2,vi3,0xffffffffffffffff0000000100000003
+visubi vi2,vi3,0xffffffffffffffff0000000100000003 x
+visubi vi2,vi3,0xfffffffeffffffff0000000000000003
+visubi vi2,vi3,0xfffffffeffffffff0000000000000003 x
+visubi vi2,vi3,0xffffffff000000010000000000000003
+visubi vi2,vi3,0xffffffff000000010000000000000003 x
+visubi vi2,vi3,0xfffffffffffffffe0000000000000000
+visubi vi2,vi3,0xfffffffffffffffe0000000000000000 x
+viaddi vi2,vi3,~0xffffffffffffffff
+viaddi vi2,vi3,~0xffffffffffffffff x
+viaddi vi2,vi3,-0x10000000000000000
+viaddi vi2,vi3,-0x10000000000000000 x
+viaddi vi2,vi3,0xffffffffffffffff0000000000000000
+viaddi vi2,vi3,0xffffffffffffffff0000000000000000 x
+viaddi vi2,vi3,0x10000000000000000
+viaddi vi2,vi3,0x10000000000000000 x
+viaddi vi2,vi3,0x1ffffffffffffffff
+viaddi vi2,vi3,0x1ffffffffffffffff x
+viaddi vi2,vi3,0xffffffffffffffffffffffffffffffff
+viaddi vi2,vi3,0xffffffffffffffffffffffffffffffff x
+viaddi vi2,vi3,0xfffffffffffffffffffffffffffffff0
+viaddi vi2,vi3,0xfffffffffffffffffffffffffffffff0 x
+viaddi vi2,vi3,0xffffffffffffffffffffffffffffffe0
+viaddi vi2,vi3,0xffffffffffffffffffffffffffffffe0 x
+viaddi vi2,vi3,~0xffffffff
+viaddi vi2,vi3,~0xffffffff x
+viaddi vi2,vi3,~0xfffffffffffffff
+viaddi vi2,vi3,~0xfffffffffffffff x
+viaddi vi2,vi3,0xffffffff00000000
+viaddi vi2,vi3,0xffffffff00000000 x
+viaddi vi2,vi3,~0x7fffffffffffffff
+viaddi vi2,vi3,~0x7fffffffffffffff x
+viaddi vi2,vi3,0xffffffff000000000000000000000000
+viaddi vi2,vi3,0xffffffff000000000000000000000000 x
+viaddi vi2,vi3,0xffffffff00000000000000000000000f
+viaddi vi2,vi3,0xffffffff00000000000000000000000f x
+viaddi vi2,vi3,0xffffffffffffffff0000000000000003
+viaddi vi2,vi3,0xffffffffffffffff0000000000000003 x
+viaddi vi2,vi3,0xffffffffffffffff000000000000001f
+viaddi vi2,vi3,0xffffffffffffffff000000000000001f x
+viaddi vi2,vi3,0xffffffffffffffff0000000000000011
+viaddi vi2,vi3,0xffffffffffffffff0000000000000011 x
+viaddi vi2,vi3,0xffffffffffffffffffffffff00000000
+viaddi vi2,vi3,0xffffffffffffffffffffffff00000000 x
+viaddi vi2,vi3,0x80000000000000000000000000000000
+viaddi vi2,vi3,0x80000000000000000000000000000000 x
+viaddi vi2,vi3,0xffffffffffffffff0000000100000003
+viaddi vi2,vi3,0xffffffffffffffff0000000100000003 x
+viaddi vi2,vi3,0xfffffffeffffffff0000000000000003
+viaddi vi2,vi3,0xfffffffeffffffff0000000000000003 x
+viaddi vi2,vi3,0xffffffff000000010000000000000003
+viaddi vi2,vi3,0xffffffff000000010000000000000003 x
+viaddi vi2,vi3,0xfffffffffffffffe0000000000000000
+viaddi vi2,vi3,0xfffffffffffffffe0000000000000000 x
+sub $2,$3,~0xffffffffffffffff
+sub $2,$3,~0xffffffffffffffff x
+sub $2,$3,-0x10000000000000000
+sub $2,$3,-0x10000000000000000 x
+sub $2,$3,0xffffffffffffffff0000000000000000
+sub $2,$3,0xffffffffffffffff0000000000000000 x
+sub $2,$3,0x10000000000000000
+sub $2,$3,0x10000000000000000 x
+sub $2,$3,0x1ffffffffffffffff
+sub $2,$3,0x1ffffffffffffffff x
+sub $2,$3,0xffffffffffffffffffffffffffffffff
+sub $2,$3,0xffffffffffffffffffffffffffffffff x
+sub $2,$3,0xfffffffffffffffffffffffffffffff0
+sub $2,$3,0xfffffffffffffffffffffffffffffff0 x
+sub $2,$3,0xffffffffffffffffffffffffffffffe0
+sub $2,$3,0xffffffffffffffffffffffffffffffe0 x
+sub $2,$3,~0xffffffff
+sub $2,$3,~0xffffffff x
+sub $2,$3,~0xfffffffffffffff
+sub $2,$3,~0xfffffffffffffff x
+sub $2,$3,0xffffffff00000000
+sub $2,$3,0xffffffff00000000 x
+sub $2,$3,~0x7fffffffffffffff
+sub $2,$3,~0x7fffffffffffffff x
+sub $2,$3,0xffffffff000000000000000000000000
+sub $2,$3,0xffffffff000000000000000000000000 x
+sub $2,$3,0xffffffff00000000000000000000000f
+sub $2,$3,0xffffffff00000000000000000000000f x
+sub $2,$3,0xffffffffffffffff0000000000000003
+sub $2,$3,0xffffffffffffffff0000000000000003 x
+sub $2,$3,0xffffffffffffffff000000000000001f
+sub $2,$3,0xffffffffffffffff000000000000001f x
+sub $2,$3,0xffffffffffffffff0000000000000011
+sub $2,$3,0xffffffffffffffff0000000000000011 x
+sub $2,$3,0xffffffffffffffffffffffff00000000
+sub $2,$3,0xffffffffffffffffffffffff00000000 x
+sub $2,$3,0x80000000000000000000000000000000
+sub $2,$3,0x80000000000000000000000000000000 x
+sub $2,$3,0xffffffffffffffff0000000100000003
+sub $2,$3,0xffffffffffffffff0000000100000003 x
+sub $2,$3,0xfffffffeffffffff0000000000000003
+sub $2,$3,0xfffffffeffffffff0000000000000003 x
+sub $2,$3,0xffffffff000000010000000000000003
+sub $2,$3,0xffffffff000000010000000000000003 x
+sub $2,$3,0xfffffffffffffffe0000000000000000
+sub $2,$3,0xfffffffffffffffe0000000000000000 x
+addiu $2,$3,~0xffffffffffffffff
+addiu $2,$3,~0xffffffffffffffff x
+addiu $2,$3,-0x10000000000000000
+addiu $2,$3,-0x10000000000000000 x
+addiu $2,$3,0xffffffffffffffff0000000000000000
+addiu $2,$3,0xffffffffffffffff0000000000000000 x
+addiu $2,$3,0x10000000000000000
+addiu $2,$3,0x10000000000000000 x
+addiu $2,$3,0x1ffffffffffffffff
+addiu $2,$3,0x1ffffffffffffffff x
+addiu $2,$3,0xffffffffffffffffffffffffffffffff
+addiu $2,$3,0xffffffffffffffffffffffffffffffff x
+addiu $2,$3,0xfffffffffffffffffffffffffffffff0
+addiu $2,$3,0xfffffffffffffffffffffffffffffff0 x
+addiu $2,$3,0xffffffffffffffffffffffffffffffe0
+addiu $2,$3,0xffffffffffffffffffffffffffffffe0 x
+addiu $2,$3,~0xffffffff
+addiu $2,$3,~0xffffffff x
+addiu $2,$3,~0xfffffffffffffff
+addiu $2,$3,~0xfffffffffffffff x
+addiu $2,$3,0xffffffff00000000
+addiu $2,$3,0xffffffff00000000 x
+addiu $2,$3,~0x7fffffffffffffff
+addiu $2,$3,~0x7fffffffffffffff x
+addiu $2,$3,0xffffffff000000000000000000000000
+addiu $2,$3,0xffffffff000000000000000000000000 x
+addiu $2,$3,0xffffffff00000000000000000000000f
+addiu $2,$3,0xffffffff00000000000000000000000f x
+addiu $2,$3,0xffffffffffffffff0000000000000003
+addiu $2,$3,0xffffffffffffffff0000000000000003 x
+addiu $2,$3,0xffffffffffffffff000000000000001f
+addiu $2,$3,0xffffffffffffffff000000000000001f x
+addiu $2,$3,0xffffffffffffffff0000000000000011
+addiu $2,$3,0xffffffffffffffff0000000000000011 x
+addiu $2,$3,0xffffffffffffffffffffffff00000000
+addiu $2,$3,0xffffffffffffffffffffffff00000000 x
+addiu $2,$3,0x80000000000000000000000000000000
+addiu $2,$3,0x80000000000000000000000000000000 x
+addiu $2,$3,0xffffffffffffffff0000000100000003
+addiu $2,$3,0xffffffffffffffff0000000100000003 x
+addiu $2,$3,0xfffffffeffffffff0000000000000003
+addiu $2,$3,0xfffffffeffffffff0000000000000003 x
+addiu $2,$3,0xffffffff000000010000000000000003
+addiu $2,$3,0xffffffff000000010000000000000003 x
+addiu $2,$3,0xfffffffffffffffe0000000000000000
+addiu $2,$3,0xfffffffffffffffe0000000000000000 x
+vilwr.x $vf2,~0xffffffffffffffff
+vilwr.x $vf2,~0xffffffffffffffff x
+vilwr.x $vf2,-0x10000000000000000
+vilwr.x $vf2,-0x10000000000000000 x
+vilwr.x $vf2,0xffffffffffffffff0000000000000000
+vilwr.x $vf2,0xffffffffffffffff0000000000000000 x
+vilwr.x $vf2,0x10000000000000000
+vilwr.x $vf2,0x10000000000000000 x
+vilwr.x $vf2,0x1ffffffffffffffff
+vilwr.x $vf2,0x1ffffffffffffffff x
+vilwr.x $vf2,0xffffffffffffffffffffffffffffffff
+vilwr.x $vf2,0xffffffffffffffffffffffffffffffff x
+vilwr.x $vf2,0xfffffffffffffffffffffffffffffff0
+vilwr.x $vf2,0xfffffffffffffffffffffffffffffff0 x
+vilwr.x $vf2,0xffffffffffffffffffffffffffffffe0
+vilwr.x $vf2,0xffffffffffffffffffffffffffffffe0 x
+vilwr.x $vf2,~0xffffffff
+vilwr.x $vf2,~0xffffffff x
+vilwr.x $vf2,~0xfffffffffffffff
+vilwr.x $vf2,~0xfffffffffffffff x
+vilwr.x $vf2,0xffffffff00000000
+vilwr.x $vf2,0xffffffff00000000 x
+vilwr.x $vf2,~0x7fffffffffffffff
+vilwr.x $vf2,~0x7fffffffffffffff x
+vilwr.x $vf2,0xffffffff000000000000000000000000
+vilwr.x $vf2,0xffffffff000000000000000000000000 x
+vilwr.x $vf2,0xffffffff00000000000000000000000f
+vilwr.x $vf2,0xffffffff00000000000000000000000f x
+vilwr.x $vf2,0xffffffffffffffff0000000000000003
+vilwr.x $vf2,0xffffffffffffffff0000000000000003 x
+vilwr.x $vf2,0xffffffffffffffff000000000000001f
+vilwr.x $vf2,0xffffffffffffffff000000000000001f x
+vilwr.x $vf2,0xffffffffffffffff0000000000000011
+vilwr.x $vf2,0xffffffffffffffff0000000000000011 x
+vilwr.x $vf2,0xffffffffffffffffffffffff00000000
+vilwr.x $vf2,0xffffffffffffffffffffffff00000000 x
+vilwr.x $vf2,0x80000000000000000000000000000000
+vilwr.x $vf2,0x80000000000000000000000000000000 x
+vilwr.x $vf2,0xffffffffffffffff0000000100000003
+vilwr.x $vf2,0xffffffffffffffff0000000100000003 x
+vilwr.x $vf2,0xfffffffeffffffff0000000000000003
+vilwr.x $vf2,0xfffffffeffffffff0000000000000003 x
+vilwr.x $vf2,0xffffffff000000010000000000000003
+vilwr.x $vf2,0xffffffff000000010000000000000003 x
+vilwr.x $vf2,0xfffffffffffffffe0000000000000000
+vilwr.x $vf2,0xfffffffffffffffe0000000000000000 x
+break ~0xffffffffffffffff
+break ~0xffffffffffffffff x
+break -0x10000000000000000
+break -0x10000000000000000 x
+break 0xffffffffffffffff0000000000000000
+break 0xffffffffffffffff0000000000000000 x
+break 0x10000000000000000
+break 0x10000000000000000 x
+break 0x1ffffffffffffffff
+break 0x1ffffffffffffffff x
+break 0xffffffffffffffffffffffffffffffff
+break 0xffffffffffffffffffffffffffffffff x
+break 0xfffffffffffffffffffffffffffffff0
+break 0xfffffffffffffffffffffffffffffff0 x
+break 0xffffffffffffffffffffffffffffffe0
+break 0xffffffffffffffffffffffffffffffe0 x
+break ~0xffffffff
+break ~0xffffffff x
+break ~0xfffffffffffffff
+break ~0xfffffffffffffff x
+break 0xffffffff00000000
+break 0xffffffff00000000 x
+break ~0x7fffffffffffffff
+break ~0x7fffffffffffffff x
+break 0xffffffff000000000000000000000000
+break 0xffffffff000000000000000000000000 x
+break 0xffffffff00000000000000000000000f
+break 0xffffffff00000000000000000000000f x
+break 0xffffffffffffffff0000000000000003
+break 0xffffffffffffffff0000000000000003 x
+break 0xffffffffffffffff000000000000001f
+break 0xffffffffffffffff000000000000001f x
+break 0xffffffffffffffff0000000000000011
+break 0xffffffffffffffff0000000000000011 x
+break 0xffffffffffffffffffffffff00000000
+break 0xffffffffffffffffffffffff00000000 x
+break 0x80000000000000000000000000000000
+break 0x80000000000000000000000000000000 x
+break 0xffffffffffffffff0000000100000003
+break 0xffffffffffffffff0000000100000003 x
+break 0xfffffffeffffffff0000000000000003
+break 0xfffffffeffffffff0000000000000003 x
+break 0xffffffff000000010000000000000003
+break 0xffffffff000000010000000000000003 x
+break 0xfffffffffffffffe0000000000000000
+break 0xfffffffffffffffe0000000000000000 x

@@ -1,0 +1,64 @@
+# Halves of an address that a product leaves
+la $2,(w+2)*%lo(y);w=-1
+la $2,x;x=(w+2)*%lo(y);w=-1
+la $2,x;x=%lo(y)*(w+2);w=-1
+la $2,x;x=%lo(y)
+la $2,%lo(y)
+la $2,%hi(y)
+la $2,%hi(y);y=5
+la $2,(w+2)*%lo(y);w=-1;y=5
+la $2,(w+2)*%lo(y);w=-1;y:
+la $2,(w+2)*%lo(y)
+la $2,(w+2)*%lo(y);w=-2
+la $2,%lo(y)/w;w=1
+li $2,(w+2)*%lo(y);w=-1
+lw $2,(w+2)*%lo(y);w=-1
+sw $2,(w+2)*%lo(y);w=-1
+lw $2,(w+2)*%lo(y)($3);w=-1
+lw $2,(w+2)*%lo(y)+4;w=-1
+addiu $2,$3,(w+2)*%lo(y);w=-1
+addiu $2,$3,(w+2)*%hi(y);w=-1
+addiu $2,(w+2)*%lo(y);w=-1
+lui $2,(w+2)*%hi(y);w=-1
+lui $2,(w+2)*%lo(y);w=-1
+.word (w+2)*%lo(y);w=-1
+.half (w+2)*%lo(y);w=-1
+.half (w+2)*%lo(y);w=-1;y=0x12345678
+addu $2,$3,(w+2)*%lo(y);w=-1
+sltu $2,$3,(w+2)*%lo(y);w=-1
+beq $2,(w+2)*%lo(y),.;w=-1
+dla $2,(w+2)*%lo(y);w=-1
+ulw $2,(w+2)*%lo(y);w=-1
+usw $2,(w+2)*%lo(y);w=-1
+ulh $2,(w+2)*%lo(y);w=-1
+uld $2,(w+2)*%lo(y);w=-1
+l.s $f2,(w+2)*%lo(y);w=-1
+la $2,(w+2)*%lo(y)($3);w=-1
+la $2,(w+2)*x;w=-1;x=%lo(y)
+la $2,x;x=w*%lo(y);w=1
+la $2,((w+2)*%lo(y));w=-1
+la $2,%lo(y)+w;w=0
+la $2,%lo(y)-w;w=0
+la $2,%lo(y+w);w=0
+la $2,%lo(w*y);w=1
+la $2,%hi(w*%lo(y));w=1
+lw $2,%lo(w*y)($3);w=1
+lw $2,w*%lo(y)($3);w=1
+lw $2,w*%hi(y)($3);w=1
+.set nomacro;lw $2,w*%lo(y);w=1
+.set nomacro;la $2,w*%lo(y);w=1
+la $2,w*%lo(y);.extern y,4;w=1
+la $2,w*%lo(y);w=1;.comm y,4
+la $2,w*%lo(.);w=1
+la $2,w*%lo(l);w=1;l:
+la $2,w*%lo(l);w=1;.sdata;l:
+lui $2,x;x=%hi(y)
+lui $2,x;x=%hi(y);y:
+lui $2,x;x=%lo(y);y:
+addiu $2,$2,x;x=%lo(y)
+addiu $2,$2,x;x=%lo(y)*w;w=1
+.word x;x=%hi(y)
+la $2,x;x=%lo(y);y:
+la $2,x;x=%lo(y);y=5
+lw $2,x;x=%lo(y)*w;w=1
+lw $2,x;x=%lo(y)*w;w=1;y=5

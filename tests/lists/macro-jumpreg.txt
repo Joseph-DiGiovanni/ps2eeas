@@ -1,0 +1,32 @@
+# Macro instructions: jumpreg, one test per class of operand.
+## header:
+.text;jr $5;fwd:
+.text;.set noreorder;jr $5;fwd:
+.text;jalr $5;fwd:
+.text;.set noreorder;jalr $5;fwd:
+.text;.set noat;jr $5;fwd:
+.text;.set nomacro;jr $5;fwd:
+.text;.set noreorder;.set noat;jr $5;fwd:
+.text;jr $0;fwd:
+.text;.set noreorder;jr $0;fwd:
+.text;.set noat;jr $0;fwd:
+.text;.set nomacro;jr $0;fwd:
+.text;.set noreorder;.set noat;jr $0;fwd:
+.text;jr $1;fwd:
+.text;.set noreorder;jr $1;fwd:
+.text;.set noat;jr $1;fwd:
+.text;.set nomacro;jr $1;fwd:
+.text;.set noreorder;.set noat;jr $1;fwd:
+.text;.set noat;jalr $5;fwd:
+.text;.set nomacro;jalr $5;fwd:
+.text;.set noreorder;.set noat;jalr $5;fwd:
+.text;jalr $0;fwd:
+.text;.set noreorder;jalr $0;fwd:
+.text;.set noat;jalr $0;fwd:
+.text;.set nomacro;jalr $0;fwd:
+.text;.set noreorder;.set noat;jalr $0;fwd:
+.text;jalr $1;fwd:
+.text;.set noreorder;jalr $1;fwd:
+.text;.set noat;jalr $1;fwd:
+.text;.set nomacro;jalr $1;fwd:
+.text;.set noreorder;.set noat;jalr $1;fwd:

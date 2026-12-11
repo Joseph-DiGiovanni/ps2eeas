@@ -1,0 +1,204 @@
+vadda.xyzw ACC,vf1,vf2
+  exit 0
+  object 704
+vsuba.xyzw ACC,vf1,vf2
+  exit 0
+  object 704
+vmadda.xyzw ACC,vf1,vf2
+  exit 0
+  object 704
+vmsuba.xyzw ACC,vf1,vf2
+  exit 0
+  object 704
+vmula.xyzw ACC,vf1,vf2
+  exit 0
+  object 704
+vadday.x ACC,vf1,vf2y
+  exit 0
+  object 704
+vaddax.xyzw ACC,vf1,vf2x
+  exit 0
+  object 704
+vsubax.xyzw ACC,vf1,vf2x
+  exit 0
+  object 704
+vmaddax.xyzw ACC,vf1,vf2x
+  exit 0
+  object 704
+vmsubax.xyzw ACC,vf1,vf2x
+  exit 0
+  object 704
+vmulax.xyzw ACC,vf1,vf2x
+  exit 0
+  object 704
+vaddaq.xyzw ACC,vf1,Q
+  exit 0
+  object 704
+vaddai.xyzw ACC,vf1,I
+  exit 0
+  object 704
+vmulaq.xyzw ACC,vf1,Q
+  exit 0
+  object 704
+vmaddaq.xyzw ACC,vf1,Q
+  exit 0
+  object 704
+vopmula.xyz ACC,vf1,vf2
+  exit 0
+  object 704
+vadd.xyzw vf3,vf1,vf2
+  exit 0
+  object 704
+vsub.xyzw vf3,vf1,vf2
+  exit 0
+  object 704
+vmul.xyzw vf3,vf1,vf2
+  exit 0
+  object 704
+vmadd.xyzw vf3,vf1,vf2
+  exit 0
+  object 704
+vmsub.xyzw vf3,vf1,vf2
+  exit 0
+  object 704
+vmax.xyzw vf3,vf1,vf2
+  exit 0
+  object 704
+vmini.xyzw vf3,vf1,vf2
+  exit 0
+  object 704
+vopmsub.xyz vf3,vf1,vf2
+  exit 0
+  object 704
+vaddx.xyzw vf3,vf1,vf2x
+  exit 0
+  object 704
+vadda.xyzw ACC,vf1,I
+  exit 0
+  object 704
+vadda.xyzw ACC,vf1,Q
+  exit 0
+  object 704
+vadda.xyzw ACC,vf1,vf2x
+  msg p.s(2) : Error : Field specifiers must match
+  exit 3
+vadd.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vadd.xyzw vf3,vf1,Q
+  exit 0
+  object 704
+vadd.xyzw vf3,vf1,vf2x
+  msg p.s(2) : Error : Field specifiers must match
+  exit 3
+vmul.xyzw vf3,vf1,vf2y
+  msg p.s(2) : Error : Field specifiers must match
+  exit 3
+vmax.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vmini.xyzw vf3,vf1,vf2w
+  msg p.s(2) : Error : Field specifiers must match
+  exit 3
+vmadda.xyzw ACC,vf1,vf2z
+  msg p.s(2) : Error : Field specifiers must match
+  exit 3
+vsub.xyzw vf3,vf1,Q
+  exit 0
+  object 704
+vmsub.xyzw vf3,vf1,I
+  exit 0
+  object 704
+vftoi4.xyzw vf3,vf1
+  exit 0
+  object 704
+vitof12.xyzw vf3,vf1
+  exit 0
+  object 704
+vclip.xyz vf1,vf2w
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+vclipw.xyz vf1,vf2
+  exit 0
+  object 704
+vdiv Q,vf1x,vf2y
+  exit 0
+  object 704
+vsqrt Q,vf2y
+  exit 0
+  object 704
+vrsqrt Q,vf1x,vf2y
+  exit 0
+  object 704
+vmr32.xyzw vf3,vf1
+  exit 0
+  object 704
+viadd vi3,vi1,vi2
+  exit 0
+  object 704
+visub vi3,vi1,vi2
+  exit 0
+  object 704
+viaddi vi3,vi1,-1
+  exit 0
+  object 704
+vmfir.xyzw vf3,vi1
+  exit 0
+  object 704
+vmtir vi3,vf1x
+  exit 0
+  object 704
+vilwr.x vi3,(vi1)
+  exit 0
+  object 704
+viswr.x vi3,(vi1)
+  exit 0
+  object 704
+vsqd.xyzw vf3,(--vi1)
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+vlqd.xyzw vf3,(--vi1)
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+vsqi.xyzw vf3,(vi1++)
+  exit 0
+  object 704
+vlqi.xyzw vf3,(vi1++)
+  exit 0
+  object 704
+vrinit R,vf1x
+  exit 0
+  object 704
+vrxor R,vf1x
+  exit 0
+  object 704
+vrget.xyzw vf3,R
+  exit 0
+  object 704
+vrnext.xyzw vf3,R
+  exit 0
+  object 704
+vwaitq
+  exit 0
+  object 704
+vnop
+  exit 0
+  object 704
+vcallms 8
+  exit 0
+  object 704
+vcallmsr vi27
+  exit 0
+  object 704
+vabs.xyzw vf3,vf1
+  exit 0
+  object 704
+vmove.xyzw vf3,vf1
+  exit 0
+  object 704
+viand vi3,vi1,vi2
+  exit 0
+  object 704
+vior vi3,vi1,vi2
+  exit 0
+  object 704

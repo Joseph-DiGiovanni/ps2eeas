@@ -1,0 +1,928 @@
+# Macro instructions: muldiv, one test per class of operand.
+## header:
+.text;mul $5,$6,$7;fwd:
+.text;.set noreorder;mul $5,$6,$7;fwd:
+.text;mul $5,$6;fwd:
+.text;.set noreorder;mul $5,$6;fwd:
+.text;mul $5,$6,-9223372036854775808;fwd:
+.text;.set noreorder;mul $5,$6,-9223372036854775808;fwd:
+.text;mul $5,-9223372036854775808;fwd:
+.text;.set noreorder;mul $5,-9223372036854775808;fwd:
+.text;mulo $5,$6,$7;fwd:
+.text;.set noreorder;mulo $5,$6,$7;fwd:
+.text;mulo $5,$6;fwd:
+.text;.set noreorder;mulo $5,$6;fwd:
+.text;mulo $5,$6,-9223372036854775808;fwd:
+.text;.set noreorder;mulo $5,$6,-9223372036854775808;fwd:
+.text;mulo $5,-9223372036854775808;fwd:
+.text;.set noreorder;mulo $5,-9223372036854775808;fwd:
+.text;mulou $5,$6,$7;fwd:
+.text;.set noreorder;mulou $5,$6,$7;fwd:
+.text;mulou $5,$6;fwd:
+.text;.set noreorder;mulou $5,$6;fwd:
+.text;mulou $5,$6,-9223372036854775808;fwd:
+.text;.set noreorder;mulou $5,$6,-9223372036854775808;fwd:
+.text;mulou $5,-9223372036854775808;fwd:
+.text;.set noreorder;mulou $5,-9223372036854775808;fwd:
+.text;div $5,$6,$7;fwd:
+.text;.set noreorder;div $5,$6,$7;fwd:
+.text;div $5,$6;fwd:
+.text;.set noreorder;div $5,$6;fwd:
+.text;div $5,$6,-9223372036854775808;fwd:
+.text;div $5,$6,-9223372036854775807;fwd:
+.text;div $5,$6,-1;fwd:
+.text;.set noreorder;div $5,$6,-9223372036854775808;fwd:
+.text;.set noreorder;div $5,$6,-9223372036854775807;fwd:
+.text;.set noreorder;div $5,$6,-1;fwd:
+.text;div $5,-9223372036854775808;fwd:
+.text;div $5,-9223372036854775807;fwd:
+.text;div $5,-1;fwd:
+.text;.set noreorder;div $5,-9223372036854775808;fwd:
+.text;.set noreorder;div $5,-9223372036854775807;fwd:
+.text;.set noreorder;div $5,-1;fwd:
+.text;divu $5,$6,$7;fwd:
+.text;.set noreorder;divu $5,$6,$7;fwd:
+.text;divu $5,$6;fwd:
+.text;.set noreorder;divu $5,$6;fwd:
+.text;divu $5,$6,-9223372036854775808;fwd:
+.text;.set noreorder;divu $5,$6,-9223372036854775808;fwd:
+.text;divu $5,-9223372036854775808;fwd:
+.text;.set noreorder;divu $5,-9223372036854775808;fwd:
+.text;rem $5,$6,$7;fwd:
+.text;.set noreorder;rem $5,$6,$7;fwd:
+.text;rem $5,$6;fwd:
+.text;.set noreorder;rem $5,$6;fwd:
+.text;rem $5,$6,-9223372036854775808;fwd:
+.text;rem $5,$6,-9223372036854775807;fwd:
+.text;rem $5,$6,-1;fwd:
+.text;.set noreorder;rem $5,$6,-9223372036854775808;fwd:
+.text;.set noreorder;rem $5,$6,-9223372036854775807;fwd:
+.text;.set noreorder;rem $5,$6,-1;fwd:
+.text;rem $5,-9223372036854775808;fwd:
+.text;rem $5,-9223372036854775807;fwd:
+.text;rem $5,-1;fwd:
+.text;.set noreorder;rem $5,-9223372036854775808;fwd:
+.text;.set noreorder;rem $5,-9223372036854775807;fwd:
+.text;.set noreorder;rem $5,-1;fwd:
+.text;remu $5,$6,$7;fwd:
+.text;.set noreorder;remu $5,$6,$7;fwd:
+.text;remu $5,$6;fwd:
+.text;.set noreorder;remu $5,$6;fwd:
+.text;remu $5,$6,-9223372036854775808;fwd:
+.text;.set noreorder;remu $5,$6,-9223372036854775808;fwd:
+.text;remu $5,-9223372036854775808;fwd:
+.text;.set noreorder;remu $5,-9223372036854775808;fwd:
+.text;.set noat;mul $5,$6,$7;fwd:
+.text;.set nomacro;mul $5,$6,$7;fwd:
+.text;.set noreorder;.set noat;mul $5,$6,$7;fwd:
+.text;mul $5,$5,$7;fwd:
+.text;.set noreorder;mul $5,$5,$7;fwd:
+.text;.set noat;mul $5,$5,$7;fwd:
+.text;.set nomacro;mul $5,$5,$7;fwd:
+.text;.set noreorder;.set noat;mul $5,$5,$7;fwd:
+.text;mul $5,$6,$5;fwd:
+.text;.set noreorder;mul $5,$6,$5;fwd:
+.text;.set noat;mul $5,$6,$5;fwd:
+.text;.set nomacro;mul $5,$6,$5;fwd:
+.text;.set noreorder;.set noat;mul $5,$6,$5;fwd:
+.text;mul $5,$6,$6;fwd:
+.text;.set noreorder;mul $5,$6,$6;fwd:
+.text;.set noat;mul $5,$6,$6;fwd:
+.text;.set nomacro;mul $5,$6,$6;fwd:
+.text;.set noreorder;.set noat;mul $5,$6,$6;fwd:
+.text;mul $5,$5,$5;fwd:
+.text;.set noreorder;mul $5,$5,$5;fwd:
+.text;.set noat;mul $5,$5,$5;fwd:
+.text;.set nomacro;mul $5,$5,$5;fwd:
+.text;.set noreorder;.set noat;mul $5,$5,$5;fwd:
+.text;mul $0,$6,$7;fwd:
+.text;.set noreorder;mul $0,$6,$7;fwd:
+.text;.set noat;mul $0,$6,$7;fwd:
+.text;.set nomacro;mul $0,$6,$7;fwd:
+.text;.set noreorder;.set noat;mul $0,$6,$7;fwd:
+.text;mul $5,$0,$7;fwd:
+.text;.set noreorder;mul $5,$0,$7;fwd:
+.text;.set noat;mul $5,$0,$7;fwd:
+.text;.set nomacro;mul $5,$0,$7;fwd:
+.text;.set noreorder;.set noat;mul $5,$0,$7;fwd:
+.text;mul $5,$6,$0;fwd:
+.text;.set noreorder;mul $5,$6,$0;fwd:
+.text;.set noat;mul $5,$6,$0;fwd:
+.text;.set nomacro;mul $5,$6,$0;fwd:
+.text;.set noreorder;.set noat;mul $5,$6,$0;fwd:
+.text;mul $1,$6,$7;fwd:
+.text;.set noreorder;mul $1,$6,$7;fwd:
+.text;.set noat;mul $1,$6,$7;fwd:
+.text;.set nomacro;mul $1,$6,$7;fwd:
+.text;.set noreorder;.set noat;mul $1,$6,$7;fwd:
+.text;mul $5,$1,$7;fwd:
+.text;.set noreorder;mul $5,$1,$7;fwd:
+.text;.set noat;mul $5,$1,$7;fwd:
+.text;.set nomacro;mul $5,$1,$7;fwd:
+.text;.set noreorder;.set noat;mul $5,$1,$7;fwd:
+.text;mul $5,$6,$1;fwd:
+.text;.set noreorder;mul $5,$6,$1;fwd:
+.text;.set noat;mul $5,$6,$1;fwd:
+.text;.set nomacro;mul $5,$6,$1;fwd:
+.text;.set noreorder;.set noat;mul $5,$6,$1;fwd:
+.text;.set noat;mul $5,$6;fwd:
+.text;.set nomacro;mul $5,$6;fwd:
+.text;.set noreorder;.set noat;mul $5,$6;fwd:
+.text;mul $5,$5;fwd:
+.text;.set noreorder;mul $5,$5;fwd:
+.text;.set noat;mul $5,$5;fwd:
+.text;.set nomacro;mul $5,$5;fwd:
+.text;.set noreorder;.set noat;mul $5,$5;fwd:
+.text;mul $0,$6;fwd:
+.text;.set noreorder;mul $0,$6;fwd:
+.text;.set noat;mul $0,$6;fwd:
+.text;.set nomacro;mul $0,$6;fwd:
+.text;.set noreorder;.set noat;mul $0,$6;fwd:
+.text;mul $5,$0;fwd:
+.text;.set noreorder;mul $5,$0;fwd:
+.text;.set noat;mul $5,$0;fwd:
+.text;.set nomacro;mul $5,$0;fwd:
+.text;.set noreorder;.set noat;mul $5,$0;fwd:
+.text;mul $1,$6;fwd:
+.text;.set noreorder;mul $1,$6;fwd:
+.text;.set noat;mul $1,$6;fwd:
+.text;.set nomacro;mul $1,$6;fwd:
+.text;.set noreorder;.set noat;mul $1,$6;fwd:
+.text;mul $5,$1;fwd:
+.text;.set noreorder;mul $5,$1;fwd:
+.text;.set noat;mul $5,$1;fwd:
+.text;.set nomacro;mul $5,$1;fwd:
+.text;.set noreorder;.set noat;mul $5,$1;fwd:
+.text;.set noat;mul $5,$6,3;fwd:
+.text;.set nomacro;mul $5,$6,3;fwd:
+.text;.set noreorder;.set noat;mul $5,$6,3;fwd:
+.text;mul $5,$5,3;fwd:
+.text;.set noreorder;mul $5,$5,3;fwd:
+.text;.set noat;mul $5,$5,3;fwd:
+.text;.set nomacro;mul $5,$5,3;fwd:
+.text;.set noreorder;.set noat;mul $5,$5,3;fwd:
+.text;mul $0,$6,3;fwd:
+.text;.set noreorder;mul $0,$6,3;fwd:
+.text;.set noat;mul $0,$6,3;fwd:
+.text;.set nomacro;mul $0,$6,3;fwd:
+.text;.set noreorder;.set noat;mul $0,$6,3;fwd:
+.text;mul $5,$0,3;fwd:
+.text;.set noreorder;mul $5,$0,3;fwd:
+.text;.set noat;mul $5,$0,3;fwd:
+.text;.set nomacro;mul $5,$0,3;fwd:
+.text;.set noreorder;.set noat;mul $5,$0,3;fwd:
+.text;mul $1,$6,3;fwd:
+.text;.set noreorder;mul $1,$6,3;fwd:
+.text;.set noat;mul $1,$6,3;fwd:
+.text;.set nomacro;mul $1,$6,3;fwd:
+.text;.set noreorder;.set noat;mul $1,$6,3;fwd:
+.text;mul $5,$1,3;fwd:
+.text;.set noreorder;mul $5,$1,3;fwd:
+.text;.set noat;mul $5,$1,3;fwd:
+.text;.set nomacro;mul $5,$1,3;fwd:
+.text;.set noreorder;.set noat;mul $5,$1,3;fwd:
+.text;.set noat;mul $5,3;fwd:
+.text;.set nomacro;mul $5,3;fwd:
+.text;.set noreorder;.set noat;mul $5,3;fwd:
+.text;mul $0,3;fwd:
+.text;.set noreorder;mul $0,3;fwd:
+.text;.set noat;mul $0,3;fwd:
+.text;.set nomacro;mul $0,3;fwd:
+.text;.set noreorder;.set noat;mul $0,3;fwd:
+.text;mul $1,3;fwd:
+.text;.set noreorder;mul $1,3;fwd:
+.text;.set noat;mul $1,3;fwd:
+.text;.set nomacro;mul $1,3;fwd:
+.text;.set noreorder;.set noat;mul $1,3;fwd:
+.text;.set noat;mulo $5,$6,$7;fwd:
+.text;.set nomacro;mulo $5,$6,$7;fwd:
+.text;.set noreorder;.set noat;mulo $5,$6,$7;fwd:
+.text;mulo $5,$5,$7;fwd:
+.text;.set noreorder;mulo $5,$5,$7;fwd:
+.text;.set noat;mulo $5,$5,$7;fwd:
+.text;.set nomacro;mulo $5,$5,$7;fwd:
+.text;.set noreorder;.set noat;mulo $5,$5,$7;fwd:
+.text;mulo $5,$6,$5;fwd:
+.text;.set noreorder;mulo $5,$6,$5;fwd:
+.text;.set noat;mulo $5,$6,$5;fwd:
+.text;.set nomacro;mulo $5,$6,$5;fwd:
+.text;.set noreorder;.set noat;mulo $5,$6,$5;fwd:
+.text;mulo $5,$6,$6;fwd:
+.text;.set noreorder;mulo $5,$6,$6;fwd:
+.text;.set noat;mulo $5,$6,$6;fwd:
+.text;.set nomacro;mulo $5,$6,$6;fwd:
+.text;.set noreorder;.set noat;mulo $5,$6,$6;fwd:
+.text;mulo $5,$5,$5;fwd:
+.text;.set noreorder;mulo $5,$5,$5;fwd:
+.text;.set noat;mulo $5,$5,$5;fwd:
+.text;.set nomacro;mulo $5,$5,$5;fwd:
+.text;.set noreorder;.set noat;mulo $5,$5,$5;fwd:
+.text;mulo $0,$6,$7;fwd:
+.text;.set noreorder;mulo $0,$6,$7;fwd:
+.text;.set noat;mulo $0,$6,$7;fwd:
+.text;.set nomacro;mulo $0,$6,$7;fwd:
+.text;.set noreorder;.set noat;mulo $0,$6,$7;fwd:
+.text;mulo $5,$0,$7;fwd:
+.text;.set noreorder;mulo $5,$0,$7;fwd:
+.text;.set noat;mulo $5,$0,$7;fwd:
+.text;.set nomacro;mulo $5,$0,$7;fwd:
+.text;.set noreorder;.set noat;mulo $5,$0,$7;fwd:
+.text;mulo $5,$6,$0;fwd:
+.text;.set noreorder;mulo $5,$6,$0;fwd:
+.text;.set noat;mulo $5,$6,$0;fwd:
+.text;.set nomacro;mulo $5,$6,$0;fwd:
+.text;.set noreorder;.set noat;mulo $5,$6,$0;fwd:
+.text;mulo $1,$6,$7;fwd:
+.text;.set noreorder;mulo $1,$6,$7;fwd:
+.text;.set noat;mulo $1,$6,$7;fwd:
+.text;.set nomacro;mulo $1,$6,$7;fwd:
+.text;.set noreorder;.set noat;mulo $1,$6,$7;fwd:
+.text;mulo $5,$1,$7;fwd:
+.text;.set noreorder;mulo $5,$1,$7;fwd:
+.text;.set noat;mulo $5,$1,$7;fwd:
+.text;.set nomacro;mulo $5,$1,$7;fwd:
+.text;.set noreorder;.set noat;mulo $5,$1,$7;fwd:
+.text;mulo $5,$6,$1;fwd:
+.text;.set noreorder;mulo $5,$6,$1;fwd:
+.text;.set noat;mulo $5,$6,$1;fwd:
+.text;.set nomacro;mulo $5,$6,$1;fwd:
+.text;.set noreorder;.set noat;mulo $5,$6,$1;fwd:
+.text;.set noat;mulo $5,$6;fwd:
+.text;.set nomacro;mulo $5,$6;fwd:
+.text;.set noreorder;.set noat;mulo $5,$6;fwd:
+.text;mulo $5,$5;fwd:
+.text;.set noreorder;mulo $5,$5;fwd:
+.text;.set noat;mulo $5,$5;fwd:
+.text;.set nomacro;mulo $5,$5;fwd:
+.text;.set noreorder;.set noat;mulo $5,$5;fwd:
+.text;mulo $0,$6;fwd:
+.text;.set noreorder;mulo $0,$6;fwd:
+.text;.set noat;mulo $0,$6;fwd:
+.text;.set nomacro;mulo $0,$6;fwd:
+.text;.set noreorder;.set noat;mulo $0,$6;fwd:
+.text;mulo $5,$0;fwd:
+.text;.set noreorder;mulo $5,$0;fwd:
+.text;.set noat;mulo $5,$0;fwd:
+.text;.set nomacro;mulo $5,$0;fwd:
+.text;.set noreorder;.set noat;mulo $5,$0;fwd:
+.text;mulo $1,$6;fwd:
+.text;.set noreorder;mulo $1,$6;fwd:
+.text;.set noat;mulo $1,$6;fwd:
+.text;.set nomacro;mulo $1,$6;fwd:
+.text;.set noreorder;.set noat;mulo $1,$6;fwd:
+.text;mulo $5,$1;fwd:
+.text;.set noreorder;mulo $5,$1;fwd:
+.text;.set noat;mulo $5,$1;fwd:
+.text;.set nomacro;mulo $5,$1;fwd:
+.text;.set noreorder;.set noat;mulo $5,$1;fwd:
+.text;.set noat;mulo $5,$6,3;fwd:
+.text;.set nomacro;mulo $5,$6,3;fwd:
+.text;.set noreorder;.set noat;mulo $5,$6,3;fwd:
+.text;mulo $5,$5,3;fwd:
+.text;.set noreorder;mulo $5,$5,3;fwd:
+.text;.set noat;mulo $5,$5,3;fwd:
+.text;.set nomacro;mulo $5,$5,3;fwd:
+.text;.set noreorder;.set noat;mulo $5,$5,3;fwd:
+.text;mulo $0,$6,3;fwd:
+.text;.set noreorder;mulo $0,$6,3;fwd:
+.text;.set noat;mulo $0,$6,3;fwd:
+.text;.set nomacro;mulo $0,$6,3;fwd:
+.text;.set noreorder;.set noat;mulo $0,$6,3;fwd:
+.text;mulo $5,$0,3;fwd:
+.text;.set noreorder;mulo $5,$0,3;fwd:
+.text;.set noat;mulo $5,$0,3;fwd:
+.text;.set nomacro;mulo $5,$0,3;fwd:
+.text;.set noreorder;.set noat;mulo $5,$0,3;fwd:
+.text;mulo $1,$6,3;fwd:
+.text;.set noreorder;mulo $1,$6,3;fwd:
+.text;.set noat;mulo $1,$6,3;fwd:
+.text;.set nomacro;mulo $1,$6,3;fwd:
+.text;.set noreorder;.set noat;mulo $1,$6,3;fwd:
+.text;mulo $5,$1,3;fwd:
+.text;.set noreorder;mulo $5,$1,3;fwd:
+.text;.set noat;mulo $5,$1,3;fwd:
+.text;.set nomacro;mulo $5,$1,3;fwd:
+.text;.set noreorder;.set noat;mulo $5,$1,3;fwd:
+.text;.set noat;mulo $5,3;fwd:
+.text;.set nomacro;mulo $5,3;fwd:
+.text;.set noreorder;.set noat;mulo $5,3;fwd:
+.text;mulo $0,3;fwd:
+.text;.set noreorder;mulo $0,3;fwd:
+.text;.set noat;mulo $0,3;fwd:
+.text;.set nomacro;mulo $0,3;fwd:
+.text;.set noreorder;.set noat;mulo $0,3;fwd:
+.text;mulo $1,3;fwd:
+.text;.set noreorder;mulo $1,3;fwd:
+.text;.set noat;mulo $1,3;fwd:
+.text;.set nomacro;mulo $1,3;fwd:
+.text;.set noreorder;.set noat;mulo $1,3;fwd:
+.text;.set noat;mulou $5,$6,$7;fwd:
+.text;.set nomacro;mulou $5,$6,$7;fwd:
+.text;.set noreorder;.set noat;mulou $5,$6,$7;fwd:
+.text;mulou $5,$5,$7;fwd:
+.text;.set noreorder;mulou $5,$5,$7;fwd:
+.text;.set noat;mulou $5,$5,$7;fwd:
+.text;.set nomacro;mulou $5,$5,$7;fwd:
+.text;.set noreorder;.set noat;mulou $5,$5,$7;fwd:
+.text;mulou $5,$6,$5;fwd:
+.text;.set noreorder;mulou $5,$6,$5;fwd:
+.text;.set noat;mulou $5,$6,$5;fwd:
+.text;.set nomacro;mulou $5,$6,$5;fwd:
+.text;.set noreorder;.set noat;mulou $5,$6,$5;fwd:
+.text;mulou $5,$6,$6;fwd:
+.text;.set noreorder;mulou $5,$6,$6;fwd:
+.text;.set noat;mulou $5,$6,$6;fwd:
+.text;.set nomacro;mulou $5,$6,$6;fwd:
+.text;.set noreorder;.set noat;mulou $5,$6,$6;fwd:
+.text;mulou $5,$5,$5;fwd:
+.text;.set noreorder;mulou $5,$5,$5;fwd:
+.text;.set noat;mulou $5,$5,$5;fwd:
+.text;.set nomacro;mulou $5,$5,$5;fwd:
+.text;.set noreorder;.set noat;mulou $5,$5,$5;fwd:
+.text;mulou $0,$6,$7;fwd:
+.text;.set noreorder;mulou $0,$6,$7;fwd:
+.text;.set noat;mulou $0,$6,$7;fwd:
+.text;.set nomacro;mulou $0,$6,$7;fwd:
+.text;.set noreorder;.set noat;mulou $0,$6,$7;fwd:
+.text;mulou $5,$0,$7;fwd:
+.text;.set noreorder;mulou $5,$0,$7;fwd:
+.text;.set noat;mulou $5,$0,$7;fwd:
+.text;.set nomacro;mulou $5,$0,$7;fwd:
+.text;.set noreorder;.set noat;mulou $5,$0,$7;fwd:
+.text;mulou $5,$6,$0;fwd:
+.text;.set noreorder;mulou $5,$6,$0;fwd:
+.text;.set noat;mulou $5,$6,$0;fwd:
+.text;.set nomacro;mulou $5,$6,$0;fwd:
+.text;.set noreorder;.set noat;mulou $5,$6,$0;fwd:
+.text;mulou $1,$6,$7;fwd:
+.text;.set noreorder;mulou $1,$6,$7;fwd:
+.text;.set noat;mulou $1,$6,$7;fwd:
+.text;.set nomacro;mulou $1,$6,$7;fwd:
+.text;.set noreorder;.set noat;mulou $1,$6,$7;fwd:
+.text;mulou $5,$1,$7;fwd:
+.text;.set noreorder;mulou $5,$1,$7;fwd:
+.text;.set noat;mulou $5,$1,$7;fwd:
+.text;.set nomacro;mulou $5,$1,$7;fwd:
+.text;.set noreorder;.set noat;mulou $5,$1,$7;fwd:
+.text;mulou $5,$6,$1;fwd:
+.text;.set noreorder;mulou $5,$6,$1;fwd:
+.text;.set noat;mulou $5,$6,$1;fwd:
+.text;.set nomacro;mulou $5,$6,$1;fwd:
+.text;.set noreorder;.set noat;mulou $5,$6,$1;fwd:
+.text;.set noat;mulou $5,$6;fwd:
+.text;.set nomacro;mulou $5,$6;fwd:
+.text;.set noreorder;.set noat;mulou $5,$6;fwd:
+.text;mulou $5,$5;fwd:
+.text;.set noreorder;mulou $5,$5;fwd:
+.text;.set noat;mulou $5,$5;fwd:
+.text;.set nomacro;mulou $5,$5;fwd:
+.text;.set noreorder;.set noat;mulou $5,$5;fwd:
+.text;mulou $0,$6;fwd:
+.text;.set noreorder;mulou $0,$6;fwd:
+.text;.set noat;mulou $0,$6;fwd:
+.text;.set nomacro;mulou $0,$6;fwd:
+.text;.set noreorder;.set noat;mulou $0,$6;fwd:
+.text;mulou $5,$0;fwd:
+.text;.set noreorder;mulou $5,$0;fwd:
+.text;.set noat;mulou $5,$0;fwd:
+.text;.set nomacro;mulou $5,$0;fwd:
+.text;.set noreorder;.set noat;mulou $5,$0;fwd:
+.text;mulou $1,$6;fwd:
+.text;.set noreorder;mulou $1,$6;fwd:
+.text;.set noat;mulou $1,$6;fwd:
+.text;.set nomacro;mulou $1,$6;fwd:
+.text;.set noreorder;.set noat;mulou $1,$6;fwd:
+.text;mulou $5,$1;fwd:
+.text;.set noreorder;mulou $5,$1;fwd:
+.text;.set noat;mulou $5,$1;fwd:
+.text;.set nomacro;mulou $5,$1;fwd:
+.text;.set noreorder;.set noat;mulou $5,$1;fwd:
+.text;.set noat;mulou $5,$6,3;fwd:
+.text;.set nomacro;mulou $5,$6,3;fwd:
+.text;.set noreorder;.set noat;mulou $5,$6,3;fwd:
+.text;mulou $5,$5,3;fwd:
+.text;.set noreorder;mulou $5,$5,3;fwd:
+.text;.set noat;mulou $5,$5,3;fwd:
+.text;.set nomacro;mulou $5,$5,3;fwd:
+.text;.set noreorder;.set noat;mulou $5,$5,3;fwd:
+.text;mulou $0,$6,3;fwd:
+.text;.set noreorder;mulou $0,$6,3;fwd:
+.text;.set noat;mulou $0,$6,3;fwd:
+.text;.set nomacro;mulou $0,$6,3;fwd:
+.text;.set noreorder;.set noat;mulou $0,$6,3;fwd:
+.text;mulou $5,$0,3;fwd:
+.text;.set noreorder;mulou $5,$0,3;fwd:
+.text;.set noat;mulou $5,$0,3;fwd:
+.text;.set nomacro;mulou $5,$0,3;fwd:
+.text;.set noreorder;.set noat;mulou $5,$0,3;fwd:
+.text;mulou $1,$6,3;fwd:
+.text;.set noreorder;mulou $1,$6,3;fwd:
+.text;.set noat;mulou $1,$6,3;fwd:
+.text;.set nomacro;mulou $1,$6,3;fwd:
+.text;.set noreorder;.set noat;mulou $1,$6,3;fwd:
+.text;mulou $5,$1,3;fwd:
+.text;.set noreorder;mulou $5,$1,3;fwd:
+.text;.set noat;mulou $5,$1,3;fwd:
+.text;.set nomacro;mulou $5,$1,3;fwd:
+.text;.set noreorder;.set noat;mulou $5,$1,3;fwd:
+.text;.set noat;mulou $5,3;fwd:
+.text;.set nomacro;mulou $5,3;fwd:
+.text;.set noreorder;.set noat;mulou $5,3;fwd:
+.text;mulou $0,3;fwd:
+.text;.set noreorder;mulou $0,3;fwd:
+.text;.set noat;mulou $0,3;fwd:
+.text;.set nomacro;mulou $0,3;fwd:
+.text;.set noreorder;.set noat;mulou $0,3;fwd:
+.text;mulou $1,3;fwd:
+.text;.set noreorder;mulou $1,3;fwd:
+.text;.set noat;mulou $1,3;fwd:
+.text;.set nomacro;mulou $1,3;fwd:
+.text;.set noreorder;.set noat;mulou $1,3;fwd:
+.text;.set noat;div $5,$6,$7;fwd:
+.text;.set nomacro;div $5,$6,$7;fwd:
+.text;.set noreorder;.set noat;div $5,$6,$7;fwd:
+.text;div $5,$5,$7;fwd:
+.text;.set noreorder;div $5,$5,$7;fwd:
+.text;.set noat;div $5,$5,$7;fwd:
+.text;.set nomacro;div $5,$5,$7;fwd:
+.text;.set noreorder;.set noat;div $5,$5,$7;fwd:
+.text;div $5,$6,$5;fwd:
+.text;.set noreorder;div $5,$6,$5;fwd:
+.text;.set noat;div $5,$6,$5;fwd:
+.text;.set nomacro;div $5,$6,$5;fwd:
+.text;.set noreorder;.set noat;div $5,$6,$5;fwd:
+.text;div $5,$6,$6;fwd:
+.text;.set noreorder;div $5,$6,$6;fwd:
+.text;.set noat;div $5,$6,$6;fwd:
+.text;.set nomacro;div $5,$6,$6;fwd:
+.text;.set noreorder;.set noat;div $5,$6,$6;fwd:
+.text;div $5,$5,$5;fwd:
+.text;.set noreorder;div $5,$5,$5;fwd:
+.text;.set noat;div $5,$5,$5;fwd:
+.text;.set nomacro;div $5,$5,$5;fwd:
+.text;.set noreorder;.set noat;div $5,$5,$5;fwd:
+.text;div $0,$6,$7;fwd:
+.text;.set noreorder;div $0,$6,$7;fwd:
+.text;.set noat;div $0,$6,$7;fwd:
+.text;.set nomacro;div $0,$6,$7;fwd:
+.text;.set noreorder;.set noat;div $0,$6,$7;fwd:
+.text;div $5,$0,$7;fwd:
+.text;.set noreorder;div $5,$0,$7;fwd:
+.text;.set noat;div $5,$0,$7;fwd:
+.text;.set nomacro;div $5,$0,$7;fwd:
+.text;.set noreorder;.set noat;div $5,$0,$7;fwd:
+.text;div $5,$6,$0;fwd:
+.text;.set noreorder;div $5,$6,$0;fwd:
+.text;.set noat;div $5,$6,$0;fwd:
+.text;.set nomacro;div $5,$6,$0;fwd:
+.text;.set noreorder;.set noat;div $5,$6,$0;fwd:
+.text;div $1,$6,$7;fwd:
+.text;.set noreorder;div $1,$6,$7;fwd:
+.text;.set noat;div $1,$6,$7;fwd:
+.text;.set nomacro;div $1,$6,$7;fwd:
+.text;.set noreorder;.set noat;div $1,$6,$7;fwd:
+.text;div $5,$1,$7;fwd:
+.text;.set noreorder;div $5,$1,$7;fwd:
+.text;.set noat;div $5,$1,$7;fwd:
+.text;.set nomacro;div $5,$1,$7;fwd:
+.text;.set noreorder;.set noat;div $5,$1,$7;fwd:
+.text;div $5,$6,$1;fwd:
+.text;.set noreorder;div $5,$6,$1;fwd:
+.text;.set noat;div $5,$6,$1;fwd:
+.text;.set nomacro;div $5,$6,$1;fwd:
+.text;.set noreorder;.set noat;div $5,$6,$1;fwd:
+.text;.set noat;div $5,$6;fwd:
+.text;.set nomacro;div $5,$6;fwd:
+.text;.set noreorder;.set noat;div $5,$6;fwd:
+.text;div $5,$5;fwd:
+.text;.set noreorder;div $5,$5;fwd:
+.text;.set noat;div $5,$5;fwd:
+.text;.set nomacro;div $5,$5;fwd:
+.text;.set noreorder;.set noat;div $5,$5;fwd:
+.text;div $0,$6;fwd:
+.text;.set noreorder;div $0,$6;fwd:
+.text;.set noat;div $0,$6;fwd:
+.text;.set nomacro;div $0,$6;fwd:
+.text;.set noreorder;.set noat;div $0,$6;fwd:
+.text;div $5,$0;fwd:
+.text;.set noreorder;div $5,$0;fwd:
+.text;.set noat;div $5,$0;fwd:
+.text;.set nomacro;div $5,$0;fwd:
+.text;.set noreorder;.set noat;div $5,$0;fwd:
+.text;div $1,$6;fwd:
+.text;.set noreorder;div $1,$6;fwd:
+.text;.set noat;div $1,$6;fwd:
+.text;.set nomacro;div $1,$6;fwd:
+.text;.set noreorder;.set noat;div $1,$6;fwd:
+.text;div $5,$1;fwd:
+.text;.set noreorder;div $5,$1;fwd:
+.text;.set noat;div $5,$1;fwd:
+.text;.set nomacro;div $5,$1;fwd:
+.text;.set noreorder;.set noat;div $5,$1;fwd:
+.text;.set noat;div $5,$6,3;fwd:
+.text;.set nomacro;div $5,$6,3;fwd:
+.text;.set noreorder;.set noat;div $5,$6,3;fwd:
+.text;div $5,$5,3;fwd:
+.text;.set noreorder;div $5,$5,3;fwd:
+.text;.set noat;div $5,$5,3;fwd:
+.text;.set nomacro;div $5,$5,3;fwd:
+.text;.set noreorder;.set noat;div $5,$5,3;fwd:
+.text;div $0,$6,3;fwd:
+.text;.set noreorder;div $0,$6,3;fwd:
+.text;.set noat;div $0,$6,3;fwd:
+.text;.set nomacro;div $0,$6,3;fwd:
+.text;.set noreorder;.set noat;div $0,$6,3;fwd:
+.text;div $5,$0,3;fwd:
+.text;.set noreorder;div $5,$0,3;fwd:
+.text;.set noat;div $5,$0,3;fwd:
+.text;.set nomacro;div $5,$0,3;fwd:
+.text;.set noreorder;.set noat;div $5,$0,3;fwd:
+.text;div $1,$6,3;fwd:
+.text;.set noreorder;div $1,$6,3;fwd:
+.text;.set noat;div $1,$6,3;fwd:
+.text;.set nomacro;div $1,$6,3;fwd:
+.text;.set noreorder;.set noat;div $1,$6,3;fwd:
+.text;div $5,$1,3;fwd:
+.text;.set noreorder;div $5,$1,3;fwd:
+.text;.set noat;div $5,$1,3;fwd:
+.text;.set nomacro;div $5,$1,3;fwd:
+.text;.set noreorder;.set noat;div $5,$1,3;fwd:
+.text;.set noat;div $5,3;fwd:
+.text;.set nomacro;div $5,3;fwd:
+.text;.set noreorder;.set noat;div $5,3;fwd:
+.text;div $0,3;fwd:
+.text;.set noreorder;div $0,3;fwd:
+.text;.set noat;div $0,3;fwd:
+.text;.set nomacro;div $0,3;fwd:
+.text;.set noreorder;.set noat;div $0,3;fwd:
+.text;div $1,3;fwd:
+.text;.set noreorder;div $1,3;fwd:
+.text;.set noat;div $1,3;fwd:
+.text;.set nomacro;div $1,3;fwd:
+.text;.set noreorder;.set noat;div $1,3;fwd:
+.text;.set noat;divu $5,$6,$7;fwd:
+.text;.set nomacro;divu $5,$6,$7;fwd:
+.text;.set noreorder;.set noat;divu $5,$6,$7;fwd:
+.text;divu $5,$5,$7;fwd:
+.text;.set noreorder;divu $5,$5,$7;fwd:
+.text;.set noat;divu $5,$5,$7;fwd:
+.text;.set nomacro;divu $5,$5,$7;fwd:
+.text;.set noreorder;.set noat;divu $5,$5,$7;fwd:
+.text;divu $5,$6,$5;fwd:
+.text;.set noreorder;divu $5,$6,$5;fwd:
+.text;.set noat;divu $5,$6,$5;fwd:
+.text;.set nomacro;divu $5,$6,$5;fwd:
+.text;.set noreorder;.set noat;divu $5,$6,$5;fwd:
+.text;divu $5,$6,$6;fwd:
+.text;.set noreorder;divu $5,$6,$6;fwd:
+.text;.set noat;divu $5,$6,$6;fwd:
+.text;.set nomacro;divu $5,$6,$6;fwd:
+.text;.set noreorder;.set noat;divu $5,$6,$6;fwd:
+.text;divu $5,$5,$5;fwd:
+.text;.set noreorder;divu $5,$5,$5;fwd:
+.text;.set noat;divu $5,$5,$5;fwd:
+.text;.set nomacro;divu $5,$5,$5;fwd:
+.text;.set noreorder;.set noat;divu $5,$5,$5;fwd:
+.text;divu $0,$6,$7;fwd:
+.text;.set noreorder;divu $0,$6,$7;fwd:
+.text;.set noat;divu $0,$6,$7;fwd:
+.text;.set nomacro;divu $0,$6,$7;fwd:
+.text;.set noreorder;.set noat;divu $0,$6,$7;fwd:
+.text;divu $5,$0,$7;fwd:
+.text;.set noreorder;divu $5,$0,$7;fwd:
+.text;.set noat;divu $5,$0,$7;fwd:
+.text;.set nomacro;divu $5,$0,$7;fwd:
+.text;.set noreorder;.set noat;divu $5,$0,$7;fwd:
+.text;divu $5,$6,$0;fwd:
+.text;.set noreorder;divu $5,$6,$0;fwd:
+.text;.set noat;divu $5,$6,$0;fwd:
+.text;.set nomacro;divu $5,$6,$0;fwd:
+.text;.set noreorder;.set noat;divu $5,$6,$0;fwd:
+.text;divu $1,$6,$7;fwd:
+.text;.set noreorder;divu $1,$6,$7;fwd:
+.text;.set noat;divu $1,$6,$7;fwd:
+.text;.set nomacro;divu $1,$6,$7;fwd:
+.text;.set noreorder;.set noat;divu $1,$6,$7;fwd:
+.text;divu $5,$1,$7;fwd:
+.text;.set noreorder;divu $5,$1,$7;fwd:
+.text;.set noat;divu $5,$1,$7;fwd:
+.text;.set nomacro;divu $5,$1,$7;fwd:
+.text;.set noreorder;.set noat;divu $5,$1,$7;fwd:
+.text;divu $5,$6,$1;fwd:
+.text;.set noreorder;divu $5,$6,$1;fwd:
+.text;.set noat;divu $5,$6,$1;fwd:
+.text;.set nomacro;divu $5,$6,$1;fwd:
+.text;.set noreorder;.set noat;divu $5,$6,$1;fwd:
+.text;.set noat;divu $5,$6;fwd:
+.text;.set nomacro;divu $5,$6;fwd:
+.text;.set noreorder;.set noat;divu $5,$6;fwd:
+.text;divu $5,$5;fwd:
+.text;.set noreorder;divu $5,$5;fwd:
+.text;.set noat;divu $5,$5;fwd:
+.text;.set nomacro;divu $5,$5;fwd:
+.text;.set noreorder;.set noat;divu $5,$5;fwd:
+.text;divu $0,$6;fwd:
+.text;.set noreorder;divu $0,$6;fwd:
+.text;.set noat;divu $0,$6;fwd:
+.text;.set nomacro;divu $0,$6;fwd:
+.text;.set noreorder;.set noat;divu $0,$6;fwd:
+.text;divu $5,$0;fwd:
+.text;.set noreorder;divu $5,$0;fwd:
+.text;.set noat;divu $5,$0;fwd:
+.text;.set nomacro;divu $5,$0;fwd:
+.text;.set noreorder;.set noat;divu $5,$0;fwd:
+.text;divu $1,$6;fwd:
+.text;.set noreorder;divu $1,$6;fwd:
+.text;.set noat;divu $1,$6;fwd:
+.text;.set nomacro;divu $1,$6;fwd:
+.text;.set noreorder;.set noat;divu $1,$6;fwd:
+.text;divu $5,$1;fwd:
+.text;.set noreorder;divu $5,$1;fwd:
+.text;.set noat;divu $5,$1;fwd:
+.text;.set nomacro;divu $5,$1;fwd:
+.text;.set noreorder;.set noat;divu $5,$1;fwd:
+.text;.set noat;divu $5,$6,3;fwd:
+.text;.set nomacro;divu $5,$6,3;fwd:
+.text;.set noreorder;.set noat;divu $5,$6,3;fwd:
+.text;divu $5,$5,3;fwd:
+.text;.set noreorder;divu $5,$5,3;fwd:
+.text;.set noat;divu $5,$5,3;fwd:
+.text;.set nomacro;divu $5,$5,3;fwd:
+.text;.set noreorder;.set noat;divu $5,$5,3;fwd:
+.text;divu $0,$6,3;fwd:
+.text;.set noreorder;divu $0,$6,3;fwd:
+.text;.set noat;divu $0,$6,3;fwd:
+.text;.set nomacro;divu $0,$6,3;fwd:
+.text;.set noreorder;.set noat;divu $0,$6,3;fwd:
+.text;divu $5,$0,3;fwd:
+.text;.set noreorder;divu $5,$0,3;fwd:
+.text;.set noat;divu $5,$0,3;fwd:
+.text;.set nomacro;divu $5,$0,3;fwd:
+.text;.set noreorder;.set noat;divu $5,$0,3;fwd:
+.text;divu $1,$6,3;fwd:
+.text;.set noreorder;divu $1,$6,3;fwd:
+.text;.set noat;divu $1,$6,3;fwd:
+.text;.set nomacro;divu $1,$6,3;fwd:
+.text;.set noreorder;.set noat;divu $1,$6,3;fwd:
+.text;divu $5,$1,3;fwd:
+.text;.set noreorder;divu $5,$1,3;fwd:
+.text;.set noat;divu $5,$1,3;fwd:
+.text;.set nomacro;divu $5,$1,3;fwd:
+.text;.set noreorder;.set noat;divu $5,$1,3;fwd:
+.text;.set noat;divu $5,3;fwd:
+.text;.set nomacro;divu $5,3;fwd:
+.text;.set noreorder;.set noat;divu $5,3;fwd:
+.text;divu $0,3;fwd:
+.text;.set noreorder;divu $0,3;fwd:
+.text;.set noat;divu $0,3;fwd:
+.text;.set nomacro;divu $0,3;fwd:
+.text;.set noreorder;.set noat;divu $0,3;fwd:
+.text;divu $1,3;fwd:
+.text;.set noreorder;divu $1,3;fwd:
+.text;.set noat;divu $1,3;fwd:
+.text;.set nomacro;divu $1,3;fwd:
+.text;.set noreorder;.set noat;divu $1,3;fwd:
+.text;.set noat;rem $5,$6,$7;fwd:
+.text;.set nomacro;rem $5,$6,$7;fwd:
+.text;.set noreorder;.set noat;rem $5,$6,$7;fwd:
+.text;rem $5,$5,$7;fwd:
+.text;.set noreorder;rem $5,$5,$7;fwd:
+.text;.set noat;rem $5,$5,$7;fwd:
+.text;.set nomacro;rem $5,$5,$7;fwd:
+.text;.set noreorder;.set noat;rem $5,$5,$7;fwd:
+.text;rem $5,$6,$5;fwd:
+.text;.set noreorder;rem $5,$6,$5;fwd:
+.text;.set noat;rem $5,$6,$5;fwd:
+.text;.set nomacro;rem $5,$6,$5;fwd:
+.text;.set noreorder;.set noat;rem $5,$6,$5;fwd:
+.text;rem $5,$6,$6;fwd:
+.text;.set noreorder;rem $5,$6,$6;fwd:
+.text;.set noat;rem $5,$6,$6;fwd:
+.text;.set nomacro;rem $5,$6,$6;fwd:
+.text;.set noreorder;.set noat;rem $5,$6,$6;fwd:
+.text;rem $5,$5,$5;fwd:
+.text;.set noreorder;rem $5,$5,$5;fwd:
+.text;.set noat;rem $5,$5,$5;fwd:
+.text;.set nomacro;rem $5,$5,$5;fwd:
+.text;.set noreorder;.set noat;rem $5,$5,$5;fwd:
+.text;rem $0,$6,$7;fwd:
+.text;.set noreorder;rem $0,$6,$7;fwd:
+.text;.set noat;rem $0,$6,$7;fwd:
+.text;.set nomacro;rem $0,$6,$7;fwd:
+.text;.set noreorder;.set noat;rem $0,$6,$7;fwd:
+.text;rem $5,$0,$7;fwd:
+.text;.set noreorder;rem $5,$0,$7;fwd:
+.text;.set noat;rem $5,$0,$7;fwd:
+.text;.set nomacro;rem $5,$0,$7;fwd:
+.text;.set noreorder;.set noat;rem $5,$0,$7;fwd:
+.text;rem $5,$6,$0;fwd:
+.text;.set noreorder;rem $5,$6,$0;fwd:
+.text;.set noat;rem $5,$6,$0;fwd:
+.text;.set nomacro;rem $5,$6,$0;fwd:
+.text;.set noreorder;.set noat;rem $5,$6,$0;fwd:
+.text;rem $1,$6,$7;fwd:
+.text;.set noreorder;rem $1,$6,$7;fwd:
+.text;.set noat;rem $1,$6,$7;fwd:
+.text;.set nomacro;rem $1,$6,$7;fwd:
+.text;.set noreorder;.set noat;rem $1,$6,$7;fwd:
+.text;rem $5,$1,$7;fwd:
+.text;.set noreorder;rem $5,$1,$7;fwd:
+.text;.set noat;rem $5,$1,$7;fwd:
+.text;.set nomacro;rem $5,$1,$7;fwd:
+.text;.set noreorder;.set noat;rem $5,$1,$7;fwd:
+.text;rem $5,$6,$1;fwd:
+.text;.set noreorder;rem $5,$6,$1;fwd:
+.text;.set noat;rem $5,$6,$1;fwd:
+.text;.set nomacro;rem $5,$6,$1;fwd:
+.text;.set noreorder;.set noat;rem $5,$6,$1;fwd:
+.text;.set noat;rem $5,$6;fwd:
+.text;.set nomacro;rem $5,$6;fwd:
+.text;.set noreorder;.set noat;rem $5,$6;fwd:
+.text;rem $5,$5;fwd:
+.text;.set noreorder;rem $5,$5;fwd:
+.text;.set noat;rem $5,$5;fwd:
+.text;.set nomacro;rem $5,$5;fwd:
+.text;.set noreorder;.set noat;rem $5,$5;fwd:
+.text;rem $0,$6;fwd:
+.text;.set noreorder;rem $0,$6;fwd:
+.text;.set noat;rem $0,$6;fwd:
+.text;.set nomacro;rem $0,$6;fwd:
+.text;.set noreorder;.set noat;rem $0,$6;fwd:
+.text;rem $5,$0;fwd:
+.text;.set noreorder;rem $5,$0;fwd:
+.text;.set noat;rem $5,$0;fwd:
+.text;.set nomacro;rem $5,$0;fwd:
+.text;.set noreorder;.set noat;rem $5,$0;fwd:
+.text;rem $1,$6;fwd:
+.text;.set noreorder;rem $1,$6;fwd:
+.text;.set noat;rem $1,$6;fwd:
+.text;.set nomacro;rem $1,$6;fwd:
+.text;.set noreorder;.set noat;rem $1,$6;fwd:
+.text;rem $5,$1;fwd:
+.text;.set noreorder;rem $5,$1;fwd:
+.text;.set noat;rem $5,$1;fwd:
+.text;.set nomacro;rem $5,$1;fwd:
+.text;.set noreorder;.set noat;rem $5,$1;fwd:
+.text;.set noat;rem $5,$6,3;fwd:
+.text;.set nomacro;rem $5,$6,3;fwd:
+.text;.set noreorder;.set noat;rem $5,$6,3;fwd:
+.text;rem $5,$5,3;fwd:
+.text;.set noreorder;rem $5,$5,3;fwd:
+.text;.set noat;rem $5,$5,3;fwd:
+.text;.set nomacro;rem $5,$5,3;fwd:
+.text;.set noreorder;.set noat;rem $5,$5,3;fwd:
+.text;rem $0,$6,3;fwd:
+.text;.set noreorder;rem $0,$6,3;fwd:
+.text;.set noat;rem $0,$6,3;fwd:
+.text;.set nomacro;rem $0,$6,3;fwd:
+.text;.set noreorder;.set noat;rem $0,$6,3;fwd:
+.text;rem $5,$0,3;fwd:
+.text;.set noreorder;rem $5,$0,3;fwd:
+.text;.set noat;rem $5,$0,3;fwd:
+.text;.set nomacro;rem $5,$0,3;fwd:
+.text;.set noreorder;.set noat;rem $5,$0,3;fwd:
+.text;rem $1,$6,3;fwd:
+.text;.set noreorder;rem $1,$6,3;fwd:
+.text;.set noat;rem $1,$6,3;fwd:
+.text;.set nomacro;rem $1,$6,3;fwd:
+.text;.set noreorder;.set noat;rem $1,$6,3;fwd:
+.text;rem $5,$1,3;fwd:
+.text;.set noreorder;rem $5,$1,3;fwd:
+.text;.set noat;rem $5,$1,3;fwd:
+.text;.set nomacro;rem $5,$1,3;fwd:
+.text;.set noreorder;.set noat;rem $5,$1,3;fwd:
+.text;.set noat;rem $5,3;fwd:
+.text;.set nomacro;rem $5,3;fwd:
+.text;.set noreorder;.set noat;rem $5,3;fwd:
+.text;rem $0,3;fwd:
+.text;.set noreorder;rem $0,3;fwd:
+.text;.set noat;rem $0,3;fwd:
+.text;.set nomacro;rem $0,3;fwd:
+.text;.set noreorder;.set noat;rem $0,3;fwd:
+.text;rem $1,3;fwd:
+.text;.set noreorder;rem $1,3;fwd:
+.text;.set noat;rem $1,3;fwd:
+.text;.set nomacro;rem $1,3;fwd:
+.text;.set noreorder;.set noat;rem $1,3;fwd:
+.text;.set noat;remu $5,$6,$7;fwd:
+.text;.set nomacro;remu $5,$6,$7;fwd:
+.text;.set noreorder;.set noat;remu $5,$6,$7;fwd:
+.text;remu $5,$5,$7;fwd:
+.text;.set noreorder;remu $5,$5,$7;fwd:
+.text;.set noat;remu $5,$5,$7;fwd:
+.text;.set nomacro;remu $5,$5,$7;fwd:
+.text;.set noreorder;.set noat;remu $5,$5,$7;fwd:
+.text;remu $5,$6,$5;fwd:
+.text;.set noreorder;remu $5,$6,$5;fwd:
+.text;.set noat;remu $5,$6,$5;fwd:
+.text;.set nomacro;remu $5,$6,$5;fwd:
+.text;.set noreorder;.set noat;remu $5,$6,$5;fwd:
+.text;remu $5,$6,$6;fwd:
+.text;.set noreorder;remu $5,$6,$6;fwd:
+.text;.set noat;remu $5,$6,$6;fwd:
+.text;.set nomacro;remu $5,$6,$6;fwd:
+.text;.set noreorder;.set noat;remu $5,$6,$6;fwd:
+.text;remu $5,$5,$5;fwd:
+.text;.set noreorder;remu $5,$5,$5;fwd:
+.text;.set noat;remu $5,$5,$5;fwd:
+.text;.set nomacro;remu $5,$5,$5;fwd:
+.text;.set noreorder;.set noat;remu $5,$5,$5;fwd:
+.text;remu $0,$6,$7;fwd:
+.text;.set noreorder;remu $0,$6,$7;fwd:
+.text;.set noat;remu $0,$6,$7;fwd:
+.text;.set nomacro;remu $0,$6,$7;fwd:
+.text;.set noreorder;.set noat;remu $0,$6,$7;fwd:
+.text;remu $5,$0,$7;fwd:
+.text;.set noreorder;remu $5,$0,$7;fwd:
+.text;.set noat;remu $5,$0,$7;fwd:
+.text;.set nomacro;remu $5,$0,$7;fwd:
+.text;.set noreorder;.set noat;remu $5,$0,$7;fwd:
+.text;remu $5,$6,$0;fwd:
+.text;.set noreorder;remu $5,$6,$0;fwd:
+.text;.set noat;remu $5,$6,$0;fwd:
+.text;.set nomacro;remu $5,$6,$0;fwd:
+.text;.set noreorder;.set noat;remu $5,$6,$0;fwd:
+.text;remu $1,$6,$7;fwd:
+.text;.set noreorder;remu $1,$6,$7;fwd:
+.text;.set noat;remu $1,$6,$7;fwd:
+.text;.set nomacro;remu $1,$6,$7;fwd:
+.text;.set noreorder;.set noat;remu $1,$6,$7;fwd:
+.text;remu $5,$1,$7;fwd:
+.text;.set noreorder;remu $5,$1,$7;fwd:
+.text;.set noat;remu $5,$1,$7;fwd:
+.text;.set nomacro;remu $5,$1,$7;fwd:
+.text;.set noreorder;.set noat;remu $5,$1,$7;fwd:
+.text;remu $5,$6,$1;fwd:
+.text;.set noreorder;remu $5,$6,$1;fwd:
+.text;.set noat;remu $5,$6,$1;fwd:
+.text;.set nomacro;remu $5,$6,$1;fwd:
+.text;.set noreorder;.set noat;remu $5,$6,$1;fwd:
+.text;.set noat;remu $5,$6;fwd:
+.text;.set nomacro;remu $5,$6;fwd:
+.text;.set noreorder;.set noat;remu $5,$6;fwd:
+.text;remu $5,$5;fwd:
+.text;.set noreorder;remu $5,$5;fwd:
+.text;.set noat;remu $5,$5;fwd:
+.text;.set nomacro;remu $5,$5;fwd:
+.text;.set noreorder;.set noat;remu $5,$5;fwd:
+.text;remu $0,$6;fwd:
+.text;.set noreorder;remu $0,$6;fwd:
+.text;.set noat;remu $0,$6;fwd:
+.text;.set nomacro;remu $0,$6;fwd:
+.text;.set noreorder;.set noat;remu $0,$6;fwd:
+.text;remu $5,$0;fwd:
+.text;.set noreorder;remu $5,$0;fwd:
+.text;.set noat;remu $5,$0;fwd:
+.text;.set nomacro;remu $5,$0;fwd:
+.text;.set noreorder;.set noat;remu $5,$0;fwd:
+.text;remu $1,$6;fwd:
+.text;.set noreorder;remu $1,$6;fwd:
+.text;.set noat;remu $1,$6;fwd:
+.text;.set nomacro;remu $1,$6;fwd:
+.text;.set noreorder;.set noat;remu $1,$6;fwd:
+.text;remu $5,$1;fwd:
+.text;.set noreorder;remu $5,$1;fwd:
+.text;.set noat;remu $5,$1;fwd:
+.text;.set nomacro;remu $5,$1;fwd:
+.text;.set noreorder;.set noat;remu $5,$1;fwd:
+.text;.set noat;remu $5,$6,3;fwd:
+.text;.set nomacro;remu $5,$6,3;fwd:
+.text;.set noreorder;.set noat;remu $5,$6,3;fwd:
+.text;remu $5,$5,3;fwd:
+.text;.set noreorder;remu $5,$5,3;fwd:
+.text;.set noat;remu $5,$5,3;fwd:
+.text;.set nomacro;remu $5,$5,3;fwd:
+.text;.set noreorder;.set noat;remu $5,$5,3;fwd:
+.text;remu $0,$6,3;fwd:
+.text;.set noreorder;remu $0,$6,3;fwd:
+.text;.set noat;remu $0,$6,3;fwd:
+.text;.set nomacro;remu $0,$6,3;fwd:
+.text;.set noreorder;.set noat;remu $0,$6,3;fwd:
+.text;remu $5,$0,3;fwd:
+.text;.set noreorder;remu $5,$0,3;fwd:
+.text;.set noat;remu $5,$0,3;fwd:
+.text;.set nomacro;remu $5,$0,3;fwd:
+.text;.set noreorder;.set noat;remu $5,$0,3;fwd:
+.text;remu $1,$6,3;fwd:
+.text;.set noreorder;remu $1,$6,3;fwd:
+.text;.set noat;remu $1,$6,3;fwd:
+.text;.set nomacro;remu $1,$6,3;fwd:
+.text;.set noreorder;.set noat;remu $1,$6,3;fwd:
+.text;remu $5,$1,3;fwd:
+.text;.set noreorder;remu $5,$1,3;fwd:
+.text;.set noat;remu $5,$1,3;fwd:
+.text;.set nomacro;remu $5,$1,3;fwd:
+.text;.set noreorder;.set noat;remu $5,$1,3;fwd:
+.text;.set noat;remu $5,3;fwd:
+.text;.set nomacro;remu $5,3;fwd:
+.text;.set noreorder;.set noat;remu $5,3;fwd:
+.text;remu $0,3;fwd:
+.text;.set noreorder;remu $0,3;fwd:
+.text;.set noat;remu $0,3;fwd:
+.text;.set nomacro;remu $0,3;fwd:
+.text;.set noreorder;.set noat;remu $0,3;fwd:
+.text;remu $1,3;fwd:
+.text;.set noreorder;remu $1,3;fwd:
+.text;.set noat;remu $1,3;fwd:
+.text;.set nomacro;remu $1,3;fwd:
+.text;.set noreorder;.set noat;remu $1,3;fwd:

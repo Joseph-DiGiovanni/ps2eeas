@@ -1,0 +1,440 @@
+# Branches back to places among the nops that a compare or a ctc1 before
+# them asks for.
+.set noreorder;l:;1:;c.nge.s $f1,$f2;m:;bc1t .+4;nop
+.set noreorder;.set nomacro;l:;1:;c.eq.s $f1,$f2;x:;m:;bc1t m;nop
+.set noreorder;.set nomacro;l:;1:;c.eq.s $f1,$f2;.data;.text;m:;bc1tl m+8;nop
+.set mips1;l:;1:;c.eq.s $f1,$f2;.data;.text;m:;bc1tl m+4;nop
+.set noreorder;l:;1:;c.f.s $f1,$f2;m:;bc1t m+4
+.set noreorder;.set nomacro;l:;1:;c.eq.s $f1,$f2;x:;m:;bc1tl .+4
+l:;1:;c.sf.s $f1,$f2;m:;bc1t .+8;nop
+.set noreorder;l:;1:;c.eq.s $f1,$f2;.word 1;m:;bc1tl m+4
+.set noreorder;.set nomacro;l:;1:;c.eq.s $f1,$f2;.set reorder;m:;bc1f .;nop
+.set noreorder;.set mips1;l:;1:;c.ule.s $f1,$f2;m:;bc1t .+8;nop
+.set nomacro;l:;1:;add.s $f1,$f2,$f3;c.eq.s $f1,$f2;m:;bc1tl .+8;nop
+.set noreorder;b 8;l:;1:;c.f.s $f1,$f2;m:;bc1t m+8;nop
+.set nomacro;l:;1:;c.eq.s $f1,$f2;ctc1 $2,$31;m:;bc1f .+4;nop
+.set noreorder;.set mips1;l:;1:;c.lt.s $f1,$f2;m:;bc1f .
+l:;1:;ctc1 $2,$31;m1:nop;m:;bc1fl m+4;nop
+l:;1:;c.ult.s $f1,$f2;m:;bc1t m
+.set noreorder;.set nomacro;l:;1:;c.eq.s $f1,$f2;.align 3;m:;bc1t .+4;nop
+.set noreorder;.set nomacro;l:;1:;c.ult.s $f1,$f2;m:;bc1f .;nop
+.set noreorder;.set noat;l:;1:;c.ngl.s $f1,$f2;m:;bc1fl m;nop
+.set nomacro;l:;1:;c.eq.s $f1,$f2;.byte 1;m:;bc1f m;nop
+.set noreorder;.set mips1;l:;1:;c.eq.s $f1,$f2;.data;.text;m:;bc1tl m+4;nop
+l:;1:;c.seq.s $f1,$f2;m:;bc1tl m+8
+.set noreorder;b 8;l:;1:;c.eq.s $f1,$f2;m:;bc1f .+8
+.set mips1;l:;1:;add.s $f1,$f2,$f3;c.eq.s $f1,$f2;m:;bc1t .;nop
+.set noreorder;l:;1:;c.eq.s $f1,$f2;.set reorder;m:;bc1f .;nop
+.set noreorder;.set noat;l:;1:;c.le.s $f1,$f2;m:;bc1f .+8;nop
+.set noreorder;.set nomacro;l:;1:;c.nge.s $f1,$f2;m:;bc1t m+4;nop
+.set noreorder;.set noat;l:;1:;c.le.s $f1,$f2;m:;bc1fl m+8
+.set noreorder;l:;1:;c.lt.s $f1,$f2;m:;bc1fl m;nop
+.set noreorder;b 8;l:;1:;c.eq.s $f1,$f2;.data;.text;m:;bc1f m+4;nop
+.set noreorder;b 8;l:;1:;c.lt.s $f1,$f2;m:;bc1t m+4;nop
+.set nomacro;l:;1:;ctc1 $2,$30;m:;bc1t m+4
+.set noreorder;.set nomacro;l:;1:;c.sf.s $f1,$f2;m:;bc1t m+8
+.set mips1;l:;1:;c.eq.s $f1,$f2;.byte 1;m:;bc1fl .;nop
+.set noreorder;.set noat;l:;1:;c.f.s $f1,$f2;m:;bc1tl m+4
+.set noreorder;.set nomacro;l:;1:;c.ueq.s $f1,$f2;m:;bc1tl .+4
+.set noreorder;.set noat;l:;1:;c.ngl.s $f1,$f2;m:;bc1fl .+4
+.set noreorder;b 8;l:;1:;c.eq.s $f1,$f2;.byte 1;m:;bc1tl .+8;nop
+.set noreorder;.set noat;l:;1:;c.f.s $f1,$f2;m:;bc1fl .;nop
+.set noreorder;l:;1:;c.ngl.s $f1,$f2;m:;bc1fl .+8
+.set noreorder;.set noat;l:;1:;c.ngt.s $f1,$f2;m:;bc1tl m+8;nop
+.set nomacro;l:;1:;c.eq.s $f1,$f2;ctc1 $2,$31;m:;bc1t m
+.set noreorder;.set noat;l:;1:;c.eq.s $f1,$f2;x:;m:;bc1tl m+4;nop
+.set noreorder;l:;1:;c.eq.s $f1,$f2;.word 1;m:;bc1f .
+.set nomacro;l:;1:;ctc1 $2,$31;m1:nop;m:;bc1t .
+.set noreorder;.set noat;l:;1:;c.sf.s $f1,$f2;m:;bc1tl .+8;nop
+.set noreorder;.set noat;l:;1:;c.ngt.s $f1,$f2;m:;bc1tl .;nop
+.set noreorder;l:;1:;c.nge.s $f1,$f2;m:;bc1t m+8;nop
+.set noreorder;.set mips1;l:;1:;c.eq.s $f1,$f2;.set noreorder;m:;bc1tl m+8
+.set noreorder;l:;1:;c.le.s $f1,$f2;m:;bc1fl m
+.set noreorder;.set mips1;l:;1:;c.un.s $f1,$f2;m:;bc1tl m
+.set noreorder;b 8;l:;1:;c.ngl.s $f1,$f2;m:;bc1tl .+4;nop
+l:;1:;c.eq.s $f1,$f2;.data;.text;m:;bc1f .;nop
+.set noreorder;.set noat;l:;1:;c.nge.s $f1,$f2;m:;bc1fl .;nop
+l:;1:;c.eq.s $f1,$f2;ctc1 $2,$31;m:;bc1tl m;nop
+l:;1:;c.nge.s $f1,$f2;m:;bc1fl m+4
+.set noreorder;b 8;l:;1:;ctc1 $2,$30;m:;bc1fl .+8;nop
+.set noreorder;b 8;l:;1:;mtc1 $2,$f1;add.s $f1,$f1,$f2;m:;bc1f .;nop
+.set nomacro;l:;1:;c.eq.s $f1,$f2;.align 3;m:;bc1t .;nop
+.set mips1;l:;1:;c.ueq.s $f1,$f2;m:;bc1t m;nop
+.set noreorder;.set nomacro;l:;1:;mtc1 $2,$f1;add.s $f1,$f1,$f2;m:;bc1f m;nop
+.set noreorder;l:;1:;ctc1 $2,$31;.set reorder;m:;bc1fl .+4;nop
+.set noreorder;b 8;l:;1:;ctc1 $2,$30;m:;bc1t m+4
+.set mips1;l:;1:;c.lt.s $f1,$f2;m:;bc1t .+4
+l:;1:;c.un.s $f1,$f2;m:;bc1fl .+8
+.set mips1;l:;1:;add.s $f1,$f2,$f3;c.eq.s $f1,$f2;m:;bc1fl .+8;nop
+l:;1:;c.nge.s $f1,$f2;m:;bc1t m+4
+l:;1:;c.seq.s $f1,$f2;m:;bc1tl .+8
+.set noreorder;b 8;l:;1:;add.s $f1,$f2,$f3;c.eq.s $f1,$f2;m:;bc1t m+4;nop
+.set nomacro;l:;1:;c.ult.s $f1,$f2;m:;bc1fl m
+.set noreorder;.set noat;l:;1:;c.eq.s $f1,$f2;ctc1 $2,$31;m:;bc1f .+4
+l:;1:;c.ult.s $f1,$f2;m:;bc1tl m
+.set noreorder;.set nomacro;l:;1:;c.eq.s $f1,$f2;.byte 1;m:;bc1fl m+4
+.set noreorder;l:;1:;c.f.s $f1,$f2;m:;bc1tl m+8;nop
+l:;1:;c.ngle.s $f1,$f2;m:;bc1t .+4;nop
+.set noreorder;.set noat;l:;1:;c.ueq.s $f1,$f2;m:;bc1tl .+8
+.set nomacro;l:;1:;c.ngle.s $f1,$f2;m:;bc1t .+4;nop
+.set noreorder;l:;1:;c.eq.s $f1,$f2;m:;bc1t .+4
+.set mips1;l:;1:;ctc1 $2,$31;.byte 1;m:;bc1tl m+4
+.set noreorder;l:;1:;c.f.s $f1,$f2;m:;bc1fl m;nop
+.set noreorder;l:;1:;c.eq.s $f1,$f2;ctc1 $2,$31;m:;bc1f .+8;nop
+l:;1:;c.lt.s $f1,$f2;m:;bc1f m
+.set noreorder;.set nomacro;l:;1:;c.ngl.s $f1,$f2;m:;bc1fl .+8;nop
+.set noreorder;b 8;l:;1:;c.eq.s $f1,$f2;x:;m:;bc1tl .;nop
+.set noreorder;l:;1:;c.le.s $f1,$f2;m:;bc1tl .+8
+.set noreorder;b 8;l:;1:;c.eq.s $f1,$f2;nop;m:;bc1fl .
+l:;1:;c.olt.s $f1,$f2;m:;bc1fl m
+.set noreorder;l:;1:;c.f.s $f1,$f2;m:;bc1f .+8;nop
+.set noreorder;l:;1:;ctc1 $2,$30;m:;bc1tl m+4
+.set mips1;l:;1:;c.seq.s $f1,$f2;m:;bc1fl .+8;nop
+.set noreorder;l:;1:;c.ule.s $f1,$f2;m:;bc1f .+8;nop
+.set nomacro;l:;1:;c.ule.s $f1,$f2;m:;bc1t .+8
+.set noreorder;l:;1:;c.eq.s $f1,$f2;.set noreorder;m:;bc1f .+4
+.set noreorder;.set noat;l:;1:;c.eq.s $f1,$f2;ctc1 $2,$31;m:;bc1fl m+8;nop
+.set noreorder;.set noat;l:;1:;ctc1 $2,$31;.byte 1;m:;bc1tl .
+.set noreorder;b 8;l:;1:;c.nge.s $f1,$f2;m:;bc1fl m+8
+.set mips1;l:;1:;add.s $f1,$f2,$f3;c.eq.s $f1,$f2;m:;bc1tl .
+.set noreorder;b 8;l:;1:;c.lt.s $f1,$f2;m:;bc1t .+4
+.set noreorder;.set mips1;l:;1:;ctc1 $2,$31;.set reorder;m:;bc1f .+4;nop
+.set mips1;l:;1:;c.sf.s $f1,$f2;m:;bc1fl m
+.set nomacro;l:;1:;c.ngl.s $f1,$f2;m:;bc1t m+8
+l:;1:;ctc1 $2,$31;m1:nop;m:;bc1t m+8
+.set noreorder;.set noat;l:;1:;c.ueq.s $f1,$f2;m:;bc1t m
+.set nomacro;l:;1:;ctc1 $2,$31;.set reorder;m:;bc1tl .+8;nop
+.set noreorder;.set nomacro;l:;1:;c.le.s $f1,$f2;m:;bc1tl m
+.set noreorder;b 8;l:;1:;c.un.s $f1,$f2;m:;bc1fl m+8
+.set noreorder;b 8;l:;1:;ctc1 $2,$31;.byte 1;m:;bc1fl m+4;nop
+.set noreorder;.set nomacro;l:;1:;ctc1 $2,$30;m:;bc1tl .+4;nop
+.set noreorder;.set mips1;l:;1:;c.eq.s $f1,$f2;.align 3;m:;bc1tl .;nop
+.set nomacro;l:;1:;c.eq.s $f1,$f2;.data;.text;m:;bc1f .+8
+.set noreorder;b 8;l:;1:;ctc1 $2,$31;.set reorder;m:;bc1tl .
+.set noreorder;.set noat;l:;1:;c.ngle.s $f1,$f2;m:;bc1tl m+8;nop
+.set nomacro;l:;1:;c.ngle.s $f1,$f2;m:;bc1t m;nop
+l:;1:;mtc1 $2,$f1;add.s $f1,$f1,$f2;m:;bc1tl .+8
+.set nomacro;l:;1:;c.eq.s $f1,$f2;ctc1 $2,$31;m:;bc1fl m+4
+.set noreorder;b 8;l:;1:;c.ult.s $f1,$f2;m:;bc1t .
+l:;1:;c.lt.s $f1,$f2;m:;bc1tl .+8
+.set noreorder;.set mips1;l:;1:;c.ule.s $f1,$f2;m:;bc1f .+4;nop
+.set noreorder;b 8;l:;1:;c.ole.s $f1,$f2;m:;bc1tl .;nop
+.set noreorder;.set nomacro;l:;1:;ctc1 $2,$31;.byte 1;m:;bc1tl m+4
+.set mips1;l:;1:;c.ule.s $f1,$f2;m:;bc1tl m+8
+.set noreorder;.set mips1;l:;1:;c.ole.s $f1,$f2;m:;bc1f m;nop
+.set noreorder;.set noat;l:;1:;mtc1 $2,$f1;add.s $f1,$f1,$f2;m:;bc1t .+4;nop
+l:;1:;c.ole.s $f1,$f2;m:;bc1tl m
+.set noreorder;.set mips1;l:;1:;c.olt.s $f1,$f2;m:;bc1tl .+4;nop
+.set noreorder;.set mips1;l:;1:;ctc1 $2,$31;.set reorder;m:;bc1t .+4
+.set noreorder;.set mips1;l:;1:;c.f.s $f1,$f2;m:;bc1t .
+.set mips1;l:;1:;c.eq.s $f1,$f2;.align 3;m:;bc1t .+8
+.set noreorder;.set mips1;l:;1:;c.un.s $f1,$f2;m:;bc1t m+8
+.set mips1;l:;1:;ctc1 $2,$31;m1:nop;m:;bc1f .
+.set noreorder;.set mips1;l:;1:;c.un.s $f1,$f2;m:;bc1tl m+4;nop
+.set noreorder;.set noat;l:;1:;c.eq.s $f1,$f2;.align 3;m:;bc1f .;nop
+.set noreorder;.set noat;l:;1:;c.ule.s $f1,$f2;m:;bc1t .+8;nop
+.set nomacro;l:;1:;ctc1 $2,$31;m1:nop;m:;bc1f m;nop
+.set noreorder;b 8;l:;1:;c.ngl.s $f1,$f2;m:;bc1f m+4
+.set mips1;l:;1:;c.ngl.s $f1,$f2;m:;bc1fl .+4;nop
+.set noreorder;.set noat;l:;1:;add.s $f1,$f2,$f3;c.eq.s $f1,$f2;m:;bc1tl m+4;nop
+.set mips1;l:;1:;c.sf.s $f1,$f2;m:;bc1tl m
+.set noreorder;.set mips1;l:;1:;c.un.s $f1,$f2;m:;bc1tl m+8
+.set nomacro;l:;1:;mtc1 $2,$f1;add.s $f1,$f1,$f2;m:;bc1fl m+4;nop
+.set noreorder;b 8;l:;1:;c.eq.s $f1,$f2;.set reorder;m:;bc1tl m;nop
+.set noreorder;b 8;l:;1:;c.ole.s $f1,$f2;m:;bc1f m
+.set noreorder;l:;1:;c.nge.s $f1,$f2;m:;bc1fl .
+.set nomacro;l:;1:;ctc1 $2,$31;.set reorder;m:;bc1t m
+.set noreorder;.set mips1;l:;1:;c.eq.s $f1,$f2;nop;m:;bc1tl .;nop
+.set noreorder;.set noat;l:;1:;c.ngt.s $f1,$f2;m:;bc1f m+4
+.set noreorder;l:;1:;ctc1 $2,$31;.set reorder;m:;bc1fl m+8;nop
+l:;1:;c.f.s $f1,$f2;m:;bc1f m
+.set noreorder;.set mips1;l:;1:;c.eq.s $f1,$f2;.byte 1;m:;bc1f m
+l:;1:;c.eq.s $f1,$f2;ctc1 $2,$31;m:;bc1t .
+.set mips1;l:;1:;c.eq.s $f1,$f2;.word 1;m:;bc1f m+4
+.set noreorder;b 8;l:;1:;c.ule.s $f1,$f2;m:;bc1fl m;nop
+.set noreorder;.set nomacro;l:;1:;c.eq.s $f1,$f2;.word 1;m:;bc1t .+8;nop
+.set mips1;l:;1:;c.le.s $f1,$f2;m:;bc1t m+8
+.set noreorder;.set mips1;l:;1:;c.ueq.s $f1,$f2;m:;bc1tl .+8;nop
+.set noreorder;.set mips1;l:;1:;c.sf.s $f1,$f2;m:;bc1tl m+8;nop
+.set noreorder;b 8;l:;1:;ctc1 $2,$31;.byte 1;m:;bc1tl .+4
+.set nomacro;l:;1:;c.nge.s $f1,$f2;m:;bc1f .+4
+.set noreorder;l:;1:;c.eq.s $f1,$f2;x:;m:;bc1fl .+4
+.set noreorder;.set mips1;l:;1:;ctc1 $2,$31;.set reorder;m:;bc1fl .
+.set mips1;l:;1:;c.f.s $f1,$f2;m:;bc1fl m;nop
+.set noreorder;.set nomacro;l:;1:;c.ole.s $f1,$f2;m:;bc1f .
+.set noreorder;b 8;l:;1:;c.f.s $f1,$f2;m:;bc1f m+8;nop
+.set nomacro;l:;1:;c.eq.s $f1,$f2;.data;.text;m:;bc1t m;nop
+.set noreorder;b 8;l:;1:;ctc1 $2,$31;.byte 1;m:;bc1t .
+.set noreorder;b 8;l:;1:;ctc1 $2,$31;.byte 1;m:;bc1f .+8
+.set mips1;l:;1:;c.eq.s $f1,$f2;ctc1 $2,$31;m:;bc1fl m+4;nop
+.set noreorder;l:;1:;c.eq.s $f1,$f2;m:;bc1tl m;nop
+.set noreorder;.set mips1;l:;1:;ctc1 $2,$31;m1:nop;m:;bc1fl m+8
+l:;1:;ctc1 $2,$31;.byte 1;m:;bc1fl .+4;nop
+.set noreorder;.set mips1;l:;1:;c.eq.s $f1,$f2;x:;m:;bc1fl m+8;nop
+.set mips1;l:;1:;c.ule.s $f1,$f2;m:;bc1t .
+.set noreorder;.set mips1;l:;1:;c.eq.s $f1,$f2;.byte 1;m:;bc1tl .+4;nop
+.set noreorder;l:;1:;c.olt.s $f1,$f2;m:;bc1t .+8;nop
+.set noreorder;.set nomacro;l:;1:;c.eq.s $f1,$f2;.align 3;m:;bc1t m
+.set noreorder;.set mips1;l:;1:;c.ult.s $f1,$f2;m:;bc1f .+8
+.set noreorder;l:;1:;c.eq.s $f1,$f2;m:;bc1fl .+4;nop
+.set mips1;l:;1:;c.eq.s $f1,$f2;.data;.text;m:;bc1fl m
+.set nomacro;l:;1:;ctc1 $2,$31;m1:nop;m:;bc1tl m+8;nop
+.set noreorder;b 8;l:;1:;ctc1 $2,$31;.byte 1;m:;bc1f m+4;nop
+.set noreorder;.set noat;l:;1:;c.eq.s $f1,$f2;.set noreorder;m:;bc1f m+8
+.set noreorder;.set mips1;l:;1:;c.nge.s $f1,$f2;m:;bc1t .
+.set noreorder;.set mips1;l:;1:;c.seq.s $f1,$f2;m:;bc1fl m;nop
+.set nomacro;l:;1:;c.ult.s $f1,$f2;m:;bc1t m+4;nop
+.set noreorder;b 8;l:;1:;c.nge.s $f1,$f2;m:;bc1t .
+l:;1:;c.seq.s $f1,$f2;m:;bc1fl m
+l:;1:;c.ule.s $f1,$f2;m:;bc1tl .+8;nop
+.set mips1;l:;1:;c.ngle.s $f1,$f2;m:;bc1t .+4
+l:;1:;ctc1 $2,$30;m:;bc1t m+4;nop
+l:;1:;c.seq.s $f1,$f2;m:;bc1t m+4;nop
+.set nomacro;l:;1:;c.sf.s $f1,$f2;m:;bc1tl .
+.set nomacro;l:;1:;c.eq.s $f1,$f2;x:;m:;bc1t .
+.set noreorder;l:;1:;c.ngl.s $f1,$f2;m:;bc1fl .
+.set noreorder;.set nomacro;l:;1:;c.ueq.s $f1,$f2;m:;bc1t m+4;nop
+l:;1:;add.s $f1,$f2,$f3;c.eq.s $f1,$f2;m:;bc1tl .+8;nop
+.set noreorder;l:;1:;ctc1 $2,$31;m1:nop;m:;bc1t m+8;nop
+.set noreorder;.set nomacro;l:;1:;c.seq.s $f1,$f2;m:;bc1fl m
+l:;1:;c.ole.s $f1,$f2;m:;bc1f m
+.set noreorder;.set mips1;l:;1:;c.eq.s $f1,$f2;.data;.text;m:;bc1t .
+.set noreorder;l:;1:;c.ult.s $f1,$f2;m:;bc1fl m+8
+.set noreorder;.set nomacro;l:;1:;add.s $f1,$f2,$f3;c.eq.s $f1,$f2;m:;bc1fl m;nop
+.set noreorder;b 8;l:;1:;c.le.s $f1,$f2;m:;bc1f m+4;nop
+.set noreorder;l:;1:;c.ngl.s $f1,$f2;m:;bc1f m+4;nop
+.set noreorder;.set nomacro;l:;1:;c.ule.s $f1,$f2;m:;bc1f m+4;nop
+.set noreorder;l:;1:;c.ngle.s $f1,$f2;m:;bc1tl .+8;nop
+.set noreorder;l:;1:;c.f.s $f1,$f2;m:;bc1f m+4;nop
+l:;1:;c.eq.s $f1,$f2;x:;m:;bc1tl m
+.set noreorder;.set nomacro;l:;1:;c.eq.s $f1,$f2;.byte 1;m:;bc1t .+4;nop
+.set noreorder;.set noat;l:;1:;c.un.s $f1,$f2;m:;bc1t .+8;nop
+.set nomacro;l:;1:;c.le.s $f1,$f2;m:;bc1fl m+4
+.set nomacro;l:;1:;c.eq.s $f1,$f2;.word 1;m:;bc1fl .
+.set noreorder;.set noat;l:;1:;c.un.s $f1,$f2;m:;bc1tl m;nop
+.set noreorder;b 8;l:;1:;c.eq.s $f1,$f2;.set reorder;m:;bc1t m+4;nop
+.set noreorder;b 8;l:;1:;c.seq.s $f1,$f2;m:;bc1f .+8
+.set mips1;l:;1:;c.eq.s $f1,$f2;x:;m:;bc1t .+8
+.set noreorder;.set nomacro;l:;1:;ctc1 $2,$31;m1:nop;m:;bc1fl .;nop
+.set mips1;l:;1:;c.lt.s $f1,$f2;m:;bc1fl .+4
+.set noreorder;.set noat;l:;1:;c.eq.s $f1,$f2;.set reorder;m:;bc1f .+4
+.set noreorder;b 8;l:;1:;c.sf.s $f1,$f2;m:;bc1f m+8;nop
+.set noreorder;.set mips1;l:;1:;c.eq.s $f1,$f2;.align 3;m:;bc1f .;nop
+.set mips1;l:;1:;c.f.s $f1,$f2;m:;bc1fl m+8
+l:;1:;ctc1 $2,$31;.byte 1;m:;bc1f m+4
+.set noreorder;.set mips1;l:;1:;c.ole.s $f1,$f2;m:;bc1t .+4
+.set nomacro;l:;1:;c.eq.s $f1,$f2;.byte 1;m:;bc1t m;nop
+.set noreorder;.set nomacro;l:;1:;c.eq.s $f1,$f2;.word 1;m:;bc1t m+4
+.set noreorder;.set nomacro;l:;1:;c.ngle.s $f1,$f2;m:;bc1tl m+8;nop
+.set noreorder;.set nomacro;l:;1:;c.olt.s $f1,$f2;m:;bc1fl .+4
+.set noreorder;.set noat;l:;1:;c.eq.s $f1,$f2;x:;m:;bc1t m
+.set noreorder;l:;1:;c.ult.s $f1,$f2;m:;bc1f m+4
+.set noreorder;.set noat;l:;1:;ctc1 $2,$31;m1:nop;m:;bc1t .+4;nop
+.set nomacro;l:;1:;c.eq.s $f1,$f2;.byte 1;m:;bc1f m+8;nop
+l:;1:;c.eq.s $f1,$f2;nop;m:;bc1f .
+.set noreorder;.set nomacro;l:;1:;mtc1 $2,$f1;add.s $f1,$f1,$f2;m:;bc1t m;nop
+.set mips1;l:;1:;c.nge.s $f1,$f2;m:;bc1fl .+8;nop
+.set nomacro;l:;1:;c.ole.s $f1,$f2;m:;bc1tl m+8
+.set nomacro;l:;1:;c.ole.s $f1,$f2;m:;bc1tl m
+.set noreorder;.set nomacro;l:;1:;c.lt.s $f1,$f2;m:;bc1fl .
+.set noreorder;.set mips1;l:;1:;c.ule.s $f1,$f2;m:;bc1f .+8;nop
+.set mips1;l:;1:;ctc1 $2,$31;m1:nop;m:;bc1t m+8;nop
+.set noreorder;.set noat;l:;1:;ctc1 $2,$30;m:;bc1fl .+4
+.set noreorder;.set mips1;l:;1:;c.eq.s $f1,$f2;.align 3;m:;bc1t .+8;nop
+.set mips1;l:;1:;c.eq.s $f1,$f2;ctc1 $2,$31;m:;bc1f .;nop
+.set nomacro;l:;1:;c.sf.s $f1,$f2;m:;bc1f .+8;nop
+.set mips1;l:;1:;c.eq.s $f1,$f2;.set noreorder;m:;bc1t .;nop
+.set noreorder;.set nomacro;l:;1:;ctc1 $2,$31;m1:nop;m:;bc1f .+8
+.set mips1;l:;1:;c.f.s $f1,$f2;m:;bc1tl .;nop
+.set noreorder;.set nomacro;l:;1:;c.eq.s $f1,$f2;.byte 1;m:;bc1f .+8
+l:;1:;c.f.s $f1,$f2;m:;bc1f m+8
+l:;1:;c.ngl.s $f1,$f2;m:;bc1t .+8;nop
+.set noreorder;.set noat;l:;1:;c.eq.s $f1,$f2;.data;.text;m:;bc1tl .+4;nop
+.set nomacro;l:;1:;c.eq.s $f1,$f2;.set reorder;m:;bc1f m;nop
+.set noreorder;b 8;l:;1:;c.ngt.s $f1,$f2;m:;bc1f .+4;nop
+.set mips1;l:;1:;c.eq.s $f1,$f2;.align 3;m:;bc1fl m+4
+.set noreorder;.set mips1;l:;1:;c.un.s $f1,$f2;m:;bc1fl .+8;nop
+l:;1:;c.lt.s $f1,$f2;m:;bc1f .
+.set nomacro;l:;1:;ctc1 $2,$31;.set reorder;m:;bc1t m+8
+.set mips1;l:;1:;c.le.s $f1,$f2;m:;bc1t .
+.set noreorder;.set noat;l:;1:;c.ult.s $f1,$f2;m:;bc1t .+8
+l:;1:;c.sf.s $f1,$f2;m:;bc1f .;nop
+.set noreorder;.set mips1;l:;1:;ctc1 $2,$30;m:;bc1tl m;nop
+.set noreorder;l:;1:;c.lt.s $f1,$f2;m:;bc1f .
+l:;1:;c.lt.s $f1,$f2;m:;bc1f .+4
+.set noreorder;l:;1:;c.lt.s $f1,$f2;m:;bc1f .+4
+l:;1:;c.lt.s $f1,$f2;m:;bc1f .+8
+.set noreorder;l:;1:;c.lt.s $f1,$f2;m:;bc1f .+8
+l:;1:;c.lt.s $f1,$f2;m:;bc1f .+12
+.set noreorder;l:;1:;c.lt.s $f1,$f2;m:;bc1f .+12
+l:;1:;c.lt.s $f1,$f2;m:;bc1f .-4
+.set noreorder;l:;1:;c.lt.s $f1,$f2;m:;bc1f .-4
+l:;1:;c.lt.s $f1,$f2;m:;bc1fl .
+.set noreorder;l:;1:;c.lt.s $f1,$f2;m:;bc1fl .
+l:;1:;c.lt.s $f1,$f2;m:;bc1fl .+4
+.set noreorder;l:;1:;c.lt.s $f1,$f2;m:;bc1fl .+4
+l:;1:;c.lt.s $f1,$f2;m:;bc1fl .+8
+.set noreorder;l:;1:;c.lt.s $f1,$f2;m:;bc1fl .+8
+l:;1:;c.lt.s $f1,$f2;m:;bc1fl .+12
+.set noreorder;l:;1:;c.lt.s $f1,$f2;m:;bc1fl .+12
+l:;1:;c.lt.s $f1,$f2;m:;bc1fl .-4
+.set noreorder;l:;1:;c.lt.s $f1,$f2;m:;bc1fl .-4
+.set noreorder;ctc1 $2,$31;b a;bc1f .-16
+.set noreorder;ctc1 $2,$31;b a;bc1f .-12
+.set noreorder;ctc1 $2,$31;b a;bc1f .-20
+.set noreorder;ctc1 $2,$31;b a;bc1f .-8
+.set noreorder;ctc1 $2,$31;b a;bc1f .-24
+.set noreorder;ctc1 $2,$31;b a;bc1f .+4
+.set noreorder;ctc1 $2,$31;b a;bc1f .
+.set noreorder;ctc1 $2,$31;b a;bc1f .+8
+.set noreorder;b a;bc1f .-16
+.set noreorder;b a;bc1f .-12
+.set noreorder;b a;bc1f .-20
+.set noreorder;c.lt.s $f1,$f2;b a;bc1f .-16
+.set noreorder;c.lt.s $f1,$f2;b a;bc1f .-20
+.set noreorder;b a;beq $2,$3,.-16
+.set noreorder;b a;beq $2,$3,.-12
+.set noreorder;ctc1 $2,$31;b a;beq $2,$3,.-16
+.set noreorder;ctc1 $2,$31;nop;b a;bc1f .-16
+.set noreorder;ctc1 $2,$31;nop;b a;bc1f .-12
+.set noreorder;ctc1 $2,$31;nop;nop;b a;bc1f .-16
+.set noreorder;ctc1 $2,$31;b 0;bc1f .-16
+.set noreorder;ctc1 $2,$31;b .;bc1f .-16
+.set noreorder;ctc1 $2,$31;bal a;bc1f .-16
+.set noreorder;ctc1 $2,$31;j a;bc1f .-16
+.set noreorder;ctc1 $2,$31;nop;nop;j a;bc1f .-16
+.set noreorder;nop;ctc1 $2,$31;j a;bc1f .-16
+.set noreorder;.set nomacro;ctc1 $2,$31;j a;bc1f .-16
+a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;bc1f .-20
+a=z+5;.word 1,1,1,a+16;a=86;l:nop;bc1f .-20
+a=z+5;.word 1,1,1,a+16;a=86;l:nop;bc1f .+4
+a=z+5;.word 1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .-12
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .+4
+a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1f l
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-4
+a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f .-16
+a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-20
+a=z+5;.word a+16;a=86;l:nop;bc1f x
+a=z+5;.word 1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .+4
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-12
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;bc1f x
+a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f .+8
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1f .-16
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1f .+4
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .+4
+a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-20
+a=z+5;.word 1,a+16;a=86;l:nop;bc1f .+4
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-20
+a=z+5;.word 1,a+16;a=86;l:nop;bc1f .+8
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-4
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-12
+a=z+5;.word 1,1,a+16;a=86;l:nop;bc1tl .+8
+a=z+5;.word 1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .-20
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1f .-16
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-4
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl x
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-4
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-4
+a=z+5;.word 1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .+4
+a=z+5;.word 1,1,1,a+16;a=86;l:nop;bc1tl .-16
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f l
+a=z+5;.word 1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-20
+a=z+5;.word 1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl l
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-16
+a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f .-20
+a=z+5;.word 1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-12
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .-4
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f l
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl l
+a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1f .-20
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .+4
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-4
+a=z+5;.word a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .+4
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f l
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-12
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .+8
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .
+a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .-12
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .+4
+a=z+5;.word 1,1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .
+a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-4
+a=z+5;.word 1,1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .-12
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-16
+a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;bc1f .-12
+a=z+5;.word a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-20
+a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1tl .-16
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f x
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl l
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .
+a=z+5;.word a+16;a=86;l:ctc1 $2,$31;nop;bc1f l
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-20
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-4
+a=z+5;.word 1,1,1,a+16;a=86;l:nop;bc1f .-12
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl x
+a=z+5;.word 1,1,1,a+16;a=86;l:nop;bc1f .
+a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1f .-16
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-16
+a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-4
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-4
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl l
+a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1tl .-20
+a=z+5;.word 1,1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .+8
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .+4
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-20
+a=z+5;.word a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .+8
+a=z+5;.word 1,a+16;a=86;l:nop;bc1tl x
+a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl l
+a=z+5;.word 1,1,a+16;a=86;l:nop;bc1tl x
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .-20
+a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f .+4
+a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f .-12
+a=z+5;.word 1,a+16;a=86;l:nop;bc1f .-12
+a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .+4
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1f .-4
+a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1tl .+4
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .+8
+a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;bc1tl .
+a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .-4
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .+4
+a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-12
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-4
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-12
+a=z+5;.word a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .
+a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;bc1tl x
+a=z+5;.word 1,1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-20
+a=z+5;.word a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-4
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-20
+a=z+5;.word 1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-12
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl l
+a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1f x
+a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-12
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .+8
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .-20
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-16
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .+4
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-20
+a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-20
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .-12
+a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .
+a=z+5;.word 1,1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f l
+a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f l
+a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1f .
+a=z+5;.word 1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-4
+a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;bc1f .+8
+a=z+5;.word a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-4
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .+8
+a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f x
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1f x
+a=z+5;.word 1,1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .-20
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .
+a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl l
+a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .
+a=z+5;.word 1,1,1,a+16;a=86;l:nop;bc1tl .-4
+a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .+8
+a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl x
+a=z+5;.word a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-12
+a=z+5;.word 1,a+16;a=86;l:nop;bc1f .-4
+a=z+5;.word 1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .+4
+a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-12

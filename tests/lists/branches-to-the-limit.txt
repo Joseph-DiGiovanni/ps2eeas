@@ -1,0 +1,207 @@
+# Branches to a label that is on no word, as far as one reaches
+beq $2,$3,b;.space 131060;b:
+beq $2,$3,b;.space 131061;b:
+beq $2,$3,b;.space 131062;b:
+beq $2,$3,b;.space 131063;b:
+beq $2,$3,b;.space 131064;b:
+beq $2,$3,b;.space 131065;b:
+beq $2,$3,b;.space 131066;b:
+beq $2,$3,b;.space 131067;b:
+beq $2,$3,b;.space 131068;b:
+beq $2,$3,b;.space 131069;b:
+beq $2,$3,b;.space 131070;b:
+beq $2,$3,b;.space 131071;b:
+beq $2,$3,b;.space 131072;b:
+beq $2,$3,b;.space 131073;b:
+.set noreorder;bne $2,$3,b;.space 131060;b:
+.set noreorder;bne $2,$3,b;.space 131061;b:
+.set noreorder;bne $2,$3,b;.space 131062;b:
+.set noreorder;bne $2,$3,b;.space 131063;b:
+.set noreorder;bne $2,$3,b;.space 131064;b:
+.set noreorder;bne $2,$3,b;.space 131065;b:
+.set noreorder;bne $2,$3,b;.space 131066;b:
+.set noreorder;bne $2,$3,b;.space 131067;b:
+.set noreorder;bne $2,$3,b;.space 131068;b:
+.set noreorder;bne $2,$3,b;.space 131069;b:
+.set noreorder;bne $2,$3,b;.space 131070;b:
+.set noreorder;bne $2,$3,b;.space 131071;b:
+.set noreorder;bne $2,$3,b;.space 131072;b:
+.set noreorder;bne $2,$3,b;.space 131073;b:
+bc1tl b;.space 131060;b:
+bc1tl b;.space 131061;b:
+bc1tl b;.space 131062;b:
+bc1tl b;.space 131063;b:
+bc1tl b;.space 131064;b:
+bc1tl b;.space 131065;b:
+bc1tl b;.space 131066;b:
+bc1tl b;.space 131067;b:
+bc1tl b;.space 131068;b:
+bc1tl b;.space 131069;b:
+bc1tl b;.space 131070;b:
+bc1tl b;.space 131071;b:
+bc1tl b;.space 131072;b:
+bc1tl b;.space 131073;b:
+blt $2,5,b;.space 131060;b:
+blt $2,5,b;.space 131061;b:
+blt $2,5,b;.space 131062;b:
+blt $2,5,b;.space 131063;b:
+blt $2,5,b;.space 131064;b:
+blt $2,5,b;.space 131065;b:
+blt $2,5,b;.space 131066;b:
+blt $2,5,b;.space 131067;b:
+blt $2,5,b;.space 131068;b:
+blt $2,5,b;.space 131069;b:
+blt $2,5,b;.space 131070;b:
+blt $2,5,b;.space 131071;b:
+blt $2,5,b;.space 131072;b:
+blt $2,5,b;.space 131073;b:
+b b;.space 131060;b:
+b b;.space 131061;b:
+b b;.space 131062;b:
+b b;.space 131063;b:
+b b;.space 131064;b:
+b b;.space 131065;b:
+b b;.space 131066;b:
+b b;.space 131067;b:
+b b;.space 131068;b:
+b b;.space 131069;b:
+b b;.space 131070;b:
+b b;.space 131071;b:
+b b;.space 131072;b:
+b b;.space 131073;b:
+b:.space 131062;.set noreorder;beq $2,$3,b
+b:.space 131063;.set noreorder;beq $2,$3,b
+b:.space 131064;.set noreorder;beq $2,$3,b
+b:.space 131065;.set noreorder;beq $2,$3,b
+b:.space 131066;.set noreorder;beq $2,$3,b
+b:.space 131067;.set noreorder;beq $2,$3,b
+b:.space 131068;.set noreorder;beq $2,$3,b
+b:.space 131069;.set noreorder;beq $2,$3,b
+b:.space 131070;.set noreorder;beq $2,$3,b
+b:.space 131071;.set noreorder;beq $2,$3,b
+b:.space 131072;.set noreorder;beq $2,$3,b
+b:.space 131073;.set noreorder;beq $2,$3,b
+b:.space 131074;.set noreorder;beq $2,$3,b
+b:.space 131075;.set noreorder;beq $2,$3,b
+b:.space 131062;.set noreorder;bc1tl b
+b:.space 131063;.set noreorder;bc1tl b
+b:.space 131064;.set noreorder;bc1tl b
+b:.space 131065;.set noreorder;bc1tl b
+b:.space 131066;.set noreorder;bc1tl b
+b:.space 131067;.set noreorder;bc1tl b
+b:.space 131068;.set noreorder;bc1tl b
+b:.space 131069;.set noreorder;bc1tl b
+b:.space 131070;.set noreorder;bc1tl b
+b:.space 131071;.set noreorder;bc1tl b
+b:.space 131072;.set noreorder;bc1tl b
+b:.space 131073;.set noreorder;bc1tl b
+b:.space 131074;.set noreorder;bc1tl b
+b:.space 131075;.set noreorder;bc1tl b
+.space 0;a:;.space 131058;bc1t a
+.space 0;a:;.space 131058;bltz $2,a+1
+.space 0;a:;.space 131059;.set noreorder;beq $2,$3,a
+.space 0;a:;.space 131060;bc1t a
+.space 0;a:;.space 131060;bltz $2,a+1
+.space 0;a:;.space 131061;.set noreorder;beq $2,$3,a
+.space 0;a:;.space 131062;bc1t a
+.space 0;a:;.space 131062;bltz $2,a+1
+.space 0;a:;.space 131063;.set noreorder;beq $2,$3,a
+.space 0;a:;.space 131064;bc1t a
+.space 0;a:;.space 131064;bltz $2,a+1
+.space 0;a:;.space 131065;.set noreorder;beq $2,$3,a
+.space 0;a:;.space 131066;bc1t a
+.space 0;a:;.space 131066;bltz $2,a+1
+.space 0;a:;.space 131067;.set noreorder;beq $2,$3,a
+.space 0;a:;.space 131068;bc1t a
+.space 0;a:;.space 131068;bltz $2,a+1
+.space 0;a:;.space 131069;.set noreorder;beq $2,$3,a
+.space 0;a:;.space 131070;bc1t a
+.space 0;a:;.space 131070;bltz $2,a+1
+.space 0;a:;.space 131071;.set noreorder;beq $2,$3,a
+.space 0;a:;.space 131072;bc1t a
+.space 0;a:;.space 131072;bltz $2,a+1
+.space 0;a:;.space 131073;.set noreorder;beq $2,$3,a
+.space 0;a:;.space 131074;bc1t a
+.space 0;a:;.space 131074;bltz $2,a+1
+.space 0;a:;.space 131075;.set noreorder;beq $2,$3,a
+.space 1;a:;.space 131058;bc1t a
+.space 1;a:;.space 131058;bltz $2,a+1
+.space 1;a:;.space 131059;.set noreorder;beq $2,$3,a
+.space 1;a:;.space 131060;bc1t a
+.space 1;a:;.space 131060;bltz $2,a+1
+.space 1;a:;.space 131061;.set noreorder;beq $2,$3,a
+.space 1;a:;.space 131062;bc1t a
+.space 1;a:;.space 131062;bltz $2,a+1
+.space 1;a:;.space 131063;.set noreorder;beq $2,$3,a
+.space 1;a:;.space 131064;bc1t a
+.space 1;a:;.space 131064;bltz $2,a+1
+.space 1;a:;.space 131065;.set noreorder;beq $2,$3,a
+.space 1;a:;.space 131066;bc1t a
+.space 1;a:;.space 131066;bltz $2,a+1
+.space 1;a:;.space 131067;.set noreorder;beq $2,$3,a
+.space 1;a:;.space 131068;bc1t a
+.space 1;a:;.space 131068;bltz $2,a+1
+.space 1;a:;.space 131069;.set noreorder;beq $2,$3,a
+.space 1;a:;.space 131070;bc1t a
+.space 1;a:;.space 131070;bltz $2,a+1
+.space 1;a:;.space 131071;.set noreorder;beq $2,$3,a
+.space 1;a:;.space 131072;bc1t a
+.space 1;a:;.space 131072;bltz $2,a+1
+.space 1;a:;.space 131073;.set noreorder;beq $2,$3,a
+.space 1;a:;.space 131074;bc1t a
+.space 1;a:;.space 131074;bltz $2,a+1
+.space 1;a:;.space 131075;.set noreorder;beq $2,$3,a
+.space 2;a:;.space 131058;bc1t a
+.space 2;a:;.space 131058;bltz $2,a+1
+.space 2;a:;.space 131059;.set noreorder;beq $2,$3,a
+.space 2;a:;.space 131060;bc1t a
+.space 2;a:;.space 131060;bltz $2,a+1
+.space 2;a:;.space 131061;.set noreorder;beq $2,$3,a
+.space 2;a:;.space 131062;bc1t a
+.space 2;a:;.space 131062;bltz $2,a+1
+.space 2;a:;.space 131063;.set noreorder;beq $2,$3,a
+.space 2;a:;.space 131064;bc1t a
+.space 2;a:;.space 131064;bltz $2,a+1
+.space 2;a:;.space 131065;.set noreorder;beq $2,$3,a
+.space 2;a:;.space 131066;bc1t a
+.space 2;a:;.space 131066;bltz $2,a+1
+.space 2;a:;.space 131067;.set noreorder;beq $2,$3,a
+.space 2;a:;.space 131068;bc1t a
+.space 2;a:;.space 131068;bltz $2,a+1
+.space 2;a:;.space 131069;.set noreorder;beq $2,$3,a
+.space 2;a:;.space 131070;bc1t a
+.space 2;a:;.space 131070;bltz $2,a+1
+.space 2;a:;.space 131071;.set noreorder;beq $2,$3,a
+.space 2;a:;.space 131072;bc1t a
+.space 2;a:;.space 131072;bltz $2,a+1
+.space 2;a:;.space 131073;.set noreorder;beq $2,$3,a
+.space 2;a:;.space 131074;bc1t a
+.space 2;a:;.space 131074;bltz $2,a+1
+.space 2;a:;.space 131075;.set noreorder;beq $2,$3,a
+.space 3;a:;.space 131058;bc1t a
+.space 3;a:;.space 131058;bltz $2,a+1
+.space 3;a:;.space 131059;.set noreorder;beq $2,$3,a
+.space 3;a:;.space 131060;bc1t a
+.space 3;a:;.space 131060;bltz $2,a+1
+.space 3;a:;.space 131061;.set noreorder;beq $2,$3,a
+.space 3;a:;.space 131062;bc1t a
+.space 3;a:;.space 131062;bltz $2,a+1
+.space 3;a:;.space 131063;.set noreorder;beq $2,$3,a
+.space 3;a:;.space 131064;bc1t a
+.space 3;a:;.space 131064;bltz $2,a+1
+.space 3;a:;.space 131065;.set noreorder;beq $2,$3,a
+.space 3;a:;.space 131066;bc1t a
+.space 3;a:;.space 131066;bltz $2,a+1
+.space 3;a:;.space 131067;.set noreorder;beq $2,$3,a
+.space 3;a:;.space 131068;bc1t a
+.space 3;a:;.space 131068;bltz $2,a+1
+.space 3;a:;.space 131069;.set noreorder;beq $2,$3,a
+.space 3;a:;.space 131070;bc1t a
+.space 3;a:;.space 131070;bltz $2,a+1
+.space 3;a:;.space 131071;.set noreorder;beq $2,$3,a
+.space 3;a:;.space 131072;bc1t a
+.space 3;a:;.space 131072;bltz $2,a+1
+.space 3;a:;.space 131073;.set noreorder;beq $2,$3,a
+.space 3;a:;.space 131074;bc1t a
+.space 3;a:;.space 131074;bltz $2,a+1
+.space 3;a:;.space 131075;.set noreorder;beq $2,$3,a

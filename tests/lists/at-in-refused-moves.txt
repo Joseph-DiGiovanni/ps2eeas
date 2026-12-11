@@ -1,0 +1,58 @@
+# Moves of $at with an operand that is refused
+qmtc2 $1,~,$2
+qmtc2 $1,^,$2
+qmtc2 $1,,$2
+qmtc2 $1,1,$2
+qmtc2 $1,~
+qmtc2 $1,~1,$2
+qmtc2 $1,~,$1
+qmtc2 $1,(,$2
+qmtc2 $1,),$2
+qmtc2 $1,1+,$2
+qmtc2 $1,*,$2
+qmtc2 $1,$2,$2
+qmtc2 $1,$vf1,$2
+qmtc2 $1,x,$2
+qmtc2 $1,x
+qmtc2 $1,@,$2
+qmtc2 $1,`,$2
+qmtc2 $1,1 2,$2
+qmtc2 $1,"a",$2
+qmtc2 $1,$1,$2
+qmtc2 $1,$1,~
+qmtc2 $1,~,~
+qmtc2 $1,~,x
+qmtc2 $1,~,$vf1
+qmtc2 $2,~,$1
+qmtc2 $2,~,$2
+qmtc2 $1
+qmtc2 ~,$1
+qmtc2 ~,$1,$2
+qmtc2 $1,~,
+qmtc2 $1,%,$2
+qmtc2 $1,%lo,$2
+qmtc2 $1,%lo(,$2
+qmtc2 $1,=,$2
+qmtc2 $1,-,$2
+qmtc2 $1,1/0,$2
+qmtc2 $1,1/0
+qmtc2 $1,1.5%2,$2
+qmtc2 $1,~1.5,$2
+qmtc2 $1,~,$2,$1
+qmtc2 $1,~,$1,$1
+qmtc2 $1 x,$2
+qmtc2 $1 x,~,$2
+qmtc2 $1,~ x,$2
+qmtc2.i $1,~,$2
+qmtc2.ni $1,~,$2
+cfc2 $1,~,$2
+ctc2 $1,~,$2
+qmfc2 $1,~,$2
+mtc1 $1,~,$2
+mfc0 $1,~,$2
+mtc1 $1,~
+add $1,~,$2
+lqc2 $1,~,$2
+sqc2 $1,~
+vadd $1,~,$2
+.set noat;qmtc2 $1,~,$2

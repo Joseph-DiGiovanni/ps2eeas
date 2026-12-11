@@ -1,0 +1,40 @@
+# Macro instructions: loader, one test per class of operand.
+## header:
+.text;li $5,-9223372036854775808;fwd:
+.text;.set noreorder;li $5,-9223372036854775808;fwd:
+.text;dli $5,-9223372036854775808;fwd:
+.text;dli $5,2147483648;fwd:
+.text;.set noreorder;dli $5,-9223372036854775808;fwd:
+.text;.set noreorder;dli $5,2147483648;fwd:
+.text;.set noat;li $5,3;fwd:
+.text;.set nomacro;li $5,3;fwd:
+.text;.set nomacro;li $5,74565;fwd:
+.text;.set noreorder;.set noat;li $5,3;fwd:
+.text;li $0,3;fwd:
+.text;.set noreorder;li $0,3;fwd:
+.text;.set noat;li $0,3;fwd:
+.text;.set nomacro;li $0,3;fwd:
+.text;.set nomacro;li $0,74565;fwd:
+.text;.set noreorder;.set noat;li $0,3;fwd:
+.text;li $1,3;fwd:
+.text;.set noreorder;li $1,3;fwd:
+.text;.set noat;li $1,3;fwd:
+.text;.set nomacro;li $1,3;fwd:
+.text;.set nomacro;li $1,74565;fwd:
+.text;.set noreorder;.set noat;li $1,3;fwd:
+.text;.set noat;dli $5,3;fwd:
+.text;.set nomacro;dli $5,3;fwd:
+.text;.set nomacro;dli $5,74565;fwd:
+.text;.set noreorder;.set noat;dli $5,3;fwd:
+.text;dli $0,3;fwd:
+.text;.set noreorder;dli $0,3;fwd:
+.text;.set noat;dli $0,3;fwd:
+.text;.set nomacro;dli $0,3;fwd:
+.text;.set nomacro;dli $0,74565;fwd:
+.text;.set noreorder;.set noat;dli $0,3;fwd:
+.text;dli $1,3;fwd:
+.text;.set noreorder;dli $1,3;fwd:
+.text;.set noat;dli $1,3;fwd:
+.text;.set nomacro;dli $1,3;fwd:
+.text;.set nomacro;dli $1,74565;fwd:
+.text;.set noreorder;.set noat;dli $1,3;fwd:

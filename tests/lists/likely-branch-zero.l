@@ -1,0 +1,384 @@
+bltu $2,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bltu $0,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bltu $0,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bltu $2,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bltu $2,0,1f;nop;1:nop
+  exit 0
+  object 716
+bltu $0,0,1f;nop;1:nop
+  exit 0
+  object 716
+bltu $0,1,1f;nop;1:nop
+  exit 0
+  object 716
+bltu $2,1,1f;nop;1:nop
+  exit 0
+  object 716
+bltu $2,-1,1f;nop;1:nop
+  exit 0
+  object 720
+bltu $0,-1,1f;nop;1:nop
+  exit 0
+  object 720
+bltu $0,$3,1f;nop;1:nop
+  exit 0
+  object 716
+bltu $2,0x8000,1f;nop;1:nop
+  exit 0
+  object 716
+bltu $2,0xffff,1f;nop;1:nop
+  exit 0
+  object 716
+bltu $2,0x7fff,1f;nop;1:nop
+  exit 0
+  object 716
+bltu $2,-0x8000,1f;nop;1:nop
+  exit 0
+  object 720
+bltu $2,-0x8001,1f;nop;1:nop
+  exit 0
+  object 724
+bltul $2,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bltul $0,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bltul $0,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bltul $2,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bltul $2,0,1f;nop;1:nop
+  exit 0
+  object 716
+bltul $0,0,1f;nop;1:nop
+  exit 0
+  object 716
+bltul $0,1,1f;nop;1:nop
+  exit 0
+  object 716
+bltul $2,1,1f;nop;1:nop
+  exit 0
+  object 716
+bltul $2,-1,1f;nop;1:nop
+  exit 0
+  object 720
+bltul $0,-1,1f;nop;1:nop
+  exit 0
+  object 720
+bltul $0,$3,1f;nop;1:nop
+  exit 0
+  object 716
+bltul $2,0x8000,1f;nop;1:nop
+  exit 0
+  object 716
+bltul $2,0xffff,1f;nop;1:nop
+  exit 0
+  object 716
+bltul $2,0x7fff,1f;nop;1:nop
+  exit 0
+  object 716
+bltul $2,-0x8000,1f;nop;1:nop
+  exit 0
+  object 720
+bltul $2,-0x8001,1f;nop;1:nop
+  exit 0
+  object 724
+bleu $2,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $0,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $0,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $2,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $2,0,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $0,0,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $0,1,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $2,1,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $2,-1,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $0,-1,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $0,$3,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $2,0x8000,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $2,0xffff,1f;nop;1:nop
+  exit 0
+  object 720
+bleu $2,0x7fff,1f;nop;1:nop
+  exit 0
+  object 716
+bleu $2,-0x8000,1f;nop;1:nop
+  exit 0
+  object 720
+bleu $2,-0x8001,1f;nop;1:nop
+  exit 0
+  object 720
+bleul $2,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $0,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $0,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $2,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $2,0,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $0,0,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $0,1,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $2,1,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $2,-1,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $0,-1,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $0,$3,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $2,0x8000,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $2,0xffff,1f;nop;1:nop
+  exit 0
+  object 720
+bleul $2,0x7fff,1f;nop;1:nop
+  exit 0
+  object 716
+bleul $2,-0x8000,1f;nop;1:nop
+  exit 0
+  object 720
+bleul $2,-0x8001,1f;nop;1:nop
+  exit 0
+  object 720
+bgtu $2,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $0,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $0,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $2,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $2,0,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $0,0,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $0,1,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $2,1,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $2,-1,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $0,-1,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $0,$3,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $2,0x8000,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $2,0xffff,1f;nop;1:nop
+  exit 0
+  object 720
+bgtu $2,0x7fff,1f;nop;1:nop
+  exit 0
+  object 716
+bgtu $2,-0x8000,1f;nop;1:nop
+  exit 0
+  object 720
+bgtu $2,-0x8001,1f;nop;1:nop
+  exit 0
+  object 720
+bgtul $2,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $0,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $0,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $2,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $2,0,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $0,0,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $0,1,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $2,1,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $2,-1,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $0,-1,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $0,$3,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $2,0x8000,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $2,0xffff,1f;nop;1:nop
+  exit 0
+  object 720
+bgtul $2,0x7fff,1f;nop;1:nop
+  exit 0
+  object 716
+bgtul $2,-0x8000,1f;nop;1:nop
+  exit 0
+  object 720
+bgtul $2,-0x8001,1f;nop;1:nop
+  exit 0
+  object 720
+bgeu $2,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bgeu $0,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bgeu $0,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bgeu $2,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bgeu $2,0,1f;nop;1:nop
+  exit 0
+  object 716
+bgeu $0,0,1f;nop;1:nop
+  exit 0
+  object 716
+bgeu $0,1,1f;nop;1:nop
+  exit 0
+  object 716
+bgeu $2,1,1f;nop;1:nop
+  exit 0
+  object 716
+bgeu $2,-1,1f;nop;1:nop
+  exit 0
+  object 720
+bgeu $0,-1,1f;nop;1:nop
+  exit 0
+  object 720
+bgeu $0,$3,1f;nop;1:nop
+  exit 0
+  object 716
+bgeu $2,0x8000,1f;nop;1:nop
+  exit 0
+  object 716
+bgeu $2,0xffff,1f;nop;1:nop
+  exit 0
+  object 716
+bgeu $2,0x7fff,1f;nop;1:nop
+  exit 0
+  object 716
+bgeu $2,-0x8000,1f;nop;1:nop
+  exit 0
+  object 720
+bgeu $2,-0x8001,1f;nop;1:nop
+  exit 0
+  object 724
+bgeul $2,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bgeul $0,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bgeul $0,$0,1f;nop;1:nop
+  exit 0
+  object 716
+bgeul $2,$2,1f;nop;1:nop
+  exit 0
+  object 716
+bgeul $2,0,1f;nop;1:nop
+  exit 0
+  object 716
+bgeul $0,0,1f;nop;1:nop
+  exit 0
+  object 716
+bgeul $0,1,1f;nop;1:nop
+  exit 0
+  object 716
+bgeul $2,1,1f;nop;1:nop
+  exit 0
+  object 716
+bgeul $2,-1,1f;nop;1:nop
+  exit 0
+  object 720
+bgeul $0,-1,1f;nop;1:nop
+  exit 0
+  object 720
+bgeul $0,$3,1f;nop;1:nop
+  exit 0
+  object 716
+bgeul $2,0x8000,1f;nop;1:nop
+  exit 0
+  object 716
+bgeul $2,0xffff,1f;nop;1:nop
+  exit 0
+  object 716
+bgeul $2,0x7fff,1f;nop;1:nop
+  exit 0
+  object 716
+bgeul $2,-0x8000,1f;nop;1:nop
+  exit 0
+  object 720
+bgeul $2,-0x8001,1f;nop;1:nop
+  exit 0
+  object 724

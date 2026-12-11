@@ -1,0 +1,15 @@
+# Macro instructions: vmem-g16, one test per class of operand.
+## header:
+## opt: -G16
+.extern eb,16;.text;lqc2 $vf5,eb;fwd:
+.comm cb,16;.text;lqc2 $vf5,cb;fwd:
+.lcomm lb,16;.text;lqc2 $vf5,lb;fwd:
+.extern eb,16;.text;.set noreorder;lqc2 $vf5,eb;fwd:
+.comm cb,16;.text;.set noreorder;lqc2 $vf5,cb;fwd:
+.lcomm lb,16;.text;.set noreorder;lqc2 $vf5,lb;fwd:
+.extern eb,16;.text;sqc2 $vf5,eb;fwd:
+.comm cb,16;.text;sqc2 $vf5,cb;fwd:
+.lcomm lb,16;.text;sqc2 $vf5,lb;fwd:
+.extern eb,16;.text;.set noreorder;sqc2 $vf5,eb;fwd:
+.comm cb,16;.text;.set noreorder;sqc2 $vf5,cb;fwd:
+.lcomm lb,16;.text;.set noreorder;sqc2 $vf5,lb;fwd:

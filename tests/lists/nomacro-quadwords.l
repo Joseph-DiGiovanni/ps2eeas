@@ -1,0 +1,83 @@
+lq $2,r
+  exit 0
+  object 808
+sq $2,r
+  exit 0
+  object 808
+lq $2,4
+  exit 0
+  object 704
+lq $2,r($3)
+  exit 0
+  object 812
+.sdata;r: .word 0;.text;lq $2,r
+  exit 0
+  object 876
+.set nomacro;lq $2,4
+  exit 0
+  object 704
+.set nomacro;lq $2,r($3)
+  exit 0
+  object 796
+.set nomacro;lq $2,0x12345
+  msg p.s(3) : Error : Value out of range
+  exit 3
+.set nomacro;sw $3,r+0
+  exit 0
+  object 796
+.set nomacro;.globl r;sw $3,r
+  msg p.s(4) : Error : Undefined local label 'r'
+  exit 3
+.set nomacro;.globl r;sw $3,r+4
+  exit 0
+  object 796
+.set nomacro;sw $3,r+4;.globl r
+  exit 0
+  object 796
+.set nomacro;.globl r;.comm r,4;sw $3,r
+  exit 0
+  object 796
+.set nomacro;.extern r,4;.data;r: .word 0;.text;sw $3,r
+  msg p.s(5) : Warning : Symbol r previously assumed to be in section .sbss
+  exit 0
+  object 876
+.set nomacro;.extern r,4;.globl r;.data;r: .word 0;.text;sw $3,r
+  msg p.s(6) : Warning : Symbol r previously assumed to be in section .sbss
+  exit 0
+  object 864
+.set nomacro;sw $3,($4)
+  exit 0
+  object 704
+.set nomacro;sw $3,r-0x8000
+  exit 0
+  object 796
+.set nomacro;sw $3,r-0x8001
+  msg p.s(3) : Error : Value out of range
+  exit 3
+.set nomacro;sw $3,r+0x7fff
+  exit 0
+  object 796
+.set nomacro;.data;r: .word 0;.text;sw $3,r+0x8000
+  msg p.s(6) : Error : Value out of range
+  exit 3
+.set nomacro;sw $3,r;.set macro;sw $3,r
+  exit 0
+  object 820
+.set nomacro;sw $3,r;.data;r=.
+  exit 0
+  object 808
+.set nomacro;.weak r;.sdata;.type r,@object;r: .word 0;.text;sw $3,r
+  exit 0
+  object 864
+.set nomacro;sw $3,r;.weak r;.data;.type r,@object;r: .word 0
+  exit 0
+  object 864
+.set nomacro;lw $2,r($0);.data;.word 0;r: .word 0
+  exit 0
+  object 880
+.set nomacro;.data;.word 0;r: .word 0;.text;lw $2,r+4($3)
+  exit 0
+  object 880
+.set nomacro;.globl r;.data;.word 0;r: .word 0;.text;lw $2,r($3)
+  exit 0
+  object 868

@@ -1,0 +1,598 @@
+# The operands of the moves of COP2, read again where the second is no VU0
+# register.
+cfc2 $1,4($1) y
+.set noat;cfc2 $1,1
+cfc2 $1,$vf1,x
+cfc2 $1,$vf1 y
+.set noat;cfc2 $1,1+$1
+cfc2 $1,$vi1x y
+cfc2 $1,,x
+cfc2 $2,$2,x
+cfc2 $2,$2,
+cfc2 $2,4($1)
+cfc2 $2,1
+.set noat;cfc2 $2,1+$1
+cfc2 $2,4($2)
+.set noat;cfc2 $2,$f1
+cfc2 $2 y,$vf1x
+cfc2 $2,,
+cfc2 ($1),$1,x
+cfc2 ($1),$1 y
+.set noat;cfc2 ($1),$1
+cfc2 ($1),4($1)
+cfc2 ($1),1,x
+cfc2 ($1),$vi1,
+cfc2 ($1),$vf1 y
+cfc2 ($1),1+$1,x
+cfc2 ($1),$f1 y
+cfc2 ($1),$vi1x
+cfc2 ($1),$vf1x
+cfc2 ($1),$vf1x,
+cfc2 4($1),1,x
+cfc2 4($1),$vi1
+cfc2 4($1),$at
+cfc2 4($1),$vi1x,x
+cfc2 4($1),,$1
+.set noat;cfc2 4($1),
+cfc2 1,$1,x
+cfc2 1,($1),$1
+cfc2 1,4($1),$1
+cfc2 1,1,$1
+cfc2 1,$vi1,$1
+cfc2 1 y,1+$1
+cfc2 1,$f1,x
+cfc2 1,$f1 y
+cfc2 1,$vi1x
+cfc2 1,$vf1x y
+cfc2 1,
+cfc2 1,,$1
+cfc2 x,$1 y
+cfc2 x,($1),
+cfc2 x,4($1) y
+cfc2 x,1,
+.set noat;cfc2 x,1
+cfc2 x,x,x
+cfc2 x,$at
+cfc2 x,$at,$1
+cfc2 x y,$f1
+cfc2 x,$vf1x y
+cfc2 $vi1 y,$1
+cfc2 $vi1,$2,x
+cfc2 $vi1,x,
+cfc2 $vi1 y,x
+cfc2 $vi1,1+$1,x
+cfc2 $vi1,1+$1 y
+cfc2 $vi1,4($2)
+cfc2 $vi1,4($2),x
+cfc2 $vi1,$f1
+cfc2 $vi1,$f1,$1
+.set noat;cfc2 $vi1,
+.set noat;cfc2 $vf1,$2
+cfc2 $vf1,($1)
+cfc2 $vf1,($1) y
+cfc2 $vf1 y,1
+cfc2 $vf1,$vi1,$1
+.set noat;cfc2 $vf1,$at
+cfc2 $vf1,1+$1,x
+cfc2 $vf1 y,1+$1
+.set noat;cfc2 $vf1,1+$1
+cfc2 $vf1,4($2),$1
+cfc2 $vf1,4($2),
+cfc2 $vf1,$vi1x,$1
+.set noat;cfc2 $vf1,
+cfc2 $at,$1
+.set noat;cfc2 $at,$1
+cfc2 $at,4($1) y
+cfc2 $at,1
+cfc2 $at,$vi1x
+cfc2 $at,$vf1x
+cfc2 $at,$vf1x,x
+cfc2 $at y,$vf1x
+.set noat;cfc2 $at,
+cfc2 1+$1,$1 y
+cfc2 1+$1,$2,
+.set noat;cfc2 1+$1,1
+cfc2 1+$1,$vi1,
+cfc2 1+$1,$f1
+cfc2 1+$1,$f1,$1
+cfc2 1+$1,$f1,x
+cfc2 1+$1,$vi1x,x
+cfc2 1+$1,$vi1x,
+cfc2 1+$1,
+cfc2 4($2),$2 y
+cfc2 4($2) y,$2
+cfc2 4($2),1
+.set noat;cfc2 4($2),x
+cfc2 4($2) y,$vi1
+cfc2 4($2) y,1+$1
+cfc2 4($2),4($2),x
+cfc2 4($2),$f1 y
+cfc2 4($2),$vi1x,
+.set noat;cfc2 4($2),$vi1x
+cfc2 4($2),$vf1x,$1
+cfc2 $f1,$1,x
+cfc2 $f1,$1,
+cfc2 $f1,($1)
+cfc2 $f1,1 y
+.set noat;cfc2 $f1,x
+cfc2 $f1,$vi1 y
+cfc2 $f1,$at,
+cfc2 $f1,$at y
+cfc2 $f1,1+$1,
+cfc2 $f1 y,$vf1x
+cfc2 $f1,,x
+cfc2 $f1 y,
+cfc2 $vi1x,$1,
+cfc2 $vi1x,$2,x
+cfc2 $vi1x,$2,
+.set noat;cfc2 $vi1x,$2
+cfc2 $vi1x,($1)
+cfc2 $vi1x,($1),
+cfc2 $vi1x,($1) y
+.set noat;cfc2 $vi1x,4($1)
+.set noat;cfc2 $vi1x,1
+.set noat;cfc2 $vi1x,x
+cfc2 $vi1x y,$vf1
+cfc2 $vi1x,$at,
+cfc2 $vi1x,$at y
+cfc2 $vi1x,$vi1x,$1
+cfc2 $vi1x,$vf1x,x
+cfc2 $vi1x,,
+cfc2 $vf1x,$2,
+cfc2 $vf1x y,$2
+cfc2 $vf1x,($1)
+cfc2 $vf1x,($1),x
+cfc2 $vf1x y,4($1)
+cfc2 $vf1x,1
+cfc2 $vf1x y,1
+cfc2 $vf1x,x,
+.set noat;cfc2 $vf1x,x
+.set noat;cfc2 $vf1x,$at
+cfc2 $vf1x y,1+$1
+.set noat;cfc2 $vf1x,1+$1
+cfc2 $vf1x,$vi1x y
+.set noat;cfc2 $vf1x,$vi1x
+cfc2 $vf1x,$vf1x,$1
+.set noat;cfc2 $vf1x,
+ctc2 $1,($1)
+ctc2 $1,$at
+ctc2 $1,$f1
+ctc2 $1,$vf1x
+ctc2 $2,$1
+ctc2 $2,1+$1
+ctc2 ($1),$1
+ctc2 ($1),4($1)
+ctc2 1,4($1)
+ctc2 1,x
+ctc2 x,1
+ctc2 x,x
+ctc2 x,4($2)
+ctc2 $vi1,4($1)
+ctc2 $vf1,$1
+ctc2 $vf1,4($1)
+ctc2 $at,$2
+ctc2 $at,($1)
+ctc2 $at,4($1)
+ctc2 $at,$at
+ctc2 $at,4($2)
+ctc2 $at,
+ctc2 1+$1,4($1)
+ctc2 1+$1,
+ctc2 4($2),$vf1
+ctc2 4($2),
+ctc2 $f1,$2
+ctc2 $f1,($1)
+ctc2 $vi1x,4($2)
+ctc2 $vi1x,$vi1x
+ctc2 $vf1x,$2
+ctc2 $vf1x,1
+ctc2 $vf1x,$at
+qmfc2 $1,1+$1
+qmfc2 $1,
+qmfc2 $2,1
+qmfc2 ($1),1
+qmfc2 ($1),$vf1x
+qmfc2 4($1),$vi1
+qmfc2 4($1),$vf1
+qmfc2 4($1),1+$1
+qmfc2 4($1),$f1
+qmfc2 1,$at
+qmfc2 x,($1)
+qmfc2 $vf1,$1
+qmfc2 $vf1,4($2)
+qmfc2 $at,$2
+qmfc2 $at,4($1)
+qmfc2 $at,$vf1
+qmfc2 4($2),$vi1
+qmfc2 $vf1x,($1)
+qmfc2 $vf1x,$vf1
+qmfc2 $vf1x,$at
+qmfc2 $vf1x,1+$1
+qmfc2 $vf1x,$vi1x
+qmtc2 $1,($1),x
+qmtc2 $1,4($1),
+qmtc2 $1,$at,$1
+qmtc2 $1,1+$1,$1
+qmtc2 $1,4($2),$1
+qmtc2 $1,$f1,x
+qmtc2 $1,$vi1x,x
+.set noat;qmtc2 $1,$vi1x
+qmtc2 $1 y,$vf1x
+qmtc2 $1,
+qmtc2 $1, y
+qmtc2 $2,($1) y
+qmtc2 $2,4($1),$1
+qmtc2 $2,1,x
+qmtc2 $2,$vi1,
+qmtc2 $2,$at
+qmtc2 $2,$at,
+qmtc2 $2,1+$1
+qmtc2 $2,4($2) y
+qmtc2 ($1) y,$2
+qmtc2 ($1),($1),x
+qmtc2 ($1),1,
+qmtc2 ($1),x
+.set noat;qmtc2 ($1),x
+qmtc2 ($1),$vf1,
+qmtc2 ($1) y,$vf1
+qmtc2 ($1),$at y
+qmtc2 ($1),$vf1x y
+qmtc2 ($1) y,$vf1x
+qmtc2 ($1),,
+qmtc2 ($1) y,
+qmtc2 4($1),$2,
+qmtc2 4($1) y,($1)
+qmtc2 4($1),4($1),
+qmtc2 4($1),1 y
+qmtc2 4($1),x y
+qmtc2 4($1),$vi1
+qmtc2 4($1),1+$1
+qmtc2 4($1),4($2)
+qmtc2 1,$1,$1
+qmtc2 1,$1,
+qmtc2 1 y,4($1)
+qmtc2 1 y,$vf1
+qmtc2 1,$vf1x,x
+qmtc2 1,$vf1x,
+qmtc2 x,$1
+qmtc2 x,$1,x
+qmtc2 x,($1)
+qmtc2 x,($1) y
+qmtc2 x,4($1) y
+qmtc2 x,x
+qmtc2 x,x,x
+qmtc2 x,$vi1,$1
+.set noat;qmtc2 x,1+$1
+qmtc2 x,4($2)
+qmtc2 x,4($2),x
+qmtc2 x,4($2) y
+qmtc2 x,$f1
+qmtc2 x,$vf1x,x
+qmtc2 $vi1,$1,x
+qmtc2 $vi1,$1,
+qmtc2 $vi1,$2,
+qmtc2 $vi1,($1),
+qmtc2 $vi1,4($1)
+qmtc2 $vi1,4($1),x
+qmtc2 $vi1,x,x
+qmtc2 $vi1,x,
+qmtc2 $vi1,$vf1,$1
+qmtc2 $vi1,$at,$1
+qmtc2 $vi1 y,1+$1
+qmtc2 $vi1,4($2)
+qmtc2 $vi1,$f1
+.set noat;qmtc2 $vi1,$f1
+qmtc2 $vi1 y,$vi1x
+qmtc2 $vi1,$vf1x,x
+qmtc2 $vf1,$1
+qmtc2 $vf1 y,$1
+.set noat;qmtc2 $vf1,4($1)
+qmtc2 $vf1,x,$1
+qmtc2 $vf1,x,
+qmtc2 $vf1,$vi1,$1
+qmtc2 $vf1,$vf1
+.set noat;qmtc2 $vf1,$at
+qmtc2 $vf1 y,1+$1
+qmtc2 $vf1,4($2),$1
+qmtc2 $vf1,4($2),x
+qmtc2 $vf1 y,4($2)
+qmtc2 $vf1,$vi1x y
+qmtc2 $vf1,$vf1x
+qmtc2 $vf1 y,
+qmtc2 $at,$2,
+.set noat;qmtc2 $at,$2
+.set noat;qmtc2 $at,($1)
+qmtc2 $at,4($1),$1
+qmtc2 $at,1
+qmtc2 $at,1,$1
+qmtc2 $at,$at,x
+qmtc2 $at,1+$1,x
+qmtc2 $at y,4($2)
+.set noat;qmtc2 $at,4($2)
+qmtc2 $at,$f1,$1
+qmtc2 $at y,$f1
+qmtc2 $at,$vi1x,
+qmtc2 $at y,$vf1x
+.set noat;qmtc2 $at,$vf1x
+.set noat;qmtc2 1+$1,4($1)
+qmtc2 1+$1,$at
+.set noat;qmtc2 1+$1,$vi1x
+qmtc2 1+$1,$vf1x,x
+qmtc2 1+$1,$vf1x,
+qmtc2 1+$1,$vf1x y
+qmtc2 1+$1 y,$vf1x
+.set noat;qmtc2 1+$1,$vf1x
+qmtc2 4($2),1 y
+qmtc2 4($2),x
+qmtc2 4($2) y,$vf1
+qmtc2 4($2),$at,
+.set noat;qmtc2 4($2),1+$1
+qmtc2 4($2),$f1,$1
+qmtc2 4($2),,$1
+qmtc2 $f1,$1
+.set noat;qmtc2 $f1,$1
+.set noat;qmtc2 $f1,$2
+qmtc2 $f1,4($1),$1
+qmtc2 $f1 y,1
+qmtc2 $f1,$vi1
+qmtc2 $f1 y,$vf1
+qmtc2 $f1,$at
+qmtc2 $f1,4($2),
+.set noat;qmtc2 $f1,4($2)
+qmtc2 $f1 y,$vi1x
+qmtc2 $f1 y,
+qmtc2 $vi1x,$2
+.set noat;qmtc2 $vi1x,$2
+qmtc2 $vi1x,($1) y
+qmtc2 $vi1x,4($1),
+.set noat;qmtc2 $vi1x,$at
+qmtc2 $vi1x,1+$1 y
+qmtc2 $vi1x,$f1,
+.set noat;qmtc2 $vi1x,$f1
+qmtc2 $vi1x,$vi1x,$1
+qmtc2 $vi1x,$vf1x,x
+qmtc2 $vi1x,
+qmtc2 $vf1x y,$1
+.set noat;qmtc2 $vf1x,$1
+qmtc2 $vf1x,$2,$1
+qmtc2 $vf1x,4($1),$1
+qmtc2 $vf1x,4($1),
+qmtc2 $vf1x,4($1) y
+qmtc2 $vf1x,x
+qmtc2 $vf1x,x,$1
+qmtc2 $vf1x,$vi1,
+qmtc2 $vf1x,$vf1,x
+qmtc2 $vf1x,$at,$1
+qmtc2 $vf1x y,$at
+qmtc2 $vf1x,1+$1
+qmtc2 $vf1x y,1+$1
+qmtc2 $vf1x,4($2) y
+qmtc2 $vf1x y,$f1
+qmfc2.i $1,4($1)
+qmfc2.i $2,$vf1
+qmfc2.i ($1),$f1
+qmfc2.i 4($1),$2
+qmfc2.i 4($1),$vf1
+qmfc2.i 4($1),
+qmfc2.i 1,$2
+qmfc2.i 1,4($1)
+qmfc2.i 1,$vf1
+qmfc2.i 1,
+qmfc2.i x,$2
+qmfc2.i x,$vf1
+qmfc2.i $vi1,$2
+qmfc2.i $vi1,($1)
+qmfc2.i $vi1,1
+qmfc2.i $vi1,$vi1
+qmfc2.i $vi1,4($2)
+qmfc2.i $vi1,$vf1x
+qmfc2.i $vf1,4($2)
+qmfc2.i $at,$vf1x
+qmfc2.i 1+$1,$vi1
+qmfc2.i 1+$1,1+$1
+qmfc2.i 4($2),($1)
+qmfc2.i 4($2),$vf1
+qmfc2.i 4($2),$at
+qmfc2.i 4($2),4($2)
+qmfc2.i $f1,($1)
+qmfc2.i $f1,$vi1
+qmfc2.i $f1,$vf1
+qmfc2.i $f1,1+$1
+qmfc2.i $f1,$vi1x
+qmfc2.i $vi1x,$1
+qmfc2.i $vi1x,1
+qmfc2.i $vf1x,$2
+cfc2.ni $1,1
+cfc2.ni $1,$vi1
+cfc2.ni ($1),4($1)
+cfc2.ni 4($1),x
+cfc2.ni 1,x
+cfc2.ni 1,$vi1
+cfc2.ni 1,$vf1
+cfc2.ni x,$vi1x
+cfc2.ni x,
+cfc2.ni $vi1,$at
+cfc2.ni $vf1,$1
+cfc2.ni $at,1
+cfc2.ni $at,$at
+cfc2.ni 1+$1,$1
+lqc2 $1,4($1),$1
+lqc2 $1,x
+.set nomacro;lqc2 $1,x
+.set nomacro;lqc2 $1,0
+lqc2 $1,
+.set nomacro;lqc2 $1,
+lqc2 $1,4($1) y
+lqc2 $2,$1,$1
+lqc2 $2,4($1),$1
+.set nomacro;lqc2 $2,x
+.set nomacro;lqc2 $2,x($1)
+.set nomacro;lqc2 $2,4($1) y
+lqc2 $2,4($1) y,$1
+lqc2 $2,$vi1,$1
+lqc2 ($1),4($1),$1
+.set nomacro;lqc2 ($1),x($1)
+.set nomacro;lqc2 ($1),$vf2
+lqc2 ($1),0
+lqc2 ($1),
+lqc2 ($1),x y,$1
+lqc2 ($1),$vi1
+lqc2 0,x,$1
+lqc2 0,x($1)
+lqc2 0,0
+lqc2 0,0,$1
+.set nomacro;lqc2 0,4($1) y
+lqc2 0,x y
+lqc2 0,x y,$1
+lqc2 x,($1),$1
+.set nomacro;lqc2 x,x
+lqc2 x,x($1)
+.set nomacro;lqc2 x,$vf2
+lqc2 x,$vf2,$1
+lqc2 x,
+lqc2 x,$vi1
+lqc2 $vi1,4($1)
+lqc2 $vi1,4($1),$1
+.set nomacro;lqc2 $vi1,$vf2
+lqc2 $vi1,4($1) y
+.set nomacro;lqc2 $vi1,x y
+lqc2 $vi1,$vi1,$1
+lqc2 $vf1,x,$1
+.set nomacro;lqc2 $vf1,x($1)
+lqc2 $vf1,x($1),$1
+lqc2 $vf1,$vf2,$1
+lqc2 $vf1,x y
+lqc2 $vf1,$vi1
+lqc2 $at,$1,$1
+.set nomacro;lqc2 $at,x($1)
+lqc2 $at,0,$1
+lqc2 $at,4($1) y,$1
+.set nomacro;lqc2 $at,$vi1
+lqc2 $vf1x,$1,$1
+.set nomacro;lqc2 $vf1x,0
+.set nomacro;lqc2 $vf1x,
+.set nomacro;lqc2 $vf1x,4($1) y
+.set nomacro;lqc2 $vf1x,x y
+lqc2 $vf1x,x y,$1
+lqc2 $vi1x,$1,$1
+lqc2 $vi1x,4($1),$1
+lqc2 $vi1x,x
+lqc2 $vi1x,x,$1
+lqc2 $vi1x,x($1)
+lqc2 $vi1x,$vf2,$1
+.set nomacro;lqc2 $vi1x,
+.set nomacro;lqc2 $vi1x,4($1) y
+.set nomacro;lqc2 $vi1x,x y
+lqc2 $vf1 x,($1)
+.set nomacro;lqc2 $vf1 x,($1)
+.set nomacro;lqc2 $vf1 x,x($1)
+lqc2 $vf1 x,4($1) y
+.set nomacro;lqc2 $vf1 x,$vi1
+lqc2 $vf01x,$1
+.set nomacro;lqc2 $vf01x,$1
+lqc2 $vf01x,($1)
+.set nomacro;lqc2 $vf01x,($1)
+lqc2 $vf01x,x
+lqc2 $vf01x,x($1)
+lqc2 $vf01x,$vf2,$1
+lqc2 $vf01x,0
+.set nomacro;lqc2 $vf01x,4($1) y
+lqc2 $vf01x,4($1) y,$1
+lqc2 $vf01x,$vi1
+.set nomacro;lqc2 1+$1,4($1)
+.set nomacro;lqc2 1+$1,x($1)
+.set nomacro;lqc2 1+$1,$vf2
+lqc2 1+$1,
+.set nomacro;lqc2 1+$1,x y
+.set nomacro;sqc2 $1,x($1)
+sqc2 $1,$vf2
+sqc2 $1,$vf2,$1
+.set nomacro;sqc2 $1,4($1) y
+.set nomacro;sqc2 $2,$1
+sqc2 $2,($1)
+.set nomacro;sqc2 $2,($1)
+.set nomacro;sqc2 $2,4($1)
+sqc2 ($1),4($1)
+.set nomacro;sqc2 ($1),4($1)
+.set nomacro;sqc2 ($1),x
+sqc2 ($1),0,$1
+sqc2 ($1),
+sqc2 ($1),x y,$1
+sqc2 ($1),$vi1,$1
+.set nomacro;sqc2 0,($1)
+sqc2 0,4($1)
+sqc2 0,4($1),$1
+sqc2 0,x($1)
+.set nomacro;sqc2 0,x($1)
+sqc2 0,x($1),$1
+sqc2 0,$vf2
+sqc2 0,$vf2,$1
+sqc2 0,0
+sqc2 0,,$1
+sqc2 0,x y,$1
+sqc2 0,$vi1
+.set nomacro;sqc2 0,$vi1
+sqc2 x,$1
+.set nomacro;sqc2 x,$1
+sqc2 x,($1)
+.set nomacro;sqc2 x,4($1)
+sqc2 x,x,$1
+sqc2 x,x($1),$1
+sqc2 x,0
+sqc2 x,0,$1
+sqc2 x,
+sqc2 $vi1,
+sqc2 $vi1,,$1
+sqc2 $vf1,$1
+sqc2 $vf1,($1),$1
+sqc2 $vf1,x
+.set nomacro;sqc2 $vf1,x
+sqc2 $vf1,x,$1
+sqc2 $vf1,$vi1,$1
+sqc2 $at,($1),$1
+sqc2 $at,x
+.set nomacro;sqc2 $at,$vf2
+sqc2 $at,$vf2,$1
+sqc2 $vf1x,$1
+.set nomacro;sqc2 $vf1x,$1
+sqc2 $vf1x,$1,$1
+.set nomacro;sqc2 $vf1x,$vf2
+sqc2 $vf1x,4($1) y
+.set nomacro;sqc2 $vi1x,4($1) y
+sqc2 $vf1 x,($1),$1
+.set nomacro;sqc2 $vf1 x,x
+.set nomacro;sqc2 $vf1 x,$vf2
+sqc2 $vf1 x,4($1) y
+.set nomacro;sqc2 $vf1 x,4($1) y
+.set nomacro;sqc2 $vf1 x,$vi1
+sqc2 $vf1 x,$vi1,$1
+sqc2 $vf01x,($1),$1
+sqc2 $vf01x,x($1)
+.set nomacro;sqc2 $vf01x,x($1)
+sqc2 $vf01x,0
+sqc2 $vf01x,4($1) y,$1
+sqc2 $vf01x,x y,$1
+sqc2 1+$1,$1
+sqc2 1+$1,x($1)
+sqc2 1+$1,,$1
+sqc2 1+$1,x y,$1
+cfc2 $1,$3
+cfc2 ($1),$3
+cfc2 4($1),$3
+cfc2 $2,$1
+cfc2 $2,($1)
+cfc2 $1,x
+cfc2 ,$1
+cfc2 $1 x,$3
+cfc2 x+$1,$3
+cfc2 1+,$3
+cfc2 1/0,$3
+cfc2 $2 $3,$4
+cfc2 $2,$3 x
+cfc2 1 2,$4
+cfc2 (1,$4
+ctc2 $1,$3,$1
+qmtc2 ($1),1
+qmtc2 1/0,1
+qmtc2 $2,1/0
+qmtc2 '\,$2

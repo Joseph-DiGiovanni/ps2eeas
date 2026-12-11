@@ -1,0 +1,221 @@
+# Macro instructions with numbers that are not whole, and numbers too small to be normal
+tle $2,$3,-0.5
+tle $2,$3,-1.5
+tle $2,$3,1.5
+tle $2,$3,1023.5
+tle $2,$3,1024.5
+tle $2,$3,5e9
+tle $2,$3,4294967295.5
+tge $2,$3,-0.5
+tge $2,$3,1023.5
+tge $2,$3,1024.0
+tle $2,$3,-0.0
+tgt $2,$3,-0.5
+tgtu $2,$3,-0.5
+tgtu $2,$3,-4e9
+tgti $2,$3,-0.5
+tle $2,5,-0.5
+tle $2,5,1023.5
+tle $2,5,1025.5
+break -0.5
+break 1023.5
+mul $2,$3,-0.5
+rol $2,$3,-0.5
+rol $2,$3,31.5
+dsll $2,$3,-0.5
+dsll $2,$3,63.5
+l:;beq $2,1e-310,l
+l:;beq $2,1e-307,l
+l:;beq $2,0.5,l
+l:;beq $2,-1e-310,l
+.word 5/1e-310
+.word 5.0/1e-310
+.double 1/1e-310
+.word !1e-310
+.word !1e-307
+.word 1e-310*x
+.word 1e-307*x
+.word 1e-310==0
+.word 1e-310>0
+.word 1e-310<1e-311
+.double 1e-310
+.double 1e-310*1e10
+.double 1e-310+1e-310
+.double -1e-310
+x=1e-310;.word !x
+x=1e-310;.double x*1e10
+.double x*1e10;x=1e-310
+.word !x;x=1e-310
+.word 1e-310*y;x=1
+li.s $f2,1e-310
+li.d $f2,1e-310
+li.d $2,1e-310
+l:;beq $2,x-x,l;x=1e-310
+l:;beq $2,1e-310-1e-310,l
+.float 1e-310
+.word 1e-40*1e40
+.word x%1e-310
+.word x/1e-310
+.word 1e-320*1e320
+.double 2.2250738585072014e-308
+.double 2.2250738585072011e-308
+.word !2.2250738585072014e-308
+.word !2.2250738585072011e-308
+.double 1e-300*1e-10
+.word !(1e-300*1e-10)
+.word 1e-300*1e-10*x
+.double 1e-300*1e-10*1e10
+.double 1e-310*1.0
+.double 3e-310/3
+li.d $f2,1e-300*1e-10
+li.d $2,1e-300*1e-10
+li.d $f2,-1e-310
+.double 0d-1e-310
+.double 0d1e-310
+.double 1d-310
+.float 1e-300*1e-10
+.word !(0-1e-310)
+.double 0d-0.0
+.double -0.0
+.double 0e-0
+.double 0d-0e5
+sq $2,-0.5
+viadd $vi1,$vi2,-0.5
+rem $2,$3,-0.5
+li.s $2,-0.5
+cop0 -0.5
+dsra32 $2,$3,-0.5
+addi $2,-0.5
+or $2,$3,-0.5
+swc1 $f2,-0.5
+ush $2,-0.5($3)
+bgezall $2,-0.5
+nori $2,$3,-0.5
+tlei $2,-0.5
+viaddi $vi1,$vi2,-0.5
+.set noat;sq $2,-0.5
+.set noat;viadd $vi1,$vi2,-0.5
+.set noat;rem $2,$3,-0.5
+.set noat;li.s $2,-0.5
+.set noat;cop0 -0.5
+.set noat;dsra32 $2,$3,-0.5
+.set noat;addi $2,-0.5
+.set noat;or $2,$3,-0.5
+.set noat;swc1 $f2,-0.5
+.set noat;ush $2,-0.5($3)
+.set noat;bgezall $2,-0.5
+.set noat;nori $2,$3,-0.5
+.set noat;tlei $2,-0.5
+.set noat;viaddi $vi1,$vi2,-0.5
+sq $2,-32768.5
+viadd $vi1,$vi2,-32768.5
+rem $2,$3,-32768.5
+li.s $2,-32768.5
+cop0 -32768.5
+dsra32 $2,$3,-32768.5
+addi $2,-32768.5
+or $2,$3,-32768.5
+swc1 $f2,-32768.5
+ush $2,-32768.5($3)
+bgezall $2,-32768.5
+nori $2,$3,-32768.5
+tlei $2,-32768.5
+viaddi $vi1,$vi2,-32768.5
+.set noat;sq $2,-32768.5
+.set noat;viadd $vi1,$vi2,-32768.5
+.set noat;rem $2,$3,-32768.5
+.set noat;li.s $2,-32768.5
+.set noat;cop0 -32768.5
+.set noat;dsra32 $2,$3,-32768.5
+.set noat;addi $2,-32768.5
+.set noat;or $2,$3,-32768.5
+.set noat;swc1 $f2,-32768.5
+.set noat;ush $2,-32768.5($3)
+.set noat;bgezall $2,-32768.5
+.set noat;nori $2,$3,-32768.5
+.set noat;tlei $2,-32768.5
+.set noat;viaddi $vi1,$vi2,-32768.5
+sq $2,-2147483648.5
+viadd $vi1,$vi2,-2147483648.5
+rem $2,$3,-2147483648.5
+li.s $2,-2147483648.5
+cop0 -2147483648.5
+dsra32 $2,$3,-2147483648.5
+addi $2,-2147483648.5
+or $2,$3,-2147483648.5
+swc1 $f2,-2147483648.5
+ush $2,-2147483648.5($3)
+bgezall $2,-2147483648.5
+nori $2,$3,-2147483648.5
+tlei $2,-2147483648.5
+viaddi $vi1,$vi2,-2147483648.5
+.set noat;sq $2,-2147483648.5
+.set noat;viadd $vi1,$vi2,-2147483648.5
+.set noat;rem $2,$3,-2147483648.5
+.set noat;li.s $2,-2147483648.5
+.set noat;cop0 -2147483648.5
+.set noat;dsra32 $2,$3,-2147483648.5
+.set noat;addi $2,-2147483648.5
+.set noat;or $2,$3,-2147483648.5
+.set noat;swc1 $f2,-2147483648.5
+.set noat;ush $2,-2147483648.5($3)
+.set noat;bgezall $2,-2147483648.5
+.set noat;nori $2,$3,-2147483648.5
+.set noat;tlei $2,-2147483648.5
+.set noat;viaddi $vi1,$vi2,-2147483648.5
+sq $2,1023.5
+viadd $vi1,$vi2,1023.5
+rem $2,$3,1023.5
+li.s $2,1023.5
+cop0 1023.5
+dsra32 $2,$3,1023.5
+addi $2,1023.5
+or $2,$3,1023.5
+swc1 $f2,1023.5
+ush $2,1023.5($3)
+bgezall $2,1023.5
+nori $2,$3,1023.5
+tlei $2,1023.5
+viaddi $vi1,$vi2,1023.5
+.set noat;sq $2,1023.5
+.set noat;viadd $vi1,$vi2,1023.5
+.set noat;rem $2,$3,1023.5
+.set noat;li.s $2,1023.5
+.set noat;cop0 1023.5
+.set noat;dsra32 $2,$3,1023.5
+.set noat;addi $2,1023.5
+.set noat;or $2,$3,1023.5
+.set noat;swc1 $f2,1023.5
+.set noat;ush $2,1023.5($3)
+.set noat;bgezall $2,1023.5
+.set noat;nori $2,$3,1023.5
+.set noat;tlei $2,1023.5
+.set noat;viaddi $vi1,$vi2,1023.5
+sq $2,4294967295.5
+viadd $vi1,$vi2,4294967295.5
+rem $2,$3,4294967295.5
+li.s $2,4294967295.5
+cop0 4294967295.5
+dsra32 $2,$3,4294967295.5
+addi $2,4294967295.5
+or $2,$3,4294967295.5
+swc1 $f2,4294967295.5
+ush $2,4294967295.5($3)
+bgezall $2,4294967295.5
+nori $2,$3,4294967295.5
+tlei $2,4294967295.5
+viaddi $vi1,$vi2,4294967295.5
+.set noat;sq $2,4294967295.5
+.set noat;viadd $vi1,$vi2,4294967295.5
+.set noat;rem $2,$3,4294967295.5
+.set noat;li.s $2,4294967295.5
+.set noat;cop0 4294967295.5
+.set noat;dsra32 $2,$3,4294967295.5
+.set noat;addi $2,4294967295.5
+.set noat;or $2,$3,4294967295.5
+.set noat;swc1 $f2,4294967295.5
+.set noat;ush $2,4294967295.5($3)
+.set noat;bgezall $2,4294967295.5
+.set noat;nori $2,$3,4294967295.5
+.set noat;tlei $2,4294967295.5
+.set noat;viaddi $vi1,$vi2,4294967295.5

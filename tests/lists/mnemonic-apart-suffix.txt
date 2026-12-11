@@ -1,0 +1,50 @@
+# A suffix may stand apart from a mnemonic that takes one: blanks then a
+# word starting with "." join it ("add .s", "s .equstr").
+s .equstr "abc"
+s .equstr abc
+s .equ 5
+s .set 5
+s .foo "abc"
+s .equstr "abc",1
+s  .equstr   "abc"
+s:.equstr "abc"
+s nop
+s .equr $2
+s .equstr
+s .macro
+x .equstr "a b"
+l .set 5
+l .equ 5
+c .equ 5
+c .eq.s $f0,$f1
+cvt .equ 5
+s .s $f0,0($2)
+s .d $f0,0($2)
+l .s $f0,0($2)
+s	.equ 5
+s .equ
+sync .l
+sync .equ 5
+li .x 5
+nop .x
+add .s $2,$3,$4
+add  .s $2,$3,$4
+lw .x $2,0($3)
+b .x
+abs .s $f0,$f1
+abs  .s $f0,$f1
+abs	.s $f0,$f1
+vadd .xyz $vf1,$vf2,$vf3
+vadd .xyz $vf1xyz,$vf2xyz,$vf3xyz
+mov .s $f0,$f1
+sync .p
+xx .x
+s . s $f0,0($2)
+s ..s $f0,0($2)
+s .s.x $f0,0($2)
+f: add .s $f0,$f1,$f2
+ADD .S $f0,$f1,$f2
+trunc .w.s $f0,$f1
+vadd .xyzw $vf1,$vf2,$vf3
+vaddx .x $vf1x,$vf2x,$vf3x
+.macro m;nop;.endm;m .x

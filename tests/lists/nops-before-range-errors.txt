@@ -1,0 +1,56 @@
+# Numbers out of range in an instruction that also gets a nop
+y=x;x=$3;mtc0 y,;x=b;b=x*5;.word x;x=y
+y=x;x=$3;mtc0 y,$2;x=b;b=x*5;.word x;x=y
+y=x;x=$3;mtc0 y;x=b;b=x*5;.word x;x=y
+y=x;x=$3;mtc0 $2,y;x=b;b=x*5;.word x;x=y
+y=x;x=$3;add $2,y,;x=b;b=x*5;.word x;x=y
+y=x;x=$3;add y,,$2;x=b;b=x*5;.word x;x=y
+y=x;x=$3;add y,$2,$3 x;x=b;b=x*5;.word x;x=y
+y=x;x=$3;add y,$2,1+;x=b;b=x*5;.word x;x=y
+y=x;x=$3;add $2,1+,y;x=b;b=x*5;.word x;x=y
+y=x;x=$3;add $2 x,y;x=b;b=x*5;.word x;x=y
+y=x;x=$3;foo y;x=b;b=x*5;.word x;x=y
+y=x;x=$3;lw $2,(y);x=b;b=x*5;.word x;x=y
+y=x;x=$3;lw $2,4(y);x=b;b=x*5;.word x;x=y
+y=x;x=$3;lw $2,4(y;x=b;b=x*5;.word x;x=y
+y=x;x=$3;lw y,;x=b;b=x*5;.word x;x=y
+y=x;x=$3;lw ,y;x=b;b=x*5;.word x;x=y
+y=x;x=$3;.set noat;rol y,$2;x=b;b=x*5;.word x;x=y
+y=x;x=$3;x=b;b=x*5;.word x;x=y
+x:.space 0x20000;.set nomacro;ctc1 $4,$31;bc1t x
+x:.space 0x20000;.set noreorder;b 32;ctc1 $4,$31;b 32;bc1t x
+x:.space 0x20000;ctc1 $4,$31;bc1t x
+x:.space 0x20000;.set nomacro;nop;b x
+.set mips1;.set nomacro;cfc1 $5,$31;sgei $5,$5,32768
+.set mips1;.set nomacro;cfc1 $5,$31;sge $5,$5,$4
+.set mips1;.set nomacro;cfc1 $5,$31;addu $5,$5,32768
+.set mips1;.set nomacro;cfc1 $5,$31;sle $5,$5,32768
+.set mips1;.set nomacro;cfc1 $5,$31;sle $5,$5,1
+.set mips1;.set nomacro;cfc1 $5,$31;slt $5,$5,32768
+.set mips1;.set nomacro;cfc1 $5,$31;lw $5,32768($5)
+.set mips1;.set nomacro;cfc1 $5,$31;teq $5,32768
+.set mips1;.set nomacro;cfc1 $5,$31;pref 1,32768($5)
+.set mips1;.set nomacro;cfc1 $5,$31;sll $5,99
+1:.byte 'a\x';.fail .-1b
+1:.byte 1,'\x';.fail .-1b
+1:.byte "a\x";.fail .-1b
+.set nomacro;ctc1 $4,$31;a=z+5;.word 1,a+16;bc1f.bss;y=a
+.set nomacro;ctc1 $4,$31;a=z+5;.word 1,a+16;bc1f foo;y=a
+.set nomacro;ctc1 $4,$31;a=z+5;.word 1,a+16;bc1f 32;y=a
+a=z+5;.word 1,a+16;bc1f .bss;y=a
+a=z+5;.word 1,a+16;b foo;y=a
+.set nomacro;c.lt.s $f1,$f2;a=z+5;.word 1,a+16;.set nomacro;bc1f foo;y=a
+y=3;y=b&y;b=1.;b=y+;.fail y
+y=b&3;b=1.;z=y;.fail y
+y=b&3;b=1.;z=y;.space y
+y=b&3;b=1.;z=y;.align y
+y=b&3;b=1.;z=y;.if y;.print "a";.else;.print "b";.endif
+y=b&3;b=1.;z=y;.rept y;nop;.endr
+y=b&3;b=1.;z=y;.comm c,y
+y=b&3;b=1.;z=y;.size c,y
+y=b&3;b=1.;z=y;.fill y
+y=b&3;b=1.;z=y;.fill 1,y
+y=b&3;b=1.;z=y;.loc 1 y
+y=b&3;b=1.;z=y;.stabn 68,0,y,1
+y=b&3;b=1.;z=y;.frame $sp,y,$31
+y=b&3;b=1.;z=y;.mask y,0
