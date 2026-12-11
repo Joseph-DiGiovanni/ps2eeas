@@ -1,0 +1,24 @@
+# s.s and s.d read only their format letter; the rest of the word is
+# ignored ("s.sx" is s.s).  l.s, l.d and the other families do not.
+s.s.x $f0,0($2)
+s.sxyz $f0,0($2)
+s.s1 $f0,0($2)
+s.s, $f0,0($2)
+s.d.x $f0,0($2)
+s.dd $f0,0($2)
+s.w $f0,0($2)
+s.wx $f0,0($2)
+s.q $f0,0($2)
+l.sx $f0,0($2)
+l.dx $f0,0($2)
+s.x $f0,0($2)
+s.sx $f0,x
+s.sx 5
+s.sx
+S.SX $f0,0($2)
+li.sx $2,1.0
+li.dx $2,1.0
+c.eq.sx $f0,$f1
+s.set 5
+s.dx $f0,4($2)
+s.sx $f31,-4($29)

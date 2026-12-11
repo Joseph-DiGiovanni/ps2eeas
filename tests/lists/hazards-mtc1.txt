@@ -1,0 +1,198 @@
+## header: \t.text
+lw $2,0($4);addu $3,$2,$2
+mtc1 $2,$f0;add.s $f1,$f0,$f0
+mtc1 $2,$f0;add.s $f1,$f2,$f2
+mtc1 $2,$f0;nop;add.s $f1,$f0,$f0
+lwc1 $f0,0($4);add.s $f1,$f0,$f0
+add.s $f0,$f1,$f2;add.s $f1,$f0,$f0
+add.s $f0,$f1,$f2;div.s $f1,$f0,$f0
+add.s $f0,$f1,$f2;div.s $f1,$f2,$f0
+add.s $f0,$f1,$f2;div.s $f1,$f2,$f3
+mul.s $f0,$f1,$f2;div.s $f1,$f0,$f3
+div.s $f0,$f1,$f2;div.s $f1,$f3,$f3
+div.s $f0,$f1,$f2;add.s $f1,$f0,$f3
+c.lt.s $f0,$f1;bc1f 1f;1:
+c.lt.s $f0,$f1;nop;bc1f 1f;1:
+mfc1 $2,$f0;addu $3,$2,$2
+mfhi $2;mult $3,$4
+mflo $2;mult $3,$4
+mflo $2;div $0,$3,$4
+mult $3,$4;mflo $2
+mtc0 $2,$12;addu $3,$3,$3
+cfc1 $2,$31;addu $3,$2,$2
+ctc1 $2,$31;addu $3,$2,$2
+addu $2,$3,$4;j $31
+lw $2,0($4);j $31
+mtc1 $2,$f0
+add.s $f0,$f1,$f2
+c.lt.s $f0,$f1
+mfhi $2
+mult $3,$4
+lw $2,0($4)
+mtc0 $2,$12
+mtc1 $2,$f2;s.d $f2,($2)
+mtc1 $2,$f2;s.d $f2,8($2)
+mtc1 $2,$f2;s.d $f2,8
+mtc1 $2,$f2;sdc1 $f2,8($2)
+mtc1 $2,$f2;sdc1 $f2,($2)
+mtc1 $2,$f2;s.s $f2,($2)
+mtc1 $2,$f2;s.s $f2,8($2)
+mtc1 $2,$f2;s.s $f2,x
+mtc1 $2,$f2;s.d $f2,x
+mtc1 $2,$f2;l.s $f2,8($2)
+mtc1 $2,$f2;swc1 $f2,x
+mtc1 $2,$f2;swc1 $2,8($2)
+mtc1 $2,$f2;swc1 $2,($2)
+mtc1 $2,$f2;s.s $2,8($2)
+mtc1 $2,$f2;mfc1 $2,$2
+mtc1 $2,$f2;mfc1 $2,$f2
+mtc1 $2,$2;mfc1 $2,$2
+mtc1 $2,$2;mfc1 $2,$f2
+mtc1 $2,$2;swc1 $2,8($2)
+mtc1 $2,$2;swc1 $f2,8($2)
+mtc1 $2,$2;swc1 $f2,($2)
+mtc1 $2,$2;swc1 $2,($2)
+mtc1 $2,$f4;swc1 $6,8($4)
+mtc1 $2,$f4;swc1 $f6,8($4)
+mtc1 $2,$4;swc1 $f6,8($4)
+mtc1 $2,$4;swc1 $f6,($4)
+mtc1 $2,$4;lw $5,($4)
+mtc1 $2,$4;addu $5,$4,$2
+mtc1 $4,$f4;lw $5,($4)
+mtc1 $4,$2;lw $5,($4)
+mtc1 $4,$2;lw $5,($2)
+mtc1 $4,$2;add.s $f1,$f2,$f3
+mtc1 $4,$2;add.s $f1,$f3,$f2
+mtc1 $4,$2;c.eq.s $f3,$f2
+mtc1 $4,$2;c.eq.s $f2,$f3
+mtc1 $4,$2;move $3,$2
+mtc1 $4,$2;move $2,$3
+mtc1 $4,$2;move $2,$2
+mtc1 $4,$2;sw $2,4($3)
+mtc1 $4,$2;s.s $f2,x
+mtc1 $4,$f2;ctc1 $2,$f2
+mtc1 $4,$f2;cfc1 $2,$f2
+mtc1 $4,$f2;ctc1 $f2,$31
+mtc1 $4,$2;dmfc1 $5,$2
+mtc1 $4,$f2;dmfc1 $5,$f2
+dmtc1 $4,$f2;mfc1 $5,$f2
+dmtc1 $4,$f2;add.s $f1,$f2,$f2
+li.s $f2,1.5;mfc1 $5,$f2
+li.s $f2,1.5;s.s $f2,8($2)
+li.s $f2,1.5;s.d $f2,8($2)
+li.s $f2,1.5;s.d $f2,($2)
+li.d $f2,1.5;s.d $f2,($2)
+li.d $f2,1.5;s.d $f2,8($2)
+li.d $f2,1.5;s.s $f3,8($2)
+li.d $f2,1.5;add.s $f3,$f3,$f3
+li.d $f2,1.5;add.s $f3,$f2,$f3
+li.s $2,1.5;mfc1 $5,$f2
+l.d $f2,x;s.s $f3,x
+ctc1 $2,$31;bc1f 1b
+ctc1 $2,$30;bc1f 1b
+ctc1 $2,$0;bc1f 1b
+ctc1 $2,$f31;bc1f 1b
+ctc1 $2,$ra;bc1f 1b
+ctc1 $2,$15;bc1f 1b
+ctc1 $31,$2;bc1f 1b
+ctc1 $2,$31;nop;bc1f 1b
+ctc1 $2,$31;nop;nop;bc1f 1b
+ctc1 $2,$1;nop;bc1f 1b
+sync.p;vcallms 8
+sync.p;vcallmsr
+sync.p;vcallmsr $vi27
+sync.p;nop;vcallmsr
+sync;vcallmsr
+sync.l;vcallmsr
+sync.l;div.s $f1,$f2,$f3
+sync.p;add.s $f1,$f2,$f3
+sync.p;vwaitq
+sync.p;vsqrt Q,$vf1x
+sync.p;vrsqrt Q,$vf1x,$vf1x
+sync.p;div $2,$3
+1:;vcallmsr
+1:;nop;vcallmsr
+beq $2,$3,1b;vcallmsr
+1:;nop;nop;nop;mtc1 $2,$f2;s.d $f2,($2)
+1:;nop;nop;nop;mtc1 $2,$f2;s.d $f2,8($2)
+1:;nop;nop;nop;mtc1 $2,$f2;s.d $f2,8
+1:;nop;nop;nop;mtc1 $2,$f2;sdc1 $f2,8($2)
+1:;nop;nop;nop;mtc1 $2,$f2;sdc1 $f2,($2)
+1:;nop;nop;nop;mtc1 $2,$f2;s.s $f2,($2)
+1:;nop;nop;nop;mtc1 $2,$f2;s.s $f2,8($2)
+1:;nop;nop;nop;mtc1 $2,$f2;s.s $f2,x
+1:;nop;nop;nop;mtc1 $2,$f2;s.d $f2,x
+1:;nop;nop;nop;mtc1 $2,$f2;l.s $f2,8($2)
+1:;nop;nop;nop;mtc1 $2,$f2;swc1 $f2,x
+1:;nop;nop;nop;mtc1 $2,$f2;swc1 $2,8($2)
+1:;nop;nop;nop;mtc1 $2,$f2;swc1 $2,($2)
+1:;nop;nop;nop;mtc1 $2,$f2;s.s $2,8($2)
+1:;nop;nop;nop;mtc1 $2,$f2;mfc1 $2,$2
+1:;nop;nop;nop;mtc1 $2,$f2;mfc1 $2,$f2
+1:;nop;nop;nop;mtc1 $2,$2;mfc1 $2,$2
+1:;nop;nop;nop;mtc1 $2,$2;mfc1 $2,$f2
+1:;nop;nop;nop;mtc1 $2,$2;swc1 $2,8($2)
+1:;nop;nop;nop;mtc1 $2,$2;swc1 $f2,8($2)
+1:;nop;nop;nop;mtc1 $2,$2;swc1 $f2,($2)
+1:;nop;nop;nop;mtc1 $2,$2;swc1 $2,($2)
+1:;nop;nop;nop;mtc1 $2,$f4;swc1 $6,8($4)
+1:;nop;nop;nop;mtc1 $2,$f4;swc1 $f6,8($4)
+1:;nop;nop;nop;mtc1 $2,$4;swc1 $f6,8($4)
+1:;nop;nop;nop;mtc1 $2,$4;swc1 $f6,($4)
+1:;nop;nop;nop;mtc1 $2,$4;lw $5,($4)
+1:;nop;nop;nop;mtc1 $2,$4;addu $5,$4,$2
+1:;nop;nop;nop;mtc1 $4,$f4;lw $5,($4)
+1:;nop;nop;nop;mtc1 $4,$2;lw $5,($4)
+1:;nop;nop;nop;mtc1 $4,$2;lw $5,($2)
+1:;nop;nop;nop;mtc1 $4,$2;add.s $f1,$f2,$f3
+1:;nop;nop;nop;mtc1 $4,$2;add.s $f1,$f3,$f2
+1:;nop;nop;nop;mtc1 $4,$2;c.eq.s $f3,$f2
+1:;nop;nop;nop;mtc1 $4,$2;c.eq.s $f2,$f3
+1:;nop;nop;nop;mtc1 $4,$2;move $3,$2
+1:;nop;nop;nop;mtc1 $4,$2;move $2,$3
+1:;nop;nop;nop;mtc1 $4,$2;move $2,$2
+1:;nop;nop;nop;mtc1 $4,$2;sw $2,4($3)
+1:;nop;nop;nop;mtc1 $4,$2;s.s $f2,x
+1:;nop;nop;nop;mtc1 $4,$f2;ctc1 $2,$f2
+1:;nop;nop;nop;mtc1 $4,$f2;cfc1 $2,$f2
+1:;nop;nop;nop;mtc1 $4,$f2;ctc1 $f2,$31
+1:;nop;nop;nop;mtc1 $4,$2;dmfc1 $5,$2
+1:;nop;nop;nop;mtc1 $4,$f2;dmfc1 $5,$f2
+1:;nop;nop;nop;dmtc1 $4,$f2;mfc1 $5,$f2
+1:;nop;nop;nop;dmtc1 $4,$f2;add.s $f1,$f2,$f2
+1:;nop;nop;nop;li.s $f2,1.5;mfc1 $5,$f2
+1:;nop;nop;nop;li.s $f2,1.5;s.s $f2,8($2)
+1:;nop;nop;nop;li.s $f2,1.5;s.d $f2,8($2)
+1:;nop;nop;nop;li.s $f2,1.5;s.d $f2,($2)
+1:;nop;nop;nop;li.d $f2,1.5;s.d $f2,($2)
+1:;nop;nop;nop;li.d $f2,1.5;s.d $f2,8($2)
+1:;nop;nop;nop;li.d $f2,1.5;s.s $f3,8($2)
+1:;nop;nop;nop;li.d $f2,1.5;add.s $f3,$f3,$f3
+1:;nop;nop;nop;li.d $f2,1.5;add.s $f3,$f2,$f3
+1:;nop;nop;nop;li.s $2,1.5;mfc1 $5,$f2
+1:;nop;nop;nop;l.d $f2,x;s.s $f3,x
+1:;nop;nop;nop;ctc1 $2,$31;bc1f 1b
+1:;nop;nop;nop;ctc1 $2,$30;bc1f 1b
+1:;nop;nop;nop;ctc1 $2,$0;bc1f 1b
+1:;nop;nop;nop;ctc1 $2,$f31;bc1f 1b
+1:;nop;nop;nop;ctc1 $2,$ra;bc1f 1b
+1:;nop;nop;nop;ctc1 $2,$15;bc1f 1b
+1:;nop;nop;nop;ctc1 $31,$2;bc1f 1b
+1:;nop;nop;nop;ctc1 $2,$31;nop;bc1f 1b
+1:;nop;nop;nop;ctc1 $2,$31;nop;nop;bc1f 1b
+1:;nop;nop;nop;ctc1 $2,$1;nop;bc1f 1b
+1:;nop;nop;nop;sync.p;vcallms 8
+1:;nop;nop;nop;sync.p;vcallmsr
+1:;nop;nop;nop;sync.p;vcallmsr $vi27
+1:;nop;nop;nop;sync.p;nop;vcallmsr
+1:;nop;nop;nop;sync;vcallmsr
+1:;nop;nop;nop;sync.l;vcallmsr
+1:;nop;nop;nop;sync.l;div.s $f1,$f2,$f3
+1:;nop;nop;nop;sync.p;add.s $f1,$f2,$f3
+1:;nop;nop;nop;sync.p;vwaitq
+1:;nop;nop;nop;sync.p;vsqrt Q,$vf1x
+1:;nop;nop;nop;sync.p;vrsqrt Q,$vf1x,$vf1x
+1:;nop;nop;nop;sync.p;div $2,$3
+1:;nop;nop;nop;1:;vcallmsr
+1:;nop;nop;nop;1:;nop;vcallmsr
+1:;nop;nop;nop;beq $2,$3,1b;vcallmsr

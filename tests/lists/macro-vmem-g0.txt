@@ -1,0 +1,19 @@
+# Macro instructions: vmem-g0, one test per class of operand.
+## header:
+## opt: -G0
+.extern es,4;.text;lqc2 $vf5,es;fwd:
+.comm cs,4;.text;lqc2 $vf5,cs;fwd:
+.lcomm ls,4;.text;lqc2 $vf5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;lqc2 $vf5,lsd;fwd:
+.extern es,4;.text;.set noreorder;lqc2 $vf5,es;fwd:
+.comm cs,4;.text;.set noreorder;lqc2 $vf5,cs;fwd:
+.lcomm ls,4;.text;.set noreorder;lqc2 $vf5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;lqc2 $vf5,lsd;fwd:
+.extern es,4;.text;sqc2 $vf5,es;fwd:
+.comm cs,4;.text;sqc2 $vf5,cs;fwd:
+.lcomm ls,4;.text;sqc2 $vf5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;sqc2 $vf5,lsd;fwd:
+.extern es,4;.text;.set noreorder;sqc2 $vf5,es;fwd:
+.comm cs,4;.text;.set noreorder;sqc2 $vf5,cs;fwd:
+.lcomm ls,4;.text;.set noreorder;sqc2 $vf5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;sqc2 $vf5,lsd;fwd:

@@ -1,0 +1,690 @@
+# Macro instructions: address, one test per class of operand.
+## header:
+.text;la $5,-9223372036854775808;fwd:
+.text;.set noreorder;la $5,-9223372036854775808;fwd:
+.text;la $5,ext;fwd:
+.text;la $5,ext+4;fwd:
+.text;la $5,ext-4;fwd:
+.text;la $5,ext+0x7fff;fwd:
+.text;la $5,ext+0x8000;fwd:
+.text;la $5,ext+0x12345;fwd:
+.extern es,4;.text;la $5,es;fwd:
+.extern es,4;.text;la $5,es+4;fwd:
+.extern eb,16;.text;la $5,eb;fwd:
+.comm cs,4;.text;la $5,cs;fwd:
+.comm cs,4;.text;la $5,cs+4;fwd:
+.comm cb,16;.text;la $5,cb;fwd:
+.lcomm ls,4;.text;la $5,ls;fwd:
+.lcomm lb,16;.text;la $5,lb;fwd:
+.data;.word 0;ld:	.word 0;.text;la $5,ld;fwd:
+.data;.word 0;ld:	.word 0;.text;la $5,ld+0x12345;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;la $5,lsd;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;la $5,lsd+4;fwd:
+.text;la $5,fwd;fwd:
+absq = 0x12345;.text;la $5,absq;fwd:
+abss = 0x10;.text;la $5,abss;fwd:
+.text;.set noreorder;la $5,ext;fwd:
+.text;.set noreorder;la $5,ext+4;fwd:
+.text;.set noreorder;la $5,ext-4;fwd:
+.text;.set noreorder;la $5,ext+0x7fff;fwd:
+.text;.set noreorder;la $5,ext+0x8000;fwd:
+.text;.set noreorder;la $5,ext+0x12345;fwd:
+.extern es,4;.text;.set noreorder;la $5,es;fwd:
+.extern es,4;.text;.set noreorder;la $5,es+4;fwd:
+.extern eb,16;.text;.set noreorder;la $5,eb;fwd:
+.comm cs,4;.text;.set noreorder;la $5,cs;fwd:
+.comm cs,4;.text;.set noreorder;la $5,cs+4;fwd:
+.comm cb,16;.text;.set noreorder;la $5,cb;fwd:
+.lcomm ls,4;.text;.set noreorder;la $5,ls;fwd:
+.lcomm lb,16;.text;.set noreorder;la $5,lb;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;la $5,ld;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;la $5,ld+0x12345;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;la $5,lsd;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;la $5,lsd+4;fwd:
+.text;.set noreorder;la $5,fwd;fwd:
+absq = 0x12345;.text;.set noreorder;la $5,absq;fwd:
+abss = 0x10;.text;.set noreorder;la $5,abss;fwd:
+.text;la $5,-9223372036854775808($6);fwd:
+.text;la $5,-32768($6);fwd:
+.text;.set noreorder;la $5,-9223372036854775808($6);fwd:
+.text;.set noreorder;la $5,-32768($6);fwd:
+.text;la $5,ext($6);fwd:
+.text;la $5,ext+4($6);fwd:
+.text;la $5,ext-4($6);fwd:
+.text;la $5,ext+0x7fff($6);fwd:
+.text;la $5,ext+0x8000($6);fwd:
+.text;la $5,ext+0x12345($6);fwd:
+.extern es,4;.text;la $5,es($6);fwd:
+.extern es,4;.text;la $5,es+4($6);fwd:
+.extern eb,16;.text;la $5,eb($6);fwd:
+.comm cs,4;.text;la $5,cs($6);fwd:
+.comm cs,4;.text;la $5,cs+4($6);fwd:
+.comm cb,16;.text;la $5,cb($6);fwd:
+.lcomm ls,4;.text;la $5,ls($6);fwd:
+.lcomm lb,16;.text;la $5,lb($6);fwd:
+.data;.word 0;ld:	.word 0;.text;la $5,ld($6);fwd:
+.data;.word 0;ld:	.word 0;.text;la $5,ld+0x12345($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;la $5,lsd($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;la $5,lsd+4($6);fwd:
+.text;la $5,fwd($6);fwd:
+absq = 0x12345;.text;la $5,absq($6);fwd:
+abss = 0x10;.text;la $5,abss($6);fwd:
+.text;.set noreorder;la $5,ext($6);fwd:
+.text;.set noreorder;la $5,ext+4($6);fwd:
+.text;.set noreorder;la $5,ext-4($6);fwd:
+.text;.set noreorder;la $5,ext+0x7fff($6);fwd:
+.text;.set noreorder;la $5,ext+0x8000($6);fwd:
+.text;.set noreorder;la $5,ext+0x12345($6);fwd:
+.extern es,4;.text;.set noreorder;la $5,es($6);fwd:
+.extern es,4;.text;.set noreorder;la $5,es+4($6);fwd:
+.extern eb,16;.text;.set noreorder;la $5,eb($6);fwd:
+.comm cs,4;.text;.set noreorder;la $5,cs($6);fwd:
+.comm cs,4;.text;.set noreorder;la $5,cs+4($6);fwd:
+.comm cb,16;.text;.set noreorder;la $5,cb($6);fwd:
+.lcomm ls,4;.text;.set noreorder;la $5,ls($6);fwd:
+.lcomm lb,16;.text;.set noreorder;la $5,lb($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;la $5,ld($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;la $5,ld+0x12345($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;la $5,lsd($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;la $5,lsd+4($6);fwd:
+.text;.set noreorder;la $5,fwd($6);fwd:
+absq = 0x12345;.text;.set noreorder;la $5,absq($6);fwd:
+abss = 0x10;.text;.set noreorder;la $5,abss($6);fwd:
+.text;la $5,($6);fwd:
+.text;.set noreorder;la $5,($6);fwd:
+.text;dla $5,-9223372036854775808;fwd:
+.text;dla $5,2147483648;fwd:
+.text;.set noreorder;dla $5,-9223372036854775808;fwd:
+.text;.set noreorder;dla $5,2147483648;fwd:
+.text;dla $5,ext;fwd:
+.text;dla $5,ext+4;fwd:
+.text;dla $5,ext-4;fwd:
+.text;dla $5,ext+0x7fff;fwd:
+.text;dla $5,ext+0x8000;fwd:
+.text;dla $5,ext+0x12345;fwd:
+.extern es,4;.text;dla $5,es+4;fwd:
+.extern eb,16;.text;dla $5,eb;fwd:
+.comm cs,4;.text;dla $5,cs+4;fwd:
+.comm cb,16;.text;dla $5,cb;fwd:
+.lcomm lb,16;.text;dla $5,lb;fwd:
+.data;.word 0;ld:	.word 0;.text;dla $5,ld;fwd:
+.data;.word 0;ld:	.word 0;.text;dla $5,ld+0x12345;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;dla $5,lsd+4;fwd:
+.text;dla $5,fwd;fwd:
+.extern es,4;.text;dla $5,es;fwd:
+.comm cs,4;.text;dla $5,cs;fwd:
+.lcomm ls,4;.text;dla $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;dla $5,lsd;fwd:
+absq = 0x12345;.text;dla $5,absq;fwd:
+abss = 0x10;.text;dla $5,abss;fwd:
+.text;.set noreorder;dla $5,ext;fwd:
+.text;.set noreorder;dla $5,ext+4;fwd:
+.text;.set noreorder;dla $5,ext-4;fwd:
+.text;.set noreorder;dla $5,ext+0x7fff;fwd:
+.text;.set noreorder;dla $5,ext+0x8000;fwd:
+.text;.set noreorder;dla $5,ext+0x12345;fwd:
+.extern es,4;.text;.set noreorder;dla $5,es+4;fwd:
+.extern eb,16;.text;.set noreorder;dla $5,eb;fwd:
+.comm cs,4;.text;.set noreorder;dla $5,cs+4;fwd:
+.comm cb,16;.text;.set noreorder;dla $5,cb;fwd:
+.lcomm lb,16;.text;.set noreorder;dla $5,lb;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;dla $5,ld;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;dla $5,ld+0x12345;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;dla $5,lsd+4;fwd:
+.text;.set noreorder;dla $5,fwd;fwd:
+.extern es,4;.text;.set noreorder;dla $5,es;fwd:
+.comm cs,4;.text;.set noreorder;dla $5,cs;fwd:
+.lcomm ls,4;.text;.set noreorder;dla $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;dla $5,lsd;fwd:
+absq = 0x12345;.text;.set noreorder;dla $5,absq;fwd:
+abss = 0x10;.text;.set noreorder;dla $5,abss;fwd:
+.text;dla $5,-9223372036854775808($6);fwd:
+.text;dla $5,-32768($6);fwd:
+.text;.set noreorder;dla $5,-9223372036854775808($6);fwd:
+.text;.set noreorder;dla $5,-32768($6);fwd:
+.text;dla $5,ext($6);fwd:
+.text;dla $5,ext+4($6);fwd:
+.text;dla $5,ext-4($6);fwd:
+.text;dla $5,ext+0x7fff($6);fwd:
+.text;dla $5,ext+0x8000($6);fwd:
+.text;dla $5,ext+0x12345($6);fwd:
+.extern es,4;.text;dla $5,es($6);fwd:
+.extern es,4;.text;dla $5,es+4($6);fwd:
+.extern eb,16;.text;dla $5,eb($6);fwd:
+.comm cs,4;.text;dla $5,cs($6);fwd:
+.comm cs,4;.text;dla $5,cs+4($6);fwd:
+.comm cb,16;.text;dla $5,cb($6);fwd:
+.lcomm ls,4;.text;dla $5,ls($6);fwd:
+.lcomm lb,16;.text;dla $5,lb($6);fwd:
+.data;.word 0;ld:	.word 0;.text;dla $5,ld($6);fwd:
+.data;.word 0;ld:	.word 0;.text;dla $5,ld+0x12345($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;dla $5,lsd($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;dla $5,lsd+4($6);fwd:
+.text;dla $5,fwd($6);fwd:
+absq = 0x12345;.text;dla $5,absq($6);fwd:
+abss = 0x10;.text;dla $5,abss($6);fwd:
+.text;.set noreorder;dla $5,ext($6);fwd:
+.text;.set noreorder;dla $5,ext+4($6);fwd:
+.text;.set noreorder;dla $5,ext-4($6);fwd:
+.text;.set noreorder;dla $5,ext+0x7fff($6);fwd:
+.text;.set noreorder;dla $5,ext+0x8000($6);fwd:
+.text;.set noreorder;dla $5,ext+0x12345($6);fwd:
+.extern es,4;.text;.set noreorder;dla $5,es($6);fwd:
+.extern es,4;.text;.set noreorder;dla $5,es+4($6);fwd:
+.extern eb,16;.text;.set noreorder;dla $5,eb($6);fwd:
+.comm cs,4;.text;.set noreorder;dla $5,cs($6);fwd:
+.comm cs,4;.text;.set noreorder;dla $5,cs+4($6);fwd:
+.comm cb,16;.text;.set noreorder;dla $5,cb($6);fwd:
+.lcomm ls,4;.text;.set noreorder;dla $5,ls($6);fwd:
+.lcomm lb,16;.text;.set noreorder;dla $5,lb($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;dla $5,ld($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;dla $5,ld+0x12345($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;dla $5,lsd($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;dla $5,lsd+4($6);fwd:
+.text;.set noreorder;dla $5,fwd($6);fwd:
+absq = 0x12345;.text;.set noreorder;dla $5,absq($6);fwd:
+abss = 0x10;.text;.set noreorder;dla $5,abss($6);fwd:
+.text;dla $5,($6);fwd:
+.text;.set noreorder;dla $5,($6);fwd:
+.text;.set noat;la $5,3;fwd:
+.text;.set nomacro;la $5,3;fwd:
+.text;.set noreorder;.set noat;la $5,3;fwd:
+.text;la $0,3;fwd:
+.text;.set noreorder;la $0,3;fwd:
+.text;.set noat;la $0,3;fwd:
+.text;.set nomacro;la $0,3;fwd:
+.text;.set noreorder;.set noat;la $0,3;fwd:
+.text;la $1,3;fwd:
+.text;.set noreorder;la $1,3;fwd:
+.text;.set noat;la $1,3;fwd:
+.text;.set nomacro;la $1,3;fwd:
+.text;.set noreorder;.set noat;la $1,3;fwd:
+.text;.set noat;la $5,ext;fwd:
+.text;.set noat;la $5,ext+0x8000;fwd:
+.comm cs,4;.text;.set noat;la $5,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;la $5,ld;fwd:
+.text;.set nomacro;la $5,ext;fwd:
+.text;.set nomacro;la $5,ext+0x8000;fwd:
+.comm cs,4;.text;.set nomacro;la $5,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;la $5,ld;fwd:
+.text;.set noreorder;.set noat;la $5,ext;fwd:
+.text;.set noreorder;.set noat;la $5,ext+0x8000;fwd:
+.comm cs,4;.text;.set noreorder;.set noat;la $5,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;la $5,ld;fwd:
+.text;la $0,ext;fwd:
+.text;la $0,ext+0x8000;fwd:
+.comm cs,4;.text;la $0,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;la $0,ld;fwd:
+.text;.set noreorder;la $0,ext;fwd:
+.text;.set noreorder;la $0,ext+0x8000;fwd:
+.comm cs,4;.text;.set noreorder;la $0,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;la $0,ld;fwd:
+.text;.set noat;la $0,ext;fwd:
+.text;.set noat;la $0,ext+0x8000;fwd:
+.comm cs,4;.text;.set noat;la $0,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;la $0,ld;fwd:
+.text;.set nomacro;la $0,ext;fwd:
+.text;.set nomacro;la $0,ext+0x8000;fwd:
+.comm cs,4;.text;.set nomacro;la $0,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;la $0,ld;fwd:
+.text;.set noreorder;.set noat;la $0,ext;fwd:
+.text;.set noreorder;.set noat;la $0,ext+0x8000;fwd:
+.comm cs,4;.text;.set noreorder;.set noat;la $0,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;la $0,ld;fwd:
+.text;la $1,ext;fwd:
+.text;la $1,ext+0x8000;fwd:
+.comm cs,4;.text;la $1,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;la $1,ld;fwd:
+.text;.set noreorder;la $1,ext;fwd:
+.text;.set noreorder;la $1,ext+0x8000;fwd:
+.comm cs,4;.text;.set noreorder;la $1,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;la $1,ld;fwd:
+.text;.set noat;la $1,ext;fwd:
+.text;.set noat;la $1,ext+0x8000;fwd:
+.comm cs,4;.text;.set noat;la $1,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;la $1,ld;fwd:
+.text;.set nomacro;la $1,ext;fwd:
+.text;.set nomacro;la $1,ext+0x8000;fwd:
+.comm cs,4;.text;.set nomacro;la $1,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;la $1,ld;fwd:
+.text;.set noreorder;.set noat;la $1,ext;fwd:
+.text;.set noreorder;.set noat;la $1,ext+0x8000;fwd:
+.comm cs,4;.text;.set noreorder;.set noat;la $1,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;la $1,ld;fwd:
+.text;.set noat;la $5,3($6);fwd:
+.text;.set noat;la $5,32768($6);fwd:
+.text;.set nomacro;la $5,3($6);fwd:
+.text;.set noreorder;.set noat;la $5,3($6);fwd:
+.text;.set noreorder;.set noat;la $5,32768($6);fwd:
+.text;la $5,3($5);fwd:
+.text;la $5,32768($5);fwd:
+.text;.set noreorder;la $5,3($5);fwd:
+.text;.set noreorder;la $5,32768($5);fwd:
+.text;.set noat;la $5,3($5);fwd:
+.text;.set noat;la $5,32768($5);fwd:
+.text;.set nomacro;la $5,3($5);fwd:
+.text;.set noreorder;.set noat;la $5,3($5);fwd:
+.text;.set noreorder;.set noat;la $5,32768($5);fwd:
+.text;la $0,3($6);fwd:
+.text;la $0,32768($6);fwd:
+.text;.set noreorder;la $0,3($6);fwd:
+.text;.set noreorder;la $0,32768($6);fwd:
+.text;.set noat;la $0,3($6);fwd:
+.text;.set noat;la $0,32768($6);fwd:
+.text;.set nomacro;la $0,3($6);fwd:
+.text;.set noreorder;.set noat;la $0,3($6);fwd:
+.text;.set noreorder;.set noat;la $0,32768($6);fwd:
+.text;la $5,3($0);fwd:
+.text;.set noreorder;la $5,3($0);fwd:
+.text;.set noat;la $5,3($0);fwd:
+.text;.set nomacro;la $5,3($0);fwd:
+.text;.set noreorder;.set noat;la $5,3($0);fwd:
+.text;la $1,3($6);fwd:
+.text;la $1,32768($6);fwd:
+.text;.set noreorder;la $1,3($6);fwd:
+.text;.set noreorder;la $1,32768($6);fwd:
+.text;.set noat;la $1,3($6);fwd:
+.text;.set noat;la $1,32768($6);fwd:
+.text;.set nomacro;la $1,3($6);fwd:
+.text;.set noreorder;.set noat;la $1,3($6);fwd:
+.text;.set noreorder;.set noat;la $1,32768($6);fwd:
+.text;la $5,3($1);fwd:
+.text;la $5,32768($1);fwd:
+.text;.set noreorder;la $5,3($1);fwd:
+.text;.set noreorder;la $5,32768($1);fwd:
+.text;.set noat;la $5,3($1);fwd:
+.text;.set noat;la $5,32768($1);fwd:
+.text;.set nomacro;la $5,3($1);fwd:
+.text;.set noreorder;.set noat;la $5,3($1);fwd:
+.text;.set noreorder;.set noat;la $5,32768($1);fwd:
+.text;.set noat;la $5,ext($6);fwd:
+.text;.set noat;la $5,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noat;la $5,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;la $5,ld($6);fwd:
+.text;.set nomacro;la $5,ext($6);fwd:
+.text;.set nomacro;la $5,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set nomacro;la $5,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;la $5,ld($6);fwd:
+.text;.set noreorder;.set noat;la $5,ext($6);fwd:
+.text;.set noreorder;.set noat;la $5,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noreorder;.set noat;la $5,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;la $5,ld($6);fwd:
+.text;la $5,ext($5);fwd:
+.text;la $5,ext+0x8000($5);fwd:
+.comm cs,4;.text;la $5,cs($5);fwd:
+.data;.word 0;ld:	.word 0;.text;la $5,ld($5);fwd:
+.text;.set noreorder;la $5,ext($5);fwd:
+.text;.set noreorder;la $5,ext+0x8000($5);fwd:
+.comm cs,4;.text;.set noreorder;la $5,cs($5);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;la $5,ld($5);fwd:
+.text;.set noat;la $5,ext($5);fwd:
+.text;.set noat;la $5,ext+0x8000($5);fwd:
+.comm cs,4;.text;.set noat;la $5,cs($5);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;la $5,ld($5);fwd:
+.text;.set nomacro;la $5,ext($5);fwd:
+.text;.set nomacro;la $5,ext+0x8000($5);fwd:
+.comm cs,4;.text;.set nomacro;la $5,cs($5);fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;la $5,ld($5);fwd:
+.text;.set noreorder;.set noat;la $5,ext($5);fwd:
+.text;.set noreorder;.set noat;la $5,ext+0x8000($5);fwd:
+.comm cs,4;.text;.set noreorder;.set noat;la $5,cs($5);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;la $5,ld($5);fwd:
+.text;la $0,ext($6);fwd:
+.text;la $0,ext+0x8000($6);fwd:
+.comm cs,4;.text;la $0,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;la $0,ld($6);fwd:
+.text;.set noreorder;la $0,ext($6);fwd:
+.text;.set noreorder;la $0,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noreorder;la $0,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;la $0,ld($6);fwd:
+.text;.set noat;la $0,ext($6);fwd:
+.text;.set noat;la $0,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noat;la $0,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;la $0,ld($6);fwd:
+.text;.set nomacro;la $0,ext($6);fwd:
+.text;.set nomacro;la $0,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set nomacro;la $0,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;la $0,ld($6);fwd:
+.text;.set noreorder;.set noat;la $0,ext($6);fwd:
+.text;.set noreorder;.set noat;la $0,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noreorder;.set noat;la $0,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;la $0,ld($6);fwd:
+.text;la $5,ext($0);fwd:
+.text;la $5,ext+0x8000($0);fwd:
+.comm cs,4;.text;la $5,cs($0);fwd:
+.data;.word 0;ld:	.word 0;.text;la $5,ld($0);fwd:
+.text;.set noreorder;la $5,ext($0);fwd:
+.text;.set noreorder;la $5,ext+0x8000($0);fwd:
+.comm cs,4;.text;.set noreorder;la $5,cs($0);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;la $5,ld($0);fwd:
+.text;.set noat;la $5,ext($0);fwd:
+.text;.set noat;la $5,ext+0x8000($0);fwd:
+.comm cs,4;.text;.set noat;la $5,cs($0);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;la $5,ld($0);fwd:
+.text;.set nomacro;la $5,ext($0);fwd:
+.text;.set nomacro;la $5,ext+0x8000($0);fwd:
+.comm cs,4;.text;.set nomacro;la $5,cs($0);fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;la $5,ld($0);fwd:
+.text;.set noreorder;.set noat;la $5,ext($0);fwd:
+.text;.set noreorder;.set noat;la $5,ext+0x8000($0);fwd:
+.comm cs,4;.text;.set noreorder;.set noat;la $5,cs($0);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;la $5,ld($0);fwd:
+.text;la $1,ext($6);fwd:
+.text;la $1,ext+0x8000($6);fwd:
+.comm cs,4;.text;la $1,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;la $1,ld($6);fwd:
+.text;.set noreorder;la $1,ext($6);fwd:
+.text;.set noreorder;la $1,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noreorder;la $1,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;la $1,ld($6);fwd:
+.text;.set noat;la $1,ext($6);fwd:
+.text;.set noat;la $1,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noat;la $1,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;la $1,ld($6);fwd:
+.text;.set nomacro;la $1,ext($6);fwd:
+.text;.set nomacro;la $1,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set nomacro;la $1,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;la $1,ld($6);fwd:
+.text;.set noreorder;.set noat;la $1,ext($6);fwd:
+.text;.set noreorder;.set noat;la $1,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noreorder;.set noat;la $1,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;la $1,ld($6);fwd:
+.text;la $5,ext($1);fwd:
+.text;la $5,ext+0x8000($1);fwd:
+.comm cs,4;.text;la $5,cs($1);fwd:
+.data;.word 0;ld:	.word 0;.text;la $5,ld($1);fwd:
+.text;.set noreorder;la $5,ext($1);fwd:
+.text;.set noreorder;la $5,ext+0x8000($1);fwd:
+.comm cs,4;.text;.set noreorder;la $5,cs($1);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;la $5,ld($1);fwd:
+.text;.set noat;la $5,ext($1);fwd:
+.text;.set noat;la $5,ext+0x8000($1);fwd:
+.comm cs,4;.text;.set noat;la $5,cs($1);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;la $5,ld($1);fwd:
+.text;.set nomacro;la $5,ext($1);fwd:
+.text;.set nomacro;la $5,ext+0x8000($1);fwd:
+.comm cs,4;.text;.set nomacro;la $5,cs($1);fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;la $5,ld($1);fwd:
+.text;.set noreorder;.set noat;la $5,ext($1);fwd:
+.text;.set noreorder;.set noat;la $5,ext+0x8000($1);fwd:
+.comm cs,4;.text;.set noreorder;.set noat;la $5,cs($1);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;la $5,ld($1);fwd:
+.text;.set noat;la $5,($6);fwd:
+.text;.set nomacro;la $5,($6);fwd:
+.text;.set noreorder;.set noat;la $5,($6);fwd:
+.text;la $5,($5);fwd:
+.text;.set noreorder;la $5,($5);fwd:
+.text;.set noat;la $5,($5);fwd:
+.text;.set nomacro;la $5,($5);fwd:
+.text;.set noreorder;.set noat;la $5,($5);fwd:
+.text;la $0,($6);fwd:
+.text;.set noreorder;la $0,($6);fwd:
+.text;.set noat;la $0,($6);fwd:
+.text;.set nomacro;la $0,($6);fwd:
+.text;.set noreorder;.set noat;la $0,($6);fwd:
+.text;la $5,($0);fwd:
+.text;.set noreorder;la $5,($0);fwd:
+.text;.set noat;la $5,($0);fwd:
+.text;.set nomacro;la $5,($0);fwd:
+.text;.set noreorder;.set noat;la $5,($0);fwd:
+.text;la $1,($6);fwd:
+.text;.set noreorder;la $1,($6);fwd:
+.text;.set noat;la $1,($6);fwd:
+.text;.set nomacro;la $1,($6);fwd:
+.text;.set noreorder;.set noat;la $1,($6);fwd:
+.text;la $5,($1);fwd:
+.text;.set noreorder;la $5,($1);fwd:
+.text;.set noat;la $5,($1);fwd:
+.text;.set nomacro;la $5,($1);fwd:
+.text;.set noreorder;.set noat;la $5,($1);fwd:
+.text;.set noat;dla $5,3;fwd:
+.text;.set nomacro;dla $5,3;fwd:
+.text;.set noreorder;.set noat;dla $5,3;fwd:
+.text;dla $0,3;fwd:
+.text;.set noreorder;dla $0,3;fwd:
+.text;.set noat;dla $0,3;fwd:
+.text;.set nomacro;dla $0,3;fwd:
+.text;.set noreorder;.set noat;dla $0,3;fwd:
+.text;dla $1,3;fwd:
+.text;.set noreorder;dla $1,3;fwd:
+.text;.set noat;dla $1,3;fwd:
+.text;.set nomacro;dla $1,3;fwd:
+.text;.set noreorder;.set noat;dla $1,3;fwd:
+.text;.set noat;dla $5,ext;fwd:
+.text;.set noat;dla $5,ext+0x8000;fwd:
+.comm cs,4;.text;.set noat;dla $5,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;dla $5,ld;fwd:
+.text;.set nomacro;dla $5,ext;fwd:
+.text;.set nomacro;dla $5,ext+0x8000;fwd:
+.comm cs,4;.text;.set nomacro;dla $5,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;dla $5,ld;fwd:
+.text;.set noreorder;.set noat;dla $5,ext;fwd:
+.text;.set noreorder;.set noat;dla $5,ext+0x8000;fwd:
+.comm cs,4;.text;.set noreorder;.set noat;dla $5,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;dla $5,ld;fwd:
+.text;dla $0,ext;fwd:
+.text;dla $0,ext+0x8000;fwd:
+.comm cs,4;.text;dla $0,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;dla $0,ld;fwd:
+.text;.set noreorder;dla $0,ext;fwd:
+.text;.set noreorder;dla $0,ext+0x8000;fwd:
+.comm cs,4;.text;.set noreorder;dla $0,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;dla $0,ld;fwd:
+.text;.set noat;dla $0,ext;fwd:
+.text;.set noat;dla $0,ext+0x8000;fwd:
+.comm cs,4;.text;.set noat;dla $0,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;dla $0,ld;fwd:
+.text;.set nomacro;dla $0,ext;fwd:
+.text;.set nomacro;dla $0,ext+0x8000;fwd:
+.comm cs,4;.text;.set nomacro;dla $0,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;dla $0,ld;fwd:
+.text;.set noreorder;.set noat;dla $0,ext;fwd:
+.text;.set noreorder;.set noat;dla $0,ext+0x8000;fwd:
+.comm cs,4;.text;.set noreorder;.set noat;dla $0,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;dla $0,ld;fwd:
+.text;dla $1,ext;fwd:
+.text;dla $1,ext+0x8000;fwd:
+.comm cs,4;.text;dla $1,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;dla $1,ld;fwd:
+.text;.set noreorder;dla $1,ext;fwd:
+.text;.set noreorder;dla $1,ext+0x8000;fwd:
+.comm cs,4;.text;.set noreorder;dla $1,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;dla $1,ld;fwd:
+.text;.set noat;dla $1,ext;fwd:
+.text;.set noat;dla $1,ext+0x8000;fwd:
+.comm cs,4;.text;.set noat;dla $1,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;dla $1,ld;fwd:
+.text;.set nomacro;dla $1,ext;fwd:
+.text;.set nomacro;dla $1,ext+0x8000;fwd:
+.comm cs,4;.text;.set nomacro;dla $1,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;dla $1,ld;fwd:
+.text;.set noreorder;.set noat;dla $1,ext;fwd:
+.text;.set noreorder;.set noat;dla $1,ext+0x8000;fwd:
+.comm cs,4;.text;.set noreorder;.set noat;dla $1,cs;fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;dla $1,ld;fwd:
+.text;.set noat;dla $5,3($6);fwd:
+.text;.set noat;dla $5,32768($6);fwd:
+.text;.set nomacro;dla $5,3($6);fwd:
+.text;.set noreorder;.set noat;dla $5,3($6);fwd:
+.text;.set noreorder;.set noat;dla $5,32768($6);fwd:
+.text;dla $5,3($5);fwd:
+.text;dla $5,32768($5);fwd:
+.text;.set noreorder;dla $5,3($5);fwd:
+.text;.set noreorder;dla $5,32768($5);fwd:
+.text;.set noat;dla $5,3($5);fwd:
+.text;.set noat;dla $5,32768($5);fwd:
+.text;.set nomacro;dla $5,3($5);fwd:
+.text;.set noreorder;.set noat;dla $5,3($5);fwd:
+.text;.set noreorder;.set noat;dla $5,32768($5);fwd:
+.text;dla $0,3($6);fwd:
+.text;dla $0,32768($6);fwd:
+.text;.set noreorder;dla $0,3($6);fwd:
+.text;.set noreorder;dla $0,32768($6);fwd:
+.text;.set noat;dla $0,3($6);fwd:
+.text;.set noat;dla $0,32768($6);fwd:
+.text;.set nomacro;dla $0,3($6);fwd:
+.text;.set noreorder;.set noat;dla $0,3($6);fwd:
+.text;.set noreorder;.set noat;dla $0,32768($6);fwd:
+.text;dla $5,3($0);fwd:
+.text;.set noreorder;dla $5,3($0);fwd:
+.text;.set noat;dla $5,3($0);fwd:
+.text;.set nomacro;dla $5,3($0);fwd:
+.text;.set noreorder;.set noat;dla $5,3($0);fwd:
+.text;dla $1,3($6);fwd:
+.text;dla $1,32768($6);fwd:
+.text;.set noreorder;dla $1,3($6);fwd:
+.text;.set noreorder;dla $1,32768($6);fwd:
+.text;.set noat;dla $1,3($6);fwd:
+.text;.set noat;dla $1,32768($6);fwd:
+.text;.set nomacro;dla $1,3($6);fwd:
+.text;.set noreorder;.set noat;dla $1,3($6);fwd:
+.text;.set noreorder;.set noat;dla $1,32768($6);fwd:
+.text;dla $5,3($1);fwd:
+.text;dla $5,32768($1);fwd:
+.text;.set noreorder;dla $5,3($1);fwd:
+.text;.set noreorder;dla $5,32768($1);fwd:
+.text;.set noat;dla $5,3($1);fwd:
+.text;.set noat;dla $5,32768($1);fwd:
+.text;.set nomacro;dla $5,3($1);fwd:
+.text;.set noreorder;.set noat;dla $5,3($1);fwd:
+.text;.set noreorder;.set noat;dla $5,32768($1);fwd:
+.text;.set noat;dla $5,ext($6);fwd:
+.text;.set noat;dla $5,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noat;dla $5,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;dla $5,ld($6);fwd:
+.text;.set nomacro;dla $5,ext($6);fwd:
+.text;.set nomacro;dla $5,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set nomacro;dla $5,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;dla $5,ld($6);fwd:
+.text;.set noreorder;.set noat;dla $5,ext($6);fwd:
+.text;.set noreorder;.set noat;dla $5,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noreorder;.set noat;dla $5,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;dla $5,ld($6);fwd:
+.text;dla $5,ext($5);fwd:
+.text;dla $5,ext+0x8000($5);fwd:
+.comm cs,4;.text;dla $5,cs($5);fwd:
+.data;.word 0;ld:	.word 0;.text;dla $5,ld($5);fwd:
+.text;.set noreorder;dla $5,ext($5);fwd:
+.text;.set noreorder;dla $5,ext+0x8000($5);fwd:
+.comm cs,4;.text;.set noreorder;dla $5,cs($5);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;dla $5,ld($5);fwd:
+.text;.set noat;dla $5,ext($5);fwd:
+.text;.set noat;dla $5,ext+0x8000($5);fwd:
+.comm cs,4;.text;.set noat;dla $5,cs($5);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;dla $5,ld($5);fwd:
+.text;.set nomacro;dla $5,ext($5);fwd:
+.text;.set nomacro;dla $5,ext+0x8000($5);fwd:
+.comm cs,4;.text;.set nomacro;dla $5,cs($5);fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;dla $5,ld($5);fwd:
+.text;.set noreorder;.set noat;dla $5,ext($5);fwd:
+.text;.set noreorder;.set noat;dla $5,ext+0x8000($5);fwd:
+.comm cs,4;.text;.set noreorder;.set noat;dla $5,cs($5);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;dla $5,ld($5);fwd:
+.text;dla $0,ext($6);fwd:
+.text;dla $0,ext+0x8000($6);fwd:
+.comm cs,4;.text;dla $0,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;dla $0,ld($6);fwd:
+.text;.set noreorder;dla $0,ext($6);fwd:
+.text;.set noreorder;dla $0,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noreorder;dla $0,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;dla $0,ld($6);fwd:
+.text;.set noat;dla $0,ext($6);fwd:
+.text;.set noat;dla $0,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noat;dla $0,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;dla $0,ld($6);fwd:
+.text;.set nomacro;dla $0,ext($6);fwd:
+.text;.set nomacro;dla $0,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set nomacro;dla $0,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;dla $0,ld($6);fwd:
+.text;.set noreorder;.set noat;dla $0,ext($6);fwd:
+.text;.set noreorder;.set noat;dla $0,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noreorder;.set noat;dla $0,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;dla $0,ld($6);fwd:
+.text;dla $5,ext($0);fwd:
+.text;dla $5,ext+0x8000($0);fwd:
+.comm cs,4;.text;dla $5,cs($0);fwd:
+.data;.word 0;ld:	.word 0;.text;dla $5,ld($0);fwd:
+.text;.set noreorder;dla $5,ext($0);fwd:
+.text;.set noreorder;dla $5,ext+0x8000($0);fwd:
+.comm cs,4;.text;.set noreorder;dla $5,cs($0);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;dla $5,ld($0);fwd:
+.text;.set noat;dla $5,ext($0);fwd:
+.text;.set noat;dla $5,ext+0x8000($0);fwd:
+.comm cs,4;.text;.set noat;dla $5,cs($0);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;dla $5,ld($0);fwd:
+.text;.set nomacro;dla $5,ext($0);fwd:
+.text;.set nomacro;dla $5,ext+0x8000($0);fwd:
+.comm cs,4;.text;.set nomacro;dla $5,cs($0);fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;dla $5,ld($0);fwd:
+.text;.set noreorder;.set noat;dla $5,ext($0);fwd:
+.text;.set noreorder;.set noat;dla $5,ext+0x8000($0);fwd:
+.comm cs,4;.text;.set noreorder;.set noat;dla $5,cs($0);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;dla $5,ld($0);fwd:
+.text;dla $1,ext($6);fwd:
+.text;dla $1,ext+0x8000($6);fwd:
+.comm cs,4;.text;dla $1,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;dla $1,ld($6);fwd:
+.text;.set noreorder;dla $1,ext($6);fwd:
+.text;.set noreorder;dla $1,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noreorder;dla $1,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;dla $1,ld($6);fwd:
+.text;.set noat;dla $1,ext($6);fwd:
+.text;.set noat;dla $1,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noat;dla $1,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;dla $1,ld($6);fwd:
+.text;.set nomacro;dla $1,ext($6);fwd:
+.text;.set nomacro;dla $1,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set nomacro;dla $1,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;dla $1,ld($6);fwd:
+.text;.set noreorder;.set noat;dla $1,ext($6);fwd:
+.text;.set noreorder;.set noat;dla $1,ext+0x8000($6);fwd:
+.comm cs,4;.text;.set noreorder;.set noat;dla $1,cs($6);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;dla $1,ld($6);fwd:
+.text;dla $5,ext($1);fwd:
+.text;dla $5,ext+0x8000($1);fwd:
+.comm cs,4;.text;dla $5,cs($1);fwd:
+.data;.word 0;ld:	.word 0;.text;dla $5,ld($1);fwd:
+.text;.set noreorder;dla $5,ext($1);fwd:
+.text;.set noreorder;dla $5,ext+0x8000($1);fwd:
+.comm cs,4;.text;.set noreorder;dla $5,cs($1);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;dla $5,ld($1);fwd:
+.text;.set noat;dla $5,ext($1);fwd:
+.text;.set noat;dla $5,ext+0x8000($1);fwd:
+.comm cs,4;.text;.set noat;dla $5,cs($1);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noat;dla $5,ld($1);fwd:
+.text;.set nomacro;dla $5,ext($1);fwd:
+.text;.set nomacro;dla $5,ext+0x8000($1);fwd:
+.comm cs,4;.text;.set nomacro;dla $5,cs($1);fwd:
+.data;.word 0;ld:	.word 0;.text;.set nomacro;dla $5,ld($1);fwd:
+.text;.set noreorder;.set noat;dla $5,ext($1);fwd:
+.text;.set noreorder;.set noat;dla $5,ext+0x8000($1);fwd:
+.comm cs,4;.text;.set noreorder;.set noat;dla $5,cs($1);fwd:
+.data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;dla $5,ld($1);fwd:
+.text;.set noat;dla $5,($6);fwd:
+.text;.set nomacro;dla $5,($6);fwd:
+.text;.set noreorder;.set noat;dla $5,($6);fwd:
+.text;dla $5,($5);fwd:
+.text;.set noreorder;dla $5,($5);fwd:
+.text;.set noat;dla $5,($5);fwd:
+.text;.set nomacro;dla $5,($5);fwd:
+.text;.set noreorder;.set noat;dla $5,($5);fwd:
+.text;dla $0,($6);fwd:
+.text;.set noreorder;dla $0,($6);fwd:
+.text;.set noat;dla $0,($6);fwd:
+.text;.set nomacro;dla $0,($6);fwd:
+.text;.set noreorder;.set noat;dla $0,($6);fwd:
+.text;dla $5,($0);fwd:
+.text;.set noreorder;dla $5,($0);fwd:
+.text;.set noat;dla $5,($0);fwd:
+.text;.set nomacro;dla $5,($0);fwd:
+.text;.set noreorder;.set noat;dla $5,($0);fwd:
+.text;dla $1,($6);fwd:
+.text;.set noreorder;dla $1,($6);fwd:
+.text;.set noat;dla $1,($6);fwd:
+.text;.set nomacro;dla $1,($6);fwd:
+.text;.set noreorder;.set noat;dla $1,($6);fwd:
+.text;dla $5,($1);fwd:
+.text;.set noreorder;dla $5,($1);fwd:
+.text;.set noat;dla $5,($1);fwd:
+.text;.set nomacro;dla $5,($1);fwd:
+.text;.set noreorder;.set noat;dla $5,($1);fwd:

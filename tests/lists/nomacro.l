@@ -1,0 +1,42 @@
+li $2,0x12345
+  msg p.s(3) : Error : Macro expansion is disabled
+  exit 3
+lw $2,0x12345($3)
+  msg p.s(3) : Error : Value out of range
+  exit 3
+sw $3,r
+  exit 0
+  object 796
+la $2,r
+  msg p.s(3) : Error : Macro expansion is disabled
+  exit 3
+lw $2,r
+  exit 0
+  object 796
+.set noreorder;sw $3,r;.set reorder
+  exit 0
+  object 796
+.set noat;lw $2,r
+  exit 0
+  object 796
+.set noat;sw $2,0x12345($3)
+  msg p.s(4) : Error : Value out of range
+  exit 3
+.set noat;lw $2,r($3)
+  exit 0
+  object 796
+.set noat;li $1,0x12345
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
+.set noat;addu $1,$2,$3
+  exit 0
+  object 704
+mul $2,$3,$4
+  msg p.s(3) : Error : Macro expansion is disabled
+  exit 3
+div $2,$3,$4
+  msg p.s(3) : Error : Macro expansion is disabled
+  exit 3
+.extern r,4;lw $2,r
+  exit 0
+  object 796

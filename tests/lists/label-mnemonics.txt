@@ -1,0 +1,62 @@
+f:;f: div.s $f1,$f2,$f3
+f:;f: DIV.S $f1,$f2,$f3
+f:;f: NOP
+f:;f: ABC.w 0
+f:;f:$L1.word 0
+f:;f: vadd.xyz $vf1,$vf2,$vf3
+f:;f: .WORD 0
+f:;f: xyz.w 0
+f:;f: add .s $f1,$f2,$f3
+f:;f: X=5
+f:;f: beq $2,$3,f
+f:;f: c.lt.s $f1,$f2
+f:;f: lq.xyz $2
+sqrt.s :
+sqrt.s :,$f1
+sqrt.s$f0 :nop
+sqrt.s$f0 :bad
+add.s :$f0,$f1,$f2
+x.text :
+x.text : nop
+x.text :nop
+x.text : .word 0
+0x7fffffff0x7fffffff
+ld.word	:$5 0
+ctc2 $1:,$1x
+ctc2 $1: nop
+.ent f;.macro .int
+.ent f;.macro foo;nop
+.ent f;.if 1
+.ent f;.if 0
+.ent f;.rept 2
+x1=y+1;x2=x1+1;x3=x2*1;.word x1,,x2;bal -1
+x1=y+1;x2=x1+1;x3=x2*1;.word x1
+x1=y+1;x2=x1+1;x3=x2*1;.word x1,,x2
+x1=y+1;x2=x1+1;x3=x2*1;.word x1,,x2;nop
+x1=y+1;x2=x1+1;x3=x2*1;.word x1,,;nop
+x1=y+1;x2=x1+1;x3=x2*1;.word ,x1;nop
+x1=y+1;x2=x1+1;x3=x2*1;nop nop;nop
+x1=y+1;x2=x1+1;x3=x2*1;.word 5;nop nop
+sqrt.s :nop
+x.y.z : nop
+.x.y : nop
+.word.x : nop
+f:;f: 5ABC
+f:;f: (ABC
+f:;f: ABC: nop
+f:;f: ADD.S : nop
+f:;f: ADD.S x,X
+f:;f: ADD.Q x,X
+f:;f: LI.S $f2,1.5
+f:;f: li.s $f2,1.5
+f:;f: SYNC.L x
+f:;f: sync.lx x
+f:;f: s.sx $f1,x
+f:;f: vadd.xq $f1,x
+f:;f: c.zz.s $f1,x
+f:;f: trunc.w.s $f1,x
+f:;f: jal.l x
+f:;f: ADD x,X
+.irp x,5;f: ADD.s $f1,$f2,$f\x;.endr
+.macro foo a;nop;.endm;f:;f: FOO.s 5
+.set noreorder;1: b 1b;f:;f: DIV.S $f1,$f1,$f2

@@ -1,0 +1,22 @@
+# Divides under .set nomacro, once an instruction has been made: their
+# operands and format are read as those of any instruction, and their
+# errors reported.
+.set nomacro;nop;f:;div.s $f0,$f1,$f2,$f3
+.set nomacro;nop;f:;div.s $f0,$f1,x
+.set nomacro;nop;f:;div.s $f0,$at,$f2
+.set nomacro;nop;f:;div.s
+.set nomacro;nop;f:;div.x $f0,$f1,$f2
+.set nomacro;nop;f:;div.d $f0,$f1,$f2
+.set nomacro;nop;f:;sqrt.w $f0,$f1
+.set nomacro;nop;f:;rsqrt.q $f0,$f1,$f2
+.set nomacro;nop;f:;vdiv Q,$vf1,$vf2y
+.set nomacro;nop;f:;vsqrt Q,$vf1x,junk
+.set nomacro;nop;f:;nop;nop;div.s $f0,$f1,$f2,$f3
+.set nomacro;nop;f:;nop;nop;div.x $f0,$f1,$f2
+.set nomacro;f:;div.s $f0,$f1,$f2,$f3
+.set nomacro;f:;div.x $f0,$f1,$f2
+.set nomacro;nop;b 1f;nop;div.s $f0,$f1,$f2,$f3;1:
+.set nomacro;nop;b 1f;nop;div.d $f0,$f1,$f2;1:
+.set nomacro;nop;.set macro;f:;div.s $f0,$f1,$f2,$f3
+.set nomacro;nop;f:;div $2,$3
+.set nomacro;nop;f:;mul.s $f0,$f1,$f2,$f3

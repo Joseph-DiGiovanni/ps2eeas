@@ -1,0 +1,103 @@
+## header: \t.text\n\t.set nomacro
+mtc1 $2,$f3;add.s $f3,$f3,$f4
+.set noreorder;mtc1 $2,$f3;add.s $f3,$f3,$f4
+c.lt.s $f1,$f2;bc1t f;nop;f:
+.set noreorder;c.lt.s $f1,$f2;bc1t f;nop;f:
+.set noreorder;ctc1 $2,$31;bc1t f;nop;f:
+ctc1 $2,$31;bc1t f;f:
+f: div.s $f1,$f2,$f3
+.set noreorder;f: div.s $f1,$f2,$f3
+beq $2,$3,f;nop;f: div.s $f1,$f2,$f3
+f: nop;b f
+.set noreorder;f: nop;b f;nop
+lw $2,r;addu $3,$2,$2
+mult $2,$3;mflo $4
+add.s $f3,$f3,$f40
+li.s $2,1.0
+li.s $2,0.0
+li.s $f2,0.0
+li.d $2,1.0
+l.d $f2,r
+s.d $f2,r
+ld $2,r($3)
+sd $2,r+8($3)
+lw $2,0x12345($0)
+lw $2,%hi(r)($3)
+li $2,%hi(r)
+lui $2,0x12345
+lui $2,r
+lw $2,($3)
+la $2,r
+dla $2,r
+uld $2,0($3)
+mul $2,$3
+mult $2,$3,$4
+mul $2,$3,$4
+jal r
+j r
+jal $2,$3
+b r
+bal r
+beql $2,$3,f;f:
+bgezal $2,f;f:
+trunc.w.s $f2,$f3,$2
+cvt.w.s $f2,$f3
+sync
+sltu $2,$3,-5
+sltiu $2,$3,0x8000
+addiu $2,$3,0x8000
+ori $2,$3,0x10000
+ori $2,$3,-1
+xor $2,$3,0x8000
+nor $2,$3,5
+dadd $2,$3,5
+daddu $2,$3,0x12345
+rol $2,$3,4
+ror $2,$3,4
+.set nomacro;j ~(0x100000000020000000)
+.set nomacro;nop;j 0x100000000
+.set nomacro;nop;j 0x1000000000000
+.set nomacro;nop;j -0x20000001
+.set nomacro;nop;j 0xffffffffdfffffff
+.set nomacro;nop;j 0xffffffffffffffffffffffffdfffffff
+.set nomacro;nop;j 0xefffffffffdfffffff
+.set nomacro;nop;j 0xfffffffffffffff0
+.set nomacro;nop;j 0xfffffffffffffffffffffffffffffff0
+.set nomacro;nop;j 4
+.set nomacro;nop;j 0x100000004
+.set nomacro;nop;.set macro;.set noreorder;b 2f;jal -3
+.set nomacro;nop;.set macro;.set noreorder;b 2f;mtc1 $2,$f2;add.s $f1,$f2,$f2
+.set nomacro;nop;.set macro;.set noreorder;b 2f;bgt $2,$3,1f
+.set noreorder;nop;b 2f;.word 1;.word 1;nop;div.s $f1,$f2,$f3
+.set noreorder;nop;b 2f;.word 1;nop;div.s $f1,$f2,$f3
+.set noreorder;nop;b 2f;nop;.word 1;div.s $f1,$f2,$f3
+.set noreorder;nop;b 2f;.word 1;.word 1;nop;nop;div.s $f1,$f2,$f3
+.set noreorder;nop;b 2f;.word 1;.word 1;.word 1;nop;div.s $f1,$f2,$f3
+.set noreorder;nop;b 2f;.set nomacro;.word -1;.word 1;mflo1 $2;div.q
+.set noreorder;nop;b 2f;.set nomacro;.word -1;mflo1 $2;div.q
+.set noreorder;nop;b 2f;.set nomacro;mflo1 $2;div.q
+.set noreorder;nop;b 2f;.set nomacro;nop;nop;div.q
+fwd:.space 0x40000;.set noreorder;bltzl $5,fwd;div.s $f1,$f2,$f3
+fwd:.space 0x40000;.set noreorder;bltzl $5,fwd;f:div.s $f1,$f2,$f3
+fwd:.space 0x40000;.set noreorder;bltz $5,fwd;b 1f;nop
+fwd:.space 0x40000;bltz $5,fwd;b 1f;nop;div.s $f1,$f2,$f3
+b 1f;.bss;.space 1;.lcomm d,9;vdiv Q,$vf1x,$vf2y x
+sdl $5,1b;lq $2,0($4);lw $5,0($2);b 1f;.bss;.space 1;.lcomm d,9;vdiv Q,$vf1x,$vf2y x
+sqc2 $vi2+1),0($2)
+sqc2 $vf2+),0($2)
+sqc2 $vf2+)
+lqc2 $vf2+),0($2)
+lqc2 vf2),0($2)
+lqc2 vf2+1,0($2)
+lqc2 vf2+1),0($2)
+lqc2 vf2(,0($2)
+qmtc2 vf2+)
+qmtc2 $2,vf2+)
+.set nomacro;x=0x100000000;mtc1 $0,$f1;s.s $f0,x
+.set nomacro;x=0x100000000;mtc1 $0,$f1;mfc1 $2,$f1
+.set nomacro;x=0x100000000;s.s $f0,x
+.set nomacro;x=0x100000000;nop;s.s $f0,x
+.set nomacro;x=0x100000000;mtc1 $0,$f0;l.s $f0,x
+.set nomacro;x=0x10000000;s.s $f0,x
+x=a;a=x;.word x+y;.set nomacro;nop;b 1f
+x=a;a=x;.word x+y;.set noreorder;b 1b;ctc1 $2,$31

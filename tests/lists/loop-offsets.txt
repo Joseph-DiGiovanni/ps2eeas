@@ -1,0 +1,57 @@
+.set nomacro;sge $2,$3,1;bne $2,0,.
+.lcomm a,1;.set nomacro;sge $2,$3,1;bne $2,0,.
+.lcomm a,1;.set nomacro;sge $2,$3,1;.lcomm a,1;bne $2,0,.
+.set nomacro;sge $2,$3,1;.lcomm a,1;bne $2,0,.
+.set nomacro;.lcomm a,1;bne $2,0,.
+.set nomacro;.lcomm a,1;.lcomm a,1;bne $2,0,.
+.lcomm a,1;.set nomacro;.lcomm a,1;bne $2,0,.
+.set nomacro;.comm a,1;.comm a,1;bne $2,0,.
+.set nomacro;a:;a:;bne $2,0,.
+.set nomacro;a:;bad;bne $2,0,.
+.set nomacro;bad;bne $2,0,.
+.set nomacro;.word 1 1;bne $2,0,.
+.set nomacro;.word x+;bne $2,0,.
+.set nomacro;.word 1;bne $2,0,.
+.set nomacro;.space 4;bne $2,0,.
+.set nomacro;.align 3;bne $2,0,.
+.set nomacro;.byte 1;.align 3;bne $2,0,.
+.set nomacro;.lcomm b,4;.lcomm c,4;bne $2,0,.
+.set nomacro;.lcomm b,8;bne $2,0,.
+.lcomm b,4;.set nomacro;.lcomm c,8;bne $2,0,.
+.lcomm b,1;.set nomacro;.lcomm c,8;bne $2,0,.
+.data;.word 1;.text;.set nomacro;.lcomm c,8;bne $2,0,.
+.lcomm a, (0x1)%(0xfffffffffffffddf);.set nomacro;nop;.lcomm a, 1;bne $2, !((2)/(3.0)),.
+.lcomm a, (0x1)%(0xfffffffffffffddf);.set nomacro;nop;bne $2,0,.
+.lcomm a, 1;.set nomacro;sge $2,$3, ((-(0x57ac77a7000000000000000000000000))<<73)==(0xffffffffffffffffffffffffffffffcd);bne $2, 0,.
+.lcomm a, 1;.set nomacro;sge $2,$3, ((-(0x57ac77a7000000000000000000000000))<<73)==(0xffffffffffffffffffffffffffffffcd);.lcomm a,1;bne $2, 0,.
+.lcomm a,1;.set nomacro;sge $2,$3,0;.lcomm a,1;bne $2,0,.
+.lcomm a,1;.set nomacro;sge $2,$3,0;.lcomm a,2;bne $2,0,.
+.lcomm a,2;.set nomacro;sge $2,$3,0;.lcomm a,2;bne $2,0,.
+.lcomm a, (0x1)%(0xfffffffffffffddf);.set nomacro;sge $2,$3,0;.lcomm a, 1;bne $2,0,.
+.lcomm a, (0x1)%(0xfffffffffffffddf);.set nomacro;sge $2,$3,0;.lcomm a, 2;bne $2,0,.
+.lcomm a, 3;.set nomacro;sge $2,$3,0;.lcomm a, 2;bne $2,0,.
+.lcomm a, 30;.set nomacro;sge $2,$3,0;.lcomm a, 2;bne $2,0,.
+.lcomm a, 1;.set nomacro;sge $2,$3,0;.lcomm a, 20;bne $2,0,.
+.set nomacro;sge $2,$3,0;bad;bne $2,0,.
+.set nomacro;sge $2,$3,0;.word 1 2;bne $2,0,.
+.set nomacro;sge $2,$3,0;.lcomm a, -(~((!(0x37aad))&((1.5)<=(1e10))));bne $2,0,.
+.set nomacro;sge $2,$3,0;.word -(~((!(0x37aad))&((1.5)<=(1e10))));bne $2,0,.
+.set nomacro;sge $2,$3,0;.space -(~((!(0x37aad))&((1.5)<=(1e10))));bne $2,0,.
+.set nomacro;sge $2,$3,0;.space 1;bne $2,0,.
+.set nomacro;nop;.space 1;bne $2,0,.
+.set nomacro;nop;.byte 1;bne $2,0,.
+.lcomm a,0xfffffde0;.set nomacro;nop;.lcomm a,1;bne $2,0,.
+.lcomm a,100;.set nomacro;nop;.lcomm a,1;bne $2,0,.
+.lcomm a,100;.set nomacro;nop;.lcomm a,1;nop;bne $2,0,.
+.lcomm a,100;.set nomacro;nop;.lcomm a,1;b .
+.lcomm a,100;.set nomacro;nop;.lcomm a,200;b .
+.lcomm a,100;.set nomacro;nop;.lcomm b,1;b .
+.set nomacro;nop;.lcomm b,1;b .
+.set nomacro;nop;.sbss;.text;b .
+.set nomacro;nop;.section foo;.text;b .
+.lcomm b,1;.set nomacro;nop;.lcomm a,100;b .
+.lcomm b,1;.set nomacro;nop;.data;.text;b .
+.lcomm b,1;.set nomacro;nop;.data;.text;.text;b .
+.lcomm b,1;.set nomacro;nop;.lcomm a,100;.lcomm c,1;b .
+.set nomacro;nop;.data;nop;.text;b .
+.set nomacro;.data;nop;.text;b .

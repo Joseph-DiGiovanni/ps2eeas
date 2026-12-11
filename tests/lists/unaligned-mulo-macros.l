@@ -1,0 +1,574 @@
+ulh $2,8($3)
+  exit 0
+  object 716
+ulh $2,($3)
+  exit 0
+  object 716
+ulh $2,0($0)
+  exit 0
+  object 716
+ulh $2,8
+  exit 0
+  object 716
+ulh $2,x
+  exit 0
+  object 828
+ulh $2,x($3)
+  exit 0
+  object 824
+ulh $2,0x12345($3)
+  exit 0
+  object 724
+ulh $2,-1($3)
+  exit 0
+  object 716
+ulh $2,0x7fff($3)
+  exit 0
+  object 720
+ulh $2,0x7ffe($3)
+  exit 0
+  object 716
+ulh $1,8($3)
+  msg p.s(2) : Warning : Use of AT register
+  exit 0
+  object 716
+ulh $2,8($2)
+  exit 0
+  object 716
+ulh $3,8($3)
+  exit 0
+  object 716
+ulhu $2,8($3)
+  exit 0
+  object 716
+ulhu $2,x($3)
+  exit 0
+  object 824
+ulhu $2,0x12345($3)
+  exit 0
+  object 724
+ulw $2,8($3)
+  exit 0
+  object 708
+ulw $2,x($3)
+  exit 0
+  object 820
+uld $2,8($3)
+  exit 0
+  object 708
+ush $2,8($3)
+  exit 0
+  object 712
+ush $2,x($3)
+  exit 0
+  object 836
+usw $2,8($3)
+  exit 0
+  object 708
+usd $2,8($3)
+  exit 0
+  object 708
+ulh $2,8($3);.set reorder;ulh $2,8($3)
+  exit 0
+  object 732
+mulo $2,$3,$4
+  exit 0
+  object 732
+mulo $2,$3,0x12345
+  exit 0
+  object 740
+mulou $2,$3,0x12345
+  exit 0
+  object 732
+mulo $2,$3
+  exit 0
+  object 732
+mulou $2,$3
+  exit 0
+  object 724
+dmulo $2,$3,$4
+  msg p.s(2) : Error : Opcode not available for this processor
+  exit 3
+dmulou $2,$3,$4
+  msg p.s(2) : Error : Opcode not available for this processor
+  exit 3
+.set reorder;mulo $2,$3,$4
+  exit 0
+  object 732
+.set reorder;mulou $2,$3,$4
+  exit 0
+  object 724
+mulo $1,$3,$4
+  msg p.s(2) : Warning : Use of AT register
+  exit 0
+  object 732
+mulou $2,$2,$2
+  exit 0
+  object 724
+dla $2,4($3)
+  exit 0
+  object 704
+dla $2,x($3)
+  exit 0
+  object 812
+dla $2,0x12345($3)
+  exit 0
+  object 712
+dla $2,($3)
+  exit 0
+  object 704
+dla $2,4
+  exit 0
+  object 704
+la $2,4($3)
+  exit 0
+  object 704
+dla $2,x
+  exit 0
+  object 924
+dli $2,4($3)
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+ulh $5,8($7)
+  exit 0
+  object 716
+ulh $5,x($7)
+  exit 0
+  object 824
+ulh $5,x
+  exit 0
+  object 828
+ulh $5,x($0)
+  exit 0
+  object 824
+ulh $5,0x12345
+  exit 0
+  object 728
+ulh $5,0x12345($7)
+  exit 0
+  object 724
+ulh $5,0x7fff($7)
+  exit 0
+  object 720
+ulh $5,0x8000($7)
+  exit 0
+  object 720
+ulh $5,-0x8000($7)
+  exit 0
+  object 716
+ulh $5,-0x8001($7)
+  exit 0
+  object 724
+ulhu $5,8($7)
+  exit 0
+  object 716
+ulhu $5,x($7)
+  exit 0
+  object 824
+ulhu $5,x
+  exit 0
+  object 828
+ulw $5,x($7)
+  exit 0
+  object 820
+ulw $5,x
+  exit 0
+  object 816
+ulw $5,8($7)
+  exit 0
+  object 708
+ulw $5,0x12345($7)
+  exit 0
+  object 720
+uld $5,x($7)
+  exit 0
+  object 820
+ush $5,x($7)
+  exit 0
+  object 836
+ush $5,x
+  exit 0
+  object 832
+ush $5,0x12345($7)
+  exit 0
+  object 736
+usw $5,x($7)
+  exit 0
+  object 820
+usd $5,x($7)
+  exit 0
+  object 820
+ulw $5,0x7ffd($7)
+  exit 0
+  object 712
+ulw $5,0x7ffc($7)
+  exit 0
+  object 708
+ush $5,0x7fff($7)
+  exit 0
+  object 728
+ush $5,0x7ffe($7)
+  exit 0
+  object 712
+ulh $5,%lo(x)($7)
+  exit 0
+  object 816
+ulh $5,8($7);nop
+  exit 0
+  object 720
+mulo $5,$6,$7
+  exit 0
+  object 732
+mulou $5,$6,$7
+  exit 0
+  object 724
+mulo $5,$6,$1
+  msg p.s(2) : Warning : Use of AT register
+  exit 0
+  object 732
+la $5,x($7)
+  exit 0
+  object 812
+la $5,0x12345($7)
+  exit 0
+  object 712
+la $1,x($7)
+  msg p.s(2) : Warning : Use of AT register
+  exit 0
+  object 812
+la $5,x($5)
+  exit 0
+  object 812
+dla $5,x($7)
+  exit 0
+  object 812
+dla $5,0x12345($7)
+  exit 0
+  object 712
+ulw $5,0x7ffd
+  exit 0
+  object 712
+ulw $5,0x8000($7)
+  exit 0
+  object 716
+ulw $5,-0x8001($7)
+  exit 0
+  object 720
+ulw $5,x+4($7)
+  exit 0
+  object 820
+ulw $5,x($0)
+  exit 0
+  object 816
+ulw $5,($7)
+  exit 0
+  object 708
+ulw $5,0x12345
+  exit 0
+  object 716
+ulw $5,0x7ff8($7)
+  exit 0
+  object 708
+ulw $5,0x7ff9($7)
+  exit 0
+  object 708
+ulw $5,0x7ffe($7)
+  exit 0
+  object 712
+ulw $5,-0x8000($7)
+  exit 0
+  object 708
+ulw $5,-0x7ffd($7)
+  exit 0
+  object 708
+ulw $5,8($0)
+  exit 0
+  object 708
+ulw $5,8
+  exit 0
+  object 708
+uld $5,0x7ffd($7)
+  exit 0
+  object 712
+uld $5,0x7ffd
+  exit 0
+  object 712
+uld $5,0x8000($7)
+  exit 0
+  object 716
+uld $5,-0x8001($7)
+  exit 0
+  object 720
+uld $5,x+4($7)
+  exit 0
+  object 820
+uld $5,x
+  exit 0
+  object 816
+uld $5,x($0)
+  exit 0
+  object 816
+uld $5,($7)
+  exit 0
+  object 708
+uld $5,0x12345
+  exit 0
+  object 716
+uld $5,0x7ff8($7)
+  exit 0
+  object 708
+uld $5,0x7ff9($7)
+  exit 0
+  object 712
+uld $5,0x7ffe($7)
+  exit 0
+  object 712
+uld $5,-0x8000($7)
+  exit 0
+  object 708
+uld $5,-0x7ffd($7)
+  exit 0
+  object 708
+uld $5,8($0)
+  exit 0
+  object 708
+uld $5,8
+  exit 0
+  object 708
+usw $5,0x7ffd($7)
+  exit 0
+  object 712
+usw $5,0x7ffd
+  exit 0
+  object 712
+usw $5,0x8000($7)
+  exit 0
+  object 716
+usw $5,-0x8001($7)
+  exit 0
+  object 720
+usw $5,x+4($7)
+  exit 0
+  object 820
+usw $5,x
+  exit 0
+  object 816
+usw $5,x($0)
+  exit 0
+  object 816
+usw $5,($7)
+  exit 0
+  object 708
+usw $5,0x12345
+  exit 0
+  object 716
+usw $5,0x7ff8($7)
+  exit 0
+  object 708
+usw $5,0x7ff9($7)
+  exit 0
+  object 708
+usw $5,0x7ffe($7)
+  exit 0
+  object 712
+usw $5,-0x8000($7)
+  exit 0
+  object 708
+usw $5,-0x7ffd($7)
+  exit 0
+  object 708
+usw $5,8($0)
+  exit 0
+  object 708
+usw $5,8
+  exit 0
+  object 708
+usd $5,0x7ffd($7)
+  exit 0
+  object 712
+usd $5,0x7ffd
+  exit 0
+  object 712
+usd $5,0x8000($7)
+  exit 0
+  object 716
+usd $5,-0x8001($7)
+  exit 0
+  object 720
+usd $5,x+4($7)
+  exit 0
+  object 820
+usd $5,x
+  exit 0
+  object 816
+usd $5,x($0)
+  exit 0
+  object 816
+usd $5,($7)
+  exit 0
+  object 708
+usd $5,0x12345
+  exit 0
+  object 716
+usd $5,0x7ff8($7)
+  exit 0
+  object 708
+usd $5,0x7ff9($7)
+  exit 0
+  object 712
+usd $5,0x7ffe($7)
+  exit 0
+  object 712
+usd $5,-0x8000($7)
+  exit 0
+  object 708
+usd $5,-0x7ffd($7)
+  exit 0
+  object 708
+usd $5,8($0)
+  exit 0
+  object 708
+usd $5,8
+  exit 0
+  object 708
+ush $5,0x7ffd($7)
+  exit 0
+  object 712
+ush $5,0x7ffd
+  exit 0
+  object 712
+ush $5,0x8000($7)
+  exit 0
+  object 732
+ush $5,-0x8001($7)
+  exit 0
+  object 736
+ush $5,x+4($7)
+  exit 0
+  object 836
+ush $5,x($0)
+  exit 0
+  object 832
+ush $5,($7)
+  exit 0
+  object 712
+ush $5,0x12345
+  exit 0
+  object 732
+ush $5,0x7ff8($7)
+  exit 0
+  object 712
+ush $5,0x7ff9($7)
+  exit 0
+  object 712
+ush $5,-0x8000($7)
+  exit 0
+  object 712
+ush $5,-0x7ffd($7)
+  exit 0
+  object 712
+ush $5,8($0)
+  exit 0
+  object 712
+ush $5,8
+  exit 0
+  object 712
+ulh $5,0x7ffd($7)
+  exit 0
+  object 716
+ulh $5,0x7ffd
+  exit 0
+  object 716
+ulh $5,x+4($7)
+  exit 0
+  object 824
+ulh $5,($7)
+  exit 0
+  object 716
+ulh $5,0x7ff8($7)
+  exit 0
+  object 716
+ulh $5,0x7ff9($7)
+  exit 0
+  object 716
+ulh $5,0x7ffe($7)
+  exit 0
+  object 716
+ulh $5,-0x7ffd($7)
+  exit 0
+  object 716
+ulh $5,8($0)
+  exit 0
+  object 716
+ulh $5,8
+  exit 0
+  object 716
+ulhu $5,0x7ffd($7)
+  exit 0
+  object 716
+ulhu $5,0x7ffd
+  exit 0
+  object 716
+ulhu $5,0x8000($7)
+  exit 0
+  object 720
+ulhu $5,-0x8001($7)
+  exit 0
+  object 724
+ulhu $5,x+4($7)
+  exit 0
+  object 824
+ulhu $5,x($0)
+  exit 0
+  object 824
+ulhu $5,($7)
+  exit 0
+  object 716
+ulhu $5,0x12345
+  exit 0
+  object 728
+ulhu $5,0x7ff8($7)
+  exit 0
+  object 716
+ulhu $5,0x7ff9($7)
+  exit 0
+  object 716
+ulhu $5,0x7ffe($7)
+  exit 0
+  object 716
+ulhu $5,-0x8000($7)
+  exit 0
+  object 716
+ulhu $5,-0x7ffd($7)
+  exit 0
+  object 716
+ulhu $5,8($0)
+  exit 0
+  object 716
+ulhu $5,8
+  exit 0
+  object 716
+ulw $7,8($7)
+  exit 0
+  object 708
+ulw $7,x($7)
+  exit 0
+  object 820
+ush $7,x($7)
+  exit 0
+  object 836
+ulh $7,8($7)
+  exit 0
+  object 716
+ulh $1,x($7)
+  msg p.s(2) : Warning : Use of AT register
+  exit 0
+  object 824
+ush $1,x($7)
+  msg p.s(2) : Warning : Use of AT register
+  exit 0
+  object 836
+ulw $5,x($1)
+  msg p.s(2) : Warning : Use of AT register
+  exit 0
+  object 820

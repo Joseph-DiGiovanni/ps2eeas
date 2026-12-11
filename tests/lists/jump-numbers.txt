@@ -1,0 +1,200 @@
+.set nomacro;nop;j 0xffffffffffffffefffffffffdfffffff
+.set nomacro;nop;j 0x10000000000000000
+.set nomacro;nop;j 0x7ffffffc
+.set nomacro;nop;j 0x7ffffffd
+.set nomacro;nop;j -0x20
+.set nomacro;nop;j 0x10000000000000000-0x20
+.set nomacro;nop;j 0xffffffffffffffffffffffffffffffe0
+.set nomacro;nop;j 0xffffffffffffffeffffffffffffffff0
+.set nomacro;nop;j 0xffffffffffffffeffffffffffffffff8
+.set nomacro;nop;j 0xffffffffffffffefffffffff0ffffff0
+.set nomacro;nop;j 0xffffffffffffffefffffffff80000000
+.set nomacro;nop;j 0xffffffffffffffefffffffff8000000
+.set nomacro;nop;j 0xffffffffffffffefffffff7f80000000
+.set nomacro;nop;jal 0xffffffffffffffefffffffff80000000
+.set nomacro;nop;j 0xffffffffffffffef0000000080000000
+.set nomacro;nop;j 0xffffffffffffffef80000000
+.set nomacro;nop;j 0x8000000080000000
+.set nomacro;nop;j 0x0000000180000000
+.set nomacro;nop;j 0x80000000
+.set nomacro;nop;j 1.5
+.set nomacro;nop;j 1e30
+.set nomacro;nop;j -1e30
+.set nomacro;j 0xffffffffffffffefffffffff80000000
+nop;j 0xffffffffffffffefffffffff80000000
+j 0xffffffffffffffefffffffff80000000
+j ~(0x100000000020000000)
+.set noreorder;b x;j ~(0x100000000020000000)
+.set noreorder;b x;j 0x100000000
+.set noreorder;b x;j 0x10000000000000000
+j -0x100000000
+j -0x10000000000000000
+.set nomacro;nop;j -0x10000000000000000
+.set nomacro;nop;j -0x100000000
+.set nomacro;nop;nop;nop;nop;nop;nop;j 0xffffffffffffffefffffffff80000000
+.set nomacro;nop;j 0xffffffffffffffef00000000dfffffff
+.set nomacro;nop;j 0xffffffffffffffee80000000dfffffff
+.set nomacro;nop;j 0x7fffffffffffffffffffffffdfffffff
+.set nomacro;nop;j 0x1dfffffff
+.set nomacro;nop;j 0xfffffffffffffffffffffffedfffffff
+.set nomacro;nop;j 0xffffffffffffffefffffffffdffffffe
+.set nomacro;nop;j 0xffffffffffffffef00000000dffffffe
+.set nomacro;nop;j 0xffffffffffffffee80000000dffffffe
+.set nomacro;nop;j 0x7fffffffffffffffffffffffdffffffe
+.set nomacro;nop;j 0x1dffffffe
+.set nomacro;nop;j 0xfffffffffffffffffffffffedffffffe
+.set nomacro;nop;j 0xffffffffffffffefffffffffdffffffc
+.set nomacro;nop;j 0xffffffffffffffef00000000dffffffc
+.set nomacro;nop;j 0xffffffffffffffee80000000dffffffc
+.set nomacro;nop;j 0x7fffffffffffffffffffffffdffffffc
+.set nomacro;nop;j 0x1dffffffc
+.set nomacro;nop;j 0xfffffffffffffffffffffffedffffffc
+.set nomacro;nop;j 0xffffffffffffffefffffffffdffffff0
+.set nomacro;nop;j 0xffffffffffffffef00000000dffffff0
+.set nomacro;nop;j 0xffffffffffffffee80000000dffffff0
+.set nomacro;nop;j 0x7fffffffffffffffffffffffdffffff0
+.set nomacro;nop;j 0x1dffffff0
+.set nomacro;nop;j 0xfffffffffffffffffffffffedffffff0
+.set nomacro;nop;j 0xffffffffffffffefffffffffdfffffef
+.set nomacro;nop;j 0xffffffffffffffef00000000dfffffef
+.set nomacro;nop;j 0xffffffffffffffee80000000dfffffef
+.set nomacro;nop;j 0x7fffffffffffffffffffffffdfffffef
+.set nomacro;nop;j 0x1dfffffef
+.set nomacro;nop;j 0xfffffffffffffffffffffffedfffffef
+.set nomacro;nop;j 0xffffffffffffffefffffffffffffffff
+.set nomacro;nop;j 0xffffffffffffffef00000000ffffffff
+.set nomacro;nop;j 0xffffffffffffffee80000000ffffffff
+.set nomacro;nop;j 0x7fffffffffffffffffffffffffffffff
+.set nomacro;nop;j 0x1ffffffff
+.set nomacro;nop;j 0xfffffffffffffffffffffffeffffffff
+.set nomacro;nop;j 0xffffffffffffffeffffffffffffffffe
+.set nomacro;nop;j 0xffffffffffffffef00000000fffffffe
+.set nomacro;nop;j 0xffffffffffffffee80000000fffffffe
+.set nomacro;nop;j 0x7ffffffffffffffffffffffffffffffe
+.set nomacro;nop;j 0x1fffffffe
+.set nomacro;nop;j 0xfffffffffffffffffffffffefffffffe
+.set nomacro;nop;j 0xffffffffffffffeffffffffffffffffd
+.set nomacro;nop;j 0xffffffffffffffef00000000fffffffd
+.set nomacro;nop;j 0xffffffffffffffee80000000fffffffd
+.set nomacro;nop;j 0x7ffffffffffffffffffffffffffffffd
+.set nomacro;nop;j 0x1fffffffd
+.set nomacro;nop;j 0xfffffffffffffffffffffffefffffffd
+.set nomacro;nop;j 0xffffffffffffffefffffffffefffffff
+.set nomacro;nop;j 0xffffffffffffffef00000000efffffff
+.set nomacro;nop;j 0xffffffffffffffee80000000efffffff
+.set nomacro;nop;j 0x7fffffffffffffffffffffffefffffff
+.set nomacro;nop;j 0x1efffffff
+.set nomacro;nop;j 0xfffffffffffffffffffffffeefffffff
+.set nomacro;nop;j 0xffffffffffffffefffffffffbfffffff
+.set nomacro;nop;j 0xffffffffffffffef00000000bfffffff
+.set nomacro;nop;j 0xffffffffffffffee80000000bfffffff
+.set nomacro;nop;j 0x7fffffffffffffffffffffffbfffffff
+.set nomacro;nop;j 0x1bfffffff
+.set nomacro;nop;j 0xfffffffffffffffffffffffebfffffff
+.set nomacro;nop;j 0xffffffffffffffefffffffff1fffffff
+.set nomacro;nop;j 0xffffffffffffffef000000001fffffff
+.set nomacro;nop;j 0xffffffffffffffee800000001fffffff
+.set nomacro;nop;j 0x7fffffffffffffffffffffff1fffffff
+.set nomacro;nop;j 0x11fffffff
+.set nomacro;nop;j 0xfffffffffffffffffffffffe1fffffff
+.set nomacro;nop;j 0xffffffffffffffefffffffff9fffffff
+.set nomacro;nop;j 0xffffffffffffffef000000009fffffff
+.set nomacro;nop;j 0xffffffffffffffee800000009fffffff
+.set nomacro;nop;j 0x7fffffffffffffffffffffff9fffffff
+.set nomacro;nop;j 0x19fffffff
+.set nomacro;nop;j 0xfffffffffffffffffffffffe9fffffff
+.set nomacro;nop;j 0xffffffffffffffefffffffff00000000
+.set nomacro;nop;j 0xffffffffffffffef0000000000000000
+.set nomacro;nop;j 0xffffffffffffffee8000000000000000
+.set nomacro;nop;j 0x7fffffffffffffffffffffff00000000
+.set nomacro;nop;j 0xfffffffffffffffffffffffe00000000
+.set nomacro;nop;j 0xffffffffffffffefffffffff00000001
+.set nomacro;nop;j 0xffffffffffffffef0000000000000001
+.set nomacro;nop;j 0xffffffffffffffee8000000000000001
+.set nomacro;nop;j 0x7fffffffffffffffffffffff00000001
+.set nomacro;nop;j 0x100000001
+.set nomacro;nop;j 0xfffffffffffffffffffffffe00000001
+.set nomacro;nop;j 0xffffffffffffffefffffffff20000000
+.set nomacro;nop;j 0xffffffffffffffef0000000020000000
+.set nomacro;nop;j 0xffffffffffffffee8000000020000000
+.set nomacro;nop;j 0x7fffffffffffffffffffffff20000000
+.set nomacro;nop;j 0x120000000
+.set nomacro;nop;j 0xfffffffffffffffffffffffe20000000
+.set nomacro;nop;j 0xffffffffffffffefffffffff0fffffff
+.set nomacro;nop;j 0xffffffffffffffef000000000fffffff
+.set nomacro;nop;j 0xffffffffffffffee800000000fffffff
+.set nomacro;nop;j 0x7fffffffffffffffffffffff0fffffff
+.set nomacro;nop;j 0x10fffffff
+.set nomacro;nop;j 0xfffffffffffffffffffffffe0fffffff
+.set nomacro;nop;j 0xffffffffffffffefffffffff7fffffff
+.set nomacro;nop;j 0xffffffffffffffef000000007fffffff
+.set nomacro;nop;j 0xffffffffffffffee800000007fffffff
+.set nomacro;nop;j 0x7fffffffffffffffffffffff7fffffff
+.set nomacro;nop;j 0x17fffffff
+.set nomacro;nop;j 0xfffffffffffffffffffffffe7fffffff
+.set nomacro;nop;j 0xffffffffffffffeffffffffffeffffff
+.set nomacro;nop;j 0xffffffffffffffef00000000feffffff
+.set nomacro;nop;j 0xffffffffffffffee80000000feffffff
+.set nomacro;nop;j 0x7ffffffffffffffffffffffffeffffff
+.set nomacro;nop;j 0x1feffffff
+.set nomacro;nop;j 0xfffffffffffffffffffffffefeffffff
+.set nomacro;nop;j 0xffffffffffffffefffffffffdfffff00
+.set nomacro;nop;j 0xffffffffffffffef00000000dfffff00
+.set nomacro;nop;j 0xffffffffffffffee80000000dfffff00
+.set nomacro;nop;j 0x7fffffffffffffffffffffffdfffff00
+.set nomacro;nop;j 0x1dfffff00
+.set nomacro;nop;j 0xfffffffffffffffffffffffedfffff00
+.set nomacro;nop;j 0xffffffffffffffefffffffffcfffffff
+.set nomacro;nop;j 0xffffffffffffffef00000000cfffffff
+.set nomacro;nop;j 0xffffffffffffffee80000000cfffffff
+.set nomacro;nop;j 0x7fffffffffffffffffffffffcfffffff
+.set nomacro;nop;j 0x1cfffffff
+.set nomacro;nop;j 0xfffffffffffffffffffffffecfffffff
+.set nomacro;nop;j 0xffffffffffffffefffffffff000000ff
+.set nomacro;nop;j 0xffffffffffffffefffffffff0000ffff
+.set nomacro;nop;j 0xffffffffffffffefffffffff000fffff
+.set nomacro;nop;j 0xffffffffffffffefffffffff0000fffc
+.set nomacro;nop;j 0xffffffffffffffefffffffff12345fff
+.set nomacro;nop;j 0xffffffffffffffefffffffff0000000f
+.set nomacro;nop;j 0xffffffffffffffefffffffff00000fff
+.set nomacro;nop;j 0xffffffffffffffefffffffff0000000b
+.set nomacro;nop;j 0xffffffffffffffefffffffff0000000c
+.set nomacro;nop;j 0xffffffffffffffefffffffff0000001b
+.set nomacro;nop;j 0xffffffffffffffefffffffff0000001c
+.set nomacro;nop;j 0xffffffffffffffefffffffff0000001d
+.set nomacro;nop;j 0xffffffffffffffefffffffff0000003b
+.set nomacro;nop;j 0xffffffffffffffefffffffff0000003c
+.set nomacro;nop;j 0xffffffffffffffefffffffff0000007f
+.set nomacro;nop;j 0xffffffffffffffeffffffffffffffffa
+.set nomacro;nop;j 0xffffffffffffffeffffffffffffffffb
+.set nomacro;nop;j 0xffffffffffffffeffffffffffffffffc
+.set nomacro;nop;j 0xffffffffffffffefffffffff3ffffffb
+.set nomacro;nop;j 0xffffffffffffffefffffffff3ffffffc
+.set nomacro;nop;j 0xffffffffffffffefffffffff01ffffff
+.set nomacro;nop;j 0xffffffffffffffefffffffff007fffff
+.set nomacro;nop;j 0xffffffffffffffefffffffff00ffffff
+.set nomacro;nop;j 0xffffffffffffffefffffffff003fffff
+.set nomacro;nop;j 0xffffffffffffffefffffffff40000001
+.set nomacro;nop;j 0xffffffffffffffefffffffff3fffffff
+.set nomacro;nop;j 0xffff
+.set nomacro;nop;j 0xfffb
+.set nomacro;nop;j 0xfffa
+.set nomacro;nop;j 0x1ffff
+.set nomacro;nop;j 0x7ffffff
+.set nomacro;nop;j 0xfffffff
+.set nomacro;nop;j -0x10001
+.set nomacro;nop;j -0x100005
+.set nomacro;nop;j -0x10006
+nop;j 0xffff
+nop;j 0xfffc
+nop;j 0xfffb
+nop;j 0xfffffff
+nop;j -0x10001
+nop;j -0x100001
+nop;j -5
+.set noreorder;b x;j 0xffff
+.set noreorder;b x;j 0xffff000000000000ffff
+.set noreorder;j 0xffff;nop
+j 0xffff
+x=0xffff;j x;nop
+.set noreorder;nop;nop;nop;nop;nop;j 0xffff;nop

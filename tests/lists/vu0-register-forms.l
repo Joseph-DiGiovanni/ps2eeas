@@ -1,0 +1,213 @@
+vsqrt $Q,vf1x
+  exit 0
+  object 704
+vsqrt Q,vf1x
+  exit 0
+  object 704
+vsqrt $Q,$vf1x
+  exit 0
+  object 704
+vsqrt Q,$vf1x
+  exit 0
+  object 704
+vsqrt $q,vf1x
+  exit 0
+  object 704
+vmulax.xyz $ACC,vf1,vf2x
+  exit 0
+  object 704
+vmulax.xyz ACC,vf1,vf2x
+  exit 0
+  object 704
+vmulax.xyz $acc,vf1,vf2x
+  exit 0
+  object 704
+vmulax.xyz acc,vf1,vf2x
+  exit 0
+  object 704
+vmulq.xyzw vf1,vf2,$Q
+  exit 0
+  object 704
+vmulq.xyzw vf1,vf2,Q
+  exit 0
+  object 704
+vmuli.xyzw vf1,vf2,$I
+  exit 0
+  object 704
+vmuli.xyzw vf1,vf2,I
+  exit 0
+  object 704
+vrnext.xyzw vf1,$R
+  exit 0
+  object 704
+vrnext.xyzw vf1,R
+  exit 0
+  object 704
+vadd.xyzw $vf1,$vf2,$vf3
+  exit 0
+  object 704
+vadd.xyzw VF1,VF2,VF3
+  exit 0
+  object 704
+vadd.xyzw $VF1,$VF2,$VF3
+  exit 0
+  object 704
+vadd.xyzw vf01,vf02,vf3
+  exit 0
+  object 704
+vadd.xyzw vf1xyzw,vf2xyzw,vf3xyzw
+  exit 0
+  object 704
+vadd.xyzw vf1,vf2,vf3w
+  msg p.s(2) : Error : Field specifiers must match
+  exit 3
+vaddw.xyzw vf1,vf2,vf3
+  exit 0
+  object 704
+vaddw.xyzw vf1,vf2,vf3w
+  exit 0
+  object 704
+vadd.xyz vf1,vf2,vf3
+  exit 0
+  object 704
+vadd vf1,vf2,vf3
+  exit 0
+  object 704
+vadd.zyx vf1,vf2,vf3
+  exit 0
+  object 704
+VADD.xyzw vf1,vf2,vf3
+  exit 0
+  object 704
+vadd.XYZW vf1,vf2,vf3
+  exit 0
+  object 704
+viadd vi1,vi2,vi3
+  exit 0
+  object 704
+viadd $vi1,$vi2,$vi3
+  exit 0
+  object 704
+vilwr.x vi1,(vi2)
+  exit 0
+  object 704
+vilwr.x $vi1,($vi2)
+  exit 0
+  object 704
+vlqi.xyzw vf1,(vi2++)
+  exit 0
+  object 704
+vlqi.xyzw $vf1,($vi2++)
+  exit 0
+  object 704
+vlqd.xyzw vf1,(--vi2)
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+qmtc2 $a1,$vf1
+  exit 0
+  object 704
+qmtc2 $a1,vf1
+  exit 0
+  object 704
+qmfc2.ni $2,$vf3
+  exit 0
+  object 704
+qmtc2.i $2,$vf3
+  exit 0
+  object 704
+cfc2 $2,$vi1
+  exit 0
+  object 704
+cfc2 $2,vi1
+  exit 0
+  object 704
+ctc2 $2,$vi31
+  exit 0
+  object 704
+lqc2 $vf1,0($a0)
+  exit 0
+  object 704
+lqc2 vf1,0($a0)
+  exit 0
+  object 704
+sqc2 $vf1,0x10($a0)
+  exit 0
+  object 704
+vcallms 0x100
+  exit 0
+  object 704
+vcallmsr $vi27
+  exit 0
+  object 704
+vnop
+  exit 0
+  object 704
+vwaitq
+  exit 0
+  object 704
+vclipw.xyz vf1,vf2w
+  exit 0
+  object 704
+vclipw.xyz $vf1xyz,$vf2w
+  exit 0
+  object 704
+vdiv Q,vf1x,vf2y
+  exit 0
+  object 704
+vdiv $Q,$vf1w,vf2x
+  exit 0
+  object 704
+vftoi0.xyzw vf1,vf2
+  exit 0
+  object 704
+vmove.xyzw vf1,vf2
+  exit 0
+  object 704
+vmr32.xyzw vf1,vf2
+  exit 0
+  object 704
+vmfir.xyzw vf1,vi2
+  exit 0
+  object 704
+vmtir vi1,vf2x
+  exit 0
+  object 704
+vopmula.xyz ACC,vf1,vf2
+  exit 0
+  object 704
+vopmsub.xyz vf1,vf2,vf3
+  exit 0
+  object 704
+vabs.xyzw vf1,vf2
+  exit 0
+  object 704
+vmaddax.xyzw ACC,vf1,vf2x
+  exit 0
+  object 704
+vmax.xyzw vf1,vf2,vf3
+  exit 0
+  object 704
+vmini.xyzw vf1,vf2,I
+  exit 0
+  object 704
+viaddi vi1,vi2,5
+  exit 0
+  object 704
+viand vi1,vi2,vi3
+  exit 0
+  object 704
+visw.x vi1,4(vi2)
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+vsqi.xyzw vf1,(vi2++)
+  exit 0
+  object 704
+vrget.xyzw vf1,R
+  exit 0
+  object 704
+vrinit R,vf1x
+  exit 0
+  object 704
+vrxor R,vf1x
+  exit 0
+  object 704

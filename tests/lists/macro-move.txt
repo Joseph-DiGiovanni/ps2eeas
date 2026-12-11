@@ -1,0 +1,32 @@
+# Macro instructions: move, one test per class of operand.
+## header:
+.text;move $5,$6;fwd:
+.text;.set noreorder;move $5,$6;fwd:
+.text;.set noat;move $5,$6;fwd:
+.text;.set nomacro;move $5,$6;fwd:
+.text;.set noreorder;.set noat;move $5,$6;fwd:
+.text;move $5,$5;fwd:
+.text;.set noreorder;move $5,$5;fwd:
+.text;.set noat;move $5,$5;fwd:
+.text;.set nomacro;move $5,$5;fwd:
+.text;.set noreorder;.set noat;move $5,$5;fwd:
+.text;move $0,$6;fwd:
+.text;.set noreorder;move $0,$6;fwd:
+.text;.set noat;move $0,$6;fwd:
+.text;.set nomacro;move $0,$6;fwd:
+.text;.set noreorder;.set noat;move $0,$6;fwd:
+.text;move $5,$0;fwd:
+.text;.set noreorder;move $5,$0;fwd:
+.text;.set noat;move $5,$0;fwd:
+.text;.set nomacro;move $5,$0;fwd:
+.text;.set noreorder;.set noat;move $5,$0;fwd:
+.text;move $1,$6;fwd:
+.text;.set noreorder;move $1,$6;fwd:
+.text;.set noat;move $1,$6;fwd:
+.text;.set nomacro;move $1,$6;fwd:
+.text;.set noreorder;.set noat;move $1,$6;fwd:
+.text;move $5,$1;fwd:
+.text;.set noreorder;move $5,$1;fwd:
+.text;.set noat;move $5,$1;fwd:
+.text;.set nomacro;move $5,$1;fwd:
+.text;.set noreorder;.set noat;move $5,$1;fwd:

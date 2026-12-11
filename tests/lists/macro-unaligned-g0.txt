@@ -1,0 +1,131 @@
+# Macro instructions: unaligned-g0, one test per class of operand.
+## header:
+## opt: -G0
+.extern es,4;.text;ulw $5,es;fwd:
+.comm cs,4;.text;ulw $5,cs;fwd:
+.lcomm ls,4;.text;ulw $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;ulw $5,lsd;fwd:
+.extern es,4;.text;.set noreorder;ulw $5,es;fwd:
+.comm cs,4;.text;.set noreorder;ulw $5,cs;fwd:
+.lcomm ls,4;.text;.set noreorder;ulw $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulw $5,lsd;fwd:
+.extern es,4;.text;ulw $5,es($6);fwd:
+.comm cs,4;.text;ulw $5,cs($6);fwd:
+.lcomm ls,4;.text;ulw $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;ulw $5,lsd($6);fwd:
+.extern es,4;.text;.set noreorder;ulw $5,es($6);fwd:
+.comm cs,4;.text;.set noreorder;ulw $5,cs($6);fwd:
+.lcomm ls,4;.text;.set noreorder;ulw $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulw $5,lsd($6);fwd:
+.extern es,4;.text;usw $5,es;fwd:
+.comm cs,4;.text;usw $5,cs;fwd:
+.lcomm ls,4;.text;usw $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;usw $5,lsd;fwd:
+.extern es,4;.text;.set noreorder;usw $5,es;fwd:
+.comm cs,4;.text;.set noreorder;usw $5,cs;fwd:
+.lcomm ls,4;.text;.set noreorder;usw $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;usw $5,lsd;fwd:
+.extern es,4;.text;usw $5,es($6);fwd:
+.comm cs,4;.text;usw $5,cs($6);fwd:
+.lcomm ls,4;.text;usw $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;usw $5,lsd($6);fwd:
+.extern es,4;.text;.set noreorder;usw $5,es($6);fwd:
+.comm cs,4;.text;.set noreorder;usw $5,cs($6);fwd:
+.lcomm ls,4;.text;.set noreorder;usw $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;usw $5,lsd($6);fwd:
+.extern es,4;.text;ulh $5,es;fwd:
+.comm cs,4;.text;ulh $5,cs;fwd:
+.lcomm ls,4;.text;ulh $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;ulh $5,lsd;fwd:
+.extern es,4;.text;.set noreorder;ulh $5,es;fwd:
+.comm cs,4;.text;.set noreorder;ulh $5,cs;fwd:
+.lcomm ls,4;.text;.set noreorder;ulh $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulh $5,lsd;fwd:
+.extern es,4;.text;ulh $5,es($6);fwd:
+.comm cs,4;.text;ulh $5,cs($6);fwd:
+.lcomm ls,4;.text;ulh $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;ulh $5,lsd($6);fwd:
+.extern es,4;.text;.set noreorder;ulh $5,es($6);fwd:
+.comm cs,4;.text;.set noreorder;ulh $5,cs($6);fwd:
+.lcomm ls,4;.text;.set noreorder;ulh $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulh $5,lsd($6);fwd:
+.extern es,4;.text;ulhu $5,es;fwd:
+.comm cs,4;.text;ulhu $5,cs;fwd:
+.lcomm ls,4;.text;ulhu $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;ulhu $5,lsd;fwd:
+.extern es,4;.text;.set noreorder;ulhu $5,es;fwd:
+.comm cs,4;.text;.set noreorder;ulhu $5,cs;fwd:
+.lcomm ls,4;.text;.set noreorder;ulhu $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulhu $5,lsd;fwd:
+.extern es,4;.text;ulhu $5,es($6);fwd:
+.comm cs,4;.text;ulhu $5,cs($6);fwd:
+.lcomm ls,4;.text;ulhu $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;ulhu $5,lsd($6);fwd:
+.extern es,4;.text;.set noreorder;ulhu $5,es($6);fwd:
+.comm cs,4;.text;.set noreorder;ulhu $5,cs($6);fwd:
+.lcomm ls,4;.text;.set noreorder;ulhu $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulhu $5,lsd($6);fwd:
+.extern es,4;.text;ush $5,es;fwd:
+.comm cs,4;.text;ush $5,cs;fwd:
+.lcomm ls,4;.text;ush $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;ush $5,lsd;fwd:
+.extern es,4;.text;.set noreorder;ush $5,es;fwd:
+.comm cs,4;.text;.set noreorder;ush $5,cs;fwd:
+.lcomm ls,4;.text;.set noreorder;ush $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ush $5,lsd;fwd:
+.extern es,4;.text;ush $5,es($6);fwd:
+.comm cs,4;.text;ush $5,cs($6);fwd:
+.lcomm ls,4;.text;ush $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;ush $5,lsd($6);fwd:
+.extern es,4;.text;.set noreorder;ush $5,es($6);fwd:
+.comm cs,4;.text;.set noreorder;ush $5,cs($6);fwd:
+.lcomm ls,4;.text;.set noreorder;ush $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ush $5,lsd($6);fwd:
+.extern es,4;.text;uld $5,es;fwd:
+.comm cs,4;.text;uld $5,cs;fwd:
+.lcomm ls,4;.text;uld $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;uld $5,lsd;fwd:
+.extern es,4;.text;.set noreorder;uld $5,es;fwd:
+.comm cs,4;.text;.set noreorder;uld $5,cs;fwd:
+.lcomm ls,4;.text;.set noreorder;uld $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;uld $5,lsd;fwd:
+.extern es,4;.text;uld $5,es($6);fwd:
+.comm cs,4;.text;uld $5,cs($6);fwd:
+.lcomm ls,4;.text;uld $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;uld $5,lsd($6);fwd:
+.extern es,4;.text;.set noreorder;uld $5,es($6);fwd:
+.comm cs,4;.text;.set noreorder;uld $5,cs($6);fwd:
+.lcomm ls,4;.text;.set noreorder;uld $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;uld $5,lsd($6);fwd:
+.extern es,4;.text;usd $5,es;fwd:
+.comm cs,4;.text;usd $5,cs;fwd:
+.lcomm ls,4;.text;usd $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;usd $5,lsd;fwd:
+.extern es,4;.text;.set noreorder;usd $5,es;fwd:
+.comm cs,4;.text;.set noreorder;usd $5,cs;fwd:
+.lcomm ls,4;.text;.set noreorder;usd $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;usd $5,lsd;fwd:
+.extern es,4;.text;usd $5,es($6);fwd:
+.comm cs,4;.text;usd $5,cs($6);fwd:
+.lcomm ls,4;.text;usd $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;usd $5,lsd($6);fwd:
+.extern es,4;.text;.set noreorder;usd $5,es($6);fwd:
+.comm cs,4;.text;.set noreorder;usd $5,cs($6);fwd:
+.lcomm ls,4;.text;.set noreorder;usd $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;usd $5,lsd($6);fwd:
+.extern es,4;.text;ulwu $5,es;fwd:
+.comm cs,4;.text;ulwu $5,cs;fwd:
+.lcomm ls,4;.text;ulwu $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;ulwu $5,lsd;fwd:
+.extern es,4;.text;.set noreorder;ulwu $5,es;fwd:
+.comm cs,4;.text;.set noreorder;ulwu $5,cs;fwd:
+.lcomm ls,4;.text;.set noreorder;ulwu $5,ls;fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulwu $5,lsd;fwd:
+.extern es,4;.text;ulwu $5,es($6);fwd:
+.comm cs,4;.text;ulwu $5,cs($6);fwd:
+.lcomm ls,4;.text;ulwu $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;ulwu $5,lsd($6);fwd:
+.extern es,4;.text;.set noreorder;ulwu $5,es($6);fwd:
+.comm cs,4;.text;.set noreorder;ulwu $5,cs($6);fwd:
+.lcomm ls,4;.text;.set noreorder;ulwu $5,ls($6);fwd:
+.sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulwu $5,lsd($6);fwd:

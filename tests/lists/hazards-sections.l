@@ -1,0 +1,126 @@
+mtc1 $2,$f0;.set noreorder;addu $3,$3,$3
+  exit 0
+  object 708
+mtc1 $2,$f0;.set noreorder;add.s $f1,$f0,$f0
+  exit 0
+  object 712
+mtc1 $2,$f0;.data;.word 0;.text;add.s $f1,$f0,$f0
+  exit 0
+  object 776
+mtc1 $2,$f0;.section .t2,"ax";addu $3,$3,$3;.text;add.s $f1,$f0,$f0
+  exit 0
+  object 772
+mtc1 $2,$f0;.section .t2,"ax";add.s $f1,$f0,$f0
+  exit 0
+  object 772
+mtc1 $2,$f0;foo:;add.s $f1,$f0,$f0;.word foo
+  exit 0
+  object 828
+mtc1 $2,$f0;.globl foo;foo:;add.s $f1,$f0,$f0
+  exit 0
+  object 752
+c.lt.s $f0,$f1;foo:;bc1f 1f;1:;.word foo
+  exit 0
+  object 832
+.set noreorder;c.lt.s $f0,$f1;foo:;bc1f 1f;nop;1:;.word foo
+  exit 0
+  object 832
+c.lt.s $f0,$f1;.data;.word 0;.text;bc1f 1f;1:
+  exit 0
+  object 780
+mtc1 $2,$f0;mfc1 $2,$f0
+  exit 0
+  object 712
+mtc1 $2,$f0;mov.s $f1,$f0
+  exit 0
+  object 712
+mtc1 $2,$f0;swc1 $f0,0($2)
+  exit 0
+  object 712
+mtc1 $2,$f0;s.s $f0,0($2)
+  exit 0
+  object 712
+mtc1 $2,$f0;sw $2,0($2)
+  exit 0
+  object 708
+mtc1 $2,$f0;mtc1 $3,$f1;add.s $f2,$f0,$f1
+  exit 0
+  object 716
+mtc1 $2,$f0;mtc1 $3,$f1;add.s $f2,$f1,$f0
+  exit 0
+  object 716
+mtc1 $2,$f0;mtc1 $3,$f1;add.s $f2,$f0,$f0
+  exit 0
+  object 712
+mtc1 $0,$f0;c.eq.s $f0,$f1;bc1t 1f;1:
+  exit 0
+  object 724
+mtc1 $2,$f0;cvt.s.w $f0,$f0
+  exit 0
+  object 712
+lwc1 $f0,0($2);mfc1 $2,$f0
+  exit 0
+  object 708
+mtc1 $2,$f0;j $31
+  exit 0
+  object 712
+mtc1 $2,$f0;beq $2,$3,1f;add.s $f1,$f0,$f0;1:
+  exit 0
+  object 716
+.set noreorder;mtc1 $2,$f0;nop;.set reorder;add.s $f1,$f0,$f0
+  exit 0
+  object 712
+ctc1 $2,$31;.set noreorder;nop;bc1f 1f;nop;1:
+  exit 0
+  object 720
+ctc1 $2,$31;.set noreorder;bc1f 1f;nop;1:
+  exit 0
+  object 720
+.set noreorder;ctc1 $2,$31;nop;bc1f 1f;nop;1:
+  exit 0
+  object 720
+.set noreorder;c.lt.s $f0,$f1;bc1f 1f;nop;1:
+  exit 0
+  object 716
+.set noreorder;mtc1 $2,$f0;add.s $f1,$f0,$f0
+  exit 0
+  object 708
+dmtc1 $2,$f0;add.s $f1,$f0,$f0
+  msg p.s(2) : Error : Opcode not available for this processor
+  exit 3
+mtc1 $2,$f0;madd.s $f1,$f0,$f2
+  exit 0
+  object 712
+mtc1 $2,$f31;add.s $f1,$f31,$f2
+  exit 0
+  object 712
+qmtc2 $2,$vf1;vadd.xyzw $vf2,$vf1,$vf1
+  exit 0
+  object 708
+ctc2 $2,$vi1;vcallmsr $vi27
+  exit 0
+  object 708
+mtc0 $2,$12;eret
+  exit 0
+  object 708
+mtsa $2;qfsrv $2,$3,$4
+  exit 0
+  object 708
+mthi $2;mfhi $3
+  exit 0
+  object 708
+mtlo $2;mflo $3
+  exit 0
+  object 708
+mult $2,$3;mflo $4
+  exit 0
+  object 708
+mult1 $2,$3;mflo1 $4
+  exit 0
+  object 708
+pmthi $2;pmfhi $3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+lw $2,0($3);jr $2
+  exit 0
+  object 712

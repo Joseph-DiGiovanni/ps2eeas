@@ -1,0 +1,1474 @@
+seq $2,$3,x
+  exit 0
+  object 816
+sne $2,$3,x
+  exit 0
+  object 816
+slt $2,$3,x
+  exit 0
+  object 812
+sltu $2,$3,x
+  exit 0
+  object 812
+sge $2,$3,x
+  exit 0
+  object 816
+sgeu $2,$3,x
+  exit 0
+  object 816
+sle $2,$3,x
+  exit 0
+  object 812
+sleu $2,$3,x
+  exit 0
+  object 812
+seq $2,$3,%lo(x)
+  exit 0
+  object 800
+seq $2,$3,%hi(x)
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+sne $2,$3,%lo(x)
+  exit 0
+  object 800
+slt $2,$3,%lo(x)
+  exit 0
+  object 796
+sge $2,$3,%lo(x)
+  exit 0
+  object 800
+bgt $2,x,1f;nop;1:
+  exit 0
+  object 820
+blt $2,x,1f;nop;1:
+  exit 0
+  object 820
+bge $2,x,1f;nop;1:
+  exit 0
+  object 820
+ble $2,x,1f;nop;1:
+  exit 0
+  object 820
+bgtu $2,x,1f;nop;1:
+  exit 0
+  object 820
+bltu $2,x,1f;nop;1:
+  exit 0
+  object 820
+bgeu $2,x,1f;nop;1:
+  exit 0
+  object 820
+bleu $2,x,1f;nop;1:
+  exit 0
+  object 820
+bgtl $2,x,1f;nop;1:
+  exit 0
+  object 820
+bltl $2,x,1f;nop;1:
+  exit 0
+  object 820
+beq $2,x,1f;nop;1:
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+bne $2,x,1f;nop;1:
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+beql $2,x,1f;nop;1:
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+bnel $2,x,1f;nop;1:
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+beq $2,%lo(x),1f;nop;1:
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+bgt $2,%lo(x),1f;nop;1:
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+blt $2,%hi(x),1f;nop;1:
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+seq $2,$3,y;y=4
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 732
+seq $2,$3,y;y=0x12345
+  exit 0
+  object 732
+bgt $2,y,1f;nop;1:;y=4
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 736
+seq $2,$3,x+4
+  exit 0
+  object 816
+seq $2,x
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+bgt $2,x+4,1f;nop;1:
+  exit 0
+  object 820
+.set noat;seq $2,$3,x
+  exit 0
+  object 816
+.set noat;bgt $2,x,1f;nop;1:
+  msg p.s(3) : Error : Assembler does not have AT register available
+  exit 3
+.set nomacro;seq $2,$3,x
+  msg p.s(3) : Error : Macro expansion is disabled
+  exit 3
+seq $2,$2,x
+  exit 0
+  object 816
+sne $2,$2,x
+  exit 0
+  object 816
+sge $2,$2,x
+  exit 0
+  object 816
+sle $2,$2,x
+  exit 0
+  object 812
+slt $2,$2,x
+  exit 0
+  object 812
+.set noat;seq $2,$2,x
+  msg p.s(3) : Error : Assembler does not have AT register available
+  exit 3
+seq $2,$3,%lo(x)+1
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+sle $2,$3,%lo(x)
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+sleu $2,$3,%lo(x)
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+sgeu $2,$3,%lo(x)
+  exit 0
+  object 800
+sne $2,$3,%hi(x)
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+seq $2,$3,0x12345
+  exit 0
+  object 716
+sle $2,$3,0x12345
+  exit 0
+  object 712
+seq $2,$3,'abcdefghi'
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+dseq $2,$3,x
+  msg p.s(2) : Error : Unrecognised opcode
+  exit 3
+sgt $2,$3,4
+  exit 0
+  object 708
+sgt $2,$3,0x12345
+  exit 0
+  object 712
+sle $2,$3,x+0x7fff
+  exit 0
+  object 812
+bgt $2,x+0x7fff,1f;nop;1:
+  exit 0
+  object 820
+beq $2,y,1f;nop;1:;y=4
+  exit 0
+  object 732
+bne $2,y,1f;nop;1:;y=0x12345
+  exit 0
+  object 732
+bgt $2,y,1f;nop;1:;y=0x12345
+  exit 0
+  object 736
+li $2,x
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+seq $2,$3,x;.set noreorder
+  exit 0
+  object 816
+seq $2,$3,0
+  exit 0
+  object 708
+seq $2,$3,1
+  exit 0
+  object 708
+seq $2,$3,4
+  exit 0
+  object 708
+seq $2,$3,-4
+  exit 0
+  object 712
+seq $2,$3,0x7fff
+  exit 0
+  object 708
+seq $2,$3,0x8000
+  exit 0
+  object 708
+seq $2,$3,0xffff
+  exit 0
+  object 708
+seq $2,$3,0x10000
+  exit 0
+  object 712
+seq $2,$3,-0x8000
+  exit 0
+  object 712
+seq $2,$3,-0x8001
+  exit 0
+  object 716
+seq $2,$3,-0x12345
+  exit 0
+  object 716
+seq $2,$3,0x7fffffff
+  exit 0
+  object 716
+seq $2,$3,0xffffffff
+  exit 0
+  object 712
+seq $2,$2,0x12345
+  exit 0
+  object 716
+seq $2,$2,4
+  exit 0
+  object 708
+sne $2,$3,0
+  exit 0
+  object 708
+sne $2,$3,1
+  exit 0
+  object 708
+sne $2,$3,4
+  exit 0
+  object 708
+sne $2,$3,-4
+  exit 0
+  object 712
+sne $2,$3,0x7fff
+  exit 0
+  object 708
+sne $2,$3,0x8000
+  exit 0
+  object 708
+sne $2,$3,0xffff
+  exit 0
+  object 708
+sne $2,$3,0x10000
+  exit 0
+  object 712
+sne $2,$3,-0x8000
+  exit 0
+  object 712
+sne $2,$3,-0x8001
+  exit 0
+  object 716
+sne $2,$3,0x12345
+  exit 0
+  object 716
+sne $2,$3,-0x12345
+  exit 0
+  object 716
+sne $2,$3,0x7fffffff
+  exit 0
+  object 716
+sne $2,$3,0xffffffff
+  exit 0
+  object 712
+sne $2,$2,0x12345
+  exit 0
+  object 716
+sne $2,$2,4
+  exit 0
+  object 708
+sge $2,$3,0
+  exit 0
+  object 708
+sge $2,$3,1
+  exit 0
+  object 708
+sge $2,$3,4
+  exit 0
+  object 708
+sge $2,$3,-4
+  exit 0
+  object 708
+sge $2,$3,0x7fff
+  exit 0
+  object 708
+sge $2,$3,0x8000
+  exit 0
+  object 712
+sge $2,$3,0xffff
+  exit 0
+  object 712
+sge $2,$3,0x10000
+  exit 0
+  object 712
+sge $2,$3,-0x8000
+  exit 0
+  object 708
+sge $2,$3,-0x8001
+  exit 0
+  object 716
+sge $2,$3,0x12345
+  exit 0
+  object 716
+sge $2,$3,-0x12345
+  exit 0
+  object 716
+sge $2,$3,0x7fffffff
+  exit 0
+  object 716
+sge $2,$3,0xffffffff
+  exit 0
+  object 712
+sge $2,$2,0x12345
+  exit 0
+  object 716
+sge $2,$2,4
+  exit 0
+  object 708
+sgeu $2,$3,0
+  exit 0
+  object 708
+sgeu $2,$3,1
+  exit 0
+  object 708
+sgeu $2,$3,4
+  exit 0
+  object 708
+sgeu $2,$3,-4
+  exit 0
+  object 712
+sgeu $2,$3,0x7fff
+  exit 0
+  object 708
+sgeu $2,$3,0x8000
+  exit 0
+  object 708
+sgeu $2,$3,0xffff
+  exit 0
+  object 708
+sgeu $2,$3,0x10000
+  exit 0
+  object 712
+sgeu $2,$3,-0x8000
+  exit 0
+  object 712
+sgeu $2,$3,-0x8001
+  exit 0
+  object 716
+sgeu $2,$3,0x12345
+  exit 0
+  object 716
+sgeu $2,$3,-0x12345
+  exit 0
+  object 716
+sgeu $2,$3,0x7fffffff
+  exit 0
+  object 716
+sgeu $2,$3,0xffffffff
+  exit 0
+  object 712
+sgeu $2,$2,0x12345
+  exit 0
+  object 716
+sgeu $2,$2,4
+  exit 0
+  object 708
+sle $2,$3,0
+  exit 0
+  object 704
+sle $2,$3,1
+  exit 0
+  object 704
+sle $2,$3,4
+  exit 0
+  object 704
+sle $2,$3,-4
+  exit 0
+  object 704
+sle $2,$3,0x7fff
+  exit 0
+  object 708
+sle $2,$3,0x8000
+  exit 0
+  object 708
+sle $2,$3,0xffff
+  exit 0
+  object 708
+sle $2,$3,0x10000
+  exit 0
+  object 712
+sle $2,$3,-0x8000
+  exit 0
+  object 704
+sle $2,$3,-0x8001
+  exit 0
+  object 704
+sle $2,$3,-0x12345
+  exit 0
+  object 712
+sle $2,$3,0x7fffffff
+  exit 0
+  object 708
+sle $2,$3,0xffffffff
+  exit 0
+  object 712
+sle $2,$2,0x12345
+  exit 0
+  object 712
+sle $2,$2,4
+  exit 0
+  object 704
+sleu $2,$3,0
+  exit 0
+  object 704
+sleu $2,$3,1
+  exit 0
+  object 704
+sleu $2,$3,4
+  exit 0
+  object 704
+sleu $2,$3,-4
+  exit 0
+  object 708
+sleu $2,$3,0x7fff
+  exit 0
+  object 704
+sleu $2,$3,0x8000
+  exit 0
+  object 704
+sleu $2,$3,0xffff
+  exit 0
+  object 708
+sleu $2,$3,0x10000
+  exit 0
+  object 712
+sleu $2,$3,-0x8000
+  exit 0
+  object 708
+sleu $2,$3,-0x8001
+  exit 0
+  object 708
+sleu $2,$3,0x12345
+  exit 0
+  object 712
+sleu $2,$3,-0x12345
+  exit 0
+  object 712
+sleu $2,$3,0x7fffffff
+  exit 0
+  object 708
+sleu $2,$3,0xffffffff
+  exit 0
+  object 712
+sleu $2,$2,0x12345
+  exit 0
+  object 712
+sleu $2,$2,4
+  exit 0
+  object 704
+sgt $2,$3,0
+  exit 0
+  object 708
+sgt $2,$3,1
+  exit 0
+  object 708
+sgt $2,$3,-4
+  exit 0
+  object 708
+sgt $2,$3,0x7fff
+  exit 0
+  object 708
+sgt $2,$3,0x8000
+  exit 0
+  object 708
+sgt $2,$3,0xffff
+  exit 0
+  object 708
+sgt $2,$3,0x10000
+  exit 0
+  object 708
+sgt $2,$3,-0x8000
+  exit 0
+  object 708
+sgt $2,$3,-0x8001
+  exit 0
+  object 712
+sgt $2,$3,-0x12345
+  exit 0
+  object 712
+sgt $2,$3,0x7fffffff
+  exit 0
+  object 712
+sgt $2,$3,0xffffffff
+  exit 0
+  object 708
+sgt $2,$2,0x12345
+  exit 0
+  object 712
+sgt $2,$2,4
+  exit 0
+  object 708
+sgtu $2,$3,0
+  exit 0
+  object 708
+sgtu $2,$3,1
+  exit 0
+  object 708
+sgtu $2,$3,4
+  exit 0
+  object 708
+sgtu $2,$3,-4
+  exit 0
+  object 708
+sgtu $2,$3,0x7fff
+  exit 0
+  object 708
+sgtu $2,$3,0x8000
+  exit 0
+  object 708
+sgtu $2,$3,0xffff
+  exit 0
+  object 708
+sgtu $2,$3,0x10000
+  exit 0
+  object 708
+sgtu $2,$3,-0x8000
+  exit 0
+  object 708
+sgtu $2,$3,-0x8001
+  exit 0
+  object 712
+sgtu $2,$3,0x12345
+  exit 0
+  object 712
+sgtu $2,$3,-0x12345
+  exit 0
+  object 712
+sgtu $2,$3,0x7fffffff
+  exit 0
+  object 712
+sgtu $2,$3,0xffffffff
+  exit 0
+  object 708
+sgtu $2,$2,0x12345
+  exit 0
+  object 712
+sgtu $2,$2,4
+  exit 0
+  object 708
+beq $2,0,1f;nop;1:
+  exit 0
+  object 708
+beq $2,1,1f;nop;1:
+  exit 0
+  object 712
+beq $2,4,1f;nop;1:
+  exit 0
+  object 712
+beq $2,-1,1f;nop;1:
+  exit 0
+  object 712
+beq $2,0x7fff,1f;nop;1:
+  exit 0
+  object 712
+beq $2,0x8000,1f;nop;1:
+  exit 0
+  object 712
+beq $2,0xffff,1f;nop;1:
+  exit 0
+  object 712
+beq $2,0x10000,1f;nop;1:
+  exit 0
+  object 712
+beq $2,0x12345,1f;nop;1:
+  exit 0
+  object 716
+beq $2,0x7fffffff,1f;nop;1:
+  exit 0
+  object 716
+beq $2,0xffffffff,1f;nop;1:
+  exit 0
+  object 712
+bne $2,0,1f;nop;1:
+  exit 0
+  object 708
+bne $2,1,1f;nop;1:
+  exit 0
+  object 712
+bne $2,4,1f;nop;1:
+  exit 0
+  object 712
+bne $2,-1,1f;nop;1:
+  exit 0
+  object 712
+bne $2,0x7fff,1f;nop;1:
+  exit 0
+  object 712
+bne $2,0x8000,1f;nop;1:
+  exit 0
+  object 712
+bne $2,0xffff,1f;nop;1:
+  exit 0
+  object 712
+bne $2,0x10000,1f;nop;1:
+  exit 0
+  object 712
+bne $2,0x12345,1f;nop;1:
+  exit 0
+  object 716
+bne $2,0x7fffffff,1f;nop;1:
+  exit 0
+  object 716
+bne $2,0xffffffff,1f;nop;1:
+  exit 0
+  object 712
+bgt $2,0,1f;nop;1:
+  exit 0
+  object 712
+bgt $2,1,1f;nop;1:
+  exit 0
+  object 712
+bgt $2,4,1f;nop;1:
+  exit 0
+  object 712
+bgt $2,-1,1f;nop;1:
+  exit 0
+  object 712
+bgt $2,0x7fff,1f;nop;1:
+  exit 0
+  object 716
+bgt $2,0x8000,1f;nop;1:
+  exit 0
+  object 716
+bgt $2,0xffff,1f;nop;1:
+  exit 0
+  object 716
+bgt $2,0x10000,1f;nop;1:
+  exit 0
+  object 720
+bgt $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bgt $2,0x7fffffff,1f;nop;1:
+  exit 0
+  object 716
+bgt $2,0xffffffff,1f;nop;1:
+  exit 0
+  object 720
+bge $2,0,1f;nop;1:
+  exit 0
+  object 712
+bge $2,1,1f;nop;1:
+  exit 0
+  object 712
+bge $2,4,1f;nop;1:
+  exit 0
+  object 712
+bge $2,-1,1f;nop;1:
+  exit 0
+  object 712
+bge $2,0x7fff,1f;nop;1:
+  exit 0
+  object 712
+bge $2,0x8000,1f;nop;1:
+  exit 0
+  object 716
+bge $2,0xffff,1f;nop;1:
+  exit 0
+  object 716
+bge $2,0x10000,1f;nop;1:
+  exit 0
+  object 716
+bge $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bge $2,0x7fffffff,1f;nop;1:
+  exit 0
+  object 720
+bge $2,0xffffffff,1f;nop;1:
+  exit 0
+  object 716
+blt $2,0,1f;nop;1:
+  exit 0
+  object 712
+blt $2,1,1f;nop;1:
+  exit 0
+  object 712
+blt $2,4,1f;nop;1:
+  exit 0
+  object 712
+blt $2,-1,1f;nop;1:
+  exit 0
+  object 712
+blt $2,0x7fff,1f;nop;1:
+  exit 0
+  object 712
+blt $2,0x8000,1f;nop;1:
+  exit 0
+  object 716
+blt $2,0xffff,1f;nop;1:
+  exit 0
+  object 716
+blt $2,0x10000,1f;nop;1:
+  exit 0
+  object 716
+blt $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+blt $2,0x7fffffff,1f;nop;1:
+  exit 0
+  object 720
+blt $2,0xffffffff,1f;nop;1:
+  exit 0
+  object 716
+ble $2,0,1f;nop;1:
+  exit 0
+  object 712
+ble $2,1,1f;nop;1:
+  exit 0
+  object 712
+ble $2,4,1f;nop;1:
+  exit 0
+  object 712
+ble $2,-1,1f;nop;1:
+  exit 0
+  object 712
+ble $2,0x7fff,1f;nop;1:
+  exit 0
+  object 716
+ble $2,0x8000,1f;nop;1:
+  exit 0
+  object 716
+ble $2,0xffff,1f;nop;1:
+  exit 0
+  object 716
+ble $2,0x10000,1f;nop;1:
+  exit 0
+  object 720
+ble $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+ble $2,0x7fffffff,1f;nop;1:
+  exit 0
+  object 716
+ble $2,0xffffffff,1f;nop;1:
+  exit 0
+  object 720
+bgtu $2,0,1f;nop;1:
+  exit 0
+  object 712
+bgtu $2,1,1f;nop;1:
+  exit 0
+  object 712
+bgtu $2,4,1f;nop;1:
+  exit 0
+  object 712
+bgtu $2,-1,1f;nop;1:
+  exit 0
+  object 712
+bgtu $2,0x7fff,1f;nop;1:
+  exit 0
+  object 712
+bgtu $2,0x8000,1f;nop;1:
+  exit 0
+  object 712
+bgtu $2,0xffff,1f;nop;1:
+  exit 0
+  object 716
+bgtu $2,0x10000,1f;nop;1:
+  exit 0
+  object 720
+bgtu $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bgtu $2,0x7fffffff,1f;nop;1:
+  exit 0
+  object 716
+bgtu $2,0xffffffff,1f;nop;1:
+  exit 0
+  object 720
+bgeu $2,0,1f;nop;1:
+  exit 0
+  object 712
+bgeu $2,1,1f;nop;1:
+  exit 0
+  object 712
+bgeu $2,4,1f;nop;1:
+  exit 0
+  object 712
+bgeu $2,-1,1f;nop;1:
+  exit 0
+  object 716
+bgeu $2,0x7fff,1f;nop;1:
+  exit 0
+  object 712
+bgeu $2,0x8000,1f;nop;1:
+  exit 0
+  object 712
+bgeu $2,0xffff,1f;nop;1:
+  exit 0
+  object 712
+bgeu $2,0x10000,1f;nop;1:
+  exit 0
+  object 716
+bgeu $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bgeu $2,0x7fffffff,1f;nop;1:
+  exit 0
+  object 720
+bgeu $2,0xffffffff,1f;nop;1:
+  exit 0
+  object 716
+bltu $2,0,1f;nop;1:
+  exit 0
+  object 712
+bltu $2,1,1f;nop;1:
+  exit 0
+  object 712
+bltu $2,4,1f;nop;1:
+  exit 0
+  object 712
+bltu $2,-1,1f;nop;1:
+  exit 0
+  object 716
+bltu $2,0x7fff,1f;nop;1:
+  exit 0
+  object 712
+bltu $2,0x8000,1f;nop;1:
+  exit 0
+  object 712
+bltu $2,0xffff,1f;nop;1:
+  exit 0
+  object 712
+bltu $2,0x10000,1f;nop;1:
+  exit 0
+  object 716
+bltu $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bltu $2,0x7fffffff,1f;nop;1:
+  exit 0
+  object 720
+bltu $2,0xffffffff,1f;nop;1:
+  exit 0
+  object 716
+bleu $2,0,1f;nop;1:
+  exit 0
+  object 712
+bleu $2,1,1f;nop;1:
+  exit 0
+  object 712
+bleu $2,4,1f;nop;1:
+  exit 0
+  object 712
+bleu $2,-1,1f;nop;1:
+  exit 0
+  object 712
+bleu $2,0x7fff,1f;nop;1:
+  exit 0
+  object 712
+bleu $2,0x8000,1f;nop;1:
+  exit 0
+  object 712
+bleu $2,0xffff,1f;nop;1:
+  exit 0
+  object 716
+bleu $2,0x10000,1f;nop;1:
+  exit 0
+  object 720
+bleu $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bleu $2,0x7fffffff,1f;nop;1:
+  exit 0
+  object 716
+bleu $2,0xffffffff,1f;nop;1:
+  exit 0
+  object 720
+bgtl $2,0,1f;nop;1:
+  exit 0
+  object 712
+bgtl $2,1,1f;nop;1:
+  exit 0
+  object 712
+bgtl $2,4,1f;nop;1:
+  exit 0
+  object 712
+bgtl $2,-1,1f;nop;1:
+  exit 0
+  object 712
+bgtl $2,0x7fff,1f;nop;1:
+  exit 0
+  object 716
+bgtl $2,0x8000,1f;nop;1:
+  exit 0
+  object 716
+bgtl $2,0xffff,1f;nop;1:
+  exit 0
+  object 716
+bgtl $2,0x10000,1f;nop;1:
+  exit 0
+  object 720
+bgtl $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bgtl $2,0x7fffffff,1f;nop;1:
+  exit 0
+  object 716
+bgtl $2,0xffffffff,1f;nop;1:
+  exit 0
+  object 720
+bleul $2,0,1f;nop;1:
+  exit 0
+  object 712
+bleul $2,1,1f;nop;1:
+  exit 0
+  object 712
+bleul $2,4,1f;nop;1:
+  exit 0
+  object 712
+bleul $2,-1,1f;nop;1:
+  exit 0
+  object 712
+bleul $2,0x7fff,1f;nop;1:
+  exit 0
+  object 712
+bleul $2,0x8000,1f;nop;1:
+  exit 0
+  object 712
+bleul $2,0xffff,1f;nop;1:
+  exit 0
+  object 716
+bleul $2,0x10000,1f;nop;1:
+  exit 0
+  object 720
+bleul $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bleul $2,0x7fffffff,1f;nop;1:
+  exit 0
+  object 716
+bleul $2,0xffffffff,1f;nop;1:
+  exit 0
+  object 720
+seq $2,$0,4
+  exit 0
+  object 708
+sne $2,$0,4
+  exit 0
+  object 708
+seq $2,$0,x
+  exit 0
+  object 816
+slt $2,$3,%lo(x)+1
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+sge $2,$0,4
+  exit 0
+  object 708
+bltl $2,$3,1f;nop;1:
+  exit 0
+  object 712
+bltl $2,$0,1f;nop;1:
+  exit 0
+  object 712
+bltl $2,0,1f;nop;1:
+  exit 0
+  object 712
+bltl $2,1,1f;nop;1:
+  exit 0
+  object 712
+bltl $2,4,1f;nop;1:
+  exit 0
+  object 712
+bltl $2,-1,1f;nop;1:
+  exit 0
+  object 712
+bltl $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bltl $0,4,1f;nop;1:
+  exit 0
+  object 712
+bltl $0,$3,1f;nop;1:
+  exit 0
+  object 712
+bgel $2,$3,1f;nop;1:
+  exit 0
+  object 712
+bgel $2,$0,1f;nop;1:
+  exit 0
+  object 712
+bgel $2,0,1f;nop;1:
+  exit 0
+  object 712
+bgel $2,1,1f;nop;1:
+  exit 0
+  object 712
+bgel $2,4,1f;nop;1:
+  exit 0
+  object 712
+bgel $2,-1,1f;nop;1:
+  exit 0
+  object 712
+bgel $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bgel $2,x,1f;nop;1:
+  exit 0
+  object 820
+bgel $0,4,1f;nop;1:
+  exit 0
+  object 712
+bgel $0,$3,1f;nop;1:
+  exit 0
+  object 712
+bltul $2,$3,1f;nop;1:
+  exit 0
+  object 712
+bltul $2,$0,1f;nop;1:
+  exit 0
+  object 712
+bltul $2,0,1f;nop;1:
+  exit 0
+  object 712
+bltul $2,1,1f;nop;1:
+  exit 0
+  object 712
+bltul $2,4,1f;nop;1:
+  exit 0
+  object 712
+bltul $2,-1,1f;nop;1:
+  exit 0
+  object 716
+bltul $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bltul $2,x,1f;nop;1:
+  exit 0
+  object 820
+bltul $0,4,1f;nop;1:
+  exit 0
+  object 712
+bltul $0,$3,1f;nop;1:
+  exit 0
+  object 712
+bgeul $2,$3,1f;nop;1:
+  exit 0
+  object 712
+bgeul $2,$0,1f;nop;1:
+  exit 0
+  object 712
+bgeul $2,0,1f;nop;1:
+  exit 0
+  object 712
+bgeul $2,1,1f;nop;1:
+  exit 0
+  object 712
+bgeul $2,4,1f;nop;1:
+  exit 0
+  object 712
+bgeul $2,-1,1f;nop;1:
+  exit 0
+  object 716
+bgeul $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bgeul $2,x,1f;nop;1:
+  exit 0
+  object 820
+bgeul $0,4,1f;nop;1:
+  exit 0
+  object 712
+bgeul $0,$3,1f;nop;1:
+  exit 0
+  object 712
+bgtl $2,$3,1f;nop;1:
+  exit 0
+  object 712
+bgtl $2,$0,1f;nop;1:
+  exit 0
+  object 712
+bgtl $0,4,1f;nop;1:
+  exit 0
+  object 712
+bgtl $0,$3,1f;nop;1:
+  exit 0
+  object 712
+blel $2,$3,1f;nop;1:
+  exit 0
+  object 712
+blel $2,$0,1f;nop;1:
+  exit 0
+  object 712
+blel $2,0,1f;nop;1:
+  exit 0
+  object 712
+blel $2,1,1f;nop;1:
+  exit 0
+  object 712
+blel $2,4,1f;nop;1:
+  exit 0
+  object 712
+blel $2,-1,1f;nop;1:
+  exit 0
+  object 712
+blel $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+blel $2,x,1f;nop;1:
+  exit 0
+  object 820
+blel $0,4,1f;nop;1:
+  exit 0
+  object 712
+blel $0,$3,1f;nop;1:
+  exit 0
+  object 712
+bgtul $2,$3,1f;nop;1:
+  exit 0
+  object 712
+bgtul $2,$0,1f;nop;1:
+  exit 0
+  object 712
+bgtul $2,0,1f;nop;1:
+  exit 0
+  object 712
+bgtul $2,1,1f;nop;1:
+  exit 0
+  object 712
+bgtul $2,4,1f;nop;1:
+  exit 0
+  object 712
+bgtul $2,-1,1f;nop;1:
+  exit 0
+  object 712
+bgtul $2,0x12345,1f;nop;1:
+  exit 0
+  object 720
+bgtul $2,x,1f;nop;1:
+  exit 0
+  object 820
+bgtul $0,4,1f;nop;1:
+  exit 0
+  object 712
+bgtul $0,$3,1f;nop;1:
+  exit 0
+  object 712
+bleul $2,$3,1f;nop;1:
+  exit 0
+  object 712
+bleul $2,x,1f;nop;1:
+  exit 0
+  object 820
+bleul $0,4,1f;nop;1:
+  exit 0
+  object 712
+bleul $0,$3,1f;nop;1:
+  exit 0
+  object 712
+seq $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+seq $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sne $2,x
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sne $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sge $2,x
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sge $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sle $2,x
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sle $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+slt $2,x
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+slt $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sgt $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sltu $2,x
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+seq $2,%lo(x)
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sge $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+seq $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sne $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sne $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sge $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sgeu $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sgeu $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sgeu $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sgt $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sgt $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sgtu $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sgtu $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sgtu $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sle $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sle $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sleu $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sleu $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sleu $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+slt $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+slt $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sltu $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sltu $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sltu $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+slti $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+slti $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+slti $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sltiu $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sltiu $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sltiu $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+and $2,$3
+  exit 0
+  object 704
+and $2,4
+  exit 0
+  object 704
+and $2,0x12345
+  exit 0
+  object 712
+add $2,$3
+  exit 0
+  object 704
+add $2,4
+  exit 0
+  object 704
+add $2,0x12345
+  exit 0
+  object 712
+addu $2,$3
+  exit 0
+  object 704
+addu $2,4
+  exit 0
+  object 704
+addu $2,0x12345
+  exit 0
+  object 712
+sub $2,$3
+  exit 0
+  object 704
+sub $2,4
+  exit 0
+  object 704
+sub $2,0x12345
+  exit 0
+  object 712
+or $2,$3
+  exit 0
+  object 704
+or $2,4
+  exit 0
+  object 704
+or $2,0x12345
+  exit 0
+  object 712
+xor $2,$3
+  exit 0
+  object 704
+xor $2,4
+  exit 0
+  object 704
+xor $2,0x12345
+  exit 0
+  object 712
+nor $2,$3
+  exit 0
+  object 704
+nor $2,4
+  exit 0
+  object 708
+nor $2,0x12345
+  exit 0
+  object 712
+sllv $2,$3
+  exit 0
+  object 704
+sllv $2,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sllv $2,0x12345
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+sll $2,$3
+  exit 0
+  object 704
+sll $2,4
+  exit 0
+  object 704
+sll $2,0x12345
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
+rol $2,$3
+  exit 0
+  object 716
+rol $2,4
+  exit 0
+  object 712
+rol $2,0x12345
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
+mul $2,$3
+  exit 0
+  object 708
+mul $2,4
+  exit 0
+  object 712
+mul $2,0x12345
+  exit 0
+  object 716
+rem $2,$3
+  exit 0
+  object 736
+rem $2,4
+  exit 0
+  object 712
+rem $2,0x12345
+  exit 0
+  object 716
+srlv $2,$3
+  exit 0
+  object 704
+srav $2,$3
+  exit 0
+  object 704
+dsllv $2,$3
+  exit 0
+  object 704
+dsrlv $2,$3
+  exit 0
+  object 704
+dsrav $2,$3
+  exit 0
+  object 704
+sllv $2,$3,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+movn $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+movz $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+mult $2,$3
+  exit 0
+  object 704
+dmult $2,$3
+  msg p.s(2) : Error : Opcode not available for this processor
+  exit 3
+mfhi $2,$3
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+srl $2,4
+  exit 0
+  object 704
+sra $2,4
+  exit 0
+  object 704
+dsll $2,4
+  exit 0
+  object 704
+dsll32 $2,4
+  exit 0
+  object 704
+psllvw $2,$3
+  exit 0
+  object 704
+pmaxw $2,$3
+  exit 0
+  object 704

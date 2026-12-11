@@ -1,0 +1,180 @@
+.macro adda.q;.word 7;.endm;adda.q
+.macro adda.q x;.word 7;.endm;adda.q 5
+.macro adda. x;.word 7;.endm;adda. 5
+.macro sqrt.q x;.word 7;.endm;sqrt.q 5
+.macro sqrt x;.word 7;.endm;sqrt 5
+.macro sqrt x;.word 7;.endm;sqrt.s $f2,$f3
+.macro sqrt x;.word 7;.endm;sqrt.q 5
+.macro add.q x;.word 7;.endm;add.q 5
+.section adda.q;.word 5;.text;adda.q
+.section sqrt.q;.word 5;.text;sqrt.q
+.section sqrt.q;.word 5;.text;sqrt.q 1
+.byte 1;a: sqrt.q
+.byte 1;a: sqrt.q 5;.word a
+.byte 1;a: adda. 5;.word a
+.byte 1;a: add. 5;.word a
+.byte 1;a: foo.q 5;.word a
+a:;a: sqrt.q 5
+a:;a: sqrt. 5
+a:;a: add.q 5
+a:;a: foo.q 5
+a:;a: adda.s 5
+.macro c x;.word 7;.endm;c 5
+.byte 1;.section c;.word 5;.text;c
+.macro l x;.word 7;.endm;l 5
+.byte 1;.section l;.word 5;.text;l
+.macro s x;.word 7;.endm;s 5
+.byte 1;.section s;.word 5;.text;s
+.macro cvt x;.word 7;.endm;cvt 5
+.byte 1;.section cvt;.word 5;.text;cvt
+.macro trunc x;.word 7;.endm;trunc 5
+.byte 1;.section trunc;.word 5;.text;trunc
+.macro round x;.word 7;.endm;round 5
+.byte 1;.section round;.word 5;.text;round
+.macro ceil x;.word 7;.endm;ceil 5
+.byte 1;.section ceil;.word 5;.text;ceil
+.macro max x;.word 7;.endm;max 5
+.byte 1;.section max;.word 5;.text;max
+.macro min x;.word 7;.endm;min 5
+.byte 1;.section min;.word 5;.text;min
+.macro mov x;.word 7;.endm;mov 5
+.byte 1;.section mov;.word 5;.text;mov
+.macro adda x;.word 7;.endm;adda 5
+.byte 1;.section adda;.word 5;.text;adda
+.macro c.eq x;.word 7;.endm;c.eq 5
+.byte 1;.section c.eq;.word 5;.text;c.eq
+.macro cvt.s x;.word 7;.endm;cvt.s 5
+.byte 1;.section cvt.s;.word 5;.text;cvt.s
+.macro trunc.w x;.word 7;.endm;trunc.w 5
+.byte 1;.section trunc.w;.word 5;.text;trunc.w
+.macro c.lt x;.word 7;.endm;c.lt 5
+.byte 1;.section c.lt;.word 5;.text;c.lt
+.macro pmfhl x;.word 7;.endm;pmfhl 5
+.byte 1;.section pmfhl;.word 5;.text;pmfhl
+.macro l.x x;.word 7;.endm;l.x 5
+.byte 1;.section l.x;.word 5;.text;l.x
+.macro s.x x;.word 7;.endm;s.x 5
+.byte 1;.section s.x;.word 5;.text;s.x
+.macro c.x x;.word 7;.endm;c.x 5
+.byte 1;.section c.x;.word 5;.text;c.x
+.macro movn x;.word 7;.endm;movn 5
+.byte 1;.section movn;.word 5;.text;movn
+.macro dmult x;.word 7;.endm;dmult 5
+.byte 1;.section dmult;.word 5;.text;dmult
+.macro bc1 x;.word 7;.endm;bc1 5
+.byte 1;.section bc1;.word 5;.text;bc1
+.macro add.s.x x;.word 7;.endm;add.s.x 5
+.byte 1;.section add.s.x;.word 5;.text;add.s.x
+.macro cvt.s.x x;.word 7;.endm;cvt.s.x 5
+.byte 1;.section cvt.s.x;.word 5;.text;cvt.s.x
+.macro sync x;.word 7;.endm;sync 5
+.byte 1;.section sync;.word 5;.text;sync
+.macro sync.x x;.word 7;.endm;sync.x 5
+.byte 1;.section sync.x;.word 5;.text;sync.x
+.macro abs x;.word 7;.endm;abs 5
+.byte 1;.section abs;.word 5;.text;abs
+.macro neg x;.word 7;.endm;neg 5
+.byte 1;.section neg;.word 5;.text;neg
+.macro vadd x;.word 7;.endm;vadd 5
+.byte 1;.section vadd;.word 5;.text;vadd
+.macro vadd.zz x;.word 7;.endm;vadd.zz 5
+.byte 1;.section vadd.zz;.word 5;.text;vadd.zz
+.macro vfoo x;.word 7;.endm;vfoo 5
+.byte 1;.section vfoo;.word 5;.text;vfoo
+.macro vfoo.x x;.word 7;.endm;vfoo.x 5
+.byte 1;.section vfoo.x;.word 5;.text;vfoo.x
+.macro jr.x x;.word 7;.endm;jr.x 5
+.byte 1;.section jr.x;.word 5;.text;jr.x
+.macro nop.x x;.word 7;.endm;nop.x 5
+.byte 1;.section nop.x;.word 5;.text;nop.x
+.macro cvt.x x;.word 7;.endm;cvt.x 5
+.byte 1;.section cvt.x;.word 5;.text;cvt.x
+.macro c.eq.x x;.word 7;.endm;c.eq.x 5
+.byte 1;.section c.eq.x;.word 5;.text;c.eq.x
+.macro li x;.word 7;.endm;li 5
+.byte 1;.section li;.word 5;.text;li
+.macro li.x x;.word 7;.endm;li.x 5
+.byte 1;.section li.x;.word 5;.text;li.x
+.ent f;.if 0;rsqrt. $
+.ent f;.if 0;rsqrt. $2
+.ent f;.if 0;rsqrt $
+.ent f;.if 0;nop. $
+.ent f;.if 0;nop. 5
+.ent f;.if 0;nop. x
+.ent f;.if 0;nop.s $
+.ent f;.if 0;.word $
+.ent f;.if 0;.word 5
+.ent f;.if 0;nop 5
+.ent f;.if 0;add.s $f1,$f2
+.ent f;.if 0;a. b
+.ent f;.if 0;a: b
+.ent f;.if 0;a: nop. c
+.ent f;.if 0;a=5
+.ent f;.if 0;a.b=5
+.ent f;.if 0;. x
+.ent f;.if 0;.. x
+.ent f;.if 0;a.. x
+.ent f;.if 0;foo.  x
+.ent f;.if 0;foo. "x y"
+.ent f;.if 0;foo.;nop
+.ent f;.if 0;foo. x;.word 5
+.ent f;.if 0;foo. x;.word. 5
+.ent f;.if 0;.word. 5
+.ent f;.if 0;.word.x 5
+.ent f;.if 0;.a.b.c 5
+.ent f;.if 0;add. x
+.ent f;.if 0;mul. x
+.ent f;.if 0;cvt. x
+.ent f;.if 0;cvt.s x
+.ent f;.if 0;cvt.s. x
+.ent f;.if 0;cvt.s.w x
+.ent f;.if 0;cvt.s.x x
+.ent f;.if 0;c. x
+.ent f;.if 0;c.eq x
+.ent f;.if 0;c.eq. x
+.ent f;.if 0;c.eq.s x
+.ent f;.if 0;sync. x
+.ent f;.if 0;sync.l x
+.ent f;.if 0;sync.z x
+.ent f;.if 0;vadd. x
+.ent f;.if 0;vadd.x x
+.ent f;.if 0;vadd.q x
+.ent f;.if 0;vaddx. x
+.ent f;.if 0;vaddx.xy x
+.ent f;.if 0;sqrt. x
+.ent f;.if 0;sqrt.q x
+.ent f;.if 0;div. x
+.ent f;.if 0;li. x
+.ent f;.if 0;li.s x
+.ent f;.if 0;l. x
+.ent f;.if 0;s. x
+.ent f;.if 0;trunc. x
+.ent f;.if 0;trunc.w x
+.ent f;.if 0;trunc.w. x
+.ent f;.if 0;round.w.s x
+.ent f;.if 0;max. x
+.ent f;.if 0;mfc0. x
+.ent f;.if 0;bc1t. x
+.ent f;.if 0;vnop. x
+.ent f;.if 0;vmove. x
+.ent f;.if 0;vmove.zz x
+.ent f;.if 0;add x
+.ent f;.if 0;ADD. x
+.ent f;.if 0;add.d x
+.ent f;.if 0;add.s. x
+.ent f;.if 0;add.sx x
+.ent f;.if 0;add.s1 x
+.ent f;.if 0;add.x y
+.ent f;add.x y:
+.ent f;x: add. y
+lqc2 vi2,1,1,x y
+lqc2 vi2,1($2),x+
+lqc2 vi2,$2,1+
+lqc2 vi2 1,1+
+lqc2 vi2),
+lqc2 vi2),1+
+lqc2 vi2:,1+
+sqc2 vi2,1,1+
+sqc2 vi2,-1,1+
+lqc2 vi2,1,1,1,1+
+lqc2 vi2+1,1+

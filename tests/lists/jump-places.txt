@@ -1,0 +1,57 @@
+j $L3;.byte 1;$L3:
+j $L3;.half 1;$L3:nop
+j $L3;.byte 1,2,3,4;$L3:nop
+j $L3+2;$L3:nop
+j $L3+1;$L3:nop
+$L3:nop;j $L3+2
+$L3:nop;j $L3+0x10000000
+$L3:nop;j $L3+0x0ffffffc
+$L3:nop;j $L3-4
+j $L3;.data;.space 4;$L3:
+j $L3;.data;.space 5;$L3:
+jal $L3;.data;.space 5;$L3:
+j 1f;.data;.space 5;1:
+j 1f;.space 5;1:
+j L3;.space 5;L3:
+j L3+1;L3:
+j .+2
+j .+4
+j x+2
+j x+1
+j $L3;.data;.space 5;$L3:;.globl $L3
+j $L3;.data;.space 5;$L3:;.type $L3,@function
+x=$L3;j x;.data;.space 5;$L3:
+j x;.data;.space 5;$L3:;x=$L3
+j x;.data;.space 5;$L3:;x=$L3+1
+j x;.data;.space 5;$L3:;x=$L3+3
+j $L3+3;.data;.space 5;$L3:
+j $L3;j $L3;.data;.space 5;$L3:
+j $L3;.word x-y;.data;.space 5;$L3:
+.word x-y;j $L3;.data;.space 5;$L3:
+.data;.byte 1;.text;.byte 2;j $L3;.data;$L3:
+j x+0x10000000
+j x+0x0ffffffc
+j x+0x0fffffff
+j x+0x20000000
+j x+0x7ffffffc
+j x+0x80000000
+j x-4
+j x+0x100000000
+j .+0x10000000
+j .+0x0ffffffc
+nop;j .+0x0ffffffc
+nop;$L3:nop;j $L3+0x0ffffffc
+nop;$L3:nop;j $L3-4
+nop;$L3:nop;j $L3-8
+nop;L3:nop;j L3-4
+nop;j .-4
+j .-4
+j x+4.0
+j x+4.5
+nop;$L3:nop;j $L3+4.5
+.byte 1;$L3:nop;j $L3+3.0
+.byte 1;$L3:.byte 3;.text;vcallms $L3+7
+.byte 1;$L3:.byte 3;.text;vcallms $L3
+nop;$L3:.byte 3;.text;vcallms $L3+4
+nop;$L3:.byte 3;.text;vcallms $L3+8
+nop;L3:.byte 3;.text;vcallms L3+4

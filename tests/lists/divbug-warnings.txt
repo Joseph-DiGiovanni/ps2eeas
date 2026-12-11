@@ -1,0 +1,55 @@
+# -Wdivbug-on is no option of this version: each test is an error of
+# the command line.
+## opt: -Wdivbug-on
+f:;div.s $f0,$f1,$f2
+f: div.s $f0,$f1,$f2
+f:;nop;div.s $f0,$f1,$f2
+f:;nop;nop;div.s $f0,$f1,$f2
+b 1f;nop;div.s $f0,$f1,$f2;1:
+b 1f;div.s $f0,$f1,$f2;1:
+b 1f;f:;div.s $f0,$f1,$f2;1:
+b 1f;nop;f:;div.s $f0,$f1,$f2;1:
+f:;b 1f;nop;div.s $f0,$f1,$f2;1:
+f:;vdiv Q,$vf1x,$vf2y
+f:;  vdiv   Q,$vf1x,$vf2y
+f:;vsqrt Q,$vf1x
+f:;vrsqrt Q,$vf1x,$vf2y
+f:;sqrt.s $f0,$f1
+f:;rsqrt.s $f0,$f1,$f2
+.set noreorder;f:;div.s $f0,$f1,$f2
+.set noreorder;b 1f;nop;div.s $f0,$f1,$f2;1:
+.set noreorder;b 1f;div.s $f0,$f1,$f2;1:
+.set noreorder;b 1f;.word 0;div.s $f0,$f1,$f2;1:
+f:;.set noreorder;b 1f;div.s $f0,$f1,$f2;1:
+mtc1 $2,$f1;f:;div.s $f0,$f1,$f1
+mtc1 $2,$f1;f:;nop;div.s $f0,$f1,$f1
+f:;mtc1 $2,$f1;div.s $f0,$f1,$f1
+mtc1 $2,$f1;div.s $f0,$f1,$f1
+f:;.byte 0;div.s $f0,$f1,$f2
+f:;.word 0;div.s $f0,$f1,$f2
+.data;f:;.text;div.s $f0,$f1,$f2
+f:;div.s $f0,$f1,$f2;g:;div.s $f0,$f1,$f2
+f:;div.s $f0,$f1,$f2;f2:;b f2;div.s $f0,$f1,$f2
+f:;li.s $f0,1.0;div.s $f0,$f1,$f2
+.set nomacro;f:;div.s $f0,$f1,$f2
+.set nomacro;nop;f:;div.s $f0,$f1,$f2
+.set nomacro;b 1f;nop;f:;div.s $f0,$f1,$f2;1:
+.set nomacro;nop;f:;div.s $f0,$f1,$f2,$f3
+f:;div.s $f0,$f1,$f2 junk
+f:;div.s $f0,$f1
+f:;div.s $f0,$f1,$f2,$f3
+f:;div.s $f0,$f1,x
+f:;div.s $f0,$f1,1+
+f:;div.s $f0,$f1,$2
+f:;div.s $f0
+f:;div.s
+f:;div.s $f0,$f1,(
+f:;div.s $f0,$f1,$f2,
+f:;div.s $f0,$at,$f2
+f:;div.s $f0,$f1,%hi(x)
+f:;sqrt.s $f0,$f1,$f2
+f:;vdiv Q,$vf1,$vf2y
+f:;vdiv Q,$vf1x,$vf2y,junk
+f:;div.d $f0,$f1,$f2
+f:;div $2,$3
+f:;div.x $f0,$f1,$f2

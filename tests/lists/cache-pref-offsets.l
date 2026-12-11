@@ -1,0 +1,283 @@
+cache 1,x($3)($4)
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cache 1,(x)($3)
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cache 1,4($3)($4)
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+cache 1,(4)($3)
+  exit 0
+  object 704
+cache 1,(4)
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+cache 1,(x)
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+cache 1,x
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+cache 1,4
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+cache 1,x($3)
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cache 1,($3)($4)
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+cache 1,x+4($3)
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cache 1,%lo(x)($3)
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cache 1,(x+4)($3)
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cache 1,((x))($3)
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cache 1,($3)
+  exit 0
+  object 704
+cache 1,4($3)x
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+cache 1,x($3)x
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+pref 1,x($3)($4)
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+pref 1,(x)($3)
+  exit 0
+  object 796
+pref 1,4($3)($4)
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+pref 1,(4)($3)
+  exit 0
+  object 704
+pref 1,(4)
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+pref 1,(x)
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+pref 1,x
+  msg p.s(2) : Error : Illegal addressing mode
+  exit 3
+pref 1,x($3)
+  exit 0
+  object 796
+pref 1,($3)($4)
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+pref 1,(x+4)($3)
+  exit 0
+  object 796
+pref 1,((x))($3)
+  exit 0
+  object 796
+pref 1,%lo(x)($3)
+  exit 0
+  object 796
+pref 1,(y)($3);y=8
+  exit 0
+  object 720
+pref 1,(x)($3);x:
+  exit 0
+  object 808
+lw $2,x($3)($4)
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+lw $2,(x)($3)
+  exit 0
+  object 812
+lw $2,(4)($3)
+  exit 0
+  object 704
+lw $2,4($3)($4)
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+sw $2,(x)($3)
+  exit 0
+  object 812
+lq $2,(x)($3)
+  exit 0
+  object 812
+lwc1 $f2,(x)($3)
+  exit 0
+  object 812
+ld $2,(x)($3)
+  exit 0
+  object 812
+cache 1,0x12345($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+cache 1,0x8000($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+cache 1,-0x8001($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+cache 1,0xffff($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+cache 1,x-y($3);x:;y:
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cache 1,y-x($3);x:;nop;y:
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cache 1,y($3);y=4
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cache 1,1.5($3)
+  exit 0
+  object 704
+cache 1,4 ($3)
+  exit 0
+  object 704
+cache 1,x ($3)
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cache 1,%hi(x)($3)
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+cache 1,%hi(0x12345)($3)
+  exit 0
+  object 704
+pref 1,4 ($3)
+  exit 0
+  object 704
+pref 1,x ($3)
+  exit 0
+  object 796
+pref 1,-1($3)
+  exit 0
+  object 704
+pref 1,0x8000($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+pref 1,1.5($3)
+  exit 0
+  object 704
+pref 1,y-x($3);x:;nop;y:
+  exit 0
+  object 808
+pref 1,%hi(0x12345)($3)
+  exit 0
+  object 704
+pref 1,%lo(0x12345)($3)
+  exit 0
+  object 704
+pref 1,x*2($3)
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+pref 1,($3)
+  exit 0
+  object 704
+pref 1,x($0)
+  exit 0
+  object 796
+pref 1,x($at)
+  msg p.s(2) : Warning : Use of AT register
+  exit 0
+  object 796
+pref 1,x(4)
+  msg p.s(2) : Error : Error in base register specification
+  exit 3
+cache 1,x(4)
+  msg p.s(2) : Error : Error in base register specification
+  exit 3
+pref 1,($3)x
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+cache 1,($3)x
+  msg p.s(2) : Error : Unexpected text at end of line
+  exit 3
+cache 1,u-v($3)
+  msg p.s(2) : Error : Operand must be a constant
+  exit 3
+pref 1,u-v($3)
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+pref 1,x($3);.set nomacro
+  exit 0
+  object 796
+.set nomacro;pref 1,x($3)
+  exit 0
+  object 796
+.set nomacro;cache 1,x($3)
+  msg p.s(3) : Error : Operand must be a constant
+  exit 3
+pref 1,0x10000($3)
+  exit 0
+  object 704
+pref 1,0xffff($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+pref 1,0x18000($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+pref 1,0x17fff($3)
+  exit 0
+  object 704
+pref 1,-0x8001($3)
+  exit 0
+  object 704
+pref 1,-0x10000($3)
+  exit 0
+  object 704
+pref 1,-0x18000($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+pref 1,0x7fffffff($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+pref 1,0x80000000($3)
+  exit 0
+  object 704
+pref 1,0xffff8000($3)
+  msg p.s(2) : Error : Value out of range
+  exit 3
+pref 1,0x12345678($3)
+  exit 0
+  object 704
+pref 1,%lo(x*2)($3)
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+pref 1,%lo(y-x)($3);x:;nop;y:
+  exit 0
+  object 808
+pref 1,%lo(u-v)($3)
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  exit 3
+pref 1,x+0x12345($3)
+  exit 0
+  object 796
+pref 1,%lo(x+0x12345)($3)
+  exit 0
+  object 796
+pref 1,y($3);y=0x8000
+  exit 0
+  object 720
+pref 1,y($3);y=0x18000
+  exit 0
+  object 720
+lw $2,x($3)
+  exit 0
+  object 812
+.set nomacro;lw $2,x($3)
+  exit 0
+  object 796
+.set nomacro;lw $2,0x12345($3)
+  msg p.s(3) : Error : Value out of range
+  exit 3
+.set nomacro;lw $2,0x8000($3)
+  msg p.s(3) : Error : Value out of range
+  exit 3
