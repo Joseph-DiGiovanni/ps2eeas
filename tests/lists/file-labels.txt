@@ -1,0 +1,26 @@
+## opt: -g
+1:
+2: nop
+.lcomm $L1,4
+ .ent f1;f1:; nop; .end f1
+$L1: nop
+lab: nop
+1: nop;2: nop;1: nop
+ .ent f2;1: nop; .end f2 
+.file 1 "a.c";1:nop;$L1: nop;lab: nop
+1:nop;$L1: nop;lab: nop;.file 1 "a.c";2:nop;$L2: nop;lab2: nop
+1:nop;$L1: nop;lab: nop;.file 1 "a.c"
+.file 1 "a.c";.file 2 "b.c";1:nop;$L1: nop;lab: nop
+.file 1 "a.c";1:nop;$L1: nop;lab: nop;.file 2 "b.c"
+.ent f;f:;1:nop;.end f
+.lcomm $L1,4;.file 1 "b.c"
+.file 1 "b.c";.lcomm $L1,4
+.file 1 "b.c";$L1=.
+$L1=.
+ .ent f3;1:;.file 3 "a.c"; .end f3 
+1:;$L1:; lab:;.stabn 192,0,0,1;.file 3 "a.c";2:
+ .ent f1;eq1=.;.file 1 "dir/c.h"; .end f1
+eq1=.;.file 1 "dir/c.h"
+ .file 1 "a.c";eq1=.;.file 1 "dir/c.h"
+ .file 1 "a.c";l:;eq1=l;eq2=l+4;.file 1 "dir/c.h"
+.stabs "a",128,0,0,1;l:;eq1=l;eq2=l+4;.file 1 "dir/c.h"

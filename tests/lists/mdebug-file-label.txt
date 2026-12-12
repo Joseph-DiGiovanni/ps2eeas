@@ -1,0 +1,18 @@
+# A label a file descriptor lists keeps its place as .file ends the
+# descriptor, before an alignment after the .file moves it.
+## opt: -g
+## header: \t.file 1 "x.c"
+nop;L: .file 2 "y.c";.align 3;nop
+nop;L:;.file 2 "y.c";.align 3;nop
+nop;L:;.file 2 "y.c";.align 4;nop
+nop;L:;.file 2 "y.c";.align 2;nop
+nop;L:;.file 2 "y.c";nop;.align 3;nop
+nop;L:;M:;.file 2 "y.c";.align 3;nop
+nop;.globl L;L:;.file 2 "y.c";.align 3;nop
+nop;L:;.file 2 "y.c";.align 3;nop;.file 3 "z.c";.align 4;nop
+nop;L:;.file 2 "y.c";.align 3;nop;.word L
+nop;L:;.align 3;nop
+.data;.byte 1;L:;.file 2 "y.c";.align 3;.word 1
+nop;L:;.file 2 "y.c";.p2align 3;nop
+nop;L:;.file 2 "y.c";.balign 8;nop
+nop;L:;.file 1 "x.c";.align 3;nop

@@ -1,0 +1,67 @@
+# Values of stabs that cannot be worked out.
+.stabs"",40,0,0,*/0stabs
+.stabs "",40,0,0,*/0
+.stabs "",40,0,0,*/0 x
+.stabs "",40,0,0,./0x
+.stabs "",40,0,0,./0 x
+.stabs "",40,0,0,1/0 x
+.stabs "",40,0,0,1/0
+.stabs "",40,0,0,1 x
+.stabs "",40,0,0,. x
+.stabs "",40,0,0,x x
+.stabs "",40,0,0,x/0 x
+.stabs "",40,0,0,x/0
+.stabs "",40,0,0,(x/0
+.stabs "",40,0,0,x&1.5 x
+.stabs "",40,0,0,.%0 x
+.stabs "",40,0,0,.&1 x
+.stabs "",40,0,0,.&1
+.stabs "",40,0,0,-. x
+.stabs "",40,0,0,%lo(.) x
+.stabs "",40,0,0,.+1 x
+.stabs "",40,0,0,x+1 x
+.stabs "",40,0,0,5+1 x
+.stabs "",40,x,0,5 x
+.stabs "",40,0,x,5 x
+.stabs "",40,x,0,./0
+.stabs "",300,0,0,./0
+.stabs "",36,0,0,./0 x
+.stabs "",36,0,0,./0
+.stabs "",100,0,0,./0 x
+.stabs "",100,0,0,./0
+.stabs "",38,0,0,./0 x
+.stabs "",128,0,0,./0 x
+.stabs "",160,0,0,./0 x
+.stabs "",32,0,0,./0 x
+.stabn 68,0,1,./0 x
+.stabn 192,0,1,./0 x
+.stabd 68,0,1,./0 x
+.word ./0 x
+z=0;.stabs "",36,0,0,x/z
+z=0;.stabs "",36,0,0,x/z x
+.stabs "",36,0,0,x/z;z=0
+.stabs "",36,0,0,x/z x;z=0
+.stabs "",36,0,0,x/0.0
+.stabs "",36,0,0,1+x/0
+.stabs "",36,0,0,(1+x)/0
+.stabs "",36,0,0,(1+x)/0+(
+.stabs "",36,0,0,x/(1-1)
+.stabs "",36,0,0,x/(1.0-1) x
+.stabs "",36,0,0,(x%lo(1))/0
+.stabs "",36,0,0,%lo(x)/0
+.stabs "",36,0,0,%lo(x)%0
+.stabs "",36,0,0,~1.5
+.stabs "",36,0,0,(1.5&x)/0
+.stabs "",36,0,0,1/0
+.stabs "",36,0,0,1&1.5 x
+z=x/w;w=0;.stabs "",36,0,0,z
+z=x/w;w=0;.stabs "",36,0,0,z+1
+z=x/w;w=0;.stabs "",36,0,0,z x
+z=x/w;w=0;.stabs "",36,0,0,z+1 x
+z=x/w;w=0;.stabs "",36,0,0,(z+1)/0 x
+.stabn 68,0,1,x/0
+.stabn 68,0,1,x/0 x
+.stabd 68,0,1
+.stabs "",36,0,0,x/0,5
+.stabs "",36,0,0,(x/0
+.stabs "",36,0,0,x/0*

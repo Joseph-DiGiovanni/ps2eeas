@@ -1,0 +1,24 @@
+## opt: -g
+ .ent g1;g1:;.type g1,@object
+ .ent g1;g1:;.type g1,@object;.end g1
+.globl g1;.type g1,@object;.ent g1;g1:;.end g1
+.globl g1;.ent g1;g1:;.type g1,@object;.end g1
+.type g1,@function;g1:
+.type g1,@function;g1:;.type g1,@object
+.globl g1;.type g1,@function;g1:;nop
+.lcomm g1,3;.type g1,@function
+.lcomm g1,3;.type g1,@object;.type g2,@object
+ .ent f1; .end f1; .ent f3;.file 2 "a.c"; .end f3
+ .ent f1; .end f1; .ent f3; .end f3;.file 2 "a.c"
+ .ent f1; .end f1;.file 2 "a.c"; .ent f3; .end f3
+.file 1 "a.c"; .ent f1; .end f1;.file 2 "b.c"; .ent f3; .end f3
+ .ent f1;.file 2 "a.c"; .end f1; .ent f3; .end f3
+ .ent f1; .end f1; .ent f3;.file 2 "a.c"; .end f3; .ent f4; .end f4;.file 2 "c.c"; .ent f5; .end f5
+nop;.type f2,@function;.size f2,12;.ent f2;f2:nop
+nop;.size f2,12;.ent f2;f2:nop
+nop;f2:;.size f2,0;.ent f2;nop
+f2:nop;.size f2,0;.ent f2;nop
+nop;.ent f2;.size f2,0;f2:nop
+nop;.ent f2;.size f2,0;.size f2,0;f2:nop;nop
+f2:nop;.size f2,8;.ent f2;nop
+f2:nop;.size f2,8;.ent f2;nop;.end f2

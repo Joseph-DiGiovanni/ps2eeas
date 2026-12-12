@@ -1,0 +1,166 @@
+.frame $sp,8,$31
+  msg p.s(2) : Error : .frame without no corresponding .ent directive
+  exit 3
+.frame
+  msg p.s(2) : Error : Unexpected end of line in expression
+  exit 3
+.frame 8
+  msg p.s(2) : Error : Register required
+  exit 3
+.frame x
+  msg p.s(2) : Error : Register required
+  exit 3
+.frame $sp
+  msg p.s(2) : Error : Missing / misplaced comma
+  exit 3
+.frame $sp,
+  msg p.s(2) : Error : Unexpected end of line in expression
+  exit 3
+.frame $sp,8
+  msg p.s(2) : Error : Missing / misplaced comma
+  exit 3
+.frame $sp,8,
+  msg p.s(2) : Error : Unexpected end of line in expression
+  exit 3
+.frame $sp,8,$31,4
+  msg p.s(2) : Error : .frame without no corresponding .ent directive
+  exit 3
+.frame sp,8,$31
+  msg p.s(2) : Error : Register required
+  exit 3
+.frame $29,8,$31
+  msg p.s(2) : Error : .frame without no corresponding .ent directive
+  exit 3
+.frame $sp,x,$31
+  msg p.s(2) : Error : Constant integer expression required
+  exit 3
+.frame $sp,8,31
+  msg p.s(2) : Error : Register required
+  exit 3
+.frame $sp,8,ra
+  msg p.s(2) : Error : Register required
+  exit 3
+.frame $f0,8,$31
+  msg p.s(2) : Error : Illegal frame register specified
+  exit 3
+.frame $vf1,8,$31
+  msg p.s(2) : Error : Register required
+  exit 3
+.frame 1,2,3
+  msg p.s(2) : Error : Register required
+  exit 3
+.frame $sp 8 $31
+  msg p.s(2) : Error : Missing / misplaced comma
+  exit 3
+.frame $sp,8,$31 x
+  msg p.s(2) : Error : .frame without no corresponding .ent directive
+  exit 3
+.frame $sp,1/0,$31
+  msg p.s(2) : Error : Division by zero
+  exit 3
+.frame ,8,$31
+  msg p.s(2) : Error : Syntax error in expression
+  exit 3
+.frame $32,8,$31
+  msg p.s(2) : Error : Register required
+  exit 3
+.frame $sp,8,$32
+  msg p.s(2) : Error : Register required
+  exit 3
+.frame $fp,8,$31
+  msg p.s(2) : Error : .frame without no corresponding .ent directive
+  exit 3
+.frame $sp,8,$0
+  msg p.s(2) : Error : .frame without no corresponding .ent directive
+  exit 3
+.frame $sp,-8,$31
+  msg p.s(2) : Error : .frame without no corresponding .ent directive
+  exit 3
+.frame $sp,0x12345678,$31
+  msg p.s(2) : Error : .frame without no corresponding .ent directive
+  exit 3
+.mask 0,0
+  msg p.s(2) : Error : .mask without no corresponding .ent directive
+  exit 3
+.mask
+  msg p.s(2) : Error : Unexpected end of line in expression
+  exit 3
+.mask x,y
+  msg p.s(2) : Error : Constant integer expression required
+  exit 3
+.mask 0x80000000,-4
+  msg p.s(2) : Error : .mask without no corresponding .ent directive
+  exit 3
+.mask 0x80000000
+  msg p.s(2) : Error : Missing / misplaced comma
+  exit 3
+.mask 0x80000000,-4,5
+  msg p.s(2) : Error : .mask without no corresponding .ent directive
+  exit 3
+.fmask 0,0
+  msg p.s(2) : Error : .fmask without no corresponding .ent directive
+  exit 3
+.fmask
+  msg p.s(2) : Error : Unexpected end of line in expression
+  exit 3
+.fmask x
+  msg p.s(2) : Error : Constant integer expression required
+  exit 3
+.ent f;f:.frame;.end f
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.ent f;f:.frame 8;.end f
+  msg p.s(3) : Error : Register required
+  exit 3
+.ent f;f:.frame x;.end f
+  msg p.s(3) : Error : Register required
+  exit 3
+.ent f;f:.frame $sp;.end f
+  msg p.s(3) : Error : Missing / misplaced comma
+  exit 3
+.ent f;f:.frame $sp,8;.end f
+  msg p.s(3) : Error : Missing / misplaced comma
+  exit 3
+.ent f;f:.frame sp,8,$31;.end f
+  msg p.s(3) : Error : Register required
+  exit 3
+.ent f;f:.frame $sp,8,31;.end f
+  msg p.s(3) : Error : Register required
+  exit 3
+.ent f;f:.frame $f0,8,$31;.end f
+  msg p.s(3) : Error : Illegal frame register specified
+  exit 3
+.ent f;f:.frame $sp,8,$31,4;.end f
+  msg p.s(3) : Error : Unexpected text at end of line
+  exit 3
+.ent f;f:.frame $sp,x,$31;.end f
+  msg p.s(3) : Error : Constant integer expression required
+  exit 3
+.ent f;f:.frame $sp 8 $31;.end f
+  msg p.s(3) : Error : Missing / misplaced comma
+  exit 3
+.ent f;f:.frame ,8,$31;.end f
+  msg p.s(3) : Error : Syntax error in expression
+  exit 3
+.ent f;f:.mask;.end f
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.ent f;f:.mask 0x80000000;.end f
+  msg p.s(3) : Error : Missing / misplaced comma
+  exit 3
+.ent f;f:.fmask;.end f
+  msg p.s(3) : Error : Unexpected end of line in expression
+  exit 3
+.end f;.frame $sp,8,$31
+  msg p.s(2) : Error : .end with no corresponding .ent
+  msg p.s(3) : Error : .frame without no corresponding .ent directive
+  exit 3
+.ent f;f:.end f;.frame $sp,8,$31
+  msg p.s(4) : Error : .frame without no corresponding .ent directive
+  exit 3
+.ent f;f:.end f;.frame
+  msg p.s(4) : Error : Unexpected end of line in expression
+  exit 3
+.ent f;f:.end f;.frame 8
+  msg p.s(4) : Error : Register required
+  exit 3

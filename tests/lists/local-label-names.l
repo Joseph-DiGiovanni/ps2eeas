@@ -1,0 +1,39 @@
+.word 1f
+  exit 0
+  object 804
+.word 2f
+  exit 0
+  object 804
+.word 12f
+  exit 0
+  object 804
+1:;.word 1f
+  exit 0
+  object 804
+1:;1:;.word 1f
+  exit 0
+  object 804
+.word 1f;.word 2f
+  exit 0
+  object 860
+.word 1b
+  exit 0
+  object 804
+j 1f
+  exit 0
+  object 804
+lw $2,1f
+  exit 0
+  object 816
+la $2,1b
+  exit 0
+  object 816
+.word 1b;1:;.word 1f
+  exit 0
+  object 860
+addiu $2,$3,%lo(1f)
+  exit 0
+  object 804
+.word 1f+4
+  exit 0
+  object 804

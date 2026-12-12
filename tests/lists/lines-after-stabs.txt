@@ -1,0 +1,60 @@
+# Errors of the second pass after stabs whose values came late
+.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",100,0,0,eq1
+.stabs"",36,0,3,f1;.bss;.fill 3,,7
+.bss;.fill 3,,7;.stabs"",100,0,0,eq1
+.stabs"",36,0,3,f1;.bss;.fill 3,,7;nop
+.stabs"",36,0,3,f1;.stabs"",100,0,0,eq1
+.stabs"",36,0,3,f1;.bss;.word 7;.stabs"",100,0,0,eq1
+.stabs"",36,0,3,f1;.data;.fill 3,,7;.stabs"",100,0,0,eq1
+.stabs"",36,0,3,f1;.text;.stabs"",100,0,0,eq1
+.stabs"",36,0,3,f1;nop;.stabs"",100,0,0,eq1
+.stabs"",36,0,3,f1;.word x+$3;.stabs"",100,0,0,eq1
+.stabs"",36,0,3,f1;.data;.byte ext;.stabs"",100,0,0,eq1
+.stabs"",36,0,3,f1
+.stabs"",100,0,0,eq1
+nop;.stabs"",36,0,3,f1;.bss;.fill 3,,7;nop;.stabs"",100,0,0,eq1
+nop;.stabs"",36,0,3,f1;.bss;.fill 3,,7;nop;.stabs"",100,0,0,eq1;nop
+nop;.stabs"",36,0,3,f1;.bss;.fill 3,,7;nop;.stabs"",100,0,0,0;nop
+nop;.stabs"",36,0,3,f1;nop;.stabs"",100,0,0,0;nop
+nop;.stabs"",36,0,3,f1;.stabs"",68,0,5,0;.bss;.fill 3,,7;nop;.stabs"",100,0,0,eq1;nop
+nop;.stabs"",36,0,3,f1;nop;.stabn 68,0,5,l;l:;.bss;.fill 3,,7;nop;.stabs"",100,0,0,eq1;nop
+nop;.stabs"",36,0,3,f1;.stabs"",36,0,8,f2;.bss;.fill 3,,7;nop;.stabs"",100,0,0,eq1;nop
+nop;.stabs"",36,0,3,f1;f1:;nop;.bss;.fill 3,,7;nop;.stabs"",100,0,0,eq1;nop
+.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",100,0,0,eq1;.text;f1:
+.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",100,0,0,eq1;.text;eq1:
+.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",100,0,0,eq1;.text;eq1:;f1:
+.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",100,0,0,eq1;.stabs"",100,0,0,eq2;.text;eq1:;f1:;eq2:
+.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",100,0,0,eq1;.stabs"",100,0,0,eq2;.text;eq1:;eq2:
+.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",100,0,0,eq1;.stabs"",100,0,0,eq2;.text;f1:;eq2:
+.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",100,0,0,eq1;.stabs"",100,0,0,eq2;.text;f1:;eq1:
+.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",36,0,3,f2;.text;f1:;f2:
+.stabs"",36,0,3,f1;.stabs"",36,0,3,f2;.stabs"",36,0,3,f3;.bss;.fill 3,,7;.text;f1:;f2:;f3:
+.stabs"",36,0,3,1;.stabs"",36,0,3,f2;.stabs"",36,0,3,f3;.bss;.fill 3,,7;.text;f1:;f2:;f3:
+.stabs"",36,0,3,e;.stabs"",36,0,3,f2;.stabs"",36,0,3,f3;.bss;.fill 3,,7;.text;f1:;f2:;f3:;e=5
+.stabs"",100,0,0,eq1;.stabs"",36,0,3,f2;.stabs"",36,0,3,f3;.bss;.fill 3,,7;.text;f1:;f2:;f3:;eq1:
+.stabs"",100,0,0,eq1;.stabs"",36,0,3,f2;.stabs"",40,0,3,f3;.bss;.fill 3,,7;.text;f1:;f2:;f3:;eq1:
+.stabs"",40,0,0,eq1;.stabs"",38,0,3,f2;.stabs"",40,0,3,f3;.bss;.fill 3,,7;.text;f1:;f2:;f3:;eq1:
+.stabs"",36,0,3,f1;.file 1 "a.c";.stabs"",40,0,3,f2;.bss;.fill 3,,7;.text;f1:;f2:
+f1:;f2:;eq1:;.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",100,0,0,eq1
+f1:;.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",100,0,0,eq1
+eq1:;.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",100,0,0,eq1
+f1:;f2:;eq1:;.stabs"",36,0,3,f1;.bss;.fill 3,,7;.stabs"",100,0,0,eq1+2;nop
+.stabn 192,0,0,l1;.stabs"",36,0,3,f1;.bss;.fill 3,,7;.text;l1:;f1:
+.stabs"",36,0,3,f1;.stabn 192,0,0,l1;.bss;.fill 3,,7;.text;l1:;f1:
+.stabn 192,0,0,l1;.stabn 192,0,0,l2;.stabs"",36,0,3,f1;.bss;.fill 3,,7;.text;l1:;f1:;l2:
+.stabs"",36,0,3,f1;.stabn 192,0,0,l1;.stabn 192,0,0,l2;.bss;.fill 3,,7;.text;l1:;f1:;l2:
+.stabs"",36,0,3,f1;.stabn 192,0,0,l1;.stabn 224,0,0,l2;.bss;.fill 3,,7;.text;l1:;f1:
+.stabs"",36,0,3,f1;.stabn 192,0,0,l1;.stabn 224,0,0,l2;.bss;.fill 3,,7;.text;l2:;f1:
+.stabs"",36,0,3,f1;.stabn 192,0,0,l1;.stabn 224,0,0,l2;.bss;.fill 3,,7;.text;l2:;l1:
+.stabs"",36,0,3,f1;.stabn 192,0,0,l1;.stabn 224,0,0,l2;.bss;.fill 3,,7;.text
+.stabn 192,0,0,l1;.stabn 224,0,0,l2;.stabs"",36,0,3,f1;.bss;.fill 3,,7;.text
+.stabn 192,0,0,l1;.stabs"",36,0,3,f1;.file 1 "x.c";.stabn 224,0,0,l2;.stabs"",36,0,3,f2;.bss;.fill 3,,7;.text;f1:;f2:;l1:;l2:
+.stabs"",36,0,3,f1;.file 1 "x.c";.stabs"",36,0,3,f2;.bss;.fill 3,,7;.text;f1:;f2:;l1:;l2:
+.stabs"",36,0,3,f1;.file 1 "x.c";.stabs"",36,0,3,f2;.bss;.fill 3,,7;.text;f2:;l1:;l2:
+.stabs"",36,0,3,f1;.file 1 "x.c";.stabs"",36,0,3,f2;.bss;.fill 3,,7;.text;f1:;l1:;l2:
+.stabs"",36,0,3,f1;.file 1 "x.c";.stabs"",36,0,3,f2;.file 2 "y.c";.stabs"",36,0,3,f3;.bss;.fill 3,,7;.text
+.stabn 192,0,0,l1;.stabs"",36,0,3,f1;.file 1 "x.c";.stabn 224,0,0,l2;.bss;.fill 3,,7;.text
+.stabn 192,0,0,l1;.file 1 "x.c";.stabn 224,0,0,l2;.bss;.fill 3,,7;.text
+.stabn 192,0,0,l1;.file 1 "x.c";.stabn 224,0,0,l2;.bss;.fill 3,,7;.text;l1:;l2:
+.stabn 192,0,0,l1;.stabn 224,0,0,l2;.stabn 192,0,0,l3;.bss;.fill 3,,7;.text;l1:;l2:;l3:
+.stabn 192,0,0,l1;.stabn 224,0,0,l2;.stabn 192,0,0,l3;.bss;.fill 3,,7;.text;l1:;l3:

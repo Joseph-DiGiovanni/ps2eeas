@@ -1,0 +1,22 @@
+# -v, -V and --version print the banner each time they are named; the
+# assembly goes on.
+## opt: -v
+nop
+.word y+
+.word 1;.end;.word 2
+## opt: -v -v
+nop
+## opt: -v --version
+nop
+.word y+
+## opt: -V
+nop
+## opt: --version
+nop
+.word y+
+## opt: -v --stdout
+.word y+
+## opt: -v -W
+.word 1;.align 3;.word 2
+## opt: -v -zz
+nop
