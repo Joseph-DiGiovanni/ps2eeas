@@ -1,0 +1,141 @@
+# --defsym NAME=VALUE sets NAME before the first statement as NAME=VALUE
+# would; VALUE is a decimal, octal (0) or hex (0x) number, maybe
+# negative, worked out in 32 bits; anything else is a command-line error.
+## opt: --defsym x=5
+.dword x
+## opt: --defsym x=010
+.dword x
+## opt: --defsym x=0
+.dword x
+## opt: --defsym x=00
+.dword x
+## opt: --defsym x=-0
+.dword x
+## opt: --defsym x=0x10
+.dword x
+## opt: --defsym x=0X1f
+.dword x
+## opt: --defsym x=0xFFFFFFFF
+.dword x
+## opt: --defsym x=0x80000000
+.dword x
+## opt: --defsym x=2147483648
+.dword x
+## opt: --defsym x=0x100000000
+.dword x
+## opt: --defsym x=4294967296
+.dword x
+## opt: --defsym x=99999999999999999999
+.dword x
+## opt: --defsym x=0x123456789
+.dword x
+## opt: --defsym x=-0x80000000
+.dword x
+## opt: --defsym x=-1
+.dword x
+## opt: --defsym x=-2147483649
+.dword x
+## opt: --defsym x=-4294967295
+.dword x
+## opt: --defsym x=08
+.dword x
+## opt: --defsym x=09
+.dword x
+## opt: --defsym x=0x
+.dword x
+## opt: --defsym x=-
+.dword x
+## opt: --defsym x=0xg
+.dword x
+## opt: --defsym x=0x1g
+.dword x
+## opt: --defsym x=5a
+.dword x
+## opt: --defsym x=1_0
+.dword x
+## opt: --defsym x=+5
+.dword x
+## opt: --defsym x=--5
+.dword x
+## opt: --defsym x=5.0
+.dword x
+## opt: --defsym x='a'
+.dword x
+## opt: --defsym x=0b11
+.dword x
+## opt: --defsym x=$10
+.dword x
+## opt: --defsym x=x
+.dword x
+## opt: --defsym x=5=6
+.dword x
+## opt: --defsym x==5
+.dword x
+## opt: --defsym $x=5
+.word 1
+## opt: --defsym x.y=5
+.word 1
+## opt: --defsym .x=5
+.word 1
+## opt: --defsym x$=5
+.word 1
+## opt: --defsym _=5
+.word 1
+## opt: --defsym .=5
+.word 1
+## opt: --defsym X=5
+.word 1
+## opt: --defsym aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa=5
+.word 1
+## opt: --defsym 1x=5
+.word 1
+## opt: --defsym x-y=5
+.word 1
+## opt: --defsym x@=5
+.word 1
+## opt: --defsym x:=5
+.word 1
+## opt: --defsym -x=5
+.word 1
+## opt: --defsym x
+.word 1
+## opt: --defsym
+.word 1
+## opt: --defsym=x=5
+.word 1
+## opt: --defsym x=5
+ .word x
+ .globl x;.word x
+
+nop
+ x=6;.word x
+ x:;.word x
+.data;x:.word x
+.comm x,4
+.extern x;.word x
+.ifdef x;.word 1;.endif
+.if x==5;.word 1;.endif
+li $2,x
+.word y;y=x
+.equ x,6
+.equiv x,6
+.weak x
+.size x,4
+.type x,@object
+.set x,6
+lw $2,x($3)
+## opt: --defsym x=5 -L
+.word x
+## opt: --defsym x=5 -g
+.word x
+.file 1 "a.c";.loc 1 2;.word x
+## opt: --defsym x=5 --defsym x=6
+.word x
+## opt: --defsym x=5 --defsym y=x
+.word 1
+## opt: --defsym x=5 --defsym y=-1
+.word x,y
+## opt: --defsym x=-1
+li $2,x
+## opt: --defsym x=0x12345678
+li $2,x

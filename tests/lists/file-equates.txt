@@ -1,0 +1,55 @@
+t=x+fwd;.file 10x100000000.text;.file 2"y.c";.word 0
+t=x+fwd;.file 1 "y.c";.word 0
+t=x+fwd;.file 1 "y.c"
+t=x+fwd;.word 0
+t=x+fwd;.word 0;.file 1 "y.c"
+t=x+fwd;.file 1 "y.c";nop;nop
+t=x+fwd;.file 1 "y.c";.file 2 "z.c";nop
+t=x+fwd;.file 1 "y.c";u=y+fwd;.file 2 "z.c";nop
+x=y*2;y=x+1;.word y;x=nop;addu x,$4,$5
+x=y*2;y=x+1;.word y;x=nop;addu y,$4,$5
+x=y*2;y=x+1;addu x,$4,$5
+x=x+1;addu x,$4,$5
+x=y+1;y=x+1;addu x,$4,$5
+x=y+1;y=x;addu x,$4,$5
+.word */'\
+.word */'\\'
+.word 1*/'a'
+.word 1 */'a'
+.word */5
+.word ./'\
+.word 5/'\
+.word 5/'\'
+.word 5/''
+t=x+fwd;.file 1 "y.c";.file 2 "z.c";x:;fwd:
+t=x-fwd;.file 1 "y.c";.file 2 "z.c";x:;fwd:
+t=x+4;.file 1 "y.c";.file 2 "z.c";x:;.word t
+t=x+4;u=t+z;v=t+z;.file 1 "y.c";.file 2 "z.c";nop
+.file 1 "y.c";u=y+z;.file 2 "z.c";nop
+.file 1 "y.c";.file 2 "z.c";u=y+z;nop
+.file 1 "y.c";.file 2 "z.c";u=y+z;nop;.file 3 "z.c";nop
+.file 1 "y.c";u=y+z;nop;.file 1 "y.c";nop
+.file 1 "y.c";u=u+1;nop;.file 1 "y.c";nop
+.file 1 "y.c";.word u;u=y;y=u;.file 1 "y.c";nop
+u=y+z;.file 1 "y.c";u=6;.file 1 "y.c";nop
+.file 1 "y.c";u=y+z;v=y+z;w=y+4;.file 2 "z.c";nop;bad;.file 3 "z.c"
+.file 1 "y.c";u=y+z;.globl u;.file 2 "z.c"
+.file 1 "y.c";u=y*2;y=8;.word u;.file 2 "z.c";y=9;.word u
+.file 1 "y.c";u=y*2;.word u;.file 2 "z.c";y=9;.word u
+u=y*2;.word u;.file 2 "z.c";y=9;.word u
+.file 1 "y.c";u=y*2;.file 2 "z.c";y=9
+w=w;.file 1 "a";.file 1
+w=w;.word w;.file 1 "a";.file 1
+eu=foo+4;z=z+1;.word z;.file 1 "a";.file 1
+eu=foo+4;z=z+1;.word z;.file 1 "a"
+eu=5;z=z+1;.word z;.file 1 "a";.file 1
+z=z+1;.word z;.file 1 "a";.file 1
+eu=foo;z=z+1;.word z;.file 1 "a";.file 1
+eu=foo+4;.file 1 "a";.file 1
+eu=foo+4;z=z+1;.file 1 "a";.file 1
+z=z+1;eu=foo+4;.file 1 "a";.file 1
+z=z+1;.word z;eu=foo+4;.file 1 "a";.file 1
+z=z+1;.word z;z=5;.file 1 "a";.file 1
+z=z+1;.word z;z=5;w=6;.word w;.file 1 "a";.file 1
+z=z+1;.word z;z=5;w=foo+6;.file 1 "a";.file 1;w=3
+z=z+1;.word z;z=5;w=foo;.file 1 "a";.file 1;w=3

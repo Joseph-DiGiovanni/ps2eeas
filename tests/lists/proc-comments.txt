@@ -1,0 +1,110 @@
+## opt: -g
+.ent f; /*:nop
+.ent f; nop;/*:nop
+.ent f; nop; nop;/*
+.ent f; nop; nop;/* a;;
+.ent f; nop /* a
+.ent f; nop; /* a */
+.ent f; /*
+ nop;.ent f;/* x
+.ent f;$
+.ent f;;$
+.ent f; ;$
+.ent f;/* a */;$
+.ent f; /* a */;$
+.ent f;/* a */ ;$
+.ent f; /* a */ ;$
+.ent f;# a;$
+.ent f; # a;$
+.ent f;* a;$
+.ent f;/*;$
+.ent f;/* ;*/;$
+.ent f;/*;;;*/;$
+.ent f; /*;*/ ;$
+.ent f;/* a */$
+.ent f;/* a *//* b */;$
+.ent f;/* a */ /* b */;$
+.ent f;/* a */ # b;$
+.ent f;/* a */;;$
+.ent f;;/* a */;$
+.ent f;/* a */;/* b */;$
+.ent f;nop /* a */;$
+.ent f;/* a */ nop;$
+.ent f;x:/* a */;$
+.ent f;/*a*/;$
+.ent f;/*$
+.ent f;/* a;$
+.ent f;/* a; b$
+.ent f;\;$
+.ent f;\$
+.ent f;/*a*/\;$
+.ent f;/*a*/\;/*b*/;$
+.ent f;/*a*/\;/*b;$
+.ent f;nop;/*:nop$
+.ent f; nop;$
+.ent f; nop;;$
+.ent f; nop; ;$
+.ent f; nop;/* a */;$
+.ent f; nop; /* a */;$
+.ent f; nop;/* a */ ;$
+.ent f; nop; /* a */ ;$
+.ent f; nop;# a;$
+.ent f; nop; # a;$
+.ent f; nop;* a;$
+.ent f; nop;/*;$
+.ent f; nop;/* ;*/;$
+.ent f; nop;/*;;;*/;$
+.ent f; nop; /*;*/ ;$
+.ent f; nop;/* a */$
+.ent f; nop;/* a *//* b */;$
+.ent f; nop;/* a */ /* b */;$
+.ent f; nop;/* a */ # b;$
+.ent f; nop;/* a */;;$
+.ent f; nop;;/* a */;$
+.ent f; nop;/* a */;/* b */;$
+.ent f; nop;nop /* a */;$
+.ent f; nop;/* a */ nop;$
+.ent f; nop;x:/* a */;$
+.ent f; nop;/*a*/;$
+.ent f; nop;/*$
+.ent f; nop;/* a;$
+.ent f; nop;/* a; b$
+.ent f; nop;\;$
+.ent f; nop;\$
+.ent f; nop;/*a*/\;$
+.ent f; nop;/*a*/\;/*b*/;$
+.ent f; nop;/*a*/\;/*b;$
+.ent f; nop;nop;/*:nop$
+.ent f; nop; nop;$
+.ent f; nop; nop;;$
+.ent f; nop; nop; ;$
+.ent f; nop; nop;/* a */;$
+.ent f; nop; nop; /* a */;$
+.ent f; nop; nop;/* a */ ;$
+.ent f; nop; nop; /* a */ ;$
+.ent f; nop; nop;# a;$
+.ent f; nop; nop; # a;$
+.ent f; nop; nop;* a;$
+.ent f; nop; nop;/*;$
+.ent f; nop; nop;/* ;*/;$
+.ent f; nop; nop;/*;;;*/;$
+.ent f; nop; nop; /*;*/ ;$
+.ent f; nop; nop;/* a */$
+.ent f; nop; nop;/* a *//* b */;$
+.ent f; nop; nop;/* a */ # b;$
+.ent f; nop; nop;/* a */;;$
+.ent f; nop; nop;;/* a */;$
+.ent f; nop; nop;/* a */;/* b */;$
+.ent f; nop; nop;nop /* a */;$
+.ent f; nop; nop;/* a */ nop;$
+.ent f; nop; nop;x:/* a */;$
+.ent f; nop; nop;/*a*/;$
+.ent f; nop; nop;/*$
+.ent f; nop; nop;/* a;$
+.ent f; nop; nop;/* a; b$
+.ent f; nop; nop;\;$
+.ent f; nop; nop;\$
+.ent f; nop; nop;/*a*/\;$
+.ent f; nop; nop;/*a*/\;/*b*/;$
+.ent f; nop; nop;/*a*/\;/*b;$
+.ent f; nop; nop;nop;/*:nop$;

@@ -1,0 +1,35 @@
+# -MD FILE (or -MDFILE) names a dependency file, which is not written,
+# whatever FILE is; naming a second one is an error of the command line.
+# It is left out of --help, and a missing name is reported as a missing
+# -o operand.
+## opt: -MD p.d
+nop
+.word y+
+.word 1;.end;.word 2
+.set noreorder;b zz;nop
+.word 1;.bss;.word 2
+.data;.word x
+## opt: -MDp.d
+nop
+## opt: -MD p.d -MD q.d
+nop
+## opt: -MD
+nop
+## opt: -MD .
+nop
+.word y+
+.set noreorder;b zz;nop
+.word 1;.bss;.word 2
+## opt: -MD . -W
+nop
+## opt: -MD . --stdout
+nop
+## opt: -MD p.d
+nop;# 1 "a b.h"
+nop;# 1 "p.h"
+nop;# 1 "p.h";# 1 "q.h";# 5 "p.h"
+nop;# 1 " "
+nop;# 1 " a"
+nop;# 1 "a";# 1 "a";# 1 "b c";# 1 "d"
+nop;# 1 ".";# 1 ""
+nop;# 1 "a/b c/d"

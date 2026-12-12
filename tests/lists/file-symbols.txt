@@ -1,0 +1,26 @@
+## opt: -g
+.file 1 "a.c";.word a;.file 2 "a.c";.ent a;.end a
+.file 1 "a.c";.globl a;.file 2 "a.c";.ent a;a:;.end a
+.file 1 "a.c";.word a;.file 2 "a.c";.ent a;.end a;.comm a,4
+.extern b,4;.ent a;.file 2 "b.c";.end a;.ent b;b: nop
+.extern b,4;.file 2 "b.c";.ent b;b: nop;.end b
+.extern b,4;.file 2 "b.c";b: nop;.end b
+.extern b,4;.file 1 "a.c";.file 2 "b.c";b: nop
+.word a;a: nop;.ent a;a=5;.end a
+a: nop;.ent a;a=5;.end a
+a: nop;.ent a;a=5;nop
+.ent a;a=5;nop;.end a
+.file 1 "a.c";b: nop;.file 1 "b.c";.ent b;.end b;.ent b;.globl b
+.file 1 "a.c";b: nop;.file 1 "b.c";.globl b;.ent b
+.file 1 "a.c";.globl b;b: nop;.file 1 "b.c";.ent b
+.file 1 "a.c";b: nop;.file 1 "b.c";.ent b;.globl b
+.file 1 "a.c";b: nop;.file 1 "b.c";.ent b;.end b
+.file 1 "a.c";b: nop;.file 1 "b.c";.ent b;.end b;.globl b
+.file 1 "a.c";b: nop;.file 1 "b.c";.globl b
+.file 1 "a.c";b: nop;.file 1 "b.c";.ent b;.end b;.globl b;.file 2 "c.c"
+b: nop;.file 1 "b.c";.ent b;.end b;.globl b;.file 2 "c.c"
+.lcomm b,4;.file 1 "c.c";.file 2 "c.c";b=.
+.lcomm b,4;.file 1 "c.c";b=.
+.lcomm b,4;b=.
+.lcomm b,4;nop;.file 1 "c.c";.text;b=5
+.sbss;b: .space 4;.file 1 "c.c";.file 1 "c.c";.text;nop;b=.

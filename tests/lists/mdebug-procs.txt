@@ -1,0 +1,15 @@
+## header: \t.file 1 "x.c"\n\t#@stabs\ngcc2_compiled.:\n__gnu_compiled_c:\n.stabs "/d/",100,0,0,$Ltext0\n.stabs "x.c",100,0,0,$Ltext0\n\t.text\n$Ltext0:\n .stabs "int:t1=r1;-2147483648;2147483647;",128,0,0,0
+## opt: -g
+# Procedures as a compiler writes them under -g: stabs for the source,
+# .ent/.frame/.mask with line stabs, blocks and the scope's end.
+.globl f;.ent f;$LM1:;.stabn 68,0,3,$LM1;f:;.frame $sp,0,$31;.mask 0x00000000,0;.fmask 0x00000000,0;$LM2:;.stabn 68,0,4,$LM2;j $31;.end f;.stabs "f:F1",36,0,3,f;$Lscope0:;.stabs "",36,0,0,$Lscope0-f
+.ent s;s:;.frame $fp,32,$31;.mask 0xc0000000,-8;.fmask 0x00000003,-16;subu $sp,$sp,32;$LBB2:;nop;$LBE2:;addu $sp,$sp,32;j $31;.end s;.stabs "s:f1",36,0,7,s;.stabs "a:p1",160,0,6,8;.stabs "b:1",128,0,8,-4;.stabn 192,0,0,$LBB2;.stabn 224,0,0,$LBE2;$Lscope1:;.stabs "",36,0,0,$Lscope1-s
+.data;.align 2;v:;.word 1;.stabs "v:S1",38,0,2,v;.globl g;g:;.word 2;.stabs "g:G1",32,0,3,0;.lcomm l,4;.stabs "l:S1",40,0,4,l;.comm c,4;.comm d,40
+.text;.stabs "h.h",132,0,0,$Ltext1;$Ltext1:;.globl h;.ent h;h:;nop;.end h;.stabs "x.c",132,0,0,$Ltext2;$Ltext2:;.weak w;w:;nop
+.sdata;s1:;.word 0;.rdata;r1:;.word 0;.section .bss;b1:;.space 4;.sbss;b2:;.space 4;.extern e,4;.extern e2;.text;lw $2,e;jal e2
+.ent f;f:;nop;.end f;.ent f2;f2:;nop;.end f2;.globl f2;.globl f
+.stabs "u",36,0,0,undefined_one;.stabs "v",36,0,0,undefined_two
+L1: nop;.stabs "w",36,0,0,L1+4
+.ent f;f: nop
+.stabs "s",255,0,0,0
+.stabn 68,0,5,$Lnot

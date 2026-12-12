@@ -1,0 +1,21 @@
+# Options of other assemblers are accepted and change nothing: -M, -w,
+# -f, -K, -X, -Z, -D, -nocpp, -O and -ON.  Longer spellings are errors.
+## opt: -M
+nop
+.word 1;.data;x:.word x
+## opt: -M -M
+nop
+## opt: -M -g
+.file 1 "a.c";nop
+## opt: -w -f -K -X -Z -D -nocpp
+nop
+## opt: -O -O2
+nop
+## opt: -MM
+nop
+## opt: -Mx
+nop
+## opt: -m
+nop
+## opt: -wx
+nop
