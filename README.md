@@ -40,6 +40,49 @@ short assembly whose messages, exit status and object must equal the
 recorded ones byte for byte; the results of failing tests are left in
 `build/check-results`.
 
+## Version
+
+This is version 1.8.19.316.  Messages name the file and line but do not
+quote the statement, short loops are not padded, and the banner is
+printed only when asked for (`--version`, `-v`).
+
+## Differences
+
+Where the original program crashes, or gives a result that depends on
+what its memory held, ps2eeas does not follow it:
+
+- A statement may have up to 16,384 characters.  A longer one makes the
+  original read on from another place, and so it does here; where that
+  crashes the original, or never ends, the statement is taken whole.
+- A macro that calls itself is an error ("Macros nested too deeply")
+  after 10,000 calls; the original crashes or never ends.  A condition
+  does not end it: macros named in skipped lines are expanded too.
+- A `.rept` that would take more than 2 GB of memory is an error ("Out
+  of memory") at once, at the statement in it that takes the most; the
+  original finds out when its memory is used up, at whatever statement
+  that is, or crashes.
+- Data in a section of zeros such as `.bss` is always an error message;
+  the original crashes where reserved space or another error is met
+  first.
+- Where the original stops with "Assembler Internal Error", there is an
+  ordinary error message, or none if the input is sound.
+- `.weakext NAME,OTHER` crashes the original, or not, as the environment
+  it is run in has it; here NAME is always written as a weak symbol.
+- The name of a macro with parameters that `.purgem` removed is written
+  to the `.mdebug` section as an undefined symbol; in the original its
+  class depends on where in memory the macro was.
+- The reserved bits of the symbols in the `.mdebug` section are 0; the
+  original leaves in them what its memory held.
+- Other input that the original crashes on, such as `sgt $5,$6,x+3` with
+  x known only at the end of the input, gets an error message or an
+  object.
+
+A few rare combinations may get another message or value.
+
+The names of the files it writes are those of the system it runs on: two
+that differ in the case of a letter are two files where the system has it
+so, and the original replaces one with the other.
+
 ## Licence
 
 MIT; see `LICENSE`.
