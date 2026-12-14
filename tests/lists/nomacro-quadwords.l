@@ -35,8 +35,8 @@ lq $2,r($3)
   exit 0
   object 796
 .set nomacro;.globl r;.comm r,4;sw $3,r
-  exit 0
-  object 796
+  msg p.s(5) : Error : $gp relative relocation against the common symbol r
+  exit 3
 .set nomacro;.extern r,4;.data;r: .word 0;.text;sw $3,r
   msg p.s(5) : Warning : Symbol r previously assumed to be in section .sbss
   exit 0

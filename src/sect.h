@@ -48,8 +48,7 @@ struct reloc {
     uint32_t offset;
     int type;
     struct symbol *sym;     /* NULL: against the section's own symbol */
-    struct section *sect;   /* the section of a section-relative relocation;
-                               NULL as well: against the null symbol */
+    struct section *sect;   /* the section of a section-relative relocation */
     uint32_t addend;        /* the value added in place */
 };
 

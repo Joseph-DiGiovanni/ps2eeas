@@ -322,9 +322,8 @@ int elf_write(const char *input)
                 for (k = 0; k < sec->nrelocs; k++) {
                     struct reloc *rl = &sec->relocs[k];
                     unsigned char e[8];
-                    uint32_t symi = rl->sym    ? (uint32_t)rl->sym->elf_index
-                                    : rl->sect ? (uint32_t)rl->sect->sym_index
-                                               : 0;
+                    uint32_t symi = rl->sym ? (uint32_t)rl->sym->elf_index
+                                            : (uint32_t)rl->sect->sym_index;
                     put_le32(e, rl->offset);
                     put_le32(e + 4, symi << 8 | (uint32_t)rl->type);
                     buf_put(&file, e, 8);

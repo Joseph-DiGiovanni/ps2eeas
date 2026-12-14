@@ -713,15 +713,10 @@ static void relocate_field(struct fixup *f)
         return;
     }
     sym = v->sym;
-    if (f->rtype == R_MIPS_GPREL16 && sym->global &&
-        (sym->kind == SYM_COMMON || (sym->kind == SYM_UNDEF && sym->extern_seen && sym->extern_size_set))) {
-        /* A common symbol, or an external one of a given size, declared
-           global as well is addressed from $gp as a label of no
-           section: relocated against the null symbol, with its size in
-           place. */
-        uint32_t size = sym->kind == SYM_COMMON ? sym->common_size : sym->extern_size;
-        add_in_place(p, f->size, f->rtype, (uint64_t)(int64_t)(int32_t)size);
-        sect_add_reloc(f->sect, offset, f->rtype, NULL, NULL, size);
+    if (f->rtype == R_MIPS_GPREL16 && sym->kind == SYM_COMMON && sym->global) {
+        /* A common symbol declared global as well has no relocation
+           from $gp the object could hold. */
+        msg_error_alone("$gp relative relocation against the common symbol %s", sym->name);
         return;
     }
     if (f->rtype == R_MIPS_GPREL16 && v->form == F_SYM && i128_is_zero(n) &&
@@ -732,14 +727,14 @@ static void relocate_field(struct fixup *f)
     }
     if (f->rtype == R_MIPS_GPREL16 && v->form == F_SYM && i128_is_zero(n) &&
         (!sym->extern_seen || sym->kind == SYM_LABEL) &&
-        sym->kind != SYM_COMMON) {
+        sym->kind != SYM_COMMON && !(sym->weak && sym->type == STT_OBJECT)) {
         /* Small data is addressed from $gp, which the object takes to
            be 0x4000 past the start of the small data.  A $-label or a
            global label is relocated against its section with its
            offset in place; another label, or a symbol not defined,
            against itself (an external one defined here too).  A
-           common symbol, an external one not defined here, or a
-           symbol with an addend (even 0) is relocated
+           common symbol, an external one not defined here, a weak
+           object, or a symbol with an addend (even 0) is relocated
            against itself with no offset from $gp (below). */
         if (sym->kind == SYM_LABEL &&
             (by_section(sym) || sym->global)) {
