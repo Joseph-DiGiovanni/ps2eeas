@@ -203,8 +203,7 @@ ror $2,$3,4
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;nop;.set macro;.set noreorder;b 2f;bgt $2,$3,1f
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set noreorder;nop;b 2f;.word 1;.word 1;nop;div.s $f1,$f2,$f3
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -240,7 +239,7 @@ fwd:.space 0x40000;.set noreorder;bltzl $5,fwd;f:div.s $f1,$f2,$f3
   msg p.s(5) : Error : Value out of range
   exit 3
 fwd:.space 0x40000;.set noreorder;bltz $5,fwd;b 1f;nop
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Value out of range
   exit 3
 fwd:.space 0x40000;bltz $5,fwd;b 1f;nop;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Value out of range

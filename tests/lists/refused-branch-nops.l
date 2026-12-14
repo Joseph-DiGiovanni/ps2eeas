@@ -599,7 +599,8 @@
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f 32;div $2,$3;.fail .-l
   msg p.s(5) : Error : Instruction is not allowed in a delay slot
-  msg p.s(7) : Error : .fail 40
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
+  msg p.s(7) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,1,1,a+16;l:bc1f 32;z=0;.fail a-l
   msg p.s(5) : Error : Value could not be calculated

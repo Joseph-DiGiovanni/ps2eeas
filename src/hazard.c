@@ -44,7 +44,8 @@ static unsigned field(uint32_t w, int lo, int bits)
     return (w >> lo) & ((1u << bits) - 1);
 }
 
-int hazard_has_delay_slot(uint32_t w)
+/* Is W a branch or jump, with a delay slot? */
+static int has_delay_slot(uint32_t w)
 {
     unsigned op = field(w, 26, 6), rt = field(w, 16, 5);
     if ((op >= 4 && op <= 7) || (op >= 0x14 && op <= 0x17))
@@ -242,7 +243,7 @@ int hazard_before(struct section *s, uint32_t w)
     now.load_reg = st.noreorder && !((op == 0x11 || op == 0x13) && fmt == 2) ? -1 : loads_gpr(w);
     if (now.load_reg >= 0 && op >= 0x1a)
         now.whole = op >= 0x1e && op != 0x22 && op != 0x26;
-    now.in_delay_slot = !now.in_delay_slot && hazard_has_delay_slot(w);
+    now.in_delay_slot = !now.in_delay_slot && has_delay_slot(w);
     by_number = no_register = unread = merging = 0;
     return after_move ? made : 0;
 }

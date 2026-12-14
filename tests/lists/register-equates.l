@@ -762,9 +762,11 @@ x=$3;addu $2,$3,x;.word x
   exit 3
 x=$3;b 1f;addu $2,$3,x;1:
   msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set noreorder;x=$3;b 1f;addu $2,$3,x;1:
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   exit 3
 x=$3;mul $2,x
   msg p.s(2) : Error : Value could not be calculated

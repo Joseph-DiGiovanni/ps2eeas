@@ -188,16 +188,16 @@ x=y;z=x;y=a+6;u=z+1;y=6;.word u
   msg p.s(5) : Error : Value could not be calculated
   exit 3
  .set noreorder; b 1f; bge $2,0x123456789012345678,1f;1: nop
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
  bge $2,0x123456789012345678,1f;1: nop
   msg p.s(2) : Error : Value out of range
   exit 3
  .set noreorder; b 1f; ble $2,'abcdefghi',1f;1: nop
-  msg p.s(4) : Error : Illegal addressing mode
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
  .set noreorder; b 1f; bge $2,'abcdefghi',1f;1: nop
-  msg p.s(4) : Error : Illegal addressing mode
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
  .set noreorder; b 1f; beq $2,'abcdefghi',1f;1: nop
   msg p.s(4) : Error : Illegal addressing mode

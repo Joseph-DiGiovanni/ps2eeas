@@ -191,7 +191,7 @@ mtdvbm.d;nop
   exit 3
 .set mips4;.set noreorder;b 8;bleul.d $2,$3
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(5) : Error : Illegal addressing mode
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set mips4;.set noat;flooru.l.ps $f1,$f2,1.5
   msg p.s(2) : Error : Unexpected text at end of line
@@ -1470,6 +1470,7 @@ flooru.l.s $f1,$f2,1.5;add.s $f1,$f2,$f3
   exit 3
 .set mips2;.set noreorder;b 8;lwc3 $2,x($3);1:
   msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set mips2;x=5;cop3 1.5
   msg p.s(2) : Error : Unexpected text at end of line
@@ -1732,6 +1733,7 @@ flooru.l.s $f1,$f2,1.5;add.s $f1,$f2,$f3
   exit 3
 .set mips2;.set noreorder;b 8;sdc3 $2,1f;add $3,$2,$2
   msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set mips2;.set nomacro;ldc3 %lo(x)
   msg p.s(2) : Error : Unexpected text at end of line
@@ -1957,6 +1959,7 @@ flooru.l.s $f1,$f2,1.5;add.s $f1,$f2,$f3
   exit 3
 .set mips2;.set noreorder;b 8;lwc3 $2,vi3
   msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set mips1;x=5;lwc3 $2,$c3;1:
   msg p.s(2) : Error : Unexpected text at end of line

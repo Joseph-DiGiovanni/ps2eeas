@@ -220,7 +220,8 @@ li.d $2,0x12345
   exit 3
 .set mips1;.set noreorder;b 32;l:qmtc2 x,$vf1;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(6) : Error : .fail 8
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
+  msg p.s(6) : Error : .fail 0
   exit 3
 .set mips1;.set noreorder;lw $2,4($3);.set reorder;l:qmtc2 x,$vf1;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
@@ -312,6 +313,7 @@ li.d $2,0x12345
   exit 3
 .set mips1;.set noreorder;b 32;l:qmtc2 x,$vf1;m:nop;.fail .-m
   msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(7) : Error : .fail 4
   exit 3
 .set mips1;.set noreorder;b 32;l:qmtc2 $4,$vf1;.fail .-l
@@ -379,11 +381,13 @@ li.d $2,0x12345
   exit 3
 .set mips1;.set noreorder;b 32;l:li.d $2,0.0;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(6) : Error : .fail 8
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
+  msg p.s(6) : Error : .fail 0
   exit 3
 .set mips1;.set noreorder;b 32;l:li.d $2,1.0;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(6) : Error : .fail 8
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
+  msg p.s(6) : Error : .fail 0
   exit 3
 .set mips1;.set noat;nop;l:li.d $2,1.1;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
@@ -400,11 +404,13 @@ li.d $2,0x12345
   exit 3
 .set mips1;.set noreorder;b 32;l:ulh $2,4;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(6) : Error : .fail 24
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
+  msg p.s(6) : Error : .fail 0
   exit 3
 .set mips1;.set noreorder;b 32;l:div $2,$3;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(6) : Error : .fail 40
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
+  msg p.s(6) : Error : .fail 0
   exit 3
 .set mips1;.set noreorder;l:ulh $2,4;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line

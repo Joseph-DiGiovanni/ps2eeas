@@ -517,13 +517,11 @@ bge $2,%hi(%lo(x)),1f;1:;x=0x18000
   exit 0
   object 720
 b 1f;addiu $2,$3,%hi(x)+1;1:;x=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  exit 0
-  object 732
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;addiu $2,$3,%hi(%lo(x));1:;x=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  exit 0
-  object 732
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;sub $2,$3,%lo(x);1:;x=5
   exit 0
   object 724

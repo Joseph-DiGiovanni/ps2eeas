@@ -110,7 +110,7 @@ b 1f;beq $2,$3,.+2;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,.-0x20000;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Value out of range
   exit 3
 a:;b 1f;beq $2,$3,a;1:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
@@ -490,13 +490,13 @@ beq $2,$3,1f;nop;.data;nop;nop;nop;nop;.text;div.s $f1,$f2,$f3;1:
   exit 0
   object 772
 a:;.space 0x20000;b 1f;beq $2,$3,a;1:
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Value out of range
   exit 3
 a:;.space 0x1fff8;b 1f;beq $2,$3,a;1:
   msg p.s(5) : Error : Instruction is not allowed in a delay slot
   exit 3
 a:;.space 0x1fffc;b 1f;beq $2,$3,a;1:
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Value out of range
   exit 3
 b 1f;beq $2,$3,.-0x1fffc;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
@@ -520,8 +520,8 @@ b 1f;beq $2,$3,.-0x20000+4;1:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 a:;b 1f;bgtul $2,$3,a;1:
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 a:;b 1f;beql $2,$3,a+0;1:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3

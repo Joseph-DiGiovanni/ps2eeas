@@ -1811,6 +1811,7 @@ lq $2,4($at)
   object 704
 bgezl $20,x x;ble $29,$26,L1
   msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 bgezl $20,x x;b L1
   msg p.s(2) : Error : Unexpected text at end of line
@@ -1821,6 +1822,7 @@ bgezl $20,x x;nop
   exit 3
 beq $2,$3,x x;la $2,y
   msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 beq $2,$3;b L1
   msg p.s(2) : Error : Illegal addressing mode
@@ -1853,6 +1855,7 @@ jalr $2 x;b L1
   exit 3
 beql $2,$3,x x;li $2,0x12345
   msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 bgezl $20,1/0;b L1
   msg p.s(2) : Error : Division by zero
@@ -1889,6 +1892,7 @@ bc0f x x;b L1
   exit 3
 bgezl $20,x x;.asciiz "abc";ble $29,$26,L1;.ascii "\x41"
   msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 bnel $2,$3,x x;nop;b L1
   msg p.s(2) : Error : Unexpected text at end of line

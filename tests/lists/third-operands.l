@@ -257,7 +257,9 @@ ulw $4,0x123456789a($5);.set mips1;l:div $2,$3;.fail .-l
   exit 3
 .set mips1;.set noreorder;b 32;bgt $4,$5,1f;l:div $2,$3;.fail .-l;1:
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(7) : Error : .fail 40
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
+  msg p.s(7) : Error : .fail 0
   exit 3
 .set mips1;addu $4,$5,$6;.set nomacro;addu $4,$5,0x12345;l:div $2,$3;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line

@@ -93,7 +93,7 @@ beqz $2,1<<100
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;.set noat;b 1f;dsrl32 $5,ext+4;1:
-  msg p.s(5) : Error : Assembler does not have AT register available
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set noreorder;.set noat;.set nomacro;b 1f;dsrl32 $5,ext+4;1:
   msg p.s(6) : Error : Macro expansion is disabled

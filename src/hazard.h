@@ -39,7 +39,5 @@ void hazard_pad(struct section *s, int n);
 int hazard_pad_refused(struct section *s, uint32_t w);
 /* The nops that a ctc1 asks for before W, a bc1f or bc1t in a delay slot. */
 int hazard_slot_nops(uint32_t w);
-/* Is W a branch or jump, which has a delay slot? */
-int hazard_has_delay_slot(uint32_t w);
 
 #endif

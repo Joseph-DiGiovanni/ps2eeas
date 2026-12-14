@@ -90,7 +90,7 @@ x:.space 0x20000;.set nomacro;ctc1 $4,$31;bc1t x
   msg p.s(5) : Error : Value out of range
   exit 3
 x:.space 0x20000;.set noreorder;b 32;ctc1 $4,$31;b 32;bc1t x
-  msg p.s(7) : Error : Instruction is not allowed in a delay slot
+  msg p.s(7) : Error : Value out of range
   exit 3
 x:.space 0x20000;ctc1 $4,$31;bc1t x
   msg p.s(4) : Error : Value out of range
