@@ -430,6 +430,7 @@ maddu1	r5900	insn	gpr:rs,gpr:rt	70000021	fc00ffff	mult
 maddu1	r5900	insn	gpr:rd,gpr:rs,gpr:rt	70000021	fc0007ff	mult		
 max.s	fpu	insn	fpr:fd+fs,fpr:ft	46000028	ffe0003f	cop1		
 max.s	fpu	insn	fpr:fd,fpr:fs,fpr:ft	46000028	ffe0003f	cop1		
+mfbpc	cop0	insn	gpr:rt	4000c000	ffe0ffff	cop0		
 mfc0	cop0	insn	gpr:rt,gpr:rd	40000000	ffe007ff	cop0		
 mfc1	fpu	insn	gpr:rt,gpr:rd	44000000	ffe007ff	cop1		
 mfc1	fpu	insn	gpr:rt,fpr:fs	44000000	ffe007ff	cop1		
@@ -443,7 +444,6 @@ mfiab	cop0	insn	gpr:rt	4000c002	ffe0ffff	cop0
 mfiabm	cop0	insn	gpr:rt	4000c003	ffe0ffff	cop0		
 mflo	mips1	insn	gpr:rd	00000012	ffff07ff	mfhilo		
 mflo1	r5900	insn	gpr:rd	70000012	ffff07ff	mfhilo		
-mfpbc	cop0	insn	gpr:rt	4000c000	ffe0ffff	cop0		
 mfpc	cop0	insn	gpr:rt,int:pcr	4000c801	ffe0ffc1	cop0	op2=0..31	
 mfps	cop0	insn	gpr:rt,int:pcr	4000c800	ffe0ffc1	cop0	op2=0..31	
 mfsa	r5900	insn	gpr:rd	00000028	ffff07ff			
