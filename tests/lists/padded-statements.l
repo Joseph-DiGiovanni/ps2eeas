@@ -157,8 +157,8 @@ cfc2 $at:,$at
   msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set noreorder;b 1f;bleul $3, $3,.;1: nop
-  exit 0
-  object 716
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 .set noreorder;.set noat;b 1f;bleul $3, $3,.;1: nop
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3

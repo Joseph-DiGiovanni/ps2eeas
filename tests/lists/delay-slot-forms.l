@@ -5,7 +5,7 @@ b 1f;bne $2,'abcdefghi',1f;1:nop
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 b 1f;bge $2,'abcdefghi',1f;1:nop
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;addu $2,$3,'abcdefghi';1:nop
   msg p.s(3) : Error : Unexpected text at end of line
@@ -26,7 +26,7 @@ b 1f;sw $2,'abcdefghi';1:nop
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 b 1f;la $2,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;li $2,'abcdefghi';1:nop
   msg p.s(3) : Error : Unexpected text at end of line
@@ -35,7 +35,7 @@ b 1f;dli $2,'abcdefghi';1:nop
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 b 1f;li.s $f0,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;li.d $f0,'abcdefghi';1:nop
   msg p.s(3) : Error : Unexpected text at end of line
@@ -53,16 +53,16 @@ b 1f;slt $2,$3,'abcdefghi';1:nop
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 b 1f;seq $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;teq $2,'abcdefghi';1:nop
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 b 1f;mul $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;div $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;sub $2,$3,'abcdefghi';1:nop
   msg p.s(3) : Error : Unexpected text at end of line
@@ -92,37 +92,37 @@ b 1f;ld $2,'abcdefghi';1:nop
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 b 1f;div $2,$3,x;1:nop
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;divu $2,$3,%hi(x);1:nop
-  exit 0
-  object 756
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;rem $2,$3,x+4;1:nop
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;nor $2,$3,x;1:nop
-  exit 0
-  object 820
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;sgt $2,$3,x;1:nop
-  exit 0
-  object 820
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;sgtu $2,x;1:nop
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 b 1f;dsll32 $2,$3,x;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;mul $2,$3,x;1:nop
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dmul $2,$3,x;1:nop
   msg p.s(3) : Error : Opcode not available for this processor
   exit 3
 b 1f;mulo $2,$3,x;1:nop
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;rol $2,$3,x;1:nop
-  msg p.s(3) : Error : Operand must be constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;sll $2,$3,x;1:nop
   msg p.s(3) : Error : Operand must be a constant
@@ -131,13 +131,13 @@ b 1f;srl $2,x;1:nop
   msg p.s(3) : Error : Operand must be a constant
   exit 3
 b 1f;dsra $2,$3,x;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;div $2,x;1:nop
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;remu $2,x;1:nop
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;tge $2,x,x;1:nop
   msg p.s(3) : Error : Code must be a constant
@@ -182,88 +182,88 @@ b 1f;sra $2,$3,x+1;1:nop
   msg p.s(3) : Error : Operand must be a constant
   exit 3
 b 1f;dsll $2,$3,x;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsll $2,x;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsll $2,$3,%lo(x);1:nop
-  exit 0
-  object 748
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;dsll $2,$3,1f;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsll $2,$3,x+1;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsrl $2,$3,x;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsrl $2,x;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsrl $2,$3,%lo(x);1:nop
-  exit 0
-  object 748
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;dsrl $2,$3,1f;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsrl $2,$3,x+1;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsra $2,x;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsra $2,$3,%lo(x);1:nop
-  exit 0
-  object 748
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;dsra $2,$3,1f;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsra $2,$3,x+1;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsll32 $2,x;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsll32 $2,$3,%lo(x);1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsll32 $2,$3,1f;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsll32 $2,$3,x+1;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsrl32 $2,$3,x;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsrl32 $2,x;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsrl32 $2,$3,%lo(x);1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsrl32 $2,$3,1f;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsrl32 $2,$3,x+1;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsra32 $2,$3,x;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsra32 $2,x;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsra32 $2,$3,%lo(x);1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsra32 $2,$3,1f;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsra32 $2,$3,x+1;1:nop
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;sllv $2,$3,x;1:nop
   msg p.s(3) : Error : Illegal addressing mode

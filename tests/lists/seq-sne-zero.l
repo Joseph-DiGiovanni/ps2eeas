@@ -110,23 +110,23 @@ sne $2,$0,x
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 b 1f;seq $2,$0,$3;1:
-  exit 0
-  object 712
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;sne $2,$0,$3;1:
-  exit 0
-  object 712
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;seq $2,$3,$0;1:
-  exit 0
-  object 712
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;sne $2,$3,$0;1:
-  exit 0
-  object 712
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;seq $2,$0,$0;1:
-  exit 0
-  object 712
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;sne $2,$0,$0;1:
-  exit 0
-  object 712
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 .set reorder;seq $2,$0,$3
   exit 0
   object 708

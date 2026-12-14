@@ -910,16 +910,6 @@ static int fits(const struct opcode *op, int i, struct item *it)
 /* The statement being assembled is a padded one: nops went before an
    instruction of it for a register an mtc1 wrote. */
 static int padded;
-/* Its first instruction, once one is made. */
-static int first_made;
-static uint32_t first_word;
-
-static void made(uint32_t word)
-{
-    if (!first_made)
-        first_word = word;
-    first_made = 1;
-}
 
 void emit_word(uint32_t word)
 {
@@ -928,7 +918,6 @@ void emit_word(uint32_t word)
     asm_align(s, 2, 0);
     if (hazard_before(s, word))
         padded = 1;
-    made(word);
     put_le32(b, word);
     sect_emit(s, b, 4);
 }
@@ -957,7 +946,7 @@ static int known_place(const struct value *v, struct section *s, uint32_t *at)
     return 0;
 }
 
-void emit_word_fixup(uint32_t word, int rtype, const struct value *v)
+int emit_word_fixup(uint32_t word, int rtype, const struct value *v)
 {
     struct section *s = sect_cur();
     unsigned char b[4];
@@ -966,13 +955,19 @@ void emit_word_fixup(uint32_t word, int rtype, const struct value *v)
     asm_align(s, 2, 0);
     if (hazard_before(s, word))
         padded = 1;
-    made(word);
     /* A branch is written with room for the nops of a short loop. */
     if (rtype == R_MIPS_PC16)
         sect_room(s, 20);
     /* A branch to a place already known keeps it, whatever becomes of
-       the label. */
+       the label, and is checked for distance at once; one too far is
+       dropped with its statement. */
     if (rtype == R_MIPS_PC16 && known_place(v, s, &at)) {
+        int32_t d = (int32_t)(at - (sect_offset(s) + 4));
+        if (d < -0x20000 || d > 0x1fffc) {
+            hazard_back();
+            msg_error("Value out of range");
+            return 0;
+        }
         memset(&place, 0, sizeof place);
         place.kind = V_SECT;
         place.sect = s;
@@ -982,10 +977,10 @@ void emit_word_fixup(uint32_t word, int rtype, const struct value *v)
     asm_add_fixup(s, sect_offset(s), 4, rtype, v);
     put_le32(b, word);
     sect_emit(s, b, 4);
+    return 1;
 }
 
 static void encode(const struct opcode *op, struct item *it);
-
 
 /* An instruction has been made since .set nomacro took effect. */
 static int made_in_nomacro;
@@ -993,6 +988,14 @@ static int made_in_nomacro;
 int insn_padding_refused(void)
 {
     return st.nomacro && made_in_nomacro && padded;
+}
+
+/* Why nops may not be put before an instruction: like no_macro, but
+   .set nomacro only counts once an instruction was made under it. */
+static const char *no_padding(int in_slot)
+{
+    return in_slot && !(st.nomacro && made_in_nomacro) ? "Macro expansion not allowed in a delay slot"
+                                       : "Macro expansion is disabled";
 }
 
 /* Drop what a statement made in S from START and fixup MARK on. */
@@ -1098,10 +1101,10 @@ static int same_link_register(const struct opcode *row, const struct item *it)
     return it[n - 1].reg == (n == 2 ? it[0].reg : 31);
 }
 
-/* Assemble ROW, which fits.  A delay slot takes any macro expansion of
-   more than one word, branches in it too, but no statement that makes
-   one branch or jump alone, nor eret or sync.l/sync.p: what was made is
-   dropped. */
+/* Assemble ROW, which fits.  In a delay slot there may be neither more
+   than one word (a macro expansion), nor a padded statement (under
+   .set nomacro both are reported as a macro expansion), nor a branch,
+   a jump, eret or sync.l/sync.p: what was made is dropped. */
 static void assemble_row(const char *name, const struct opcode *row, struct item *it,
                          int in_slot, int left_over)
 {
@@ -1115,10 +1118,9 @@ static void assemble_row(const char *name, const struct opcode *row, struct item
     reorder_nop = 0;
     padded = 0;
     hazard_keep();
-    first_made = 0;
     if (row->macro) {
         msg_before_error = insn_flush_at_warnings;
-        failed_late = macro_expand(name, row, it, row->noperands);
+        failed_late = macro_expand(name, row, it, row->noperands, in_slot);
     } else {
         insn_flush_at_warnings();
         if (same_link_register(row, it)) {
@@ -1141,17 +1143,22 @@ static void assemble_row(const char *name, const struct opcode *row, struct item
     /* Under .set nomacro a padded statement, an instruction or the one
        instruction a macro allows, is refused as an expansion once an
        instruction has been made since .set nomacro took effect. */
-    if (insn_padding_refused()) {
+    if (!in_slot && insn_padding_refused()) {
         drop(s, start, mark);
         hazard_back();
-        msg_error("Macro expansion is disabled");
+        msg_error("%s", no_macro(0));
         return;
     }
-    if (in_slot && ((sect_offset(s) - start - 4 * reorder_nop == 4 &&
-                     hazard_has_delay_slot(first_word)) ||
-                    strcmp(name, "eret") == 0 ||
+    if (in_slot && (padded || (!row->macro && sect_offset(s) - start - 4 * reorder_nop > 4))) {
+        drop(s, start, mark);
+        hazard_back();
+        msg_error("%s", padded ? no_padding(1) : no_macro(1));
+        return;
+    }
+    if (in_slot && (made_branch || reorder_nop || strcmp(name, "eret") == 0 ||
                     strcmp(name, "sync.l") == 0 || strcmp(name, "sync.p") == 0)) {
         drop(s, start, mark);
+        hazard_back();
         msg_error("Instruction is not allowed in a delay slot");
         return;
     }
@@ -1401,6 +1408,10 @@ static void encode(const struct opcode *op, struct item *it)
         case TOK_LABEL:
             expr_count_tokens(INSN_BRANCH_TOKENS);
             fix = &x->v, rtype = R_MIPS_PC16;
+            /* The nops for it are made there too, before the branch is
+               refused. */
+            if (hazard_in_slot(w) && st.nomacro)
+                made_in_nomacro = 1;
             break;
         default:
             break;
@@ -1412,10 +1423,10 @@ static void encode(const struct opcode *op, struct item *it)
         hazard_by_number();
     if ((op->flags & OPF_COP0) && op->noperands && op->operands[op->noperands - 1] != TOK_RD)
         hazard_no_load();
-    if (fix)
-        emit_word_fixup(w, rtype, fix);
-    else
+    if (!fix)
         emit_word(w);
+    else if (!emit_word_fixup(w, rtype, fix))
+        return;
     emit_delay_slot(op->flags);
 }
 
@@ -1991,20 +2002,21 @@ static void select_row(const char *name, const struct opcode *op, int count, str
     insn_flush_at_warnings();
     if (!fallback && miss == MISS_KIND)
         check_trap_code(name, it, used);
-    shaped = !fallback && (st.noat || st.nomacro) && !code_missed &&
+    shaped = !fallback && (st.noat || st.nomacro || in_slot) && !code_missed &&
              (macro_shape(op, count, it, used) || shift32_shape(name, it, used));
     if (fallback) {
         assemble_row(name, fallback, it, in_slot, 1);
-    } else if (shaped && st.noat && macro_loads_at(name) && !(st.nomacro && name[1] == 's')) {
+    } else if (shaped && st.noat && macro_loads_at(name) && !((st.nomacro || in_slot) && name[1] == 's')) {
         /* $at is asked for before the number to load in it is looked
-           at; by a shift ("dsll") after .set nomacro refused it. */
+           at; by a shift ("dsll") after .set nomacro or a delay slot
+           refused it. */
         msg_error("Assembler does not have AT register available");
-    } else if (shaped && st.nomacro) {
-        /* Under .set nomacro a macro instruction whose operands are of
-           its kinds is refused before their values are looked at, but
-           after a trap code that is no constant or out of range
-           ("tge $2,x,x", "teq $3,x,1024"). */
-        msg_error("Macro expansion is disabled");
+    } else if (shaped && (st.nomacro || in_slot)) {
+        /* Under .set nomacro or in a delay slot a macro instruction
+           whose operands are of its kinds is refused before their
+           values are looked at, but after a trap code that is no
+           constant or out of range ("tge $2,x,x", "teq $3,x,1024"). */
+        msg_error("%s", no_macro(in_slot));
     } else if (miss == MISS_CONST)
         msg_error("%s", const_message);
     else if (miss == MISS_OPERAND)
@@ -2144,8 +2156,8 @@ void insn_assemble(const char *mnemonic, size_t len, const char *args)
         msg_error("Assembler does not have AT register available");
         return;
     }
-    if (macro_refused_early(name) && st.nomacro) {
-        msg_error("Macro expansion is disabled");
+    if (macro_refused_early(name) && (st.nomacro || in_slot)) {
+        msg_error("%s", no_macro(in_slot));
         return;
     }
     if (st.noat && strcmp(name, "ush") == 0) {

@@ -43,8 +43,8 @@ abs $2,$3,$4
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 b 1f;abs $2,$3;1:
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 .set reorder;lw $3,0($4);abs $2,$3
   exit 0
   object 716

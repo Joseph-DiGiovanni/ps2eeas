@@ -53,7 +53,8 @@ static unsigned field(uint32_t w, int lo, int bits)
     return (w >> lo) & ((1u << bits) - 1);
 }
 
-int hazard_has_delay_slot(uint32_t w)
+/* Is W a branch or jump, with a delay slot? */
+static int has_delay_slot(uint32_t w)
 {
     unsigned op = field(w, 26, 6), rt = field(w, 16, 5);
     if ((op >= 4 && op <= 7) || (op >= 0x14 && op <= 0x17))
@@ -146,6 +147,12 @@ static void nop(struct section *s)
     sect_emit(s, b, 4);
 }
 
+int hazard_in_slot(uint32_t w)
+{
+    return now.in_delay_slot && now.ctc1_age < 2 &&
+           field(w, 26, 6) == 0x11 && field(w, 21, 5) == 8;
+}
+
 int hazard_before(struct section *s, uint32_t w)
 {
     unsigned op = field(w, 26, 6), fmt = field(w, 21, 5);
@@ -178,7 +185,7 @@ int hazard_before(struct section *s, uint32_t w)
     now.ctc1_age = op == 0x11 && fmt == 6 && field(w, 11, 5) == 31 && st.isa != 4
                    ? 0 : now.ctc1_age + 1;
     now.load_reg = st.noreorder ? 0 : (int)loads_gpr(w);
-    now.in_delay_slot = !now.in_delay_slot && hazard_has_delay_slot(w);
+    now.in_delay_slot = !now.in_delay_slot && has_delay_slot(w);
     by_number = no_load = 0;
     return after_move ? made : 0;
 }

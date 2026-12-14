@@ -11,7 +11,7 @@
   msg p.s(4) : Error : Unrecognised opcode
   exit 3
 .set noreorder;b 1f;addu $2,x y;div.s $f0,$f1,$f2
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set noreorder;b 1f;div.s x;b 1f
   msg p.s(4) : Error : Illegal addressing mode
@@ -19,6 +19,7 @@
   exit 3
 .set noreorder;b 1f;div.s x;li $2,0x12345678
   msg p.s(4) : Error : Illegal addressing mode
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set noreorder;b 1f;div.x $f1,$f2;div.s $f0,$f1,$f2
   msg p.s(4) : Error : Illegal format specified
@@ -36,7 +37,7 @@
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 .set noreorder;b 1f;li $2,0x12345678;div.s $f1,$f2,$f3
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set noreorder;b 1f;eret;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
@@ -150,7 +151,7 @@ j -1e30
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;b 1f;li $2,0x12345678
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 nop;nop;nop;sync.p;div.s $f1,$f2,$f3
   exit 0
@@ -642,6 +643,7 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   exit 3
 .set noreorder;b x;1:b 1b;li $2,0x12345678;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set noreorder;nop;1:b 1b;div.s $f1,$f2,$f3
   exit 0
@@ -681,7 +683,7 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 .set noreorder;b x;1:bgt $2,$3,1b;div.s $f1,$f2,$f3
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set noreorder;b x;1:bgtz $2,1b;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
@@ -721,6 +723,7 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 .set noreorder;b x;li $2,0x12345678;vdiv
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 .set noreorder;b x;eret;vdiv

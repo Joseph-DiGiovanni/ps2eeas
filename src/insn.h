@@ -69,8 +69,9 @@ struct item {
    current section; FLAGS (OPF_*) of a jump or branch give it a delay
    slot, which outside .set noreorder gets a nop. */
 void emit_word(uint32_t word);
-/* A word whose field of relocation type RTYPE takes the value V. */
-void emit_word_fixup(uint32_t word, int rtype, const struct value *v);
+/* A word whose field of relocation type RTYPE takes the value V.
+   Returns 0 after an error, which leaves it out. */
+int emit_word_fixup(uint32_t word, int rtype, const struct value *v);
 void emit_delay_slot(uint32_t flags);
 /* Is the statement, a padded one so far, refused under .set nomacro? */
 int insn_padding_refused(void);
@@ -91,11 +92,15 @@ void insn_nomacro_on(void);
    note_third_operand). */
 int insn_third_register(void);
 
-/* Expand the macro row OP with the operands IT (macro.c).  Returns 1 if it
-   ended in an error after its first instruction. */
-int macro_expand(const char *name, const struct opcode *op, struct item *it, int n);
-/* Is NAME one of the macro instructions that .set nomacro refuses
-   before their operands are read (macro.c)? */
+/* The error of a macro instruction where there may be none: under .set
+   nomacro, else IN_SLOT. */
+const char *no_macro(int in_slot);
+/* Expand the macro row OP with the operands IT (macro.c), IN_SLOT if in a
+   delay slot.  Returns 1 if it ended in an error after its first
+   instruction. */
+int macro_expand(const char *name, const struct opcode *op, struct item *it, int n, int in_slot);
+/* Is NAME one of the macro instructions that .set nomacro and a delay
+   slot refuse before their operands are read (macro.c)? */
 int macro_refused_early(const char *name);
 /* Does the macro instruction NAME load a number in $at whatever it is? */
 int macro_loads_at(const char *name);

@@ -1,15 +1,15 @@
 b 1f;la $2,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;la $2,4;1:nop
-  exit 0
-  object 712
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;la $2,0x12345;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;dla $2,x;1:nop
-  exit 0
-  object 932
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;li $2,4;1:nop
   exit 0
   object 712
@@ -20,21 +20,19 @@ b 1f;li $2,0x10000;1:nop
   exit 0
   object 712
 b 1f;li $2,0x12345;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;li $2,-1;1:nop
   exit 0
   object 712
 b 1f;li $2,-32769;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;li $2,u;1:nop
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;li $2,x;1:nop
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dli $2,4;1:nop
   exit 0
@@ -46,11 +44,11 @@ b 1f;dli $2,-1;1:nop
   exit 0
   object 712
 b 1f;li.s $f0,1.5;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;li.d $f0,1.5;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;li.s $f0,0;1:nop
   exit 0
   object 712
@@ -64,23 +62,23 @@ b 1f;li.d $2,1.5;1:nop
   exit 0
   object 716
 b 1f;addiu $2,$3,u;1:nop
-  exit 0
-  object 820
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;addiu $2,$3,4;1:nop
   exit 0
   object 712
 b 1f;addiu $2,$3,0x12345;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;addu $2,$3,4;1:nop
   exit 0
   object 712
 b 1f;addu $2,$3,0x12345;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;addu $2,$3,x;1:nop
-  exit 0
-  object 820
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;add $2,$3,4;1:nop
   exit 0
   object 712
@@ -94,20 +92,20 @@ b 1f;and $2,$3,4;1:nop
   exit 0
   object 712
 b 1f;and $2,$3,0x12345;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;or $2,$3,0xffff;1:nop
   exit 0
   object 712
 b 1f;or $2,$3,0x10000;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;xor $2,$3,4;1:nop
   exit 0
   object 712
 b 1f;nor $2,$3,4;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;slt $2,$3,4;1:nop
   exit 0
   object 712
@@ -115,23 +113,23 @@ b 1f;sltu $2,$3,4;1:nop
   exit 0
   object 712
 b 1f;slti $2,$3,x;1:nop
-  exit 0
-  object 820
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;sltiu $2,$3,%lo(x);1:nop
   exit 0
   object 804
 b 1f;lw $2,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;lw $2,4($3);1:nop
   exit 0
   object 712
 b 1f;lw $2,0x12345($3);1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;lw $2,x($3);1:nop
-  exit 0
-  object 820
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;lw $2,%lo(x)($3);1:nop
   exit 0
   object 804
@@ -142,50 +140,50 @@ b 1f;addiu $2,$2,%lo(x);1:nop
   exit 0
   object 804
 b 1f;sw $2,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;sw $2,4($3);1:nop
   exit 0
   object 712
 b 1f;ld $2,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;lq $2,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;lwc1 $f0,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;l.s $f0,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;l.d $f0,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;s.s $f0,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;lwc1 $f0,4($3);1:nop
   exit 0
   object 712
 b 1f;ulw $2,4($3);1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;usw $2,4($3);1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;lqc2 $vf1,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;sqc2 $vf1,4($3);1:nop
   exit 0
   object 712
 b 1f;mul $2,$3,$4;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;mul $2,$3,4;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;mult $2,$3;1:nop
   exit 0
   object 712
@@ -193,29 +191,29 @@ b 1f;mult $2,$3,$4;1:nop
   exit 0
   object 712
 b 1f;div $2,$3;1:nop
-  exit 0
-  object 744
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;div $2,$3,$4;1:nop
-  exit 0
-  object 748
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;divu $2,$3,$4;1:nop
-  exit 0
-  object 724
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;rem $2,$3,$4;1:nop
-  exit 0
-  object 748
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;div $0,$3,$4;1:nop
   exit 0
   object 712
 b 1f;rol $2,$3,4;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;ror $2,$3,4;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;rol $2,$3,$4;1:nop
-  exit 0
-  object 724
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;neg $2,$3;1:nop
   exit 0
   object 712
@@ -226,14 +224,14 @@ b 1f;move $2,$3;1:nop
   exit 0
   object 712
 b 1f;abs $2,$3;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;seq $2,$3,$4;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;sne $2,$3,4;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;sge $2,$3,$4;1:nop
   exit 0
   object 716
@@ -259,17 +257,17 @@ b 1f;beq $2,$x;1:nop
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 b 1f;beq $2,4,1f;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;bge $2,$3,1f;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;blt $2,4,1f;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;bgt $2,4,1f;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;mfc0 $2,$12;1:nop
   exit 0
   object 712
@@ -337,8 +335,8 @@ b 1f;mtsah $2,x;1:nop
   msg p.s(3) : Error : Operand must be a constant
   exit 3
 b 1f;lwl $2,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;pref 1,x;1:nop
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -355,35 +353,35 @@ b 1f;addu $2,$3,$4;1:nop
   exit 0
   object 712
 b 1f;sltiu $2,$3,-1;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;andi $2,$3,-1;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;ori $2,$3,-1;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;andi $2,$3,0x10000;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;addi $2,$3,0x8000;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;addiu $2,$3,-32769;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;daddu $2,$3,4;1:nop
   exit 0
   object 712
 b 1f;daddiu $2,$3,0x12345;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;dsub $2,$3,4;1:nop
   exit 0
   object 712
 b 1f;dsubu $2,$3,0x12345;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 b 1f;dmul $2,$3,$4;1:nop
   msg p.s(3) : Error : Opcode not available for this processor
   exit 3
@@ -406,17 +404,17 @@ b 1f;pmfhl.lw $2;1:nop
   exit 0
   object 712
 jr $31;la $2,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;la $2,4;1:nop
-  exit 0
-  object 712
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;la $2,0x12345;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;dla $2,x;1:nop
-  exit 0
-  object 932
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;li $2,4;1:nop
   exit 0
   object 712
@@ -427,21 +425,19 @@ jr $31;li $2,0x10000;1:nop
   exit 0
   object 712
 jr $31;li $2,0x12345;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;li $2,-1;1:nop
   exit 0
   object 712
 jr $31;li $2,-32769;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;li $2,u;1:nop
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 jr $31;li $2,x;1:nop
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 jr $31;dli $2,4;1:nop
   exit 0
@@ -453,11 +449,11 @@ jr $31;dli $2,-1;1:nop
   exit 0
   object 712
 jr $31;li.s $f0,1.5;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;li.d $f0,1.5;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;li.s $f0,0;1:nop
   exit 0
   object 712
@@ -471,23 +467,23 @@ jr $31;li.d $2,1.5;1:nop
   exit 0
   object 716
 jr $31;addiu $2,$3,u;1:nop
-  exit 0
-  object 820
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;addiu $2,$3,4;1:nop
   exit 0
   object 712
 jr $31;addiu $2,$3,0x12345;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;addu $2,$3,4;1:nop
   exit 0
   object 712
 jr $31;addu $2,$3,0x12345;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;addu $2,$3,x;1:nop
-  exit 0
-  object 820
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;add $2,$3,4;1:nop
   exit 0
   object 712
@@ -501,20 +497,20 @@ jr $31;and $2,$3,4;1:nop
   exit 0
   object 712
 jr $31;and $2,$3,0x12345;1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;or $2,$3,0xffff;1:nop
   exit 0
   object 712
 jr $31;or $2,$3,0x10000;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;xor $2,$3,4;1:nop
   exit 0
   object 712
 jr $31;nor $2,$3,4;1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;slt $2,$3,4;1:nop
   exit 0
   object 712
@@ -522,23 +518,23 @@ jr $31;sltu $2,$3,4;1:nop
   exit 0
   object 712
 jr $31;slti $2,$3,x;1:nop
-  exit 0
-  object 820
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;sltiu $2,$3,%lo(x);1:nop
   exit 0
   object 804
 jr $31;lw $2,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;lw $2,4($3);1:nop
   exit 0
   object 712
 jr $31;lw $2,0x12345($3);1:nop
-  exit 0
-  object 720
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;lw $2,x($3);1:nop
-  exit 0
-  object 820
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;lw $2,%lo(x)($3);1:nop
   exit 0
   object 804
@@ -549,41 +545,41 @@ jr $31;addiu $2,$2,%lo(x);1:nop
   exit 0
   object 804
 jr $31;sw $2,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;sw $2,4($3);1:nop
   exit 0
   object 712
 jr $31;ld $2,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;lq $2,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;lwc1 $f0,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;l.s $f0,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;l.d $f0,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;s.s $f0,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;lwc1 $f0,4($3);1:nop
   exit 0
   object 712
 jr $31;ulw $2,4($3);1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;usw $2,4($3);1:nop
-  exit 0
-  object 716
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;lqc2 $vf1,x;1:nop
-  exit 0
-  object 816
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
+  exit 3
 jr $31;sqc2 $vf1,4($3);1:nop
   exit 0
   object 712

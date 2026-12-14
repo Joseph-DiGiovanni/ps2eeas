@@ -64,7 +64,6 @@ enum {
 };
 
 static const char no_at[] = "Assembler does not have AT register available";
-static const char no_macro[] = "Macro expansion is disabled";
 static const char out_of_range[] = "Value out of range";
 
 /* An error ended the expansion; it had made something (LATE). */
@@ -76,6 +75,8 @@ static uint32_t macro_start;
 /* Under .set nomacro, an expansion of one instruction is allowed, and
    one of a shifted -1. */
 static int single_ok, shifted_ones;
+/* The expansion is in a delay slot. */
+static int in_delay_slot;
 
 static void fail(const char *text)
 {
@@ -95,11 +96,18 @@ static int at(void)
     return AT;
 }
 
-/* An expansion of several instructions, which .set nomacro forbids. */
+const char *no_macro(int in_slot)
+{
+    return st.nomacro || !in_slot ? "Macro expansion is disabled"
+                                  : "Macro expansion not allowed in a delay slot";
+}
+
+/* An expansion of several instructions, which .set nomacro and a delay
+   slot forbid. */
 static int expanding(void)
 {
-    if (st.nomacro)
-        fail(no_macro);
+    if (st.nomacro || in_delay_slot)
+        fail(no_macro(in_delay_slot));
     return !failed;
 }
 
@@ -266,10 +274,8 @@ static void load_const(int reg, i128 k, int li32)
     } else if (s >= 0 && s <= 0xffff) {
         i_insn(OP_ORI, reg, 0, (uint32_t)s);
     } else if (s >= INT32_MIN && s <= INT32_MAX) {
-        if (u & 0xffff && single_ok && st.nomacro) {
-            fail(no_macro);
+        if (u & 0xffff && single_ok && !expanding())
             return;
-        }
         i_insn(OP_LUI, reg, 0, (uint32_t)(u >> 16));
         if (u & 0xffff)
             i_insn(OP_ORI, reg, reg, (uint32_t)u);
@@ -459,7 +465,7 @@ static void load_literal(int rd, const struct value *v)
     sect_emit(sect_lit8, zero, 8);
     if (literal_small()) {
         fixup_insn(OP_LD | rs_(GP) | rt_(rd), R_MIPS_GPREL16, &w);
-    } else {
+    } else if (expanding()) {
         address_hi(rd, &w);
         address_lo(OP_LD, rd, rd, &w);
     }
@@ -513,7 +519,7 @@ static void loader(const char *name, struct item *it)
                 sect_emit(sect_lit4, bytes, 4);
                 if (literal_small()) {
                     fixup_insn(OP_LWC1 | rs_(GP) | rt_(rd), R_MIPS_GPREL16, &v);
-                } else {
+                } else if (expanding()) {
                     int t = at();
                     address_hi(t, &v);
                     address_lo(OP_LWC1, rd, t, &v);
@@ -549,7 +555,7 @@ static void loader(const char *name, struct item *it)
                 sect_emit(sect_lit8, bytes, 8);
                 if (literal_small()) {
                     fixup_insn(OP_LDC1 | rs_(GP) | rt_(rd), R_MIPS_GPREL16, &v);
-                } else {
+                } else if (expanding()) {
                     int t = at();
                     address_hi(t, &v);
                     address_lo(OP_LDC1, rd, t, &v);
@@ -645,6 +651,8 @@ static void alu(const struct alu *op, int rd, int rs, const struct value *v, int
             fail(out_of_range);
             return;
         }
+        if (!expanding())
+            return;
         t = two || rd == rs || op->kind == NOR ? at() : rd;
         load_const(t, k, 1);
     } else {
@@ -657,13 +665,16 @@ static void alu(const struct alu *op, int rd, int rs, const struct value *v, int
                 fixup_insn(op->iop | rs_(rs) | rt_(rd), R_MIPS_16, v);
             return;
         }
+        if (!expanding())
+            return;
         t = two || rd == rs || op->kind == NOR ? at() : rd;
         load_address(t, v);
     }
     r_insn(op->funct, rd, rs, t);
 }
 
-/* seq, sne, sge, sgeu, sgt, sgtu, sle, sleu and their i forms. */
+/* seq, sne, sge, sgeu, sgt, sgtu, sle, sleu and their i forms.  A delay
+   slot takes the slt and xori that sge is made of. */
 static void set_op(const char *name, struct item *it, int n)
 {
     int rd = it[0].reg, rs = it[1].reg, t;
@@ -681,7 +692,7 @@ static void set_op(const char *name, struct item *it, int n)
         int rt = it[2].reg;
         if (kind == 'g')
             r_insn(slt, rd, rs, rt);
-        if (!expanding())
+        if (!(kind == 'g' && in_delay_slot && !st.nomacro) && !expanding())
             return;
         switch (kind) {
         case 'q':
@@ -710,6 +721,8 @@ static void set_op(const char *name, struct item *it, int n)
                 fail(out_of_range);
                 return;
             }
+            if (!expanding())
+                return;
             t = rd == rs ? at() : rd;
             load_const(t, k1, 1);
         } else {
@@ -717,6 +730,8 @@ static void set_op(const char *name, struct item *it, int n)
                 fixup_insn(slti | rs_(rs) | rt_(rd), R_MIPS_16, &v1);
                 return;
             }
+            if (!expanding())
+                return;
             t = rd == rs ? at() : rd;
             load_address(t, &v1);
         }
@@ -726,12 +741,14 @@ static void set_op(const char *name, struct item *it, int n)
     if (kind == 'g' && st.nomacro) {
         i_insn(slti, rd, rs, 0);
         fail(v->kind == V_CONST && !imm_fits(v, value_int(v), is_unsigned, 0) ? out_of_range
-                                                                             : no_macro);
+                                                                             : no_macro(0));
         return;
     }
     if (kind == 't')
         at();
-    if (!expanding())
+    if (!(kind == 'g' && (v->reloc || (v->kind == V_CONST &&
+                                       imm_fits(v, value_int(v), is_unsigned, 0)))) &&
+        !expanding())
         return;
     if (kind == 't') {
         t = AT;
@@ -936,8 +953,8 @@ static void branch_to(uint32_t op, int rs, int rt, const struct value *target)
     if (failed)
         return;
     expr_count_tokens(INSN_BRANCH_TOKENS);
-    emit_word_fixup(op | rs_(rs) | rt_(rt), R_MIPS_PC16, target);
-    emit_delay_slot(OPF_DELAY);
+    if (emit_word_fixup(op | rs_(rs) | rt_(rt), R_MIPS_PC16, target))
+        emit_delay_slot(OPF_DELAY);
 }
 
 /* The comparison branches: slt or sltu (or the immediate forms) into
@@ -1091,9 +1108,11 @@ static void memory(uint32_t op, int gpr_load, struct item *it)
         uint32_t hi, lo;
         if (st.nomacro) {
             i_insn(op, rt, a.base >= 0 ? a.base : 0, (uint32_t)k.lo);
-            fail(insn_padding_refused() ? no_macro : out_of_range);
+            fail(insn_padding_refused() ? no_macro(0) : out_of_range);
             return;
         }
+        if (!expanding())
+            return;
         t = gpr_load ? rt : at();
         if (a.base >= 0) {
             if (!asm_fits(wide_operand, k, 32, 0) && !asm_fits(wide_operand, k, 32, 1))
@@ -1137,6 +1156,8 @@ static void memory(uint32_t op, int gpr_load, struct item *it)
         fixup_insn(op | rs_(GP) | rt_(rt), R_MIPS_GPREL16, &a.v);
         return;
     }
+    if (!expanding())
+        return;
     t = gpr_load ? rt : at();
     address_hi(t, &a.v);
     if (a.base >= 0)
@@ -1411,6 +1432,13 @@ static void expand(const char *name, struct item *it, int n)
                        it[1].v.reloc == RELOC_HI ? R_MIPS_HI16 : R_MIPS_LO16, &it[1].v);
             return;
         }
+        /* In a delay slot the expansion is refused first, but for those
+           that go there or want $at before. */
+        if (in_delay_slot && !st.nomacro && name[0] != 't' && !is_one_of(name, sets) &&
+            !is_one_of(name, muldivs) && !is_one_of(name, branches)) {
+            expanding();
+            return;
+        }
         /* Any other %hi or %lo is a number known at the end (the set
            macros and the branches decide for themselves). */
         if (!is_one_of(name, sets) && !is_one_of(name, branches) &&
@@ -1500,7 +1528,7 @@ int macro_refused_early(const char *name)
 /* What an expansion that ends in an error made before it stays.  Under
    .set nomacro, one that is allowed as a single instruction but took
    more is an error. */
-int macro_expand(const char *name, const struct opcode *op, struct item *it, int n)
+int macro_expand(const char *name, const struct opcode *op, struct item *it, int n, int in_slot)
 {
     struct section *s = sect_cur();
     int i;
@@ -1509,6 +1537,7 @@ int macro_expand(const char *name, const struct opcode *op, struct item *it, int
     errors_before = msg_errors();
     single_ok = 0;
     shifted_ones = 0;
+    in_delay_slot = in_slot;
     asm_align(s, 2, 0);
     macro_start = sect_offset(s);
     wide_operand = 0;
@@ -1518,7 +1547,7 @@ int macro_expand(const char *name, const struct opcode *op, struct item *it, int
     expand(name, it, n);
     if (!failed && single_ok && st.nomacro && !shifted_ones && sect_offset(s) - macro_start > 4) {
         sect_truncate(s, macro_start + 4);
-        fail(no_macro);
+        fail(no_macro(0));
     }
     return failed_late;
 }
