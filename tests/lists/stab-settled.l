@@ -504,6 +504,7 @@ a=1.5;.stabn 192,0,0,a
   msg p.s(2) : Error : Could not calculate value for stabn record
   msg p.s(2) : Error : Initialised data in bss section
   exit 3
+  object 0
 .stabn 192,0,0,eq2;.half z;z=0x12345;eq5=w1
   msg p.s(3) : Error : Value out of range
   exit 3

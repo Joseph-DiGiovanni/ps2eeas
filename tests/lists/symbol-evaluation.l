@@ -327,6 +327,7 @@ w=v+1;.float u
 .bss;.word 1;.text;x=x
   msg p.s(6) : Error : Initialised data in bss section
   exit 3
+  object 123
 .word 1;w=v+1;.bss;.word 1
   msg p.s(3) : Error : Value could not be calculated
   exit 3

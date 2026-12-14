@@ -128,10 +128,26 @@ void asm_fixup_release(int mark);
 /* The second pass.  First the values of the fields and the late stabs:
    returns 0 after an error, but those of the stabs only count later. */
 int asm_settle(void);
-/* Then the relocations and the contents section by section, up to a
-   NOBITS section that held data.  Returns 0 if no object is to be
+/* Then the relocations and the contents section by section; the object
+   keeps what was written before the first error, and stops at a NOBITS
+   section that held data or an error after a full block.  Returns 0 if no object is to be
    written. */
 int asm_relocate(void);
+/* How an object comes out after the second pass: the number of
+   sections (in the usual order) finished before the first error, and
+   if the object is only a part, the number of those it got to. */
+extern int asm_written;
+/* How much of the section after those was written: up to the last full
+   block, fill or reserved area before the error, or to the start of one
+   in error. */
+extern uint32_t asm_cut;
+/* Nothing is written when there were errors before the sections. */
+extern int asm_empty;
+/* The last section of those, of which the relocations are left out as
+   they could not be paired, or NULL. */
+extern struct section *asm_unpaired;
+extern int asm_partial;
+extern int asm_stop;
 
 /* The source position of the current statement. */
 struct srcpos asm_pos(void);

@@ -63,6 +63,18 @@ struct hole {
     struct srcpos pos;      /* the statement that made it */
 };
 
+/* The contents are written a block at a time, holes between their parts.
+   A block holds this many of the bytes kept, or fewer where what comes
+   next does not fit: a number is not split, and a branch keeps room
+   before it (sect_room). */
+#define SECT_BLOCK 4096
+
+/* The end of a full block, where more came after it. */
+struct block_end {
+    uint32_t before;        /* bytes of the contents kept before it */
+    uint32_t off;           /* its place in the section */
+};
+
 struct section {
     char *name;
     int type;               /* SHT_PROGBITS or SHT_NOBITS */
@@ -75,6 +87,9 @@ struct section {
     uint32_t size;          /* size, holes included */
     struct hole *holes;
     int nholes, capholes;
+    uint32_t block;         /* bytes of the contents before the last block */
+    struct block_end *ends;
+    int nends, capends;
     struct reloc *relocs;
     int nrelocs, caprelocs;
     int index;              /* ELF section index, 0 if not written */
@@ -110,9 +125,13 @@ void sect_previous(void);
 struct section *sect_cur(void);
 
 uint32_t sect_offset(struct section *s);
-/* Append bytes.  The bytes of a NOBITS section are kept too, so that
-   initialised data there can be found. */
+/* Append a number or an instruction of N bytes.  The bytes of a NOBITS
+   section are kept too, so that initialised data there can be found. */
 void sect_emit(struct section *s, const void *data, uint32_t n);
+/* Append N bytes, which blocks may split. */
+void sect_emit_bytes(struct section *s, const void *data, uint32_t n);
+/* What comes next is N bytes that are to be in one block. */
+void sect_room(struct section *s, uint32_t n);
 /* Append a hole of N bytes; its index. */
 int sect_add_hole(struct section *s, uint32_t n);
 /* Is any byte of the kept contents from FROM up to TO not zero? */
@@ -126,9 +145,11 @@ void sect_add_reloc(struct section *s, uint32_t offset, int type,
    pairs with, in time linear in their number.  Returns 0 if one has no
    LO16 to pair with. */
 int sect_pair_hi_lo(struct section *s);
-/* Append the contents of S to OUT, holes filled, calling DRAIN after each
-   piece so that OUT can be emptied as it grows. */
-void sect_contents(struct section *s, struct buf *out, void (*drain)(struct buf *));
+/* Append the first SIZE bytes of the contents of S to OUT, holes filled,
+   calling DRAIN after each piece so that OUT can be emptied as it grows.
+   A SIZE short of the section's is where a hole or a block ends. */
+void sect_contents(struct section *s, uint32_t size, struct buf *out,
+                   void (*drain)(struct buf *));
 /* Whether the contents of S, put at START in a file, end within LIMIT
    bytes.  They are its size unless that went past 4 GB and wrapped.  If
    not, *AT is the statement of the reserved area that takes them past

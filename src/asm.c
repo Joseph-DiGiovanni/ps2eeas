@@ -262,14 +262,20 @@ void asm_fill(struct section *s, uint32_t count, int size, const struct value *v
 
 uint32_t asm_reserve(struct section *s, unsigned power, uint32_t size)
 {
-    struct fixup *f = new_record(FIX_SPACE, s, sect_offset(s));
+    struct fixup *f;
     uint32_t a = (uint32_t)1 << power, pad = (0 - sect_offset(s)) & (a - 1);
     /* Reserved space names its section even if it is 0 bytes. */
     s->keep_empty = 1;
-    f->hole = sect_add_hole(s, pad + size);
+    /* What aligns it is an area of its own. */
+    if (pad) {
+        f = new_record(FIX_SPACE, s, sect_offset(s));
+        f->hole = sect_add_hole(s, pad);
+    }
+    f = new_record(FIX_SPACE, s, sect_offset(s));
+    f->hole = sect_add_hole(s, size);
     if (s->align < a)
         s->align = a;
-    return f->offset + pad;
+    return f->offset;
 }
 
 static uint64_t get_bytes(const unsigned char *p, int size)
@@ -787,25 +793,59 @@ static void fill(struct fixup *f)
     fill_pattern(h, f->size, v);
 }
 
+int asm_written;
+uint32_t asm_cut;
+int asm_empty;
+struct section *asm_unpaired;
+int asm_partial;
+int asm_stop;
+
 static void set_line(const struct fixup *f)
 {
     msg_set_pos(f->pos.file, f->pos.line);
+}
+
+/* Go on to the block of S that holds the place AT, *DONE counting the
+   blocks written.  A NOBITS section's hold
+   nothing but zeros from *KEPT, which is *FROM in the section, on.
+   Returns 0 if one held data. */
+static int write_blocks(struct section *s, int *done, uint32_t at, size_t *kept, uint32_t *from)
+{
+    for (; *done < s->nends && s->ends[*done].off <= at; ++*done) {
+        const struct block_end *b = &s->ends[*done];
+        if (s->type == SHT_NOBITS && sect_nonzero(s, *kept, b->before)) {
+            msg_error_alone("Initialised data in bss section");
+            return 0;
+        }
+        *kept = b->before;
+        *from = b->off;
+        if (msg_errors() == 0)
+            asm_cut = b->off;
+    }
+    return 1;
 }
 
 /* The second step for a section: relocations, fills, and the contents
    of a NOBITS section, which must hold nothing but zeros.  Its contents
    are checked a part at a time: each fill or reserved area takes the
    part before it, and the rest goes last; once a part held data, every
-   part after it is in error too, and the fills are left alone.  ITS
-   are the indices of its N records, in order.  Returns 0 if the
+   part after it, even an empty one, is in error too, and the fills are left alone.
+   Once a full block has been written the first error ends the second
+   pass, but for relocations that do not pair.  ITS are the indices of its
+   N records, in order.  Returns 0 if the second pass ends there or the
    section held data. */
 static int finish_section(struct section *s, const int *its, int n)
 {
-    int i, nobits = s->type == SHT_NOBITS, bad_data = 0;
+    int i, nobits = s->type == SHT_NOBITS, bad_data = 0, done = 0;
     uint32_t from = 0;
     size_t kept = 0;
+    if (msg_errors() == 0)
+        asm_cut = 0;
     for (i = 0; i < n && !stopped; i++) {
         struct fixup *f = &fixups[its[i]];
+        int errors = msg_errors();
+        if (!write_blocks(s, &done, f->offset, &kept, &from))
+            return 0;
         set_line(f);
         switch (f->kind) {
         case FIX_FIELD:
@@ -816,15 +856,19 @@ static int finish_section(struct section *s, const int *its, int n)
             break;
         case FIX_FILL:
         case FIX_SPACE:
-            if (nobits && f->offset > from &&
-                (bad_data || sect_nonzero(s, kept, f->at))) {
+            if (nobits &&
+                (bad_data || (f->offset > from && sect_nonzero(s, kept, f->at)))) {
                 msg_error_alone("Initialised data in bss section");
                 bad_data = 1;
             }
             from = f->offset;
             kept = f->at;
+            if (msg_errors() == 0)
+                asm_cut = f->offset;
             if (f->kind == FIX_FILL && !bad_data)
                 fill(f);
+            if (msg_errors() == 0)
+                asm_cut += s->holes[f->hole].size;
             /* An area of 2 GB or more cannot be written, which stops
                the second pass unless an error already has. */
             if (!nobits && s->holes[f->hole].size >= 0x80000000u && msg_errors() == 0) {
@@ -833,15 +877,23 @@ static int finish_section(struct section *s, const int *its, int n)
             }
             break;
         }
+        if (done && msg_errors() != errors && !stopped)
+            return 0;
     }
     if (stopped)
         return 1;
-    if (nobits && s->size > from && (bad_data || sect_nonzero(s, kept, s->data.len))) {
+    if (!write_blocks(s, &done, s->size, &kept, &from))
+        return 0;
+    if (nobits && (bad_data || (s->size > from && sect_nonzero(s, kept, s->data.len)))) {
         msg_error_alone("Initialised data in bss section");
         bad_data = 1;
     }
-    if (!sect_pair_hi_lo(s))
+    if (!bad_data && !sect_pair_hi_lo(s)) {
+        /* Its contents were finished before that. */
+        if (msg_errors() == 0)
+            asm_unpaired = s;
         msg_error_alone("Could not pair all HI relocs with LOs");
+    }
     return !bad_data;
 }
 
@@ -899,42 +951,22 @@ int asm_settle(void)
     return 1;
 }
 
-/* The object is written in blocks of this many bytes. */
-#define BLOCK 4096
-
-/* Does a full block of the NOBITS section S hold data before its first
-   area?  ITS are the indices of its N records. */
-static int full_block_bad(const struct section *s, const int *its, int n)
-{
-    size_t len = s->data.len;
-    int i;
-    if (s->type != SHT_NOBITS)
-        return 0;
-    for (i = 0; i < n; i++) {
-        const struct fixup *f = &fixups[its[i]];
-        if (f->kind == FIX_FILL || f->kind == FIX_SPACE) {
-            len = f->at;
-            break;
-        }
-    }
-    return len > BLOCK && sect_nonzero(s, 0, (len - 1) / BLOCK * BLOCK);
-}
-
 int asm_relocate(void)
 {
     int k;
+    asm_written = 0;
+    asm_partial = 0;
+    asm_empty = msg_errors() != 0;
     for (k = 0; k < nlist && !stopped; k++) {
-        if (full_block_bad(list[k], order + start[k], start[k + 1] - start[k])) {
-            /* The records left only move on the line this is reported at. */
-            if (start[k] < start[nlist])
-                set_line(&fixups[order[start[nlist] - 1]]);
-            msg_error_alone("Initialised data in bss section");
+        if (!finish_section(list[k], order + start[k], start[k + 1] - start[k])) {
+            asm_partial = 1;
+            asm_stop = k + 1;
             break;
         }
-        if (!finish_section(list[k], order + start[k], start[k + 1] - start[k]))
-            break;
+        if (msg_errors() == 0 || asm_unpaired == list[k])
+            asm_written = k + 1;
     }
-    return msg_errors() == 0;
+    return msg_errors() == 0 || asm_partial;
 }
 
 /* A copy of the definition SYM has now, which what refers to it from

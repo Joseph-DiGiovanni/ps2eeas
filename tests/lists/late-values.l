@@ -52,6 +52,7 @@
 .lcomm x,0x80000000;.sbss;.word 1
   msg p.s(2) : Error : Initialised data in bss section
   exit 3
+  object 123
 .lcomm x,0x80000000;.sbss;.space 4;.lcomm y,4
   exit 0
   object 800
@@ -286,6 +287,7 @@ a:;.word %hi(a-a)
 .bss;.octa x;x=1
   msg p.s(3) : Error : Initialised data in bss section
   exit 3
+  object 123
 .octa x-.;x=.+4
   exit 0
   object 768

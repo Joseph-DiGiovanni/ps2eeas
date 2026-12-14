@@ -4,6 +4,7 @@
 .bss; lui $4,%hi(5)
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
+  object 105
 lui $4,%hi(x)
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3

@@ -109,6 +109,7 @@
 .bss;.fill 2,4,3
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
+  object 105
 .bss;.fill 0x41,4,x;x=3
   msg p.s(3) : Error : Non zero data in bss section
   exit 3

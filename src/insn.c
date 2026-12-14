@@ -967,6 +967,9 @@ void emit_word_fixup(uint32_t word, int rtype, const struct value *v)
     if (hazard_before(s, word))
         padded = 1;
     made(word);
+    /* A branch is written with room for the nops of a short loop. */
+    if (rtype == R_MIPS_PC16)
+        sect_room(s, 20);
     /* A branch to a place already known keeps it, whatever becomes of
        the label. */
     if (rtype == R_MIPS_PC16 && known_place(v, s, &at)) {

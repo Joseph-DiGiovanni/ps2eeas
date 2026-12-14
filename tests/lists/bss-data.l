@@ -1,22 +1,28 @@
 .bss;.word 1
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
+  object 105
 .bss;.word 0;.word 1
   msg p.s(5) : Error : Initialised data in bss section
   exit 3
+  object 105
 .section .bss;.space 4;.word 1
   msg p.s(3) : Error : Initialised data in bss section
   exit 3
+  object 105
 .bss;.space 4;.word 1;.space 4
   msg p.s(5) : Error : Initialised data in bss section
   msg p.s(5) : Error : Initialised data in bss section
   exit 3
+  object 105
 .bss;.word 1;.lcomm x,4
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
+  object 139
 .lcomm x,4;.bss;.byte 1
   msg p.s(2) : Error : Initialised data in bss section
   exit 3
+  object 139
 .data;.space 0
   exit 0
   object 700
@@ -32,6 +38,7 @@
 .data;.word 1;.bss;.word 1;.sdata;.word 2
   msg p.s(8) : Error : Initialised data in bss section
   exit 3
+  object 148
 nop;.bss;.byte 1;.text;bogus
   msg p.s(6) : Error : Unrecognised opcode
   exit 3

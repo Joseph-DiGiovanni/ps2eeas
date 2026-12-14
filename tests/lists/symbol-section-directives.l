@@ -3876,6 +3876,7 @@ nop x;.abort;nop x
 .bss;.byte 1;.balignl 8,1
   msg p.s(5) : Error : Initialised data in bss section
   exit 3
+  object 105
 .data;.byte 1;.balign 8,7
   exit 0
   object 712
@@ -3957,6 +3958,7 @@ nop x;.abort;nop x
 .section .foo,"a",@nobits;.word 1
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
+  object 105
 .section .foo,"aw",@progbits;.word 1
   exit 0
   object 704
@@ -4014,9 +4016,11 @@ nop x;.abort;nop x
 .section .bss,"aw";.word 1
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
+  object 105
 .section .sbss;.word 1
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
+  object 105
 .section .rodata;.word 1
   exit 0
   object 704

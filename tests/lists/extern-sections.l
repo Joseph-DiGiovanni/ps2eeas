@@ -1044,6 +1044,7 @@ y:;.extern y,0
 .extern y,0;.sbss;y: .word 3
   msg p.s(5) : Error : Initialised data in bss section
   exit 3
+  object 123
 .extern y,0;.sbss;y:;.sdata;.extern z,0;z:
   msg p.s(7) : Warning : Symbol z previously assumed to be in section .sbss
   exit 0

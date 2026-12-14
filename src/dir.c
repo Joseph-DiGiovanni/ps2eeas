@@ -640,7 +640,7 @@ static void ascii(const char *p, int nul)
         }
         if (nul)
             buf_putc(&b, 0);
-        sect_emit(s, b.p, (uint32_t)b.len);
+        sect_emit_bytes(s, b.p, (uint32_t)b.len);
         if (!dir_read_comma(&p))
             break;
     }

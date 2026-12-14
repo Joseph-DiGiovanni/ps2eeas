@@ -10,6 +10,7 @@ lwc1 $f4,%lo(x)($5);.bss;a=w;.comm b,4;vcallms a*0xffff=0xffff
 .bss;vcallms 8
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
+  object 105
 vcallms a*0xffff=0xffff
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

@@ -506,9 +506,10 @@ int main(int argc, char **argv)
     if (!asm_relocate())
         msg_exit();
     sect_finish();
-    if (!elf_write(input_name())) {
+    /* Data in a NOBITS section stops the object where it was found. */
+    if (!elf_write(input_name(), asm_partial ? asm_written : -1, asm_partial ? asm_stop : -1)) {
         msg_error_alone("Error writing output file. Disk full?");
         msg_exit();
     }
-    return 0;
+    return asm_partial ? EXIT_ERROR : 0;
 }
