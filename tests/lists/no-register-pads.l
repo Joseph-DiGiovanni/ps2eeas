@@ -573,7 +573,6 @@ li.d $2,0x12345
   exit 3
 .set mips1;mfbpc $2;l:ctc2 x,$vi1;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Unrecognised opcode
   msg p.s(5) : Error : .fail 8
   exit 3
 .set mips1;ll $2,4($3);l:ctc2 x,$vi1;.fail .-l

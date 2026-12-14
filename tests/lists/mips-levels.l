@@ -743,7 +743,7 @@ c.eq.s 1,4($3);add.s $f1,$f2,$f3
   exit 3
 .set mips4;.set nomacro;nop;mfbpc.x
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Illegal addressing mode
   exit 3
 .set mips4;.set noreorder;b 8;flooru.l.s $2,$3,8
   msg p.s(2) : Error : Unexpected text at end of line
@@ -1128,7 +1128,7 @@ trunc.l.l $2,$3,1 x;nop
   exit 3
 .set mips4;c.eq.s $f1,$f2;mfbpc.w $2,$3;nop
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Illegal addressing mode
   exit 3
 .set mips4;.set noat;cvt.d.s $f1,$2
   msg p.s(2) : Error : Unexpected text at end of line

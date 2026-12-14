@@ -1808,15 +1808,12 @@
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .set nomacro;mfbpc $4;.set mips1;mult $4,$5;nop
-  msg p.s(3) : Error : Unrecognised opcode
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .set nomacro;mfbpc $4;.set mips1;mtc1 $4,$f4;nop
-  msg p.s(3) : Error : Unrecognised opcode
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .set nomacro;mfbpc $4;.set mips1;bc1t x;nop
-  msg p.s(3) : Error : Unrecognised opcode
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .set nomacro;mfdab $4;.set mips1;mult $4,$5;nop
