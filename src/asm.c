@@ -642,6 +642,18 @@ static int by_section(const struct symbol *sym)
     return sym->section || (sym->local_label && !opt.keep_locals);
 }
 
+/* Is the section S, which a relocation is against, in the object?  One
+   left out, being empty, has no symbol the relocation could name: the
+   second pass stops there. */
+static int reloc_section_ok(const struct section *s)
+{
+    if (sect_written(s))
+        return 1;
+    msg_error_alone("Relocation against the empty section %s", s->name);
+    stopped = 1;
+    return 0;
+}
+
 /* The second step for a field: the relocation for a symbol or a place.
    A local label becomes a relocation against its section with the
    label's offset added in place; anything else is relocated against
@@ -714,7 +726,10 @@ static void relocate_field(struct fixup *f)
     /* A doubleword holds the 32-bit addend sign-extended. */
     addend = (uint64_t)(int64_t)(int32_t)(uint32_t)whole.lo;
     if (v->kind == V_SECT) {
+        int errors = msg_errors();
         add_in_place(p, f->size, f->rtype, addend - (f->rtype == R_MIPS_GPREL16 ? 0x4000 : 0));
+        if (msg_errors() != errors || !reloc_section_ok(v->sect))
+            return;
         sect_add_reloc(f->sect, offset, f->rtype, NULL, v->sect, (uint32_t)addend);
         return;
     }
@@ -744,6 +759,8 @@ static void relocate_field(struct fixup *f)
            against itself with no offset from $gp (below). */
         if (sym->kind == SYM_LABEL &&
             (by_section(sym) || sym->global)) {
+            if (!reloc_section_ok(sym->sect))
+                return;
             add_in_place(p, f->size, f->rtype, (uint64_t)sym->value - 0x4000);
             sect_add_reloc(f->sect, offset, f->rtype, NULL, sym->sect, sym->value);
         } else {
@@ -753,6 +770,8 @@ static void relocate_field(struct fixup *f)
         }
         return;
     }
+    if (local && !reloc_section_ok(sym->sect))
+        return;
     add_in_place(p, f->size, f->rtype, addend);
     if (!local)
         sym->referenced = 1;
