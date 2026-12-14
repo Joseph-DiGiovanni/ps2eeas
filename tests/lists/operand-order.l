@@ -122,26 +122,28 @@ x=x;addu $2,x
   exit 0
   object 764
 .ent./*;;
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent. ;;
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent.
-  exit 0
-  object 736
+  msg p.s(3) : Error : Missing .end directive at end of file
+  exit 3
 .ent. x
   msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Missing .end directive at end of file
   exit 3
 .ent.x
-  exit 0
-  object 736
+  msg p.s(3) : Error : Missing .end directive at end of file
+  exit 3
 .ent.5 y
   msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Missing .end directive at end of file
   exit 3
 .ent.$
-  exit 0
-  object 736
+  msg p.s(3) : Error : Missing .end directive at end of file
+  exit 3
 usd ($1),$6
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Illegal addressing mode
@@ -167,6 +169,7 @@ blezl $1,fwd sgtiu $5,:,$7
   exit 3
 f:.ent f;f:s. $
   msg p.s(3) : Error : Label f multiply defined
+  msg p.s(4) : Error : Missing .end directive at end of file
   exit 3
 f:;f:s. $
   msg p.s(3) : Error : Label f multiply defined

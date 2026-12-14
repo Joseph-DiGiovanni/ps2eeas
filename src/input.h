@@ -36,6 +36,8 @@ const char *input_name(void);
 /* Look for included files in DIR too, after the current directory. */
 void input_add_dir(const char *dir);
 
+/* Did the input end inside a macro definition? */
+int input_macro_open(void);
 /* The next statement to assemble, or NULL at the end of the input.  The
    message position and quote are set for it. */
 char *input_next(void);

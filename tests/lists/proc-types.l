@@ -1,6 +1,6 @@
  .ent g1;g1:;.type g1,@object
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
  .ent g1;g1:;.type g1,@object;.end g1
   exit 0
   object 756
@@ -44,26 +44,26 @@
   exit 0
   object 1292
 nop;.type f2,@function;.size f2,12;.ent f2;f2:nop
-  exit 0
-  object 808
+  msg p.s(7) : Error : Missing .end directive at end of file
+  exit 3
 nop;.size f2,12;.ent f2;f2:nop
-  exit 0
-  object 808
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 nop;f2:;.size f2,0;.ent f2;nop
-  exit 0
-  object 808
+  msg p.s(7) : Error : Missing .end directive at end of file
+  exit 3
 f2:nop;.size f2,0;.ent f2;nop
-  exit 0
-  object 808
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 nop;.ent f2;.size f2,0;f2:nop
-  exit 0
-  object 808
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 nop;.ent f2;.size f2,0;.size f2,0;f2:nop;nop
-  exit 0
-  object 816
+  msg p.s(8) : Error : Missing .end directive at end of file
+  exit 3
 f2:nop;.size f2,8;.ent f2;nop
-  exit 0
-  object 808
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 f2:nop;.size f2,8;.ent f2;nop;.end f2
   exit 0
   object 832

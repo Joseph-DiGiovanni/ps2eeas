@@ -951,6 +951,13 @@ static void define_statement(void)
     }
 }
 
+static int macro_open;
+
+int input_macro_open(void)
+{
+    return macro_open;
+}
+
 char *input_next(void)
 {
     const char *raw;
@@ -963,6 +970,7 @@ char *input_next(void)
                 def_pos.file = msg_pos().file;
                 msg_error_at(def_pos, "Unexpected end of file search for end of macro definition");
                 defining = 0;
+                macro_open = 1;
             }
             /* So for a definition met while lines were skipped. */
             for (i = nblocks - 1; i >= 0; i--) {
@@ -971,6 +979,7 @@ char *input_next(void)
                     p.file = msg_pos().file;
                     p.line = blocks[i]->line;
                     msg_error_at(p, "Unexpected end of file search for end of macro definition");
+                    macro_open = 1;
                     break;
                 }
             }

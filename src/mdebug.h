@@ -48,7 +48,7 @@ void mdebug_statement(void);
    if it started there, starts after it. */
 void mdebug_align(uint32_t before, uint32_t after);
 
-/* At the end of the input (first pass): close the last file. */
+/* At the end of the input (first pass): report a procedure left open. */
 void mdebug_end_input(void);
 /* Second pass, once the symbols are settled and before the sections'
    relocations: the stabs whose values needed the whole input are gone

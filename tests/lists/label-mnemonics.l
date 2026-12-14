@@ -85,14 +85,14 @@ ctc2 $1: nop
   msg p.s(3) : Error : Unexpected end of file search for end of macro definition
   exit 3
 .ent f;.if 1
-  exit 0
-  object 736
+  msg p.s(4) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0
-  exit 0
-  object 736
+  msg p.s(4) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.rept 2
-  exit 0
-  object 736
+  msg p.s(4) : Error : Missing .end directive at end of file
+  exit 3
 x1=y+1;x2=x1+1;x3=x2*1;.word x1,,x2;bal -1
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated

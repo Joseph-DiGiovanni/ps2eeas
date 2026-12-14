@@ -9,8 +9,8 @@
   object 932
 .extern b,4;.ent a;.file 2 "b.c";.end a;.ent b;b: nop
   msg p.s(7) : Warning : Symbol b previously assumed to be in section .sbss
-  exit 0
-  object 980
+  msg p.s(8) : Error : Missing .end directive at end of file
+  exit 3
 .extern b,4;.file 2 "b.c";.ent b;b: nop;.end b
   msg p.s(5) : Warning : Symbol b previously assumed to be in section .sbss
   exit 0
@@ -30,23 +30,23 @@ a: nop;.ent a;a=5;.end a
   exit 0
   object 804
 a: nop;.ent a;a=5;nop
-  exit 0
-  object 788
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 .ent a;a=5;nop;.end a
   exit 0
   object 808
 .file 1 "a.c";b: nop;.file 1 "b.c";.ent b;.end b;.ent b;.globl b
-  exit 0
-  object 956
+  msg p.s(9) : Error : Missing .end directive at end of file
+  exit 3
 .file 1 "a.c";b: nop;.file 1 "b.c";.globl b;.ent b
-  exit 0
-  object 872
+  msg p.s(7) : Error : Missing .end directive at end of file
+  exit 3
 .file 1 "a.c";.globl b;b: nop;.file 1 "b.c";.ent b
-  exit 0
-  object 856
+  msg p.s(7) : Error : Missing .end directive at end of file
+  exit 3
 .file 1 "a.c";b: nop;.file 1 "b.c";.ent b;.globl b
-  exit 0
-  object 872
+  msg p.s(7) : Error : Missing .end directive at end of file
+  exit 3
 .file 1 "a.c";b: nop;.file 1 "b.c";.ent b;.end b
   exit 0
   object 892

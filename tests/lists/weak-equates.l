@@ -1,6 +1,6 @@
 .weakext eq1,v2;.ent g1;eq1=.
-  exit 0
-  object 816
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .weakext eq1,v2;eq1=.
   exit 0
   object 712
@@ -17,8 +17,8 @@
   exit 0
   object 676
 .ent eq1;.weakext eq1,v2;eq1=.
-  exit 0
-  object 780
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .weakext eq1,v2;.globl eq1;eq1=.
   exit 0
   object 712

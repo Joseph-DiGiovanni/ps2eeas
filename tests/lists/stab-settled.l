@@ -89,11 +89,11 @@ nop;a: nop;b:;.stabs "s",40,0,0,a+4;.stabs "s",40,0,0,a+0;.stabs "s",40,0,0,.;.s
   msg p.s(6) : Error : Could not calculate value for stab record
   exit 3
 .file 1 "a.c";a=1b;.file 1 "a.c";.ent a
-  exit 0
-  object 832
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 a=1b;.ent a
-  exit 0
-  object 780
+  msg p.s(4) : Error : Missing .end directive at end of file
+  exit 3
 a=b;.file 1 "a.c";.ent a;nop;.end a;a:
   exit 0
   object 808

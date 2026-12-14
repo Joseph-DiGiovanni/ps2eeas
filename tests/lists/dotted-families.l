@@ -290,220 +290,222 @@ a:;a: adda.s 5
   msg p.s(6) : Error : Unrecognised opcode
   exit 3
 .ent f;.if 0;rsqrt. $
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;rsqrt. $2
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;rsqrt $
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;nop. $
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;nop. 5
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;nop. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;nop.s $
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;.word $
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;.word 5
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;nop 5
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;add.s $f1,$f2
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;a. b
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;a: b
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;a: nop. c
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;a=5
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;a.b=5
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;.. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;a.. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;foo.  x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;foo. "x y"
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;foo.;nop
-  exit 0
-  object 736
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;foo. x;.word 5
-  exit 0
-  object 736
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;foo. x;.word. 5
-  exit 0
-  object 736
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;.word. 5
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;.word.x 5
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;.a.b.c 5
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;add. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;mul. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;cvt. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;cvt.s x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;cvt.s. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;cvt.s.w x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;cvt.s.x x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;c. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;c.eq x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;c.eq. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;c.eq.s x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;sync. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;sync.l x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;sync.z x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;vadd. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;vadd.x x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;vadd.q x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;vaddx. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;vaddx.xy x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;sqrt. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;sqrt.q x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;div. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;li. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;li.s x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;l. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;s. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;trunc. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;trunc.w x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;trunc.w. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;round.w.s x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;max. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;mfc0. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;bc1t. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;vnop. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;vmove. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;vmove.zz x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;add x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;ADD. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;add.d x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;add.s. x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;add.sx x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;add.s1 x
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;add.x y
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;add.x y:
   msg p.s(3) : Error : Illegal format specified
+  msg p.s(4) : Error : Missing .end directive at end of file
   exit 3
 .ent f;x: add. y
   msg p.s(3) : Error : Illegal format specified
+  msg p.s(4) : Error : Missing .end directive at end of file
   exit 3
 lqc2 vi2,1,1,x y
   msg p.s(2) : Error : Illegal addressing mode

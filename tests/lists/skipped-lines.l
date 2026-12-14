@@ -2,14 +2,15 @@
   msg p.s(4) : Error : Unexpected end of file search for end of macro definition
   exit 3
 .ent f;.if 0;x:
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;1x:
   msg p.s(4) : Error : Illegal local label name
+  msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.if 0;x=3;y=4;
-  exit 0
-  object 736
+  msg p.s(7) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;f=5;nop;.end f
   exit 0
   object 808
@@ -101,8 +102,8 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 984
 .ent f;.end f;.ent g
-  exit 0
-  object 860
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;x;.end f
   msg p.s(3) : Error : Unrecognised opcode
   exit 3
@@ -117,8 +118,8 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 828
 .ent f;nop;.frame $sp,32,$31
-  exit 0
-  object 808
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .macro m;.ent f;nop;.endm;m;nop;.end f
   exit 0
   object 832

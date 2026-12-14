@@ -291,37 +291,45 @@ x=1e19;.octa x
   object 720
 .ent x;.ent
   msg p.s(3) : Error : Missing .end directive for previous .ent
+  msg p.s(4) : Error : Missing .end directive at end of file
   exit 3
 .ent
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .ent x;.ent 1
   msg p.s(3) : Error : Missing .end directive for previous .ent
+  msg p.s(4) : Error : Missing .end directive at end of file
   exit 3
 .ent x;.ent y
   msg p.s(3) : Error : Missing .end directive for previous .ent
+  msg p.s(4) : Error : Missing .end directive at end of file
   exit 3
 .ent x;.end x;.ent
   msg p.s(4) : Error : Illegal name specified
   exit 3
 .ent x;.ent ,
   msg p.s(3) : Error : Missing .end directive for previous .ent
+  msg p.s(4) : Error : Missing .end directive at end of file
   exit 3
 .ent x;.ent $3
   msg p.s(3) : Error : Missing .end directive for previous .ent
+  msg p.s(4) : Error : Missing .end directive at end of file
   exit 3
 .ent x;.ent y,1
   msg p.s(3) : Error : Missing .end directive for previous .ent
+  msg p.s(4) : Error : Missing .end directive at end of file
   exit 3
 .ent 1
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .ent x;.ent 'a'
   msg p.s(3) : Error : Missing .end directive for previous .ent
+  msg p.s(4) : Error : Missing .end directive at end of file
   exit 3
 .ent x;.ent y;.end y
   msg p.s(3) : Error : Missing .end directive for previous .ent
   msg p.s(4) : Error : .end name does not match preceding .ent name
+  msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent x;.ent y;.end x
   msg p.s(3) : Error : Missing .end directive for previous .ent

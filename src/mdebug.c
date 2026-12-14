@@ -288,9 +288,7 @@ static struct proc *proc_open(void)
 }
 
 /* .ent NAME: open a procedure.  Its symbol becomes a function whose size
-   runs to the .end.  The last statement ends the lines of one still open
-   at the end of the input; it has no stEnd nor auxiliary entries, and its
-   size runs to the start of its section (0 less the place of the .ent). */
+   runs to the .end. */
 void mdebug_ent(const char *p)
 {
     const char *name;
@@ -494,6 +492,8 @@ void mdebug_end_input(void)
     /* A source with no file descriptor yet gets one here. */
     fdr_cur();
     fdr_close(0);
+    if (open_proc >= 0 && !input_macro_open())
+        msg_error_at(msg_pos(), "Missing .end directive at end of file");
 }
 
 /* Stabs. */

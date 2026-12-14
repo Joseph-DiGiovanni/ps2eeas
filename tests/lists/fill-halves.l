@@ -47,11 +47,11 @@ a: .word 1;.data;x: .word a;.text;beq $2,$3,a;a=x
   exit 0
   object 936
 .file 1 "a.c";a=1b;.file 1 "a.c";.ent a
-  exit 0
-  object 832
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 .file 1 "a.c";a=1f;.file 2 "a.c";.ent a;1:
-  exit 0
-  object 788
+  msg p.s(7) : Error : Missing .end directive at end of file
+  exit 3
 .file 1 "a.c";.word a;.file 2 "a.c";.ent a;.end a
   exit 0
   object 932

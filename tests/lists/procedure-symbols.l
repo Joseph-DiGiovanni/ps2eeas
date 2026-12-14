@@ -5,8 +5,8 @@
   exit 0
   object 776
 .ent f;f:;nop;nop
-  exit 0
-  object 756
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 f:;.ent f;nop;nop;.end f
   exit 0
   object 776
@@ -21,6 +21,7 @@ f:;.ent f;nop;nop;.end f
   object 840
 .ent f;f:;nop;nop;.end
   msg p.s(6) : Error : Illegal name specified
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .data;.type x,@object;.size x,4;x:;.word 1
   exit 0

@@ -59,19 +59,19 @@ a: nop;.stabs "a",38,0,0,a+4
   exit 0
   object 668
 .stabn 224,0,0,.sdata;.word 1f;.ent a;nop;.data;nop
-  msg p.s(2) : Error : Out of memory
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .stabn 224,0,0,x;.ent a;nop;.data;nop;x=5
-  msg p.s(2) : Error : Out of memory
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .stabs "a",38,0,0,.sdata;.ent a;nop;.data;nop
-  msg p.s(7) : Error : Out of memory
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .stabs "a",38,0,0,f;.ent a;nop;.data;nop;f:
-  msg p.s(2) : Error : Out of memory
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .stabs "a",38,0,0,.sdata;.stabs "a",38,0,0,f;.stabs "a",38,0,0,g;.ent a;nop;.data;nop;f:;g:
-  msg p.s(3) : Error : Out of memory
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 bnez $2,%lo(a+4);a=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
