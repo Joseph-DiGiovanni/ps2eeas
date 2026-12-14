@@ -236,10 +236,12 @@ addiu $2,$3,x/y;y=0;x=1;.word $3
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Initialised data in bss section
   exit 3
+  object 124
 .bss;.byte 1;.text;.word $3
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   msg p.s(5) : Error : Initialised data in bss section
   exit 3
+  object 124
 .half x;x=0x10000;.bss;.byte 1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -253,10 +255,12 @@ addiu $2,$3,x/y;y=0;x=1;.word $3
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Initialised data in bss section
   exit 3
+  object 124
 .word $3;.bss;.space 4;.byte 1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
+  object 124
 .word $3;sll $2,$3,x;x=40
   msg p.s(3) : Error : Operand must be a constant
   exit 3

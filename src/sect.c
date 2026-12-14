@@ -117,10 +117,49 @@ uint32_t sect_offset(struct section *s)
     return s->size;
 }
 
+/* How many bytes the last block still takes. */
+static uint32_t room(const struct section *s)
+{
+    return SECT_BLOCK - ((uint32_t)s->data.len - s->block);
+}
+
+static void end_block(struct section *s)
+{
+    struct block_end *b;
+    if (s->nends == s->capends) {
+        s->capends = s->capends ? s->capends * 2 : 8;
+        s->ends = xrealloc(s->ends, s->capends * sizeof *s->ends);
+    }
+    b = &s->ends[s->nends++];
+    b->before = s->block = (uint32_t)s->data.len;
+    b->off = s->size;
+}
+
+void sect_room(struct section *s, uint32_t n)
+{
+    if (room(s) < n)
+        end_block(s);
+}
+
 void sect_emit(struct section *s, const void *data, uint32_t n)
 {
+    sect_room(s, n);
     buf_put(&s->data, data, n);
     s->size += n;
+}
+
+void sect_emit_bytes(struct section *s, const void *data, uint32_t n)
+{
+    const unsigned char *p = data;
+    while (n) {
+        uint32_t k;
+        sect_room(s, 1);
+        k = room(s) < n ? room(s) : n;
+        buf_put(&s->data, p, k);
+        s->size += k;
+        p += k;
+        n -= k;
+    }
 }
 
 int sect_add_hole(struct section *s, uint32_t n)
@@ -154,8 +193,14 @@ void sect_align(struct section *s, unsigned power, int fill)
     uint32_t pad = (a - (s->size & (a - 1))) & (a - 1);
     if (s->align < a)
         s->align = a;
-    buf_fill(&s->data, fill, pad);
-    s->size += pad;
+    while (pad) {
+        uint32_t n;
+        sect_room(s, 1);
+        n = room(s) < pad ? room(s) : pad;
+        buf_fill(&s->data, fill, n);
+        s->size += n;
+        pad -= n;
+    }
 }
 
 void sect_add_reloc(struct section *s, uint32_t offset, int type,
@@ -293,16 +338,24 @@ int sect_pair_hi_lo(struct section *s)
     return ok;
 }
 
-void sect_contents(struct section *s, struct buf *out, void (*drain)(struct buf *))
+void sect_contents(struct section *s, uint32_t size, struct buf *out,
+                   void (*drain)(struct buf *))
 {
     size_t kept = 0;
+    uint32_t at = 0;
     int i;
     for (i = 0; i < s->nholes; i++) {
         const struct hole *h = &s->holes[i];
-        uint32_t k;
-        buf_put(out, s->data.p + kept, h->before - kept);
+        uint32_t k, run = h->before - (uint32_t)kept;
+        if (run > size - at)
+            run = size - at;
+        buf_put(out, s->data.p + kept, run);
         drain(out);
+        at += run;
         kept = h->before;
+        if (at == size)
+            return;
+        at += h->size;
         /* A hole is put a piece at a time. */
         for (k = 0; k < h->size;) {
             uint32_t n = h->size - k < 0x10000 ? h->size - k : 0x10000;
@@ -316,7 +369,7 @@ void sect_contents(struct section *s, struct buf *out, void (*drain)(struct buf 
             drain(out);
         }
     }
-    buf_put(out, s->data.p + kept, s->data.len - kept);
+    buf_put(out, s->data.p + kept, size - at);
     drain(out);
 }
 

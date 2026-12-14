@@ -13,6 +13,7 @@ nop
 .word 1;.bss;.word 2
   msg p.s(5) : Error : Initialised data in bss section
   exit 3
+  object 128
 .data;.word x
   exit 0
   object 796
@@ -37,6 +38,7 @@ nop
 .word 1;.bss;.word 2
   msg p.s(5) : Error : Initialised data in bss section
   exit 3
+  object 128
 nop
   exit 0
   object 704

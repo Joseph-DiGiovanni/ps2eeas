@@ -648,7 +648,7 @@ static void ascii(const char *p, int nul)
         if (ok && nul)
             buf_putc(&b, 0);
         /* What comes before an error in a string is there. */
-        sect_emit(s, b.p, (uint32_t)b.len);
+        sect_emit_bytes(s, b.p, (uint32_t)b.len);
         if (!ok) {
             buf_free(&b);
             return;

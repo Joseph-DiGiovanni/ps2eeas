@@ -17,7 +17,11 @@
 /* Make the file PATH for the object.  Returns 0 if that fails. */
 int elf_open(const char *path);
 /* Write the object to it.  INPUT names the file symbol written when no
-   .file named the source.  Returns 0 if the file could not be written. */
-int elf_write(const char *input);
+   .file named the source.
+   Only the contents of the first LIMIT sections of the usual order are
+   written (all if LIMIT is negative).  If STOP is not negative, the
+   object is partial: it holds up to STOP sections and has no section
+   headers.  Returns 0 if the file could not be written. */
+int elf_write(const char *input, int limit, int stop);
 
 #endif

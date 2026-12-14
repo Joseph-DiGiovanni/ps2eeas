@@ -162,7 +162,7 @@ int elf_open(const char *path)
     return objf != NULL;
 }
 
-int elf_write(const char *input)
+int elf_write(const char *input, int limit, int stop)
 {
     struct section **list, **out;
     struct buf strtab = {0}, shstr = {0};
@@ -171,8 +171,11 @@ int elf_write(const char *input)
     int nlist, nout = 0, i, nsh, nlocal, idx_symtab, idx_strtab, idx_shstr, idx_reginfo;
     struct symbol *s;
     uint32_t nsyms = 0, symtab_at, at;
+    int partial = stop >= 0;
     int ok;
 
+    if (partial && asm_empty)
+        return fclose(objf) == 0;
     nlist = sect_ordered(&list);
     out = xmalloc((nlist + 1) * sizeof *out);
     for (i = 0; i < nlist; i++) {
@@ -185,7 +188,6 @@ int elf_write(const char *input)
     }
     for (i = 0; i < nout; i++)
         out[i]->index = i + 1;
-
     nsh = 1 + nout + 5;
     for (i = 0; i < nout; i++)
         if (out[i]->nrelocs)
@@ -295,13 +297,20 @@ int elf_write(const char *input)
             struct srcpos pos = msg_pos();
             if (!sec->index)
                 continue;
+            if (partial && i >= stop)
+                break;
             /* The number of a redefined name puts the header in the place
                of another one, or nowhere. */
             h = sec->index < nsh ? &sh[sec->index] : &past;
-            if (sec->type != SHT_NOBITS)
+            if (sec->type != SHT_NOBITS && !(limit >= 0 && i > limit))
                 pad_to(sec->align);
             set_header(h, (uint32_t)sec->type, here(), sec->size, sec->align, 0);
             h->flags = sec->flags;
+            if (limit >= 0 && i >= limit) {
+                if (i == limit && sec->type != SHT_NOBITS)
+                    sect_contents(sec, asm_cut, &file, drain);
+                continue;
+            }
             if (sec->type != SHT_NOBITS) {
                 /* An object is at most 2 GB: the error is reported at
                    the reserved area that goes past. */
@@ -310,9 +319,9 @@ int elf_write(const char *input)
                     fclose(objf);
                     return 0;
                 }
-                sect_contents(sec, &file, drain);
+                sect_contents(sec, sec->size, &file, drain);
             }
-            if (sec->nrelocs) {
+            if (sec->nrelocs && sec != asm_unpaired) {
                 struct shdr *r = &sh[rel++];
                 int k;
                 pad_to(4);
@@ -332,6 +341,8 @@ int elf_write(const char *input)
             }
         }
     }
+    if (partial)
+        goto write;
     pad_to(4);
     set_header(&sh[idx_reginfo], SHT_MIPS_REGINFO, here(), sizeof reginfo, 4, 1);
     buf_put(&file, reginfo, sizeof reginfo);
@@ -395,6 +406,19 @@ int elf_write(const char *input)
         buf_put(&file, e, SHDR_SIZE);
     }
 
+write:
+    if (partial) {
+        /* What was written before the error: the header has no
+           section headers yet. */
+        unsigned char *e = ehdr;
+        memcpy(e, "\177ELF\1\1\1", 7);
+        put_le16(e + 16, 1);
+        put_le16(e + 18, 8);
+        put_le32(e + 20, 1);
+        put_le32(e + 36, EF_MIPS_FLAGS | (st.noreorder_seen ? EF_MIPS_NOREORDER : 0));
+        put_le16(e + 40, EHDR_SIZE);
+        put_le16(e + 46, SHDR_SIZE);
+    }
     flush();
     ok = !write_error && fseek(objf, 0, SEEK_SET) == 0 &&
          fwrite(ehdr, 1, EHDR_SIZE, objf) == EHDR_SIZE;

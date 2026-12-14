@@ -67,6 +67,7 @@
 .bss;.fill 0x41,1,3
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
+  object 105
 .data;.fill 0x41,1,x;x=0x100
   msg p.s(3) : Error : Value out of range
   exit 3
