@@ -759,14 +759,14 @@ static void relocate_field(struct fixup *f)
     }
     if (f->rtype == R_MIPS_GPREL16 && v->form == F_SYM && i128_is_zero(n) &&
         (!sym->extern_seen || sym->kind == SYM_LABEL) &&
-        sym->kind != SYM_COMMON) {
+        sym->kind != SYM_COMMON && !(sym->weak && sym->type == STT_OBJECT)) {
         /* Small data is addressed from $gp, which the object takes to
            be 0x4000 past the start of the small data.  A $-label or a
            global label is relocated against its section with its
            offset in place; another label, or a symbol not defined,
            against itself (an external one defined here too).  A
-           common symbol, an external one not defined here, or a
-           symbol with an addend (even 0) is relocated
+           common symbol, an external one not defined here, a weak
+           object, or a symbol with an addend (even 0) is relocated
            against itself with no offset from $gp (below). */
         if (sym->kind == SYM_LABEL &&
             (by_section(sym) || sym->global)) {
