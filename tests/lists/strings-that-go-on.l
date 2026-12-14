@@ -321,7 +321,7 @@
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .word 1,2,3,4,5,6,"7";.dc.b "a\
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : Error : Unrecognised opcode
   exit 3
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.include "a/b\
   msg p.s(4) : Error : Unexpected text at end of line

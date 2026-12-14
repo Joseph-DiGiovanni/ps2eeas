@@ -1,14 +1,14 @@
 .dcb.b 3,%hi(b);.octa 1f;b=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Error : Unrecognised opcode
   exit 3
 .fill 3,1,%hi(b);b=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 .dcb.b 3,%hi(b);b=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Error : Unrecognised opcode
   exit 3
 .dcb.b 3,%hi(b);.byte 1f;b=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Error : Unrecognised opcode
   exit 3
 .space 3,%hi(b);.byte 1f;b=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value

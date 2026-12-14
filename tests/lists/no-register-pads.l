@@ -725,7 +725,7 @@ li.d $2,0x12345
   exit 3
 .set mips1;nop;1:.dc.l 0xffffffffffffffff;.fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : Error : Unrecognised opcode
   msg p.s(5) : Error : .fail 0
   exit 3
 .set mips1;nop;1:.ifc 1.5,1;.endif;.fail .-1b

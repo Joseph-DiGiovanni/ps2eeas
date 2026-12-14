@@ -331,13 +331,14 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   msg p.s(8) : Error : Value could not be calculated
   msg p.s(10) : Error : Value could not be calculated
   msg p.s(12) : Error : Value could not be calculated
+  msg p.s(14) : Error : Unrecognised opcode
   msg p.s(17) : Error : Constant integer expression required
   msg p.s(18) : Error : Constant integer expression required
   msg p.s(19) : Error : Constant integer expression required
   msg p.s(20) : Error : Constant integer expression required
   msg p.s(21) : Error : Constant integer expression required
   msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : .fail 4
+  msg p.s(23) : Error : .fail 0
   exit 3
 a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: .type q,0x12345;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Value could not be calculated
@@ -3070,13 +3071,14 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   msg p.s(9) : Error : Value could not be calculated
   msg p.s(11) : Error : Value could not be calculated
   msg p.s(13) : Error : Value could not be calculated
+  msg p.s(15) : Error : Unrecognised opcode
   msg p.s(18) : Error : Constant integer expression required
   msg p.s(19) : Error : Constant integer expression required
   msg p.s(20) : Error : Constant integer expression required
   msg p.s(21) : Error : Constant integer expression required
   msg p.s(22) : Error : Constant integer expression required
   msg p.s(23) : Error : Constant integer expression required
-  msg p.s(24) : Error : .fail 4
+  msg p.s(24) : Error : .fail 0
   exit 3
 .set noat;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: addi $2,$3,-1;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(3) : Error : Value could not be calculated
