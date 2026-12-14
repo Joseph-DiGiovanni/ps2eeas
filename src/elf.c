@@ -181,10 +181,7 @@ int elf_write(const char *input, int limit, int stop)
     for (i = 0; i < nlist; i++) {
         if (sect_written(list[i]))
             out[nout++] = list[i];
-        /* A section left out has no symbol: a relocation against it
-           names the null symbol. */
         list[i]->index = 0;
-        list[i]->sym_index = 0;
     }
     for (i = 0; i < nout; i++)
         out[i]->index = i + 1;
