@@ -1094,10 +1094,12 @@ a=z+5;.half a+16;w=q*2;a=86;b: #x
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.ent b
   msg p.s(2) : Error : Value could not be calculated
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 a=z+5;.half a+16;w=q*2;a=86;.ent b
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.word
   msg p.s(2) : Error : Value could not be calculated

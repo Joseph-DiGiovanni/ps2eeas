@@ -65,6 +65,7 @@
   exit 3
 .ent f;.macro x;.endm;bad
   msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.irp x,1;.macro y
   msg p.s(4) : Error : Unexpected end of file search for end of macro definition
@@ -86,7 +87,7 @@ t=x+q;.macro y;nop
   msg p.s(6) : Error : Initialised data in bss section
   exit 3
  .bss; .ent f2; addu $2,$3,$4
-  msg p.s(5) : Error : Initialised data in bss section
+  msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
  .bss; .irp x,1; .word 1; nop
   msg p.s(6) : Error : Initialised data in bss section

@@ -213,8 +213,8 @@ y=x;.irp x,a;nop;.endr;.globl y
   exit 0
   object 740
 y=x;.irp x,a;nop;.endr;.ent f;f:
-  exit 0
-  object 840
+  msg p.s(8) : Error : Missing .end directive at end of file
+  exit 3
 y=x;.irp x,a;nop;.endr;bad
   msg p.s(6) : Error : Unrecognised opcode
   exit 3
@@ -383,17 +383,21 @@ x=y;.globl x;.globl y;z=q;.globl z
   exit 3
 .ent f;f:;.end x
   msg p.s(4) : Error : .end name does not match preceding .ent name
+  msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;f:;.end x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(4) : Error : .end name does not match preceding .ent name
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;f:;.end;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(4) : Error : Illegal name specified
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .globl x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(3) : Error : Value could not be calculated
@@ -464,6 +468,7 @@ x=y;.globl x;.globl y;z=q;.globl z
 .ent x+;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unexpected text at end of line
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .word x+;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unexpected end of line in expression

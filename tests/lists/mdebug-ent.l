@@ -53,8 +53,8 @@
   exit 0
   object 772
 .ent f;f: nop
-  exit 0
-  object 752
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .end f
   msg p.s(3) : Error : .end with no corresponding .ent
   exit 3

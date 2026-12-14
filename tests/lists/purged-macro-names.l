@@ -8,11 +8,11 @@
   exit 0
   object 652
 a: .space 6;.ent b;.size b,0;b:
-  exit 0
-  object 860
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 a: .space 6;.ent b;b:;.size b,0
-  exit 0
-  object 860
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 .lcomm .L2,3;.lcomm $L1,4,0
   exit 0
   object 756
@@ -66,11 +66,11 @@ a: .space 6;.ent b;b:;.size b,0
   msg p.s(7) : Error : Unexpected end of line in expression
   exit 3
 nop;.type f2,@function;.size f2,12;.ent f2;f2:nop
-  exit 0
-  object 808
+  msg p.s(7) : Error : Missing .end directive at end of file
+  exit 3
 nop;.size f2,12;.ent f2;f2:nop
-  exit 0
-  object 808
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 .sbss;.space 4;.word x;.lcomm a,4,0;.word y;x: .space 1
   exit 0
   object 900

@@ -543,13 +543,16 @@ addiu $5,$5,%lo(s-0.);s=0xffff
 .lw x;.file 1;.ent x;x=%lo(y);.file 2
   msg p.s(2) : Error : Unrecognised opcode
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 lw x;.file 1;.ent x;x=%lo(y);.file 2
   msg p.s(2) : Error : Illegal addressing mode
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .file 1;.ent x;x=%lo(y);.file 2
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .file 1;x=%lo(y);.file 2
   msg p.s(3) : Error : Value could not be calculated
@@ -559,6 +562,7 @@ lw x;.file 1;.ent x;x=%lo(y);.file 2
   exit 3
 .file 1;.ent x;x=y+4;.file 2
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .file 1;.globl x;x=y+4;.file 2
   msg p.s(4) : Error : Value could not be calculated
@@ -568,6 +572,7 @@ lw x;.file 1;.ent x;x=%lo(y);.file 2
   exit 3
 .word x;.file 1;.ent x;x=y+4;.file 2
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .word x;.file 1;.ent x;x=y+4;.file 2;.end x
   msg p.s(5) : Error : Value could not be calculated
@@ -580,38 +585,47 @@ lw x;.file 1;.ent x;x=%lo(y);.file 2
   exit 3
 .ent x;x=y+4;.file 2
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent x;x:;x=y+4;.file 2
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .word x;.file 1;.ent x;y=x+4;.file 2
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .word x;.file 1;.ent x;x=5;.file 2
-  exit 0
-  object 832
+  msg p.s(7) : Error : Missing .end directive at end of file
+  exit 3
 .word x;.file 1;.ent x;x=y;.file 2
-  exit 0
-  object 944
+  msg p.s(7) : Error : Missing .end directive at end of file
+  exit 3
 .word x;.file 1;.ent x;z=y+4;.file 2
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .word x;.ent x;z=y+4;.file 2
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .word x;.ent x;x=y+4;.file 2
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; lw x; .file 1; .ent x;x=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode
   msg p.s(6) : Error : Value could not be calculated
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; .file 1; .ent x;x=%lo(y); .file 2
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; lw x; .file 1; .ent x;x=y+4; .file 2
   msg p.s(3) : Error : Illegal addressing mode
   msg p.s(6) : Error : Value could not be calculated
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1"";x=%lo(y); .file 2
   msg p.s(3) : Error : Value could not be calculated
@@ -630,17 +644,21 @@ lw x;.file 1;x=%lo(y); .file 2
 lw x;.file 1;.ent x;x=%lo(y); .file 2
   msg p.s(2) : Error : Illegal addressing mode
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .file 1"a"; lw x; .file 1; .ent x;x=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode
   msg p.s(6) : Error : Value could not be calculated
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; foo x; .file 1; .ent x;x=%lo(y); .file 2
   msg p.s(3) : Error : Unrecognised opcode
   msg p.s(6) : Error : Value could not be calculated
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; .word x; .file 1; .ent x;x=%lo(y); .file 2
   msg p.s(6) : Error : Value could not be calculated
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; .word x; .file 1;x=%lo(y); .file 2
   msg p.s(5) : Error : Value could not be calculated
@@ -652,16 +670,20 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
 .file 1""; lw x; .file 1; .ent z;x=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode
   msg p.s(6) : Error : Value could not be calculated
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; lw $2,x; .file 1; .ent x;x=%lo(y); .file 2
   msg p.s(6) : Error : Value could not be calculated
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; lw x; .file 1; .ent x;x=%lo(4); .file 2
   msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; lw x; .file 1; .ent x;z=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode
   msg p.s(6) : Error : Value could not be calculated
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; lw x; .file 1;.word x;x=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode

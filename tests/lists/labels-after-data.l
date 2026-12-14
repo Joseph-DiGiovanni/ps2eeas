@@ -23,20 +23,20 @@
   exit 0
   object 716
 .comm f2,16,16; .ent f2;nop
-  exit 0
-  object 804
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .comm f2,16,16; .ent f2;nop;.end f2
   exit 0
   object 828
 nop;.comm f2,16,16; .ent f2
-  exit 0
-  object 804
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 nop;.extern f2,16; .ent f2
-  exit 0
-  object 804
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 nop;.type f2,@function;.size f2,12;.ent f2;nop
-  exit 0
-  object 808
+  msg p.s(7) : Error : Missing .end directive at end of file
+  exit 3
 1: nop;.if 0;1: nop;.endif;2: b 1b
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3

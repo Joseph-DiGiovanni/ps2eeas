@@ -33,8 +33,8 @@ L: nop;.stabn 68,0,5,L;.ent g;g: nop;M: .stabn 68,0,7,M;nop;.end g
   msg p.s(7) : Error : .end name does not match preceding .ent name
   exit 3
 .ent g;g: nop
-  exit 0
-  object 752
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .end g
   msg p.s(3) : Error : .end with no corresponding .ent
   exit 3

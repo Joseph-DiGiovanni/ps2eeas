@@ -45,6 +45,7 @@ w=z;z=y+0;.file 1"";.file 2;z=5;.file 3
   exit 3
 .ent x;x=p;p=y-2;.file 1"";.file 2;p=7;.file 3
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .word p;x=p;p=y-2;.file 1"";.file 2;p=7;.file 3
   msg p.s(4) : Error : Value could not be calculated
@@ -134,6 +135,7 @@ x=y+4;x=1+x;.ent b;ld:sub 5,6,ld;y=w;.file 2;w=6;v=y+1;.file 3
   msg p.s(3) : Error : Value could not be calculated
   msg p.s(5) : Error : Illegal addressing mode
   msg p.s(9) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;y=w;.file 2;w=6;.file 3
   msg p.s(2) : Error : Value could not be calculated
@@ -178,21 +180,26 @@ x=1+x;.ent b;ld:sub 5,6,ld;y=w;.file 2;w=6;v=y+1;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(4) : Error : Illegal addressing mode
   msg p.s(8) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent b;x=y+4;x=1+x;y=w;.file 2;w=6;v=y+1;.file 3
   msg p.s(3) : Error : Value could not be calculated
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(8) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent b;x=y+4;y=w;.file 2;w=6;v=y+1;.file 3
   msg p.s(3) : Error : Value could not be calculated
   msg p.s(7) : Error : Value could not be calculated
+  msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent b;x=y+4;y=w;.file 2;w=6;.file 3
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent b;x=y+4;y=w;.file 2;y=6;.file 3
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 y=q;p=1.;q=z;.word p-y;.file 1"";.file 2;addu $2,$2,y;z=10
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -411,79 +418,98 @@ x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;y=w;.file 2;w=6;v=y+1;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
   msg p.s(9) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;y=w;.file 2;w=6;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;y=w;.file 2;w=6;.word 1,2,3;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;y=w;.file 2;w=6;.word 1,2,ld;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;y=w;.file 2;.word 1,2,3;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;.file 2;y=6;.word 1,2,3;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;.file 2;y=6;.word 1,2;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;.file 2;y=6;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;.file 2;y=w;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;.file 2;y=w;w=5;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;.file 2;y=w;w=5;.word 1,2,3;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;.file 2;y=5;v=w+3;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
   msg p.s(8) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;.file 2;y=5;v=y+3;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;y=w;.file 2;y=6;v=y+1;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;y=w;.file 2;y=6;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;ld:.word 5,6,ld;y=w;.file 2;y=6;.word 1,2,3;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;.word 5,6,ld;y=w;.file 2;w=6;.word 1,2,3;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;.word 5,6,q;y=w;.file 2;w=6;.word 1,2,3;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;.ent b;.word 5,6,q;y=w;.file 2;w=6;.word 1,2;.file 3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 ld:;x=y+4;z=x+1;.word z+3;.word 5,6;.file 1;.file 2
   msg p.s(3) : Error : Value could not be calculated
@@ -492,13 +518,15 @@ ld:;x=y+4;z=x+1;.word z+3;.word 5,6;.file 1;.file 2
 .ent b;ld:;x=y+4;x=x+1;.word 5,6;.file 1;.file 2;.word 1,2,3
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent b;ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5,6;.file 2;y=5;.word 1,2,3
-  exit 0
-  object 964
+  msg p.s(13) : Error : Missing .end directive at end of file
+  exit 3
 .ent b;ld:;x=y+4;x=x+1;.word 5,6,7;.file 1;.file 2;y=5;.word 1,2,3;.file 3
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5,6,ld;.file 1;.word 7,8;.file 2;.word 1,2,3;.file 3
   exit 0
@@ -506,19 +534,22 @@ ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5,6,ld;.file 1;.word 7,8;.file 2;.word 1,2
 .ent b;ld:;x=y+4;z=x+1;.word z+3;.word ld,ld,ld;.file 1;.word 7,8;.file 2;.file 3
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent b;ld:;x=y+4;.word x+1;.word ld,ld,ld;.file 1;.word 7,8;.file 2;y=5;.word 1,2;.file 3
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(13) : Error : Missing .end directive at end of file
   exit 3
 .ent b;ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5,6,7;.file 2
-  exit 0
-  object 956
+  msg p.s(11) : Error : Missing .end directive at end of file
+  exit 3
 .ent b;ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5,6;.file 2;.word 1,2
-  exit 0
-  object 960
+  msg p.s(12) : Error : Missing .end directive at end of file
+  exit 3
 .ent b;ld:;x=y+4;z=x+1;.word z+3;.word 5;.file 1;.word 7,8;.file 2;.word 1,2,3
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 ld:;x=y+4;.word x+1;.word 5,6,ld;.file 1;.word 7,8;.file 2;y=5;.word 1,2;.file 3
   msg p.s(3) : Error : Value could not be calculated
@@ -530,38 +561,44 @@ ld:;x=y+4;.word x+1;.word 5,6,ld;.file 1;.word 7,8;.file 2;y=5;.word 1,2;.file 3
 .ent b;ld:;x=y+4;x=1+x;.word 5;.file 1;.file 2;.word 1,2
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent b;ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5,6;m1:;.file 1;.word 7,8;.file 2;y=5;.word 1,2
-  exit 0
-  object 1124
+  msg p.s(16) : Error : Missing .end directive at end of file
+  exit 3
 ld:;k:;x=y+4;x=1+x;.word 5,6;m1:;.file 1;.word 7,8;.file 2
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
   exit 3
 .ent b;ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5;.file 1;.word 7,8;.file 2;y=5;.word 1,2,3
-  exit 0
-  object 1072
+  msg p.s(15) : Error : Missing .end directive at end of file
+  exit 3
 ld:;x=y+4;.word x+1;.word ld,ld,ld;.file 1;.word 7,8;.file 2;y=5;.word 1,2
   msg p.s(3) : Error : Value could not be calculated
   exit 3
 .ent b;ld:;x=y+4;x=x+1;.word 5,6;.file 2;y=5;.word 1,2,3;.file 3
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent b;ld:;x=y+4;z=x+1;.word z+3;.word 5;.file 1;.file 2;y=5;.word 1,2
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent b;ld:;x=y+4;x=1+x;.word 5,6,ld;.file 1;.file 2;y=ld;.word 1,2,3;.file 3
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent b;ld:;x=y+4;.word x+1;.word 5;.file 1;.word 7,8;.file 2;y=5
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent b;x=y+4;x=1+x;ld:;.word 5;.file 1;.file 2;y=5;.word 1,2
   msg p.s(3) : Error : Value could not be calculated
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 ld:;x=y+4;x=1+x;.word 5,6,7;.file 1;.file 2;y=5;.word 1,2,3
   msg p.s(3) : Error : Value could not be calculated
@@ -570,6 +607,7 @@ ld:;x=y+4;x=1+x;.word 5,6,7;.file 1;.file 2;y=5;.word 1,2,3
 .ent b;ld:;k:;x=y+4;x=1+x;.word 5,6;.file 2;.word 1,2,3
   msg p.s(5) : Error : Value could not be calculated
   msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 ld:;k:;x=y+4;x=1+x;.word 5,6;m1:;.file 1;.word 7,8;.file 2;y=ld;.word 1,2,3;.file 3
   msg p.s(4) : Error : Value could not be calculated
@@ -597,6 +635,7 @@ ld:;x=y+4;x=1+x;.word 5,6;m1:;.file 1;.word 7,8;.file 2;y=5;.word 1,2;.file 3
 .ent b;.globl ld;ld:;x=y+4;x=1+x;.word ld,ld,ld;.file 1;.word 7,8;.file 2;y=5;.word 1,2
   msg p.s(5) : Error : Value could not be calculated
   msg p.s(6) : Error : Value could not be calculated
+  msg p.s(13) : Error : Missing .end directive at end of file
   exit 3
 ld:;x=y+4;x=x+1;.word 5,6;.file 2;y=5;.word 1,2,3;.file 3
   msg p.s(3) : Error : Value could not be calculated
@@ -609,6 +648,7 @@ ld:;x=y+4;x=1+x;.word 5,6;.file 1;.file 2;y=5;.word 1,2;.file 3
 .ent b;ld:;x=y+4;z=x+1;.word z+3;.word 5,6,7;.file 1;.file 2;y=5;.word 1,2
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;ld:;.word 5,6;m1:;.file 1;.file 2;y=ld;.word 1,2,3
   msg p.s(2) : Error : Value could not be calculated
@@ -621,6 +661,7 @@ ld:;k:;x=y+4;x=1+x;.word 5;.file 1;.word 7,8;.file 2;y=ld;.word 1,2,3
 .ent b;ld:;x=y+4;x=x+1;.word 5;.file 1;.file 2;y=5;.word 1,2;.file 3
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;ld:;.word 5,6,ld;.file 1;.word 7,8;.file 2;y=ld;.word 1,2,3;.file 3
   msg p.s(2) : Error : Value could not be calculated
@@ -633,8 +674,8 @@ ld:;x=y+4;.word x+1;.word 5,6;.file 2;y=5;.word 1,2;.file 3
   msg p.s(3) : Error : Value could not be calculated
   exit 3
 .ent b;ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5;.file 1;.file 2;.file 3
-  exit 0
-  object 1152
+  msg p.s(13) : Error : Missing .end directive at end of file
+  exit 3
 ld:;k:;x=y+4;x=1+x;.word 5,6;.file 1;.word 7,8;.file 2;y=5;.word 1,2
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
@@ -644,18 +685,20 @@ x=y+4;x=1+x;ld:;.word 5;.file 1;.word 7,8;.file 2;.word 1,2,3;.file 3
   msg p.s(3) : Error : Value could not be calculated
   exit 3
 .ent b;ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5;.file 2;y=5;.word 1,2,3;.file 3
-  exit 0
-  object 1064
+  msg p.s(14) : Error : Missing .end directive at end of file
+  exit 3
 ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5,6,ld;.file 1;.word 7,8;.file 2;y=ld;.word 1,2,3;.file 3
   exit 0
   object 1048
 .ent b;ld:;x=y+4;x=1+x;.word ld,ld,ld;.file 1;.file 2;y=5;.word 1,2,3
   msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent b;x=y+4;x=1+x;ld:;.word 5,6;.file 1;.word 7,8;.file 2;.word 1,2,3;.file 3
   msg p.s(3) : Error : Value could not be calculated
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 ld:;x=y+4;z=x+1;.word z+3;.word 5,6;.file 2;.word 1,2,3
   msg p.s(3) : Error : Value could not be calculated
@@ -668,10 +711,12 @@ ld:;x=y+4;z=x+1;.word z+3;.word 5,6;.file 2;.word 1,2,3;.file 3
 .ent b;ld:;k:;x=y+4;x=1+x;.word ld,ld,ld;.file 1;.word 7,8;.file 2
   msg p.s(5) : Error : Value could not be calculated
   msg p.s(6) : Error : Value could not be calculated
+  msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent b;x=y+4;x=1+x;ld:;.word 5,6;.file 2;y=5;.word 1,2,3
   msg p.s(3) : Error : Value could not be calculated
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 x=y+4;x=1+x;ld:;.word 5,6;.file 1;.file 2;.word 1,2,3;.file 3
   msg p.s(2) : Error : Value could not be calculated
@@ -683,6 +728,7 @@ ld:;x=y+4;x=1+x;.word 5,6;.file 2;.word 1,2
   exit 3
 .ent b;ld:;x=y+4;.word x+1;.word 5,6,7;.file 1;.file 2;.word 1,2
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 ld:;x=y+4;.word x+1;.word 5,6;.file 1;.file 2;y=5;.word 1,2,3;.file 3
   msg p.s(3) : Error : Value could not be calculated
@@ -696,14 +742,16 @@ x=y+4;x=1+x;ld:;.word 5,6;m1:;.file 2;y=ld;.word 1,2,3;.file 3
   msg p.s(3) : Error : Value could not be calculated
   exit 3
 .ent b;ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5;.file 1;.word 7,8;.file 2;.word 1,2;.file 3
-  exit 0
-  object 1168
+  msg p.s(15) : Error : Missing .end directive at end of file
+  exit 3
 .ent b;x=y+4;x=1+x;ld:;.word 5,6;m1:;.file 1;.file 2;y=5;.word 1,2,3
   msg p.s(3) : Error : Value could not be calculated
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent b;ld:;x=y+4;.word x+1;.word 5,6;m1:;.file 1;.word 7,8;.file 2;y=5;.word 1,2,3;.file 3
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(14) : Error : Missing .end directive at end of file
   exit 3
 .file 1"";z=1<<(x+1);.file 2"";x=v|1.;v="";v=2&%hi(x;.file 1;.file 2
   msg p.s(3) : Error : Value could not be calculated

@@ -23,8 +23,8 @@ L1: nop;.stabs "w",36,0,0,L1+4
   msg p.s(11) : Error : Could not calculate value for stab record
   exit 3
 .ent f;f: nop
-  exit 0
-  object 1100
+  msg p.s(12) : Error : Missing .end directive at end of file
+  exit 3
 .stabs "s",255,0,0,0
   msg p.s(10) : Error : Unsupported stabs type ff
   exit 3

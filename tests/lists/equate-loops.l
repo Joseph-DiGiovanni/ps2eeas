@@ -655,6 +655,7 @@ x:;.sbss=x;.comm cs,4;1.5
   exit 3
 .ent f;bar=~x;.file 1,"y.c";nop
   msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 bar=~x;.loc 1 1;.file 1,"y.c";nop
   msg p.s(2) : Error : Value could not be calculated

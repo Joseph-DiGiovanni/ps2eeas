@@ -859,32 +859,32 @@ x=x+1;add $2,$2,$3,x
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 .ent f;.if 0;.foo. 2
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;foo 2
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;.word 2
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;.word. 2
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;dc. 2
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;dc.q 2
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 dc. 2
   msg p.s(2) : Error : Unrecognised opcode
   exit 3
 .ent f;.if 0;add. 2
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;vadd. 2
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3
 .ent f;.if 0;.section. 2
-  exit 0
-  object 736
+  msg p.s(5) : Error : Missing .end directive at end of file
+  exit 3

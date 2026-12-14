@@ -67,6 +67,7 @@
   object 652
 .ifndef d;d=1;.include "p.s";.endif;.ent f
   msg p.s(6) : Error : Missing .end directive for previous .ent
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .endr;.ifndef d;d=1;.include "p.s";.endif
   msg p.s(2) : Error : Unexpected .endr

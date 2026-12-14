@@ -172,6 +172,7 @@ nop y
   exit 3
 nop
   msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Missing .end directive at end of file
   exit 3
 nop
   msg p.s(2) : Error : Unexpected text at end of line

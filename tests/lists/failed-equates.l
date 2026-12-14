@@ -291,6 +291,7 @@ x=1+;.size x,4;x:
   exit 3
 x=1+;.ent x;x:
   msg p.s(2) : Error : Unexpected end of line in expression
+  msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .lcomm bar,0;.comm bar,16,8
   exit 0

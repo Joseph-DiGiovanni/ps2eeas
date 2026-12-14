@@ -58,9 +58,11 @@ a: nop;.file 2 "y.c";.globl a;.globl b;.file 3 "z.c";b: nop
   object 772
 .ent f;f: nop;.end g
   msg p.s(5) : Error : .end name does not match preceding .ent name
+  msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;f: nop;.end
   msg p.s(5) : Error : Illegal name specified
+  msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;f: nop;.frame $sp,16,$31,5;.end f
   msg p.s(5) : Error : Unexpected text at end of line

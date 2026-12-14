@@ -57,8 +57,8 @@
   exit 0
   object 636
 .macro m q;.ent q;.endm;m 1
-  exit 0
-  object 700
+  msg p.s(6) : Error : Missing .end directive at end of file
+  exit 3
 .macro m q;.section q;nop;.endm;.section q;.text;m 1
   msg p.s(3) : Error : Illegal section name specified
   msg   in macro called from p.s(8)
@@ -369,9 +369,11 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   object 884
 .macro m q;.ent q;nop;.endm;m 12;.end q
   msg p.s(7) : Error : .end name does not match preceding .ent name
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .macro m q;.ent q;nop;.endm;m 12;.end m
   msg p.s(7) : Error : .end name does not match preceding .ent name
+  msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .macro m q;$q=1;.word $q;q=2;.globl q;.endm;m 12;.word $q
   exit 0

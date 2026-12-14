@@ -74,6 +74,7 @@ b 1f;.globl x;b 1f;1:nop
   exit 3
 b 1f;.ent f;f:;b 1f;1:nop
   msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 b 1f;.end f;b 1f;1:nop
   msg p.s(3) : Error : .end with no corresponding .ent
