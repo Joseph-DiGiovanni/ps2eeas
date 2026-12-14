@@ -41,7 +41,7 @@
   exit 3
 .rsw b,1f;.ds.w b-4
   msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Constant integer expression required
+  msg p.s(3) : Error : Unrecognised opcode
   exit 3
 .rsw b,1f;.space b
   msg p.s(2) : Error : Unrecognised opcode

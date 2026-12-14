@@ -1167,6 +1167,9 @@ static void d_endscope(const char *p)
 }
 
 static const struct directive sn_table[] = {
+    {".dc", d_dc},
+    {".dcb", d_dcb},
+    {".ds", d_ds},
     {".endscope", d_endscope},
     {".equr", d_equr},
     {".rsb", d_rsb},
@@ -1196,15 +1199,12 @@ static const struct directive table[] = {
     {".cpadd", d_cpadd},
     {".cpload", d_cpload},
     {".cprestore", d_cprestore},
-    {".dc", d_dc},
-    {".dcb", d_dcb},
     {".dword", d_dword},
     {".eject", d_ignored},
     {".end", mdebug_end},
     {".endfunc", d_ignored},
     {".ent", mdebug_ent},
     {".double", d_double},
-    {".ds", d_ds},
     {".equ", d_equ},
     {".equiv", d_equiv},
     {".even", d_even},
