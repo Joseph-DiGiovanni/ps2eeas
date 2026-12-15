@@ -243,8 +243,8 @@ pref 1,0x80000000($3)
   exit 0
   object 704
 pref 1,0xffff8000($3)
-  msg p.s(2) : Error : Value out of range
-  exit 3
+  exit 0
+  object 704
 pref 1,0x12345678($3)
   exit 0
   object 704

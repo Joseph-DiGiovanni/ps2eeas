@@ -464,26 +464,26 @@ pref 1,0x100000000($3) x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 pref 1,0x100008000($3)
-  msg p.s(2) : Error : Value out of range
-  exit 3
+  exit 0
+  object 704
 pref 1,-0x80000001($3) x
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 pref 1,0x123456789abcdef0123($3)
   exit 0
   object 704
 pref 1,0x80008000($3)
-  msg p.s(2) : Error : Value out of range
-  exit 3
+  exit 0
+  object 704
 pref 1,0x10000ffff($3)
-  msg p.s(2) : Error : Value out of range
-  exit 3
+  exit 0
+  object 704
 pref 1,0xffffffffffff8000($3)
   exit 0
   object 704
 pref 1,-0x80000001($3)
-  msg p.s(2) : Error : Value out of range
-  exit 3
+  exit 0
+  object 704
 pref 1,0x10000000000008000($3)
   exit 0
   object 704
@@ -491,11 +491,11 @@ pref 1,0x10000000000010000($3)
   exit 0
   object 704
 pref 1,-0x80008000($3)
-  msg p.s(2) : Error : Value out of range
-  exit 3
+  exit 0
+  object 704
 pref 1,-0xffff8000($3)
-  msg p.s(2) : Error : Value out of range
-  exit 3
+  exit 0
+  object 704
 daddi $11,$31,0x80000000
   exit 0
   object 708

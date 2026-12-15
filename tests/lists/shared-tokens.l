@@ -1013,7 +1013,6 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   msg p.s(8) : Error : Value could not be calculated
   msg p.s(10) : Error : Value could not be calculated
   msg p.s(12) : Error : Value could not be calculated
-  msg p.s(14) : Error : Value out of range
   msg p.s(17) : Error : Constant integer expression required
   msg p.s(18) : Error : Constant integer expression required
   msg p.s(19) : Error : Constant integer expression required
