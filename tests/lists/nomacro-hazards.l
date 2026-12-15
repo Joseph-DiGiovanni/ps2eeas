@@ -131,11 +131,11 @@ sync
   exit 0
   object 704
 sltu $2,$3,-5
-  msg p.s(3) : Error : Value out of range
-  exit 3
-sltiu $2,$3,0x8000
   exit 0
   object 704
+sltiu $2,$3,0x8000
+  msg p.s(3) : Error : Value out of range
+  exit 3
 addiu $2,$3,0x8000
   msg p.s(3) : Error : Value out of range
   exit 3

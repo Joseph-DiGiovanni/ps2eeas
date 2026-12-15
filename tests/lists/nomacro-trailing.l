@@ -137,7 +137,7 @@
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 .set nomacro;.set reorder;sltu $2,$3,-1 x
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .set nomacro;b 2f;sltu $2,$3,0x10000 $3;2:
   msg p.s(4) : Error : Value out of range

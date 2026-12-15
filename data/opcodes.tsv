@@ -834,11 +834,11 @@ slt	macro	macro	gpr,gpr,int
 slti	mips1	insn	gpr:rt,gpr:rs,int:imm16	28000000	fc000000		op3=-32768..32767	
 slti	macro	macro	gpr,gpr,sym					
 slti	macro	macro	gpr,gpr,int					
-sltiu	mips1	insn	gpr:rt,gpr:rs,int:imm16	2c000000	fc000000		op3=0..65535	
+sltiu	mips1	insn	gpr:rt,gpr:rs,int:imm16	2c000000	fc000000		op3=-32768..32767	
 sltiu	macro	macro	gpr,gpr,sym					
 sltiu	macro	macro	gpr,gpr,int					
 sltu	mips1	insn	gpr:rd,gpr:rs,gpr:rt	0000002b	fc0007ff			
-sltu	mips1	insn	gpr:rt,gpr:rs,int:imm16	2c000000	fc000000		op3=0..65535	
+sltu	mips1	insn	gpr:rt,gpr:rs,int:imm16	2c000000	fc000000		op3=-32768..32767	
 sltu	macro	macro	gpr,gpr,sym					
 sltu	macro	macro	gpr,gpr,int					
 sne	macro	macro	gpr,gpr,gpr					

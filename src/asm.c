@@ -99,7 +99,8 @@ void asm_add_fixup(struct section *s, uint32_t offset, int size, int rtype,
 {
     struct fixup *f = new_record(FIX_FIELD, s, offset);
     f->size = size;
-    f->rtype = rtype;
+    f->is_unsigned = rtype == FIELD_UNSIGNED16;
+    f->rtype = f->is_unsigned ? R_MIPS_16 : rtype;
     f->v = *v;
 }
 
@@ -305,12 +306,12 @@ void asm_whole_number(struct value *v)
         v->tree_addend = v->i;
 }
 
-/* Does the 16-bit field of the instruction at P take an unsigned number, as
-   that of sltiu, andi, ori and xori does, not a signed one? */
-static int takes_unsigned(const unsigned char *p)
+/* Does the 16-bit field of F, in the instruction at P, take an unsigned
+   number, as that of andi, ori and xori does, not a signed one? */
+static int takes_unsigned(const struct fixup *f, const unsigned char *p)
 {
     uint32_t op = get_le32(p) >> 26;
-    return op == 0x0b || op == 0x0c || op == 0x0d || op == 0x0e;
+    return f->is_unsigned || op == 0x0c || op == 0x0d || op == 0x0e;
 }
 
 /* Add N to the field a relocation of type RTYPE patches at P.  The
@@ -565,7 +566,7 @@ static void patch(struct fixup *f, unsigned char *p)
         /* A floating point number goes in truncated, if it lies within the
            range before that. */
         if (f->size == 4 && v->type == T_FLOAT &&
-            !(takes_unsigned(p) ? v->f >= 0.0 && v->f < 65536.0
+            !(takes_unsigned(f, p) ? v->f >= 0.0 && v->f < 65536.0
                                 : v->f >= -32768.0 && v->f < 32768.0)) {
             msg_error_alone("Value out of range");
             return;
@@ -582,7 +583,7 @@ static void patch(struct fixup *f, unsigned char *p)
     }
     /* The 16-bit field of an instruction must hold the number. */
     if (f->rtype == R_MIPS_16 && f->size == 4 && 
-        !asm_fits(v->type == T_I128, n, 16, takes_unsigned(p))) {
+        !asm_fits(v->type == T_I128, n, 16, takes_unsigned(f, p))) {
         msg_error_alone("Value out of range");
         return;
     }
@@ -714,7 +715,7 @@ static void relocate_field(struct fixup *f)
          !addend_fits(wide, whole, -0x8000, 0x7fff)) ||
         (f->rtype == R_MIPS_16 &&
          !(f->size == 2 ? addend_fits(wide, whole, -0x8000, 0xffff)
-           : takes_unsigned(p) ? addend_fits(wide, whole, 0, 0xffff)
+           : takes_unsigned(f, p) ? addend_fits(wide, whole, 0, 0xffff)
                                : addend_fits(wide, whole, -0x8000, 0x7fff))) ||
         (v->kind == V_SYM &&
          (f->rtype == R_MIPS_32 || f->rtype == R_MIPS_64 || f->rtype == R_MIPS_HI16 ||

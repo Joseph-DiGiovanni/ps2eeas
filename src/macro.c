@@ -622,7 +622,7 @@ static const struct alu {
     {"xor", F_XOR, OP_XORI, UNSIGNED}, {"xori", F_XOR, OP_XORI, UNSIGNED},
     {"nor", F_NOR, OP_ORI, NOR}, {"nori", F_NOR, OP_ORI, NOR},
     {"slt", F_SLT, OP_SLTI, LESS}, {"slti", F_SLT, OP_SLTI, LESS},
-    {"sltu", F_SLTU, OP_SLTIU, UNSIGNED}, {"sltiu", F_SLTU, OP_SLTIU, UNSIGNED},
+    {"sltu", F_SLTU, OP_SLTIU, LESS}, {"sltiu", F_SLTU, OP_SLTIU, LESS},
 };
 
 /* OP rd,rs,V with an immediate no field takes (or a symbol): the value
@@ -726,7 +726,8 @@ static void set_op(const char *name, struct item *it, int n)
             load_const(t, k1, 1);
         } else {
             if (st.nomacro) {
-                fixup_insn(slti | rs_(rs) | rt_(rd), R_MIPS_16, &v1);
+                fixup_insn(slti | rs_(rs) | rt_(rd), is_unsigned ? FIELD_UNSIGNED16 : R_MIPS_16,
+                           &v1);
                 return;
             }
             if (!expanding())

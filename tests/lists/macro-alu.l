@@ -7167,13 +7167,13 @@ abss = 0x10;.text;.set noreorder;slti $5,abss;fwd:
   object 768
 .text;sltu $5,$6,-32768;fwd:
   exit 0
-  object 764
+  object 760
 .text;.set noreorder;sltu $5,$6,-9223372036854775808;fwd:
   exit 0
   object 768
 .text;.set noreorder;sltu $5,$6,-32768;fwd:
   exit 0
-  object 764
+  object 760
 .text;sltu $5,-9223372036854775808;fwd:
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -7437,13 +7437,13 @@ abss = 0x10;.text;.set noreorder;sltu $5,abss;fwd:
   object 768
 .text;sltiu $5,$6,-32768;fwd:
   exit 0
-  object 764
+  object 760
 .text;.set noreorder;sltiu $5,$6,-9223372036854775808;fwd:
   exit 0
   object 768
 .text;.set noreorder;sltiu $5,$6,-32768;fwd:
   exit 0
-  object 764
+  object 760
 .text;sltiu $5,-9223372036854775808;fwd:
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -30147,109 +30147,109 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 760
 .text;.set noat;sltu $5,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set nomacro;sltu $5,$6,3;fwd:
   exit 0
   object 760
 .text;.set nomacro;sltu $5,$6,32768;fwd:
-  exit 0
-  object 760
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;.set noat;sltu $5,$6,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;.set noat;sltu $5,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;sltu $5,$5,3;fwd:
   exit 0
   object 760
 .text;sltu $5,$5,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noreorder;sltu $5,$5,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;sltu $5,$5,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noat;sltu $5,$5,3;fwd:
   exit 0
   object 760
 .text;.set noat;sltu $5,$5,32768;fwd:
-  exit 0
-  object 760
+  msg p.s(4) : Error : Assembler does not have AT register available
+  exit 3
 .text;.set nomacro;sltu $5,$5,3;fwd:
   exit 0
   object 760
 .text;.set nomacro;sltu $5,$5,32768;fwd:
-  exit 0
-  object 760
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;.set noat;sltu $5,$5,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;.set noat;sltu $5,$5,32768;fwd:
-  exit 0
-  object 760
+  msg p.s(5) : Error : Assembler does not have AT register available
+  exit 3
 .text;sltu $0,$6,3;fwd:
   exit 0
   object 760
 .text;sltu $0,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noreorder;sltu $0,$6,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;sltu $0,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noat;sltu $0,$6,3;fwd:
   exit 0
   object 760
 .text;.set noat;sltu $0,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set nomacro;sltu $0,$6,3;fwd:
   exit 0
   object 760
 .text;.set nomacro;sltu $0,$6,32768;fwd:
-  exit 0
-  object 760
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;.set noat;sltu $0,$6,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;.set noat;sltu $0,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;sltu $5,$0,3;fwd:
   exit 0
   object 760
 .text;sltu $5,$0,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noreorder;sltu $5,$0,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;sltu $5,$0,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noat;sltu $5,$0,3;fwd:
   exit 0
   object 760
 .text;.set noat;sltu $5,$0,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set nomacro;sltu $5,$0,3;fwd:
   exit 0
   object 760
 .text;.set nomacro;sltu $5,$0,32768;fwd:
-  exit 0
-  object 760
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;.set noat;sltu $5,$0,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;.set noat;sltu $5,$0,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;sltu $1,$6,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
@@ -30257,7 +30257,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
 .text;sltu $1,$6,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 764
 .text;.set noreorder;sltu $1,$6,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
@@ -30265,27 +30265,27 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
 .text;.set noreorder;sltu $1,$6,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 764
 .text;.set noat;sltu $1,$6,3;fwd:
   exit 0
   object 760
 .text;.set noat;sltu $1,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set nomacro;sltu $1,$6,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
   object 760
 .text;.set nomacro;sltu $1,$6,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
-  exit 0
-  object 760
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;.set noat;sltu $1,$6,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;.set noat;sltu $1,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;sltu $5,$1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
@@ -30293,7 +30293,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
 .text;sltu $5,$1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 764
 .text;.set noreorder;sltu $5,$1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
@@ -30301,27 +30301,27 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
 .text;.set noreorder;sltu $5,$1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 764
 .text;.set noat;sltu $5,$1,3;fwd:
   exit 0
   object 760
 .text;.set noat;sltu $5,$1,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set nomacro;sltu $5,$1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
   object 760
 .text;.set nomacro;sltu $5,$1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
-  exit 0
-  object 760
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;.set noat;sltu $5,$1,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;.set noat;sltu $5,$1,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noat;sltu $5,3;fwd:
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
@@ -30380,8 +30380,8 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 856
 .text;.set nomacro;sltu $5,$6,ext+0x8000;fwd:
-  exit 0
-  object 856
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .comm cs,4;.text;.set nomacro;sltu $5,$6,cs;fwd:
   exit 0
   object 852
@@ -30440,8 +30440,8 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 856
 .text;.set nomacro;sltu $5,$5,ext+0x8000;fwd:
-  exit 0
-  object 856
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .comm cs,4;.text;.set nomacro;sltu $5,$5,cs;fwd:
   exit 0
   object 852
@@ -30500,8 +30500,8 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 856
 .text;.set nomacro;sltu $0,$6,ext+0x8000;fwd:
-  exit 0
-  object 856
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .comm cs,4;.text;.set nomacro;sltu $0,$6,cs;fwd:
   exit 0
   object 852
@@ -30560,8 +30560,8 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 856
 .text;.set nomacro;sltu $5,$0,ext+0x8000;fwd:
-  exit 0
-  object 856
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .comm cs,4;.text;.set nomacro;sltu $5,$0,cs;fwd:
   exit 0
   object 852
@@ -30630,8 +30630,8 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 856
 .text;.set nomacro;sltu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register
-  exit 0
-  object 856
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .comm cs,4;.text;.set nomacro;sltu $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
@@ -30702,8 +30702,8 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 856
 .text;.set nomacro;sltu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register
-  exit 0
-  object 856
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .comm cs,4;.text;.set nomacro;sltu $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
@@ -30897,109 +30897,109 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 760
 .text;.set noat;sltiu $5,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set nomacro;sltiu $5,$6,3;fwd:
   exit 0
   object 760
 .text;.set nomacro;sltiu $5,$6,32768;fwd:
-  exit 0
-  object 760
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;.set noat;sltiu $5,$6,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;.set noat;sltiu $5,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;sltiu $5,$5,3;fwd:
   exit 0
   object 760
 .text;sltiu $5,$5,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noreorder;sltiu $5,$5,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;sltiu $5,$5,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noat;sltiu $5,$5,3;fwd:
   exit 0
   object 760
 .text;.set noat;sltiu $5,$5,32768;fwd:
-  exit 0
-  object 760
+  msg p.s(4) : Error : Assembler does not have AT register available
+  exit 3
 .text;.set nomacro;sltiu $5,$5,3;fwd:
   exit 0
   object 760
 .text;.set nomacro;sltiu $5,$5,32768;fwd:
-  exit 0
-  object 760
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;.set noat;sltiu $5,$5,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;.set noat;sltiu $5,$5,32768;fwd:
-  exit 0
-  object 760
+  msg p.s(5) : Error : Assembler does not have AT register available
+  exit 3
 .text;sltiu $0,$6,3;fwd:
   exit 0
   object 760
 .text;sltiu $0,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noreorder;sltiu $0,$6,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;sltiu $0,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noat;sltiu $0,$6,3;fwd:
   exit 0
   object 760
 .text;.set noat;sltiu $0,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set nomacro;sltiu $0,$6,3;fwd:
   exit 0
   object 760
 .text;.set nomacro;sltiu $0,$6,32768;fwd:
-  exit 0
-  object 760
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;.set noat;sltiu $0,$6,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;.set noat;sltiu $0,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;sltiu $5,$0,3;fwd:
   exit 0
   object 760
 .text;sltiu $5,$0,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noreorder;sltiu $5,$0,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;sltiu $5,$0,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noat;sltiu $5,$0,3;fwd:
   exit 0
   object 760
 .text;.set noat;sltiu $5,$0,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set nomacro;sltiu $5,$0,3;fwd:
   exit 0
   object 760
 .text;.set nomacro;sltiu $5,$0,32768;fwd:
-  exit 0
-  object 760
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;.set noat;sltiu $5,$0,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;.set noat;sltiu $5,$0,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;sltiu $1,$6,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
@@ -31007,7 +31007,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
 .text;sltiu $1,$6,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 764
 .text;.set noreorder;sltiu $1,$6,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
@@ -31015,27 +31015,27 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
 .text;.set noreorder;sltiu $1,$6,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 764
 .text;.set noat;sltiu $1,$6,3;fwd:
   exit 0
   object 760
 .text;.set noat;sltiu $1,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set nomacro;sltiu $1,$6,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
   object 760
 .text;.set nomacro;sltiu $1,$6,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
-  exit 0
-  object 760
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;.set noat;sltiu $1,$6,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;.set noat;sltiu $1,$6,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;sltiu $5,$1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
@@ -31043,7 +31043,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
 .text;sltiu $5,$1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 764
 .text;.set noreorder;sltiu $5,$1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
@@ -31051,27 +31051,27 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
 .text;.set noreorder;sltiu $5,$1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 764
 .text;.set noat;sltiu $5,$1,3;fwd:
   exit 0
   object 760
 .text;.set noat;sltiu $5,$1,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set nomacro;sltiu $5,$1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
   object 760
 .text;.set nomacro;sltiu $5,$1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
-  exit 0
-  object 760
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;.set noat;sltiu $5,$1,3;fwd:
   exit 0
   object 760
 .text;.set noreorder;.set noat;sltiu $5,$1,32768;fwd:
   exit 0
-  object 760
+  object 764
 .text;.set noat;sltiu $5,3;fwd:
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
@@ -31130,8 +31130,8 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 856
 .text;.set nomacro;sltiu $5,$6,ext+0x8000;fwd:
-  exit 0
-  object 856
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .comm cs,4;.text;.set nomacro;sltiu $5,$6,cs;fwd:
   exit 0
   object 852
@@ -31190,8 +31190,8 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 856
 .text;.set nomacro;sltiu $5,$5,ext+0x8000;fwd:
-  exit 0
-  object 856
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .comm cs,4;.text;.set nomacro;sltiu $5,$5,cs;fwd:
   exit 0
   object 852
@@ -31250,8 +31250,8 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 856
 .text;.set nomacro;sltiu $0,$6,ext+0x8000;fwd:
-  exit 0
-  object 856
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .comm cs,4;.text;.set nomacro;sltiu $0,$6,cs;fwd:
   exit 0
   object 852
@@ -31310,8 +31310,8 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 856
 .text;.set nomacro;sltiu $5,$0,ext+0x8000;fwd:
-  exit 0
-  object 856
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .comm cs,4;.text;.set nomacro;sltiu $5,$0,cs;fwd:
   exit 0
   object 852
@@ -31380,8 +31380,8 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 856
 .text;.set nomacro;sltiu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register
-  exit 0
-  object 856
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .comm cs,4;.text;.set nomacro;sltiu $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
@@ -31452,8 +31452,8 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 856
 .text;.set nomacro;sltiu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register
-  exit 0
-  object 856
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .comm cs,4;.text;.set nomacro;sltiu $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0

@@ -353,8 +353,8 @@ b 1f;addu $2,$3,$4;1:nop
   exit 0
   object 712
 b 1f;sltiu $2,$3,-1;1:nop
-  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
-  exit 3
+  exit 0
+  object 712
 b 1f;andi $2,$3,-1;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3

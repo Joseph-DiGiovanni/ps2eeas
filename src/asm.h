@@ -99,6 +99,8 @@ enum fixkind {
 #define FIELD_HALF_LO (-3)
 /* The 16-bit immediate of sub and its kin: minus a number. */
 #define FIELD_NEG16 (-4)
+/* A 16-bit immediate that is unsigned whatever the instruction. */
+#define FIELD_UNSIGNED16 (-5)
 struct fixup {
     struct value v;         /* as read: V_SYM, V_SECT, V_LATE or V_CONST;
                                once settled, its value at the end of the
@@ -111,6 +113,7 @@ struct fixup {
     size_t at;              /* where it is in the kept contents of SECT */
     int size;               /* bytes of the field, or of each fill value */
     int rtype;              /* relocation type, or FIELD_FLOAT */
+    int is_unsigned;        /* FIELD_UNSIGNED16, RTYPE being R_MIPS_16 */
     int settled;            /* V is the value at the end */
     uint32_t count;         /* FIX_FILL: how many values */
     int hole;               /* FIX_FILL, FIX_SPACE: the area of the section */
