@@ -11160,7 +11160,7 @@ bgt $5,%lo(%lo(s)),.;.lcomm s,4
   msg p.s(2) : Error : Error in hex constant
   exit 3
 .word 0x1_
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Error in hex constant
   exit 3
 .word 0x_1
   msg p.s(2) : Error : Error in hex constant
