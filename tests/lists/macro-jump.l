@@ -20,7 +20,7 @@
   msg p.s(6) : Error : Value out of range
   exit 3
 absq = 0x12345;.text;j absq;fwd:
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Value out of range
   exit 3
 .extern es,4;.text;j es;fwd:
   exit 0
@@ -59,8 +59,8 @@ absq = 0x12345;.text;j absq;fwd:
   exit 0
   object 820
 abss = 0x10;.text;j abss;fwd:
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 784
 .text;.set noreorder;j ext;fwd:
   exit 0
   object 856
@@ -83,7 +83,7 @@ abss = 0x10;.text;j abss;fwd:
   msg p.s(7) : Error : Value out of range
   exit 3
 absq = 0x12345;.text;.set noreorder;j absq;fwd:
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Value out of range
   exit 3
 .extern es,4;.text;.set noreorder;j es;fwd:
   exit 0
@@ -122,8 +122,8 @@ absq = 0x12345;.text;.set noreorder;j absq;fwd:
   exit 0
   object 816
 abss = 0x10;.text;.set noreorder;j abss;fwd:
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 780
 .text;j $5;fwd:
   exit 0
   object 764
@@ -152,7 +152,7 @@ abss = 0x10;.text;.set noreorder;j abss;fwd:
   msg p.s(6) : Error : Value out of range
   exit 3
 absq = 0x12345;.text;jal absq;fwd:
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Value out of range
   exit 3
 .extern es,4;.text;jal es;fwd:
   exit 0
@@ -191,8 +191,8 @@ absq = 0x12345;.text;jal absq;fwd:
   exit 0
   object 820
 abss = 0x10;.text;jal abss;fwd:
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 784
 .text;.set noreorder;jal ext;fwd:
   exit 0
   object 856
@@ -215,7 +215,7 @@ abss = 0x10;.text;jal abss;fwd:
   msg p.s(7) : Error : Value out of range
   exit 3
 absq = 0x12345;.text;.set noreorder;jal absq;fwd:
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Value out of range
   exit 3
 .extern es,4;.text;.set noreorder;jal es;fwd:
   exit 0
@@ -254,8 +254,8 @@ absq = 0x12345;.text;.set noreorder;jal absq;fwd:
   exit 0
   object 816
 abss = 0x10;.text;.set noreorder;jal abss;fwd:
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 780
 .text;jal $5;fwd:
   exit 0
   object 764

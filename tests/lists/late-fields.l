@@ -1716,14 +1716,14 @@ teqi $2,0*%lo(b);b:
   exit 0
   object 752
 j 0*%lo(b);b=0x12345
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 724
 j 0*%lo(b)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 744
 j 0*%lo(b);b:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 756
 x=0*%lo(b);.word x;b=0x12345
   exit 0
   object 740

@@ -164,37 +164,37 @@ ror $2,$3,4
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;j ~(0x100000000020000000)
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Operand out of range
   exit 3
 .set nomacro;nop;j 0x100000000
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0x1000000000000
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Value out of range
   exit 3
 .set nomacro;nop;j -0x20000001
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffdfffffff
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffffffffffffdfffffff
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xefffffffffdfffffff
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xfffffffffffffff0
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xfffffffffffffffffffffffffffffff0
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 712
 .set nomacro;nop;j 4
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 712
 .set nomacro;nop;j 0x100000004
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Value out of range
   exit 3
 .set nomacro;nop;.set macro;.set noreorder;b 2f;jal -3
   msg p.s(8) : Error : Instruction is not allowed in a delay slot

@@ -849,8 +849,22 @@ static int fits(const struct opcode *op, int i, struct item *it)
             return 0;
         return v && imm_ok(v) && mem_offset_ok(op, v, 0) && in_range(op, i, v);
     case TOK_TARGET_CONST:
-        /* A jump target is always relocated (TOK_TARGET_SYM). */
-        return 0;
+        v = int_value(it);
+        if (v && v->kind == V_CONST && v->type == T_FLOAT) {
+            /* A jump target is no fraction: one within range is a bad
+               operand, others a bad value. */
+            miss = v->f >= (double)op->lo[i] && v->f < (double)op->hi[i] + 1 ? MISS_OPERAND
+                                                                             : MISS_RANGE;
+            return 0;
+        }
+        if (!v || !const_ok(op, i, v) || !in_range(op, i, v))
+            return 0;
+        /* Nor is it wider than a word, whatever its value. */
+        if (v->type != T_INT) {
+            miss = MISS_OPERAND;
+            return 0;
+        }
+        return 1;
     case TOK_SA: case TOK_IMM5: case TOK_IMM5_NEG: case TOK_CODE20: case TOK_CODE10H:
     case TOK_CODE10: case TOK_OP5: case TOK_PCR: case TOK_COFUN25:
         v = int_value(it);
@@ -890,9 +904,10 @@ static int fits(const struct opcode *op, int i, struct item *it)
         v = int_value(it);
         return v && const_ok(op, i, v);
     case TOK_TARGET_SYM:
-        /* A jump to anything: a number, or a half of an address, has
-           no relocation that stands for it, which the end finds. */
-        return int_value(it) != NULL;
+        /* A jump to anything but a number (a half of an address too,
+           which no relocation stands for). */
+        v = int_value(it);
+        return v && v->kind != V_CONST;
     case TOK_M_SYM:
         v = int_value(it);
         return v && v->kind != V_CONST && !v->reloc;
@@ -1396,6 +1411,11 @@ static void encode(const struct opcode *op, struct item *it)
                 expr_count_token();
                 fix = &x->v, rtype = R_DVP_U15_S3;
             }
+            break;
+        case TOK_TARGET_CONST:
+            /* The constant, shifted as a signed value, is merged in
+               whole: a negative one covers the opcode. */
+            w |= n >> 2 | (n & 0x80000000u ? 0xc0000000u : 0);
             break;
         case TOK_TARGET_SYM:
             asm_whole_number(&x->v);

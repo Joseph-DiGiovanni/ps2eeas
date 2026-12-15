@@ -1368,14 +1368,14 @@ b:;jal a-.
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 b:;j b-.
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 752
 b:;j .-b
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 752
 b:;jal b-.
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 752
 b:;lui $2,b-.
   exit 0
   object 752

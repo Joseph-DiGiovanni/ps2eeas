@@ -821,7 +821,7 @@
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set reorder;jal -0x8001 x
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;b 2f;jal 4 x;2:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
@@ -833,13 +833,13 @@
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .set nomacro;b 2f;jal 0x10000 $3;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;j 0x123456789 x
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;.set reorder;j 0x8000 x
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;b 2f;j 1 x;2:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
