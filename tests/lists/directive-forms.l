@@ -201,7 +201,7 @@ lw $2,*
   object 772
 b *
   exit 0
-  object 704
+  object 724
 b *+8
   exit 0
   object 704

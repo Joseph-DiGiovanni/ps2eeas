@@ -21,7 +21,7 @@
   object 756
 .half 100;$L1: ;1: nop;b 1b
   exit 0
-  object 716
+  object 732
 .comm f2,16,16; .ent f2;nop
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
@@ -61,7 +61,7 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   exit 3
 1: nop;.macro m;1: nop;.endm;b 1b
   exit 0
-  object 712
+  object 728
 .half 9;f1:;g1:;nop
   exit 0
   object 812
@@ -235,7 +235,7 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   object 884
 .half 1;g1: b .
   exit 0
-  object 760
+  object 780
 .if 0;1: 1: nop;1 : nop;1:nop;1:nop;.endif;.word 1b
   msg p.s(4) : Error : Syntax Error
   exit 3

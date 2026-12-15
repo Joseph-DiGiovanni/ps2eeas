@@ -957,7 +957,7 @@ static void branch_to(uint32_t op, int rs, int rt, const struct value *target)
 {
     if (failed)
         return;
-    branch_words(target);
+    pad_short_loop(target);
     if (emit_word_fixup(op | rs_(rs) | rt_(rt), R_MIPS_PC16, target))
         emit_delay_slot(OPF_DELAY);
 }

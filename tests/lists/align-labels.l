@@ -36,7 +36,7 @@ nop;.globl a;a:;.p2align 3;nop;.word a
   object 812
 nop;a:;.p2align 3;b:;nop;b b
   exit 0
-  object 824
+  object 840
 nop;a:;.p2align 3;nop;b a
   exit 0
-  object 776
+  object 792

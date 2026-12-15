@@ -1,39 +1,39 @@
 1:;bc1f 1b;sub.s $f0,$f1,$f0;div.s $f0,$f1,$f0
   exit 0
-  object 716
+  object 736
 1:;bc1f 1b;sub.s $f0,$f1,$f0;div.s $f2,$f1,$f3
   exit 0
-  object 716
+  object 736
 1:;bc1f 1b;div.s $f2,$f1,$f3
   exit 0
-  object 712
+  object 732
 1:;beq $2,$3,1b;div.s $f2,$f1,$f3
   exit 0
-  object 712
+  object 732
 1:;beq $2,$3,1b;addu $2,$3,$4;div.s $f2,$f1,$f3
   exit 0
-  object 716
+  object 736
 1:;beq $2,$3,1b;div $0,$2,$3
   exit 0
-  object 712
+  object 732
 1:;beq $2,$3,1b;addu $2,$3,$4;div $0,$2,$3
   exit 0
-  object 716
+  object 736
 1:;beq $2,$3,1b;addu $2,$3,$4;divu $0,$2,$3
   exit 0
-  object 716
+  object 736
 1:;beq $2,$3,1b;addu $2,$3,$4;div1 $0,$2,$3
   exit 0
-  object 716
+  object 736
 1:;beq $2,$3,1b;addu $2,$3,$4;sqrt.s $f0,$f1
   exit 0
-  object 716
+  object 736
 1:;beq $2,$3,1b;addu $2,$3,$4;rsqrt.s $f0,$f1,$f2
   exit 0
-  object 716
+  object 736
 1:;beq $2,$3,1b;addu $2,$3,$4;addu $2,$3,$4;div.s $f2,$f1,$f3
   exit 0
-  object 720
+  object 740
 1:;j 1b;addu $2,$3,$4;div.s $f2,$f1,$f3
   exit 0
   object 772
@@ -45,10 +45,10 @@ addu $2,$3,$4;div.s $f2,$f1,$f3
   object 708
 .set noreorder;1:;beq $2,$3,1b;addu $2,$3,$4;div.s $f2,$f1,$f3
   exit 0
-  object 712
+  object 732
 .set noreorder;1:;beq $2,$3,1b;nop;div $0,$2,$3
   exit 0
-  object 712
+  object 732
 .set noreorder;1:;beq $2,$3,1b;div $0,$2,$3;nop
   exit 0
-  object 712
+  object 732

@@ -75,7 +75,10 @@ int emit_word_fixup(uint32_t word, int rtype, const struct value *v);
 void emit_delay_slot(uint32_t flags);
 /* Is the statement, a padded one so far, refused under .set nomacro? */
 int insn_padding_refused(void);
-struct expr *branch_words(const struct value *target);
+/* Before a branch back to TARGET: pad a short loop with nops so that
+   the branch and its delay slot end the loop SHORT_LOOP words from the
+   label. */
+void pad_short_loop(const struct value *target);
 
 /* Print the "Use of AT register" warnings of the statement's operands,
    held until its first other message or its instruction. */

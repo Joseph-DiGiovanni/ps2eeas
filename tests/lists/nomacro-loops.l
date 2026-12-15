@@ -1,54 +1,54 @@
 f: nop;bgez $2,f
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 f: nop;beq $2,$3,f
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 f: nop;bc1t f
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 f: nop;beqz $2,f
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 f: nop;bnez $2,f
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 f: nop;bal f
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 f: nop;b f
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 f: nop;beql $2,$3,f
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 f: nop;bgezal $2,f
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 f: nop;bltzl $2,f
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 f: nop;bne $2,$0,f
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 .set noreorder;f: nop;bgez $2,f;nop
-  exit 0
-  object 760
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 .set noreorder;f: nop;b f;nop
-  exit 0
-  object 760
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 .set noreorder;f: nop;beq $2,$3,f;nop
-  exit 0
-  object 760
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 .set noreorder;.p2align 3;f: bgez $2,f;nop
   exit 0
-  object 760
+  object 784
 .set noreorder;.p2align 3;f: b f;nop
   exit 0
-  object 760
+  object 784
 .set noreorder;f: bgez $2,f;nop
   exit 0
-  object 756
+  object 776
 .set nomacro;nop;f: div.s $f1,$f2,$f3
   exit 0
   object 756
@@ -56,14 +56,14 @@ f: nop;bne $2,$0,f
   exit 0
   object 768
 .set nomacro;nop;f: bgez $2,f
-  exit 0
-  object 760
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 .set nomacro;nop;f: nop;.set macro;bgez $2,f
   exit 0
-  object 764
+  object 780
 f: nop;.set nomacro;bgez $2,f
-  exit 0
-  object 760
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 mtc1 $2,$f3;.set nomacro;add.s $f3,$f3,$f4
   msg p.s(5) : Error : Macro expansion is disabled
   exit 3
@@ -87,10 +87,10 @@ beq $2,$3,f;nop;.set nomacro;f: div.s $f1,$f2,$f3
   object 764
 .set nomacro;f: nop;nop;.set macro;nop;bgez $2,f
   exit 0
-  object 768
+  object 776
 f: nop;.set nomacro;nop;.set macro;bgez $2,f
   exit 0
-  object 764
+  object 776
 .set nomacro;.word 0;f: div.s $f1,$f2,$f3
   exit 0
   object 756

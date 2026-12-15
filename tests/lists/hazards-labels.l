@@ -21,7 +21,7 @@ mtc1 $2,$f0;foo:;div.s $f1,$f0,$f0
   object 708
 .set noreorder;1:;beq $2,$3,1b;div.s $f0,$f1,$f2
   exit 0
-  object 708
+  object 728
 .set noreorder;beq $2,$3,1f;nop;div.s $f0,$f1,$f2;1:;div.s $f0,$f1,$f2
   exit 0
   object 716
@@ -51,4 +51,4 @@ nop;.section .t2,"ax";foo:;nop;.text;div.s $f0,$f1,$f2
   object 828
 1:;bnel $2,$3,1b;div.s $f0,$f1,$f2
   exit 0
-  object 712
+  object 732

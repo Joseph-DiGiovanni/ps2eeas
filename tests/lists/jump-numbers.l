@@ -1,5 +1,5 @@
 .set nomacro;nop;j 0xffffffffffffffefffffffffdfffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x10000000000000000
   msg p.s(4) : Error : Value out of range
@@ -77,7 +77,7 @@ j ~(0x100000000020000000)
   msg p.s(2) : Error : Operand out of range
   exit 3
 .set noreorder;b x;j ~(0x100000000020000000)
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set noreorder;b x;j 0x100000000
   msg p.s(4) : Error : Value out of range
@@ -101,10 +101,10 @@ j -0x10000000000000000
   msg p.s(9) : Error : Operand out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef00000000dfffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee80000000dfffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7fffffffffffffffffffffffdfffffff
   msg p.s(4) : Error : Value out of range
@@ -116,13 +116,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffffdffffffe
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef00000000dffffffe
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee80000000dffffffe
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7fffffffffffffffffffffffdffffffe
   msg p.s(4) : Error : Value out of range
@@ -134,13 +134,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffffdffffffc
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef00000000dffffffc
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee80000000dffffffc
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7fffffffffffffffffffffffdffffffc
   msg p.s(4) : Error : Value out of range
@@ -188,13 +188,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffffffffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef00000000ffffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee80000000ffffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7fffffffffffffffffffffffffffffff
   msg p.s(4) : Error : Value out of range
@@ -206,13 +206,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffeffffffffffffffffe
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef00000000fffffffe
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee80000000fffffffe
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7ffffffffffffffffffffffffffffffe
   msg p.s(4) : Error : Value out of range
@@ -224,13 +224,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffeffffffffffffffffd
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef00000000fffffffd
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee80000000fffffffd
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7ffffffffffffffffffffffffffffffd
   msg p.s(4) : Error : Value out of range
@@ -242,13 +242,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffffefffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef00000000efffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee80000000efffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7fffffffffffffffffffffffefffffff
   msg p.s(4) : Error : Value out of range
@@ -260,13 +260,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffffbfffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef00000000bfffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee80000000bfffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7fffffffffffffffffffffffbfffffff
   msg p.s(4) : Error : Value out of range
@@ -278,13 +278,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff1fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef000000001fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee800000001fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7fffffffffffffffffffffff1fffffff
   msg p.s(4) : Error : Value out of range
@@ -296,13 +296,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff9fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef000000009fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee800000009fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7fffffffffffffffffffffff9fffffff
   msg p.s(4) : Error : Value out of range
@@ -365,13 +365,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff0fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef000000000fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee800000000fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7fffffffffffffffffffffff0fffffff
   msg p.s(4) : Error : Value out of range
@@ -383,13 +383,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff7fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef000000007fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee800000007fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7fffffffffffffffffffffff7fffffff
   msg p.s(4) : Error : Value out of range
@@ -401,13 +401,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffeffffffffffeffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef00000000feffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee80000000feffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7ffffffffffffffffffffffffeffffff
   msg p.s(4) : Error : Value out of range
@@ -437,13 +437,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffffcfffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffef00000000cfffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffee80000000cfffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0x7fffffffffffffffffffffffcfffffff
   msg p.s(4) : Error : Value out of range
@@ -458,13 +458,13 @@ j -0x10000000000000000
   msg p.s(4) : Error : Operand out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff0000ffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff000fffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff0000fffc
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff12345fff
   msg p.s(4) : Error : Operand out of range
@@ -503,34 +503,34 @@ j -0x10000000000000000
   msg p.s(4) : Error : Operand out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffeffffffffffffffffb
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffeffffffffffffffffc
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff3ffffffb
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff3ffffffc
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff01ffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff007fffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff00ffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff003fffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff40000001
   msg p.s(4) : Error : Operand out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffefffffffff3fffffff
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j 0xffff
   msg p.s(4) : Error : Value out of range
@@ -579,7 +579,7 @@ nop;j -0x100001
   exit 3
 nop;j -5
   exit 0
-  object 712
+  object 716
 .set noreorder;b x;j 0xffff
   msg p.s(4) : Error : Value out of range
   exit 3

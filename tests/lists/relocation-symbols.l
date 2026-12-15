@@ -9,10 +9,10 @@ f:;nop;j f+8;nop
   object 820
 f:;nop;b f;nop
   exit 0
-  object 764
+  object 780
 .globl f;f:;nop;b f;nop
   exit 0
-  object 752
+  object 768
 b ext;nop
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

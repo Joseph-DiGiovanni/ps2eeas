@@ -54,7 +54,7 @@ _f:;nop;.equ f,_f;jal f
   object 812
 _f:;nop;f=_f;b f
   exit 0
-  object 816
+  object 832
 _f:;nop;f=_f;lui $2,%hi(f);addiu $2,$2,%lo(f)
   exit 0
   object 880

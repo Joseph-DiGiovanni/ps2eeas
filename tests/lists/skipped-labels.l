@@ -73,7 +73,7 @@ small=4;.lcomm small,4;.word .-small
   exit 3
 .if 0;2:;.endif;$2A1: nop;2: b 2b
   exit 0
-  object 712
+  object 732
 .if 0;2 :;.endif;2: b 2b
   msg p.s(3) : Error : Syntax Error
   exit 3

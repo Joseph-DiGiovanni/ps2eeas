@@ -48,6 +48,7 @@ x=x+1;.word x;bgt $2,$3,d
   exit 3
 x=x+1;.word x;.set nomacro;nop;1:b 1b
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 x=x+1;.word x;.set nomacro;nop;1:j 1b
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
