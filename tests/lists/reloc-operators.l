@@ -625,7 +625,7 @@ x=%hi(z);.word x
   exit 0
   object 792
 x=%lo(y-z);.word x
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=~%lo(4);.word x
   exit 0

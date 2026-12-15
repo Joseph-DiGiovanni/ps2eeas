@@ -221,7 +221,7 @@ static void fdr_close(int at_file)
     }
     for (s = symbols; s; s = s->next) {
         struct lsym *l;
-        if (s->fdr != cur_fdr || s->kind != SYM_LABEL || s->section || s->global || s->weak
+        if (s->fdr != cur_fdr || !(s->kind == SYM_LABEL || (!at_file && expr_late_place(s))) || s->section || s->global || s->weak
             || s->type == STT_FUNC || (!st.file_seen && s->local_label))
             continue;
         l = new_lsym(f, s->name, NAME_OWN);
@@ -269,8 +269,13 @@ void mdebug_file(const char *p)
         }
         buf_putc(&name, c);
     }
-    if (!quoted || !*p || dir_check_end(p + 1)) {
-        st.file_seen = 1;
+    /* The equates are settled where a file ends, before what follows
+       the name is looked at. */
+    st.file_seen = 1;
+    if (cur_fdr < 0 || expr_check_equates(EQUATES_FILE)) {
+        /* Text after the name is an error, but the file is begun. */
+        if (quoted && *p)
+            dir_check_end(p + 1);
         fdr_close(1);
         new_fdr(buf_str(&name));
     }
@@ -576,6 +581,8 @@ void mdebug_stabs(const char *p)
     struct lsym *l;
     struct section *s;
     int t, address;
+    /* One in error is in a file all the same. */
+    fdr_cur();
     if (!(str = stab_string(&p)))
         return;
     if (*p != ',') {
@@ -602,8 +609,6 @@ void mdebug_stabs(const char *p)
     if (!expr_parse_keep(&p, &v))
         return;
     if (!address) {
-        if (v.kind == V_LATE)
-            expr_free(v.tree);
         if (v.kind != V_CONST || v.type == T_FLOAT) {
             msg_error("Constant integer expression required");
             return;
@@ -663,6 +668,7 @@ void mdebug_stabn(const char *p)
     struct symbol *sym;
     struct lsym *l;
     int t;
+    fdr_cur();
     if (!dir_read_const(&p, &type) || !read_comma_or_error(&p)
         || !dir_read_const(&p, &other) || !read_comma_or_error(&p)
         || !dir_read_const(&p, &desc) || !read_comma_or_error(&p))
@@ -677,10 +683,11 @@ void mdebug_stabn(const char *p)
         msg_error("Illegal name specified");
         return;
     }
+    sym = sym_getn(name, n);
+    expr_symbol(sym);
     if (t != N_SLINE) {
         if (!dir_check_end(p))
             return;
-        sym = sym_getn(name, n);
         l = new_stab(sym->name, t);
         l->value = (int32_t)sym->value;
         l->late = sym->kind == SYM_LABEL && !sym->section ? LATE_NONE : LATE_SYM;
@@ -688,7 +695,6 @@ void mdebug_stabn(const char *p)
         l->bracket = 1;
         return;
     }
-    sym = sym_getn(name, n);
     if (sym->kind != SYM_LABEL || sym->section) {
         msg_error("Name is not a label");
         return;
@@ -914,6 +920,18 @@ void mdebug_write(struct buf *out, uint32_t base, int file_sym)
 
     if (nfdrs == 0)
         fdr_cur();
+    /* An equate that seemed to be a place, but came to a number, is no
+       label. */
+    for (i = 0; i < nfdrs; i++) {
+        struct fdr *f = &fdrs[i];
+        int n = 0;
+        for (k = 0; k < f->nsyms; k++) {
+            const struct lsym *l = &f->syms[k];
+            if (!l->owner || l->owner_kept || l->owner->kind == SYM_LABEL)
+                f->syms[n++] = *l;
+        }
+        f->nsyms = n;
+    }
     with_lines = !st.file_seen;
     for (s = symbols; s; s = s->next)
         if (s->elf_index > nsyms_elf)

@@ -178,178 +178,142 @@ f:;f:li.s $f1,5
   msg p.s(3) : Error : Label f multiply defined
   exit 3
 x=a*2;a=x;.stabs"",36,0,0,a
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=a*2;a=x;.stabn 36,0,0,a
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(4) : Error : Unsupported stabn type 24
   exit 3
 x=a*2;a=x;.stabn 36,0,a,0
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Constant integer expression required
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x;.stabn 36,0,0,x
   msg p.s(3) : Error : Unsupported stabn type 24
   exit 3
 x=y+4;x=x+1;y=3;pref x,($3)
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Hint code must be a constant
-  exit 3
+  exit 0
+  object 740
 x=y+4;x=x+1;y=3;sgt(0x8000000000000000*0x10000000000000000;pref x,($3)
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(5) : Error : Missing / misplaced ')' in expression
-  msg p.s(6) : Error : Hint code must be a constant
+  msg p.s(6) : Error : Value out of range
   exit 3
 x=y+4;x=x+1;y=3;.word 1,2,3;pref x,($3)
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Hint code must be a constant
-  exit 3
+  exit 0
+  object 752
 x=y+4;x=x+1;y=3;.word(5*3;pref x,($3)
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(5) : Error : Missing / misplaced ')' in expression
-  msg p.s(6) : Error : Hint code must be a constant
   exit 3
 x=y+4;x=x+1;y=3;.word(5*3;lwu 0,($6);pref x,($3)
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(5) : Error : Missing / misplaced ')' in expression
-  msg p.s(7) : Error : Hint code must be a constant
   exit 3
 x=y+4;x=x+1;y=3;.octa 5,6,0x10000000000000000;pref x,($3)
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Hint code must be a constant
+  msg p.s(6) : Error : Value out of range
   exit 3
 x=y+4;x=x+1;y=3;.octa 5,6,0x10000000000000000;.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 800
 x=y+4;x=x+1;y=3;.octa 5,6,0x10000000000000003;.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 800
 x=y+4;x=x+1;y=3;.octa 5,6,7;.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 800
 x=y+4;x=x+1;y=3;.octa 5*3,2;.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 784
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000),2;.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 784
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 768
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x30000000000000000);.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 768
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x100000000000000000);.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 768
 x=y+4;x=x+1;y=3;.octa (5+0x10000000000000003);.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 768
 x=y+4;x=x+1;y=3;.octa (0x800000000000*2);.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 768
 x=y+4;x=x+1;y=3;sgt 0x80000000,2,0x1000000000;.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 x=y+4;x=x+1;y=3;lwu 0,($6);.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 768
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu 0,($6);.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 784
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu 0,($6);pref x,($3)
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(7) : Error : Hint code must be a constant
-  exit 3
+  exit 0
+  object 768
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu $2,($6);.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 784
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu $2,0($6);.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);nop;.octa x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 784
 .half u-;L1=foo<';.file 1"";.file 2"";u=y+z;.file 3
   msg p.s(2) : Error : Unexpected end of line in expression
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "L1"
+  msg p.s(7) : Error : Failed to evaluate "L1"
   exit 3
 L1=foo<';.file 1"";.file 2"";u=y+z;.file 3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "L1"
+  msg p.s(6) : Error : Failed to evaluate "L1"
   exit 3
 L1=foo<9;.file 1"";.file 2"";u=y+z;.file 3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "L1"
+  msg p.s(6) : Error : Failed to evaluate "L1"
   exit 3
 L1=foo+9;.file 1"";.file 2"";u=y+z;.file 3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "L1"
+  msg p.s(6) : Error : Failed to evaluate "L1"
   exit 3
 L1=foo+9;.file 1"";.file 2"";u=y+z
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "L1"
   exit 3
 L1=foo+9;.file 1"";.file 2"";u=y+z;.file 3"";v=y+9;.file 4""
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "L1"
+  msg p.s(6) : Error : Failed to evaluate "L1"
+  msg p.s(8) : Error : Failed to evaluate "L1"
   exit 3
 L1=foo+9;.file 1"";u=y+z;.file 3"";v=y+9;.file 4""
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "L1"
+  msg p.s(7) : Error : Failed to evaluate "L1"
   exit 3
 .file 1"";L1=foo+9;.file 2"";u=y+z;.file 3"";v=y+9;.file 4""
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "L1"
+  msg p.s(6) : Error : Failed to evaluate "L1"
+  msg p.s(8) : Error : Failed to evaluate "L1"
   exit 3
 .file 1"";L1=foo+9;.file 2"";u=y+z;.file 3"";v=y+9;.file 4"";.file 5
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "L1"
+  msg p.s(6) : Error : Failed to evaluate "L1"
+  msg p.s(8) : Error : Failed to evaluate "L1"
+  msg p.s(9) : Error : Failed to evaluate "L1"
   exit 3
 .file 1"";u=y+z;.file 3
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "u"
   exit 3
 .file 1"";.file 2"";u=y+z;.file 3
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "u"
   exit 3
 L1=foo+9;.file 1"";.file 2"";foo=5;u=y+z;.file 3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "L1"
+  msg p.s(7) : Error : Failed to evaluate "u"
   exit 3
 L1=foo+9;.file 1"";.file 2"";foo=5;u=y+z;.file 3"";.file 4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "L1"
+  msg p.s(7) : Error : Failed to evaluate "u"
+  msg p.s(8) : Error : Failed to evaluate "u"
   exit 3
 L1=foo+9;foo=5;.file 1"";.file 2"";u=y+z;.file 3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "u"
   exit 3

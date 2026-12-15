@@ -4144,7 +4144,7 @@ x=1<<1.5;.word x
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 x=1<<y;y=1.5;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Shift count must be an integer
   exit 3
 .word 1<<-1.5
   msg p.s(2) : Error : Shift count must be an integer

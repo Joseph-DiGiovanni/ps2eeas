@@ -212,7 +212,7 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $5,%lo(q);q=s-0.;s=0xffff
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .macro x;.MACRO y;.endm;.endm;x;y 1
   exit 0
@@ -426,173 +426,148 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   msg   in macro called from p.s(5)
   exit 3
 .file 1 "a";j=w+4;x=x+4;.file 2
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "j"
   exit 3
 .file 1 "a";x=x+4;j=w+4;.file 2
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .size x;.file 1 "a";j=w+4;x=x+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .size x;.file 1 "a";x=x+4;j=w+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .globl x;.file 1 "a";j=w+4;x=x+4;.file 2
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .word x;.file 1 "a";j=w+4;x=x+4;.file 2
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .size x,4;.file 1 "a";j=w+4;x=x+4;.file 2
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .file 1 "a";.size x;j=w+4;x=x+4;.file 2
   msg p.s(3) : Error : Missing / misplaced comma
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .file 1 "a";.size x,4;j=w+4;x=x+4;.file 2
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .file 1 "a";.globl x;j=w+4;x=x+4;.file 2
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .file 1 "a";.word x;j=w+4;x=x+4;.file 2
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .size x;j=w+4;x=x+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   exit 3
 .size x;.word 1;j=w+4;x=x+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
   exit 3
 .size q;.size x;.file 1 "a";j=w+4;x=x+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
   msg p.s(3) : Error : Missing / misplaced comma
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .size x;.file 1 "a";j=w+4;x=v+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .size x;.file 1 "a";j=w+4;x=j+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .size x;.file 1 "a";j=x+4;x=j+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .size x;.file 1 "a";j=x+4;x=x+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .size x;.file 1 "a";j=w+4;x=x+4
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
   exit 3
 .size j;.file 1 "a";j=w+4;x=x+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "j"
   exit 3
 .size x;.file 1 "a";j=4;x=x+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .size x;.file 1 "a";j=w;x=x+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .size x;.file 1 "a";j=w+4;x=x;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "j"
   exit 3
 .size x;.file 1 "a";j=w+4;.word x;x=x+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .size x;.file 1 "a";w:;j=w+4;x=x+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .lw x;.file 1;.ent x;x=%lo(y);.file 2
   msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 lw x;.file 1;.ent x;x=%lo(y);.file 2
   msg p.s(2) : Error : Illegal addressing mode
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .file 1;.ent x;x=%lo(y);.file 2
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .file 1;x=%lo(y);.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .file 1;x=y+4;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .file 1;.ent x;x=y+4;.file 2
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .file 1;.globl x;x=y+4;.file 2
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 .word x;.file 1;x=y+4;.file 2
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 .word x;.file 1;.ent x;x=y+4;.file 2
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .word x;.file 1;.ent x;x=y+4;.file 2;.end x
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .word x;.file 1;.ent x;x=y+4;.end x;.file 2
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "x"
   exit 3
 .ent x;x=y+4;.end x;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 .ent x;x=y+4;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent x;x:;x=y+4;.file 2
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .word x;.file 1;.ent x;y=x+4;.file 2
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "y"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .word x;.file 1;.ent x;x=5;.file 2
@@ -602,78 +577,72 @@ lw x;.file 1;.ent x;x=%lo(y);.file 2
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .word x;.file 1;.ent x;z=y+4;.file 2
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "z"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .word x;.ent x;z=y+4;.file 2
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "z"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .word x;.ent x;x=y+4;.file 2
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; lw x; .file 1; .ent x;x=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode
-  msg p.s(6) : Error : Value could not be calculated
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; .file 1; .ent x;x=%lo(y); .file 2
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; lw x; .file 1; .ent x;x=y+4; .file 2
   msg p.s(3) : Error : Illegal addressing mode
-  msg p.s(6) : Error : Value could not be calculated
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1"";x=%lo(y); .file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .file 1"";.word x;x=%lo(y); .file 2
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 .file 1"";lw x;x=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 lw x;.file 1;x=%lo(y); .file 2
   msg p.s(2) : Error : Illegal addressing mode
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 lw x;.file 1;.ent x;x=%lo(y); .file 2
   msg p.s(2) : Error : Illegal addressing mode
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .file 1"a"; lw x; .file 1; .ent x;x=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode
-  msg p.s(6) : Error : Value could not be calculated
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; foo x; .file 1; .ent x;x=%lo(y); .file 2
   msg p.s(3) : Error : Unrecognised opcode
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "x"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; .word x; .file 1; .ent x;x=%lo(y); .file 2
-  msg p.s(6) : Error : Value could not be calculated
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; .word x; .file 1;x=%lo(y); .file 2
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
+  object 52
 .file 1""; lw x; .file 1;x=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode
-  msg p.s(5) : Error : Value could not be calculated
   exit 3
 .file 1""; lw x; .file 1; .ent z;x=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode
-  msg p.s(6) : Error : Value could not be calculated
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; lw $2,x; .file 1; .ent x;x=%lo(y); .file 2
-  msg p.s(6) : Error : Value could not be calculated
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; lw x; .file 1; .ent x;x=%lo(4); .file 2
@@ -682,22 +651,24 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   exit 3
 .file 1""; lw x; .file 1; .ent x;z=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "z"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; lw x; .file 1;.word x;x=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode
-  msg p.s(6) : Error : Value could not be calculated
   exit 3
 .file 1"";w=z;z=q; .file 1;z=text;q=""%x
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=1%x
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=5
   exit 0
   object 812
@@ -705,39 +676,45 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   exit 0
   object 828
 .file 1"";w=z; .file 1;z=t;q=x+4
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
 .file 1"";w=q; .file 1;q=x+4
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";z=q; .file 1;z=text;q=x+4
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z;z=q;z=text;q=x+4
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
 .file 1"";w=z;z=q; .file 1;q=x+4
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z;z=q; .file 1;z=4;q=x+4
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;.file 2
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(9) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z+4;z=q; .file 1;z=text;q=x+4
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "w"
   exit 3
 .file 1"";w=z;z=q; .file 1;z=text;q=%lo(x)
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=%lo(5)
   exit 0
   object 812
 .file 1"";w=z;z=q; .file 1;q=%lo(x)
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z;z=q; .file 1;z=text;.word w
   exit 0
   object 952
@@ -766,17 +743,19 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   exit 0
   object 936
 .file 1"";z=q;w=z; .file 1;z=text;q=x+4
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;.word w
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;x=5;.word w
-  msg p.s(7) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 956
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;x=5
-  msg p.s(7) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 832
 .file 1"";w=z;z=q; .file 1;z=text;.globl w
   exit 0
   object 828
@@ -820,17 +799,19 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   exit 0
   object 956
 .file 1"";z=q;w=z; .file 1;z=text;.data;text:.text;q=x+4
-  msg p.s(9) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;.word w;.weak w
-  msg p.s(9) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "q"
   exit 3
+  object 52
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;x=5;.word w;.weak w
-  msg p.s(9) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 976
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;x=5
-  msg p.s(9) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 852
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;.globl w
   exit 0
   object 848
@@ -859,13 +840,13 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   exit 0
   object 992
 .file 1"";w=z;z=q;v=w+4; .file 1;z=text;.word v;q=3
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 .file 1"";w=z;z=q;.word w+4; .file 1;z=5;q=3
   exit 0
   object 876
 .file 1"";v=w+4;w=z;z=q; .file 1;z=5;.word v;q=3
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 .file 1"";v=w;w=z;z=q; .file 1;w=5;.word v;q=3
   exit 0
@@ -886,11 +867,11 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   exit 0
   object 876
 .file 1"";w=z;z=$3; .file 1;z=5;.word w
-  msg p.s(4) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 860
 .file 1"";w=z;z=$3; .file 1;z=5;addu $2,$2,w
-  msg p.s(4) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 876
 .file 1"";w=z;z=l;l:nop; .file 1;z=5;.word w
   exit 0
   object 912
@@ -913,7 +894,7 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   exit 0
   object 876
 .file 1"";.word w;w=z;z=q+4; .file 1;z=5;q=6
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "z"
   exit 3
 mtc0 $3,+$fp
   msg p.s(2) : Error : Illegal addressing mode
@@ -996,11 +977,9 @@ mtc0 $3,+r;.equr r,$5
   msg p.s(3) : Error : Unrecognised opcode
   exit 3
 x=$fp;mtc0 $3,+x
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 x=$fp;mtc0 $3,x
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 ctc1 $3,+$fp

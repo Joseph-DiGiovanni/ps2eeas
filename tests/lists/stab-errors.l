@@ -164,21 +164,18 @@ z=0;.stabs "",36,0,0,x/z x
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 z=x/w;w=0;.stabs "",36,0,0,z
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Division by zero
   exit 3
 z=x/w;w=0;.stabs "",36,0,0,z+1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Division by zero
   exit 3
 z=x/w;w=0;.stabs "",36,0,0,z x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Division by zero
   exit 3
 z=x/w;w=0;.stabs "",36,0,0,z+1 x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Division by zero
   exit 3
 z=x/w;w=0;.stabs "",36,0,0,(z+1)/0 x
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(4) : Error : Division by zero
   exit 3
 .stabn 68,0,1,x/0

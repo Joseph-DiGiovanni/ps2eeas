@@ -247,9 +247,8 @@ ulw $4,0x123456789a($5);.set mips1;l:div $2,$3;.fail .-l
   exit 3
 .set mips1;x=$6;addu $4,$5,x,9;l:div $2,$3;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(4) : Error : Illegal addressing mode
-  msg p.s(6) : Error : .fail 40
+  msg p.s(6) : Error : .fail 36
   exit 3
 .set mips1;.set noreorder;b 32;addu $4,$5,$6;l:div $2,$3;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line

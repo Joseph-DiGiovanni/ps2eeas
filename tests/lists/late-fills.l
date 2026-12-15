@@ -72,238 +72,201 @@
   msg p.s(3) : Error : Value out of range
   exit 3
 y=q+4;.byte y-4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,1,y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.bss;.fill 2,4,y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.word y-4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,,y+(0x500);.word 0,v+(4);q=8;.word 0
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Value out of range
   exit 3
 y=q+4;.word y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,1,y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 .fill 2,,y+4;.word 0;.word 0,v+4;y=v+4;.word 0
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,4,y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,4,4+y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 1,8,y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.word y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.byte y-4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 1,8,y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 892
 y=q+4;.word y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,4,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.byte y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.byte 4+y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=q+4;.fill 2,,y+(0x500);li $2,v+(4);q=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=q+4;.fill 2,1,4+y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 1,8,4+y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.bss;.fill 2,4,y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,1,y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 1,8,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.byte y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 888
 y=q+4;.fill 2,4,y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,4,y-4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 1,8,y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,4,4+y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 892
 y=q+4;.fill 2,4,y-4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,,y+(0x500);lw $2,0x12345+y($3);q=1+ofs;sw $2,q+0x12345;li $2,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(9) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=q+4;.fill 2,,y+(0x500);lw $2,0x12345+y($3);q=1+ofs;sw $2,q+0x12345;li $2,v+(4);ofs=8
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(7) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,1,4+y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.byte y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=q+4;.fill 2,4,y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 892
 y=q+4;.word y-4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.bss;.fill 2,4,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.bss;.fill 2,4,4+y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,1,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,1,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 888
 y=q+4;.byte y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.byte 4+y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=q+4;.word y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=q+4;.bss;.fill 2,4,y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,4,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 1,8,y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,1,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,4,y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,,y+(0x500);q=1+ofs;sw $2,q+0x12345;li $2,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=q+4;.word y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=q+4;.byte y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,4,y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.word y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 888
 y=q+4;.word y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.fill 2,,y;.word v;q=v;.word 0
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=q+4;.word 4+y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=q+4;.word y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=q+4;.byte y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 888
 y=q+4;.bss;.fill 2,4,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(4) : Error : Non zero data in bss section
   exit 3
 y=q+4;.bss;.fill 2,4,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3

@@ -56,9 +56,7 @@ void mdebug_end_input(void);
    leaves the line of the first bracket, or of the first of them,
    current. */
 void mdebug_late_line(void);
-/* Second pass: settle the stab values that needed the whole input.  A
-   symbol left another name of a symbol (not of a register) has no
-   entry of its own to write, which is an error. */
+/* Second pass: settle the stab values that needed the whole input. */
 void mdebug_finish(void);
 /* Second pass, after that: stop if the line numbers of a procedure, whose
    places go backwards from one section to another, cannot be written. */

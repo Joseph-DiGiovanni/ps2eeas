@@ -70,7 +70,7 @@ static void add(struct symbol *s, unsigned h)
     s->hash = h;
     s->scope = sym_scope;
     s->local_label = s->name[0] == '$' || s->name[0] == '@';
-    s->fdr = mdebug_fdr();
+    s->fdr = s->named_fdr = mdebug_fdr();
     s->link = tail;
     *tail = s;
     tail = &s->next;
@@ -234,6 +234,34 @@ uint32_t sym_place(const struct symbol *sym)
     case SYM_UNDEF: return sym->extern_size_set ? sym->extern_size : 0;
     case SYM_STRING: return sym->value;
     default: return 0;
+    }
+}
+
+void sym_copy(struct symbol *to, const struct symbol *from)
+{
+    to->kind = from->kind;
+    to->sect = from->sect;
+    to->value = from->value;
+    to->common_size = from->common_size;
+    to->weakext = from->weakext;
+    to->extern_seen = from->extern_seen;
+    to->extern_size_set = from->extern_size_set;
+    to->extern_size = from->extern_size;
+    to->tree = NULL;
+    to->referenced = 1;
+}
+
+const char *sym_register_spelling(const char *name, size_t len)
+{
+    struct symbol *s = lookup(name, len, 0);
+    if (!s)
+        return NULL;
+    for (;;) {
+        if (s->version)
+            s = s->version;
+        if (s->kind != SYM_REG || !s->alias)
+            return s->name;
+        s = s->alias;
     }
 }
 

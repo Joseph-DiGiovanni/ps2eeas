@@ -273,17 +273,17 @@ li $2,1.5+x;x=2
   exit 0
   object 720
 y=x-1.5;x=2;.word y
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 y=x-1.5;.word y;x=2
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .word y;y=x-1.5;x=2
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .word y-0.5;y=x+1;x=2
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .half x-1.5;x=2
   exit 0
   object 720
@@ -370,14 +370,14 @@ addiu $2,$3,1.5+x;x=2
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 .globl y;y=x-1.5;x=2
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 672
 .globl y;y=x+1.5;x=2
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 672
 .globl y;y=1.5-x;x=2
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 672
 .fill 2,1,x-1.5;x=3
   exit 0
   object 720
@@ -406,16 +406,16 @@ addiu $2,$3,1.5+x;x=2
   exit 0
   object 740
 .word x+0.5;x=y+0.5;y=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 y=x+0.5;.word y+0.5;x=1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 y=x+0.5;.word y*2;x=1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 y=x+0.5;.word y<<1;x=1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Can only shift integer values
   exit 3
 a:;.word b-a-1.5;nop;b:
   exit 0
@@ -442,8 +442,8 @@ lw $2,%lo(x+0.5)($3);x=8
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 .equ y,x-0.5;.word y;x=1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .octa x-0.5;x=5
   exit 0
   object 736

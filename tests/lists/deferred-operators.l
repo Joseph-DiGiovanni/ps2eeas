@@ -758,107 +758,111 @@ t=x;lui $2,t;x=0x18000
   exit 0
   object 816
 t=x+1;lui $2,t;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=-x;lui $2,t;x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%hi(x);lui $2,t;x=0x80008000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%lo(x);lui $2,t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%lo(x)+1;lui $2,t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Value out of range
   exit 3
 t=(%hi(x));lui $2,t;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x+1);lui $2,t;x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 740
 t=%hi(%lo(x));lui $2,t;x=0x80008000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 740
 t=x;addiu $2,$3,t
   exit 0
   object 848
 t=x*2;addiu $2,$3,t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 748
 t=-x;addiu $2,$3,t;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%lo(x);addiu $2,$3,t;x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%hi(x)+1;addiu $2,$3,t;x=0x80008000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 748
 t=%lo(x)+1;addiu $2,$3,t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=-%lo(x);addiu $2,$3,t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 748
 t=%hi(x+1);addiu $2,$3,t;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=x;li $2,t;x=5
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 t=x+1;li $2,t;x=0x80008000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 744
 t=x*2;li $2,t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);li $2,t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 744
 t=%lo(x);li $2,t;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%lo(x)+1;li $2,t;x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 744
 t=(%hi(x));li $2,t;x=0x80008000
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Value out of range
   exit 3
 t=-%lo(x);li $2,t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(%lo(x));li $2,t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 744
 t=x;.word t;x:
   exit 0
   object 844
 t=x*2;.word t;x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=-x;.word t;x=0x80008000
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Value out of range
   exit 3
 t=%hi(x);.word t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x)+1;.word t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%lo(x)+1;.word t;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=-%lo(x);.word t;x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%hi(x+1);.word t;x=0x80008000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%hi(%lo(x));.word t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 .fill 1,4,x+1;x=0x18000
   exit 0
@@ -1094,23 +1098,23 @@ la $2,%lo(x)+1;x=0x18000
   exit 0
   object 724
 t=%hi(x);.word t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%lo(x);.word t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%hi(x);lui $2,t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%lo(x);addiu $2,$2,t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%hi(x)+1;lui $2,t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .word %hi(x);x=y+1;y=0x18000
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 addiu $2,$2,%lo(x)+1;x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1133,8 +1137,8 @@ addiu $2,$2,%lo(x)+1
   exit 0
   object 728
 t=x*2;.dword t;x=0x40000000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 744
 .dword x+1;x=0x7fffffff
   exit 0
   object 728
@@ -1190,14 +1194,14 @@ dli $2,x*2;x=0x40000000
   exit 0
   object 728
 .dword x;x=y*2;y=0x40000000
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 744
 .dword x;x=y*2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .dword %hi(x);x=y*2;y=0x40000000
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 744
 .dword x==y;x=1;y=1
   exit 0
   object 744
@@ -1289,20 +1293,20 @@ jal x*2;x=0x80008000
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 t=%hi(x)
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x)+1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(%lo(x))
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%lo(x)*2
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%lo(x)*2;x=5;.word t
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740

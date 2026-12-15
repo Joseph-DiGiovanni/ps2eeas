@@ -17,7 +17,7 @@ y=x;.irp x,a,b;.word 1;.endr;.word y
   msg p.s(2) : Error : Illegal use of string in expression
   exit 3
 y=x+1;.irp x,a;nop;.endr
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Illegal use of string in expression
   exit 3
 y=x;.irpc x,a;nop;.endr
   exit 0
@@ -108,16 +108,16 @@ y=x;.irp x,"a";nop;.endr
   exit 0
   object 740
 y=x*2;.irp x,a;nop;.endr
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Illegal use of string in expression
   exit 3
 y=-x;.irp x,a;nop;.endr
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Illegal use of string in expression
   exit 3
 y=%lo(x);.irp x,a;nop;.endr
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Illegal use of string in expression
   exit 3
 y=w+x;.irp x,a;nop;.endr
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Illegal use of string in expression
   exit 3
 y=x;x=z;.irp x,a;nop;.endr
   exit 0
@@ -219,7 +219,6 @@ y=x;.irp x,a;nop;.endr;bad
   msg p.s(6) : Error : Unrecognised opcode
   exit 3
 y=$2;.irp $2,a;nop;.endr
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Symbol $2 is already defined
   msg p.s(5) : Error : Unexpected .endr
   exit 3
@@ -254,51 +253,50 @@ y=x;.irp x,a;nop;.endr;.section foo;.word 1,q
   exit 0
   object 900
 .equ x,y;y=q&v
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 x=y;y=q&v
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 .equiv x,y;y=q&v
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 .equ x,y;.equ y,q&v
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 x=y;z=x;y=q&v
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=q&v;x=y
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 .equ x,y;.equ z,x;y=q&v
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 .equ z,1;.equ x,y;y=q&v
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 .word x;x=y;y=q&v
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word x;.equ x,y;y=q&v
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;.equ x,y;y=q&v
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;x=y;y=q&v
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .equ x,y;y=q&v;.file 1;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 .equ x,y+1;y=q&v
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .equ x,y+1;y=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 672
 .equ x,y;y=5;.word x
   exit 0
   object 816
@@ -306,13 +304,13 @@ y=q&v;x=y
   exit 0
   object 844
 .globl y;.equ x,y;y=q&v
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 .globl x;.equ x,y;y=q&v
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 .equ x,y;y=a*1.5;a=1;.word x&1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .equ x,y;.globl x;.globl y;.equ z,q;.globl z
   exit 0
@@ -336,8 +334,10 @@ x=y;.globl x;.globl y;z=q;.globl z
   exit 0
   object 716
 .equ x,$2
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,x
   exit 0
   object 672
@@ -348,13 +348,13 @@ x=y;.globl x;.globl y;z=q;.globl z
   exit 0
   object 672
 .equiv x,x+1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .equ x,x+1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .equ $l,y;y=q&v
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 .equiv x,5;.equiv x,6
   msg p.s(3) : Error : Cannot redefine symbol x
@@ -379,7 +379,7 @@ x=y;.globl x;.globl y;z=q;.globl z
   exit 3
 .end x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : .end with no corresponding .ent
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .ent f;f:;.end x
   msg p.s(4) : Error : .end name does not match preceding .ent name
@@ -387,158 +387,163 @@ x=y;.globl x;.globl y;z=q;.globl z
   exit 3
 .ent f;f:;.end x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(4) : Error : .end name does not match preceding .ent name
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "x"
+  msg p.s(8) : Error : Failed to evaluate "x"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;f:;.end;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(4) : Error : Illegal name specified
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "q"
+  msg p.s(8) : Error : Failed to evaluate "q"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
+  msg p.s(6) : Error : Failed to evaluate "x"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .globl x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .type x,@object;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .size x,4;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .weak x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .extern x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .extern x,4;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .purgem x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : x is not a macro
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .ifdef x;.endif;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
 .ifndef x;.endif;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
 .if def(x);.endif;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Constant integer expression required
   msg p.s(3) : Error : Unexpected .endif
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
 .comm x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .lcomm x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Missing / misplaced comma
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .weakext x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .stabs "x",100,0,0,x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .frame $2,4,$3;.mask 0,x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : .frame without no corresponding .ent directive
   msg p.s(3) : Error : Constant integer expression required
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "x"
   exit 3
 .loc 1 x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .bgnb x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .macro x;.endm;.purgem x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "x"
   exit 3
 .macro m x;.endm;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
 .ent x+;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
+  msg p.s(6) : Error : Failed to evaluate "x"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .word x+;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unexpected end of line in expression
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .word x x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .word 1 x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .space x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Constant integer expression required
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .section x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .set x,1;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unrecognised option in .set directive
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .set x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unrecognised option in .set directive
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .gpword x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : .gpword not implemented
   exit 3
 .err x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : .err directive
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .cpload x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : .cpload not implemented
   exit 3
 .frame x,4,$31;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Register required
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .livereg x,4;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .alias x,$2;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .aent x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .def x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 lw x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Illegal addressing mode
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 lw $2 x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Illegal addressing mode
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 add $2,x,$3;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(2) : Error : Illegal addressing mode
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3

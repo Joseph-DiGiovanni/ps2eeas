@@ -175,12 +175,10 @@
   msg   in macro called from p.s(8)
   exit 3
 q=$3;.macro m q;addu $2,$2,q;.endm;m 1
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(4) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(6)
   exit 3
 q=$3;.macro m q;addu $2,$2,q;.endm;m 1;addu $2,$2,q
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(4) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(6)
   exit 3
@@ -314,14 +312,10 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 720
 .macro m x,y;add.s \x,\y,$f3;.endm;x=$f1;y=$f2;m x,y
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(7)
   exit 3
 .macro m x,y;addu \x,\y,$3;.endm;x=$4;y=$5;m y,x
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(7)
   exit 3
@@ -475,11 +469,8 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 744
 .macro m q;q=$3;addu $2,$2,q;.endm;m 1;.word q;q=9
-  msg p.s(3) : Error : Value could not be calculated
-  msg   in macro called from p.s(6)
-  msg p.s(4) : Error : Illegal use of macro parameter in expression
-  msg   in macro called from p.s(6)
-  exit 3
+  exit 0
+  object 724
 .macro m q;.equ q,1;.word q;.endm;m 1;.word q;q=9
   exit 0
   object 744
@@ -794,15 +785,8 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 744
 .macro m q;q=$3;addu $2,$2,q;.endm;m 1;m 2
-  msg p.s(3) : Error : Value could not be calculated
-  msg   in macro called from p.s(6)
-  msg p.s(4) : Error : Illegal use of macro parameter in expression
-  msg   in macro called from p.s(6)
-  msg p.s(3) : Error : Value could not be calculated
-  msg   in macro called from p.s(7)
-  msg p.s(4) : Error : Illegal use of macro parameter in expression
-  msg   in macro called from p.s(7)
-  exit 3
+  exit 0
+  object 708
 .macro m q;.equ q,1;.word q;.endm;m 1;m 2
   exit 0
   object 744
@@ -1223,9 +1207,8 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 720
 .irp q,1;q=$3;addu $2,$2,q;.endr
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Illegal use of string in expression
-  exit 3
+  exit 0
+  object 704
 .irp q,1;.equ q,1;.word q;.endr
   exit 0
   object 720
@@ -1478,11 +1461,8 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 720
 .macro m q;q=$3;addu $2,$2,q;.endm;m 1
-  msg p.s(3) : Error : Value could not be calculated
-  msg   in macro called from p.s(6)
-  msg p.s(4) : Error : Illegal use of macro parameter in expression
-  msg   in macro called from p.s(6)
-  exit 3
+  exit 0
+  object 704
 .macro m q;.equ q,1;.word q;.endm;m 1
   exit 0
   object 720
@@ -1780,11 +1760,8 @@ q:nop;.macro m q;q=5;q=q+1;.word q;.endm;m 1;.word q
   exit 0
   object 836
 q:nop;.macro m q;q=$3;addu $2,$2,q;.endm;m 1;.word q
-  msg p.s(4) : Error : Value could not be calculated
-  msg   in macro called from p.s(7)
-  msg p.s(5) : Error : Illegal use of macro parameter in expression
-  msg   in macro called from p.s(7)
-  exit 3
+  exit 0
+  object 816
 q:nop;.macro m q;.equ q,1;.word q;.endm;m 1;.word q
   exit 0
   object 836
@@ -2097,13 +2074,8 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 0
   object 720
 .macro n r;q=$3;addu $2,$2,q;.endm;.macro m q;n 1;.endm;m 1
-  msg p.s(3) : Error : Value could not be calculated
-  msg   in macro called from p.s(7)
-  msg   in macro called from p.s(9)
-  msg p.s(4) : Error : Illegal use of macro parameter in expression
-  msg   in macro called from p.s(7)
-  msg   in macro called from p.s(9)
-  exit 3
+  exit 0
+  object 704
 .macro n r;.equ q,1;.word q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
   object 720

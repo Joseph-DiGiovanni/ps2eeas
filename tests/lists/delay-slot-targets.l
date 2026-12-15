@@ -221,11 +221,9 @@ a:;b 1f;beq $2,$3,a*1;1:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 a:;x=a+4;b 1f;beq $2,$3,x;1:
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(5) : Error : Instruction is not allowed in a delay slot
   exit 3
 a:;x=a-4;b 1f;beq $2,$3,x;1:
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(5) : Error : Instruction is not allowed in a delay slot
   exit 3
 a:;b 1f;b a;1:
@@ -631,7 +629,7 @@ x=.;nop;beq $2,$3,x;nop
   exit 0
   object 760
 a:;x=a+0;nop;beq $2,$3,x;nop
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 .set nomacro;a:;nop;beq $2,$3,a+0;nop
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -835,9 +833,8 @@ lw $2,4((($3)))
   exit 0
   object 704
 x=$3;lw $2,4(x)
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Error in base register specification
-  exit 3
+  exit 0
+  object 704
 lw $2,(($3))
   exit 0
   object 704
@@ -923,9 +920,8 @@ lw $2,4(++$3)
   exit 0
   object 704
 x=$3;lw $2,4((x))
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Error in base register specification
-  exit 3
+  exit 0
+  object 704
 lw $2,4($3|0)
   msg p.s(2) : Error : Error in base register specification
   exit 3

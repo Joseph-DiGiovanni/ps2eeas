@@ -210,64 +210,41 @@
   msg p.s(8) : Error : Instruction is not allowed in a delay slot
   exit 3
 x=y+4;x=x+1;y=3;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 740
 x=y+4;y=3;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 740
 x=y+4;x=x+1;y=3;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=y+4;x=x+1;y=3;.set nomacro;li $2,x;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Macro expansion is disabled
-  msg p.s(7) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 744
 x=y+4;x=x+1;y=3;.set nomacro;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=y+4;x=x+1;y=3;.set nomacro;li $2,x+0
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 740
 x=y+4;x=x+1;y=3;.word x;.word x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 744
 x=y+4;x=x+1;y=3;x=x+1;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 740
 x=y+4;y=3;x=x+1;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 740
 x=y+4;z=x+1;y=3;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 756
 x=y+4;z=x+1;y=3;.set nomacro;li $2,z
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 756
 x=y+4;z=x+1;y=3;.set nomacro;li $2,z;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Macro expansion is disabled
-  msg p.s(7) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 760
 y=3;.set nomacro;li $2,y
   exit 0
   object 720
@@ -278,77 +255,47 @@ x=y;y=3;.set nomacro;li $2,x
   msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 x=y*4;y=3;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 740
 x=y*4;x=x*2;y=3;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 740
 x=y+4;x=x+1;y=3;.if x==8;nop;.endif
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Constant integer expression required
-  msg p.s(7) : Error : Unexpected .endif
-  exit 3
+  exit 0
+  object 740
 x=y+4;y=3;.if x==7;nop;.endif
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Constant integer expression required
-  msg p.s(6) : Error : Unexpected .endif
-  exit 3
+  exit 0
+  object 740
 x=y+4;y=3;.set nomacro;li $2,x;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Macro expansion is disabled
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 744
 x=y+4;x=x+1;y=3;.space x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Constant integer expression required
-  exit 3
+  exit 0
+  object 744
 x=y+4;x=x+1;y=3;.word 1;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(7) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 744
 x=y+4;x=x+1;y=3;seq 5,6,cs;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(5) : Error : Illegal addressing mode
   msg p.s(7) : Error : Macro expansion is disabled
   exit 3
 x=y+4;x=x+1;y=3;bad;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(5) : Error : Unrecognised opcode
-  msg p.s(7) : Error : Macro expansion is disabled
   exit 3
 x=y+4;x=x+1;y=3;seq 5,6,7;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(5) : Error : Illegal addressing mode
-  msg p.s(7) : Error : Macro expansion is disabled
   exit 3
 x=y+4;x=x+1;y=3;.word 1,2,3;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(7) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 752
 x=y+4;x=x+1;y=3;.word 1+1;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(7) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 744
 x=y+4;x=x+1;y=3;.word cs;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(7) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 836
 x=y+4;x=x+1;y=3;.word cs+1;.set nomacro;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(7) : Error : Macro expansion is disabled
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .set noreorder;1:ctc1 $2,$31;b 32;.set nomacro;b 32;bc1f 1b
   msg p.s(6) : Error : Instruction is not allowed in a delay slot

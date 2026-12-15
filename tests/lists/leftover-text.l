@@ -1,431 +1,322 @@
 a3=z0+5; .word a3+16;y=q+3; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;y=q+3; lw $2,1e10;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;y=q+3; lw $2,1e9;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;y=q+3; lw $2,1e5;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;y=q+3; lw $2,-1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;y=q+3; lw $2,-1e9;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;y=q+3; lw $2,1e30($5);z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;y=q+3; lw $2,1e5($5);z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;y=q+3; sw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;y=q+3; sw $2,1e5;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;y=q+3; lwc1 $f2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;y=q+3; la $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 a3=z0+5; .word a3+16;y=q+3; li $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 a3=z0+5; .word a3+16;y=q+3; ulw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 a3=z0+5; .word a3+16;y=q+3; addiu $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 a3=z0+5; .word a3+16;y=q+3; addu $2,1e5;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 a3=z0+5; .word a3+16;y=q+3; j 1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 a3=z0+5; .word a3+16;y=q+3; b 1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;x=1; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; lw $2,1e10;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; lw $2,1e9;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; lw $2,1e5;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; lw $2,-1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;x=1; lw $2,-1e9;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;x=1; lw $2,1e30($5);z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;x=1; lw $2,1e5($5);z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;x=1; sw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; sw $2,1e5;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; lwc1 $f2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; la $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; li $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; ulw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; addiu $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; addu $2,1e5;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; j 1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;x=1; b 1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); lw $2,1e10;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); lw $2,1e9;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); lw $2,1e5;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); lw $2,-1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); lw $2,-1e9;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); lw $2,1e30($5);z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); lw $2,1e5($5);z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); sw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); sw $2,1e5;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); lwc1 $f2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); la $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); li $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); ulw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); addiu $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); addu $2,1e5;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); j 1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Value out of range
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); b 1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 .word 1,2,3;a3=z0+5; .word a3+16; .word 1,2,7;y=q+3; lw $2,1e30;z0=0; .fail a3
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
   msg p.s(7) : Error : Cannot perform operation on a floating point value
-  msg p.s(9) : Error : Constant integer expression required
+  msg p.s(9) : Error : .fail 7
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,7;y=q+3; .word x+y; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Cannot perform operation on a floating point value
-  msg p.s(9) : Error : Constant integer expression required
+  msg p.s(9) : Error : .fail 7
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,1.5;y=q+3; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail 0
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,1.5; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 0
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,7; .word 1,2,1.5; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail 0
   exit 3
 a3=z0+5; .word a3+16; .dword 1,2,0x123456789a;y=q+3; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Warning : .fail 878082202
   exit 3
 a3=z0+5; .word a3+16; .octa 1,2,0x123456789abcdef0123;y=q+3; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail 0
   exit 3
 a3=z0+5; .word a3+16; .octa 1,2,0x123456789abcdef0123;y=q+3; lw $2,1e30;z0=0; .octa a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,foo; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,.; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,.+4; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 21
   exit 3
 a3=z0+5; .word a3+16; .word 0,0,0;.word 1,2,.+4; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail 0
   exit 3
 .word 1,2;a3=z0+5; .word a3+16; .word 1,2,9; .word .+4,.; lw $2,1e30;z0=0; .fail a3
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(7) : Error : Cannot perform operation on a floating point value
-  msg p.s(9) : Error : Constant integer expression required
+  msg p.s(9) : Error : .fail 9
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,9; .word 1+4; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail 5
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,9; .word foo-foo; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail 9
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,9;l:nop;m: .word m-l; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(7) : Error : Cannot perform operation on a floating point value
-  msg p.s(9) : Error : Constant integer expression required
+  msg p.s(9) : Error : .fail 4
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,9; .word 1.5+4; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail 0
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,9; .word -5; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail 9
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,9; .word 1,-5; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail -5
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,9; .word 1,-foo; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail 9
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,9; .word 1,%lo(foo); lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail 9
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,9; lw $2,foo; lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail 9
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,9; lw $2,foo; lw $2,1e30;z0=0; .word a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,9; .word 1.5+4; lw $2,1e30;z0=0; .float a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
   exit 3
 a3=z0+5; .word a3+16; .word 1,2,9; .word 1,2,1.5; lw $2,1e30;z0=0; .float a3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
   exit 3
 a3=z0+5; .word a3+16;y=q+3; lw $2,1e30; lw $2,4($3); lw $2,1e30;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
   msg p.s(7) : Error : Cannot perform operation on a floating point value
-  msg p.s(9) : Error : Constant integer expression required
+  msg p.s(9) : Error : .fail 21
   exit 3
 a4=z0+5; .word 1,a4+16; .word 1,2,3,4; .word 1,q+3; lw $2,1e30;z0=0; .fail a4
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Cannot perform operation on a floating point value
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 a4=z0+5; .word 1,a4+16; .word 1,2,3,4; .word 1,q+3; uld $2,1e30;z0=0; .fail a4
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(6) : Error : Value out of range
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;y=q+3; sw $2,1e30; .word 1,2;z0=0; .fail a3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Cannot perform operation on a floating point value
-  msg p.s(8) : Error : Constant integer expression required
+  msg p.s(8) : Error : .fail 21
   exit 3
 lw $2,"  
   exit 0

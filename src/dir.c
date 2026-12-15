@@ -66,7 +66,7 @@ int dir_read_const(const char **p, i128 *n)
     struct value v;
     if (!expr_parse(p, &v))
         return 0;
-    if (v.kind != V_CONST || v.type == T_FLOAT) {
+    if (v.kind != V_CONST || v.type == T_FLOAT || v.type == T_NONE) {
         msg_error("Constant integer expression required");
         return 0;
     }
@@ -713,8 +713,7 @@ static void d_fill(const char *p)
     i128 count, size = {1, 0};
     struct value v = value_int32(0);
     /* The number of the values is a token of the statement too. */
-    expr_count_token();
-    if (!dir_read_const(&p, &count))
+    if (!expr_number(i128_from_i64(0)) || !dir_read_const(&p, &count))
         return;
     if (dir_read_comma(&p)) {
         /* The size may be left out before a value. */

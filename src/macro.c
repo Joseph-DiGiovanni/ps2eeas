@@ -61,6 +61,7 @@ enum {
     F_SUBU = 0x23, F_AND = 0x24, F_OR = 0x25, F_XOR = 0x26, F_NOR = 0x27,
     F_SLT = 0x2a, F_SLTU = 0x2b, F_DADD = 0x2c, F_DADDU = 0x2d, F_DSUB = 0x2e,
     F_DSUBU = 0x2f, F_TGE = 0x30, F_TGEU = 0x31, F_TLT = 0x32, F_TLTU = 0x33,
+    F_DSLLV = 0x14, F_DSRLV = 0x16, F_DSRAV = 0x17,
     F_TEQ = 0x34, F_TNE = 0x36, F_DSLL = 0x38, F_DSRL = 0x3a, F_DSLL32 = 0x3c,
     F_DSRL32 = 0x3e, F_DSRA32 = 0x3f
 };
@@ -91,24 +92,38 @@ static void fail(const char *text)
     failed = 1;
 }
 
-/* N more tokens of the statement, which an expansion that failed has no
-   more of. */
-static void count_tokens(int n)
+/* The tokens that an expansion makes (expr.h).  One that failed makes none,
+   and one too many ends it. */
+static struct expr *token(struct expr *e)
 {
-    if (!failed && !expr_count_tokens(n))
+    if (expr_overrun())
         fail(too_complex);
+    return e;
 }
 
-static void count_number(const struct value *v)
+static struct expr *number(i128 n)
 {
-    if (!failed && !expr_count_number(v))
-        fail(too_complex);
+    return failed ? NULL : token(expr_number(n));
 }
 
-static void count_minus(const struct value *v)
+static struct expr *place(struct section *sect, uint32_t off)
 {
-    if (!failed && !insn_count_minus(v))
-        fail(too_complex);
+    return failed ? NULL : token(expr_place(sect, off));
+}
+
+static struct expr *copy(struct expr *e)
+{
+    return failed ? NULL : token(expr_copy(e));
+}
+
+static struct expr *minus(struct expr *e)
+{
+    return failed ? NULL : token(expr_minus(e));
+}
+
+static struct expr *make(int op, struct expr *l, struct expr *r)
+{
+    return failed ? NULL : token(expr_make(op, l, r));
 }
 
 /* $at, which .set noat forbids. */
@@ -425,17 +440,14 @@ static void load_address(int reg, const struct value *v)
 /* V plus one: the bound of a comparison made strict. */
 static struct value plus_one(const struct value *v)
 {
-    struct value w = *v, one = value_int32(1);
-    w.i = i128_add(w.i, i128_from_i64(1));
-    w.f += 1.0;     /* a floating point number stays one */
-    /* One is made a number of the type it is added to. */
-    if (v->kind == V_CONST)
-        one.type = v->type;
-    count_number(&one);
-    count_number(&w);
-    /* One is added to a half after that is taken. */
-    if (v->kind == V_SYM && v->form == F_DIFF && !v->half)
-        w = expr_diff_plus(v, 1);
+    struct value w = *v;
+    struct expr *e = make('+', v->node, number(i128_from_i64(1)));
+    if (v->kind == V_CONST) {
+        w.i = i128_add(w.i, i128_from_i64(1));
+        w.f += 1.0;     /* a floating point number stays one */
+    } else if (e) {
+        expr_operand(&w, e);
+    }
     return w;
 }
 
@@ -482,7 +494,7 @@ static void place_literal(struct section *lit, int n, struct value *v)
     v->kind = V_SECT;
     v->sect = lit;
     v->i = i128_from_u64(before + pad);
-    count_tokens(1);
+    place(lit, before + pad);
     sect_emit(lit, zero, (int)pad);
     if (lit == sect_cur())
         macro_start += pad + (uint32_t)n;
@@ -493,9 +505,11 @@ static void place_literal(struct section *lit, int n, struct value *v)
 static void load_literal(int rd, const struct value *v)
 {
     static const unsigned char zero[8];
-    struct value w;
+    struct value w, late = *v;
+    /* The place may take the token that the value is. */
+    late.tree = expr_keep(v->tree);
     place_literal(sect_lit8, 8, &w);
-    asm_add_fixup(sect_lit8, sect_offset(sect_lit8), 8, R_MIPS_64, v);
+    asm_add_fixup(sect_lit8, sect_offset(sect_lit8), 8, R_MIPS_64, &late);
     sect_emit(sect_lit8, zero, 8);
     if (literal_small()) {
         fixup_insn(OP_LD | rs_(GP) | rt_(rd), R_MIPS_GPREL16, &w);
@@ -506,28 +520,31 @@ static void load_literal(int rd, const struct value *v)
 }
 
 /* The value V, known only at the end, in REG: its high half by lui and the
-   low one by ori.  A copy of it, two operators and their numbers are
-   tokens of the statement. */
+   low one by ori. */
 static void load_late(int reg, const struct value *v)
 {
-    count_tokens(5);
+    struct expr *n = number(i128_from_i64(16)), *high = copy(v->node);
+    struct value h, l;
+    expr_late(&h, make('r', high, n));
+    n = number(i128_from_i64(0xffff));
+    expr_late(&l, make('&', v->node, n));
     if (!expanding())
         return;
-    fixup_insn(OP_LUI | rt_(reg), FIELD_HALF_HI, v);
-    fixup_insn(OP_ORI | rs_(reg) | rt_(reg), FIELD_HALF_LO, v);
+    fixup_insn(OP_LUI | rt_(reg), FIELD_HALF_HI, &h);
+    fixup_insn(OP_ORI | rs_(reg) | rt_(reg), FIELD_HALF_LO, &l);
 }
 
 /* li or dli (DBL) of a value known only at the end; dli takes it from a
    literal. */
 static void late_load(int dbl, int rd, struct value *v)
 {
-    asm_whole_number(v);
     single_ok = 1;
     if (dbl) {
+        asm_whole_number(v);
         load_literal(rd, v);
-        return;
+    } else {
+        load_late(rd, v);
     }
-    load_late(rd, v);
 }
 
 /* li, dli, la, dla, li.s and li.d. */
@@ -539,7 +556,7 @@ static void loader(const char *name, struct item *it)
         if (name[3] == 's') {
             uint32_t b = float_bits(&it[1].v);
             if (it[0].kind == IT_GPR) {
-                count_tokens(1);
+                number(i128_from_i64((int32_t)b));
                 load_const(rd, i128_from_u64(b), 1);
             } else if (b == 0) {
                 word(OP_MTC1 | rd_(rd));
@@ -559,22 +576,24 @@ static void loader(const char *name, struct item *it)
                     address_lo(OP_LWC1, rd, t, &v);
                 }
             } else if (expanding()) {
-                count_tokens(1);
+                number(i128_from_i64((int32_t)b));
                 load_const(AT, i128_from_u64(b), 1);
                 word(OP_MTC1 | rt_(AT) | rd_(rd));
             }
         } else {
             uint64_t b = double_bits(value_to_double(&it[1].v));
-            if (it[0].kind == IT_GPR && (st.isa == 1 || st.isa == 2)) {
+            int halves = it[0].kind == IT_GPR && (st.isa == 1 || st.isa == 2);
+            if (it[0].kind == IT_GPR && !halves)
+                number(i128_from_i64((int64_t)b));
+            if (halves) {
                 /* Registers of 32 bits take it by halves. */
                 if (!expanding())
                     return;
-                count_tokens(1);
+                number(i128_from_i64((int32_t)(uint32_t)b));
                 load_const(rd, i128_from_u64((uint32_t)b), 1);
-                count_tokens(1);
+                number(i128_from_i64((int32_t)(b >> 32)));
                 load_const((rd + 1) & 31, i128_from_u64(b >> 32), 1);
             } else if (it[0].kind == IT_GPR) {
-                count_tokens(1);
                 load_const(rd, i128_from_u64(b), 0);
             } else if (b == 0) {
                 word(OP_MTC1 | rd_(rd));
@@ -675,7 +694,7 @@ static void alu(const struct alu *op, int rd, int rs, const struct value *v, int
     if (op->kind == NOR && !expanding())
         return;
     if (op->kind == NEGATED)
-        count_minus(v);
+        minus(v->node);
     if (v->kind == V_CONST) {
         i128 k = value_int(v);
         /* Minus a 128-bit number is taken a word at a time. */
@@ -738,7 +757,7 @@ static void set_op(const char *name, struct item *it, int n)
         switch (kind) {
         case 'q':
             r_insn(F_XOR, rd, rs, rt);
-            count_tokens(1);
+            number(i128_from_i64(1));
             i_insn(OP_SLTIU, rd, rd, 1);
             break;
         case 'n': r_insn(F_XOR, rd, rs, rt); r_insn(F_SLTU, rd, 0, rd); break;
@@ -823,7 +842,10 @@ static void set_op(const char *name, struct item *it, int n)
     if (t >= 0)
         r_insn(kind == 'g' ? slt : F_XOR, rd, rs, t);
     switch (kind) {
-    case 'q': count_tokens(1); i_insn(OP_SLTIU, rd, rd, 1); break;
+    case 'q':
+        number(i128_from_i64(1));
+        i_insn(OP_SLTIU, rd, rd, 1);
+        break;
     case 'n': r_insn(F_SLTU, rd, 0, rd); break;
     default: i_insn(OP_XORI, rd, rd, 1); break;
     }
@@ -854,6 +876,23 @@ static void shift32(const char *name, struct item *it, int n)
     int k;
     if (amount(&it[n - 1].v, 64, &k))
         shift_insn(funct, it[0].reg, it[n - 2].reg, k - 32);
+}
+
+/* dsll32, dsrl32 and dsra32 by an amount that is no number: it plus 32 may
+   be one, if the token that it is becomes that 32. */
+static void shift32_late(const char *name, struct item *it, int n)
+{
+    uint32_t funct = name[2] == 'l' ? F_DSLLV : name[3] == 'l' ? F_DSRLV : F_DSRAV;
+    struct value v = it[n - 1].v;
+    struct expr *bits = number(i128_from_i64(32)), *sum = make('+', v.node, bits);
+    if (sum)
+        expr_operand(&v, sum);
+    if (v.kind != V_CONST) {
+        fail("Operand must be a constant");
+        return;
+    }
+    load_const(at(), value_int(&v), 1);
+    r_insn(funct, it[0].reg, AT, it[n - 2].reg);
 }
 
 /* rol and ror. */
@@ -959,8 +998,10 @@ static void muldiv(const char *name, struct item *it, int n)
     word(F_BREAK | 7u << 6);
     if (!is_unsigned) {
         int third = n == 3 ? rt : insn_third_register();
-        count_tokens(2);
-        i_insn(OP_ADDIU, at(), 0, 0xffff);
+        at();
+        number(i128_from_i64(-1));
+        i_insn(OP_ADDIU, AT, 0, 0xffff);
+        number(i128_from_i64(INT32_MIN));
         if (third < 0) {
             no_register();
             third = 0;
@@ -1001,7 +1042,7 @@ static void branch_to(uint32_t op, int rs, int rt, const struct value *target)
 {
     if (failed)
         return;
-    count_tokens(INSN_BRANCH_TOKENS);
+    token(branch_words(target));
     if (failed)
         return;
     if (emit_word_fixup(op | rs_(rs) | rt_(rt), R_MIPS_PC16, target))
@@ -1036,7 +1077,6 @@ static void branch(const char *name, struct item *it)
             rt = at();
             if (!expanding())
                 return;
-            asm_whole_number(&it[1].v);
             load_late(rt, &it[1].v);
             branch_to(op, it[0].reg, rt, target);
             return;
@@ -1062,43 +1102,40 @@ static void branch(const char *name, struct item *it)
             b = it[0].reg;
         }
         r_insn(cmp[i].is_unsigned ? F_SLTU : F_SLT, AT, a, b);
-    } else if (it[1].v.kind != V_CONST) {
-        struct value *v = &it[1].v;
+    } else {
+        struct value v = it[1].v;
         uint32_t slti = cmp[i].is_unsigned ? OP_SLTIU : OP_SLTI;
+        uint32_t slt = cmp[i].is_unsigned ? F_SLTU : F_SLT;
+        at();
         if (!expanding())
             return;
-        at();
-        if (v->reloc && !cmp[i].swap) {
+        if (cmp[i].swap) {
+            /* rs <= V is rs < V + 1. */
+            if (v.kind != V_CONST)
+                asm_whole_number(&v);
+            v = plus_one(&v);
+        }
+        if (v.kind == V_CONST) {
+            i128 k = value_int(&v);
+            int fits = imm_fits(&v, k, cmp[i].is_unsigned, 0);
+            if (!fits && !loadable(k)) {
+                fail(out_of_range);
+                return;
+            }
+            if (fits) {
+                i_insn(slti, AT, it[0].reg, (uint32_t)k.lo);
+            } else {
+                load_const(AT, k, 1);
+                r_insn(slt, AT, it[0].reg, AT);
+            }
+        } else if (v.reloc && !cmp[i].swap) {
             /* A half of an address goes in the immediate as it is. */
             fixup_insn(slti | rs_(it[0].reg) | rt_(AT),
-                       v->reloc == RELOC_HI ? R_MIPS_HI16 : R_MIPS_LO16, v);
+                       v.reloc == RELOC_HI ? R_MIPS_HI16 : R_MIPS_LO16, &v);
         } else {
-            /* Else the value is an address; rs <= V is rs < V + 1. */
-            asm_whole_number(v);
-            if (cmp[i].swap) {
-                struct value v1 = plus_one(v);
-                load_address(AT, &v1);
-            } else
-                load_address(AT, v);
-            r_insn(cmp[i].is_unsigned ? F_SLTU : F_SLT, AT, it[0].reg, AT);
-        }
-    } else {
-        /* rs <= K is rs < K + 1. */
-        struct value v = cmp[i].swap ? plus_one(&it[1].v) : it[1].v;
-        i128 k = value_int(&v);
-        int fits = imm_fits(&v, k, cmp[i].is_unsigned, 0);
-        if (!fits && !loadable(k)) {
-            fail(out_of_range);
-            return;
-        }
-        if (!expanding())
-            return;
-        at();
-        if (fits) {
-            i_insn(cmp[i].is_unsigned ? OP_SLTIU : OP_SLTI, AT, it[0].reg, (uint32_t)k.lo);
-        } else {
-            load_const(AT, k, 1);
-            r_insn(cmp[i].is_unsigned ? F_SLTU : F_SLT, AT, it[0].reg, AT);
+            asm_whole_number(&v);
+            load_address(AT, &v);
+            r_insn(slt, AT, it[0].reg, AT);
         }
     }
     {
@@ -1173,13 +1210,14 @@ static void memory(uint32_t op, int gpr_load, struct item *it)
             lo = (uint32_t)k.lo;
         } else if (a.v.type == T_FLOAT) {
             i_insn(OP_LUI, t, 0, 0);
+            expr_spoil_token();
             fail("Cannot perform operation on a floating point value");
             return;
         } else {
             /* Each half is worked out once its instruction is made. */
-            struct value low;
-            i_insn(OP_LUI, t, 0, (uint32_t)value_hi_lo(RELOC_HI, &a.v).i.lo);
-            count_tokens(1);
+            struct value high = value_hi_lo(RELOC_HI, &a.v), low;
+            i_insn(OP_LUI, t, 0, (uint32_t)high.i.lo);
+            number(high.i);
             if (failed)
                 return;
             low = expr_low_token(&a.v);
@@ -1220,23 +1258,25 @@ static void memory(uint32_t op, int gpr_load, struct item *it)
     address_lo(op, rt, t, &a.v);
 }
 
-/* The instruction WORD whose offset field holds the offset V (a
-   constant, or %lo of an address) plus ADD. */
-static void offset_insn(uint32_t word, const struct value *v, uint32_t add)
+/* The instruction WORD whose offset field holds the offset V, a constant
+   or %lo of an address. */
+static void offset_insn(uint32_t word, const struct value *v)
 {
-    struct value lo;
-    if (v->kind == V_CONST) {
-        i_insn(word, 0, 0, (uint32_t)value_int(v).lo + add);
-        return;
-    }
-    if (add && v->kind == V_SYM && v->form == F_DIFF) {
-        lo = expr_diff_plus(v, add);
-    } else {
-        lo = *v;
-        lo.i = i128_add(lo.i, i128_from_u64(add));
-        lo.f += add;
-    }
-    fixup_insn(word, R_MIPS_LO16, &lo);
+    if (v->kind == V_CONST)
+        i_insn(word, 0, 0, (uint32_t)value_int(v).lo);
+    else
+        fixup_insn(word, R_MIPS_LO16, v);
+}
+
+/* The offset V plus ADD, for the other instruction of a pair. */
+static struct value offset_plus(struct value *v, uint32_t add)
+{
+    struct value w;
+    if (v->kind == V_CONST)
+        return value_int32((int32_t)((uint32_t)value_int(v).lo + add));
+    w = expr_low_plus(v, add);
+    token(v->node);
+    return w;
 }
 
 /* Do the offset V (a constant, or %lo of an address) and V + ADD fit
@@ -1307,6 +1347,7 @@ static void unaligned(const char *name, struct item *it)
         {"usw", 0xa8000000, 0xb8000000, 4},
     };
     struct addr a = address_no_zero(&it[1]);
+    struct value next;      /* the offset of the byte or word further on */
     int rt = it[0].reg;
     size_t i;
     if (strncmp(name, "ulh", 3) == 0)
@@ -1326,8 +1367,9 @@ static void unaligned(const char *name, struct item *it)
                 a.base = 0;
             if (!failed && strcmp(name, "ulw") == 0)
                 hazard_merging();
-            offset_insn(u[i].left | rs_(a.base) | rt_(rt), &a.v, (uint32_t)u[i].size - 1);
-            offset_insn(u[i].right | rs_(a.base) | rt_(rt), &a.v, 0);
+            next = offset_plus(&a.v, (uint32_t)u[i].size - 1);
+            offset_insn(u[i].left | rs_(a.base) | rt_(rt), &next);
+            offset_insn(u[i].right | rs_(a.base) | rt_(rt), &a.v);
             if (name[3] == 'u') {
                 shift_insn(F_DSLL32, rt, rt, 0);
                 shift_insn(F_DSRL32, rt, rt, 0);
@@ -1342,12 +1384,13 @@ static void unaligned(const char *name, struct item *it)
         int add_zero = it[1].kind != IT_BASE && it[1].kind != IT_OFFBASE;
         a.base = -1;
         if (offset_fits(&a.v, 1)) {
+            next = offset_plus(&a.v, 1);
             if (add_zero)
                 no_register();
-            offset_insn(lb | rt_(at()), &a.v, 1);
+            offset_insn(lb | rt_(at()), &next);
             if (add_zero)
                 no_register();
-            offset_insn(OP_LBU | rt_(rt), &a.v, 0);
+            offset_insn(OP_LBU | rt_(rt), &a.v);
             shift_insn(F_SLL, AT, AT, 8);
         } else {
             unaligned_address(&a, add_zero);
@@ -1361,9 +1404,10 @@ static void unaligned(const char *name, struct item *it)
     /* ush */
     if (offset_fits(&a.v, 1)) {
         int base = a.base >= 0 ? a.base : 0;
-        offset_insn(OP_SB | rs_(base) | rt_(rt), &a.v, 0);
+        next = offset_plus(&a.v, 1);
+        offset_insn(OP_SB | rs_(base) | rt_(rt), &a.v);
         shift_insn(F_SRL, at(), rt, 8);
-        offset_insn(OP_SB | rs_(base) | rt_(AT), &a.v, 1);
+        offset_insn(OP_SB | rs_(base) | rt_(AT), &next);
         return;
     }
     unaligned_address(&a, 0);
@@ -1530,6 +1574,10 @@ static void expand(const char *name, struct item *it, int n)
     }
     if (strcmp(name, "dsll") == 0 || strcmp(name, "dsrl") == 0 || strcmp(name, "dsra") == 0) {
         shift32(name, it, n);
+        return;
+    }
+    if (strcmp(name, "dsll32") == 0 || strcmp(name, "dsrl32") == 0 || strcmp(name, "dsra32") == 0) {
+        shift32_late(name, it, n);
         return;
     }
     if (strcmp(name, "rol") == 0 || strcmp(name, "ror") == 0) {

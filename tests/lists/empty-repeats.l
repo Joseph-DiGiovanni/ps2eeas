@@ -32,5 +32,5 @@
   exit 0
   object 724
 x=1;.word x;x=2;.word x;x=$3;addu $2,$2,x;x=4;.word x
-  msg p.s(6) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 732

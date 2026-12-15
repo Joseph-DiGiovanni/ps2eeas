@@ -105,6 +105,8 @@ struct fixup {
     struct value v;         /* as read: V_SYM, V_SECT, V_LATE or V_CONST;
                                once settled, its value at the end of the
                                input */
+    struct expr *whole;     /* what the half is taken of that an equate in V
+                               names, or NULL */
     struct section *sect;
     struct srcpos pos;
     enum fixkind kind;

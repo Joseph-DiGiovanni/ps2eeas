@@ -272,31 +272,31 @@ f:;.space f
   msg p.s(2) : Error : Value out of range
   exit 3
 y=x*2
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=x*2;.word y
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=x/2
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=-x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=x-z
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=x*2;.word 1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=~x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=x*2;.word y+1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=x*2;lw $2,y
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 .size x,y;y:
   msg p.s(2) : Error : Constant integer expression required

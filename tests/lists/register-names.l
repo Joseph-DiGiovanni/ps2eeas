@@ -72,17 +72,17 @@ lw $2,4 ( $sp )
   exit 0
   object 704
 $$vf1=$f31;vadd $$vf1,vf2
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $$vf1=$f31;vadd $$vf1,$vf2
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $$vf1=$f31;vadd $$vf1,$vf2,$vf3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $$vf1=$3;vadd $$vf1,$vf2,$vf3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $$vf1=5;vadd $$vf1,$vf2,$vf3
   exit 0
   object 704
@@ -90,70 +90,60 @@ $$vf1=x;vadd $$vf1,$vf2,$vf3
   exit 0
   object 784
 $vf1=$3;vadd $vf1,$vf2,$vf3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $vf1=$f3;vadd $vf1,$vf2,$vf3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 vf1=$f3;vadd vf1,$vf2,$vf3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 vf1=$3;vadd $vf2,vf1,$vf3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $$vf1=$f3;vadd $vf2,$$vf1,$vf3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $$vf1=$f3;vmove $$vf1,$vf2
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $$vi1=$3;viadd $$vi1,$vi2,$vi3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $vi1=$3;viadd $vi1,$vi2,$vi3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $vi1=$3;viadd $vi2,$vi1,$vi3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $vf1=$3;vlqd. $vf1(
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $vf1=$3;vlqd $vf1(
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $vf1=$3;vlqd $vf1(1
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $vf1=$3;vlqd $vf1 (1)
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $vf1=$3;vlqd $vf1
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $vf1=$3;vlqd $vf1,
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Unexpected end of line in expression
   exit 3
 $vf1=$3;vadd $vf1(
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $vf1=$3;vadd $vf1+1
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $vf1=$3;vadd $vf1,$vf2+
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 $vf2=$3;vadd $vf1,$vf2(
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 $vf1=5;vlqd $vf1(
@@ -163,76 +153,69 @@ vlqd $vf1(
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 $vf1=$3;vlqd $vf1(,(--$vi2)
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $vf1=$3;vadd $vf1x(,$vf1,$vf2
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $$vf1=$f31;vadd $$vf1(
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $$vf1=$f31;vlqd $$vf1,(--$vi1)
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $$vf1=$f31;vaddx $$vf1,$vf2,$vf3x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $vi1=$3;cfc2 $2,$vi1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $vf1=$3;qmfc2 $2,$vf1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $vf1=$3;qmtc2 $2,$vf1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $vf1=$3;lqc2 $vf1,4($3)
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $vf1=$3;lqc2 $2,$vf1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
-$vi1=$3;ctc2 $vi1,$vi1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
-$vf1=$3;addu $vf1,$vf1,$vf1
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
+$vi1=$3;ctc2 $vi1,$vi1
+  exit 0
+  object 704
+$vf1=$3;addu $vf1,$vf1,$vf1
+  exit 0
+  object 704
 $ACC=$3;vadda $ACC,$vf1,$vf2
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 ACC=$3;vadda ACC,$vf1,$vf2
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 Q=$3;vaddq $vf1,$vf2,Q
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $Q=$3;vaddq $vf1,$vf2,$Q
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $Q=5;vaddq $vf1,$vf2,$Q
   exit 0
   object 704
 $vf40=$3;vadd $vf1,$vf2,$vf40
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Illegal register usage
   exit 3
 $vf1x=$3;vaddx $vf1,$vf2,$vf1x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $vi1=$3;vlqi $vf1,($vi1++)
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $3=$vi1;vlqi $vf1,($3++)
   msg p.s(3) : Error : Syntax error in expression
   exit 3
 $vf1=$3;vmove $vf1 x,$vf2
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 .equr $3,$4;addu $2,$3,$3
@@ -279,7 +262,6 @@ $3=5;.equr $3,$4;addu $2,$3,$3
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
 $3=$5;.equr $3,$4;addu $2,$3,$3
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Unrecognised opcode
   exit 3
 .equr .x,$3;addu $2,.x,.x
@@ -300,14 +282,10 @@ m .macro;.endm;.equr m,$3
   msg p.s(2) : Error : Unrecognised opcode
   exit 3
 x=$4;.equr x,$5;addu $2,x,x
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Unrecognised opcode
-  msg p.s(4) : Error : Illegal addressing mode
   exit 3
 .equr x,$4;x=$5;addu $2,x,x
   msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Illegal addressing mode
   exit 3
 .equr x,$4;y=x;.equr x,$5;addu $2,x,y
   msg p.s(2) : Error : Unrecognised opcode
@@ -315,9 +293,7 @@ x=$4;.equr x,$5;addu $2,x,x
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 x=$4;y=x;.equr x,$5;addu $2,x,y
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(4) : Error : Unrecognised opcode
-  msg p.s(5) : Error : Illegal addressing mode
   exit 3
 y=x;.equr x,$4;addu $2,y,x;.equr x,$5;addu $2,y,x
   msg p.s(3) : Error : Unrecognised opcode
@@ -335,7 +311,6 @@ y=x;.equr y,$4;addu $2,y,x
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
 y=x;x=$3;.equr y,$4;addu $2,y,x
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(4) : Error : Unrecognised opcode
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
@@ -347,7 +322,6 @@ y=x;x=$3;.equr y,$4;addu $2,y,x
   exit 3
 .equr $3,$4;x=$3;.equr $3,$5;addu $2,$3,x
   msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(4) : Error : Unrecognised opcode
   exit 3
 .equr $3,$4;$3=5;.word $3
@@ -367,13 +341,13 @@ y=x;x=$3;.equr y,$4;addu $2,y,x
   exit 3
 .equr x,$4;.equ x,$6;addu $2,x,x
   msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Illegal addressing mode
+  msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
   exit 3
 .equr x,$4;.equiv x,$6;addu $2,x,x
   msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Illegal addressing mode
+  msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
   exit 3
 .equr x,$f4;.equr x,$5;addu $2,x,x
   msg p.s(2) : Error : Unrecognised opcode

@@ -1,271 +1,333 @@
 x1=y+1;x2=x1+1;y=5;L1=foo+9;.file 1;.file 2"";.file 3
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
   exit 3
 x1=y+1;x2=x1+1;y=5;L1=foo+9;.file 1;.file 2"";.file 3;.file 4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
+  msg p.s(9) : Error : Failed to evaluate "x1"
   exit 3
 x1=y+1;x2=x1+1;y=5;L1=foo+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
+  msg p.s(9) : Error : Failed to evaluate "x1"
   exit 3
 x1=y+1;x2=x1+1;y=5;.word foo+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
+  msg p.s(9) : Error : Failed to evaluate "x1"
   exit 3
 x1=y+1;x2=x1+1;.word foo+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
   exit 3
 x1=y+1;x2=x1+1;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 944
 x1=y+1;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 924
 x1=y+1;L1=foo+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x1"
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
   exit 3
 L1=foo+9;L2=bar+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "L1"
+  msg p.s(6) : Error : Failed to evaluate "L1"
+  msg p.s(7) : Error : Failed to evaluate "L1"
   exit 3
 x1=y+1;L1=foo+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "L1"
+  msg p.s(7) : Error : Failed to evaluate "L1"
+  msg p.s(8) : Error : Failed to evaluate "L1"
   exit 3
 x1=y+1;x2=x1+1;y=5;L1=foo;.word 1,2,L1;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "x1"
+  msg p.s(9) : Error : Failed to evaluate "x1"
+  msg p.s(10) : Error : Failed to evaluate "x1"
   exit 3
 x1=y+1;x2=x1+1;y=5;.word 1,2,foo;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
+  msg p.s(9) : Error : Failed to evaluate "x1"
   exit 3
 x1=y+1;x2=x1+1;y=5;.word 1,2,foo;L1=bar+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "x1"
+  msg p.s(9) : Error : Failed to evaluate "x1"
+  msg p.s(10) : Error : Failed to evaluate "x1"
   exit 3
 x1=y+1;x2=x1+1;y=5;L1=bar+9;.word 1,2,foo;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "x1"
+  msg p.s(9) : Error : Failed to evaluate "x1"
+  msg p.s(10) : Error : Failed to evaluate "x1"
   exit 3
 x1=y+1;x2=x1+1;y=5;L1=bar+9;.word 1,2,3;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "L1"
+  msg p.s(9) : Error : Failed to evaluate "L1"
+  msg p.s(10) : Error : Failed to evaluate "L1"
   exit 3
 x1=y+1;x2=x1+1;L1=bar+9;.word 1,2,3;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
+  msg p.s(9) : Error : Failed to evaluate "x1"
   exit 3
 x1=y+1;x2=x1+1;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "L1"
+  msg p.s(8) : Error : Failed to evaluate "L1"
+  msg p.s(9) : Error : Failed to evaluate "L1"
   exit 3
 x1=y+(foo+9);L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
   exit 3
 x1=y+(foo+9);y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x1"
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
   exit 3
 x1=(foo+9)+y;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x1"
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
   exit 3
 x1=(foo+9)+y;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
   exit 3
 x1=foo+y;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
   exit 3
 x1=y+foo;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
   exit 3
 x1=y-foo;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
   exit 3
 x1=y*foo;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
   exit 3
 x1=(foo+9)-y;L1=bar+9;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
   exit 3
 x1=(foo+9)*y;L1=bar+9;y=1;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
   exit 3
 x1=foo*y;L1=bar+9;y=1;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "L1"
+  msg p.s(7) : Error : Failed to evaluate "L1"
+  msg p.s(8) : Error : Failed to evaluate "L1"
   exit 3
 x1=foo*y;L1=bar+9;y=2;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x1"
+  msg p.s(7) : Error : Failed to evaluate "x1"
+  msg p.s(8) : Error : Failed to evaluate "x1"
   exit 3
 t=(bar+z)+w;z=1;w=1;.file 1"";.file 2;.file 3;.file 4
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "t"
+  msg p.s(7) : Error : Failed to evaluate "t"
+  msg p.s(8) : Error : Failed to evaluate "t"
   exit 3
 t=(bar+z+1);z=1;.file 1;.file 2"";.file 3;.file 4
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "t"
+  msg p.s(6) : Error : Failed to evaluate "t"
+  msg p.s(7) : Error : Failed to evaluate "t"
   exit 3
 t=bar+z;z=1;.file 1;.file 2"";.file 3;.file 4
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "t"
+  msg p.s(6) : Error : Failed to evaluate "t"
+  msg p.s(7) : Error : Failed to evaluate "t"
   exit 3
 t=(bar+z+1);L=foo+1;z=1;.file 1;.file 2"";.file 3;.file 4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "t"
+  msg p.s(7) : Error : Failed to evaluate "t"
+  msg p.s(8) : Error : Failed to evaluate "t"
   exit 3
 t=(bar+z)+w;L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "t"
+  msg p.s(8) : Error : Failed to evaluate "t"
+  msg p.s(9) : Error : Failed to evaluate "t"
+  msg p.s(10) : Error : Failed to evaluate "t"
   exit 3
 t=(bar+z)+w;u=t;L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "t"
+  msg p.s(9) : Error : Failed to evaluate "t"
+  msg p.s(10) : Error : Failed to evaluate "t"
+  msg p.s(11) : Error : Failed to evaluate "t"
   exit 3
 t=(bar+z)+w;L=t+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "t"
+  msg p.s(8) : Error : Failed to evaluate "t"
+  msg p.s(9) : Error : Failed to evaluate "t"
+  msg p.s(10) : Error : Failed to evaluate "t"
   exit 3
 t=(bar+z)+w;L=t+v;z=1;w=1;v=1;.file 1;.file 2"";.file 3;.file 4;.file 5;.file 6
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "t"
+  msg p.s(9) : Error : Failed to evaluate "t"
+  msg p.s(10) : Error : Failed to evaluate "t"
+  msg p.s(11) : Error : Failed to evaluate "t"
+  msg p.s(12) : Error : Failed to evaluate "t"
   exit 3
 t=(z+bar)+w;L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "t"
+  msg p.s(8) : Error : Failed to evaluate "t"
+  msg p.s(9) : Error : Failed to evaluate "t"
+  msg p.s(10) : Error : Failed to evaluate "t"
   exit 3
 t=w+(bar+z);L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "t"
+  msg p.s(8) : Error : Failed to evaluate "t"
+  msg p.s(9) : Error : Failed to evaluate "t"
+  msg p.s(10) : Error : Failed to evaluate "t"
   exit 3
 t=w+(z+bar);L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "t"
+  msg p.s(8) : Error : Failed to evaluate "t"
+  msg p.s(9) : Error : Failed to evaluate "t"
+  msg p.s(10) : Error : Failed to evaluate "t"
   exit 3
 t=(bar-z)+w;L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "t"
+  msg p.s(8) : Error : Failed to evaluate "t"
+  msg p.s(9) : Error : Failed to evaluate "t"
+  msg p.s(10) : Error : Failed to evaluate "t"
   exit 3
 t=(bar-z)-w;L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "t"
+  msg p.s(8) : Error : Failed to evaluate "t"
+  msg p.s(9) : Error : Failed to evaluate "t"
+  msg p.s(10) : Error : Failed to evaluate "t"
   exit 3
 t=(bar+z)-w;L=foo+1;z=1;w=1;.file 1;.file 2"";.file 3;.file 4;.file 5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Failed to evaluate "t"
+  msg p.s(8) : Error : Failed to evaluate "t"
+  msg p.s(9) : Error : Failed to evaluate "t"
+  msg p.s(10) : Error : Failed to evaluate "t"
   exit 3
 t=bar+z+w+v;L=foo+1;z=1;w=1;v=1;.file 1;.file 2"";.file 3;.file 4;.file 5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "t"
+  msg p.s(9) : Error : Failed to evaluate "t"
+  msg p.s(10) : Error : Failed to evaluate "t"
+  msg p.s(11) : Error : Failed to evaluate "t"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-x($3)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,x($3)
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 892
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,y($3)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Illegal addressing mode
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-y($3)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.word -x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.word -y
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.word -q
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.word x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 876
 x=y;y=$3;w=w;.file 1"";.file 1;.word q
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 912
 x=y;y=$3;w=w;.file 1"";.file 1;.word 1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 820
 x=y;y=$3;w=w;.file 1"";.file 1;.word w
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 876
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-x($3)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-y
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-q
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-q($3)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-$3
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,-x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,-$3
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,-y
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 892
 x=y;y=$3;w=w;.file 1"";.file 1;b x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;b y
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Illegal addressing mode
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;b q
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;j x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 880
 x=y;y=$3;w=w;.file 1"";.file 1;u=x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 788
 x=y;y=$3;w=w;.file 1"";.file 1;u=-x
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(8) : Error : Failed to evaluate "u"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;li $2,x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;li $2,-x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;la $2,-x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=5;w=w;.file 1"";.file 1;sw $2,-x($3)
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
@@ -293,99 +355,103 @@ w=w;.file 1"";.file 1;sw $2,-x($3)
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 w=w;.file 1"";.file 1;x=y;y=$3;sw $2,-x($3)
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.word w;sw $2,-x($3)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;sw $2,-x($3)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-x($3);sw $2,-x($3)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-x($3);sw $2,-y($3);sw $2,-q($3)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(9) : Error : Required relocation can't be represented in ELF format
+  msg p.s(9) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;.file 1"a";.file 2"b";y=$4;addu $2,x,x
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : Value could not be calculated
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
 x=y;y=$3;.file 1"a";.file 2"b";.file 3"c";y=$4;addu $2,x,x
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
   msg p.s(8) : Error : Illegal addressing mode
   exit 3
 x=y;y=$3;y=$4;addu $2,x,x
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 x=y;y=$3;addu $2,x,x;y=$4;addu $2,x,x
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(4) : Error : Illegal addressing mode
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 x=y;y=$3;.file 1"a";.file 2"b";.word x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 844
 x=y;y=$3;.file 1"a";.file 2"b";y=5;.word x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 864
 x=y;y=$3;y=5;.word x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 816
 x=y;y=$3;.file 1"a";.file 2"b";y=q;.word x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 916
 w=w;x=y;y=$3;.file 1"";.file 1;.word -x
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=$3;w=w;.file 1"";.file 1;.word -y
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=$3;x=y;w=w;.file 1"";.file 1;.word -x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=z;z=$3;w=w;.file 1"";.file 1;.word -x
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=z;z=$3;w=w;.file 1"";.file 1;.word -y
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;w=w;y=$3;.file 1"";.file 1;.word -x
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word y;w=w;y=$3;.file 1"";.file 1;.word -x
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=z;w=w;z=$3;.file 1"";.file 1;.word -x
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word y;w=w;x=y;y=$3;.file 1"";.file 1;.word -x
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$f3;w=w;.file 1"";.file 1;.word -x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$vf3;w=w;.file 1"";.file 1;.word -x
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y+1;y=$3;w=w;.file 1"";.file 1;.word -x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 x=y;y=$3;w=w;.file 1"";.word -x;.file 1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.word w;.word -x;.file 1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;x=x;.file 1"";.file 1;.word -x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.globl x;.word -x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3

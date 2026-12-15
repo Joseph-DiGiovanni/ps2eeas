@@ -350,8 +350,8 @@ x=0x10000000000000000+7;.word %lo(z),%lo(z+0x10000000000000003),%lo(z);z=0x1ffff
   exit 0
   object 748
 x=0x10000000000000000+7;.word %lo(z);x=1;z=0x1ffffffffffff1234;w=u+0x10000000000000003;u=0x20000000000000005
-  msg p.s(6) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 776
 la $2,0x10000000000000000+7
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -444,11 +444,11 @@ x=1+(0x10000000000000005+7);sw $2,0x30000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
 x=%lo(z);.octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009;.word x;z=0x30000000000000000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 800
 .octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009;x=%lo(z);.word x;z=0x30000000000000000
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 800
 x=0x10000000000000005;.double x*1.5;.octa x
   exit 0
   object 752
@@ -477,9 +477,8 @@ x=0x10000000000000005;.double x*1.5;.word 1,%lo(0x30000000000000000)
   exit 0
   object 784
 x=y+3;y=0x10000000000000004;.word x;.word %lo(0x30000000000000000)
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Value out of range
   exit 3
 x=y+3;w=x+4;y=0x10000000000000004;.word 1,2,3;.word %lo(0x30000000000000000)
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 768

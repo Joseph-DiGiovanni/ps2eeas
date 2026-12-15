@@ -2,8 +2,9 @@
   exit 0
   object 804
 v=8+ofs;q=v+1;la $4, ext-0xfffffffc;.word 0x10+ofs,0,v;ofs=8;x=ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : Error : Value out of range
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 lab:;nop;jal lab-0x1000000000000000000000004
   msg p.s(4) : Error : Value out of range
@@ -24,8 +25,7 @@ lab:;nop;jal .-0x1000000000000000000000000000001
   msg p.s(4) : Error : Value out of range
   exit 3
 v=8+ofs;q=v+1;.word ext+0xfffffffc;.word 0x10+ofs,0,v;ofs=8;x=ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte ext-0x1000000000000000000000000
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -46,7 +46,8 @@ lab:;nop;jal ext-0x1000000000000000000000100000000
   exit 0
   object 864
 .word z-0xfffffffc;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Value out of range
+  msg p.s(5) : Error : Could not pair all HI relocs with LOs
   exit 3
 lab:;nop;jal .-0x1fffffffffffffffffffffffc
   msg p.s(4) : Error : Value out of range
@@ -61,21 +62,20 @@ jal ext-0x7ffffffffffffffffffffffffffffffc
   exit 0
   object 804
 v=8+ofs;q=v+1;.byte ext-0x100000000000000000000000000000004;.word 0x10+ofs,0,v;ofs=8;x=ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word ext+(-0x10000000000000000)
   msg p.s(2) : Error : Value out of range
   exit 3
 v=8+ofs;q=v+1;jal ext-0x80000001;.word 0x10+ofs,0,v;ofs=8;x=ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Value out of range
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 lab:;nop;jal ext-0x3ffffffffffffffffffffffffffc
   exit 0
   object 864
 la $4, z+0x80000004;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 jal ext+0x100000000f0000004
   msg p.s(2) : Error : Value out of range
@@ -118,7 +118,8 @@ lui $2,%lo( ext-0x10000000000000000)
   exit 0
   object 800
 jal z-0x80000001;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Value out of range
+  msg p.s(5) : Error : Could not pair all HI relocs with LOs
   exit 3
 .word ext+0x1000000007ffffffc
   msg p.s(2) : Error : Value out of range
@@ -172,7 +173,8 @@ lui $2,%lo( ext-0x10000000080000000)
   msg p.s(2) : Error : Value out of range
   exit 3
 jal z+0x100000000;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Value out of range
+  msg p.s(5) : Error : Could not pair all HI relocs with LOs
   exit 3
 jal ext+(-0xffffffffffffffff0)
   msg p.s(2) : Error : Value out of range
@@ -234,7 +236,7 @@ jal ext-0x100000000f0000004
   msg p.s(3) : Error : Value out of range
   exit 3
 la $4, z+0xfffffffc;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 lui $2,%lo( ext-0x10000000000000004)
   msg p.s(2) : Error : Value out of range
@@ -283,8 +285,7 @@ lab:;.byte lab-0x1000000000000000000000000
   exit 0
   object 800
 v=8+ofs;q=v+1;la $4, ext+0xffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 lab:;nop;jal .-0x1000000000000000000000000000004
   msg p.s(4) : Error : Value out of range
@@ -302,7 +303,8 @@ lab:;nop;jal ext-0x3ffffffffffffffffffffffffffffffc
   exit 0
   object 864
 jal z-0xfffffffc;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Value out of range
+  msg p.s(5) : Error : Could not pair all HI relocs with LOs
   exit 3
 jal ext-0x7ffffffffffffffef0000004
   msg p.s(2) : Error : Value out of range

@@ -452,7 +452,7 @@ pref 1,%hi(y)($3);y=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 pref 1,%hi(y)($3);y=$3
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 31,%hi(y)($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

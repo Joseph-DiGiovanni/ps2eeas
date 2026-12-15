@@ -95,12 +95,10 @@ li.s $f1,-$3
   msg p.s(2) : Error : Operand must be a constant
   exit 3
 x=$3;li.s $f1,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Illegal addressing mode
   exit 3
 x=$f3;li.d $f2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Operand must be a constant
+  msg p.s(3) : Error : Illegal addressing mode
   exit 3
 li.s $f1,($f2)
   msg p.s(2) : Error : Illegal base register specified

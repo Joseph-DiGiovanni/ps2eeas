@@ -49,7 +49,6 @@ small: .octa 8;.lcomm small,4;.word .-small
   exit 3
 small: .octa 8;.lcomm small,4;x=.-small
   msg p.s(3) : Error : Label small multiply defined
-  msg p.s(4) : Error : Value could not be calculated
   exit 3
 small: .octa 8;.lcomm small,4;.bss;.space small
   msg p.s(3) : Error : Label small multiply defined

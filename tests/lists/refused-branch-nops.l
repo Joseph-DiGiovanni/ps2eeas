@@ -606,76 +606,61 @@
   msg p.s(7) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,1,1,a+16;l:bc1f 32;z=0;.fail a-l
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
-  msg p.s(9) : Error : Constant integer expression required
+  msg p.s(9) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,1,1,a+16;l:bc1f 32;z=0;.fail a
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
-  msg p.s(9) : Error : Constant integer expression required
+  msg p.s(9) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word a+16;l:bc1f 32;z=0;.fail a-l
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(9) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,a+16;l:bc1f 32+0;z=0;.fail a
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
-  msg p.s(9) : Error : Constant integer expression required
+  msg p.s(9) : Error : .fail 1
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;z=0;.word a
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a-l
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a-.
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail .-a
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail l-a
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a-a
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a-a+7
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a+1
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f 32+0;.fail a==l
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;bc1f 32+0;.fail a-.
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
@@ -685,39 +670,31 @@
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f .;.fail a-l
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f foo;.fail a-l
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f x;.fail a-l
-  msg p.s(5) : Error : Value could not be calculated
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;a=z+5;.word 1,1,a+16;l:b 32+0;z=0;.fail a-l
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 4
   exit 3
 .set noreorder;a=z+5;.word 1,a+16;l:b 32+0;z=0;.fail a-l
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 ctc1 $2,$31;a=z+5;.word 1,1,a+16;l:bc1f 32+0;z=0;.fail a-l
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 4
   exit 3
 ctc1 $2,$31;a=z+5;.word 1,a+16;l:bc1f 32+0;z=0;.fail a-l
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 c.lt.s $f1,$f2;a=z+5;.word 1,1,a+16;l:bc1f 32+0;z=0;.fail a-l
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(7) : Error : Constant integer expression required
+  msg p.s(7) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f x;.fail .-1b
   msg p.s(5) : Error : Instruction is not allowed in a delay slot

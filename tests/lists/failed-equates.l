@@ -92,7 +92,6 @@ x=1+;.equiv x,3
   exit 3
 x=1+;x=x+1
   msg p.s(2) : Error : Unexpected end of line in expression
-  msg p.s(3) : Error : Value could not be calculated
   exit 3
 x=1+;y=x;.word y
   msg p.s(2) : Error : Unexpected end of line in expression
@@ -125,9 +124,7 @@ x=1;x=1+;x:
   msg p.s(4) : Error : Label x multiply defined
   exit 3
 x=$3;x=1+;addu $2,x,$4
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Unexpected end of line in expression
-  msg p.s(4) : Error : Illegal addressing mode
   exit 3
 x=1+;.size x,4
   msg p.s(2) : Error : Unexpected end of line in expression
@@ -229,9 +226,7 @@ x=1.5;x=2+;.float x
   msg p.s(3) : Error : Unexpected end of line in expression
   exit 3
 x=$3;x=2+;addu $2,x,$4
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Unexpected end of line in expression
-  msg p.s(4) : Error : Illegal addressing mode
   exit 3
 x="ab";x=2+;.ascii "\x"
   msg p.s(3) : Error : Unexpected end of line in expression

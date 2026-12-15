@@ -84,16 +84,16 @@ nop;#70"q:";nop+;foo
   msg q:(71) : Error : Unrecognised opcode
   exit 3
 nop;x=x+1;#9"q:";z='
-  msg p.s(3) : Error : Value could not be calculated
+  msg q:(10) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 nop;x=x+1;#9"q:x";z='
-  msg p.s(3) : Error : Value could not be calculated
+  msg q:x(10) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 nop;#9"q:";z='
   exit 0
   object 716
 nop;x=x+1;#9"/q/r";z='
-  msg p.s(3) : Error : Value could not be calculated
+  msg /q/r(10) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 nop;#70"//x//n.s";000
   msg //x//n.s(70) : Error : Syntax Error
@@ -117,120 +117,119 @@ nop;#70"///../x/n.s";000
   msg ///../x/n.s(70) : Error : Syntax Error
   exit 3
 x=x+1;#70"///x/n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg ///x/n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//x/n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg //x/n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"/x/n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg /x/n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"////x/n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg ////x/n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"\\\\x\\n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg \\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"\\x\\n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg \x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"\\\\\\x\\n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg \\\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"\\\\\\\\x\\n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg \\\\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"///n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg ///n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"////";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg ////(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"///";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg ///(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg //(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"/";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg /(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"/\\\\n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg /\\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"\\\\";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg \\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"\\";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg \(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"c:///x/n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg c:///x/n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"c://x/n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg c://x/n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"c:////x/n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg c:////x/n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg q:(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:";z=';nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg q:(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:x";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg q:x(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:.";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg q:.(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:/";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg q:/(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:\\";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg q:\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"c:";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg c:(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"c:..";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg c:..(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:";nop+;foo;nop
-  msg p.s(2) : Error : Value could not be calculated
   msg q:(70) : Error : Unexpected text at end of line
   msg q:(71) : Error : Unrecognised opcode
   exit 3
 x=x+1;#9"q:";z=';nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg q:(11) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#9"q:x";z=';nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg q:x(11) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#9"/q/r";z=';nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg /q/r(11) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//x//n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg //x//n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//x";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg //x(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//x/";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg //x/(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"///x";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg ///x(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//./x/n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg //./x/n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//../x/n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg //../x/n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"///../x/n.s";z=1;nop
-  msg p.s(2) : Error : Value could not be calculated
+  msg ///../x/n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 nop;#70"//x/a/./n.s";000
   msg //x/a/./n.s(70) : Error : Syntax Error

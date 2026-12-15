@@ -157,7 +157,7 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;z=y-x;.word z
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "z"
   exit 3
 .comm x,8;.comm y,4;.word y-x
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -273,7 +273,7 @@ a:;.word %hi(a-a)
   exit 0
   object 736
 .octa x;x=$3
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;x='a'
   exit 0
@@ -319,7 +319,7 @@ a:;.word %hi(a-a)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=2<<x;.word y;x=1.5
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Shift count must be an integer
   exit 3
 .byte 2<<x;x=1.5
   msg p.s(2) : Error : Shift count must be an integer

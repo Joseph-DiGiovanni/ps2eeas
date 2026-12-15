@@ -47,20 +47,20 @@ x=y;y=0x12345678;li $2,x
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y+1;y=5;la $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=y+1;y=5;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=y*2;y=5;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=y*2;y=5;la $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=y-z;y=5;z=1;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 756
 x=y;y=z;z=5;li $2,x
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -137,14 +137,14 @@ x=y;y=5;.equ z,x;.word z
   exit 0
   object 848
 x=b-a;a:;nop;b:;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 824
 x=b-a;a:;nop;b:;.word x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 824
 x=b-a;a:;nop;.data;.word 0;.text;b:;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 888
 x=b;a:;nop;b:;li $2,x
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -153,13 +153,14 @@ x=y;y=5;x=6;.word x
   exit 0
   object 740
 x=%lo(y);y=0x12345;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%hi(y);y=0x12345;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=y;y=%lo(z);z=0x12345;li $2,x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=0x123456789abcdef01;li $2,x
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -177,19 +178,19 @@ x=y;y=x;li $2,x
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y+1;y=x;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=y;y=$vf3;vadd.xyz $vf1,$vf2,x
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
 x=y;y=$3;.word x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 796
 x=-y;y=5;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=y/z;y=5;z=0;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Division by zero
   exit 3
 x=y;y=5;.space x+1
   msg p.s(4) : Error : Constant integer expression required

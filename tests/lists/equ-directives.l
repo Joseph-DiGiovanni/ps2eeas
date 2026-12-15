@@ -1,63 +1,98 @@
 .equ x,$3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,$3;addu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 704
 .equiv x,$3;addu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 704
 .equ x,$f3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,$sp
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,$at
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,$1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 y=$3;.equ x,y
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,y;y=$3
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 672
 .equ x,y;y=$3;addu $2,$3,x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 812
 .equ x,$3+0
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 .equ x,($3)
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,-$3
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 .equ x,$3;.equ x,$4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,$3;.equ y,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  msg p.s(3) : Warning : Setting y to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,$3;x=4
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 652
 x=4;.equ x,$3
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 x:;.equ x,$3
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,$3 junk
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 .equ x,$3,4
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 .equ $3,4
   exit 0
@@ -72,29 +107,42 @@ x:;.equ x,$3
   exit 0
   object 712
 .equ x,$01
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,$f01
   exit 0
   object 712
 .globl x;.equ x,$3
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equiv x,4;.equiv x,$3
+  msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
   msg p.s(3) : Error : Cannot redefine symbol x
   exit 3
 x=$3;y=x;.equ z,y
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(4) : Warning : Setting z to a register is normally only supported by directive .equr.
+  msg p.s(4) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,y;.equ y,$3;addu $2,$3,x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Setting y to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 812
 .equ x , $3
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  exit 0
+  object 636
 .equ x,$31;jalr x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  msg p.s(3) : Error : The source and return address registers are the same
   exit 3
 .equiv x,4;.equiv x,5;.word x
   msg p.s(3) : Error : Cannot redefine symbol x
@@ -139,8 +187,11 @@ x=y;.equiv x,4;.word x
   exit 0
   object 760
 .equiv x,$3;.equiv x,$4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
+  msg p.s(3) : Error : Cannot redefine symbol x
   exit 3
 .equiv x,4 junk
   msg p.s(2) : Error : Unexpected text at end of line
@@ -231,10 +282,13 @@ x=y;.equiv x,4;.word x
   exit 0
   object 652
 x=$3;.equiv x,$4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
+  msg p.s(3) : Error : Cannot redefine symbol x
   exit 3
 x:;.equiv x,$4
+  msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
   msg p.s(3) : Error : Cannot redefine symbol x
   exit 3
 .equiv x,4;.equiv x,
@@ -259,5 +313,7 @@ x:;.equiv x,$4
   msg p.s(2) : Error : Cannot redefine symbol $3
   exit 3
 .equiv x,$3;.equiv x,4
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
+  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
+  msg p.s(3) : Error : Cannot redefine symbol x
   exit 3

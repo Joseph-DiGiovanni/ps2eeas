@@ -371,17 +371,17 @@ x=7>>(y*0.0)
   msg p.s(3) : Error : Value out of range
   exit 3
 .word bar+0x123456789,t;t=%hi(x)*2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t,bar+0x123456789;t=%hi(x)*2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word bar+0x123456789,1.5*x;x=bar
   msg p.s(2) : Error : Value out of range
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+0x123456789,x*2;x=%hi(y)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word bar+0x123456789;.float %hi(x)*2
   msg p.s(2) : Error : Value out of range
@@ -736,8 +736,8 @@ x=1.5|%lo(1e10)
   exit 0
   object 752
 .octa x;x=y+1;y=1e19
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 752
 .octa x+1;x=1e19;.globl x
   exit 0
   object 736

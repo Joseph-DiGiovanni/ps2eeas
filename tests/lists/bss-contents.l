@@ -78,7 +78,6 @@
   msg p.s(4) : Error : Unexpected end of file search for end of macro definition
   exit 3
 t=x+q;.macro y;nop
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(3) : Error : Unexpected end of file search for end of macro definition
   exit 3
 .half x;.macro y;nop

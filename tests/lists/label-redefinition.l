@@ -11,16 +11,16 @@ x=y;x:
   exit 0
   object 720
 x=y+1;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Label x multiply defined
   exit 3
 x=3;x:
   msg p.s(3) : Error : Label x multiply defined
   exit 3
 x=y*2;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Label x multiply defined
   exit 3
 x=x+1;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Label x multiply defined
   exit 3
 x=x;x=1
   exit 0
@@ -38,7 +38,7 @@ x:;x=3
   exit 0
   object 652
 x=%lo(y);x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Label x multiply defined
   exit 3
 .set x,x;x:
   msg p.s(2) : Error : Unrecognised option in .set directive

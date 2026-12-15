@@ -786,7 +786,7 @@ y=0xffffffffffff8000/0xffff;.dword w+y
   exit 0
   object 820
 y=0xffffffffffff8000/0xffff+w;.dword y
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 .word 0xffffffffffff8000/x+w;x=0xffff
   exit 0

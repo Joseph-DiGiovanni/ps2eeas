@@ -137,7 +137,8 @@ static enum regclass reg_named_at(const char *s, const char *e, size_t *len, int
     for (p++; p < e && is_name_char((unsigned char)*p); )
         p++;
     *len = (size_t)(p - s);
-    return sym_register(s, *len, num);
+    /* "." is the location whatever it is set to. */
+    return *len == 1 && *s == '.' ? NO_REG : sym_register(s, *len, num);
 }
 
 /* Nor does vcallms: what follows its expression is left over. */
@@ -445,8 +446,6 @@ static int read_base(struct item *it, int paren, const char **p)
         if (base != REG_GPR) {
             msg_error(base == REG_FPR ? "Illegal base register specified"
                                       : "Error in base register specification");
-            if (v.kind == V_LATE)
-                expr_free(v.tree);
             return 0;
         }
         if (at_reading)
@@ -465,7 +464,7 @@ static int read_base(struct item *it, int paren, const char **p)
     if (it->kind == IT_BASE) {
         /* Its offset is 0. */
         it->v = value_int32(0);
-        expr_count_token();
+        it->v.node = expr_number(it->v.i);
         if (at_reading && it->reg == 1)
             at_warnings++;
     }
@@ -716,14 +715,13 @@ static int in_range(const struct opcode *op, int i, const struct value *v)
 static int pref_offset_ok(struct value *v)
 {
     uint32_t u;
-    if (v->kind == V_CONST && v->type == T_I128) {
-        if (asm_fits(1, v->i, 16, 0))
-            return 1;
+    int is_wide = v->kind == V_CONST && v->type == T_I128;
+    if (is_wide && asm_fits(1, v->i, 16, 0))
+        return 1;
+    if (is_wide)
         *v = expr_low_token(v);
-    } else if (v->kind != V_CONST ? v->reloc != RELOC_LO
-               : v->type != T_FLOAT && !i128_fits_s(v->i, 16)) {
-        expr_count_token();
-    }
+    else if (v->kind != V_CONST ? v->reloc != RELOC_LO : v->type != T_FLOAT && !i128_fits_s(v->i, 16))
+        expr_low_after(v);
     u = (uint32_t)value_int(v).lo;
     if (v->kind == V_CONST && v->type == T_FLOAT && !(v->f >= -32768.0 && v->f < 32768.0)) {
         miss = MISS_FLOAT;
@@ -763,6 +761,9 @@ static i128 eighths(const struct value *v)
     return q;
 }
 
+/* The number 8 of the statement vcallms. */
+static struct expr *eight;
+
 /* Do the eighths of V fit the 15-bit field of vcallms? */
 static int eighths_fit(const struct value *v)
 {
@@ -785,16 +786,22 @@ static int reg_item(struct item *it, enum regclass rc)
     return it->kind == (rc == REG_GPR ? IT_GPR : IT_FPR);
 }
 
-/* Is IT a coprocessor register written as a number, "$N", or by a
-   name? */
+/* Is IT a coprocessor register written as a number, "$N", or as an
+   equate of a register? */
 static int cop_number(const struct item *it)
 {
     const char *t = it->text;
+    size_t l;
     if (it->kind != IT_GPR)
         return 0;
     t += strspn(t, "+ ");
-    if (t[0] != '$')
-        return 1;
+    /* Another name of a register is read by the register's spelling. */
+    if (t[0] != '$') {
+        for (l = 0; l < it->textlen && is_name_char((unsigned char)t[l]); l++)
+            ;
+        if (!(t = sym_register_spelling(t, l)) || t[0] != '$')
+            return 1;
+    }
     return t[1] >= '0' && t[1] <= '9';
 }
 
@@ -804,7 +811,13 @@ static void count_codes(const struct opcode *op)
 {
     int i;
     for (i = op->noperands; i < (op->match == 0x0c ? 1 : 2); i++)
-        expr_count_token();
+        expr_number(i128_from_u64(0));
+}
+
+/* Is V a register that a later token of the statement made of it? */
+static int turned_register(const struct value *v)
+{
+    return v->kind == V_LATE && v->reg != NULL;
 }
 
 /* Does item IT fit token TOK (operand I of OP)? */
@@ -837,6 +850,8 @@ static int fits(const struct opcode *op, int i, struct item *it)
             return 0;
         if (!eval_item(it))
             return expr_failed = 1, 0;
+        if (turned_register(&it->v))
+            return 0;
         if (strcmp(op->name, "pref") == 0)
             return pref_offset_ok(&it->v);
         /* The offset of cache is a number. */
@@ -844,7 +859,8 @@ static int fits(const struct opcode *op, int i, struct item *it)
             return const_ok(op, i, &it->v) && in_range(op, i, &it->v);
         return imm_ok(&it->v) && mem_offset_ok(op, &it->v, 1) && in_range(op, i, &it->v);
     case TOK_M_INT_BASE:
-        return it->kind == IT_OFFBASE && it->offreg != REG_GPR && eval_item(it);
+        return it->kind == IT_OFFBASE && it->offreg != REG_GPR && eval_item(it) &&
+               !turned_register(&it->v);
     case TOK_INDEX_BASE:
         return it->kind == IT_OFFBASE && it->offreg == REG_GPR;
     case TOK_FS: case TOK_FT: case TOK_FD: case TOK_FD_FS: case TOK_FR: case TOK_FD_FR:
@@ -900,6 +916,11 @@ static int fits(const struct opcode *op, int i, struct item *it)
         return v && imm_ok(v) && mem_offset_ok(op, v, 0) && in_range(op, i, v);
     case TOK_TARGET_CONST:
         v = int_value(it);
+        if (v && v->kind != V_CONST) {
+            struct expr *to = expr_work_out(v->node, 1);
+            if (to)
+                expr_operand(v, to);
+        }
         if (v && v->kind == V_CONST && v->type == T_FLOAT) {
             /* A jump target is no fraction: one within range is a bad
                operand, others a bad value. */
@@ -925,7 +946,7 @@ static int fits(const struct opcode *op, int i, struct item *it)
         /* The tokens that the instruction makes of it come before the
            error. */
         if (op->operands[i] == TOK_IMM5_NEG)
-            insn_count_minus(v);
+            expr_minus(v->node);
         else if (op->match == 0x0d)
             count_codes(op);
         return 0;
@@ -936,9 +957,7 @@ static int fits(const struct opcode *op, int i, struct item *it)
         if (!v)
             return 0;
         if (v->kind == V_CONST && !eighths_fit(v)) {
-            struct value q = *v;
-            q.i = eighths(v);
-            expr_count_number(&q);
+            expr_make('/', v->node, eight);
             miss = MISS_RANGE;
             return 0;
         }
@@ -1017,8 +1036,12 @@ static int known_place(const struct value *v, struct section *s, uint32_t *at)
     return 0;
 }
 
+/* The words from the delay slot of the branch being made to its target. */
+static struct expr *branch_way;
+
 int emit_word_fixup(uint32_t word, int rtype, const struct value *v)
 {
+    struct expr *whole;
     struct section *s = sect_cur();
     unsigned char b[4];
     struct value place;
@@ -1026,6 +1049,11 @@ int emit_word_fixup(uint32_t word, int rtype, const struct value *v)
     asm_align(s, 2, 0);
     if (hazard_before(s, word))
         padded = 1;
+    whole = rtype == R_MIPS_26 ? v->node : rtype == R_MIPS_PC16 ? branch_way : NULL;
+    if (whole && !insn_padding_refused() && !expr_work_out(whole, 0)) {
+        hazard_back();
+        return 0;
+    }
     /* A branch is written with room for the nops of a short loop. */
     if (rtype == R_MIPS_PC16)
         sect_room(s, 20);
@@ -1204,6 +1232,15 @@ static int same_link_register(const struct opcode *row, const struct item *it)
     return it[n - 1].reg == (n == 2 ? it[0].reg : 31);
 }
 
+/* The operand IT, whose token may be one that was read after it (expr.c): it
+   is what that is now. */
+static void read_again(struct item *it)
+{
+    if (it->parsed && !it->bad && it->v.node &&
+        (is_expr(it) || (it->kind == IT_OFFBASE && it->offreg == NO_REG)))
+        expr_operand(&it->v, it->v.node);
+}
+
 /* Assemble ROW, which fits.  In a delay slot there may be neither more
    than one word (a macro expansion), nor a padded statement (under
    .set nomacro both are reported as a macro expansion), nor a branch,
@@ -1212,8 +1249,10 @@ static void assemble_row(const char *name, const struct opcode *row, struct item
                          int in_slot, int left_over)
 {
     struct section *s = sect_cur();
-    int mark = asm_fixup_mark(), errors = msg_errors();
+    int mark = asm_fixup_mark(), errors = msg_errors(), i;
     int failed_late = 0;
+    for (i = 0; i < row->noperands; i++)
+        read_again(&it[i]);
     asm_align(s, 2, 0);
     drop_from = sect_offset(s);
     made_branch = 0;
@@ -1392,11 +1431,14 @@ static int check_fields(const struct opcode *row, struct item *it)
     return 1;
 }
 
-int insn_count_minus(const struct value *v)
+/* The words from the delay slot of a branch made here to TARGET, which the
+   branch works out as tokens of its statement. */
+struct expr *branch_words(const struct value *target)
 {
-    struct value minus = *v;
-    minus.i = i128_neg_words(v->i);
-    return expr_count_number(&minus);
+    struct section *s = sect_cur();
+    struct expr *four = expr_number(i128_from_i64(4));
+    struct expr *slot = expr_place(s, sect_offset(s) + 4);
+    return branch_way = expr_make('/', expr_make('-', target->node, slot), four);
 }
 
 /* In a delay slot the nops that the branch W gets for a ctc1 are made, their
@@ -1407,7 +1449,8 @@ static void slot_nops(uint32_t w)
     int n = hazard_slot_nops(w);
     if (!n)
         return;
-    expr_count_tokens(2);
+    expr_number(i128_from_i64(n));
+    expr_place(s, sect_offset(s));
     hazard_pad(s, n);
     drop_from = sect_offset(s);
     hazard_keep();
@@ -1423,7 +1466,6 @@ static void encode(const struct opcode *op, struct item *it)
         struct item *x = &it[i];
         uint32_t r = (uint32_t)x->reg & 31;
         uint32_t n = x->parsed && !x->bad ? (uint32_t)value_int(&x->v).lo : 0;
-        struct value one;
         switch (op->operands[i]) {
         case TOK_RS: w |= r << 21; break;
         case TOK_RT: w |= r << 16; break;
@@ -1486,7 +1528,7 @@ static void encode(const struct opcode *op, struct item *it)
             }
             break;
         case TOK_IMM16_NEG:
-            insn_count_minus(&x->v);
+            expr_minus(x->v.node);
             if (x->v.kind == V_CONST) {
                 w |= (0u - n) & 0xffff;
             } else {
@@ -1498,20 +1540,16 @@ static void encode(const struct opcode *op, struct item *it)
         case TOK_IMM16_INC:
             /* A floating point number is incremented before it is made
                an integer. */
+            expr_make('+', x->v.node, expr_number(i128_from_i64(1)));
             if (x->v.type == T_FLOAT)
                 n = (uint32_t)i128_from_double(x->v.f + 1.0).lo - 1;
-            one = value_int32(1);
-            one.type = x->v.type;
-            expr_count_number(&one);
-            one.i = i128_add(x->v.i, one.i);
-            expr_count_number(&one);
             w |= (n + 1) & 0xffff;
             break;
         case TOK_SA: w |= (n & 31) << 6; break;
         case TOK_CODE10: w |= (n & 0xfffff) << 6; break;
         case TOK_IMM5: w |= (n & 31) << 6; break;
         case TOK_IMM5_NEG:
-            insn_count_minus(&x->v);
+            expr_minus(x->v.node);
             w |= ((0u - n) & 31) << 6;
             break;
         case TOK_CODE20: w |= (n & 0xfffff) << 6; break;
@@ -1520,15 +1558,11 @@ static void encode(const struct opcode *op, struct item *it)
         case TOK_PCR: w |= (n & 31) << 1; break;
         case TOK_COFUN25: w |= n & 0x1ffffff; break;
         case TOK_IMM15_8:
-            if (x->v.kind == V_CONST) {
-                struct value q = x->v;
-                q.i = eighths(&x->v);
-                expr_count_number(&q);
-                w |= ((uint32_t)q.i.lo & 0x7fff) << 6;
-            } else {
-                expr_count_token();
+            expr_make('/', x->v.node, eight);
+            if (x->v.kind == V_CONST)
+                w |= ((uint32_t)eighths(&x->v).lo & 0x7fff) << 6;
+            else
                 fix = &x->v, rtype = R_DVP_U15_S3;
-            }
             break;
         case TOK_TARGET_CONST:
             /* The constant, shifted as a signed value, is merged in
@@ -1541,8 +1575,8 @@ static void encode(const struct opcode *op, struct item *it)
             break;
         case TOK_LABEL:
             slot_nops(w);
-            expr_count_tokens(INSN_BRANCH_TOKENS);
             fix = &x->v, rtype = R_MIPS_PC16;
+            branch_words(&x->v);
             break;
         default:
             break;
@@ -1885,14 +1919,15 @@ static int vf_then_text(const struct item *it)
 {
     const char *s = it->text, *e = it->text + it->textlen, *r = s + (*s == '$');
     size_t l;
-    return it->kind == IT_EXPR && e - r > 2 && lower(r[0]) == 'v' && lower(r[1]) == 'f' &&
+    return (it->kind == IT_EXPR || it->kind == IT_OFFBASE) &&
+           e - r > 2 && lower(r[0]) == 'v' && lower(r[1]) == 'f' &&
            vreg_digits(r + 2, &l) >= 0 && r + 2 + l < e;
 }
 
-/* Is there a macro row of N operands that the operands IT are of the
-   kinds of: registers where it takes them, any expression where it
+/* The macro row of N operands that the operands IT are of the
+   kinds of, or NULL: registers where it takes them, any expression where it
    takes a number or a symbol (a floating point one being a constant)? */
-static int macro_shape(const struct opcode *op, int count, struct item *it, int n)
+static const struct opcode *macro_shape(const struct opcode *op, int count, struct item *it, int n)
 {
     int k, i;
     for (k = 0; k < count; k++) {
@@ -1919,26 +1954,26 @@ static int macro_shape(const struct opcode *op, int count, struct item *it, int 
                 break;
         }
         if (i == n)
-            return 1;
+            return row;
     }
-    return 0;
+    return NULL;
 }
 
 /* dsll32, dsrl32 and dsra32 are made as the doubleword shifts are: in
    a delay slot one with an amount that is no number is refused as
    those are. */
-static int shift32_shape(const char *name, struct item *it, int n)
+static const struct opcode *shift32_shape(const char *name, struct item *it, int n)
 {
     const struct opcode *op;
     char base[8];
     int count;
     if (strlen(name) != 6 || strncmp(name, "ds", 2) != 0 || strcmp(name + 4, "32") != 0 ||
         n < 2 || (it[n - 1].parsed && it[n - 1].v.kind == V_CONST))
-        return 0;
+        return NULL;
     memcpy(base, name, 4);
     base[4] = 0;
     op = find_rows(base, 4, &count);
-    return op && macro_shape(op, count, it, n);
+    return op ? macro_shape(op, count, it, n) : NULL;
 }
 
 /* 0 as a general register is $0. */
@@ -1997,7 +2032,7 @@ static void select_row(const char *name, const struct opcode *op, int count, str
 {
     enum reader reader;
     int used = n, looked, extra = 0, maxops = 0, k, i, value_miss, row_before, shaped;
-    const struct opcode *fallback = NULL;
+    const struct opcode *fallback = NULL, *shift;
     /* lqc2 and sqc2 take a general register, or 0 as $0, too. */
     if (cop2_mover(name) && (name[0] == 'l' || name[0] == 's') && n && it[0].kind == IT_EXPR &&
         !it[0].empty) {
@@ -2103,6 +2138,8 @@ static void select_row(const char *name, const struct opcode *op, int count, str
     if (used && (op->flags & (OPF_LOAD | OPF_STORE)) && op->operands[0] == TOK_RT &&
         op->group != GROUP_VU0)
         zero_register(&it[0]);
+    for (i = 0; i < used; i++)
+        read_again(&it[i]);
     miss = MISS_KIND;
     expr_failed = 0;
     code_missed = 0;
@@ -2123,8 +2160,10 @@ static void select_row(const char *name, const struct opcode *op, int count, str
         row_before = miss;
         for (i = 0; i <= last; i++) {
             int before = miss, ok;
-            /* The offset after a hint out of range is not looked at. */
-            if (value_miss == MISS_HINT && it[i].kind == IT_OFFBASE && it[i].offreg != REG_GPR)
+            /* The offset after a wrong hint is not looked at. */
+            if ((value_miss == MISS_HINT || value_miss == MISS_CONST) &&
+                row->operands[i] == TOK_OFF_BASE && it[i].kind == IT_OFFBASE &&
+                it[i].offreg != REG_GPR)
                 continue;
             miss = MISS_KIND;
             ok = fits(row, i, &it[i]) && !(i != last && junk_of(row, i, it));
@@ -2183,6 +2222,8 @@ static void select_row(const char *name, const struct opcode *op, int count, str
            values are looked at, but after a trap code that is no
            constant or out of range ("tge $2,x,x", "teq $3,x,1024"). */
         msg_error("%s", no_macro(in_slot));
+    } else if (!shaped && miss == MISS_CONST && (shift = shift32_shape(name, it, used)) != NULL) {
+        assemble_row(name, shift, it, in_slot, 0);
     } else if (miss == MISS_CONST)
         msg_error("%s", const_message);
     else if (miss == MISS_FLOAT)
@@ -2292,7 +2333,7 @@ void insn_assemble(const char *mnemonic, size_t len, const char *args)
     char *name;
     const struct opcode *op;
     struct item it[MAX_ITEMS + 1];
-    int count, n, in_slot, none, whole, bad = 0, wrong = 0, ats = 0;
+    int count, n, in_slot, none, whole, bad = 0, wrong = 0, ats = 0, left = 0;
     const char *end = NULL;     /* of the mnemonic's suffix */
     size_t i;
     /* What follows a dotted mnemonic up to a blank is part of its
@@ -2365,9 +2406,25 @@ void insn_assemble(const char *mnemonic, size_t len, const char *args)
     if (none && is_blank((unsigned char)*args))
         args++;
     n = read_items(args, it, MAX_ITEMS);
-    /* What the operand of vcallms is divided by. */
-    if (strcmp(name, "vcallms") == 0)
-        expr_count_token();
+    /* The operand of vcallms is an expression, a register being one
+       of no value ("$1"); only $vi27 names a register.  An operand
+       that starts as a register or a base register is read as one
+       expression to the end of the line, so anything after the
+       expression is left over ("4($3)", "($3)x"). */
+    whole_expr = strcmp(name, "vcallms") == 0;
+    if (whole_expr)
+        /* What it is divided by comes first. */
+        eight = expr_number(i128_from_i64(8));
+    if (whole_expr && n >= 1 &&
+        (it[0].kind == IT_GPR || it[0].kind == IT_FPR)) {
+        const char *e = it[0].text + strlen(it[0].text);
+        if (e > it[0].text && is_blank((unsigned char)e[-1]))
+            e--;
+        it[0].kind = IT_EXPR;
+        it[0].junk = NULL;
+        it[0].textlen = (size_t)(e - it[0].text);
+        n = 1;
+    }
     at_warnings = 0;
     /* The VU0 macro instructions name no general register. */
     at_reading = !st.noat && reader_of(op, count, it, n) != READ_VU0;
@@ -2379,7 +2436,7 @@ void insn_assemble(const char *mnemonic, size_t len, const char *args)
     if (cop2_operand == 1 && n > 1 && it[1].kind != IT_VI && it[1].kind != IT_VF && !it[0].empty &&
         !it[0].junk) {
         struct item first = it[0];
-        if (first.kind == IT_EXPR ? !eval_item(&first) : !expr_count_token())
+        if (first.kind == IT_EXPR ? !eval_item(&first) : !expr_count_token(NULL))
             return;
         if (first.junk)
             it[0] = first;
@@ -2390,6 +2447,8 @@ void insn_assemble(const char *mnemonic, size_t len, const char *args)
            expression counts its own as it is read. */
         if (it[i].empty || it[i].junk)
             wrong = 1;
+        /* The text after an operand goes on to the end of the line. */
+        left = left || (i && it[i - 1].junk);
         if (it[i].empty || vu0_reading || none)
             continue;
         if (it[i].kind == IT_EXPR) {
@@ -2407,27 +2466,11 @@ void insn_assemble(const char *mnemonic, size_t len, const char *args)
                     at_warnings -= ats;
             }
         } else if (it[i].kind != IT_VF && (it[i].kind != IT_VI || cop2_operand == 0)) {
-            if (!expr_count_token())
+            if (!left && !expr_count_token(NULL))
                 return;
             if (at_reading && it[i].kind == IT_GPR && it[i].reg == 1)
                 ats += times_read(name, it, (int)i, n);
         }
-    }
-    /* The operand of vcallms is an expression, a register being one
-       of no value ("$1"); only $vi27 names a register.  An operand
-       that starts as a register or a base register is read as one
-       expression to the end of the line, so anything after the
-       expression is left over ("4($3)", "($3)x"). */
-    whole_expr = strcmp(name, "vcallms") == 0;
-    if (whole_expr && n >= 1 &&
-        (it[0].kind == IT_GPR || it[0].kind == IT_FPR)) {
-        const char *e = it[0].text + strlen(it[0].text);
-        if (e > it[0].text && is_blank((unsigned char)e[-1]))
-            e--;
-        it[0].kind = IT_EXPR;
-        it[0].junk = NULL;
-        it[0].textlen = (size_t)(e - it[0].text);
-        n = 1;
     }
     select_row(name, op, count, it, n, in_slot);
 }

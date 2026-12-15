@@ -128,7 +128,7 @@ b=q;.byte 1;a:;b:;.align 2;.fail .-a
   msg p.s(7) : Error : .fail 3
   exit 3
 b=$3;.byte 1;a:;b:;.align 2;.fail .-a
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Label b multiply defined
   msg p.s(7) : Error : .fail 3
   exit 3
 .comm b,4;.byte 1;a:;b:;.align 2;.fail .-a

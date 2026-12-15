@@ -1,363 +1,363 @@
 .word t;t=bar+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=z+bar;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+z;z=bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar-z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar*z;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 .word t;t=bar+1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+z;z=0
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;z=1;t=bar+z
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=a+z;z=1;a:
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=a+z;a:;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t+1;t=bar+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=(bar+z);z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+z+1;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=z+1;z=bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=u;u=bar+z;z=1
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "u"
   exit 3
 lw $2,t;t=bar+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 la $2,t;t=bar+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .half t;t=bar+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .dword t;t=bar+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word bar+z;z=1
   exit 0
   object 816
 .word t;t=bar+z;z=1;.globl t
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+z;z=1.5
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+z;z=y;y=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=1b+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 t=bar+z;z=1;.word t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 z=1;t=bar+z;.word t
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=x+z;x=1;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 756
 .word t;t=z+y;z=1;y=bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+z-0;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+z+0;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=bar+(z+1);z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=(bar+1)+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=bar+z*1;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+z;z=1;.word t
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+z-1;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar-z+1;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+z+0.0;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=bar+z+1.5;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=-bar+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+-z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+$3
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar|z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+z;z=1;bar=2
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 760
 .word t;t=bar+z;z=1;bar:
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=a-b;a:;b:
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 820
 .word t;t=b-a;a:;nop;b:
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 824
 .word t;t=z-y;z=1;y=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 756
 li $2,t;t=bar+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word 4;.word t;t=bar+z;z=1
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+(z-1);z=2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=(z+1)+bar;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar-(z+1);z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+(1+z);z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word bar+(z+1);z=1
   exit 0
   object 816
 .word t;t=bar+(z+0);z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+(z-0);z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=(bar+z)+(1);z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=(bar+1)+(z+1);z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=bar+(z+1)+1;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=a+(z+1);z=1;a:
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=a+(z+1);a:;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+(z+1);z=bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=(z+1)-bar;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+(z*2);z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar+(z+1.5);z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar-(z-1);z=2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=(bar-1)+z;z=2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=(bar+1)-z;z=2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=(bar+1)+z;z=2
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=(bar-1)-z;z=2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=1+bar+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=1+(bar+z);z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=(bar+z)+(w+1);z=1;w=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 852
 .word t;t=(bar+z)+(w);z=1;w=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 852
 .word t;t=(bar+z)+w;z=1;w=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 852
 .word t;t=bar+z+w;z=1;w=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 852
 .word t;t=(bar*1)+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=(z+bar)+1;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=(1+bar)+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=(z+bar)+w;z=1;w=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 852
 .word t;t=(bar+z)-w;z=1;w=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=(bar+1+1)+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=(bar+(1))+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=(+bar)+z;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=(bar+z)+(w-1);z=1;w=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 852
 .word t;t=(z+1)+(bar+1);z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 836
 .word t;t=(z+w)+bar;z=1;w=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar*z;z=0
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 780
 .word t;t=z*bar;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 .word t;t=z*bar;z=0
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 780
 .word t;t=bar/z;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 .word t;t=bar*z+1;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t+1;t=bar*z;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 .word t;t=bar*z;z=1;.globl t
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 .word t;t=bar*z;z=2
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=a*z;z=1;a:
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 860
 .word t;t=bar*z;z=1.0
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 .word t;t=bar*z;z=y;y=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 t=bar*z;z=1;.word t
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 .word t;t=(bar*z);z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 .word t;t=bar*z*z;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 .word t;t=bar*z*1;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 lw $2,t;t=bar*z;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 868
 la $2,t;t=bar*z;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 868
 .half t;t=bar*z;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 .word t;t=bar*z;z=1;.word t
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 868
 .word t;t=u;u=bar*z;z=1
-  msg p.s(4) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 888
 .word t;t=bar*z-0;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=bar*z+0;z=1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 t=bar*z;z=1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 732
 t=bar+z;z=1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=bar*z+1;z=1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=bar+1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=bar*z;z=0
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 712
 t=bar*2
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=bar*z;z=1;.globl t
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 732
 t=bar+z;z=1;.globl t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "t"
   exit 3
 t=bar*z;.word t;z=1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 t=bar*z;z=1;.word t+1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 856
 t=bar*z;z=1;u=t;.word u
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 888
 .set nomacro;lw $2,bar*z;z=1;.globl bar
   msg p.s(3) : Error : Undefined local label 'bar'
   exit 3
@@ -410,7 +410,7 @@ t=bar*z;z=1;u=t;.word u
   exit 0
   object 816
 .set nomacro;lw $2,t;t=bar*z;z=1;.globl bar
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(3) : Error : Undefined local label 'bar'
   exit 3
 lw $2,bar*z;z=1;.globl bar
   exit 0

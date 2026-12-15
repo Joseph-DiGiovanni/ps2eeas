@@ -519,13 +519,11 @@ li.d $2,0x12345
   exit 3
 .set mips1;x=$3;nop;l:ctc2 x,$vi1;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : .fail 8
+  msg p.s(6) : Error : .fail 4
   exit 3
 .set mips1;x=$f3;nop;l:ctc2 x,$vi1;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(6) : Error : .fail 8
+  msg p.s(6) : Error : .fail 4
   exit 3
 .set mips1;x=3;nop;l:ctc2 x,$vi1;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
@@ -1455,581 +1453,371 @@ li.d $2,0x12345
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: sltu $4,$5,x;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Warning : .fail 305419896
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 12
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: sle $4,$5,%lo(x);x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Warning : .fail 305419896
+  msg p.s(19) : Warning : .fail 22136
+  msg p.s(20) : Error : .fail 1
+  msg p.s(21) : Warning : .fail 22137
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 12
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: .stabn 1,0,1,-1;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Unsupported stabn type 1
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 1
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: .balign x;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Constant integer expression required
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: .p2align -1;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Alignment boundary -2147483648 too large
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: addu $2,(1;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Missing / misplaced ')' in expression
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bc0tl ;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Unexpected end of line in expression
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bc1f cc,%lo(x+3);x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 3
+  msg p.s(19) : Warning : .fail 305419899
+  msg p.s(20) : Warning : .fail 22139
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: beql $2,$3,x+3;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bgel $2,foo,;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bgtul $2,8,(1;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bleul $2,8,8;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bleul $2,8,;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bltu $2,foo,x-3;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
+  msg p.s(18) : Warning : .fail 305419896
+  msg p.s(19) : Error : .fail 3
+  msg p.s(20) : Warning : .fail 305419893
+  msg p.s(21) : Error : .fail 4
   msg p.s(22) : Error : Constant integer expression required
   msg p.s(23) : Error : Constant integer expression required
   msg p.s(24) : Error : .fail 20
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bnezl $2,$3;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: cop3 1.5;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 4
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: ctc2.ni -0x80000001,$vi2;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 8
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: dadd $2,$3,foo;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: divu $2,0x80000000;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 12
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: dsubiu $2,$3,0xffffffffffffffff;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: la $2,0x7fffffffffffffff($3);x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 12
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: li.d $2,0xffffffffffffffff;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail -1048592
+  msg p.s(19) : Warning : .fail 1123024911
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 16
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: lwl $2,0xffffffffffff8000;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 0
+  msg p.s(19) : Error : .fail 0
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 8
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: mtps $2,-1.5;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Value out of range
   msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: qmfc2.ni "a",$vf1;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 4
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: qmtc2.i 0x1ffffffff,$vi2;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 8
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: sb $2,"a";x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 4
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: sdl $2,%lo(x)+3($3);x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: sgt $2,$3,1.5;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 8
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: slei $2,$3,$3;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Illegal addressing mode
   msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: swl $2,x;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 8
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: tgt $2,0x1ffffffff;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: tleiu $2,8,0x100000000000000ff;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: tlt $2,0x123456789a,8;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(15) : Error : Opcode not available for this processor
-  msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(18) : Error : .fail 21
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 0
   exit 3
 .set mips1;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: ulhu $2,0xffffffff($3);x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
-  msg p.s(7) : Error : Value could not be calculated
-  msg p.s(9) : Error : Value could not be calculated
-  msg p.s(11) : Error : Value could not be calculated
-  msg p.s(13) : Error : Value could not be calculated
   msg p.s(18) : Error : Constant integer expression required
-  msg p.s(19) : Error : Constant integer expression required
-  msg p.s(20) : Error : Constant integer expression required
-  msg p.s(21) : Error : Constant integer expression required
-  msg p.s(22) : Error : Constant integer expression required
-  msg p.s(23) : Error : Constant integer expression required
+  msg p.s(19) : Error : .fail 21
+  msg p.s(20) : Error : .fail 21
+  msg p.s(21) : Error : .fail 21
+  msg p.s(22) : Error : .fail 21
+  msg p.s(23) : Error : .fail 21
   msg p.s(24) : Error : .fail 20
   exit 3

@@ -110,8 +110,8 @@ x==.
   msg p.s(2) : Error : Syntax error in expression
   exit 3
 x=.=4
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=. ==4
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3

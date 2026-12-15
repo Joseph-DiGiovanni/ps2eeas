@@ -85,28 +85,28 @@ x=0xffffffffffffffff;.octa -%lo(x)
   exit 0
   object 736
 x1=y+1;.word x1+0;.word x1+1;.word x1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x1=y+1;.word x1+0;.word x1*1;.word x1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x1=y+1;.word x1+1;.word x1+0;.word x1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x1=y+1;.word x1+0;y=5;.word x1+1;.word x1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 748
 x1=y+1;.word x1+1;.word x1+1;y=5;.word x1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x1=y+1;.word x1+1;.word x1*2;y=5;.word x1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x1=y+1;.word x1+1;.word x1*2;y=5;nop;.word x1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x1=y+1;.word x1+1;.word x1+1;y=5;nop;.word x1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .set noreorder;jalr $5;.set nomacro;jal -3
   msg p.s(5) : Error : Instruction is not allowed in a delay slot

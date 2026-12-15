@@ -2,8 +2,8 @@
   exit 0
   object 704
 t=%hi(x);.word t;x=0
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0)
   exit 0
   object 712
@@ -17,8 +17,8 @@ t=%hi(x);.word t;x=0
   exit 0
   object 704
 t=%hi(x);.word t;x=1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(1)
   exit 0
   object 712
@@ -32,8 +32,8 @@ t=%hi(x);.word t;x=1
   exit 0
   object 704
 t=%hi(x);.word t;x=0x7fff
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x7fff)
   exit 0
   object 712
@@ -47,8 +47,8 @@ t=%hi(x);.word t;x=0x7fff
   exit 0
   object 704
 t=%hi(x);.word t;x=0x8000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x8000)
   exit 0
   object 712
@@ -62,8 +62,8 @@ t=%hi(x);.word t;x=0x8000
   exit 0
   object 704
 t=%hi(x);.word t;x=0xffff
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0xffff)
   exit 0
   object 712
@@ -77,8 +77,8 @@ t=%hi(x);.word t;x=0xffff
   exit 0
   object 704
 t=%hi(x);.word t;x=0x10000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x10000)
   exit 0
   object 712
@@ -92,8 +92,8 @@ t=%hi(x);.word t;x=0x10000
   exit 0
   object 704
 t=%hi(x);.word t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x18000)
   exit 0
   object 712
@@ -107,8 +107,8 @@ t=%hi(x);.word t;x=0x18000
   exit 0
   object 704
 t=%hi(x);.word t;x=0x7fff7fff
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x7fff7fff)
   exit 0
   object 712
@@ -122,8 +122,8 @@ t=%hi(x);.word t;x=0x7fff7fff
   exit 0
   object 704
 t=%hi(x);.word t;x=0x7fff8000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x7fff8000)
   exit 0
   object 712
@@ -137,8 +137,8 @@ t=%hi(x);.word t;x=0x7fff8000
   exit 0
   object 704
 t=%hi(x);.word t;x=0x7fffffff
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x7fffffff)
   exit 0
   object 712
@@ -152,8 +152,8 @@ t=%hi(x);.word t;x=0x7fffffff
   exit 0
   object 704
 t=%hi(x);.word t;x=0x80000000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x80000000)
   exit 0
   object 712
@@ -167,8 +167,8 @@ t=%hi(x);.word t;x=0x80000000
   exit 0
   object 704
 t=%hi(x);.word t;x=0x80007fff
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x80007fff)
   exit 0
   object 712
@@ -182,8 +182,8 @@ t=%hi(x);.word t;x=0x80007fff
   exit 0
   object 704
 t=%hi(x);.word t;x=0x80008000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x80008000)
   exit 0
   object 712
@@ -197,8 +197,8 @@ t=%hi(x);.word t;x=0x80008000
   exit 0
   object 704
 t=%hi(x);.word t;x=0xffff7fff
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0xffff7fff)
   exit 0
   object 712
@@ -212,8 +212,8 @@ t=%hi(x);.word t;x=0xffff7fff
   exit 0
   object 704
 t=%hi(x);.word t;x=0xffff8000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0xffff8000)
   exit 0
   object 712
@@ -227,8 +227,8 @@ t=%hi(x);.word t;x=0xffff8000
   exit 0
   object 704
 t=%hi(x);.word t;x=0xffffffff
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0xffffffff)
   exit 0
   object 712
@@ -242,8 +242,8 @@ t=%hi(x);.word t;x=0xffffffff
   exit 0
   object 704
 t=%hi(x);.word t;x=-1
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(-1)
   exit 0
   object 712
@@ -257,8 +257,8 @@ t=%hi(x);.word t;x=-1
   exit 0
   object 704
 t=%hi(x);.word t;x=-0x8000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(-0x8000)
   exit 0
   object 712
@@ -272,8 +272,8 @@ t=%hi(x);.word t;x=-0x8000
   exit 0
   object 704
 t=%hi(x);.word t;x=-0x8001
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(-0x8001)
   exit 0
   object 712
@@ -287,8 +287,8 @@ t=%hi(x);.word t;x=-0x8001
   exit 0
   object 704
 t=%hi(x);.word t;x=0x100000000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x100000000)
   exit 0
   object 712
@@ -302,8 +302,8 @@ t=%hi(x);.word t;x=0x100000000
   exit 0
   object 704
 t=%hi(x);.word t;x=0x100008000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x100008000)
   exit 0
   object 712
@@ -317,8 +317,8 @@ t=%hi(x);.word t;x=0x100008000
   exit 0
   object 704
 t=%hi(x);.word t;x=0x123456789abc
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x123456789abc)
   exit 0
   object 712
@@ -332,8 +332,8 @@ t=%hi(x);.word t;x=0x123456789abc
   exit 0
   object 704
 t=%hi(x);.word t;x=0x7fffffffffff8000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x7fffffffffff8000)
   exit 0
   object 712
@@ -347,8 +347,8 @@ t=%hi(x);.word t;x=0x7fffffffffff8000
   exit 0
   object 704
 t=%hi(x);.word t;x=0x8000000000008000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0x8000000000008000)
   exit 0
   object 712
@@ -362,8 +362,8 @@ t=%hi(x);.word t;x=0x8000000000008000
   exit 0
   object 704
 t=%hi(x);.word t;x=0xffffffffffff8000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0xffffffffffff8000)
   exit 0
   object 712
@@ -377,8 +377,8 @@ t=%hi(x);.word t;x=0xffffffffffff8000
   exit 0
   object 704
 t=%hi(x);.word t;x=0xffffffffffff7fff
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .dword %hi(0xffffffffffff7fff)
   exit 0
   object 712
@@ -566,33 +566,34 @@ lw $2,%lo(x)*2($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 t=%hi(x);u=t+1;.word u;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 756
 t=%hi(x);u=t;lui $2,u;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 756
 t=%hi(x);addiu $2,$3,t+1;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 748
 t=%hi(x);addiu $2,$3,-t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 748
 t=%hi(x);.word -t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%lo(x);u=t;lw $2,u($3);x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 756
 t=%lo(x);u=t;lw $2,u($3)
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);t=5;addiu $2,$3,t
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 760
 t=%hi(x);addiu $2,$3,t;t=5;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=0x18000;t=%hi(x);addiu $2,$3,t
   exit 0
   object 740
@@ -1038,74 +1039,79 @@ dsubu $2,$3,%lo(x*2);x:
   exit 0
   object 720
 t=%hi(x);lui $2,t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);lui $2,t;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);lui $2,t;addiu $2,$2,%lo(x)
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);lui $2,t;addiu $2,$2,%lo(x);x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);addiu $2,$3,t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);addiu $2,$3,t;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%lo(x);addiu $2,$3,t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%lo(x);addiu $2,$3,t;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%lo(x);lw $2,t($3)
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%lo(x);lw $2,t($3);x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%lo(x);lw $2,t($3);x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);lw $2,t($3);x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 748
 t=%lo(x);lui $2,%hi(x);addiu $2,$2,t;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=%lo(x);lui $2,%hi(x);addiu $2,$2,t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);u=t;addiu $2,$3,u;x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 756
 t=%hi(x);addiu $2,$3,t+0;x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 748
 t=%hi(x);addiu $2,$3,(t);x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 740
 t=%hi(x);.word t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);.word t;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);li $2,t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);la $2,t;x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 744
 t=%hi(x);la $2,t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);sub $2,$3,t;x=5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=5;t=%hi(x);addiu $2,$3,t
   exit 0
   object 740
@@ -1113,16 +1119,16 @@ t=%hi(5);addiu $2,$3,t
   exit 0
   object 720
 t=%hi(x+1);addiu $2,$3,t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%hi(x*2);addiu $2,$3,t;x=0x18000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 t=%hi(x*2);addiu $2,$3,t
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x*2);addiu $2,$3,t;x:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 addiu $2,$3,%hi(x*2);x=0x18000
   exit 0
