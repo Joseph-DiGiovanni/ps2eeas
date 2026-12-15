@@ -26,8 +26,7 @@ seq $2,$3,%lo(x)
   exit 0
   object 800
 seq $2,$3,%hi(x)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 sne $2,$3,%lo(x)
   exit 0
@@ -93,8 +92,7 @@ bgt $2,%lo(x),1f;nop;1:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 blt $2,%hi(x),1f;nop;1:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 seq $2,$3,y;y=4
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -159,8 +157,7 @@ sgeu $2,$3,%lo(x)
   exit 0
   object 800
 sne $2,$3,%hi(x)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 seq $2,$3,0x12345
   exit 0

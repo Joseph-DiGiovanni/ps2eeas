@@ -596,16 +596,13 @@ vcallms %lo(b)/1;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addiu $2,$3,%hi(b)*1;b=0x12345
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 addiu $2,$3,%hi(b)*1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 addiu $2,$3,%hi(b)*1;b:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 lui $2,%hi(b)*1;b=0x12345
   exit 0
@@ -641,16 +638,13 @@ lw $2,%hi(b)*1;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ori $2,$3,%hi(b)*1;b=0x12345
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 ori $2,$3,%hi(b)*1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ori $2,$3,%hi(b)*1;b:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 .word %hi(b)*1;b=0x12345
   exit 0
@@ -727,16 +721,13 @@ x=%hi(b)*1;addiu $2,$3,x;b:
   msg p.s(2) : Error : Value could not be calculated
   exit 3
 slti $2,$3,%hi(b)*1;b=0x12345
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 slti $2,$3,%hi(b)*1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 slti $2,$3,%hi(b)*1;b:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 .float %hi(b)*1;b=0x12345
   exit 0
@@ -759,16 +750,13 @@ beq $2,%hi(b)*1,.;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addu $2,$3,%hi(b)*1;b=0x12345
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 addu $2,$3,%hi(b)*1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 addu $2,$3,%hi(b)*1;b:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 la $2,%hi(b)*1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -783,16 +771,13 @@ la $2,%hi(b)*1;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,%hi(b)*1($3);b=0x12345
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 la $2,%hi(b)*1($3)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 la $2,%hi(b)*1($3);b:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 .byte %hi(b)*1;b=0x12345
   exit 0
@@ -3051,16 +3036,13 @@ vcallms b*1;b:
   exit 0
   object 808
 addiu $2,$3,%hi(b)/1;b=0x12345
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 addiu $2,$3,%hi(b)/1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 addiu $2,$3,%hi(b)/1;b:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 lui $2,%hi(b)/1;b=0x12345
   exit 0
@@ -3096,16 +3078,13 @@ lw $2,%hi(b)/1;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ori $2,$3,%hi(b)/1;b=0x12345
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 ori $2,$3,%hi(b)/1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ori $2,$3,%hi(b)/1;b:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 .word %hi(b)/1;b=0x12345
   exit 0
@@ -3182,16 +3161,13 @@ x=%hi(b)/1;addiu $2,$3,x;b:
   msg p.s(2) : Error : Value could not be calculated
   exit 3
 slti $2,$3,%hi(b)/1;b=0x12345
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 slti $2,$3,%hi(b)/1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 slti $2,$3,%hi(b)/1;b:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 .float %hi(b)/1;b=0x12345
   exit 0
@@ -3214,16 +3190,13 @@ beq $2,%hi(b)/1,.;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addu $2,$3,%hi(b)/1;b=0x12345
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 addu $2,$3,%hi(b)/1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 addu $2,$3,%hi(b)/1;b:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 la $2,%hi(b)/1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -3238,16 +3211,13 @@ la $2,%hi(b)/1;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,%hi(b)/1($3);b=0x12345
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 la $2,%hi(b)/1($3)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 la $2,%hi(b)/1($3);b:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 .byte %hi(b)/1;b=0x12345
   exit 0
@@ -4725,88 +4695,76 @@ ulw $5,%lo(s-0x20000)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ulw $5,%hi(s-3)($6)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulw $5,%hi(s-3)($6);s:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulw $5,%hi(s-3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 728
 ulw $5,%hi(s-3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 728
 ulw $5,%hi(s-3)($6);s=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%hi(s-3)($6);s=0x12347fff
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 728
 ulw $5,%hi(s-3)($6);.lcomm s,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulw $5,%hi(s+3)($6)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulw $5,%hi(s+3)($6);s:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulw $5,%hi(s+3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 728
 ulw $5,%hi(s+3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 728
 ulw $5,%hi(s+3)($6);s=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%hi(s+3)($6);s=0x12347fff
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 728
 ulw $5,%hi(s+3)($6);.lcomm s,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulw $5,%hi(s+1.5)($6)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulw $5,%hi(s+1.5)($6);s:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulw $5,%hi(s+1.5)($6);s=8
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%hi(s+1.5)($6);s=-1
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%hi(s+1.5)($6);s=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%hi(s+1.5)($6);s=0x12347fff
   msg p.s(2) : Error : Cannot perform operation on a floating point value
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%hi(s+1.5)($6);.lcomm s,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulw $5,s-3($6)
   exit 0
@@ -5286,88 +5244,76 @@ ulh $5,%lo(s-0x20000);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ulh $5,%hi(s-3)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulh $5,%hi(s-3);s:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulh $5,%hi(s-3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 744
+  object 736
 ulh $5,%hi(s-3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 744
+  object 736
 ulh $5,%hi(s-3);s=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%hi(s-3);s=0x12347fff
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 744
+  object 736
 ulh $5,%hi(s-3);.lcomm s,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulh $5,%hi(s+3)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulh $5,%hi(s+3);s:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulh $5,%hi(s+3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 744
+  object 736
 ulh $5,%hi(s+3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 744
+  object 736
 ulh $5,%hi(s+3);s=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%hi(s+3);s=0x12347fff
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 744
+  object 736
 ulh $5,%hi(s+3);.lcomm s,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulh $5,%hi(s+1.5)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulh $5,%hi(s+1.5);s:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulh $5,%hi(s+1.5);s=8
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%hi(s+1.5);s=-1
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%hi(s+1.5);s=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%hi(s+1.5);s=0x12347fff
   msg p.s(2) : Error : Cannot perform operation on a floating point value
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%hi(s+1.5);.lcomm s,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ulh $5,s-3
   exit 0
@@ -6969,88 +6915,76 @@ ush $5,%lo(s-0x20000)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ush $5,%hi(s-3)($6)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ush $5,%hi(s-3)($6);s:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ush $5,%hi(s-3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 752
+  object 744
 ush $5,%hi(s-3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 752
+  object 744
 ush $5,%hi(s-3)($6);s=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%hi(s-3)($6);s=0x12347fff
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 752
+  object 744
 ush $5,%hi(s-3)($6);.lcomm s,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ush $5,%hi(s+3)($6)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ush $5,%hi(s+3)($6);s:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ush $5,%hi(s+3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 752
+  object 744
 ush $5,%hi(s+3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 752
+  object 744
 ush $5,%hi(s+3)($6);s=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%hi(s+3)($6);s=0x12347fff
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 752
+  object 744
 ush $5,%hi(s+3)($6);.lcomm s,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ush $5,%hi(s+1.5)($6)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ush $5,%hi(s+1.5)($6);s:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ush $5,%hi(s+1.5)($6);s=8
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%hi(s+1.5)($6);s=-1
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%hi(s+1.5)($6);s=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%hi(s+1.5)($6);s=0x12347fff
   msg p.s(2) : Error : Cannot perform operation on a floating point value
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%hi(s+1.5)($6);.lcomm s,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ush $5,s-3($6)
   exit 0
@@ -8091,88 +8025,76 @@ uld $5,%lo(s-0x20000)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 uld $5,%hi(s-3)($6)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 uld $5,%hi(s-3)($6);s:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 uld $5,%hi(s-3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 728
 uld $5,%hi(s-3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 728
 uld $5,%hi(s-3)($6);s=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%hi(s-3)($6);s=0x12347fff
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 728
 uld $5,%hi(s-3)($6);.lcomm s,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 uld $5,%hi(s+3)($6)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 uld $5,%hi(s+3)($6);s:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 uld $5,%hi(s+3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 728
 uld $5,%hi(s+3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 728
 uld $5,%hi(s+3)($6);s=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%hi(s+3)($6);s=0x12347fff
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 728
 uld $5,%hi(s+3)($6);.lcomm s,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 uld $5,%hi(s+1.5)($6)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 uld $5,%hi(s+1.5)($6);s:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 uld $5,%hi(s+1.5)($6);s=8
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%hi(s+1.5)($6);s=-1
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%hi(s+1.5)($6);s=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%hi(s+1.5)($6);s=0x12347fff
   msg p.s(2) : Error : Cannot perform operation on a floating point value
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%hi(s+1.5)($6);.lcomm s,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 uld $5,s-3($6)
   exit 0

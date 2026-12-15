@@ -89,8 +89,7 @@ addiu $2,$3,%lo(r)
   exit 0
   object 796
 addiu $2,$3,%hi(r)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 lui $2,%hi(r)
   msg p.s(2) : Error : Could not pair all HI relocs with LOs

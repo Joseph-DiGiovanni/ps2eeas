@@ -847,10 +847,6 @@ static int fits(const struct opcode *op, int i, struct item *it)
         if (v && v->kind != V_CONST &&
             (op->operands[i] == TOK_IMM16_INC || (op->name[0] == 't' && op->match >> 26 == 1)))
             return 0;
-        /* So is the high half of an address not known as a number now:
-           the macro loads it whole (not under .set nomacro). */
-        if (v && v->kind != V_CONST && v->reloc == RELOC_HI && !st.nomacro)
-            return 0;
         return v && imm_ok(v) && mem_offset_ok(op, v, 0) && in_range(op, i, v);
     case TOK_TARGET_CONST:
         /* A jump target is always relocated (TOK_TARGET_SYM). */

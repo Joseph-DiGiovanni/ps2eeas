@@ -305,7 +305,6 @@ sub $2,$3,-%lo(x)
   exit 3
 sub $2,$3,%hi(y)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 and $2,$3,%lo(x)
   exit 0

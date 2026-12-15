@@ -139,9 +139,8 @@ addiu $2,$3,-x;x=5
   exit 0
   object 728
 addiu $2,$3,%hi(x);x=0x80008000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 addiu $2,$3,%lo(x)
   exit 0
   object 796
@@ -150,17 +149,16 @@ addiu $2,$3,%lo(x)+1;x=0x18000
   exit 0
   object 728
 addiu $2,$3,(%hi(x));x:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 addiu $2,$3,%hi(x+1);x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 addiu $2,$3,%hi(%lo(x));x=0x80008000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 ori $2,$3,x
   exit 0
   object 812
@@ -187,8 +185,7 @@ ori $2,$3,-%lo(x);x=0x18000
   exit 0
   object 728
 ori $2,$3,%hi(x+1);x:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 andi $2,$3,x;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -202,9 +199,8 @@ andi $2,$3,x*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 andi $2,$3,%hi(x);x=0x18000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 andi $2,$3,%lo(x);x:
   exit 0
   object 808
@@ -213,9 +209,8 @@ andi $2,$3,%lo(x)+1;x=5
   exit 0
   object 728
 andi $2,$3,(%hi(x));x=0x80008000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 andi $2,$3,-%lo(x)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -223,7 +218,7 @@ andi $2,$3,-%lo(x)
 andi $2,$3,%hi(%lo(x));x=0x18000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 slti $2,$3,x;x:
   exit 0
   object 824
@@ -235,8 +230,7 @@ slti $2,$3,-x;x=0x80008000
   msg p.s(2) : Error : Value out of range
   exit 3
 slti $2,$3,%hi(x)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 slti $2,$3,%hi(x)+1;x=0x18000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -251,11 +245,9 @@ slti $2,$3,-%lo(x);x=5
   exit 0
   object 728
 slti $2,$3,%hi(x+1);x=0x80008000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 slti $2,$3,%hi(%lo(x))
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,x+1($3);x=0x18000
@@ -511,8 +503,7 @@ la $2,-x($3);x=0x18000
   exit 0
   object 728
 la $2,%hi(x)($3);x:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 la $2,%hi(x)+1($3);x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -523,15 +514,12 @@ la $2,%lo(x)+1($3);x=0x80008000
   exit 0
   object 728
 la $2,(%hi(x))($3)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 la $2,%hi(x+1)($3);x=0x18000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 la $2,%hi(%lo(x))($3);x:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 dla $2,x+1;x=5
@@ -569,9 +557,8 @@ addu $2,$3,-x;x=5
   exit 0
   object 728
 addu $2,$3,%hi(x);x=0x80008000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 addu $2,$3,%lo(x)
   exit 0
   object 796
@@ -580,17 +567,16 @@ addu $2,$3,%lo(x)+1;x=0x18000
   exit 0
   object 728
 addu $2,$3,(%hi(x));x:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 addu $2,$3,%hi(x+1);x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 addu $2,$3,%hi(%lo(x));x=0x80008000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 sub $2,$3,x
   exit 0
   object 812
@@ -618,7 +604,6 @@ sub $2,$3,-%lo(x);x=0x18000
   object 728
 sub $2,$3,%hi(x+1);x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 and $2,$3,x;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -632,9 +617,8 @@ and $2,$3,x*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 and $2,$3,%hi(x);x=0x18000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 and $2,$3,%lo(x);x:
   exit 0
   object 808
@@ -643,9 +627,8 @@ and $2,$3,%lo(x)+1;x=5
   exit 0
   object 728
 and $2,$3,(%hi(x));x=0x80008000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 and $2,$3,-%lo(x)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -653,7 +636,7 @@ and $2,$3,-%lo(x)
 and $2,$3,%hi(%lo(x));x=0x18000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 slt $2,$3,x;x:
   exit 0
   object 824
@@ -665,8 +648,7 @@ slt $2,$3,-x;x=0x80008000
   msg p.s(2) : Error : Value out of range
   exit 3
 slt $2,$3,%hi(x)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 slt $2,$3,%hi(x)+1;x=0x18000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -681,11 +663,9 @@ slt $2,$3,-%lo(x);x=5
   exit 0
   object 728
 slt $2,$3,%hi(x+1);x=0x80008000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 slt $2,$3,%hi(%lo(x))
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 seq $2,$3,x+1;x=0x18000
@@ -698,7 +678,7 @@ seq $2,$3,x*2;x:
 seq $2,$3,%hi(x);x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 732
+  object 724
 seq $2,$3,%lo(x);x=0x80008000
   exit 0
   object 724
@@ -707,9 +687,8 @@ seq $2,$3,%hi(x)+1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 seq $2,$3,(%hi(x));x=0x18000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 732
+  object 724
 seq $2,$3,-%lo(x);x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -717,7 +696,7 @@ seq $2,$3,-%lo(x);x:
 seq $2,$3,%hi(%lo(x));x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 732
+  object 724
 beq $2,x,.+8;x=0x80008000
   exit 0
   object 728

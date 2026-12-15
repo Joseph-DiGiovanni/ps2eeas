@@ -683,10 +683,9 @@ static void set_op(const char *name, struct item *it, int n)
     char kind = name[1] == 'e' ? 'q' : name[1] == 'n' ? 'n' : name[2] == 'e' && name[1] == 'g' ? 'g'
                 : name[1] == 'g' ? 't' : 'l';
     struct value *v = n == 3 && it[2].kind != IT_GPR ? &it[2].v : NULL;
-    if (v && v->reloc &&
-        (kind == 'l' || kind == 't' || (v->reloc == RELOC_HI && v->kind != V_CONST)))
-        /* A half of an address that is compared as it is not, or a
-           high half not known as a number, is a number. */
+    if (v && v->reloc && (kind == 'l' || kind == 't'))
+        /* A half of an address that is compared as it is not is a
+           number. */
         asm_whole_number(v);
     if (!v) {
         int rt = it[2].reg;
@@ -1017,9 +1016,8 @@ static void branch(const char *name, struct item *it)
         if (!expanding())
             return;
         at();
-        if (v->reloc == RELOC_LO && !cmp[i].swap) {
-            /* A low half of an address goes in the immediate as it
-               is. */
+        if (v->reloc && !cmp[i].swap) {
+            /* A half of an address goes in the immediate as it is. */
             fixup_insn(slti | rs_(it[0].reg) | rt_(AT),
                        v->reloc == RELOC_HI ? R_MIPS_HI16 : R_MIPS_LO16, v);
         } else {
@@ -1250,8 +1248,10 @@ static void unaligned(const char *name, struct item *it)
         at();
     if (!expanding())
         return;
-    /* %hi of an address is a number to load. */
-    if (a.v.reloc == RELOC_HI)
+    /* %hi of an address is a number to load unless there is a base to
+       add it to; for ulh and ulhu, which leave it out, if there is. */
+    if (a.v.reloc == RELOC_HI &&
+        (strncmp(name, "ulh", 3) == 0 ? it[1].kind == IT_OFFBASE : a.base < 0))
         asm_whole_number(&a.v);
     for (i = 0; i < ARRAY_SIZE(u); i++) {
         if (strcmp(u[i].name, name) == 0) {
@@ -1422,11 +1422,9 @@ static void expand(const char *name, struct item *it, int n)
     }
     if (has_reloc(it, n)) {
         /* A register's offset may be a half of an address, added by
-           addiu (dla: daddiu, but to $0), unless it is a high half not
-           known as a number. */
+           addiu (dla: daddiu, but to $0). */
         if ((strcmp(name, "la") == 0 || strcmp(name, "dla") == 0) && n == 2 &&
-            it[1].kind == IT_OFFBASE &&
-            !(it[1].v.reloc == RELOC_HI && it[1].v.kind != V_CONST)) {
+            it[1].kind == IT_OFFBASE) {
             uint32_t op = name[0] == 'd' && it[1].reg != 0 ? OP_DADDIU : OP_ADDIU;
             fixup_insn(op | rs_(it[1].reg) | rt_(it[0].reg),
                        it[1].v.reloc == RELOC_HI ? R_MIPS_HI16 : R_MIPS_LO16, &it[1].v);
