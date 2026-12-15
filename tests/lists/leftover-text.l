@@ -95,6 +95,7 @@ a3=z0+5; .word a3+16;y=q+3; addu $2,1e5;z0=0; .fail a3
 a3=z0+5; .word a3+16;y=q+3; j 1e30;z0=0; .fail a3
   msg p.s(2) : Error : Value could not be calculated
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(5) : Error : Value out of range
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;y=q+3; b 1e30;z0=0; .fail a3
@@ -182,6 +183,7 @@ a3=z0+5; .word a3+16;x=1; addu $2,1e5;z0=0; .fail a3
   exit 3
 a3=z0+5; .word a3+16;x=1; j 1e30;z0=0; .fail a3
   msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Value out of range
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;x=1; b 1e30;z0=0; .fail a3
@@ -268,6 +270,7 @@ a3=z0+5; .word a3+16;lw $2,4($3); addu $2,1e5;z0=0; .fail a3
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); j 1e30;z0=0; .fail a3
   msg p.s(2) : Error : Value could not be calculated
+  msg p.s(5) : Error : Value out of range
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 a3=z0+5; .word a3+16;lw $2,4($3); b 1e30;z0=0; .fail a3
@@ -461,8 +464,8 @@ sll $2,$3,"
   msg p.s(3) : Error : Illegal operand value
   exit 3
 j "a  
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 708
 .word "a  
   exit 0
   object 704

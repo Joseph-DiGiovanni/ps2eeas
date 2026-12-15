@@ -310,7 +310,7 @@ la $5,.sdata+0xffffffffffffffff
   msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;j .sdata+0xffffffffffffffff
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;b .sdata+0xffffffffffffffff
   msg p.s(3) : Error : Required relocation can't be represented in ELF format

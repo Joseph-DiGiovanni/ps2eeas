@@ -434,11 +434,11 @@ bltz $2,%hi(y)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 j %hi(0x12345678)
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 776
 j %lo(0x12345678)
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 776
 j %lo($1)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3

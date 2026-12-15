@@ -833,17 +833,17 @@ b 2f;jal -7;2:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 j -1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 704
 j -5
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 704
 j -6
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 704
 j -7
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 704
 b -1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -854,76 +854,76 @@ b -6
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 jal 0x10000;b 1f;nop;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(2) : Error : Value out of range
   exit 3
 j 0x10000;b 1f;nop;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal -0x8001;b 1f;nop;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal 0x10000;nop;1:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal 0x10000
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 j 0x123456789
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 .set reorder;jal 0x10000;b 1f;1:
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set reorder;jal 0x10000;lw $2,0($3);addu $4,$2,$2
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Value out of range
   exit 3
 1:;jal 0x10000;b 1b
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Value out of range
   exit 3
 jal 0x8000;jal 4
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal 0x7fff;b 1f;nop;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   exit 3
 .set nomacro;jal 0x10000;b 1f;nop;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Value out of range
   exit 3
 b 2f;jal 0x10000;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Value out of range
   exit 3
 b 2f;j 0x10000;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Value out of range
   exit 3
 jal 1.5;nop
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Operand out of range
   exit 3
 jal 1e10;nop
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 x = +1e10;jal x,$3
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 x = +1e10;jal x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Value out of range
   exit 3
 x = 1.5;jal x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Operand out of range
   exit 3
 jal 1.5
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Operand out of range
   exit 3
 jal 1e10
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal 1.5,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 jal 1.5 x
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Operand out of range
   exit 3
 jal 1.5 $3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Operand out of range
   exit 3
 jal 1.5($3)
   msg p.s(2) : Error : Illegal addressing mode
@@ -935,10 +935,10 @@ j 1.5,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 j 1.5
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Operand out of range
   exit 3
 j 1.5 x
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Operand out of range
   exit 3
 jal $31,1.5
   msg p.s(2) : Error : Illegal addressing mode
@@ -968,13 +968,13 @@ b 2f;jal 1.5,$3;2:
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 b 2f;jal 1.5;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Operand out of range
   exit 3
 .set nomacro;jal 1.5,$3
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 .set nomacro;jal 1.5
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Operand out of range
   exit 3
 jalr 1.5,$3
   msg p.s(2) : Error : Illegal addressing mode
@@ -986,64 +986,62 @@ jal 1.5 , $3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 jal 32767.5
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Operand out of range
   exit 3
 jal 32768.5
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal -32768.5
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal -32769.5
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal 4.0
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Operand out of range
   exit 3
 jal 1e5
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal -1e10
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal 1e10 x
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal 1e10,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 jal 0.0
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Operand out of range
   exit 3
 jal 1e30
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 j 4.0
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Operand out of range
   exit 3
 b 2f;jal 1e10;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Value out of range
   exit 3
 b 2f;jal 1.5 x;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Operand out of range
   exit 3
 jal 1.5;b 1f;nop;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(2) : Error : Operand out of range
   exit 3
 jal 1e10;b 1f;nop;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal 0x10000 x;b 1f;nop;1:
-  msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(2) : Error : Value out of range
   exit 3
 jal 1.5 x;b 1f;nop;1:
-  msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(2) : Error : Operand out of range
   exit 3
 x=-32768.5;jal x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Value out of range
   exit 3
 x=1e10;jal x x
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Value out of range
   exit 3

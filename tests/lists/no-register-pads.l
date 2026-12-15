@@ -864,7 +864,8 @@ li.d $2,0x12345
   exit 3
 .set mips1;nop;1:j 0xffffffffffff8000;.fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(5) : Error : .fail 8
+  msg p.s(4) : Error : Value out of range
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set mips1;nop;1:la $2,($3);.fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line

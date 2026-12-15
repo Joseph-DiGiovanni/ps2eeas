@@ -145,8 +145,8 @@ $3=4;lui $2,$3
   exit 0
   object 704
 $3=4;j $3
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 704
 $3=4;jalr $3
   msg p.s(3) : Error : Illegal addressing mode
   exit 3

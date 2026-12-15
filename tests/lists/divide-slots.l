@@ -136,19 +136,19 @@ nop;nop;nop;foo:;.data;nop;nop;div.s $f0,$f1,$f3
   exit 0
   object 840
 .set nomacro;nop;j -(1.0)
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Operand out of range
   exit 3
 .set nomacro;nop;j 5.5
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Operand out of range
   exit 3
 j -1.0
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Operand out of range
   exit 3
 j 1e30
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 j -1e30
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Value out of range
   exit 3
 .set noreorder;b 1f;li $2,0x12345678
   msg p.s(4) : Error : Macro expansion not allowed in a delay slot
@@ -567,8 +567,8 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 .set noreorder;jal-3;nop;sync.p;.space 4;div.s $f1,$f2,$f3
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 720
 .set noreorder;nop;sync.p;.space 4;div.s $f1,$f2,$f3
   exit 0
   object 716

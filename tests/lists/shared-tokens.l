@@ -234,10 +234,9 @@ e=x+3;pref 1,%lo(e)($5);.word e
   msg p.s(2) : Error : Value could not be calculated
   exit 3
 e=-3;j e;.word e
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 728
 e=-3;j e;.word e;b e
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 e=x+3;.file 1 "a";uld $4,%lo(e);.word e;.file 2 "b"

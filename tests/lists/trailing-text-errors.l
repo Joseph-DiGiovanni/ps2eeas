@@ -1192,16 +1192,16 @@ dsll $2,$3,64 x
   msg p.s(2) : Error : Illegal operand value
   exit 3
 .set nomacro;jal 0x10000
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;jal 0x10000 x
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;jal 4 x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 .set nomacro;jal 0x8000
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;jal 0x7ffc x
   msg p.s(3) : Error : Unexpected text at end of line
@@ -1219,13 +1219,13 @@ dsll $2,$3,64 x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 .set nomacro;j 0x8000
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Value out of range
   exit 3
 jal 0x10000 x
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Value out of range
   exit 3
 j 0x10000 x
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Value out of range
   exit 3
 .set nomacro;jal $2 x
   msg p.s(3) : Error : Unexpected text at end of line
@@ -1249,7 +1249,7 @@ j 0x10000 x
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 .set nomacro;b 2f;jal 0x10000 x;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;b 2f;jal -1 x;2:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot

@@ -351,7 +351,7 @@ x=1;l: .float 00f-1e5
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;j (1e400/1e400)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Value out of range
   exit 3
 x=1;l:.word 2*0F-e5+1
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
