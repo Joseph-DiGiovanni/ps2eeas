@@ -942,8 +942,8 @@ subu $2,$3,(%lo(x));x=5
   exit 0
   object 720
 subu $2,$3,(%lo(x));x=0x80008000
-  exit 0
-  object 720
+  msg p.s(2) : Error : Value out of range
+  exit 3
 subu $2,$3,(%lo(x))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -972,8 +972,8 @@ dsub $2,$3,%lo(x);x=5
   exit 0
   object 720
 dsub $2,$3,%lo(x);x=0x80008000
-  exit 0
-  object 720
+  msg p.s(2) : Error : Value out of range
+  exit 3
 dsub $2,$3,%lo(x)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

@@ -1085,11 +1085,13 @@ struct value value_hi_lo(enum reloc_op op, const struct value *v)
         w = (uint32_t)i128_shr(i128_add(v->i, i128_from_u64(0x8000)), 16).lo & 0xffff;
         return value_int32((int32_t)(w ^ 0x8000) - 0x8000);
     }
-    /* The low half: of a number of up to 64 bits as it is, of a 128-bit
-       one nothing (see low_half). */
+    /* The low half: of an int as it is; of a wider number signed, and
+       of a 128-bit one nothing (see low_half). */
     w = (uint32_t)v->i.lo & 0xffff;
-    if (v->type == T_INT || v->type == T_LONG)
+    if (v->type == T_INT)
         return value_int32((int32_t)w);
+    if (v->type == T_LONG)
+        return value_int32((int32_t)(w ^ 0x8000) - 0x8000);
     return value_int32(0);
 }
 

@@ -2,8 +2,8 @@
   exit 0
   object 764
 .text;lb $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;lb $5,-8589934592;fwd:
   exit 0
   object 764
@@ -20,8 +20,8 @@
   exit 0
   object 764
 .text;.set noreorder;lb $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;lb $5,-8589934592;fwd:
   exit 0
   object 764
@@ -314,8 +314,8 @@ abss = 0x10;.text;.set noreorder;lb $5,abss($6);fwd:
   exit 0
   object 764
 .text;lbu $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;lbu $5,-8589934592;fwd:
   exit 0
   object 764
@@ -332,8 +332,8 @@ abss = 0x10;.text;.set noreorder;lb $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;lbu $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;lbu $5,-8589934592;fwd:
   exit 0
   object 764
@@ -626,8 +626,8 @@ abss = 0x10;.text;.set noreorder;lbu $5,abss($6);fwd:
   exit 0
   object 764
 .text;lh $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;lh $5,-8589934592;fwd:
   exit 0
   object 764
@@ -644,8 +644,8 @@ abss = 0x10;.text;.set noreorder;lbu $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;lh $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;lh $5,-8589934592;fwd:
   exit 0
   object 764
@@ -938,8 +938,8 @@ abss = 0x10;.text;.set noreorder;lh $5,abss($6);fwd:
   exit 0
   object 764
 .text;lhu $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;lhu $5,-8589934592;fwd:
   exit 0
   object 764
@@ -956,8 +956,8 @@ abss = 0x10;.text;.set noreorder;lh $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;lhu $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;lhu $5,-8589934592;fwd:
   exit 0
   object 764
@@ -1250,8 +1250,8 @@ abss = 0x10;.text;.set noreorder;lhu $5,abss($6);fwd:
   exit 0
   object 764
 .text;lw $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;lw $5,-8589934592;fwd:
   exit 0
   object 764
@@ -1268,8 +1268,8 @@ abss = 0x10;.text;.set noreorder;lhu $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;lw $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;lw $5,-8589934592;fwd:
   exit 0
   object 764
@@ -1562,8 +1562,8 @@ abss = 0x10;.text;.set noreorder;lw $5,abss($6);fwd:
   exit 0
   object 764
 .text;lwl $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;lwl $5,-8589934592;fwd:
   exit 0
   object 764
@@ -1580,8 +1580,8 @@ abss = 0x10;.text;.set noreorder;lw $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;lwl $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;lwl $5,-8589934592;fwd:
   exit 0
   object 764
@@ -1874,8 +1874,8 @@ abss = 0x10;.text;.set noreorder;lwl $5,abss($6);fwd:
   exit 0
   object 764
 .text;lwr $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;lwr $5,-8589934592;fwd:
   exit 0
   object 764
@@ -1892,8 +1892,8 @@ abss = 0x10;.text;.set noreorder;lwl $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;lwr $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;lwr $5,-8589934592;fwd:
   exit 0
   object 764
@@ -2186,8 +2186,8 @@ abss = 0x10;.text;.set noreorder;lwr $5,abss($6);fwd:
   exit 0
   object 764
 .text;lwu $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;lwu $5,-8589934592;fwd:
   exit 0
   object 764
@@ -2204,8 +2204,8 @@ abss = 0x10;.text;.set noreorder;lwr $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;lwu $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;lwu $5,-8589934592;fwd:
   exit 0
   object 764
@@ -2498,8 +2498,8 @@ abss = 0x10;.text;.set noreorder;lwu $5,abss($6);fwd:
   exit 0
   object 764
 .text;ld $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;ld $5,-8589934592;fwd:
   exit 0
   object 764
@@ -2516,8 +2516,8 @@ abss = 0x10;.text;.set noreorder;lwu $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;ld $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;ld $5,-8589934592;fwd:
   exit 0
   object 764
@@ -2810,8 +2810,8 @@ abss = 0x10;.text;.set noreorder;ld $5,abss($6);fwd:
   exit 0
   object 764
 .text;ldl $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;ldl $5,-8589934592;fwd:
   exit 0
   object 764
@@ -2828,8 +2828,8 @@ abss = 0x10;.text;.set noreorder;ld $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;ldl $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;ldl $5,-8589934592;fwd:
   exit 0
   object 764
@@ -3122,8 +3122,8 @@ abss = 0x10;.text;.set noreorder;ldl $5,abss($6);fwd:
   exit 0
   object 764
 .text;ldr $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;ldr $5,-8589934592;fwd:
   exit 0
   object 764
@@ -3140,8 +3140,8 @@ abss = 0x10;.text;.set noreorder;ldl $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;ldr $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;ldr $5,-8589934592;fwd:
   exit 0
   object 764
@@ -3434,8 +3434,8 @@ abss = 0x10;.text;.set noreorder;ldr $5,abss($6);fwd:
   exit 0
   object 764
 .text;lq $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;lq $5,-8589934592;fwd:
   exit 0
   object 764
@@ -3452,8 +3452,8 @@ abss = 0x10;.text;.set noreorder;ldr $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;lq $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;lq $5,-8589934592;fwd:
   exit 0
   object 764
@@ -3746,8 +3746,8 @@ abss = 0x10;.text;.set noreorder;lq $5,abss($6);fwd:
   exit 0
   object 764
 .text;sb $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;sb $5,-8589934592;fwd:
   exit 0
   object 764
@@ -3764,8 +3764,8 @@ abss = 0x10;.text;.set noreorder;lq $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;sb $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;sb $5,-8589934592;fwd:
   exit 0
   object 764
@@ -4058,8 +4058,8 @@ abss = 0x10;.text;.set noreorder;sb $5,abss($6);fwd:
   exit 0
   object 764
 .text;sh $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;sh $5,-8589934592;fwd:
   exit 0
   object 764
@@ -4076,8 +4076,8 @@ abss = 0x10;.text;.set noreorder;sb $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;sh $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;sh $5,-8589934592;fwd:
   exit 0
   object 764
@@ -4370,8 +4370,8 @@ abss = 0x10;.text;.set noreorder;sh $5,abss($6);fwd:
   exit 0
   object 764
 .text;sw $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;sw $5,-8589934592;fwd:
   exit 0
   object 764
@@ -4388,8 +4388,8 @@ abss = 0x10;.text;.set noreorder;sh $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;sw $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;sw $5,-8589934592;fwd:
   exit 0
   object 764
@@ -4682,8 +4682,8 @@ abss = 0x10;.text;.set noreorder;sw $5,abss($6);fwd:
   exit 0
   object 764
 .text;swl $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;swl $5,-8589934592;fwd:
   exit 0
   object 764
@@ -4700,8 +4700,8 @@ abss = 0x10;.text;.set noreorder;sw $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;swl $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;swl $5,-8589934592;fwd:
   exit 0
   object 764
@@ -4994,8 +4994,8 @@ abss = 0x10;.text;.set noreorder;swl $5,abss($6);fwd:
   exit 0
   object 764
 .text;swr $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;swr $5,-8589934592;fwd:
   exit 0
   object 764
@@ -5012,8 +5012,8 @@ abss = 0x10;.text;.set noreorder;swl $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;swr $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;swr $5,-8589934592;fwd:
   exit 0
   object 764
@@ -5306,8 +5306,8 @@ abss = 0x10;.text;.set noreorder;swr $5,abss($6);fwd:
   exit 0
   object 764
 .text;sd $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;sd $5,-8589934592;fwd:
   exit 0
   object 764
@@ -5324,8 +5324,8 @@ abss = 0x10;.text;.set noreorder;swr $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;sd $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;sd $5,-8589934592;fwd:
   exit 0
   object 764
@@ -5618,8 +5618,8 @@ abss = 0x10;.text;.set noreorder;sd $5,abss($6);fwd:
   exit 0
   object 764
 .text;sdl $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;sdl $5,-8589934592;fwd:
   exit 0
   object 764
@@ -5636,8 +5636,8 @@ abss = 0x10;.text;.set noreorder;sd $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;sdl $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;sdl $5,-8589934592;fwd:
   exit 0
   object 764
@@ -5930,8 +5930,8 @@ abss = 0x10;.text;.set noreorder;sdl $5,abss($6);fwd:
   exit 0
   object 764
 .text;sdr $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;sdr $5,-8589934592;fwd:
   exit 0
   object 764
@@ -5948,8 +5948,8 @@ abss = 0x10;.text;.set noreorder;sdl $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;sdr $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;sdr $5,-8589934592;fwd:
   exit 0
   object 764
@@ -6242,8 +6242,8 @@ abss = 0x10;.text;.set noreorder;sdr $5,abss($6);fwd:
   exit 0
   object 764
 .text;sq $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;sq $5,-8589934592;fwd:
   exit 0
   object 764
@@ -6260,8 +6260,8 @@ abss = 0x10;.text;.set noreorder;sdr $5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;sq $5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;sq $5,-8589934592;fwd:
   exit 0
   object 764

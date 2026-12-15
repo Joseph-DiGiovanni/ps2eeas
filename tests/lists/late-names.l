@@ -238,6 +238,7 @@ la $2,a*0xffffffffffffffff0000000000000001;la $2,a;a=b;b=0x333
   exit 3
 la $2,b;b=0x100008333
   msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range
   exit 3
 .octa a*0xffffffffffffffff0000000000000001;a=b;b=0x100008333
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

@@ -695,8 +695,8 @@ bgt $2,0x1000000000*-0x8000000-1,x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,0x1000000000*-0x8000000-1
-  exit 0
-  object 708
+  msg p.s(2) : Error : Value out of range
+  exit 3
 lw $2,0x1000000000*-0x8000000-1($3)
   msg p.s(2) : Error : Value out of range
   exit 3

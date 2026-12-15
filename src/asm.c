@@ -561,6 +561,11 @@ static void patch(struct fixup *f, unsigned char *p)
             expr_statement();
             n = expr_low_token(v).i;
         }
+        /* A low half read as negative needs a 32-bit signed value. */
+        if (f->rtype == R_MIPS_LO16 && (n.lo & 0x8000) && !i128_fits_s(n, 32)) {
+            msg_error_alone("Value out of range");
+            return;
+        }
         break;
     case R_MIPS_16:
         /* A floating point number goes in truncated, if it lies within the
