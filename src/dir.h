@@ -32,6 +32,9 @@ int dir_run_section(const char *name, size_t len, const char *args);
 /* Define __rs, the offset counter of -sn. */
 void dir_rs_start(void);
 
+/* Report NAME (LEN characters) as no directive or instruction. */
+void dir_unknown(const char *name, size_t len);
+
 /* Operand reading for directives.  Each skips blanks before what it
    reads and advances *P past it. */
 /* A symbol name: its length (*NAME gets its start), or 0 if none. */

@@ -1130,13 +1130,11 @@ static void statement(char *s)
         return;
     mdebug_statement();
     /* A label, whose colon a blank may part from a name that does not
-       start with a digit and has no dot inside: "foo :" and even
-       ".word :" are labels. */
+       start with a digit: "foo :" and even ".word :" are labels. */
     word = p;
     p += word_length(p);
     if (p > word && is_blank((unsigned char)*p) && p[1] == ':' &&
-        !(word[0] >= '0' && word[0] <= '9') &&
-        dir_name_len(word, (size_t)(p - word)) == (size_t)(p - word))
+        !(word[0] >= '0' && word[0] <= '9'))
         p++;
     if (p > word && *p == ':') {
         struct symbol *sym;
@@ -1202,7 +1200,7 @@ static void statement(char *s)
                 if (input_directive(word, kl, args))
                     return;
                 if (!input_macro_call(word, len, p) && !dir_run_section(word, kl, args))
-                    msg_error("Unrecognised opcode");
+                    dir_unknown(word, kl);
             }
         } else if (insn_exists(word, len) ||
                    (!input_macro_call(word, len, p) && !dir_run_section(word, kl, args))) {

@@ -59,16 +59,16 @@
   msg p.s(2) : Error : Unsupported stabn type 6162
   exit 3
 f: g: nop
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "g"
   exit 3
 f: g:
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "g"
   exit 3
 1: f: nop
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "f"
   exit 3
 f: .L1: nop
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".l1"
   exit 3
 f: 1: nop
   msg p.s(2) : Error : Unexpected text at end of line

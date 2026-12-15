@@ -981,112 +981,112 @@ ror $2,$4
   exit 0
   object 716
 drol $2,$3,$4 x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,$4
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,4 x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,4
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3 x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,x y
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,$4,
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,$4,5
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,($4)
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,$4 ,
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,$vi4
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,$4x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,40
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,-1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$3,$4 $5
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,4
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 drol $2,$4
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "drol"
   exit 3
 dror $2,$3,$4 x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,$4
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,4 x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,4
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3 x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,x y
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,$4,
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,$4,5
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,($4)
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,$4 ,
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,$vi4
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,$4x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,40
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,-1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$3,$4 $5
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,4
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 dror $2,$4
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 cop0 y != -0x8001,$2
   msg p.s(2) : Error : Illegal addressing mode
@@ -1224,94 +1224,94 @@ cop2 y,2
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 c0 y != -0x8001,$2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 y,$2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 y
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 1,$2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 x+1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 0x1ffffff
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 0x2000000
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 1 junk
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 y junk
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 $2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 -1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 (1)
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 y != 1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 1,2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c0 y,2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c0"
   exit 3
 c2 y != -0x8001,$2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 y,$2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 y
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 1,$2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 x+1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 0x1ffffff
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 0x2000000
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 1 junk
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 y junk
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 $2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 -1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 (1)
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 y != 1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 1,2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 c2 y,2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 mfpc $2,y,$3
   msg p.s(2) : Error : Illegal addressing mode

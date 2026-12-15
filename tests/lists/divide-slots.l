@@ -8,7 +8,7 @@
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
 .set noreorder;b 1f;bad;div.s $f0,$f1,$f2
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "bad"
   exit 3
 .set noreorder;b 1f;addu $2,x y;div.s $f0,$f1,$f2
   msg p.s(4) : Error : Macro expansion not allowed in a delay slot
@@ -448,7 +448,7 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   exit 3
 .set noreorder;bc1f-32;.word 1;1:sqrt.;foo;div.
   msg p.s(5) : Error : Illegal format specified
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "foo"
   msg p.s(7) : Error : Illegal format specified
   exit 3
 .set noreorder;bc1f-32;.word 1;1:sqrt.;.word 1;div.
@@ -639,7 +639,7 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   exit 3
 .set noreorder;b x;1:b 1b;foo;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "foo"
   exit 3
 .set noreorder;b x;1:b 1b;li $2,0x12345678;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
@@ -719,7 +719,7 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 .set noreorder;b x;foo;vdiv
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "foo"
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 .set noreorder;b x;li $2,0x12345678;vdiv
@@ -783,7 +783,7 @@ b .;div.s $f1,$f2,$f3;.set nomacro;sync.p;nop;div.
   msg p.s(7) : Error : Illegal format specified
   exit 3
 nopnop;beq $2,$,40;.align 3;1:div.;div.
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "nopnop"
   msg p.s(5) : Error : Illegal format specified
   msg p.s(6) : Error : Illegal format specified
   exit 3

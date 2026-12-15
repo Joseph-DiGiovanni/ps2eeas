@@ -1321,3 +1321,11 @@ int dir_run(const char *name, size_t len, const char *args)
     return 1;
 }
 
+void dir_unknown(const char *name, size_t len)
+{
+    char *lowered = xstrndup(name, len), *c;
+    for (c = lowered; *c; c++)
+        *c = (char)lower((unsigned char)*c);
+    msg_error("Unrecognised opcode \"%s\"", lowered);
+    free(lowered);
+}

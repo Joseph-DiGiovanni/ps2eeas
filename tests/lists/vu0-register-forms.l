@@ -197,7 +197,7 @@ viand vi1,vi2,vi3
   exit 0
   object 704
 visw.x vi1,4(vi2)
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "visw"
   exit 3
 vsqi.xyzw vf1,(vi2++)
   exit 0

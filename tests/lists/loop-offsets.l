@@ -27,10 +27,10 @@
   msg p.s(4) : Error : Label a multiply defined
   exit 3
 .set nomacro;a:;bad;bne $2,0,.
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "bad"
   exit 3
 .set nomacro;bad;bne $2,0,.
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "bad"
   exit 3
 .set nomacro;.word 1 1;bne $2,0,.
   msg p.s(3) : Error : Unexpected text at end of line
@@ -112,7 +112,7 @@
   exit 3
 .set nomacro;sge $2,$3,0;bad;bne $2,0,.
   msg p.s(3) : Error : Macro expansion is disabled
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "bad"
   exit 3
 .set nomacro;sge $2,$3,0;.word 1 2;bne $2,0,.
   msg p.s(3) : Error : Macro expansion is disabled

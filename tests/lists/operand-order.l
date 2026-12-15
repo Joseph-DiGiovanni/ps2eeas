@@ -110,7 +110,7 @@ x=x;addu $2,x
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 .set noat;$;.set nomacro;.lit4;li.s $f0,1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "$"
   exit 3
 .lit4;.set noat;.set nomacro;li.s $f0,1
   exit 0

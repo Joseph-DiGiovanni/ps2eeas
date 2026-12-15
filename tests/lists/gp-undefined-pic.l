@@ -116,7 +116,7 @@ b 1f;.gpword 3;1:
   msg p.s(2) : Error : .cpadd not implemented
   exit 3
 .cplocal $2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".cplocal"
   exit 3
 .gpword "a"
   msg p.s(2) : Error : .gpword not implemented

@@ -511,16 +511,16 @@ bar:;.comm bar,16,(1
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 .local bar;.comm bar,16,"x"
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".local"
   exit 3
 .local bar;.comm bar,16,3
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".local"
   exit 3
 .local bar;.comm bar,16,-1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".local"
   exit 3
 .local bar;.comm bar,16,8
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".local"
   exit 3
 .comm bar,16,8;.comm bar,16,"x"
   exit 0

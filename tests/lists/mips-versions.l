@@ -855,19 +855,19 @@
   exit 3
 .set mips1;.set nomacro;lw $4,0($5);padd $4,$5,$6;nop
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "padd"
   exit 3
 .set mips1;.set nomacro;padd $4,$5,$6;mtc1 $4,$f0;nop
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "padd"
   exit 3
 .set mips1;.set nomacro;padd $4,$5,$6;mtc1 $5,$f0;nop
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "padd"
   exit 3
 .set mips1;.set nomacro;padd $4,$5,$6;mtc1 $6,$f0;nop
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "padd"
   exit 3
 .set mips1;.set nomacro;lw $4,0($5);paddw $6,$4,$5;nop
   msg p.s(2) : Error : Unexpected text at end of line

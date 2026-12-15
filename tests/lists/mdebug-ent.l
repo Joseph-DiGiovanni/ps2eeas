@@ -1,14 +1,14 @@
 .bgnb 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".bgnb"
   exit 3
 .endb 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".endb"
   exit 3
 .loc 1 2
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".loc"
   exit 3
 .verstamp 1 2
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".verstamp"
   exit 3
 .livereg 1,2
   exit 0

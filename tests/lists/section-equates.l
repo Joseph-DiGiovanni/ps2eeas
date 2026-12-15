@@ -60,7 +60,7 @@ x=.foo;.section .foo
   exit 0
   object 636
 x=foo;.pushsection foo
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".pushsection"
   exit 3
 x=.sdata;.sdata
   exit 0

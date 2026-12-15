@@ -87,10 +87,10 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   exit 0
   object 812
 .half 9;f1:;g1: x=1;nop
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "x"
   exit 3
 .half 9;f1:;g1: x=1;h1: nop
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "x"
   exit 3
 .half 9;f1:;g1: .set noat;nop
   exit 0

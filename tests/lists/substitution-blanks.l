@@ -36,8 +36,8 @@
   msg p.s(3) : Error : Missing / misplaced ')' in expression
   exit 3
 .irpc x,1 2;.word\x 5;.endr
-  msg p.s(3) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".word1"
+  msg p.s(3) : Error : Unrecognised opcode ".word2"
   exit 3
 .irpc x,1 2;.align \x 2;.endr
   msg p.s(3) : Error : Unexpected text at end of line

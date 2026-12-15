@@ -290,7 +290,7 @@ b 1f;nop;1:nop
   exit 0
   object 712
 b 1f;ssnop;1:nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "ssnop"
   exit 3
 b 1f;sll $2,$3,4;1:nop
   exit 0

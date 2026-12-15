@@ -104,7 +104,7 @@ u=y+z;.file 1 "y.c";u=6;.file 1 "y.c";nop
   object 844
 .file 1 "y.c";u=y+z;v=y+z;w=y+4;.file 2 "z.c";nop;bad;.file 3 "z.c"
   msg p.s(6) : Error : Failed to evaluate "u"
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "bad"
   msg p.s(9) : Error : Failed to evaluate "u"
   exit 3
 .file 1 "y.c";u=y+z;.globl u;.file 2 "z.c"

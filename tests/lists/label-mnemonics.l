@@ -38,37 +38,37 @@ f:;f: lq.xyz $2
   msg p.s(3) : Error : Label f multiply defined
   exit 3
 sqrt.s :
-  msg p.s(2) : Error : Syntax error in expression
-  exit 3
+  exit 0
+  object 696
 sqrt.s :,$f1
-  msg p.s(2) : Error : Syntax error in expression
+  msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 sqrt.s$f0 :nop
-  msg p.s(2) : Error : Illegal format specified
-  exit 3
+  exit 0
+  object 776
 sqrt.s$f0 :bad
-  msg p.s(2) : Error : Illegal format specified
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   exit 3
 add.s :$f0,$f1,$f2
-  msg p.s(2) : Error : Syntax error in expression
+  msg p.s(2) : Error : Unrecognised opcode "$f0"
   exit 3
 x.text :
-  msg p.s(2) : Error : Unrecognised opcode
-  exit 3
+  exit 0
+  object 696
 x.text : nop
-  msg p.s(2) : Error : Unrecognised opcode
-  exit 3
+  exit 0
+  object 764
 x.text :nop
-  msg p.s(2) : Error : Unrecognised opcode
-  exit 3
+  exit 0
+  object 764
 x.text : .word 0
-  msg p.s(2) : Error : Unrecognised opcode
-  exit 3
+  exit 0
+  object 764
 0x7fffffff0x7fffffff
   msg p.s(2) : Error : Syntax Error
   exit 3
 ld.word	:$5 0
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Unrecognised opcode "$5"
   exit 3
 ctc2 $1:,$1x
   msg p.s(2) : Warning : Use of AT register
@@ -119,17 +119,17 @@ x1=y+1;x2=x1+1;x3=x2*1;.word 5;nop nop
   msg p.s(6) : Error : Unexpected text at end of line
   exit 3
 sqrt.s :nop
-  msg p.s(2) : Error : Syntax error in expression
-  exit 3
+  exit 0
+  object 764
 x.y.z : nop
-  msg p.s(2) : Error : Unrecognised opcode
-  exit 3
+  exit 0
+  object 764
 .x.y : nop
-  msg p.s(2) : Error : Unrecognised opcode
-  exit 3
+  exit 0
+  object 764
 .word.x : nop
-  msg p.s(2) : Error : Unexpected text at end of line
-  exit 3
+  exit 0
+  object 772
 f:;f: 5ABC
   msg p.s(3) : Error : Label f multiply defined
   exit 3

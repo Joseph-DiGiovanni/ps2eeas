@@ -758,6 +758,8 @@ static size_t mnemonic(const char *s, const char **word)
 {
     const char *p = skip(s), *q;
     q = p + word_length(p);
+    if (q > p && is_blank((unsigned char)*q) && q[1] == ':' && !(*p >= '0' && *p <= '9'))
+        q++;
     if (q > p && *q == ':') {
         p = skip(q + 1);
         q = p + word_length(p);

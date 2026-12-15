@@ -116,7 +116,7 @@ vitof12.xyzw vf3,vf1
   exit 0
   object 704
 vclip.xyz vf1,vf2w
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "vclip"
   exit 3
 vclipw.xyz vf1,vf2
   exit 0

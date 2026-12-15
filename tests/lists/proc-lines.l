@@ -1,960 +1,960 @@
 .ent f;.if 0; nop;.endif;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.if 1; nop;.endif;;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.if 0;.endif;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.if 0;$
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.if 1;$
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "$"
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.macro m; nop;.endm;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.macro m; nop;.endm; m;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.macro m; nop;;.endm; m;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.macro m; nop;;.endm; m;;;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.macro m;;.endm; m;;;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.rept 2; nop;.endr;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.rept 0; nop;.endr;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.rept 2; nop;.endr;;;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.rept 2;.endr;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;x=1;$
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "$"
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.data;$
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "$"
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;x:;$
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "$"
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;x:;;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;1:;$
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "$"
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.set noreorder;$
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "$"
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.set noreorder;;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.end g;$
   msg p.s(3) : Error : .end name does not match preceding .ent name
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "$"
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.if 0;; nop;;.endif;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.macro m; nop;$
   msg p.s(3) : Error : Unexpected end of file search for end of macro definition
   exit 3
 .ent f;.irp x,1,2; .word \x;;.endr;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.irp x,1,2;; .word \x;.endr;;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 4;$
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "$"
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 4;;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.macro m a; \a;.endm;m;m "";$
   msg p.s(4) : Error : Syntax Error
   msg   in macro called from p.s(7)
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.macro m a; \a;.endm;;m nop;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.macro m a; \a;.endm;;m;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.macro m a; nop;\a;.endm;;m;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.space 0;$
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "$"
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.space 4;;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.if 0; nop;.endif;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.if 1; nop;.endif;;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.if 0;.endif;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.if 0;$
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.if 1;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.macro m; nop;.endm;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.macro m; nop;.endm; m;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.macro m; nop;;.endm; m;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.macro m; nop;;.endm; m;;;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.macro m;;.endm; m;;;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.rept 2; nop;.endr;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.rept 0; nop;.endr;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.rept 2; nop;.endr;;;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.rept 2;.endr;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;x=1;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.data;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;x:;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;x:;;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;1:;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.set noreorder;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.set noreorder;;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.end g;$
   msg p.s(4) : Error : .end name does not match preceding .ent name
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.if 0;; nop;;.endif;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.macro m; nop;$
   msg p.s(4) : Error : Unexpected end of file search for end of macro definition
   exit 3
 .ent f; nop;.irp x,1,2; .word \x;;.endr;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.irp x,1,2;; .word \x;.endr;;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.align 4;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.align 4;;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.macro m a; \a;.endm;m;m "";$
   msg p.s(5) : Error : Syntax Error
   msg   in macro called from p.s(8)
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.macro m a; \a;.endm;;m nop;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.macro m a; \a;.endm;;m;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.macro m a; nop;\a;.endm;;m;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.space 0;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;.space 4;;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.if 0; nop;.endif;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.if 1; nop;.endif;;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.if 0;.endif;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.if 0;$
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.if 1;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.macro m; nop;.endm;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.macro m; nop;.endm; m;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.macro m; nop;;.endm; m;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.macro m; nop;;.endm; m;;;$
-  msg p.s(12) : Error : Unrecognised opcode
+  msg p.s(12) : Error : Unrecognised opcode "$"
   msg p.s(13) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.macro m;;.endm; m;;;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.rept 2; nop;.endr;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.rept 0; nop;.endr;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.rept 2; nop;.endr;;;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.rept 2;.endr;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;x=1;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.data;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;x:;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;x:;;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;1:;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.set noreorder;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.set noreorder;;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.end g;$
   msg p.s(5) : Error : .end name does not match preceding .ent name
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.if 0;; nop;;.endif;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.macro m; nop;$
   msg p.s(5) : Error : Unexpected end of file search for end of macro definition
   exit 3
 .ent f; nop; nop;.irp x,1,2; .word \x;;.endr;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.irp x,1,2;; .word \x;.endr;;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.align 4;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.align 4;;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.macro m a; \a;.endm;m;m "";$
   msg p.s(6) : Error : Syntax Error
   msg   in macro called from p.s(9)
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.macro m a; \a;.endm;;m nop;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.macro m a; \a;.endm;;m;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.macro m a; nop;\a;.endm;;m;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.space 0;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop; nop;.space 4;;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.if 0; nop;.endif;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.if 1; nop;.endif;;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.if 0;.endif;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.if 0;$
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.if 1;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.macro m; nop;.endm;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.macro m; nop;.endm; m;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.macro m; nop;;.endm; m;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.macro m; nop;;.endm; m;;;$
-  msg p.s(13) : Error : Unrecognised opcode
+  msg p.s(13) : Error : Unrecognised opcode "$"
   msg p.s(14) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.macro m;;.endm; m;;;$
-  msg p.s(12) : Error : Unrecognised opcode
+  msg p.s(12) : Error : Unrecognised opcode "$"
   msg p.s(13) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.rept 2; nop;.endr;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.rept 0; nop;.endr;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.rept 2; nop;.endr;;;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.rept 2;.endr;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;x=1;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.data;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;x:;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;x:;;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;1:;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.set noreorder;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.set noreorder;;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.end g;$
   msg p.s(6) : Error : .end name does not match preceding .ent name
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.if 0;; nop;;.endif;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.macro m; nop;$
   msg p.s(6) : Error : Unexpected end of file search for end of macro definition
   exit 3
 .ent f; nop;; nop;.irp x,1,2; .word \x;;.endr;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.irp x,1,2;; .word \x;.endr;;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.align 4;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.align 4;;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.macro m a; \a;.endm;m;m "";$
   msg p.s(7) : Error : Syntax Error
   msg   in macro called from p.s(10)
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.macro m a; \a;.endm;;m nop;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.macro m a; \a;.endm;;m;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.macro m a; nop;\a;.endm;;m;$
-  msg p.s(12) : Error : Unrecognised opcode
+  msg p.s(12) : Error : Unrecognised opcode "$"
   msg p.s(13) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.space 0;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f; nop;; nop;.space 4;;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.if 0; nop;.endif;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.if 1; nop;.endif;;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.if 0;.endif;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.if 0;$
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.if 1;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.macro m; nop;.endm;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.macro m; nop;.endm; m;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.macro m; nop;;.endm; m;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.macro m; nop;;.endm; m;;;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.macro m;;.endm; m;;;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.rept 2; nop;.endr;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.rept 0; nop;.endr;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.rept 2; nop;.endr;;;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.rept 2;.endr;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;x=1;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.data;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;x:;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;x:;;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;1:;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.set noreorder;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.set noreorder;;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.end g;$
   msg p.s(4) : Error : .end name does not match preceding .ent name
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.if 0;; nop;;.endif;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.macro m; nop;$
   msg p.s(4) : Error : Unexpected end of file search for end of macro definition
   exit 3
 .ent f;.align 3;.irp x,1,2; .word \x;;.endr;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.irp x,1,2;; .word \x;.endr;;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.align 4;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.align 4;;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.macro m a; \a;.endm;m;m "";$
   msg p.s(5) : Error : Syntax Error
   msg   in macro called from p.s(8)
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.macro m a; \a;.endm;;m nop;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.macro m a; \a;.endm;;m;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.macro m a; nop;\a;.endm;;m;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.space 0;$
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "$"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.align 3;.space 4;;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.if 0; nop;.endif;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.if 1; nop;.endif;;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.if 0;.endif;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.if 0;$
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.if 1;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.macro m; nop;.endm;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.macro m; nop;.endm; m;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.macro m; nop;;.endm; m;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.macro m; nop;;.endm; m;;;$
-  msg p.s(12) : Error : Unrecognised opcode
+  msg p.s(12) : Error : Unrecognised opcode "$"
   msg p.s(13) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.macro m;;.endm; m;;;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.rept 2; nop;.endr;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.rept 0; nop;.endr;$
-  msg p.s(8) : Error : Unrecognised opcode
+  msg p.s(8) : Error : Unrecognised opcode "$"
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.rept 2; nop;.endr;;;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.rept 2;.endr;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;x=1;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.data;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;x:;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;x:;;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;1:;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.set noreorder;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.set noreorder;;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.end g;$
   msg p.s(5) : Error : .end name does not match preceding .ent name
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.if 0;; nop;;.endif;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.macro m; nop;$
   msg p.s(5) : Error : Unexpected end of file search for end of macro definition
   exit 3
 nop;.ent f;.align 3;.irp x,1,2; .word \x;;.endr;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.irp x,1,2;; .word \x;.endr;;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.align 4;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.align 4;;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.macro m a; \a;.endm;m;m "";$
   msg p.s(6) : Error : Syntax Error
   msg   in macro called from p.s(9)
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.macro m a; \a;.endm;;m nop;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.macro m a; \a;.endm;;m;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.macro m a; nop;\a;.endm;;m;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.space 0;$
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "$"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;.align 3;.space 4;;$
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "$"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.if 0; nop;.endif;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.if 1; nop;.endif;;$
-  msg p.s(12) : Error : Unrecognised opcode
+  msg p.s(12) : Error : Unrecognised opcode "$"
   msg p.s(13) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.if 0;.endif;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.if 0;$
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.if 1;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.macro m; nop;.endm;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.macro m; nop;.endm; m;$
-  msg p.s(12) : Error : Unrecognised opcode
+  msg p.s(12) : Error : Unrecognised opcode "$"
   msg p.s(13) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.macro m; nop;;.endm; m;$
-  msg p.s(13) : Error : Unrecognised opcode
+  msg p.s(13) : Error : Unrecognised opcode "$"
   msg p.s(14) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.macro m; nop;;.endm; m;;;$
-  msg p.s(15) : Error : Unrecognised opcode
+  msg p.s(15) : Error : Unrecognised opcode "$"
   msg p.s(16) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.macro m;;.endm; m;;;$
-  msg p.s(14) : Error : Unrecognised opcode
+  msg p.s(14) : Error : Unrecognised opcode "$"
   msg p.s(15) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.rept 2; nop;.endr;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.rept 0; nop;.endr;$
-  msg p.s(11) : Error : Unrecognised opcode
+  msg p.s(11) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.rept 2; nop;.endr;;;$
-  msg p.s(13) : Error : Unrecognised opcode
+  msg p.s(13) : Error : Unrecognised opcode "$"
   msg p.s(14) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.rept 2;.endr;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;x=1;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.data;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;x:;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;x:;;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;1:;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.set noreorder;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.set noreorder;;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.end g;$
   msg p.s(8) : Error : .end name does not match preceding .ent name
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.if 0;; nop;;.endif;$
-  msg p.s(13) : Error : Unrecognised opcode
+  msg p.s(13) : Error : Unrecognised opcode "$"
   msg p.s(14) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.macro m; nop;$
   msg p.s(8) : Error : Unexpected end of file search for end of macro definition
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.irp x,1,2; .word \x;;.endr;$
-  msg p.s(12) : Error : Unrecognised opcode
+  msg p.s(12) : Error : Unrecognised opcode "$"
   msg p.s(13) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.irp x,1,2;; .word \x;.endr;;$
-  msg p.s(13) : Error : Unrecognised opcode
+  msg p.s(13) : Error : Unrecognised opcode "$"
   msg p.s(14) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.align 4;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.align 4;;$
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(11) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.macro m a; \a;.endm;m;m "";$
   msg p.s(9) : Error : Syntax Error
   msg   in macro called from p.s(12)
-  msg p.s(13) : Error : Unrecognised opcode
+  msg p.s(13) : Error : Unrecognised opcode "$"
   msg p.s(14) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.macro m a; \a;.endm;;m nop;$
-  msg p.s(13) : Error : Unrecognised opcode
+  msg p.s(13) : Error : Unrecognised opcode "$"
   msg p.s(14) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.macro m a; \a;.endm;;m;$
-  msg p.s(13) : Error : Unrecognised opcode
+  msg p.s(13) : Error : Unrecognised opcode "$"
   msg p.s(14) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.macro m a; nop;\a;.endm;;m;$
-  msg p.s(14) : Error : Unrecognised opcode
+  msg p.s(14) : Error : Unrecognised opcode "$"
   msg p.s(15) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.space 0;$
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "$"
   msg p.s(10) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.space 4;;$;
-  msg p.s(10) : Error : Unrecognised opcode
+  msg p.s(10) : Error : Unrecognised opcode "$"
   msg p.s(12) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.if 0; nop;.endif

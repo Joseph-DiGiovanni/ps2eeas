@@ -26,7 +26,7 @@ la   $2,4
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 f: g: la $2,4
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "g"
   exit 3
 f: .word 0;.space 0x10000;la $2,4
   msg p.s(5) : Error : Macro expansion is disabled

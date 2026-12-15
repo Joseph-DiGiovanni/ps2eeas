@@ -50,7 +50,7 @@ or.ob $2,$3,$4
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 foo.ob $2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "foo"
   exit 3
 mul.ob $2,$3,$4
   msg p.s(2) : Error : Illegal format specified
@@ -74,16 +74,16 @@ min.ob $2,$3,$4
   msg p.s(2) : Error : Illegal format specified
   exit 3
 alni.ob $2,$3,$4,1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "alni"
   exit 3
 shfl.mixh.ob $f2,$f4,$f6
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "shfl"
   exit 3
 c.eq.ob $f2,$f4
   msg p.s(2) : Error : Illegal format specified
   exit 3
 pickf.ob $2,$3,$4
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "pickf"
   exit 3
 xor.ob
   msg p.s(2) : Error : Illegal addressing mode

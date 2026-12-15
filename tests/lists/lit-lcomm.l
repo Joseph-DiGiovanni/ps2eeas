@@ -41,5 +41,5 @@ f: nop: x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 f: g: nop
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "g"
   exit 3

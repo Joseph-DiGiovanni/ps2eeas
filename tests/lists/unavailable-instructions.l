@@ -41,7 +41,7 @@ c.eq.d $f2,$f4
   msg p.s(2) : Error : Illegal format specified
   exit 3
 mfhc1 $2,$f2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "mfhc1"
   exit 3
 l.s $f2,r
   exit 0

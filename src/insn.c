@@ -1562,7 +1562,7 @@ static const struct opcode *lookup_dotted(const char *mnemonic, char *name, size
         if (opcode_family(name))
             msg_error("Opcode not recognised");
         else
-            msg_error("Unrecognised opcode");
+            msg_error("Unrecognised opcode \"%s\"", name);
         return NULL;
     }
     {
@@ -1645,7 +1645,7 @@ static const struct opcode *lookup_dotted(const char *mnemonic, char *name, size
         *len = bl;
         op = opcode_find(name, bl, count);
         if (!op)
-            msg_error("Unrecognised opcode");
+            msg_error("Unrecognised opcode \"%s\"", name);
         return op;
     }
 }

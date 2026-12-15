@@ -109,7 +109,7 @@ lui $2,%hi(y);.word $3
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.lui $2,%hi(y);.text;.word $3
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".lui"
   exit 3
 .data;lui $2,%hi(y);.text;lui $2,%hi(y)
   msg p.s(5) : Error : Could not pair all HI relocs with LOs

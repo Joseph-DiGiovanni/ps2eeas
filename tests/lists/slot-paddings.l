@@ -280,7 +280,7 @@ x=y+4;x=x+1;y=3;seq 5,6,cs;.set nomacro;li $2,x
   msg p.s(7) : Error : Macro expansion is disabled
   exit 3
 x=y+4;x=x+1;y=3;bad;.set nomacro;li $2,x
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "bad"
   exit 3
 x=y+4;x=x+1;y=3;seq 5,6,7;.set nomacro;li $2,x
   msg p.s(5) : Error : Illegal addressing mode

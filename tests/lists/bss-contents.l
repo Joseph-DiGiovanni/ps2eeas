@@ -71,7 +71,7 @@
   msg p.s(4) : Error : Unexpected end of file search for end of macro definition
   exit 3
 .ent f;.macro x;.endm;bad
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "bad"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.irp x,1;.macro y

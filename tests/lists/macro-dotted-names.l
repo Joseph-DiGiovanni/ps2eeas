@@ -43,7 +43,7 @@ x1=y+1;x2=x1+1;.word x2;y=5;.word 6
 .macro m.x,.x;.word 1;.endm;m ,4
   msg p.s(2) : Error : Parameter name .x repeated
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "m"
   exit 3
 .macro m.x.y b;.word \.x.y,\b;.endm;m 3,4
   msg p.s(3) : Error : Syntax error in expression

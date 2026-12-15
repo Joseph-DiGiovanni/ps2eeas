@@ -491,7 +491,7 @@ cop2 'a'
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 c2 1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "c2"
   exit 3
 cop2 $3+1
   msg p.s(2) : Error : Operand must be a constant
@@ -545,7 +545,7 @@ cop2 $3+1
   exit 0
   object 712
 .reginfo;.word 1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".reginfo"
   exit 3
 .section .reginfo;.align 4;.word 1
   exit 0
