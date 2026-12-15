@@ -865,10 +865,7 @@ static int arith(int op, struct value *a, struct value *b)
             a->f = x / y;
             return 1;
         case '%':
-            /* The remainder of the quotient truncated, with the sign of
-               the dividend; of -0 it is 0. */
-            a->f = x == 0 ? 0 : fmod(x, y);
-            return 1;
+            return fail("Can't use remainder operator with floating point operands");
         case '&': case '|': case '^':
             return fail("Cannot perform bitwise operation on a floating point value");
         case 'E': *a = value_int32(x == y); return 1;
@@ -1051,7 +1048,8 @@ static int binary(int op, struct value *a, struct value *b)
     if ((op == '*' || op == '/') && a->kind == V_CONST && b->kind == V_CONST && value_is_one(b))
         return 1;
     /* Division by zero, an integer or a floating point one, is an
-       error whatever is divided. */
+       error whatever is divided, before the remainder of a floating
+       point number is refused. */
     if ((op == '/' || op == '%') && b->kind == V_CONST &&
         (b->type == T_FLOAT ? b->f == 0 : i128_is_zero(b->i)))
         return fail(op == '/' ? "Division by zero" : "Remainder by zero");

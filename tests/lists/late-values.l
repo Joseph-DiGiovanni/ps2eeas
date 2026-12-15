@@ -295,8 +295,8 @@ a:;.word %hi(a-a)
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .word 2%x;x=1.5
-  exit 0
-  object 720
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word 2<<x;x=1.5
   msg p.s(2) : Error : Shift count must be an integer
   exit 3

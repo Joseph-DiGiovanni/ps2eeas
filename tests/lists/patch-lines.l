@@ -450,8 +450,8 @@ b:;.dword d-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
   msg p.s(3) : Error : Can only shift integer values
   exit 3
 .word L1;L1 = 1.5 % 1
-  exit 0
-  object 720
+  msg p.s(3) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word L1 >> 2;L1 = 1.5 & 1
   msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
   exit 3

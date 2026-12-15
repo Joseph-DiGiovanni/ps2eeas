@@ -23,26 +23,26 @@
   exit 0
   object 720
 .word 1.5%x;x=2
-  exit 0
-  object 720
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word x%1.5;x=2
-  exit 0
-  object 720
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word 2.5%x;x=-3
-  exit 0
-  object 720
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word x%2.5;x=7
-  exit 0
-  object 720
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word 1.5%x;x=y;y=3
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 0.5%x+1;x=2
-  exit 0
-  object 720
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word (1.5%x)+1;x=2
-  exit 0
-  object 720
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word 1.5<<x;x=2
   msg p.s(2) : Error : Can only shift integer values
   exit 3
