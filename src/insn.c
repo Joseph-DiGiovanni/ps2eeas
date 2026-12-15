@@ -1384,7 +1384,7 @@ static void encode(const struct opcode *op, struct item *it)
         case TOK_CODE20: w |= (n & 0xfffff) << 6; break;
         case TOK_CODE10H: w |= (n & 0x3ff) << 16; break;
         case TOK_OP5: w |= (n & 31) << 16; break;
-        case TOK_PCR: break; /* The counter number selects nothing. */
+        case TOK_PCR: w |= (n & 31) << 1; break;
         case TOK_COFUN25: w |= n & 0x1ffffff; break;
         case TOK_IMM15_8:
             if (x->v.kind == V_CONST) {

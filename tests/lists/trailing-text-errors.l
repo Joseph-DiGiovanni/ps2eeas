@@ -53,7 +53,7 @@ syscall 4,5
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 mfps $2,4 x
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Illegal operand value
   exit 3
 mtpc $2,bar,
   msg p.s(2) : Error : Unexpected end of line in expression

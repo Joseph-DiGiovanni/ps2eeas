@@ -173,11 +173,11 @@ mfpc $2,1
   exit 0
   object 704
 mfpc $2,2
-  exit 0
-  object 704
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
 mfpc $2,3
-  exit 0
-  object 704
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
 mfpc $2,-1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -209,8 +209,8 @@ mtps $2
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 mfpc $2,31
-  exit 0
-  object 704
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
 rsqrt.s $f2,$f4
   exit 0
   object 704
@@ -323,20 +323,20 @@ mfpc $2,%lo(1)
   exit 0
   object 704
 mtps $2,2
-  exit 0
-  object 704
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
 mtps $2,-1
   msg p.s(2) : Error : Value out of range
   exit 3
 mfpc $2,2;nop
-  exit 0
-  object 708
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
 mfpc $2,(1)
   exit 0
   object 704
 mfpc $2,1+1
-  exit 0
-  object 704
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
 mfpc $2,4 x
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Illegal operand value
   exit 3

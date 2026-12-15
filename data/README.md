@@ -36,7 +36,7 @@ two-operand forms: `addu $5,$6` is `addu $5,$5,$6`).
 | `int:imm16` `int:imm16.neg` `int:imm16+1` | expression | 15..0 (the value, minus it, or plus one) |
 | `int:sa` `int:imm5` `int:imm5.neg` | expression | 10..6 |
 | `int:code20` / `int:code10h` `int:code10` | expression | 25..6 / 25..16 and 15..6 |
-| `int:op5` `int:pcr` `int:cofun25` `int:imm15/8` | expression | 20..16, none (checked only), 24..0, value/8 in 20..6 |
+| `int:op5` `int:pcr` `int:cofun25` `int:imm15/8` | expression | 20..16, 5..1, 24..0, value/8 in 20..6 |
 | `int:target26/4` / `sym:target26` | constant / symbol | value/4 in 25..0 / R_MIPS_26 |
 | `label:off16` | label | (target - (address + 4)) / 4 in 15..0 |
 

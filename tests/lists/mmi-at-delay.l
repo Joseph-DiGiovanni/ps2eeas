@@ -1323,8 +1323,8 @@ mfpc $2,y != 1,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 mfpc $2,2
-  exit 0
-  object 704
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
 mtpc $2,y,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1335,8 +1335,8 @@ mtpc $2,y != 1,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 mtpc $2,2
-  exit 0
-  object 704
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
 mfps $2,y,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1347,8 +1347,8 @@ mfps $2,y != 1,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 mfps $2,2
-  exit 0
-  object 704
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
 mtps $2,y,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1359,8 +1359,8 @@ mtps $2,y != 1,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 mtps $2,2
-  exit 0
-  object 704
+  msg p.s(2) : Error : Illegal operand value
+  exit 3
 .set noat;tgei $16,foo,0
   exit 0
   object 744

@@ -444,8 +444,8 @@ mfiab	cop0	insn	gpr:rt	4000c002	ffe0ffff	cop0
 mfiabm	cop0	insn	gpr:rt	4000c003	ffe0ffff	cop0		
 mflo	mips1	insn	gpr:rd	00000012	ffff07ff	mfhilo		
 mflo1	r5900	insn	gpr:rd	70000012	ffff07ff	mfhilo		
-mfpc	cop0	insn	gpr:rt,int:pcr	4000c801	ffe0ffc1	cop0	op2=0..31	
-mfps	cop0	insn	gpr:rt,int:pcr	4000c800	ffe0ffc1	cop0	op2=0..31	
+mfpc	cop0	insn	gpr:rt,int:pcr	4000c801	ffe0ffc1	cop0	op2=0..1	
+mfps	cop0	insn	gpr:rt,int:pcr	4000c800	ffe0ffc1	cop0	op2=0..1	
 mfsa	r5900	insn	gpr:rd	00000028	ffff07ff			
 min.s	fpu	insn	fpr:fd+fs,fpr:ft	46000029	ffe0003f	cop1		
 min.s	fpu	insn	fpr:fd,fpr:fs,fpr:ft	46000029	ffe0003f	cop1		
@@ -470,8 +470,8 @@ mtiab	cop0	insn	gpr:rt	4080c002	ffe0ffff	cop0
 mtiabm	cop0	insn	gpr:rt	4080c003	ffe0ffff	cop0		
 mtlo	mips1	insn	gpr:rs	00000013	fc1fffff	mthilo		
 mtlo1	r5900	insn	gpr:rs	70000013	fc1fffff	mthilo		
-mtpc	cop0	insn	gpr:rt,int:pcr	4080c801	ffe0ffc1	cop0	op2=0..31	
-mtps	cop0	insn	gpr:rt,int:pcr	4080c800	ffe0ffc1	cop0	op2=0..31	
+mtpc	cop0	insn	gpr:rt,int:pcr	4080c801	ffe0ffc1	cop0	op2=0..1	
+mtps	cop0	insn	gpr:rt,int:pcr	4080c800	ffe0ffc1	cop0	op2=0..1	
 mtsa	r5900	insn	gpr:rs	00000029	fc1fffff			
 mtsab	r5900	insn	gpr:rs,int:imm16	04180000	fc1f0000		op2=-32768..65535	
 mtsah	r5900	insn	gpr:rs,int:imm16	04190000	fc1f0000		op2=-32768..65535	
