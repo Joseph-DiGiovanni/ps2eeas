@@ -924,17 +924,11 @@ static int fits(const struct opcode *op, int i, struct item *it)
         if (v && v->kind == V_CONST && v->type == T_FLOAT) {
             /* A jump target is no fraction: one within range is a bad
                operand, others a bad value. */
-            miss = v->f >= (double)op->lo[i] && v->f < (double)op->hi[i] + 1 ? MISS_OPERAND
-                                                                             : MISS_RANGE;
-            return 0;
+            miss = MISS_RANGE;
+            return v->f >= (double)op->lo[i] && v->f < (double)op->hi[i] + 1;
         }
         if (!v || !const_ok(op, i, v) || !in_range(op, i, v))
             return 0;
-        /* Nor is it wider than a word, whatever its value. */
-        if (v->type != T_INT) {
-            miss = MISS_OPERAND;
-            return 0;
-        }
         return 1;
     case TOK_SA: case TOK_IMM5: case TOK_IMM5_NEG: case TOK_CODE20: case TOK_CODE10H:
     case TOK_CODE10: case TOK_OP5: case TOK_PCR: case TOK_COFUN25: case TOK_CC: case TOK_HINT:
@@ -998,7 +992,8 @@ static int fits(const struct opcode *op, int i, struct item *it)
 }
 
 /* The statement being assembled is a padded one: nops went before an
-   instruction of it for a hazard. */
+   instruction of it for a hazard, or it branches or jumps back in a
+   short loop (see pad_short_loop). */
 static int padded;
 
 void emit_word(uint32_t word)
@@ -1316,6 +1311,91 @@ static void assemble_row(const char *name, const struct opcode *row, struct item
         msg_error("Unexpected text at end of line");
 }
 
+/* The words from the delay slot of a branch made here, after PADS nops, to
+   TARGET, which the branch works out as tokens of its statement. */
+static struct expr *branch_words(const struct value *target, int pads)
+{
+    struct section *s = sect_cur();
+    struct expr *four = expr_number(i128_from_i64(4));
+    struct expr *slot = expr_place(s, sect_offset(s) + 4 + 4 * (uint32_t)pads);
+    return branch_way = expr_make('/', expr_make('-', target->node, slot), four);
+}
+
+/* The fewest words a loop of a branch back takes. */
+#define SHORT_LOOP 6
+
+/* A padded statement may be refused, once it is made: it gets no nops. */
+static int may_not_pad(void)
+{
+    return slot_open || (st.nomacro && st.made_in_nomacro);
+}
+
+/* A branch back to a place fewer than SHORT_LOOP - 1 words before it
+   gets nops put before it until it is that far, and is a padded
+   statement.  The place is taken as a signed 32-bit offset, so one
+   before the start of the section (".-4" as the first instruction) is
+   a short loop too.  The PADS nops that the branch gets for a hazard are
+   before it already. */
+void pad_short_loop(const struct value *target, int pads)
+{
+    struct section *s = sect_cur();
+    uint32_t at;
+    int64_t here, past, want;
+    struct expr *words = branch_words(target, pads);
+    if (expr_overrun() || target->reloc)
+        return;
+    if (target->kind == V_SECT && target->sect == s)
+        at = (uint32_t)target->i.lo;    /* a place such as ".-4" */
+    else if (target->kind == V_SYM && !target->offset &&
+             target->sym->kind == SYM_LABEL && target->sym->sect == s)
+        at = target->sym->value;
+    else
+        return;
+    asm_align(s, 2, 0);
+    here = (int32_t)sect_offset(s);
+    past = here + 4 * pads;
+    want = (int64_t)(int32_t)at + (SHORT_LOOP - 1) * 4;
+    if ((int32_t)at > past || past >= want)
+        return;
+    padded = 1;
+    if (may_not_pad())
+        return;
+    while (here < want) {
+        emit_word(0);
+        here += 4;
+    }
+    expr_make('-', words, expr_number(i128_from_i64((want - past) / 4)));
+}
+
+/* A jump to a negative constant C counts C words back from its delay
+   slot, as a branch offset does, and pads a short loop the same way:
+   each nop put before it takes one more word off C.  Their number, and
+   the operand TARGET less that, are tokens.  Returns C as it
+   is then.  From -(SHORT_LOOP - 1) to -1 the jump is a padded
+   statement. */
+
+static int32_t pad_short_jump(int32_t c, const struct value *target)
+{
+    struct section *s = sect_cur();
+    uint32_t here, want, pads;
+    if (c >= 0)
+        return c;
+    if (c >= -(SHORT_LOOP - 1))
+        padded = 1;
+    asm_align(s, 2, 0);
+    here = sect_offset(s);
+    want = here + 4 + (uint32_t)c * 4 + (SHORT_LOOP - 1) * 4;
+    if ((int32_t)(want - here) <= 0 || may_not_pad())
+        return c;
+    pads = (want - here) / 4;
+    while (here < want) {
+        emit_word(0);
+        here += 4;
+    }
+    expr_make('-', target->node, expr_number(i128_from_u64(pads)));
+    return c - (int32_t)pads;
+}
+
 /* The relocation of an immediate field holding V. */
 static int imm_reloc(const struct value *v)
 {
@@ -1431,16 +1511,6 @@ static int check_fields(const struct opcode *row, struct item *it)
     return 1;
 }
 
-/* The words from the delay slot of a branch made here to TARGET, which the
-   branch works out as tokens of its statement. */
-struct expr *branch_words(const struct value *target)
-{
-    struct section *s = sect_cur();
-    struct expr *four = expr_number(i128_from_i64(4));
-    struct expr *slot = expr_place(s, sect_offset(s) + 4);
-    return branch_way = expr_make('/', expr_make('-', target->node, slot), four);
-}
-
 /* In a delay slot the nops that the branch W gets for a ctc1 are made, their
    number and the place being tokens, before it is refused, and stay. */
 static void slot_nops(uint32_t w)
@@ -1460,6 +1530,7 @@ static void slot_nops(uint32_t w)
 static void encode(const struct opcode *op, struct item *it)
 {
     uint32_t w = op->match;
+    int pads;
     int i, rtype = 0;
     struct value *fix = NULL;
     for (i = 0; i < op->noperands; i++) {
@@ -1567,6 +1638,14 @@ static void encode(const struct opcode *op, struct item *it)
         case TOK_TARGET_CONST:
             /* The constant, shifted as a signed value, is merged in
                whole: a negative one covers the opcode. */
+            n = (uint32_t)pad_short_jump((int16_t)n, &x->v);
+            /* It is no fraction, nor wider than a word whatever its
+               value, but a padded one is refused as an expansion
+               first. */
+            if (x->v.type != T_INT && !(padded && may_not_pad())) {
+                msg_error("Operand out of range");
+                return;
+            }
             w |= n >> 2 | (n & 0x80000000u ? 0xc0000000u : 0);
             break;
         case TOK_TARGET_SYM:
@@ -1576,7 +1655,11 @@ static void encode(const struct opcode *op, struct item *it)
         case TOK_LABEL:
             slot_nops(w);
             fix = &x->v, rtype = R_MIPS_PC16;
-            branch_words(&x->v);
+            pads = w >> 21 == 0x228 ? hazard_bc1_pads() : 0;
+            /* One whose nops are refused works nothing out. */
+            branch_way = NULL;
+            if (!(pads && st.nomacro && st.made_in_nomacro))
+                pad_short_loop(&x->v, pads);
             break;
         default:
             break;

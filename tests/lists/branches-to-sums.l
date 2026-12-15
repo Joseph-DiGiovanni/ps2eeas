@@ -204,22 +204,22 @@ y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x100000000;x=1;ofs=x;nop;nop;j y+3
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x5;x=1;ofs=x;j y+3
   exit 0
-  object 880
+  object 900
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x5;x=1;ofs=x;nop;nop;j y+3
   exit 0
-  object 888
+  object 908
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x6;x=1;ofs=x;j y+3
   exit 0
-  object 880
+  object 896
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x6;x=1;ofs=x;nop;nop;j y+3
   exit 0
-  object 888
+  object 904
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x8;x=1;ofs=x;j y+3
   exit 0
-  object 880
+  object 888
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x8;x=1;ofs=x;nop;nop;j y+3
   exit 0
-  object 888
+  object 896
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0xa;x=1;ofs=x;j y+3
   exit 0
   object 880

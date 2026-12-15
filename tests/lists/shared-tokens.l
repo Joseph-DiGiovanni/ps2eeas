@@ -12,28 +12,28 @@ a=z+5;.word 1,1,1,1,a+16;a=86;ld $4,%lo(x)($5)
   object 876
 a=z+5;.word a+16;a=86;j -1
   exit 0
-  object 824
+  object 844
 a=z+5;.word 1,a+16;a=86;j -1
   exit 0
-  object 828
+  object 848
 a=z+5;.word 1,1,a+16;a=86;j -1
   exit 0
-  object 832
+  object 852
 a=z+5;.word 1,1,1,1,a+16;a=86;j -1
   exit 0
-  object 840
+  object 860
 a=z+5;.word a+16;a=86;jal -1
   exit 0
-  object 824
+  object 844
 a=z+5;.word 1,a+16;a=86;jal -1
   exit 0
-  object 828
+  object 848
 a=z+5;.word 1,1,a+16;a=86;jal -1
   exit 0
-  object 832
+  object 852
 a=z+5;.word 1,1,1,1,a+16;a=86;jal -1
   exit 0
-  object 840
+  object 860
 a=z+5;.word a+16;a=86;ulw $4,%lo(x)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -238,7 +238,7 @@ e=x+3;pref 1,%lo(e)($5);.word e
   exit 3
 e=-3;j e;.word e
   exit 0
-  object 728
+  object 740
 e=-3;j e;.word e;b e
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -442,8 +442,8 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   msg p.s(19) : Error : Constant integer expression required
   msg p.s(20) : Error : .fail -8
   msg p.s(21) : Error : .fail -2
-  msg p.s(22) : Error : .fail 21
-  msg p.s(23) : Error : .fail 12
+  msg p.s(22) : Error : .fail 4
+  msg p.s(23) : Error : .fail 28
   exit 3
 a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: blt $2,$3,0x100000000000000ff;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(17) : Error : .fail 255

@@ -118,15 +118,12 @@ x:.space 0x20000;.set nomacro;nop;b x
   exit 3
 .set nomacro;ctc1 $4,$31;a=z+5;.word 1,a+16;bc1f.bss;y=a
   msg p.s(6) : Error : Macro expansion is disabled
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .set nomacro;ctc1 $4,$31;a=z+5;.word 1,a+16;bc1f foo;y=a
   msg p.s(6) : Error : Macro expansion is disabled
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .set nomacro;ctc1 $4,$31;a=z+5;.word 1,a+16;bc1f 32;y=a
   msg p.s(6) : Error : Macro expansion is disabled
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 a=z+5;.word 1,a+16;bc1f .bss;y=a
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
@@ -136,7 +133,6 @@ a=z+5;.word 1,a+16;b foo;y=a
   exit 3
 .set nomacro;c.lt.s $f1,$f2;a=z+5;.word 1,a+16;.set nomacro;bc1f foo;y=a
   msg p.s(7) : Error : Macro expansion is disabled
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=3;y=b&y;b=1.;b=y+;.fail y
   msg p.s(5) : Error : Cannot perform bitwise operation on a floating point value

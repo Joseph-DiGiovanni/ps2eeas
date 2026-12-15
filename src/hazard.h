@@ -13,6 +13,9 @@ struct section;
 /* Before instruction W is appended to S: insert the nops it needs;
    returns how many. */
 int hazard_before(struct section *s, uint32_t w);
+/* How many of them a bc1f or its kin would get now; a delay slot takes none,
+   but those for a ctc1 are counted there too. */
+int hazard_bc1_pads(void);
 /* The next instruction names a register of a coprocessor by its number
    ("$2" for $f2 or $vf2). */
 void hazard_by_number(void);

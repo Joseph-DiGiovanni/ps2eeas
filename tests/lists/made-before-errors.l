@@ -110,10 +110,12 @@ ll:foo;tge $3,x;.fail .-ll
   msg p.s(4) : Error : .fail 0
   exit 3
 .set nomacro;nop;l:b .;.fail .-l
-  msg p.s(5) : Error : .fail 8
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;nop;l:blez $2,.;.fail .-l
-  msg p.s(5) : Error : .fail 8
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .lcomm lc,8;.lcomm lc,8;1:nop;.fail .-1b
   msg p.s(3) : Error : Label lc multiply defined
@@ -214,7 +216,7 @@ nop;1:beql $2,8,$3;.fail .-1b
   msg p.s(4) : Error : .fail 0
   exit 3
 nop;1:bge $2,foo,.;.fail .-1b
-  msg p.s(4) : Error : .fail 20
+  msg p.s(4) : Error : .fail 28
   exit 3
 nop;1:bgeul $2,$3,1.5;.fail .-1b
   msg p.s(4) : Error : .fail 12
@@ -241,7 +243,7 @@ nop;1:blel $2,$3,-x;.fail .-1b
   msg p.s(4) : Error : .fail 12
   exit 3
 nop;1:bleul $2,foo,.;.fail .-1b
-  msg p.s(4) : Error : .fail 20
+  msg p.s(4) : Error : .fail 28
   exit 3
 nop;1:blezl $2,(1;.fail .-1b
   msg p.s(3) : Error : Missing / misplaced ')' in expression
@@ -1188,7 +1190,7 @@ nop;1:vmr32.x $vf1;.fail .-1b
   msg p.s(6) : Error : .fail 8
   exit 3
 .set noreorder;b 32;nop;1:ble $2,foo,.;.fail .-1b
-  msg p.s(6) : Error : .fail 16
+  msg p.s(6) : Error : .fail 24
   exit 3
 .set noreorder;b 32;nop;1:bleul $2,%lo(x+3),.-32;.fail .-1b
   msg p.s(6) : Error : .fail 16

@@ -1042,7 +1042,8 @@ static void branch_to(uint32_t op, int rs, int rt, const struct value *target)
 {
     if (failed)
         return;
-    token(branch_words(target));
+    pad_short_loop(target, 0);
+    token(target->node);
     if (failed)
         return;
     if (emit_word_fixup(op | rs_(rs) | rt_(rt), R_MIPS_PC16, target))

@@ -17,34 +17,34 @@ b 2f;j -8;2:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 2f;j -5;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set nomacro;b 2f;j -5;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 b 2f;j -4;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set nomacro;b 2f;j -4;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 b 2f;j -3;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set nomacro;b 2f;j -3;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 b 2f;j -2;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set nomacro;b 2f;j -2;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 b 2f;j -1;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set nomacro;b 2f;j -1;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 b 2f;j 0;2:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
@@ -119,34 +119,34 @@ b 2f;jal -8;2:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 2f;jal -5;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set nomacro;b 2f;jal -5;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 b 2f;jal -4;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set nomacro;b 2f;jal -4;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 b 2f;jal -3;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set nomacro;b 2f;jal -3;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 b 2f;jal -2;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set nomacro;b 2f;jal -2;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 b 2f;jal -1;2:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set nomacro;b 2f;jal -1;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 b 2f;jal 0;2:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
@@ -834,10 +834,10 @@ b 2f;jal -7;2:
   exit 3
 j -1
   exit 0
-  object 704
+  object 724
 j -5
   exit 0
-  object 704
+  object 708
 j -6
   exit 0
   object 704

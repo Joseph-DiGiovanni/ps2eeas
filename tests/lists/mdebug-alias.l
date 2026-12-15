@@ -33,7 +33,7 @@ f = _f;_f: nop;jal f;nop
   object 872
 f = _f;_f: nop;jal _f;b _f;nop;nop
   exit 0
-  object 820
+  object 828
 f = _f;_f: nop;jal _f;.word _f-g;g: nop;nop
   exit 0
   object 864

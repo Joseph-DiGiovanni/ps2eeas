@@ -55,7 +55,7 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sltu $2,$3,ofs;li $2,ofs;sltu $2,$3,ofs;ofs=8;
   object 848
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;b l;ofs=8;.word 0,ext
   exit 0
-  object 960
+  object 980
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;ulw $2,ofs($3);ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(7) : Error : Failed to evaluate "v"
@@ -131,7 +131,7 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;u=ofs*2;l:;sltu $2,$3,ofs;ofs=8;.word ext;.file 1
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;bne $2,ofs,l;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 928
+  object 940
 l:;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;addiu $2,$3,%lo(ofs);ofs=8;.file 1 "a.c"
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -147,7 +147,7 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;.word l-l;sltu $2,$3,ofs;ofs=8;.word
   object 944
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ext;bne $2,ofs,l;ofs=8
   exit 0
-  object 964
+  object 972
 l:;v=ofs+8;q=1+v;.word ofs+0x10,v;sltu $2,$3,ofs;ofs=8;.file 1 "a.c"
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0

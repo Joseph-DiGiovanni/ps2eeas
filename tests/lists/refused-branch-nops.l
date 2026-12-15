@@ -1,5 +1,5 @@
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1fl .+4;vdiv
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 .set noreorder;beq $2,$3,8;bc1fl .+4;vdiv
@@ -7,11 +7,11 @@
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 .set noreorder;beq $2,$3,8;b .;vdiv
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 .set noreorder;beq $2,$3,8;b .-8;vdiv
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 .set noreorder;beq $2,$3,8;b 32;vdiv
@@ -31,33 +31,35 @@
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;vdiv
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;b .;vdiv
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 .set noreorder;beq $2,$3,8;j -1;vdiv
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 .set noreorder;beq $2,$3,8;b .;nop;vdiv
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 .set noreorder;beq $2,$3,8;b .;nop;nop;vdiv
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
 .set noreorder;beq $2,$3,8;b .;nop;nop;nop;nop;nop;nop;vdiv
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   msg p.s(11) : Error : Illegal addressing mode
   exit 3
 .set nomacro;nop;b .;vdiv
+  msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 .set nomacro;nop;b .-8;nop;vdiv
+  msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 .set nomacro;ctc1 $2,$31;bc1f .-8;nop;vdiv
@@ -73,63 +75,63 @@
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(10) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(11) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(12) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;nop;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(13) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(8) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(10) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(11) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(12) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(8) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(9) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .+4;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(8) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .+4;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(10) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .+4;nop;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(13) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .+4;vdiv.
@@ -165,171 +167,171 @@
   msg p.s(13) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(9) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(10) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(11) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(12) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(13) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-4;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-4;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(8) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-4;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(9) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(12) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-4;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-4;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(8) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(12) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-4;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(13) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-8;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(8) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-8;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(10) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-8;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(12) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-8;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(9) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-8;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(13) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(8) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(9) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(11) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(12) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(13) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-12;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(8) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-12;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(9) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(10) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(11) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(12) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(8) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(9) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(11) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(12) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(13) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-12;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-12;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(8) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-12;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(9) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(12) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-12;nop;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(14) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-16;vdiv.
@@ -345,47 +347,47 @@
   msg p.s(13) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(8) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(9) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(10) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(11) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(12) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(13) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(14) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-16;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-16;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(10) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(12) : Error : Illegal addressing mode
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-16;nop;nop;nop;nop;nop;nop;vdiv.
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(13) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-20;vdiv.
@@ -561,7 +563,7 @@
   msg p.s(8) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f .;.fail .-l
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f .-16;.fail .-l
@@ -593,7 +595,7 @@
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f 32;b .;.fail .-l
   msg p.s(5) : Error : Instruction is not allowed in a delay slot
-  msg p.s(6) : Error : Instruction is not allowed in a delay slot
+  msg p.s(6) : Error : Macro expansion not allowed in a delay slot
   msg p.s(7) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;l:bc1f 32;nop;.fail .-l
@@ -670,7 +672,7 @@
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f .;.fail a-l
-  msg p.s(7) : Error : Instruction is not allowed in a delay slot
+  msg p.s(7) : Error : Macro expansion not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;a=z+5;.word 1,1,a+16;l:bc1f foo;.fail a-l
@@ -688,13 +690,13 @@
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 ctc1 $2,$31;a=z+5;.word 1,1,a+16;l:bc1f 32+0;z=0;.fail a-l
-  msg p.s(7) : Error : .fail 4
+  msg p.s(7) : Error : .fail 12
   exit 3
 ctc1 $2,$31;a=z+5;.word 1,a+16;l:bc1f 32+0;z=0;.fail a-l
   msg p.s(7) : Error : Constant integer expression required
   exit 3
 c.lt.s $f1,$f2;a=z+5;.word 1,1,a+16;l:bc1f 32+0;z=0;.fail a-l
-  msg p.s(7) : Error : .fail 4
+  msg p.s(7) : Error : .fail 8
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f x;.fail .-1b
   msg p.s(5) : Error : Instruction is not allowed in a delay slot
@@ -713,11 +715,11 @@ c.lt.s $f1,$f2;a=z+5;.word 1,1,a+16;l:bc1f 32+0;z=0;.fail a-l
   msg p.s(6) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f .;.fail .-1b
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f .+4;.fail .-1b
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f -1;.fail .-1b
@@ -769,19 +771,19 @@ c.lt.s $f1,$f2;a=z+5;.word 1,1,a+16;l:bc1f 32+0;z=0;.fail a-l
   msg p.s(6) : Error : .fail 0
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl .;.fail .-1b
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl .+4;.fail .-1b
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f .-8;.fail .-1b
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1tl .-8;.fail .-1b
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   msg p.s(6) : Error : .fail 4
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;1:bc1f .-16;.fail .-1b

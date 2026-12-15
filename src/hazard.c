@@ -204,6 +204,11 @@ int hazard_slot_nops(uint32_t w)
            field(w, 21, 5) == 8 ? 2 - now.ctc1_age : 0;
 }
 
+int hazard_bc1_pads(void)
+{
+    return now.ctc1_age < 2 ? 2 - now.ctc1_age : now.after_compare && !now.in_delay_slot;
+}
+
 int hazard_before(struct section *s, uint32_t w)
 {
     unsigned op = field(w, 26, 6), fmt = field(w, 21, 5);
@@ -217,12 +222,8 @@ int hazard_before(struct section *s, uint32_t w)
             (reads_gpr(w, (unsigned)now.load_reg) ||
              (merging && now.whole && field(w, 16, 5) == (unsigned)now.load_reg)))
             pads = 1;
-        if (is_bc1) {
-            if (now.after_compare && pads < 1)
-                pads = 1;
-            if (now.ctc1_age < 2 && pads < 2 - now.ctc1_age)
-                pads = 2 - now.ctc1_age;
-        }
+        if (is_bc1 && pads < hazard_bc1_pads())
+            pads = hazard_bc1_pads();
         hazard_pad(s, pads);
         made = pads;
     }

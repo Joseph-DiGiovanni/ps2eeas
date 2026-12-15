@@ -220,7 +220,7 @@ q=$3;.macro m q;addu $2,$2,q;.endm;m 1;addu $2,$2,q
   object 708
 .macro m q;$l\q:;b $l\q;.endm;m 1;m 2
   exit 0
-  object 716
+  object 756
 .macro m reg,off;lw \reg,\off($sp);.endm;m $2,4;m $3,8
   exit 0
   object 708

@@ -1,8 +1,8 @@
 b 1f;bc1fl .-4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;bc1f .-4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;bc1f .+8;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
@@ -17,7 +17,7 @@ b 1f;bc1f 2f;1:;2:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,.-4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,1f;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
@@ -26,10 +26,10 @@ b 1f;beq $2,$3,x;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;b .-4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;b .;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;j .-4;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
@@ -38,19 +38,19 @@ b 1f;jal .-4;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;bgtzl $16,.-4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;bgtzl $16,1f;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;bal .-4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;bc2t .-4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;bc0f .-4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,0;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
@@ -65,25 +65,25 @@ b 1f;beq $2,$3,1f+4;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,(.);1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,.+0;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;beqz $2,.-4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;bnez $2,.-4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;bltz $2,.-4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;bgez $2,.;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 1:;b 1f;beq $2,$3,1b;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;rsqrt.s $f29,$f16,$f11;1:
   exit 0
@@ -113,16 +113,16 @@ b 1f;beq $2,$3,.-0x20000;1:
   msg p.s(3) : Error : Value out of range
   exit 3
 a:;b 1f;beq $2,$3,a;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a:;nop;b 1f;beq $2,$3,a;1:
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a:;.align 4;b 1f;beq $2,$3,a;1:
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   exit 3
 x=.;b 1f;beq $2,$3,x;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,x;1:;x:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
@@ -131,7 +131,7 @@ b 1f;beq $2,$3,x;1:;x:
   msg p.s(6) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,.-4+4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,1b;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
@@ -194,22 +194,22 @@ a:;nop;nop;b 1f;beq $2,$3,a+12;1:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 2:;b 1f;beq $2,$3,2b;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,.+1;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,.-1;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,.+4-4;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,.*1;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,-4+.;1:
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;beq $2,$3,4+.;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
@@ -218,7 +218,7 @@ a:;b 1f;beq $2,$3,4+a;1:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 a:;b 1f;beq $2,$3,a*1;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a:;x=a+4;b 1f;beq $2,$3,x;1:
   msg p.s(5) : Error : Instruction is not allowed in a delay slot
@@ -227,31 +227,31 @@ a:;x=a-4;b 1f;beq $2,$3,x;1:
   msg p.s(5) : Error : Instruction is not allowed in a delay slot
   exit 3
 a:;b 1f;b a;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a:;b 1f;bal a;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a:;b 1f;beqz $2,a;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a:;b 1f;bc1t a;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a:;b 1f;j a;1:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 a:;j 1f;beq $2,$3,a;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a:;beq $2,$3,1f;beq $2,$3,a;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a:;jr $31;beq $2,$3,a
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a:;b 1f;beql $2,$3,a;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b x;.word 0;rsqrt.s $f1,$f2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -503,19 +503,19 @@ b 1f;beq $2,$3,.-0x20000+4;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   exit 3
 1:;nop;b 2f;b 1b;2:
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot
   exit 3
 1:;b 2f;b 1b;2:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 1:;nop;nop;nop;nop;nop;nop;nop;b 2f;b 1b;2:
   msg p.s(11) : Error : Instruction is not allowed in a delay slot
   exit 3
 .set nomacro;a:;b 1f;beq $2,$3,a;1:
-  msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;b 1f;b .-4;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 a:;b 1f;bgtul $2,$3,a;1:
   msg p.s(4) : Error : Macro expansion not allowed in a delay slot
@@ -524,10 +524,10 @@ a:;b 1f;beql $2,$3,a+0;1:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 a:;b 1f;bne $2,$0,a;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a:;b 1f;bc1t a;1:;.set reorder
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;bc1t a;a:;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
@@ -542,7 +542,7 @@ a:;b 1f;jalr $2;1:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 a:;b 1f;beq $2,$3,a x;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a:;b 1f;beq $2,$3,a,4;1:
   msg p.s(4) : Error : Illegal addressing mode
@@ -551,7 +551,7 @@ a:;b 1f;beq $2,a;1:
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
 a:;b 1f;b a 1;1:
-  msg p.s(4) : Error : Instruction is not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;.word 0;vsqrt Q,$vf1x;1:
   exit 0
@@ -609,25 +609,25 @@ a:;nop;beq $2,$3,a-4;nop
   exit 3
 a:;nop;beq $2,$3,a;nop
   exit 0
-  object 760
+  object 776
 a:;nop;beq $2,$3,a*1;nop
   exit 0
-  object 760
+  object 776
 a:;nop;beq $2,$3,.-4;nop
   exit 0
-  object 760
+  object 776
 a:;nop;beq $2,$3,.-4+0;nop
   exit 0
-  object 760
+  object 776
 a:;nop;beq $2,$3,.+0;nop
   exit 0
-  object 760
+  object 780
 2:;nop;beq $2,$3,2b+0;nop
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=.;nop;beq $2,$3,x;nop
   exit 0
-  object 760
+  object 776
 a:;x=a+0;nop;beq $2,$3,x;nop
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
@@ -642,25 +642,25 @@ beq $2,$3,x*1;nop
   exit 3
 a:;nop;beq $2,$3,1*a;nop
   exit 0
-  object 760
+  object 776
 a:;nop;beq $2,$3,a/1;nop
   exit 0
-  object 760
+  object 776
 a:;nop;b a*1;nop
   exit 0
-  object 760
+  object 776
 a:;nop;j a*1;nop
   exit 0
   object 816
 a:;nop;beq $2,$3,(a);nop
   exit 0
-  object 760
+  object 776
 a:;nop;beq $2,$3,+a;nop
   exit 0
-  object 760
+  object 776
 a:;nop;bc1t a*1;nop
   exit 0
-  object 760
+  object 776
 a:;nop;beq $2,$3,a*z;nop;z=1
   exit 0
   object 780
@@ -669,10 +669,10 @@ a:;nop;beq $2,$3,a*z;nop;z=1
   object 808
 a:;nop;beqz $2,a*1;nop
   exit 0
-  object 760
+  object 776
 a:;nop;beql $2,$3,a*1;nop
   exit 0
-  object 760
+  object 776
 s.s $f32,1000(x)
   msg p.s(2) : Error : Error in base register specification
   exit 3

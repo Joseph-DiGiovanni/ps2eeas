@@ -18,7 +18,7 @@
   exit 3
 .rept 4;1:;.endr; b 1b
   exit 0
-  object 708
+  object 728
 .rept 2;/* */;.endr;nop
   exit 0
   object 704

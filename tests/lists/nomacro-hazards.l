@@ -26,11 +26,11 @@ beq $2,$3,f;nop;f: div.s $f1,$f2,$f3
   exit 0
   object 764
 f: nop;b f
-  exit 0
-  object 760
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 .set noreorder;f: nop;b f;nop
-  exit 0
-  object 760
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 lw $2,r;addu $3,$2,$2
   exit 0
   object 800
@@ -197,7 +197,7 @@ ror $2,$3,4
   msg p.s(5) : Error : Value out of range
   exit 3
 .set nomacro;nop;.set macro;.set noreorder;b 2f;jal -3
-  msg p.s(8) : Error : Instruction is not allowed in a delay slot
+  msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set nomacro;nop;.set macro;.set noreorder;b 2f;mtc1 $2,$f2;add.s $f1,$f2,$f2
   msg p.s(7) : Error : Required relocation can't be represented in ELF format

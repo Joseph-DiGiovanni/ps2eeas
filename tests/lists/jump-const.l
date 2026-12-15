@@ -30,19 +30,19 @@ j "a"
   object 708
 j -1
   exit 0
-  object 708
+  object 728
 j -2
   exit 0
-  object 708
+  object 724
 j -3
   exit 0
-  object 708
+  object 720
 j -4
   exit 0
-  object 708
+  object 716
 j -5
   exit 0
-  object 708
+  object 712
 j -6
   exit 0
   object 708
@@ -102,7 +102,7 @@ jal 1
   object 708
 jal -4
   exit 0
-  object 708
+  object 716
 jal 1.5
   msg p.s(2) : Error : Operand out of range
   exit 3
@@ -111,10 +111,10 @@ jal 0x10000000
   exit 3
 nop;j -4
   exit 0
-  object 712
+  object 720
 nop;j -1
   exit 0
-  object 712
+  object 732
 nop;nop;j -8
   exit 0
   object 716
@@ -123,13 +123,13 @@ nop;nop;j 4
   object 716
 .set noreorder;j -1;nop
   exit 0
-  object 708
+  object 728
 .set nomacro;j -4
   exit 0
-  object 708
+  object 716
 j -4;j -4
   exit 0
-  object 716
+  object 732
 j r
   exit 0
   object 800

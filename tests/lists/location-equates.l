@@ -30,10 +30,10 @@
   exit 3
 .=$3;b .
   exit 0
-  object 708
+  object 728
 .=$3;b *
   exit 0
-  object 708
+  object 728
 .=$3;j .
   exit 0
   object 764
@@ -104,7 +104,7 @@
   object 832
 .=x;b .
   exit 0
-  object 780
+  object 800
 .=.+4;.word .
   exit 0
   object 808
@@ -139,12 +139,12 @@
   msg p.s(2) : Warning : Setting . to a register is normally only supported by directive .equr.
   msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
   exit 0
-  object 708
+  object 728
 .equiv .,$3;b .
   msg p.s(2) : Warning : Setting . to a register is normally only supported by directive .equr.
   msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
   exit 0
-  object 708
+  object 728
 .set .,$3;b .
   msg p.s(2) : Error : Unrecognised option in .set directive
   exit 3

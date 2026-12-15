@@ -93,7 +93,7 @@ mtc1 $2,$f2;.set nomacro;.set macro;.set nomacro;div.s $f1,$f2
   exit 3
 mtc1 $2,$f2;.set nomacro;b .;div.s $f1,$f2
   exit 0
-  object 716
+  object 736
 .set nomacro;.set noreorder;mtc1 $2,$f2;.set macro;.set nomacro;.set reorder;div.s $f1,$f2
   exit 0
   object 708
@@ -132,32 +132,32 @@ mtc1 $2,$f2;.set nomacro;add $2,$3,99999;.set macro;.set nomacro;div.s $f1,$f2
   exit 0
   object 768
 .set nomacro;nop;.set push;.set macro;nop;.set pop;l:bnez $2,l
-  exit 0
-  object 764
+  msg p.s(8) : Error : Macro expansion is disabled
+  exit 3
 .set nomacro;.set push;nop;.set pop;l:bnez $2,l
   exit 0
-  object 760
+  object 780
 .set nomacro;nop;.set push;.set pop;l:bnez $2,l
-  exit 0
-  object 760
+  msg p.s(6) : Error : Macro expansion is disabled
+  exit 3
 .set push;.set nomacro;nop;.set pop;.set nomacro;l:bnez $2,l
   exit 0
-  object 760
+  object 780
 .set push;.set nomacro;nop;.set macro;.set pop;.set nomacro;l:bnez $2,l
   exit 0
-  object 760
+  object 780
 .set nomacro;nop;.set push;.set macro;.set nomacro;.set pop;l:bnez $2,l
-  exit 0
-  object 760
+  msg p.s(8) : Error : Macro expansion is disabled
+  exit 3
 .set nomacro;.set push;.set macro;.set nomacro;nop;.set pop;l:bnez $2,l
   exit 0
-  object 760
+  object 780
 .set nomacro;.set push;.set macro;nop;.set pop;l:bnez $2,l
   exit 0
-  object 760
+  object 780
 .set nomacro;nop;.set macro;.set push;.set nomacro;.set pop;.set nomacro;l:bnez $2,l
   exit 0
-  object 760
+  object 780
 .set nomacro;.set push;mtc1 $2,$f2;.set pop;div.s $f1,$f2
   exit 0
   object 712

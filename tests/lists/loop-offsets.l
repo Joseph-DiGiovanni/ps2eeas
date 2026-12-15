@@ -1,19 +1,23 @@
 .set nomacro;sge $2,$3,1;bne $2,0,.
   msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .lcomm a,1;.set nomacro;sge $2,$3,1;bne $2,0,.
   msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .lcomm a,1;.set nomacro;sge $2,$3,1;.lcomm a,1;bne $2,0,.
   msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;sge $2,$3,1;.lcomm a,1;bne $2,0,.
   msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.lcomm a,1;bne $2,0,.
   exit 0
-  object 816
+  object 836
 .set nomacro;.lcomm a,1;.lcomm a,1;bne $2,0,.
   msg p.s(4) : Error : Label a multiply defined
   exit 3
@@ -22,7 +26,7 @@
   exit 3
 .set nomacro;.comm a,1;.comm a,1;bne $2,0,.
   exit 0
-  object 744
+  object 764
 .set nomacro;a:;a:;bne $2,0,.
   msg p.s(4) : Error : Label a multiply defined
   exit 3
@@ -40,144 +44,166 @@
   exit 3
 .set nomacro;.word 1;bne $2,0,.
   exit 0
-  object 712
+  object 732
 .set nomacro;.space 4;bne $2,0,.
   exit 0
-  object 712
+  object 732
 .set nomacro;.align 3;bne $2,0,.
   exit 0
-  object 712
+  object 736
 .set nomacro;.byte 1;.align 3;bne $2,0,.
   exit 0
-  object 720
+  object 744
 .set nomacro;.lcomm b,4;.lcomm c,4;bne $2,0,.
   exit 0
-  object 868
+  object 888
 .set nomacro;.lcomm b,8;bne $2,0,.
   exit 0
-  object 816
+  object 836
 .lcomm b,4;.set nomacro;.lcomm c,8;bne $2,0,.
   exit 0
-  object 868
+  object 888
 .lcomm b,1;.set nomacro;.lcomm c,8;bne $2,0,.
   exit 0
-  object 868
+  object 888
 .data;.word 1;.text;.set nomacro;.lcomm c,8;bne $2,0,.
   exit 0
-  object 884
+  object 904
 .lcomm a, (0x1)%(0xfffffffffffffddf);.set nomacro;nop;.lcomm a, 1;bne $2, !((2)/(3.0)),.
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a, (0x1)%(0xfffffffffffffddf);.set nomacro;nop;bne $2,0,.
-  exit 0
-  object 820
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 .lcomm a, 1;.set nomacro;sge $2,$3, ((-(0x57ac77a7000000000000000000000000))<<73)==(0xffffffffffffffffffffffffffffffcd);bne $2, 0,.
   msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .lcomm a, 1;.set nomacro;sge $2,$3, ((-(0x57ac77a7000000000000000000000000))<<73)==(0xffffffffffffffffffffffffffffffcd);.lcomm a,1;bne $2, 0,.
   msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a,1;.set nomacro;sge $2,$3,0;.lcomm a,1;bne $2,0,.
   msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a,1;.set nomacro;sge $2,$3,0;.lcomm a,2;bne $2,0,.
   msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a,2;.set nomacro;sge $2,$3,0;.lcomm a,2;bne $2,0,.
   msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a, (0x1)%(0xfffffffffffffddf);.set nomacro;sge $2,$3,0;.lcomm a, 1;bne $2,0,.
   msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a, (0x1)%(0xfffffffffffffddf);.set nomacro;sge $2,$3,0;.lcomm a, 2;bne $2,0,.
   msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a, 3;.set nomacro;sge $2,$3,0;.lcomm a, 2;bne $2,0,.
   msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a, 30;.set nomacro;sge $2,$3,0;.lcomm a, 2;bne $2,0,.
   msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a, 1;.set nomacro;sge $2,$3,0;.lcomm a, 20;bne $2,0,.
   msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;sge $2,$3,0;bad;bne $2,0,.
   msg p.s(3) : Error : Macro expansion is disabled
   msg p.s(4) : Error : Unrecognised opcode "bad"
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;sge $2,$3,0;.word 1 2;bne $2,0,.
   msg p.s(3) : Error : Macro expansion is disabled
   msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;sge $2,$3,0;.lcomm a, -(~((!(0x37aad))&((1.5)<=(1e10))));bne $2,0,.
   msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;sge $2,$3,0;.word -(~((!(0x37aad))&((1.5)<=(1e10))));bne $2,0,.
   msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;sge $2,$3,0;.space -(~((!(0x37aad))&((1.5)<=(1e10))));bne $2,0,.
   msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;sge $2,$3,0;.space 1;bne $2,0,.
   msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;.space 1;bne $2,0,.
-  exit 0
-  object 716
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 .set nomacro;nop;.byte 1;bne $2,0,.
-  exit 0
-  object 716
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 .lcomm a,0xfffffde0;.set nomacro;nop;.lcomm a,1;bne $2,0,.
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a,100;.set nomacro;nop;.lcomm a,1;bne $2,0,.
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a,100;.set nomacro;nop;.lcomm a,1;nop;bne $2,0,.
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(7) : Error : Macro expansion is disabled
   exit 3
 .lcomm a,100;.set nomacro;nop;.lcomm a,1;b .
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a,100;.set nomacro;nop;.lcomm a,200;b .
   msg p.s(5) : Error : Label a multiply defined
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .lcomm a,100;.set nomacro;nop;.lcomm b,1;b .
-  exit 0
-  object 936
+  msg p.s(6) : Error : Macro expansion is disabled
+  exit 3
 .set nomacro;nop;.lcomm b,1;b .
-  exit 0
-  object 820
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 .set nomacro;nop;.sbss;.text;b .
-  exit 0
-  object 712
+  msg p.s(6) : Error : Macro expansion is disabled
+  exit 3
 .set nomacro;nop;.section foo;.text;b .
-  exit 0
-  object 712
+  msg p.s(6) : Error : Macro expansion is disabled
+  exit 3
 .lcomm b,1;.set nomacro;nop;.lcomm a,100;b .
-  exit 0
-  object 936
+  msg p.s(6) : Error : Macro expansion is disabled
+  exit 3
 .lcomm b,1;.set nomacro;nop;.data;.text;b .
-  exit 0
-  object 820
+  msg p.s(7) : Error : Macro expansion is disabled
+  exit 3
 .lcomm b,1;.set nomacro;nop;.data;.text;.text;b .
-  exit 0
-  object 820
+  msg p.s(8) : Error : Macro expansion is disabled
+  exit 3
 .lcomm b,1;.set nomacro;nop;.lcomm a,100;.lcomm c,1;b .
-  exit 0
-  object 984
+  msg p.s(7) : Error : Macro expansion is disabled
+  exit 3
 .set nomacro;nop;.data;nop;.text;b .
-  exit 0
-  object 776
+  msg p.s(7) : Error : Macro expansion is disabled
+  exit 3
 .set nomacro;.data;nop;.text;b .
-  exit 0
-  object 772
+  msg p.s(6) : Error : Macro expansion is disabled
+  exit 3

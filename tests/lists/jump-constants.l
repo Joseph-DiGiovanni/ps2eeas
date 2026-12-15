@@ -37,10 +37,10 @@ jal (0x10000000000000000/-1)
   exit 3
 jal -(1<<64)
   exit 0
-  object 708
+  object 728
 jal -(1<<65)
   exit 0
-  object 708
+  object 724
 jal -(1<<100)
   exit 0
   object 708
@@ -61,7 +61,7 @@ jal (549755813888<<70)+8
   exit 3
 beq $2,(1<<100),.
   exit 0
-  object 712
+  object 728
 .set nomacro;beq $2,(1<<100),.
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
@@ -70,22 +70,22 @@ beq $2,(1<<100),.
   exit 3
 .set nomacro;bne $2, !(340282366920938463463374607431768210584),.
   exit 0
-  object 708
+  object 728
 .set nomacro;bne $2, (1<<100)>>100,.
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;bne $2, 0,.
   exit 0
-  object 708
+  object 728
 .set nomacro;bne $2, 5,.
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 bne $2, !(340282366920938463463374607431768210584),.
   exit 0
-  object 708
+  object 728
 .set nomacro;bne $2, 0*(1<<100),.
   exit 0
-  object 708
+  object 728
 .set nomacro;bne $2, 1<<100,.
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
@@ -253,7 +253,7 @@ j ~0x10000000000000000
   exit 3
 j ~0
   exit 0
-  object 708
+  object 728
 j -(0x100000000)-4
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -282,25 +282,25 @@ uld $2,%hi(ext)($gp)
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;nop;j ~(0x10000000000000000/1)
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j -1
-  exit 0
-  object 712
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 .set nomacro;j -1
   exit 0
-  object 708
+  object 728
 .set nomacro;nop;j -(1<<65)
-  exit 0
-  object 712
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 .set nomacro;nop;j (-(0x2))-((0x2)|((0x10000000000000000/1)))
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;nop;j (0x10000000000000000/1)
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j -(0x100000000>>30)
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 j -(0x100000000>>30)
   msg p.s(2) : Error : Operand out of range
@@ -315,10 +315,10 @@ j 0x100000000>>30 x
   msg p.s(2) : Error : Operand out of range
   exit 3
 .set noreorder;b 1f;j -(0x100000000>>30);1:nop
-  msg p.s(4) : Error : Operand out of range
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
 .set noreorder;.set nomacro;b 1f;j -(0x100000000>>30);1:nop
-  msg p.s(5) : Error : Operand out of range
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set noreorder;.set nomacro;j -(0x100000000>>30);1:nop
   msg p.s(4) : Error : Operand out of range
