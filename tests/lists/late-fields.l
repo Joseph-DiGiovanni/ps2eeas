@@ -3617,8 +3617,8 @@ j 5;.byte 300
   msg p.s(3) : Error : Value out of range
   exit 3
 pref 1,0x100008333($2)
-  msg p.s(2) : Error : Value out of range
-  exit 3
+  exit 0
+  object 704
 pref 1,0x8333($2)
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -3635,8 +3635,8 @@ pref 1,0xffffffffffff8333($2)
   exit 0
   object 704
 pref 1,0xffff8333($2)
-  msg p.s(2) : Error : Value out of range
-  exit 3
+  exit 0
+  object 704
 pref 1,1.5($2)
   exit 0
   object 704

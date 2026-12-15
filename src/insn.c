@@ -672,10 +672,11 @@ static int in_range(const struct opcode *op, int i, const struct value *v)
 }
 
 /* The offset of pref is any expression, its low half going in the
-   field (a symbol's by a low-half relocation).  Of a number of up to
-   64 bits, a low half that is negative must be the number itself; that
-   of a 128-bit number the field does not take is the next token's.  A
-   floating point number must be at least -32768 and less than 32768. */
+   field (a symbol's by a low-half relocation).  Of a 32-bit number,
+   only a low half that is negative must be the sign extended one; a
+   64-bit number gives its low half whatever it is, and that of a
+   128-bit one the field does not take is the next token's.  A floating
+   point number must be at least -32768 and less than 32768. */
 static int pref_offset_ok(struct value *v)
 {
     uint32_t u;
@@ -690,8 +691,7 @@ static int pref_offset_ok(struct value *v)
         const_message = "Cannot perform operation on a floating point value";
         return 0;
     }
-    if (v->kind == V_CONST && (v->type == T_INT || v->type == T_LONG) && (u & 0x8000) &&
-        !i128_fits_s(value_int(v), 16)) {
+    if (v->kind == V_CONST && v->type == T_INT && (u & 0x8000) && u >> 16 != 0xffff) {
         miss = MISS_OFFSET;
         return 0;
     }
