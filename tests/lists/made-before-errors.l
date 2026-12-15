@@ -26,42 +26,51 @@ ll:tge $3,foo;.fail .-ll
   msg p.s(3) : Error : .fail 4
   exit 3
 ll:sq $5,0xffffffff;.fail .-ll
+  msg p.s(2) : Error : Value out of range
   msg p.s(3) : Error : .fail 8
   exit 3
 ll:sq $5,0xffffffff;tgei $3,foo;.fail .-ll
+  msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : .fail 12
   exit 3
 ll:sq $5,0xffffffff;nop;.fail .-ll
+  msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : .fail 12
   exit 3
 ll:nop;tgei $3,foo;.fail .-ll
   msg p.s(4) : Error : .fail 8
   exit 3
 ll:nop;sq $5,0xffffffff;.fail .-ll
+  msg p.s(3) : Error : Value out of range
   msg p.s(4) : Error : .fail 12
   exit 3
 sq $5,0xffffffff
-  exit 0
-  object 708
+  msg p.s(2) : Error : Value out of range
+  exit 3
 sw $5,0xffffffff
-  exit 0
-  object 708
+  msg p.s(2) : Error : Value out of range
+  exit 3
 lw $5,0xffffffff
-  exit 0
-  object 708
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ll:lw $5,0xffffffff;.fail .-ll
+  msg p.s(2) : Error : Value out of range
   msg p.s(3) : Error : .fail 8
   exit 3
 ll:lw $5,0x7fffffffffffffff;.fail .-ll
+  msg p.s(2) : Error : Value out of range
   msg p.s(3) : Error : .fail 8
   exit 3
 ll:sq $5,0xffffffff;tgei $3,foo+1;.fail .-ll
+  msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : .fail 12
   exit 3
 ll:sq $5,0xffffffff;tgei $3,.;.fail .-ll
+  msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : .fail 12
   exit 3
 ll:sq $5,0xffffffff;tge $3,.;.fail .-ll
+  msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : .fail 12
   exit 3
 ll:foo;tgei $3,foo;.fail .-ll
@@ -351,6 +360,7 @@ nop;1:subiu $2,q-1;.fail .-1b
   msg p.s(4) : Error : .fail 12
   exit 3
 nop;1:sw $2,-0x80000001;.fail .-1b
+  msg p.s(3) : Error : Value out of range
   msg p.s(4) : Error : .fail 8
   exit 3
 nop;1:swc3 $2,($3);.fail .-1b

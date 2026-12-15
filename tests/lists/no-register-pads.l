@@ -1230,6 +1230,7 @@ li.d $2,0x12345
   exit 3
 .set mips2;nop;1:l.s $f2,0x1ffffffff;.fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Value out of range
   msg p.s(5) : Error : .fail 8
   exit 3
 .set mips2;nop;1:lbu $2,"a"($3);.fail .-1b

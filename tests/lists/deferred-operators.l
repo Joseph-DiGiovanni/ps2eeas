@@ -123,8 +123,8 @@ lui $2,(%hi(x));x=5
   exit 0
   object 720
 lui $2,-%lo(x);x=0x80008000
-  exit 0
-  object 720
+  msg p.s(2) : Error : Value out of range
+  exit 3
 lui $2,%hi(x+1)
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -192,8 +192,8 @@ andi $2,$3,x;x=5
   exit 0
   object 728
 andi $2,$3,x+1;x=0x80008000
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 andi $2,$3,x*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -227,6 +227,7 @@ slti $2,$3,x*2;x=5
   exit 0
   object 728
 slti $2,$3,-x;x=0x80008000
+  msg p.s(2) : Error : Value out of range
   msg p.s(2) : Error : Value out of range
   exit 3
 slti $2,$3,%hi(x)
@@ -262,8 +263,8 @@ lw $2,%hi(x)($3);x=5
   exit 0
   object 728
 lw $2,%lo(x)($3);x=0x80008000
-  exit 0
-  object 720
+  msg p.s(2) : Error : Value out of range
+  exit 3
 lw $2,%hi(x)+1($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -281,8 +282,8 @@ lw $2,%hi(%lo(x))($3);x=5
   exit 0
   object 728
 lw $2,x;x=0x80008000
-  exit 0
-  object 724
+  msg p.s(2) : Error : Value out of range
+  exit 3
 lw $2,x+1
   exit 0
   object 808
@@ -494,8 +495,8 @@ la $2,%hi(%lo(x));x=5
   exit 0
   object 724
 la $2,x($3);x=0x80008000
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 la $2,x+1($3)
   exit 0
   object 812
@@ -610,8 +611,8 @@ and $2,$3,x;x=5
   exit 0
   object 728
 and $2,$3,x+1;x=0x80008000
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 and $2,$3,x*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -645,6 +646,7 @@ slt $2,$3,x*2;x=5
   exit 0
   object 728
 slt $2,$3,-x;x=0x80008000
+  msg p.s(2) : Error : Value out of range
   msg p.s(2) : Error : Value out of range
   exit 3
 slt $2,$3,%hi(x)
@@ -680,8 +682,8 @@ seq $2,$3,%hi(x);x=5
   exit 0
   object 724
 seq $2,$3,%lo(x);x=0x80008000
-  exit 0
-  object 724
+  msg p.s(2) : Error : Value out of range
+  exit 3
 seq $2,$3,%hi(x)+1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -715,8 +717,8 @@ beq $2,%hi(x)+1,.+8;x=5
   exit 0
   object 728
 beq $2,%lo(x)+1,.+8;x=0x80008000
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 beq $2,(%hi(x)),.+8
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

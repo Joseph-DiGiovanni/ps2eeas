@@ -4399,15 +4399,15 @@ ulw $5,%lo(s-0x100000000);s=8
   exit 0
   object 724
 ulw $5,%lo(s-0x100000000);s=-1
-  exit 0
-  object 724
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ulw $5,%lo(s-0x100000000);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s-0x100000000);s=0x12347fff
-  exit 0
-  object 724
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ulw $5,%lo(s-0x100000000);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Value out of range
@@ -4948,15 +4948,15 @@ ulw $5,%lo(s-0x100000000)($6);s=8
   exit 0
   object 724
 ulw $5,%lo(s-0x100000000)($6);s=-1
-  exit 0
-  object 724
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ulw $5,%lo(s-0x100000000)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s-0x100000000)($6);s=0x12347fff
-  exit 0
-  object 724
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ulw $5,%lo(s-0x100000000)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Value out of range
@@ -5497,15 +5497,15 @@ ulh $5,%lo(s-0x100000000);s=8
   exit 0
   object 732
 ulh $5,%lo(s-0x100000000);s=-1
-  exit 0
-  object 732
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ulh $5,%lo(s-0x100000000);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s-0x100000000);s=0x12347fff
-  exit 0
-  object 732
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ulh $5,%lo(s-0x100000000);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Value out of range
@@ -6058,15 +6058,15 @@ ulh $5,%lo(s-0x100000000)($6);s=8
   exit 0
   object 732
 ulh $5,%lo(s-0x100000000)($6);s=-1
-  exit 0
-  object 732
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ulh $5,%lo(s-0x100000000)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s-0x100000000)($6);s=0x12347fff
-  exit 0
-  object 732
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ulh $5,%lo(s-0x100000000)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Value out of range
@@ -6619,15 +6619,15 @@ ush $5,%lo(s-0x100000000);s=8
   exit 0
   object 728
 ush $5,%lo(s-0x100000000);s=-1
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ush $5,%lo(s-0x100000000);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s-0x100000000);s=0x12347fff
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ush $5,%lo(s-0x100000000);.lcomm s,4
   msg p.s(2) : Error : Value out of range
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7168,15 +7168,15 @@ ush $5,%lo(s-0x100000000)($6);s=8
   exit 0
   object 728
 ush $5,%lo(s-0x100000000)($6);s=-1
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ush $5,%lo(s-0x100000000)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s-0x100000000)($6);s=0x12347fff
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 ush $5,%lo(s-0x100000000)($6);.lcomm s,4
   msg p.s(2) : Error : Value out of range
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7729,15 +7729,15 @@ usd $5,%lo(s-0x100000000);s=8
   exit 0
   object 724
 usd $5,%lo(s-0x100000000);s=-1
-  exit 0
-  object 724
+  msg p.s(2) : Error : Value out of range
+  exit 3
 usd $5,%lo(s-0x100000000);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 usd $5,%lo(s-0x100000000);s=0x12347fff
-  exit 0
-  object 724
+  msg p.s(2) : Error : Value out of range
+  exit 3
 usd $5,%lo(s-0x100000000);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Value out of range
@@ -8278,15 +8278,15 @@ uld $5,%lo(s-0x100000000)($6);s=8
   exit 0
   object 724
 uld $5,%lo(s-0x100000000)($6);s=-1
-  exit 0
-  object 724
+  msg p.s(2) : Error : Value out of range
+  exit 3
 uld $5,%lo(s-0x100000000)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%lo(s-0x100000000)($6);s=0x12347fff
-  exit 0
-  object 724
+  msg p.s(2) : Error : Value out of range
+  exit 3
 uld $5,%lo(s-0x100000000)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Value out of range
@@ -8896,6 +8896,7 @@ sle $5,$6,%lo(s-0x100000000);s=8
   exit 0
   object 728
 sle $5,$6,%lo(s-0x100000000);s=-1
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 728
 sle $5,$6,%lo(s-0x100000000);s=1.5
@@ -9532,6 +9533,7 @@ sleu $5,$5,%lo(s-0x100000000);s=8
   exit 0
   object 728
 sleu $5,$5,%lo(s-0x100000000);s=-1
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 728
 sleu $5,$5,%lo(s-0x100000000);s=1.5
@@ -10168,6 +10170,7 @@ ble $5,%lo(s-0x100000000),.;s=8
   exit 0
   object 736
 ble $5,%lo(s-0x100000000),.;s=-1
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 736
 ble $5,%lo(s-0x100000000),.;s=1.5
@@ -10804,6 +10807,7 @@ bgt $5,%lo(s-0x100000000),.;s=8
   exit 0
   object 736
 bgt $5,%lo(s-0x100000000),.;s=-1
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 736
 bgt $5,%lo(s-0x100000000),.;s=1.5

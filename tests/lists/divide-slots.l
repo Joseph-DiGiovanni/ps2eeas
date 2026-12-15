@@ -61,8 +61,8 @@ teq $2,$3,%lo(0xffffffffffffffff)
   exit 0
   object 704
 teq $2,$3,-%lo(0xffffffff)
-  msg p.s(2) : Error : Value out of range
-  exit 3
+  exit 0
+  object 704
 teq $2,$3,-(0xffffffffffffffff)
   msg p.s(2) : Error : Value out of range
   exit 3

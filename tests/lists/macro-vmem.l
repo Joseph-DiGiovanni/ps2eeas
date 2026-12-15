@@ -2,8 +2,8 @@
   exit 0
   object 764
 .text;lqc2 $vf5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;lqc2 $vf5,-8589934592;fwd:
   exit 0
   object 764
@@ -20,8 +20,8 @@
   exit 0
   object 764
 .text;.set noreorder;lqc2 $vf5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;lqc2 $vf5,-8589934592;fwd:
   exit 0
   object 764
@@ -314,8 +314,8 @@ abss = 0x10;.text;.set noreorder;lqc2 $vf5,abss($6);fwd:
   exit 0
   object 764
 .text;sqc2 $vf5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .text;sqc2 $vf5,-8589934592;fwd:
   exit 0
   object 764
@@ -332,8 +332,8 @@ abss = 0x10;.text;.set noreorder;lqc2 $vf5,abss($6);fwd:
   exit 0
   object 764
 .text;.set noreorder;sqc2 $vf5,-6917529027641049088;fwd:
-  exit 0
-  object 764
+  msg p.s(4) : Error : Value out of range
+  exit 3
 .text;.set noreorder;sqc2 $vf5,-8589934592;fwd:
   exit 0
   object 764

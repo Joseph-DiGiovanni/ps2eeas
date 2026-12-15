@@ -86,8 +86,8 @@ sub $5,$6,s;s=-1
   object 728
 sub $5,$6,s;s=0xffffffff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 sub $5,$6,s;s=0xffffffffffffffffffffffffffffffff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
@@ -135,8 +135,8 @@ sub $5,$6,s;s=0xffffffffffffffffffffffffffffffff
   object 728
 .set noat;sub $5,$6,s;s=0xffffffff
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  exit 0
-  object 728
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .set noat;sub $5,$6,s;s=0x10000000000000001
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -210,8 +210,8 @@ subu $5,$6,s;s=-32768
   object 728
 subu $5,$6,s;s=0xffffffff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 .set noat;subu $5,$6,s;s=-1.5
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Cannot perform operation on a floating point value
@@ -257,8 +257,8 @@ subu $5,$6,s;s=0xffffffff
   object 728
 .set noat;subu $5,$6,s;s=0xffffffff
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  exit 0
-  object 728
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .set noat;subu $5,$6,s;s=0xffffffffffffffff
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -351,8 +351,8 @@ dsub $5,$6,s;s=32768
   object 728
 dsub $5,$6,s;s=0xffffffff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 dsub $5,$6,s;s=0xffffffffffffffff
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -407,8 +407,8 @@ dsub $5,$6,s;s=0x10000000000000001
   object 728
 .set noat;dsub $5,$6,s;s=0xffffffff
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  exit 0
-  object 728
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .set noat;dsub $5,$6,s;s=0xffffffffffffffffffffffffffffffff
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
@@ -841,8 +841,8 @@ dsubu $5,$6,s+1;s=0x10000000000000001
   object 728
 .set noat;dsubu $5,$6,s;s=0xffffffff
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  exit 0
-  object 728
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .set noat;dsubu $5,$6,s+1;s=1.
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Cannot perform operation on a floating point value
