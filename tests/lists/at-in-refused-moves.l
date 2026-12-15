@@ -176,7 +176,7 @@ qmtc2 $1,1/0
 qmtc2 $1,1.5%2,$2
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 qmtc2 $1,~1.5,$2
   msg p.s(2) : Warning : Use of AT register

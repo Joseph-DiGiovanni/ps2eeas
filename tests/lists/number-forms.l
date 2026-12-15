@@ -306,7 +306,7 @@ x=1;l:lw $2,%lo(0D-"a")($3)
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .float 3%(1e400%7)
-  msg p.s(2) : Error : Remainder by zero
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 x=1;l:li $2,0F+ x
   exit 0
@@ -693,8 +693,8 @@ x=1;l:.word foo+0d-1f
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 .word 7%3e38
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 x=1;l:.word 2*0D-$3+1
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -708,8 +708,8 @@ x=1;l:.word 0D$-x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 .float (1e400%7)/3
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 li $4,1e39
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -911,26 +911,26 @@ x=1;l: .float 0e=5
   exit 0
   object 772
 .word 7%1e400
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .word 7%-1e400
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .word 1e400%7
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .word 7%1e30
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word 7%1e19
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word 7%1e10
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word 1e30%7
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word 1e400
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -974,16 +974,16 @@ x=1;l: .float 0e=5
   msg p.s(2) : Error : Value out of range
   exit 3
 .byte 7%1e400
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .byte 1&1e400
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .dword 7%1e400
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .octa 7%1e400
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .space 1&1e400
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
@@ -999,20 +999,20 @@ x=1;l: .float 0e=5
   exit 0
   object 636
 .word 7%0.5
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word 7%0.0
   msg p.s(2) : Error : Remainder by zero
   exit 3
 .word 7%1e39
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word 7%1e38
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word 7%2e38
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word 1&2e38
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -1035,51 +1035,51 @@ li $4,1&1e400
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .word 0%1e400
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .word -0.0%1e400
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .word 1e400%1e400
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .word (7%1e400)*0
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .float 7%1e400
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .double 7%1e400
-  exit 0
-  object 712
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .if 7%1e400;nop;.endif
-  msg p.s(2) : Error : Constant integer expression required
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   msg p.s(4) : Error : Unexpected .endif
   exit 3
 li $2,7%1e400
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .word (1e400%7)*0
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .float (1e400%7)*0
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .float (7%1e400)*0
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .float (7%1e400)*1
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .float (7%1e400)+1
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .float -(7%1e400)
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .float -(1e400%1)
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .float 1e400-1e400
   exit 0
   object 704
@@ -1099,49 +1099,49 @@ li $2,7%1e400
   exit 0
   object 704
 .float 0/(1e400%7)
-  msg p.s(2) : Error : Division by zero
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .float (1e400%7)/(1e400%7)
-  msg p.s(2) : Error : Division by zero
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .float (1e400%7)&3
-  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .float (1e400%7)==(1e400%7)
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word (1e400%7)<3
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word (1e400%7)>3
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word (1e400%7)!=(1e400%7)
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word (1e400%7)==1
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word (1e400%7)<=(1e400%7)
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word !(1e400%7)
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word (1e400%7)&&1
-  msg p.s(2) : Error : Syntax error in expression
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .word (1e400%7)||0
-  msg p.s(2) : Error : Syntax error in expression
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .if (1e400%7);.word 1;.endif
-  msg p.s(2) : Error : Constant integer expression required
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   msg p.s(4) : Error : Unexpected .endif
   exit 3
 .if (1e400%7)*0;.word 1;.endif
-  msg p.s(2) : Error : Constant integer expression required
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   msg p.s(4) : Error : Unexpected .endif
   exit 3
 .float (1e400%7)%3
-  exit 0
-  object 704
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3

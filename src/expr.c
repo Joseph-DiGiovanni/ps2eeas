@@ -913,11 +913,7 @@ static int arith(int op, struct value *a, struct value *b)
             a->f = x / y;
             return 1;
         case '%':
-            /* The remainder of the quotient truncated, with the sign of
-               the dividend; of -0 it is 0, by an infinite divisor no
-               number. */
-            a->f = isinf(y) ? -NAN : x == 0 ? 0 : fmod(x, y);
-            return 1;
+            return fail("Can't use remainder operator with floating point operands");
         case '&': case '|': case '^':
             return fail("Cannot perform bitwise operation on a floating point value");
         case 'E': *a = value_int32(same_float(x, y)); return 1;

@@ -321,8 +321,8 @@ L:;.word L*z;z=1
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .word bar+(z%2);z=1.5
-  exit 0
-  object 816
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word bar+(z/0);z=1
   msg p.s(2) : Error : Division by zero
   exit 3

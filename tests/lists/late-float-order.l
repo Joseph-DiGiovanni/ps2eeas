@@ -167,8 +167,8 @@ li $2,7>>(0.0*x)
   exit 0
   object 740
 .word (x*0.0)%2
-  exit 0
-  object 740
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .word (x*0.0)|2
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -257,8 +257,8 @@ li $2,0.0*x+3
   exit 0
   object 816
 .word bar+((bar*z)%2);z=0.0
-  exit 0
-  object 816
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  exit 3
 .float bar*z;z=0.0
   exit 0
   object 760
