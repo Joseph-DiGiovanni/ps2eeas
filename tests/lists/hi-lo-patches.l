@@ -487,7 +487,7 @@ lui $2,%hi(x);addiu $2,$2,%lo(x);x=0xffff8000
 addiu $2,$3,%hi(x);x=0xffff8000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 lui $2,%hi(x+4);x=0xffff8000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
@@ -511,7 +511,7 @@ lui $2,%hi(x);addiu $2,$2,%lo(x);x=0xffffffff
 addiu $2,$3,%hi(x);x=0xffffffff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 lui $2,%hi(x+4);x=0xffffffff
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -529,9 +529,8 @@ lui $2,%hi(x);addiu $2,$2,%lo(x);x=0x7fff8000
   exit 0
   object 724
 addiu $2,$3,%hi(x);x=0x7fff8000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 lui $2,%hi(x+4);x=0x7fff8000
   exit 0
   object 720
@@ -548,9 +547,8 @@ lui $2,%hi(x);addiu $2,$2,%lo(x);x=0x80000000
   exit 0
   object 724
 addiu $2,$3,%hi(x);x=0x80000000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 lui $2,%hi(x+4);x=0x80000000
   exit 0
   object 720
@@ -571,7 +569,7 @@ lui $2,%hi(x);addiu $2,$2,%lo(x);x=0xffff7fff
 addiu $2,$3,%hi(x);x=0xffff7fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 lui $2,%hi(x+4);x=0xffff7fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
@@ -595,7 +593,7 @@ lui $2,%hi(x);addiu $2,$2,%lo(x);x=-1
 addiu $2,$3,%hi(x);x=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 lui $2,%hi(x+4);x=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
@@ -619,7 +617,7 @@ lui $2,%hi(x);addiu $2,$2,%lo(x);x=-0x8001
 addiu $2,$3,%hi(x);x=-0x8001
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 lui $2,%hi(x+4);x=-0x8001
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
@@ -639,9 +637,8 @@ lui $2,%hi(x);addiu $2,$2,%lo(x);x=0x100000000
   msg p.s(2) : Error : Value out of range
   exit 3
 addiu $2,$3,%hi(x);x=0x100000000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 lui $2,%hi(x+4);x=0x100000000
   msg p.s(2) : Error : Value out of range
   exit 3

@@ -775,7 +775,7 @@ nop;1:vmr32.x $vf1;.fail .-1b
   msg p.s(6) : Error : .fail 4
   exit 3
 .set noat;nop;1:la $4,%hi(x)($5);.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(5) : Error : .fail 4
   exit 3
 .set noat;nop;1:dla $4,1+1;.fail .-1b
   msg p.s(5) : Error : .fail 4

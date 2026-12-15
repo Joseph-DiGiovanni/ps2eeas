@@ -83,26 +83,20 @@ w=b%2;b=8.;w=w+; .fail w
   exit 3
 daddiu $2,$4,%hi(%hi($+z))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(%hi(z))
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(%hi(z+1))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(z)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 daddiu $2,$4,%hi(.)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 daddiu $2,$4,%hi(%lo(z))
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%lo(%hi(z))
@@ -110,22 +104,17 @@ daddiu $2,$4,%lo(%hi(z))
   exit 3
 daddiu $2,$4,%hi(%hi($))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(%hi(.+z))
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(%hi(y+z))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(y+z)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addiu $2,$4,%hi(%hi($+z))
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,%hi(%hi($+z))
@@ -146,14 +135,11 @@ la $2,%hi(%hi($+z))
   exit 3
 daddiu $2,$4,%hi(%hi($+z));nop
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(%hi($+z));z=5
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ori $2,$4,%hi(%hi($+z))
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %hi(%hi($+z))
@@ -164,7 +150,6 @@ sll $2,$3,%hi(%hi($+z))
   exit 3
 sub $2,$3,%hi(%hi($+z))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 break %hi(%hi($+z))
   msg p.s(2) : Error : Operand must be a constant
@@ -174,30 +159,23 @@ pref 1,%hi(%hi($+z))($2)
   exit 3
 daddiu $2,$4,%hi(-($+z))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi($+z)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(%hi($-z))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(-$)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(-z)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(z*2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(%hi(z*2))
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .file 1;x=((q)|4)+.;q=1.; .file 2""; .file 2
@@ -325,7 +303,6 @@ daddiu $2,$4,%lo(%hi($+z))
   exit 3
 daddiu $2,$4,%hi(%lo($+z))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,$+z
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -337,14 +314,11 @@ daddiu $2,$4,y+z
   exit 3
 daddiu $2,$4,%hi(%hi(%hi($+z)))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(-%hi($+z))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,%hi(1+%hi($+z))
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$4,1+%hi($+z)

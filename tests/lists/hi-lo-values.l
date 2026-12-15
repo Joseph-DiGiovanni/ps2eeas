@@ -480,7 +480,7 @@ blt $2,%lo(x)+1,1f;1:;x=0x18000
 bge $2,%hi(%lo(x)),1f;1:;x=0x18000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 732
+  object 724
 .set nomacro;addiu $2,$3,%hi(x)+1;x=5
   exit 0
   object 720
@@ -520,8 +520,9 @@ b 1f;addiu $2,$3,%hi(x)+1;1:;x=5
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;addiu $2,$3,%hi(%lo(x));1:;x=5
-  msg p.s(3) : Error : Macro expansion not allowed in a delay slot
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 724
 b 1f;sub $2,$3,%lo(x);1:;x=5
   exit 0
   object 724
@@ -887,15 +888,12 @@ vcallms x+0x40000
   exit 0
   object 720
 sub $2,$3,%hi(x);x=5
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 sub $2,$3,%hi(x);x=0x80008000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 sub $2,$3,%hi(x)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sub $2,$3,%lo(x);x=0x7fff8000
@@ -911,15 +909,12 @@ sub $2,$3,(%lo(x));x=-0x8000
   exit 0
   object 720
 sub $2,$3,%hi(%lo(x));x=5
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 sub $2,$3,%hi(%lo(x));x=0x80008000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 sub $2,$3,%hi(%lo(x))
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sub $2,$3,%lo(x*2);x=0x7fff8000
@@ -932,11 +927,9 @@ sub $2,$3,%lo(x*2);x:
   exit 0
   object 720
 subu $2,$3,%hi(x);x=0x7fff8000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  exit 0
-  object 728
+  msg p.s(2) : Error : Value out of range
+  exit 3
 subu $2,$3,%hi(x);x:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 subu $2,$3,%lo(x);x=0x18000
@@ -955,11 +948,9 @@ subu $2,$3,(%lo(x))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 subu $2,$3,%hi(%lo(x));x=0x7fff8000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 subu $2,$3,%hi(%lo(x));x:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 subu $2,$3,%lo(x*2);x=0x18000
@@ -972,13 +963,11 @@ subu $2,%lo(x);x=5
   exit 0
   object 720
 dsub $2,$3,%hi(x);x=0x18000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 dsub $2,$3,%hi(x);x=-0x8000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 dsub $2,$3,%lo(x);x=5
   exit 0
   object 720
@@ -995,13 +984,11 @@ dsub $2,$3,(%lo(x));x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 dsub $2,$3,%hi(%lo(x));x=0x18000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 dsub $2,$3,%hi(%lo(x));x=-0x8000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 dsub $2,$3,%lo(x*2);x=5
   exit 0
   object 720
@@ -1012,15 +999,12 @@ dsub $2,$3,%lo(x*2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 dsubu $2,$3,%hi(x);x=5
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 dsubu $2,$3,%hi(x);x=0x80008000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 dsubu $2,$3,%hi(x)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 dsubu $2,$3,%lo(x);x=0x7fff8000
@@ -1036,15 +1020,12 @@ dsubu $2,$3,(%lo(x));x=-0x8000
   exit 0
   object 720
 dsubu $2,$3,%hi(%lo(x));x=5
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 dsubu $2,$3,%hi(%lo(x));x=0x80008000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 dsubu $2,$3,%hi(%lo(x))
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 dsubu $2,$3,%lo(x*2);x=0x7fff8000
@@ -1144,21 +1125,17 @@ t=%hi(x*2);addiu $2,$3,t;x:
   msg p.s(2) : Error : Value could not be calculated
   exit 3
 addiu $2,$3,%hi(x*2);x=0x18000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 addiu $2,$3,%hi(x*2)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addiu $2,$3,%hi(x*2);x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addiu $2,$3,%hi(-x);x=0x18000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 lui $2,%hi(x*2);x=0x18000
   exit 0
   object 720
@@ -1173,12 +1150,10 @@ lw $2,%lo(x*2)($3)
   object 720
 sub $2,$3,%hi(x);x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sub $2,$3,%hi(x*2);x=0x18000
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 720
 sub $2,$3,%lo(x)+1;x=0x18000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0

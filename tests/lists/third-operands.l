@@ -223,7 +223,7 @@
   exit 3
 .set mips1;nop;l:ulh $4,%hi(x);.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(5) : Error : .fail 32
+  msg p.s(5) : Error : .fail 24
   exit 3
 .set mips1;ulh $4,%hi(x);l:lqc2 vf4,(5);.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
@@ -231,7 +231,7 @@
   exit 3
 .set mips1;div $2,$3;l:ulh $4,%hi(x);.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(5) : Error : .fail 32
+  msg p.s(5) : Error : .fail 24
   exit 3
 .set mips1;nop;l:ulw $4,0x123456789a($5);.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line

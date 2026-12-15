@@ -44,8 +44,7 @@ la $2,%lo(r)($3)
   exit 0
   object 796
 la $2,%hi(r)($3)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 lw $2,%lo(r)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
