@@ -293,11 +293,8 @@ int elf_write(const char *input, int limit, int stop)
         }
         if (s->kind != SYM_LABEL && s->kind != SYM_COMMON && !(s->kind == SYM_UNDEF))
             size = s->size_set ? s->size : 0;
-        /* A global symbol defined here is an object unless typed
-           otherwise.  The size .size gave a label or equate is kept for
-           a global or typed symbol and for one of .lcomm only. */
-        if (s->global && (s->kind == SYM_LABEL || s->kind == SYM_EQU) && type == STT_NOTYPE)
-            type = STT_OBJECT;
+        /* The size .size gave a label or equate is kept for a global or
+           typed symbol and for one of .lcomm only. */
         if ((s->kind == SYM_LABEL || s->kind == SYM_EQU) && bind != STB_GLOBAL &&
             type == STT_NOTYPE && !s->lcomm)
             size = 0;
