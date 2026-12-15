@@ -200,7 +200,7 @@ y=x;.space 1+y;.word 0,0,0,0,y;.fill 2,4,y+1;.word 0,0,0,0,y;x=1;ofs=ext
   msg p.s(3) : Error : Constant integer expression required
   exit 3
 y=%hi(x);v=x*1;q=-v;ofs=x;x=1;stab y+8;tgt $2,y+3
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "stab"
   exit 3
 y=x+0x500;v=x-l;ofs=x;x=ext;.word 0,0,0,ext-3;$l:;lw $2,y-0x500
   msg p.s(8) : Error : Failed to evaluate "y"
@@ -222,7 +222,7 @@ y=-v;v=x+0x500;x=ext;ofs=x+1;.word 0,0,0,0,0,4+y;.word 0,0,0,y+0x10;.half v+4,v-
   msg p.s(8) : Error : Failed to evaluate "v"
   exit 3
 y=x*1;v=-y;ofs=1;.word 0,0,0,0,0,y+0x12345;.set noreorder;stab (ofs)*1;x=1;uld $2,v+4($3)
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "stab"
   exit 3
 y=-ofs;v=x;.word 0,l-m;.word 0,0,0,0,7;x=ext;ofs=x+1;swc3 $2,y+8;.word 0,0,.+0x10
   msg p.s(8) : Error : Opcode not available for this processor
@@ -274,7 +274,7 @@ y=ofs;v=x-1;x=l;ofs=ext;m:;.word y+8;.fill v,1;tltiu $2,v+4,v
   msg p.s(9) : Error : Code must be a constant
   exit 3
 y=-x;x=ext;ofs=4;stab 3+y;.half y+0x12345;.word (x+4)*1;viaddi $vi1,y
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "stab"
   msg p.s(8) : Error : Constant operand required
   exit 3
 y=x-4;v=y-x;.word 0,ext-0x10;x=1;ofs=x+1;.word 0,0,0,l-m;.word 0,0,0,0,y+1;bgtl $2,$3,y+1

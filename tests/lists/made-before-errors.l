@@ -74,19 +74,19 @@ ll:sq $5,0xffffffff;tge $3,.;.fail .-ll
   msg p.s(4) : Error : .fail 12
   exit 3
 ll:foo;tgei $3,foo;.fail .-ll
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "foo"
   msg p.s(4) : Error : .fail 4
   exit 3
 ll:foo;nop;.fail .-ll
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "foo"
   msg p.s(4) : Error : .fail 4
   exit 3
 ll:foo;lw $2,x;.fail .-ll
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "foo"
   msg p.s(4) : Error : .fail 8
   exit 3
 ll:foo;tge $3,x;.fail .-ll
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "foo"
   msg p.s(4) : Error : .fail 4
   exit 3
 .set nomacro;nop;l:bleul $2,$3,.;.fail .-l
@@ -1153,7 +1153,7 @@ nop;1:vmr32.x $vf1;.fail .-1b
   msg p.s(6) : Error : .fail 0
   exit 3
 .set noreorder;b 32;nop;1:foo2: .word %lo(x);.fail .-1b
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "foo2"
   msg p.s(6) : Error : .fail 0
   exit 3
 .set noreorder;b 32;nop;1:addi $2,-x;.fail .-1b

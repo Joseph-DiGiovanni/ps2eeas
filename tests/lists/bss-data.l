@@ -40,7 +40,7 @@
   exit 3
   object 148
 nop;.bss;.byte 1;.text;bogus
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "bogus"
   exit 3
 .lcomm x,1;.lcomm y,4;.lcomm z,2
   exit 0

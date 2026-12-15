@@ -292,7 +292,7 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   exit 0
   object 636
 .if 1;.ElseIf 1;nop;.EndIf
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".elseif"
   exit 3
 .if 0;.eLSE;nop;.eNDIF
   exit 0
@@ -378,11 +378,11 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   msg p.s(5) : Error : Unexpected text at end of line
   exit 3
 .macro x;.endm$;.endm;x
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".endm$"
   msg   in macro called from p.s(5)
   exit 3
 .macro x;.endmx;.endm;x
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".endmx"
   msg   in macro called from p.s(5)
   exit 3
 .macro x;.endm,;.endm;x
@@ -406,7 +406,7 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .macro x;.ENDM5;.endm;x
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".endm5"
   msg   in macro called from p.s(5)
   exit 3
 .macro x;.ENDM:;.endm;x
@@ -422,7 +422,7 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .macro x;a b:.endm;.endm;x
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg   in macro called from p.s(5)
   exit 3
 .file 1 "a";j=w+4;x=x+4;.file 2
@@ -516,7 +516,7 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .lw x;.file 1;.ent x;x=%lo(y);.file 2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".lw"
   msg p.s(6) : Error : Failed to evaluate "x"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
@@ -624,7 +624,7 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .file 1""; foo x; .file 1; .ent x;x=%lo(y); .file 2
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   msg p.s(7) : Error : Failed to evaluate "x"
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
@@ -974,7 +974,7 @@ addu $2,$3,+$31
   object 704
 mtc0 $3,+r;.equr r,$5
   msg p.s(2) : Error : Illegal addressing mode
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".equr"
   exit 3
 x=$fp;mtc0 $3,+x
   msg p.s(3) : Error : Illegal addressing mode

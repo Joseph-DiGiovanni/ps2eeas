@@ -1709,7 +1709,10 @@ static const struct opcode *lookup_dotted(const char *mnemonic, char *name, size
     if (!first) {
         /* The start of a dotted family without its suffix. */
         unknown = !opcode_family(name);
-        msg_error(unknown ? "Unrecognised opcode" : "Opcode not recognised");
+        if (unknown)
+            msg_error("Unrecognised opcode \"%s\"", name);
+        else
+            msg_error("Opcode not recognised");
         return NULL;
     }
     {
@@ -1795,7 +1798,7 @@ static const struct opcode *lookup_dotted(const char *mnemonic, char *name, size
         *len = bl;
         op = find_rows(name, bl, count);
         if (!op) {
-            msg_error("Unrecognised opcode");
+            msg_error("Unrecognised opcode \"%s\"", name);
             unknown = 1;
         }
         return op;

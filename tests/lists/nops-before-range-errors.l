@@ -29,7 +29,7 @@ y=x;x=$3;add $2 x,y;x=b;b=x*5;.word x;x=y
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
 y=x;x=$3;foo y;x=b;b=x*5;.word x;x=y
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "foo"
   exit 3
 y=x;x=$3;lw $2,(y);x=b;b=x*5;.word x;x=y
   msg p.s(7) : Error : Failed to evaluate "b"
@@ -185,7 +185,7 @@ y=b&3;b=1.;z=y;.fill 1,y
   exit 3
 y=b&3;b=1.;z=y;.loc 1 y
   msg p.s(4) : Error : Cannot perform bitwise operation on a floating point value
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode ".loc"
   exit 3
 y=b&3;b=1.;z=y;.stabn 68,0,y,1
   msg p.s(4) : Error : Cannot perform bitwise operation on a floating point value

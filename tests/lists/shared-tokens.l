@@ -309,7 +309,7 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   msg p.s(23) : Error : .fail 4
   exit 3
 a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: .dc.l -x;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
-  msg p.s(14) : Error : Unrecognised opcode
+  msg p.s(14) : Error : Unrecognised opcode ".dc"
   msg p.s(17) : Error : .fail 21
   msg p.s(18) : Error : .fail 21
   msg p.s(19) : Error : .fail 21
@@ -1986,7 +1986,7 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   msg p.s(24) : Error : .fail 0
   exit 3
 .set noat;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: .dc.l x+1;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
-  msg p.s(15) : Error : Unrecognised opcode
+  msg p.s(15) : Error : Unrecognised opcode ".dc"
   msg p.s(18) : Error : .fail 21
   msg p.s(19) : Error : .fail 21
   msg p.s(20) : Error : .fail 21

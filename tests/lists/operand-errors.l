@@ -59,7 +59,7 @@ ror $2,$3,40
   msg p.s(2) : Error : Illegal operand value
   exit 3
 dror $2,$3,-1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dror"
   exit 3
 pref x,0($2)
   msg p.s(2) : Error : Hint code must be a constant

@@ -1,5 +1,5 @@
 x=1;l:q=0e5;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l:.word 1f+ x
   exit 0
@@ -27,7 +27,7 @@ x=1;l:.space 0E- x
   msg p.s(3) : Error : Constant integer expression required
   exit 3
 x=1;l:q=0d-;.word 2;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l: .float 0F-inf
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -36,7 +36,7 @@ x=1;l: .float 0F-inf
   msg p.s(2) : Error : Constant integer expression required
   exit 3
 x=1;l:q=0F-~1;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 .float 0r+1.5
   exit 0
@@ -69,7 +69,7 @@ x=1;l:li $2,0f-1e5
   exit 0
   object 776
 x=1;l:q=0D.x;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l: .float 0g5e1
   exit 0
@@ -103,7 +103,7 @@ x=1;l:.if 0g|x;.word 7;.endif
   msg p.s(5) : Error : Unexpected .endif
   exit 3
 x=1;l:q=0f5.;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l: .float 0B
   msg p.s(3) : Error : Error in binary constant
@@ -121,7 +121,7 @@ x=1;l:.word 0b+
   msg p.s(3) : Error : Unexpected end of line in expression
   exit 3
 x=1;l:q=0e.5-x;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l:.word 2*0e.5+1
   exit 0
@@ -194,10 +194,10 @@ x=1;l:.word 0F+
   msg p.s(3) : Error : Unexpected end of line in expression
   exit 3
 x=1;l:q=0f-;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l:q=0f=5;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l: .float 0B-\n
   msg p.s(3) : Error : Error in binary constant
@@ -270,7 +270,7 @@ x=1;l: .float 0a- 1
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 x=1;l:q=0d--x;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l:li $2,0F|x
   msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
@@ -291,7 +291,7 @@ x=1;l: .float 0F.
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 x=1;l:q=0g-0f-x;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l:lw $2,%lo(0f-x)($3)
   msg p.s(3) : Error : Cannot perform operation on a floating point value
@@ -345,7 +345,7 @@ x=1;l: .float 0r-l
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:q=0g-1.5.5;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l: .float 00f-1e5
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -360,7 +360,7 @@ x=1;l: .float 0w--x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 x=1;l:q=0d-%lo(5);.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l:.word 0w--1
   msg p.s(3) : Error : Unexpected text at end of line
@@ -460,7 +460,7 @@ x=1;l:.word 0e-;.word 2
   msg p.s(3) : Error : Unexpected end of line in expression
   exit 3
 x=1;l:q=0e-nan;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l: .float 0be5
   msg p.s(3) : Error : Illegal local label name
@@ -575,7 +575,7 @@ x=1;l:.word foo+0e-%lo(5)
   msg p.s(2) : Error : Value out of range
   exit 3
 x=1;l:q=0f|x;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l: .float 0g_
   msg p.s(3) : Error : Unexpected text at end of line
@@ -621,7 +621,7 @@ x=1;l:.double 0Fnan
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 x=1;l:q=0d-(1);.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l:.word 2*0E-%lo(5)+1
   exit 0
@@ -732,7 +732,7 @@ x=1;l: .float 0F-;.word 2
   msg p.s(3) : Error : Unexpected end of line in expression
   exit 3
 x=1;l:q=0g-!1;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l:.word 0l -x
   msg p.s(3) : Error : Unexpected text at end of line
@@ -805,7 +805,7 @@ x=1;l: .float 0p-~1
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 x=1;l:q=0E-1ex;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l:.word 0c-1
   msg p.s(3) : Error : Unexpected text at end of line
@@ -827,7 +827,7 @@ x=1;l:li $2,0e-;.word 2
   msg p.s(3) : Error : Unexpected end of line in expression
   exit 3
 x=1;l:q=0E-1e5;.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x:.word x+1e39-x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -863,7 +863,7 @@ x=1;l:.word 0x-1-x
   msg p.s(3) : Error : Error in hex constant
   exit 3
 x=1;l:q=0E-%lo(5);.word q
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 x=1;l:.word foo+0F5e1
   exit 0

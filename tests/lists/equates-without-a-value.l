@@ -109,42 +109,42 @@ w=z;.word w;z=1/y;y=0;.file 1"";.file 2;z=5;.file 3
   exit 3
 .word w;w=z;z=y+1;.file 1"";.file 2;.word w;z=8;.word w;y=l;.file 3;l:w=8;.file 4;.word w,z
   msg p.s(6) : Error : Failed to evaluate "z"
-  msg p.s(12) : Error : Unrecognised opcode
+  msg p.s(12) : Error : Unrecognised opcode "w"
   exit 3
 .word w;w=z;z=y-l;.file 1"";.file 2;l:z=8;y:.word w;.file 3;w=8;.file 4;.word w,z
   msg p.s(6) : Error : Failed to evaluate "z"
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "z"
   exit 3
 .word w;w=z;z=y+l;.file 1"";.file 2;l:z=8;y=5;.word w;.file 3;w=8;.file 4;.word w,z
   msg p.s(6) : Error : Failed to evaluate "z"
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "z"
   msg p.s(10) : Error : Failed to evaluate "z"
   msg p.s(12) : Error : Failed to evaluate "z"
   exit 3
 .word w;w=z;z=w+1;.file 1"";.file 2;l:z=8;y=5;.word w;.file 3;w=8;.file 4;.word w,z
   msg p.s(6) : Error : Failed to evaluate "z"
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "z"
   msg p.s(10) : Error : Failed to evaluate "z"
   exit 3
 .word w;w=z;z=$3+1;.file 1"";.file 2;l:z=8;y=5;.word w;.file 3;w=8;.file 4;.word w,z
   msg p.s(6) : Error : Failed to evaluate "z"
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "z"
   msg p.s(10) : Error : Failed to evaluate "z"
   msg p.s(12) : Error : Failed to evaluate "z"
   exit 3
 .word w;w=z;z=%hi(y);.file 1"";.file 2;l:z=8;y=5;.word w;.file 3;w=8;.file 4;.word w,z
   msg p.s(6) : Error : Failed to evaluate "z"
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "z"
   exit 3
 .word w;w=z;z=%hi(y);.file 1"";.file 2;l:z=8;y:;.word w;.file 3;w=8;.file 4;.word w,z
   msg p.s(6) : Error : Failed to evaluate "z"
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "z"
   msg p.s(10) : Error : Failed to evaluate "z"
   msg p.s(12) : Error : Failed to evaluate "z"
   exit 3
 .word w;w=z;z=y+0;.file 1"";.file 2;l:z=8;y:;.word w;.file 3;w=8;.file 4;.word w,z
   msg p.s(6) : Error : Failed to evaluate "z"
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "z"
   msg p.s(10) : Error : Failed to evaluate "z"
   msg p.s(12) : Error : Failed to evaluate "z"
   exit 3

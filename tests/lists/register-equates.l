@@ -267,7 +267,7 @@ x=y;addu $2,$3,x;y=$3
   exit 0
   object 812
 x=$3;x
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "x"
   exit 3
 x=$3;addu $2,$3,X
   exit 0

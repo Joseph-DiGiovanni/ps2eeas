@@ -215,7 +215,7 @@ lw $2,x($3)
   exit 0
   object 720
 .file 1 "a.c";.loc 1 2;.word x
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".loc"
   exit 3
 .word x
   exit 0

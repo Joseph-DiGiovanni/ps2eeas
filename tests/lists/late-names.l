@@ -31,14 +31,14 @@ sqc2 vf5f31($5),$0
   msg p.s(2) : Error : Missing / misplaced comma
   exit 3
 .macro m;foo\2;.endm;m"	.
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   msg   in macro called from p.s(6)
   exit 3
 y=L+1;z=y+4;j b*y
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 bad;y=L+1;z=y+4;b b*y
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=L+1;z=y+4;b b*y

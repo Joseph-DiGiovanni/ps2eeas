@@ -77,16 +77,16 @@ break %lo(x)
   msg p.s(2) : Error : Operand must be a constant
   exit 3
 sdbbp x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "sdbbp"
   exit 3
 sdbbp 1,x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "sdbbp"
   exit 3
 sdbbp 0xfffff,x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "sdbbp"
   exit 3
 sdbbp 0x100000
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "sdbbp"
   exit 3
 syscall x
   msg p.s(2) : Error : Operand must be a constant

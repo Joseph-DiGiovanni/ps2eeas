@@ -390,7 +390,7 @@
 .set mips1;nop;nop;1:addu 5,$3,$4;foo;div $2,$3;.fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Illegal addressing mode
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "foo"
   msg p.s(8) : Error : .fail 36
   exit 3
 .set mips1;nop;nop;1:addu 5,$3,$4;l:;div $2,$3;.fail .-1b

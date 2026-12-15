@@ -84,7 +84,7 @@ b 1f;.end f;b 1f;1:nop
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;.loc 1 2;b 1f;1:nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".loc"
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;.space 4;b 1f;1:nop
@@ -127,7 +127,7 @@ bge $2,$3,1f;la $2,x;1:nop
   exit 0
   object 724
 b 1f;foo $2;b 1f;1:nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;addu $2;b 1f;1:nop

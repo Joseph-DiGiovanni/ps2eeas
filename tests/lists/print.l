@@ -16,11 +16,11 @@
   object 636
 .print "a";bad
   msg a
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "bad"
   exit 3
 bad;.print "a"
   msg a
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   exit 3
 .print "a";nop
   msg a

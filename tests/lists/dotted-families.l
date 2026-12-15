@@ -44,7 +44,7 @@
   msg p.s(3) : Error : Illegal format specified
   exit 3
 .byte 1;a: foo.q 5;.word a
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   exit 3
 a:;a: sqrt.q 5
   msg p.s(3) : Error : Label a multiply defined
@@ -251,7 +251,7 @@ a:;a: adda.s 5
   exit 0
   object 704
 .byte 1;.section vfoo.x;.word 5;.text;vfoo.x
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "vfoo"
   exit 3
 .macro jr.x x;.word 7;.endm;jr.x 5
   msg p.s(5) : Error : Illegal addressing mode

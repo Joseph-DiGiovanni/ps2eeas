@@ -1,8 +1,8 @@
 .local foo
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".local"
   exit 3
 .local
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".local"
   exit 3
 .align 16
   msg p.s(2) : Error : Alignment boundary 65536 too large
@@ -308,11 +308,11 @@ x=*+4;.word x
   msg p.s(2) : Error : Can only shift integer values
   exit 3
 .local x,y
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".local"
   exit 3
 .local 1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".local"
   exit 3
 .word 1;.local x;.word 2
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".local"
   exit 3

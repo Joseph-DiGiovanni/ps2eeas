@@ -104,7 +104,7 @@ lwc1.x $f1,0($2)
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 foo.x $2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "foo"
   exit 3
 add.x $2,$3,$4
   msg p.s(2) : Error : Illegal format specified
@@ -191,28 +191,28 @@ teq $3,x;x=5
   exit 0
   object 744
 .set nomacro;flush
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "flush"
   exit 3
 .set nomacro;invalidate
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "invalidate"
   exit 3
 .set nomacro;lcache
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "lcache"
   exit 3
 .set nomacro;scache
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "scache"
   exit 3
 .set nomacro;flush $2
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "flush"
   exit 3
 .set nomacro;lcache 0($2)
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "lcache"
   exit 3
 .set nomacro;scache 0($2)
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "scache"
   exit 3
 .set nomacro;invalidate 0($2)
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "invalidate"
   exit 3
 .set nomacro;sync
   exit 0
@@ -221,35 +221,35 @@ teq $3,x;x=5
   exit 0
   object 704
 flush
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "flush"
   exit 3
 invalidate
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "invalidate"
   exit 3
 lcache
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "lcache"
   exit 3
 scache
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "scache"
   exit 3
 flush $2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "flush"
   exit 3
 lcache 0($2)
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "lcache"
   exit 3
 scache 0($2)
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "scache"
   exit 3
 invalidate 0($2)
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "invalidate"
   exit 3
 b 1f;flush;1:
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "flush"
   exit 3
 b 1f;lcache 0($2);1:
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "lcache"
   exit 3
 .set nomacro;.set macro;flush
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "flush"
   exit 3

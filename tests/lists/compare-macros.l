@@ -169,7 +169,7 @@ seq $2,$3,'abcdefghi'
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 dseq $2,$3,x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dseq"
   exit 3
 sgt $2,$3,4
   exit 0

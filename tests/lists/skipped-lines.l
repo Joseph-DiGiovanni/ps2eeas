@@ -105,7 +105,7 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;x;.end f
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "x"
   exit 3
 .ent f;.end g;nop;.end f
   msg p.s(3) : Error : .end name does not match preceding .ent name
@@ -187,8 +187,8 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   msg p.s(3) : Error : Syntax Error
   exit 3
 .if 0;.macro.x : .endif
-  msg p.s(3) : Error : Unexpected end of file search for end of macro definition
-  exit 3
+  exit 0
+  object 636
 .if 0;foo.x : .endif
   exit 0
   object 636

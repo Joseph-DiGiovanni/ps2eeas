@@ -65,7 +65,7 @@
   exit 0
   object 672
 .extern y;.local y;y:
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".local"
   exit 3
 .extern y;.lcomm y,0
   exit 0
@@ -157,7 +157,7 @@
   exit 0
   object 672
 .extern y,0;.local y;y:
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".local"
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss
   exit 3
 .extern y,0;.lcomm y,0
@@ -250,7 +250,7 @@
   exit 0
   object 672
 .extern y,1;.local y;y:
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".local"
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss
   exit 3
 .extern y,1;.lcomm y,0
@@ -343,7 +343,7 @@
   exit 0
   object 672
 .extern y,4;.local y;y:
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".local"
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss
   exit 3
 .extern y,4;.lcomm y,0
@@ -436,7 +436,7 @@
   exit 0
   object 672
 .extern y,8;.local y;y:
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".local"
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss
   exit 3
 .extern y,8;.lcomm y,0
@@ -529,7 +529,7 @@
   exit 0
   object 672
 .extern y,9;.local y;y:
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".local"
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .bss
   exit 3
 .extern y,9;.lcomm y,0
@@ -625,7 +625,7 @@
   exit 0
   object 672
 .extern y,16;.local y;y:
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".local"
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .bss
   exit 3
 .extern y,16;.lcomm y,0
@@ -721,7 +721,7 @@
   exit 0
   object 672
 .extern y,-1;.local y;y:
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".local"
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss
   exit 3
 .extern y,-1;.lcomm y,0
@@ -814,7 +814,7 @@
   exit 0
   object 672
 .extern y,0x80000000;.local y;y:
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".local"
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss
   exit 3
 .extern y,0x80000000;.lcomm y,0

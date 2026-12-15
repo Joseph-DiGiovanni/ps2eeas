@@ -105,10 +105,10 @@ mtc1 $2,$f2;.set nomacro;b .;div.s $f1,$f2
   msg p.s(7) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;foo;.set macro;mtc1 $2,$f2;.set nomacro;div.s $f1,$f2
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   exit 3
 mtc1 $2,$f2;.set nomacro;foo;div.s $f1,$f2
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "foo"
   exit 3
 mtc1 $2,$f2;.set nomacro;add $2,$3,99999;div.s $f1,$f2
   msg p.s(4) : Error : Value out of range

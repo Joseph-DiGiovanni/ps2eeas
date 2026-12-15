@@ -504,10 +504,10 @@ x:;.comm x,8;.type x,@function
   exit 0
   object 796
 .comm x,8;.type x,@function;.local x
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".local"
   exit 3
 .local x;.comm x,8;.type x,@function
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".local"
   exit 3
 .comm x,8;.type x , @function
   exit 0

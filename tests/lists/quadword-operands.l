@@ -554,7 +554,7 @@ x=x+1;add $2,$2,$3,x
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 dc. 2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "dc"
   exit 3
 .ent f;.if 0;add. 2
   msg p.s(5) : Error : Missing .end directive at end of file

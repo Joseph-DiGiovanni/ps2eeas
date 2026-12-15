@@ -2126,13 +2126,13 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 636
 .if 1;.elseif 1;.word 1;.endif
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".elseif"
   exit 3
 .elseif 1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".elseif"
   exit 3
 .elseif
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".elseif"
   exit 3
 .if 0;.bogus;.endif
   exit 0
@@ -2230,7 +2230,7 @@ L1:;nop;L2:;.if L2-L1;.word 1;.endif
   exit 0
   object 704
 .if1;.endif
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".if1"
   msg p.s(3) : Error : Unexpected .endif
   exit 3
 .if 1,;.endif
@@ -2269,7 +2269,7 @@ L1:;nop;L2:;.if L2-L1;.word 1;.endif
   exit 0
   object 704
 .if 0;.macro m;.word 5;.endm;.endif;m
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "m"
   exit 3
 .if 0;.macro m;.word 5;.endm;.endif
   exit 0

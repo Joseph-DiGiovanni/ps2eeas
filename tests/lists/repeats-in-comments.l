@@ -66,5 +66,5 @@ x=3;.rept x;#7"";.endr;.print"\a"/*
   exit 0
   object 644
 a;.rept 2;#7"v.s"; .endr/*; */.endr
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "a"
   exit 3

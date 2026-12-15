@@ -418,7 +418,7 @@ lui $2,"a
   exit 0
   object 704
 .error "abcdefg"; .word 'x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".error"
   exit 3
 .include "abcdefg"; .word 'x
   msg p.s(2) : Error : Could not open file abcdefg
@@ -452,7 +452,7 @@ lui $2,"a
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 .error "abcdefg"; .word '
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".error"
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 .fail "abcdefg"; .word '

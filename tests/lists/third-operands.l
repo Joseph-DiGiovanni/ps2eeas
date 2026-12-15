@@ -1,6 +1,6 @@
 .set mips1;foo $1,$2,$3;l:div $2,$3;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   msg p.s(5) : Error : .fail 40
   exit 3
 .set mips1;addu $4,$5,x y;l:div $2,$3;.fail .-l
@@ -36,12 +36,12 @@
   exit 3
 .set mips1;addu $4,$5,$6;foo;l:div $2,$3;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "foo"
   msg p.s(6) : Error : .fail 36
   exit 3
 .set mips1;addu $4,$5,$6;foo 1,2,3;l:div $2,$3;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "foo"
   msg p.s(6) : Error : .fail 36
   exit 3
 .set mips1;sll $4,$5,$f6;l:div $2,$3;.fail .-l

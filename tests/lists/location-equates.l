@@ -149,23 +149,23 @@
   msg p.s(2) : Error : Unrecognised option in .set directive
   exit 3
 .equr .,$3;b .
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".equr"
   exit 3
 .equr .,$3;addu $2,$4,.
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".equr"
   exit 3
 .equr .,$3;addu .,$2,$4
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".equr"
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 .reg .,$3;b .
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".reg"
   exit 3
 .=vi3;viaddi .,vi2,1
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 .equr .,vf3;vadd vf1,vf2,.
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".equr"
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 .=$3;.word .-.

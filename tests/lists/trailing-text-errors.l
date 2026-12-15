@@ -514,13 +514,13 @@ xori $4,$3,0x10000,1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 addciu $4,$3,bar
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "addciu"
   exit 3
 addciu $4,$3,-0x8001 x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "addciu"
   exit 3
 addciu $4,$3,bar x,1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "addciu"
   exit 3
 mtsah $3,0x10000($4)
   msg p.s(2) : Error : Illegal addressing mode
@@ -799,13 +799,13 @@ mtsab $3,0xffff y
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 .set nomacro;addciu $4,$3,bar
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "addciu"
   exit 3
 .set nomacro;addciu $4,$3,-0x8001 x
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "addciu"
   exit 3
 .set nomacro;addciu $4,$3,bar x,1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "addciu"
   exit 3
 mtsah $3,%hi(bar)+1
   msg p.s(2) : Error : Operand must be a constant

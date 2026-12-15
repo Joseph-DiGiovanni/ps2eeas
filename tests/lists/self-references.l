@@ -212,7 +212,7 @@ x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;ulw 2,x
   exit 3
 x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;dmove 2,x
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
-  msg p.s(9) : Error : Unrecognised opcode
+  msg p.s(9) : Error : Unrecognised opcode "dmove"
   exit 3
 x=y+4;y=1;w=q+4;q=2;.word x;x1=x1+1;.word x1;abs 2,x
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
@@ -463,7 +463,7 @@ x=y;y=$3;.word x;y=$f4;addu $2,$3,x
   exit 0
   object 824
 x=y;y=$3;bogus x;y=$f4;addu $2,$3,x
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "bogus"
   exit 3
 x=y;y=$3;addu *3,x;y=5;.word x
   msg p.s(4) : Error : Illegal addressing mode

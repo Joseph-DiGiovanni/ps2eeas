@@ -26,7 +26,7 @@
   exit 0
   object 680
 .if 1;.elseif 1;1:;.endif;1:
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".elseif"
   exit 3
 1:;.if 0;1:;.endif;.word 1b;1:
   exit 0

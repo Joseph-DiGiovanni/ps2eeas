@@ -42,8 +42,8 @@
   exit 0
   object 704
 .ifndef d;d=1;.include "p.s";.endif;bad
-  msg p.s(6) : Error : Unrecognised opcode
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "bad"
+  msg p.s(6) : Error : Unrecognised opcode "bad"
   exit 3
 .ifndef d;d=1;.include "p.s";.endif;.if 1
   exit 0
@@ -74,8 +74,8 @@
   msg p.s(2) : Error : Unexpected .endr
   exit 3
 bad;.ifndef d;d=1;.include "p.s";.endif
-  msg p.s(2) : Error : Unrecognised opcode
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   exit 3
 .ifndef d;d=1;.include "p.s";.endif;.word q-3-w
   msg p.s(6) : Error : Required relocation can't be represented in ELF format

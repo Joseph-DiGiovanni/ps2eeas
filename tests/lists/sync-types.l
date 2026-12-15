@@ -31,7 +31,7 @@
   exit 3
 .set mips1;ldx.x $2
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "ldx"
   exit 3
 .set mips1;c.x $f1,$f2
   msg p.s(2) : Error : Unexpected text at end of line

@@ -68,7 +68,7 @@ vmaxi.xyzw vf3,vf1,I
   exit 0
   object 704
 vmaxq.xyzw vf3,vf1,Q
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "vmaxq"
   exit 3
 vmini.xyzw vf3,vf1,I
   exit 0
@@ -80,7 +80,7 @@ vminii.xyzw vf3,vf1,I
   exit 0
   object 704
 vminiq.xyzw vf3,vf1,Q
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "vminiq"
   exit 3
 vadda.xyzw ACC,vf1,I
   exit 0

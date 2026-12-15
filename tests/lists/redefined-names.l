@@ -216,7 +216,7 @@ y=x;.irp x,a;nop;.endr;.ent f;f:
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 y=x;.irp x,a;nop;.endr;bad
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "bad"
   exit 3
 y=$2;.irp $2,a;nop;.endr
   msg p.s(3) : Error : Symbol $2 is already defined
@@ -235,7 +235,7 @@ y=x;y=5;.irp x,a;nop;.endr
   exit 0
   object 740
 .equr y,x;.irp x,a;nop;.endr
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".equr"
   exit 3
 y=y;.irp x,a;nop;.endr
   exit 0
@@ -456,11 +456,11 @@ x=y;.globl x;.globl y;z=q;.globl z
   msg p.s(7) : Error : Failed to evaluate "x"
   exit 3
 .loc 1 x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".loc"
   msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .bgnb x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".bgnb"
   msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .macro x;.endm;.purgem x;q=(5)*v;x=q;.file 1;.file 2
@@ -503,7 +503,7 @@ x=y;.globl x;.globl y;z=q;.globl z
   msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "x"
   msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .gpword x;q=(5)*v;x=q;.file 1;.file 2
@@ -524,15 +524,15 @@ x;q=(5)*v;x=q;.file 1;.file 2
   msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .alias x,$2;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".alias"
   msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .aent x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".aent"
   msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 .def x;q=(5)*v;x=q;.file 1;.file 2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".def"
   msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 lw x;q=(5)*v;x=q;.file 1;.file 2

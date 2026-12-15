@@ -3,7 +3,7 @@
   msg p.s(4) : Error : Missing closing quote
   exit 3
 .word 1,2,3,4,5,6,"7";.incbin"\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".incbin"
   exit 3
 .word 12345678901234567890123456789;.include "a\
   msg p.s(2) : Error : Value out of range
@@ -11,7 +11,7 @@
   msg p.s(4) : Error : Missing closing quote
   exit 3
 .word 1,2,3,4,5,6,"7";.elseif "a\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".elseif"
   exit 3
 .word 12345678901234567890123456789;.macro m a="a\
   msg p.s(2) : Error : Value out of range
@@ -22,7 +22,7 @@
   object 708
 .word 12345678901234567890123456789;.li.s $f2,"a\
   msg p.s(2) : Error : Value out of range
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".li"
   exit 3
 .word 12345678901234567890123456789;.include"\
   msg p.s(2) : Error : Value out of range
@@ -61,7 +61,7 @@
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.elseif "a\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".elseif"
   exit 3
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.include "a\
   msg p.s(4) : Error : Unexpected text at end of line
@@ -80,7 +80,7 @@
   msg p.s(2) : Error : .err directive
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.li.s $f2,"a\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".li"
   exit 3
 .err  "12345678901234'67890123";.stabn "a\
   msg p.s(2) : Error : .err directive
@@ -90,7 +90,7 @@
   msg p.s(2) : Error : Value out of range
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.incbin "a\\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".incbin"
   exit 3
 .ascii "ab";.rept "a\
   exit 0
@@ -157,7 +157,7 @@
   exit 3
 .word 12345678901234567890123456789;.def "a\
   msg p.s(2) : Error : Value out of range
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".def"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw;.stabs "\
   exit 0
@@ -170,7 +170,7 @@
   msg p.s(4) : Error : Missing / misplaced comma
   exit 3
 .word 1,2,3,4,5,6,"7";.def "a\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".def"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw;.float "a\
   msg p.s(4) : Error : Unexpected text at end of line
@@ -184,7 +184,7 @@
   exit 0
   object 704
 .ascii "ab";.incbin "a\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".incbin"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw;.stabn "a\
   msg p.s(4) : Error : Unexpected text at end of line
@@ -194,7 +194,7 @@
   exit 3
 .word 12345678901234567890123456789;.elseif "a\
   msg p.s(2) : Error : Value out of range
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".elseif"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw;.dword "a\
   msg p.s(4) : Error : Unexpected text at end of line
@@ -297,7 +297,7 @@
   msg p.s(4) : Error : Unexpected end of file search for end of macro definition
   exit 3
 .word 1,2,3,4,5,6,"7";.incbin "a\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".incbin"
   exit 3
 .word 12345678901234567890123456789;.sdata "a\
   msg p.s(2) : Error : Value out of range
@@ -321,7 +321,7 @@
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .word 1,2,3,4,5,6,"7";.dc.b "a\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".dc"
   exit 3
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.include "a/b\
   msg p.s(4) : Error : Unexpected text at end of line
@@ -331,7 +331,7 @@
   msg p.s(4) : Error : Illegal name specified
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.incbin"\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".incbin"
   exit 3
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.stabd "a\
   msg p.s(4) : Error : Unexpected text at end of line
@@ -343,11 +343,11 @@
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .ascii "ab";.incbin"\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".incbin"
   exit 3
 .word 12345678901234567890123456789;.incbin"\
   msg p.s(2) : Error : Value out of range
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".incbin"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.sdata "a\
   msg p.s(4) : Error : Unexpected text at end of line
@@ -359,7 +359,7 @@
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .word 1,2,3,4,5,6,"7";.line "a\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".line"
   exit 3
 .err  "12345678901234'67890123";.ascii "a\
   msg p.s(2) : Error : .err directive
@@ -384,7 +384,7 @@
   msg p.s(2) : Error : .err directive
   exit 3
 .word 1,2,3,4,5,6,"7";.endfile "a\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".endfile"
   exit 3
 .word 1,2,3,4,5,6,"7";.ifc "a\
   msg p.s(4) : Error : Second string missing
@@ -419,7 +419,7 @@
   exit 3
 .word 12345678901234567890123456789;.endfile "a\
   msg p.s(2) : Error : Value out of range
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".endfile"
   exit 3
 .word 1,2,3,4,5,6,"7";.file 1 "a\
   msg p.s(4) : Warning : Unknown escape sequence in string
@@ -443,7 +443,7 @@
   exit 3
 .word 12345678901234567890123456789;.incbin "a\
   msg p.s(2) : Error : Value out of range
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".incbin"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.string "a\
   msg p.s(4) : Warning : Unknown escape sequence in string
@@ -454,7 +454,7 @@
   msg p.s(4) : Error : Unterminated string literal
   exit 3
 .ascii "ab";.line "a\
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".line"
   exit 3
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.if "a\
   msg p.s(4) : Error : Unexpected text at end of line

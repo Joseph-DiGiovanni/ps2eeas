@@ -115,7 +115,7 @@ mtdvbm.d;nop
   exit 3
 .set mips4;.sdata;.byte 1;mfhc1 1,x
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "mfhc1"
   exit 3
 .set mips4;c.eq.s $f1,$f2;nmsub.ps $2
   msg p.s(2) : Error : Unexpected text at end of line
@@ -517,7 +517,7 @@ roundu.l.l $2,$3,1 x;1:
   exit 3
 .set mips4;.sdata;.byte 1;cabs.eq.s ;add.s $f1,$f2,$f3
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "cabs"
   exit 3
 .set mips4;.sdata;.byte 1;truncu.l.w $2,$3,(1);add.s $f1,$f2,$f3
   msg p.s(2) : Error : Unexpected text at end of line
@@ -562,7 +562,7 @@ roundu.l.l $2,$3,1 x;1:
   exit 3
 .set mips1;ehb 1.5,$2($3);1:
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "ehb"
   exit 3
 .set mips4;.set mips0;c.eq.s $f1,($2)($3)
   msg p.s(2) : Error : Unexpected text at end of line
@@ -593,7 +593,7 @@ bnel.;add.s $f1,$f2,$f3
   exit 3
 .set mips4;.set noat;bc1any2f ;nop
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "bc1any2f"
   exit 3
 .set mips4;.set noreorder;ctc1 $2,$31;sub.s $2,$3;1:
   msg p.s(2) : Error : Unexpected text at end of line
@@ -832,7 +832,7 @@ cvt.d.s $f1,4+$2($3);add.s $f1,$f2,$f3
   exit 3
 .set mips4;c.eq.s $f1,$f2;addx;nop
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "addx"
   exit 3
 .set mips4;.set mips0;flooru.l.w $2,$3,
   msg p.s(2) : Error : Unexpected text at end of line
@@ -861,7 +861,7 @@ cvt.d.s $f1,4+$2($3);add.s $f1,$f2,$f3
   exit 3
 .set mips4;.set noreorder;ctc1 $2,$31;cabs.eq.s $f1,(4)($3);nop
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "cabs"
   exit 3
 .set mips4;.set noat;bc1t %lo(x),;1:
   msg p.s(2) : Error : Unexpected text at end of line
@@ -1079,7 +1079,7 @@ teqi.;1:
   exit 3
 .set mips4;.sdata;.byte 1;mfhc1 $f1,$f2($3)
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "mfhc1"
   exit 3
 bc1tl $2,$3,$fcc1
   msg p.s(2) : Error : Illegal addressing mode
@@ -1101,7 +1101,7 @@ sqrt.d $f1,$0($3);nop
   exit 3
 .set mips3;luxc1 1,4($3);nop
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "luxc1"
   exit 3
 .set mips4;c.eq.s $f1,$f2;floor.l $2,$3,1b;add.s $f1,$f2,$f3
   msg p.s(2) : Error : Unexpected text at end of line

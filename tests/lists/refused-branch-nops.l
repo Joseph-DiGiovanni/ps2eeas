@@ -665,7 +665,7 @@
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;l:a=z+5;.word 1,1,a+16;bc1f 32+0;.fail a-l
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "a"
   msg p.s(7) : Error : Instruction is not allowed in a delay slot
   msg p.s(8) : Error : Constant integer expression required
   exit 3

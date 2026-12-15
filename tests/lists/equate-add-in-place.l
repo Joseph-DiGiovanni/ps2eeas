@@ -446,7 +446,7 @@ x=y+4;y=a+1;a:;.word x;.word x
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 a:x=y+4;y=a+1;.word x;.word x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "x"
   exit 3
 x=y+4;y=.+1;.word x;.word x
   msg p.s(5) : Error : Failed to evaluate "x"

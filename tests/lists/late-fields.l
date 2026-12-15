@@ -3598,7 +3598,7 @@ dsubu $2,$3,a+0xffffffffffffffff;addiu $2,$3,70000000000000000000
   msg p.s(3) : Error : Value out of range
   exit 3
 dsubu $2,$3,a+0xffffffffffffffff;bad
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "bad"
   exit 3
 dsubu $2,$3,a+0xffffffffffffffff;.word
   msg p.s(3) : Error : Unexpected end of line in expression

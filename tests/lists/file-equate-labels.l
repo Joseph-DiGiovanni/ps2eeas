@@ -107,63 +107,63 @@ z=z+1;.file 1;x=y+4;.word x+
   msg p.s(5) : Error : Unexpected end of line in expression
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;w=6;.file 1;y=x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;y=x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;w=6;.file 1;y=x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Unexpected end of line in expression
   exit 3
 y:bad;x=y+4;x=x+1;.file 1;y=x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(6) : Error : Unexpected end of line in expression
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;y=w+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Unexpected end of line in expression
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;y=5+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Unexpected end of line in expression
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;q=x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;.word x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;.word x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;.word z
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;.word z+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;z=z+1;.file 1;.word z+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;.word 1+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Unexpected end of line in expression
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;.file 2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;.file 1;.file 2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 y:;x=y+4;x=x+1;.file 1;.file 2
@@ -179,35 +179,35 @@ y:;nop;x=y+4;x=x+1;z=z+1;w=6;.file 1;y=x+
   msg p.s(9) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4+1;z=z+1;.file 1;.word x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(6) : Error : Unexpected end of line in expression
   exit 3
 y:bad;x=y+4;u=x+1;z=z+1;.file 1;.word x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;u=x+1;z=z+1;.file 1;.word u+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=4+y;x=1+x;z=z+1;.file 1;.word x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y-4;x=x+1;z=z+1;.file 1;.word x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Unexpected end of line in expression
   exit 3
 y:bad;x=y-4;x=x-1;z=z+1;.file 1;.word x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Unexpected end of line in expression
   exit 3
 y:bad;x=y;x=x+1;z=z+1;.file 1;.word x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;x=x+1;z=z+1;.file 1;.word x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 q=1/0;y:;x=y+4;x=x+1;z=z+1;.file 1;.word x+
@@ -215,32 +215,32 @@ q=1/0;y:;x=y+4;x=x+1;z=z+1;.file 1;.word x+
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;.word x+4;x=y+4;x=x+1;z=z+1;.file 1;.word x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;v=v+1;.file 1;.word x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;z=u;u=z;.file 1;.word x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(8) : Error : Unexpected end of line in expression
   exit 3
 y:bad;x=y+4;x=x+1;z=u+1;u=z;.file 1;.word x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;.if x+;.endif
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(8) : Error : Unexpected .endif
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;li $2,x+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;b=x;c=b+
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "bad"
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(8) : Error : Unexpected end of line in expression
   exit 3

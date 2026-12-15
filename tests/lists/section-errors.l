@@ -71,11 +71,11 @@
   exit 3
 .section .foo,"z";.bogus;.section .foo x
   msg p.s(2) : Error : Unrecognised section attribute z
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".bogus"
   exit 3
 .section .foo,"z";.section .foo x;.bogus
   msg p.s(2) : Error : Unrecognised section attribute z
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".bogus"
   exit 3
 .section .foo,"z";.section .foo x;.section .bar x;.section .foo x
   msg p.s(2) : Error : Unrecognised section attribute z

@@ -106,7 +106,7 @@
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.local z;.section z;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".local"
   msg   in macro called from p.s(6)
   exit 3
 .section "",x
@@ -147,8 +147,8 @@
   msg   in macro called from p.s(10)
   exit 3
 .irp q,1,2;m;.endr
-  msg p.s(3) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "m"
+  msg p.s(3) : Error : Unrecognised opcode "m"
   exit 3
 .macro m q;.word \q;.endm;.irp q,1,2;m 7;.word \q;.endr
   exit 0
@@ -157,7 +157,7 @@
   exit 0
   object 716
 .macro z;nop;.endm;.macro m z;z;.endm;m 1
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "z"
   msg   in macro called from p.s(8)
   exit 3
 .macro z;nop;.endm;.macro m z;.ifdef z;.word 1;.endif;.endm;m 1;z
@@ -212,8 +212,8 @@ q=$3;.macro m q;addu $2,$2,q;.endm;m 1;addu $2,$2,q
   msg   in macro called from p.s(5)
   exit 3
 .rept 2;m 7;.endr
-  msg p.s(3) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "m"
+  msg p.s(3) : Error : Unrecognised opcode "m"
   exit 3
 .macro m q;.word \q;.endm;.rept 2;m 7;.endr
   exit 0
@@ -603,11 +603,11 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 724
 .macro m q;q;.endm;m 1;.word q;q=9
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;q 1;.endm;m 1;.word q;q=9
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;q: .word 1;.endm;m 1;.word q;q=9
@@ -642,9 +642,9 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 720
 .macro m q;.def q;.endef;.endm;m 1;.word q;q=9
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".def"
   msg   in macro called from p.s(6)
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".endef"
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;addu $2,q,$3;.endm;m 1;.word q;q=9
@@ -656,7 +656,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.loc 1 q;.endm;m 1;.word q;q=9
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".loc"
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.file "q";.endm;m 1;.word q;q=9
@@ -702,7 +702,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;.q;.endm;m 1;.word q;q=9
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".q"
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.word \q;q=3;.word \q;.endm;m 1;.word q;q=9
@@ -964,15 +964,15 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 708
 .macro m q;q;.endm;m 1;m 2
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(5)
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;q 1;.endm;m 1;m 2
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(5)
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;q: .word 1;.endm;m 1;m 2
@@ -1023,13 +1023,13 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 636
 .macro m q;.def q;.endef;.endm;m 1;m 2
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".def"
   msg   in macro called from p.s(6)
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".endef"
   msg   in macro called from p.s(6)
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".def"
   msg   in macro called from p.s(7)
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".endef"
   msg   in macro called from p.s(7)
   exit 3
 .macro m q;addu $2,q,$3;.endm;m 1;m 2
@@ -1045,9 +1045,9 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;.loc 1 q;.endm;m 1;m 2
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".loc"
   msg   in macro called from p.s(5)
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".loc"
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;.file "q";.endm;m 1;m 2
@@ -1106,9 +1106,9 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg   in macro called from p.s(7)
   exit 3
 .macro m q;.q;.endm;m 1;m 2
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".q"
   msg   in macro called from p.s(5)
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".q"
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;.word \q;q=3;.word \q;.endm;m 1;m 2
@@ -1298,7 +1298,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
 .irp q,1;.macro q;nop;.endm;q;.endr
   msg p.s(3) : Error : Attempt to redefine q as a macro
   msg p.s(5) : Error : Not legal outside macro expansion
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "q"
   exit 3
 .irp q,1;.purgem q;.endr
   msg p.s(3) : Error : q is not a macro
@@ -1320,10 +1320,10 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 704
 .irp q,1;q;.endr
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 .irp q,1;q 1;.endr
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
 .irp q,1;q: .word 1;.endr
   msg p.s(3) : Error : Label q multiply defined
@@ -1349,8 +1349,8 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 636
 .irp q,1;.def q;.endef;.endr
-  msg p.s(3) : Error : Unrecognised opcode
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".def"
+  msg p.s(4) : Error : Unrecognised opcode ".endef"
   exit 3
 .irp q,1;addu $2,q,$3;.endr
   msg p.s(3) : Error : Illegal use of string in expression
@@ -1359,7 +1359,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg p.s(3) : Error : No previous section to switch back to
   exit 3
 .irp q,1;.loc 1 q;.endr
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".loc"
   exit 3
 .irp q,1;.file "q";.endr
   msg p.s(3) : Error : Decimal number expected
@@ -1396,7 +1396,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg p.s(4) : Error : Illegal use of string in expression
   exit 3
 .irp q,1;.q;.endr
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".q"
   exit 3
 .irp q,1;.word \q;q=3;.word \q;.endr
   msg p.s(5) : Error : Syntax error in expression
@@ -1582,11 +1582,11 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 704
 .macro m q;q;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;q 1;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;q: .word 1;.endm;m 1
@@ -1621,9 +1621,9 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
   object 636
 .macro m q;.def q;.endef;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".def"
   msg   in macro called from p.s(6)
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".endef"
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;addu $2,q,$3;.endm;m 1
@@ -1635,7 +1635,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.loc 1 q;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".loc"
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.file "q";.endm;m 1
@@ -1681,7 +1681,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;.q;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".q"
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.word \q;q=3;.word \q;.endm;m 1
@@ -1894,11 +1894,11 @@ q:nop;.macro m q;.ifc q,q;.word 1;.endif;.endm;m 1;.word q
   exit 0
   object 816
 q:nop;.macro m q;q;.endm;m 1;.word q
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(6)
   exit 3
 q:nop;.macro m q;q 1;.endm;m 1;.word q
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(6)
   exit 3
 q:nop;.macro m q;q: .word 1;.endm;m 1;.word q
@@ -1933,9 +1933,9 @@ q:nop;.macro m q;.org q;.endm;m 1;.word q
   exit 0
   object 812
 q:nop;.macro m q;.def q;.endef;.endm;m 1;.word q
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".def"
   msg   in macro called from p.s(7)
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode ".endef"
   msg   in macro called from p.s(7)
   exit 3
 q:nop;.macro m q;addu $2,q,$3;.endm;m 1;.word q
@@ -1947,7 +1947,7 @@ q:nop;.macro m q;.previous q;.endm;m 1;.word q
   msg   in macro called from p.s(6)
   exit 3
 q:nop;.macro m q;.loc 1 q;.endm;m 1;.word q
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".loc"
   msg   in macro called from p.s(6)
   exit 3
 q:nop;.macro m q;.file "q";.endm;m 1;.word q
@@ -1993,7 +1993,7 @@ q:nop;.macro m q;$q=1;.word q;.endm;m 1;.word q
   msg   in macro called from p.s(7)
   exit 3
 q:nop;.macro m q;.q;.endm;m 1;.word q
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".q"
   msg   in macro called from p.s(6)
   exit 3
 q:nop;.macro m q;.word \q;q=3;.word \q;.endm;m 1;.word q
@@ -2230,12 +2230,12 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 0
   object 704
 .macro n r;q;.endm;.macro m q;n 1;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(6)
   msg   in macro called from p.s(8)
   exit 3
 .macro n r;q 1;.endm;.macro m q;n 1;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(6)
   msg   in macro called from p.s(8)
   exit 3
@@ -2279,10 +2279,10 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 0
   object 636
 .macro n r;.def q;.endef;.endm;.macro m q;n 1;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".def"
   msg   in macro called from p.s(7)
   msg   in macro called from p.s(9)
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".endef"
   msg   in macro called from p.s(7)
   msg   in macro called from p.s(9)
   exit 3
@@ -2297,7 +2297,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   msg   in macro called from p.s(8)
   exit 3
 .macro n r;.loc 1 q;.endm;.macro m q;n 1;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".loc"
   msg   in macro called from p.s(6)
   msg   in macro called from p.s(8)
   exit 3
@@ -2352,7 +2352,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   msg   in macro called from p.s(9)
   exit 3
 .macro n r;.q;.endm;.macro m q;n 1;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".q"
   msg   in macro called from p.s(6)
   msg   in macro called from p.s(8)
   exit 3

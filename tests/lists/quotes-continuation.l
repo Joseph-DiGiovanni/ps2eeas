@@ -75,7 +75,7 @@ nop\
   exit 0
   object 704
 nop\;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "nopnop"
   exit 3
 nop\;  x
   msg p.s(3) : Error : Unexpected text at end of line
@@ -87,7 +87,7 @@ addu $2,\;  $3,$4
   exit 0
   object 708
 nop\;nop\;addu $2,$3
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "nopnopaddu"
   exit 3
 nop\ 
   msg p.s(2) : Error : Unexpected text at end of line

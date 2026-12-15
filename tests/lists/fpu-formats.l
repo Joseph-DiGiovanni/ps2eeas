@@ -2756,7 +2756,7 @@ mtc1.x $2,$f1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 foo.bar $2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "foo"
   exit 3
 addu.s $2,$3,$4
   msg p.s(2) : Error : Illegal addressing mode

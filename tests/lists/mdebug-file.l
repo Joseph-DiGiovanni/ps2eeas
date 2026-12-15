@@ -39,10 +39,10 @@ L: nop;.stabn 68,0,5,L;.ent g;g: nop;M: .stabn 68,0,7,M;nop;.end g
   msg p.s(3) : Error : .end with no corresponding .ent
   exit 3
 .aent g;g: nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".aent"
   exit 3
 .ent g;.aent g2;g: nop;g2: nop;.end g
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode ".aent"
   exit 3
 .file 2 "y.c";y: nop
   exit 0

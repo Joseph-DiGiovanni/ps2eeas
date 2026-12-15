@@ -164,23 +164,23 @@
   msg   in macro called from p.s(7)
   exit 3
 .macro m a,b;foo \a;.endm;m a",
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   msg   in macro called from p.s(6)
   exit 3
 .macro m a,b;foo \a;.endm;m 1",
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   msg   in macro called from p.s(6)
   exit 3
 .macro m a,b;foo \a;.endm;m 1",2",
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   msg   in macro called from p.s(5)
   exit 3
 .macro m a,b;foo \a,\b;.endm;m 1",2",
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   msg   in macro called from p.s(5)
   exit 3
 .macro m a,b;foo \a \b x;.endm;m 1",
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   msg   in macro called from p.s(6)
   exit 3
 x=a*2;a=x;.stabs"",36,0,0,a

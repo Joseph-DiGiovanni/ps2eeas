@@ -205,7 +205,7 @@ b:;.byte 1;a:;.comm b,4;.align 2;.fail .-a
   msg p.s(7) : Error : .fail 0
   exit 3
 b:;.byte 1;a:;foo;.align 2;.fail .-a
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "foo"
   msg p.s(7) : Error : .fail 0
   exit 3
 b:;.byte 1;a:;.globl b;.align 2;.fail .-a

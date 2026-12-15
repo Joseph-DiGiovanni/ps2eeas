@@ -44,10 +44,10 @@ sync.x
   msg p.s(2) : Error : Sync type not recognised
   exit 3
 ssnop,x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "ssnop"
   exit 3
 foo,x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "foo"
   exit 3
 syscall,
   msg p.s(2) : Error : Syntax error in expression

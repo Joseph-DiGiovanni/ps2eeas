@@ -11,7 +11,7 @@ y=x*2;.word y
   msg p.s(3) : Error : .fail 1
   exit 3
 x;.word x*2
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "x"
   exit 3
 li $4,x
   exit 0

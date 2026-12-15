@@ -42,7 +42,7 @@ x=y+1;dsubu $5,(q),$6;.word 1,x
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 l:;x=y+1;.word x+9;foo $5,q 5,$6;.word 1,x
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "foo"
   exit 3
 x=y+1;x=x+1;dsubu $5,q;.word x
   msg p.s(5) : Error : Failed to evaluate "x"
@@ -72,7 +72,7 @@ l:;x=y+1;.word 1,1,1,x+9;teq $5,q 5,$6;.word 1,1,1,1,x
   msg p.s(5) : Error : Unexpected text at end of line
   exit 3
 l:;x=y+1;.word 1,x+9;foo $5,q 5,$6;.word 1,1,x
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "foo"
   exit 3
 x=y+1;x=x+1;dsubu $5,5,$6;.word 1,1,x
   msg p.s(4) : Error : Illegal addressing mode
@@ -278,7 +278,7 @@ l:;x=y+1;.word 1,x+9;mtc1 $5,$f1 5,$6;.word 1,1,x
   msg p.s(5) : Error : Unexpected text at end of line
   exit 3
 l:;x=y+1;.word 1,1,1,x+9;foo $5,q 5,$6;.word 1,1,1,1,x
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "foo"
   exit 3
 x=y+1;dsubu $5,daddu 5,$6;.word x-x
   msg p.s(3) : Error : Unexpected text at end of line
@@ -293,7 +293,7 @@ x=y+1;x=x+1;dsubu $5,1 5,$6;.word x
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 l:;x=y+1;.word 1,x+9;foo $5,q 5,$6;.word x
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "foo"
   exit 3
 x=y+1;dsubu $5,daddu 5,$6;.word 1,1,1,x
   msg p.s(3) : Error : Unexpected text at end of line

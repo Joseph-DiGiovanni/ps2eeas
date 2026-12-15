@@ -135,7 +135,7 @@ x=y+4;.word %lo(%hi(x)
   exit 3
 .macro m;.endm x y;bad
   msg p.s(3) : Error : Unexpected text at end of line
-  msg p.s(4) : Error : Unrecognised opcode
+  msg p.s(4) : Error : Unrecognised opcode "bad"
   exit 3
 x=y;y=a==4;.word x;y=5
   exit 0

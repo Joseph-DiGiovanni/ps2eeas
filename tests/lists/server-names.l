@@ -81,7 +81,7 @@ nop;#70"c:..";000
   exit 3
 nop;#70"q:";nop+;foo
   msg q:(70) : Error : Unexpected text at end of line
-  msg q:(71) : Error : Unrecognised opcode
+  msg q:(71) : Error : Unrecognised opcode "foo"
   exit 3
 nop;x=x+1;#9"q:";z='
   msg q:(10) : Error : Expression is self-referencing. In infinite loop.
@@ -199,7 +199,7 @@ x=x+1;#70"c:..";z=1;nop
   exit 3
 x=x+1;#70"q:";nop+;foo;nop
   msg q:(70) : Error : Unexpected text at end of line
-  msg q:(71) : Error : Unrecognised opcode
+  msg q:(71) : Error : Unrecognised opcode "foo"
   exit 3
 x=x+1;#9"q:";z=';nop
   msg q:(11) : Error : Expression is self-referencing. In infinite loop.

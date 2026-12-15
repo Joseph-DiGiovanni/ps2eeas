@@ -218,9 +218,9 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;a b:.endm;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .macro q;a b:.macro z;.endm;nop
@@ -230,9 +230,9 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;a b:.macro z;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .macro q;a b: .endm;.endm;nop
@@ -242,9 +242,9 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;a b: .endm;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .macro q;a b: .macro z;.endm;nop
@@ -254,9 +254,9 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;a b: .macro z;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .macro q;x:y:.endm;.endm;nop
@@ -266,7 +266,7 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;x:y:.endm;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "y"
   msg p.s(4) : Error : Not legal outside macro expansion
   msg p.s(3) : Error : Label x multiply defined
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -278,7 +278,7 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;x:y:.macro z;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "y"
   msg p.s(4) : Error : Not legal outside macro expansion
   msg p.s(3) : Error : Label x multiply defined
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -685,9 +685,9 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;a,b:.endm;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .if 0;.macro q;a,b:.macro z;.endm;.endif;nop
@@ -700,9 +700,9 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;a,b:.macro z;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .macro q;-:.endm;.endm;nop
@@ -902,9 +902,9 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;.x .endm;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".x"
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".x"
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .macro q;.x .macro z;.endm;nop
@@ -914,9 +914,9 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;.x .macro z;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".x"
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".x"
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .macro q;x .endm;.endm;nop
@@ -926,9 +926,9 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;x .endm;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "x"
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "x"
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .macro q;x .macro z;.endm;nop
@@ -938,9 +938,9 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;x .macro z;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "x"
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "x"
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .macro q;9:.endm;.endm;nop
@@ -1005,9 +1005,9 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;a	.endm;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .macro q;a	.macro z;.endm;nop
@@ -1017,9 +1017,9 @@
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .rept 2;a	.macro z;.endm;.endr;nop
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "a"
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .macro q;	: .endm;.endm;nop

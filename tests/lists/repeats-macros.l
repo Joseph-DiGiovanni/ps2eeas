@@ -111,8 +111,8 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 636
 .rept 2;.bogus;.endr
-  msg p.s(3) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".bogus"
+  msg p.s(3) : Error : Unrecognised opcode ".bogus"
   exit 3
 .rept 2;nop x;.endr
   msg p.s(3) : Error : Unexpected text at end of line
@@ -147,14 +147,14 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 712
 .rept 2;.endrx;.endr
-  msg p.s(3) : Error : Unrecognised opcode
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".endrx"
+  msg p.s(3) : Error : Unrecognised opcode ".endrx"
   exit 3
 .rept 2;.endr2;.word 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".endr2"
   exit 3
 .rept 2;.endrep;.word 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".endrep"
   exit 3
 .irp x,1,2;.word x;.endr
   msg p.s(3) : Error : Illegal use of string in expression
@@ -363,7 +363,7 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 636
 .macro m;.endm;.purgem m;m
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "m"
   exit 3
 .macro m;.endm;.purgem m;.purgem m
   msg p.s(5) : Error : m is not a macro
@@ -508,13 +508,13 @@ y=2;.rept y;.word 1;.endr
   msg p.s(2) : Error : Illegal name specified
   msg p.s(3) : Error : Syntax error in expression
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "m"
   exit 3
 .macro m a:vararg;.word \a;.endm;m 1,2
   msg p.s(2) : Error : Illegal name specified
   msg p.s(3) : Error : Syntax error in expression
   msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "m"
   exit 3
 .macro m 1;.endm
   msg p.s(2) : Error : Illegal name specified
@@ -569,13 +569,13 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 708
 .macro m a;.ifb \a;.word 1;.endif;.endm;m
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".ifb"
   msg   in macro called from p.s(7)
   msg p.s(5) : Error : Unexpected .endif
   msg   in macro called from p.s(7)
   exit 3
 .macro m a;.ifnb \a;.word 1;.endif;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode ".ifnb"
   msg   in macro called from p.s(7)
   msg p.s(5) : Error : Unexpected .endif
   msg   in macro called from p.s(7)
@@ -708,16 +708,16 @@ x=3;.irp x,1;.word \x;.endr
   msg   in macro called from p.s(7)
   exit 3
 .macro m;.word 1;.endm;M;m;mM
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "mm"
   exit 3
 .macro m;.word 1;.endm;.m
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode ".m"
   exit 3
 .macro .m;.word 1;.endm;.m
   exit 0
   object 704
 .macro .m;.word 1;.endm;m
-  msg p.s(5) : Error : Unrecognised opcode
+  msg p.s(5) : Error : Unrecognised opcode "m"
   exit 3
 .macro .text;.word 1;.endm;.text
   msg p.s(2) : Error : Attempt to redefine .text as a macro
@@ -765,7 +765,7 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .macro m;.endm;.macro n;.endm;.purgem m,n;m
   msg p.s(6) : Error : Unexpected text at end of line
-  msg p.s(7) : Error : Unrecognised opcode
+  msg p.s(7) : Error : Unrecognised opcode "m"
   exit 3
 .macro m a;.word \a;.endm;.rept 2;m 1;.endr
   exit 0

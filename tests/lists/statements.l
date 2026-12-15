@@ -195,7 +195,7 @@ nop
   msg p.s(2) : Error : Opcode not recognised
   exit 3
 nop
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "d"
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 nop

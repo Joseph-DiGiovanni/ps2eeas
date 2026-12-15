@@ -202,11 +202,11 @@
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 .ent f;foo/*;;*/
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;foo/*;;*/;
-  msg p.s(3) : Error : Unrecognised opcode
+  msg p.s(3) : Error : Unrecognised opcode "foo"
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f;.byte 1/*;;*/;;

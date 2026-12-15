@@ -430,12 +430,12 @@ x=y+4;x=x+1;y=3;seq 5,6,cs;sqc2 ,($6);.set nomacro;li $2,x
   exit 3
 x=y+4;x=x+1;y=3;seq 5,6,cs;padd.,($6);.set nomacro;li $2,x
   msg p.s(5) : Error : Illegal addressing mode
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "padd"
   msg p.s(8) : Error : Macro expansion is disabled
   exit 3
 x=y+4;x=x+1;y=3;seq 5,6,cs;padd ,($6);.set nomacro;li $2,x
   msg p.s(5) : Error : Illegal addressing mode
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "padd"
   msg p.s(8) : Error : Macro expansion is disabled
   exit 3
 x=y+4;x=x+1;y=3;seq 5,6,cs;teq.,($6);.set nomacro;li $2,x
@@ -880,10 +880,10 @@ a=z+5;.half a+16;w=q*2;a=86;.word
   msg p.s(6) : Error : Unexpected end of line in expression
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;lab
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "lab"
   exit 3
 a=z+5;.half a+16;w=q*2;a=86;lab
-  msg p.s(6) : Error : Unrecognised opcode
+  msg p.s(6) : Error : Unrecognised opcode "lab"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b: 
   exit 0

@@ -20,7 +20,7 @@ s  .equstr   "abc"
   msg p.s(2) : Error : Opcode not recognised
   exit 3
 s:.equstr "abc"
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode ".equstr"
   exit 3
 s nop
   msg p.s(2) : Error : Opcode not recognised
@@ -35,7 +35,7 @@ s .macro
   msg p.s(2) : Error : Opcode not recognised
   exit 3
 x .equstr "a b"
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "x"
   exit 3
 l .set 5
   msg p.s(2) : Error : Opcode not recognised
@@ -113,7 +113,7 @@ sync .p
   exit 0
   object 704
 xx .x
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode "xx"
   exit 3
 s . s $f0,0($2)
   msg p.s(2) : Error : Opcode not recognised
