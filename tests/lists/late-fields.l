@@ -3848,8 +3848,8 @@ usd $2,0x10000($3)
   msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;sltiu $5,$6,q+0xffffffff
-  msg p.s(3) : Error : Value out of range
-  exit 3
+  exit 0
+  object 796
 .set nomacro;slti $5,$6,$l+0xffffffff;nop;$l:
   exit 0
   object 764

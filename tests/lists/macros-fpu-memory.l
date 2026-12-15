@@ -83,8 +83,8 @@ blt $2,$3,f;f:
   msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;sltu $2,$3,0x8000
-  exit 0
-  object 704
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .set nomacro;slt $2,$3,0x8000
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -138,7 +138,7 @@ addiu $2,$3,0x8000
   object 708
 sltiu $2,$3,0x8000
   exit 0
-  object 704
+  object 708
 ori $2,$3,0x10000
   exit 0
   object 708

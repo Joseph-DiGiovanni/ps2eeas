@@ -849,8 +849,8 @@ vcallms x+0x40000
   exit 0
   object 720
 .set nomacro;sltiu $2,$3,x;x=0x8000
-  exit 0
-  object 720
+  msg p.s(3) : Error : Value out of range
+  exit 3
 .set nomacro;slti $2,$3,x;x=0x8000
   msg p.s(3) : Error : Value out of range
   exit 3

@@ -940,7 +940,7 @@ li.d $2,0x12345
   exit 3
 .set mips1;nop;1:sltiu $2,$3,-1.5;.fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(5) : Error : .fail 8
+  msg p.s(5) : Error : .fail 4
   exit 3
 .set mips1;nop;1:sltu $2,$3,%lo(x)+3;.fail .-1b
   msg p.s(2) : Error : Unexpected text at end of line
