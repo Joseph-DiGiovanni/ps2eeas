@@ -236,6 +236,14 @@ int expr_count_number(const struct value *v)
     return 1;
 }
 
+/* The value of the hexadecimal digit C, or 16. */
+static unsigned digit_value(int c)
+{
+    return c >= '0' && c <= '9' ? (unsigned)(c - '0')
+           : c >= 'a' && c <= 'f' ? (unsigned)(c - 'a' + 10)
+           : c >= 'A' && c <= 'F' ? (unsigned)(c - 'A' + 10) : 16;
+}
+
 /* A constant in base BASE starting at *P; digits beyond the base are
    taken at their face value. */
 static i128 read_digits(const char **p, unsigned base, int *ndigits)
@@ -243,17 +251,8 @@ static i128 read_digits(const char **p, unsigned base, int *ndigits)
     i128 n = {0, 0};
     const char *s = *p;
     for (;; s++) {
-        unsigned d;
-        int c = (unsigned char)*s;
-        if (c >= '0' && c <= '9')
-            d = (unsigned)(c - '0');
-        else if (base == 16 && c >= 'a' && c <= 'f')
-            d = (unsigned)(c - 'a' + 10);
-        else if (base == 16 && c >= 'A' && c <= 'F')
-            d = (unsigned)(c - 'A' + 10);
-        else
-            break;
-        if (base == 2 && d > 1)
+        unsigned d = digit_value((unsigned char)*s);
+        if (d >= (base == 8 ? 10 : base))
             break;
         /* In 64 bits while the number stays within them, which is
            nearly always. */
@@ -265,6 +264,24 @@ static i128 read_digits(const char **p, unsigned base, int *ndigits)
     *ndigits = (int)(s - *p);
     *p = s;
     return n;
+}
+
+/* The rest of a hexadecimal constant of four parts, whose first is N: at *P
+   is the '_' before the second.  A part ends after eight digits, zeros it
+   starts with aside.  Returns 0 if there are not four. */
+static int read_parts(const char **p, i128 *n)
+{
+    int parts;
+    for (parts = 1; **p == '_'; parts++) {
+        const char *start = ++*p;
+        uint32_t part = 0;
+        for (; part < 0x10000000 && digit_value((unsigned char)**p) < 16; ++*p)
+            part = part << 4 | digit_value((unsigned char)**p);
+        if (*p == start || parts == 4)
+            return 0;
+        *n = i128_or(i128_shl(*n, 32), i128_from_u64(part));
+    }
+    return parts == 4;
 }
 
 static struct expr *const_node(i128 n)
@@ -299,7 +316,8 @@ static struct expr *read_float(const char **p)
     return e;
 }
 
-/* A number: hexadecimal after 0x, binary after 0b or '%', a floating
+/* A number: hexadecimal after 0x, perhaps in four parts of 32 bits that "_"
+   joins (0x1_2_3_4), binary after 0b or '%', a floating
    point one after 0d, 0e, 0g, 0r, 0F or 0f, else decimal, octal with a leading
    0, or a double.  A binary or decimal one before 'b' or 'f' is the
    reference of a numeric label. */
@@ -312,6 +330,8 @@ static struct expr *read_number(const char **p)
     if (c == 'x') {
         s += 2;
         n = read_digits(&s, 16, &nd);
+        if (*s == '_' && i128_fits_u(n, 32) && !read_parts(&s, &n))
+            nd = 0;
         *p = s;
         return nd ? const_node(n) : syntax("Error in hex constant");
     }
