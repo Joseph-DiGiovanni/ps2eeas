@@ -48,15 +48,18 @@ x=x+1;.word x;.set nomacro;nop;1:nop;nop;nop;nop;nop;nop;j 1b
   exit 3
 x=x+1;.word x;.set nomacro;ctc1 $2,$31;bc1f 1f
   msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 x=x+1;.word x;.set nomacro;ctc1 $2,$31;bc1f 1f;j d
   msg p.s(2) : Error : Value could not be calculated
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 x=x+1;.word x;ctc1 $2,$31;bc1f 1f;j d
   msg p.s(2) : Error : Value could not be calculated
   exit 3
 x=x+1;.word x;.set nomacro;ctc1 $2,$31;nop;bc1f 1f;j d
   msg p.s(2) : Error : Value could not be calculated
+  msg p.s(7) : Error : Macro expansion is disabled
   exit 3
 x=x+1;.word x;.set nomacro;ctc1 $2,$31;nop;nop;nop;bc1f 1f;j d
   msg p.s(2) : Error : Value could not be calculated

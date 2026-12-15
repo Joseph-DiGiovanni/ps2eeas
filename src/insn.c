@@ -904,7 +904,7 @@ static int fits(const struct opcode *op, int i, struct item *it)
 }
 
 /* The statement being assembled is a padded one: nops went before an
-   instruction of it for a register an mtc1 wrote. */
+   instruction of it for a hazard. */
 static int padded;
 
 void emit_word(uint32_t word)

@@ -5,17 +5,17 @@ mtc1 $2,$f3;add.s $f3,$f3,$f4
   exit 0
   object 708
 c.lt.s $f1,$f2;bc1t f;nop;f:
-  exit 0
-  object 768
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 .set noreorder;c.lt.s $f1,$f2;bc1t f;nop;f:
-  exit 0
-  object 764
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 .set noreorder;ctc1 $2,$31;bc1t f;nop;f:
-  exit 0
-  object 768
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 ctc1 $2,$31;bc1t f;f:
-  exit 0
-  object 768
+  msg p.s(4) : Error : Macro expansion is disabled
+  exit 3
 f: div.s $f1,$f2,$f3
   exit 0
   object 752

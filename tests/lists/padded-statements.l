@@ -75,6 +75,7 @@
   exit 3
 .set nomacro;.set noreorder;b 1f;b 1f;c.lt.s $f0,$f1;bc1t 1f;1: nop
   msg p.s(5) : Error : Instruction is not allowed in a delay slot
+  msg p.s(7) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;b 1f;.set noreorder;b 1f;mtc1 $0,$f0;.set reorder;mtc1 $0,$f0;1: s.s $f0,0($3);s.s $f0,0($3)
   msg p.s(9) : Error : Macro expansion is disabled
