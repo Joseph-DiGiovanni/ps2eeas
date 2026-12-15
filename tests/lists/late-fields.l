@@ -103,22 +103,22 @@ j %lo(b)*1;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%lo(b)*1;.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b)*1;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)*1;.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)*1;addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b)*1;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)*1;addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%lo(b)*1;b=0x12345
   exit 0
@@ -302,22 +302,22 @@ j 1*%lo(b);b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1*%lo(b);.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=1*%lo(b);.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=1*%lo(b);.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=1*%lo(b);addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=1*%lo(b);addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=1*%lo(b);addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,1*%lo(b);b=0x12345
   exit 0
@@ -501,22 +501,22 @@ j %lo(b)/1;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%lo(b)/1;.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b)/1;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)/1;.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)/1;addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b)/1;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)/1;addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%lo(b)/1;b=0x12345
   exit 0
@@ -703,22 +703,22 @@ j %hi(b)*1;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%hi(b)*1;.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%hi(b)*1;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%hi(b)*1;.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%hi(b)*1;addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%hi(b)*1;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%hi(b)*1;addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%hi(b)*1;b=0x12345
   exit 0
@@ -911,22 +911,23 @@ j %lo(b)+0;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%lo(b)+0;.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b)+0;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)+0;.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)+0;addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 748
 x=%lo(b)+0;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)+0;addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%lo(b)+0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -1115,22 +1116,22 @@ j %lo(b)*1*1;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%lo(b)*1*1;.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b)*1*1;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)*1*1;.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)*1*1;addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b)*1*1;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)*1*1;addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%lo(b)*1*1;b=0x12345
   exit 0
@@ -1323,22 +1324,23 @@ j %lo(b)*2;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%lo(b)*2;.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b)*2;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)*2;.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)*2;addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 748
 x=%lo(b)*2;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)*2;addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%lo(b)*2;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -1531,22 +1533,22 @@ j %lo(b*1);b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%lo(b*1);.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b*1);.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b*1);.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b*1);addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b*1);addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b*1);addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%lo(b*1);b=0x12345
   exit 0
@@ -1916,22 +1918,22 @@ j %lo(b)*1.0;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%lo(b)*1.0;.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b)*1.0;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)*1.0;.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)*1.0;addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b)*1.0;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)*1.0;addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%lo(b)*1.0;b=0x12345
   exit 0
@@ -2115,22 +2117,22 @@ j %lo(b+4)*1;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%lo(b+4)*1;.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b+4)*1;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b+4)*1;.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b+4)*1;addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b+4)*1;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b+4)*1;addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%lo(b+4)*1;b=0x12345
   exit 0
@@ -2323,22 +2325,23 @@ j -%lo(b);b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=-%lo(b);.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=-%lo(b);.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=-%lo(b);.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=-%lo(b);addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 748
 x=-%lo(b);addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=-%lo(b);addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,-%lo(b);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -2531,22 +2534,22 @@ j %lo(%lo(b));b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%lo(%lo(b));.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(%lo(b));.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(%lo(b));.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(%lo(b));addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(%lo(b));addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(%lo(b));addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%lo(%lo(b));b=0x12345
   exit 0
@@ -2739,22 +2742,23 @@ j %lo(b)&1;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%lo(b)&1;.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b)&1;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)&1;.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)&1;addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 748
 x=%lo(b)&1;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)&1;addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%lo(b)&1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -3143,22 +3147,22 @@ j %hi(b)/1;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%hi(b)/1;.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%hi(b)/1;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%hi(b)/1;.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%hi(b)/1;addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%hi(b)/1;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%hi(b)/1;addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%hi(b)/1;b=0x12345
   exit 0
@@ -3351,22 +3355,23 @@ j %lo(b)-0;b:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%lo(b)-0;.word x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 x=%lo(b)-0;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)-0;.word x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)-0;addiu $2,$3,x;b=0x12345
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 748
 x=%lo(b)-0;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(b)-0;addiu $2,$3,x;b:
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 slti $2,$3,%lo(b)-0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?

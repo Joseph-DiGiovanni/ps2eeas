@@ -503,6 +503,9 @@ int main(int argc, char **argv)
         msg_error_alone("Could not open output file %s", output);
         msg_exit();
     }
+    /* An equate of an earlier file leaves what is written so far. */
+    if (!expr_check_equates(EQUATES_REST))
+        return EXIT_ERROR;
     if (!asm_relocate())
         msg_exit();
     sect_finish();

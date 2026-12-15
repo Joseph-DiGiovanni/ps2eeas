@@ -102,6 +102,7 @@ void asm_add_fixup(struct section *s, uint32_t offset, int size, int rtype,
     f->is_unsigned = rtype == FIELD_UNSIGNED16;
     f->rtype = f->is_unsigned ? R_MIPS_16 : rtype;
     f->v = *v;
+    f->v.tree = expr_keep(v->tree);
 }
 
 /* The integer a field of SIZE bytes holds for the number V.  A double
@@ -258,6 +259,7 @@ void asm_fill(struct section *s, uint32_t count, int size, const struct value *v
     f->size = size;
     f->count = count;
     f->v = *v;
+    f->v.tree = expr_keep(v->tree);
     f->hole = sect_add_hole(s, (uint32_t)total);
 }
 
@@ -293,10 +295,12 @@ void asm_whole_number(struct value *v)
     if (!v->reloc)
         return;
     if (v->tree && !v->tree_reloc) {
-        /* The half the kept expression takes at its top. */
+        /* The half an equate's expression takes (as the equate is
+           defined now). */
         enum reloc_op half;
-        v->tree = expr_top_half(v->tree, &half);
+        expr_top_half(v->tree, &half);
         v->half = half;
+        v->whole = 1;
     } else {
         v->half = v->tree ? v->tree_reloc : v->reloc;
     }
@@ -363,13 +367,23 @@ static int evaluate(struct fixup *f)
     /* What an expansion added to the value. */
     i128 added = i128_sub(f->v.i, f->v.tree_addend);
     if (f->v.tree) {
-        struct expr *e = f->v.tree;
+        struct expr *e = f->v.tree, *whole = e;
         enum reloc_op half = RELOC_NONE;
-        /* A half the kept expression takes at its top is the field's
-           to take, as one written in the operand is. */
-        if (f->v.reloc && !f->v.tree_reloc && !f->v.half)
+        /* A half an equate's expression takes of an address is the
+           field's to take, as one written in the operand is. */
+        if (f->v.whole) {
             e = expr_top_half(e, &half);
+            f->v.half = half;
+            half = RELOC_NONE;
+        } else if (f->v.reloc && !f->v.tree_reloc && !f->v.half) {
+            e = expr_top_half(e, &half);
+        }
         if (!expr_eval_final(e, &fin))
+            return 0;
+        /* No floating point number has a half, which is an error once. */
+        if (half && fin.kind == V_CONST && fin.type == T_FLOAT &&
+            f->rtype != R_MIPS_HI16 && f->rtype != R_MIPS_LO16 &&
+            !expr_eval_final(whole, &fin))
             return 0;
         if (half && fin.kind != V_BAD) {
             if (fin.kind != V_CONST && fin.reloc)
@@ -381,6 +395,7 @@ static int evaluate(struct fixup *f)
             if (fin.type == T_FLOAT)
                 fin.f += i128_to_double_s(added);
             fin.i = i128_add(fin.i, added);
+            fin.tree_addend = i128_add(fin.tree_addend, added);
         }
         if (f->v.tree_reloc && fin.kind != V_BAD) {
             /* No relocation stands for a half of a half of a symbol. */
@@ -406,6 +421,9 @@ static int evaluate(struct fixup *f)
         if (fin.kind == V_CONST) {
             enum reloc_op r = fin.reloc;
             if (fin.type == T_FLOAT) {
+                /* An equate's half is an error once. */
+                if (f->v.whole)
+                    return expr_eval_final(f->v.tree, &fin);
                 msg_error_alone("Cannot perform operation on a floating point value");
                 return 0;
             }
@@ -447,8 +465,9 @@ static int take_half(struct value *v)
 {
     if (!v->reloc)
         return 1;
-    if (v->type == T_FLOAT) {
-        msg_error_alone("Cannot perform operation on a floating point value");
+    if (v->type == T_FLOAT || v->type == T_NONE) {
+        msg_error_alone("%s", v->type == T_NONE ? EXPR_NO_NUMBER
+                                : "Cannot perform operation on a floating point value");
         return 0;
     }
     *v = value_hi_lo(v->reloc, v);
@@ -482,20 +501,12 @@ static void patch(struct fixup *f, unsigned char *p)
         return;
     }
     if (f->rtype == FIELD_HALF_HI || f->rtype == FIELD_HALF_LO) {
-        /* li's halves of a number of 0..0xffffffff, the high one
-           reporting a number beyond them. */
-        if (v->type == T_FLOAT) {
-            /* The halves are a shift and a mask of the number. */
-            msg_error_alone(f->rtype == FIELD_HALF_HI ? "Can only shift integer values"
-                              : "Cannot perform bitwise operation on a floating point value");
+        /* li's halves of a number, which are worked out already. */
+        if (i128_is_neg(n) || !i128_fits_u(n, 16)) {
+            msg_error_alone("Value out of range");
             return;
         }
-        if (i128_is_neg(n) || !i128_fits_u(n, 32)) {
-            if (f->rtype == FIELD_HALF_HI)
-                msg_error_alone("Value out of range");
-            return;
-        }
-        put_le32(p, get_le32(p) | (uint32_t)(f->rtype == FIELD_HALF_HI ? n.lo >> 16 : n.lo & 0xffff));
+        put_le32(p, get_le32(p) | (uint32_t)n.lo);
         return;
     }
     if (f->size == 16) {
@@ -524,6 +535,14 @@ static void patch(struct fixup *f, unsigned char *p)
         }
         put_le32(p, get_le32(p) | (uint32_t)q.lo << 6);
         return;
+    }
+    if (f->rtype == R_MIPS_HI16 || f->rtype == R_MIPS_LO16) {
+        /* The half is worked out as the first token of a statement. */
+        struct value half = value_hi_lo(f->rtype == R_MIPS_HI16 ? RELOC_HI : RELOC_LO, v);
+        if (v->type == T_FLOAT)
+            half = value_int32(0);
+        expr_statement();
+        expr_count_token(&half.i);
     }
     switch (f->rtype) {
     case R_MIPS_HI16: {
@@ -561,8 +580,9 @@ static void patch(struct fixup *f, unsigned char *p)
             expr_statement();
             n = expr_low_token(v).i;
         }
-        /* A low half read as negative needs a 32-bit signed value. */
-        if (f->rtype == R_MIPS_LO16 && (n.lo & 0x8000) && !i128_fits_s(n, 32)) {
+        /* The low half of a 64-bit number is signed, and may not be
+           negative. */
+        if ((n.lo & 0x8000) && (v->type == T_LONG || !i128_fits_s(n, 32))) {
             msg_error_alone("Value out of range");
             return;
         }
@@ -676,6 +696,7 @@ static void relocate_field(struct fixup *f)
     uint64_t addend;
     if (!f->settled)
         return;
+    expr_value_again(v);
     if (v->kind == V_CONST) {
         /* A jump or a branch to a number, or an address off $gp of a
            symbol that became one. */
@@ -802,6 +823,7 @@ static void fill(struct fixup *f)
     struct value *v = &f->v;
     if (!f->settled)
         return;
+    expr_value_again(v);
     if (v->kind != V_CONST) {
         msg_error_alone("Relocation patch cannot be represented in ELF file format");
         return;
@@ -956,6 +978,7 @@ static void group_records(void)
 int asm_settle(void)
 {
     int i;
+    expr_second_pass();
     group_records();
     /* What each record comes to, the numbers put in place and the
        branches resolved, section by section. */
@@ -968,7 +991,7 @@ int asm_settle(void)
                  !take_half(&f->v))
             f->settled = 0;
     }
-    if (msg_errors())
+    if (msg_errors() || !expr_check_equates(EQUATES_LAST))
         return 0;
     mdebug_late_line();
     mdebug_finish();
@@ -1013,6 +1036,7 @@ void asm_set_constant(struct symbol *sym, const struct value *v)
     sym->vtype = v->type;
     sym->ival = v->i;
     sym->fval = v->f;
+    sym->number = NULL;
     new_version(sym);
 }
 
@@ -1020,82 +1044,68 @@ void asm_set_constant(struct symbol *sym, const struct value *v)
    (2), which may not set a symbol already defined (a label, a common
    symbol, an equate, a register, a macro) or named by .extern; the
    directives take nothing after the expression, though NAME is set
-   even then.  The expression is
-   worked out now: a number makes NAME a constant and a place a label
-   there; a symbol alone makes NAME a copy of that symbol as it stands,
-   a label at the same place, a common symbol of the same size, or a
-   symbol still undefined (which it stays, whatever the other is set to
-   later).  Anything else, a register too, is no value NAME can hold. */
+   even then.  A number makes NAME a constant, and a place a label
+   there.  A symbol makes NAME a copy of that symbol as it is now: a
+   label at the same place, a common symbol of the same size, or a
+   symbol to be defined elsewhere (NAME then stays undefined, whatever
+   the symbol becomes).  Anything else is kept as an expression, worked
+   out where NAME is used and once more at the end of the input
+   (expr_check_equates), which must then come to a number. */
 int asm_equate(const char *name, size_t len, const char **p, int how)
 {
     struct value v;
+    /* A directive names NAME before it reads the expression. */
+    struct symbol *sym = how != 0 ? sym_getn(name, len) : NULL;
     int rest_ok;
-    /* NAME is named before the symbols of its expression. */
-    struct symbol *sym = sym_getn(name, len);
     struct expr *e = expr_read(p);
     if (!e)
         return 0;
-    if (!expr_eval(e, &v)) {
-        expr_free(e);
-        return 0;
+    expr_value(e, &v);
+    if (!sym)
+        sym = sym_getn(name, len);
+    if (how != 0 && v.kind == V_BAD && v.reg) {
+        /* The directives are not the way to name a register. */
+        msg_warning("Setting %s to a register is normally only supported by directive .equr.",
+                    sym->name);
+        msg_warning("    .equr is available when -sn is used on the command line.");
     }
     if (how == 2 && (sym->kind != SYM_UNDEF || sym->extern_seen)) {
         msg_error("Cannot redefine symbol %s", sym->name);
-        expr_free(e);
-        return 0;
-    }
-    if (!(v.kind == V_SYM && !v.reloc && v.form == F_SYM) && v.kind != V_CONST
-        && !(v.kind == V_SECT && !v.reloc)) {
-        msg_error("Value could not be calculated");
-        expr_free(e);
         return 0;
     }
     /* Text after the expression is an error, but NAME is set. */
     rest_ok = how == 0 || dir_check_end(*p);
-    if (v.kind == V_SYM && !v.reloc && v.form == F_SYM) {
-        struct symbol *t = v.sym;
-        expr_free(e);
-        t->referenced = 1;
-        sym->section = 0;
+    sym->section = 0;
+    sym->tree = NULL;
+    sym->number = NULL;
+    sym->tree_was_reloc = 0;
+    if (v.kind == V_BAD && v.reg) {
+        /* Another name of the register as it is now, which keeps the
+           register's spelling ("$at" or "$1") in ALIAS. */
+        sym->kind = SYM_REG;
+        sym->regclass = v.reg->regclass;
+        sym->value = v.reg->value;
+        sym->alias = v.reg;
+    } else if (v.kind == V_SYM && !v.reloc && v.form == F_SYM) {
+        sym_copy(sym, v.sym);
         sym->version = NULL;
-        switch (t->kind) {
-        case SYM_LABEL:
-            sym->kind = SYM_LABEL;
-            sym->sect = t->sect;
-            sym->value = t->value;
-            break;
-        case SYM_COMMON:
-            sym->kind = SYM_COMMON;
-            sym->value = t->value;
-            sym->common_size = t->common_size;
-            break;
-        case SYM_WEAKEXT:
-            sym->kind = SYM_WEAKEXT;
-            sym->weakext = t->weakext;
-            break;
-        default:
-            /* What .extern gave the other goes with it. */
-            sym->kind = SYM_UNDEF;
-            sym->referenced = 1;
-            sym->extern_seen = t->extern_seen;
-            sym->extern_size_set = t->extern_size_set;
-            sym->extern_size = t->extern_size;
-            break;
-        }
         return rest_ok;
     } else if (v.kind == V_CONST) {
-        sym->section = 0;
         asm_set_constant(sym, &v);
-    } else {
-        sym->section = 0;
+        return rest_ok;
+    } else if (v.kind == V_SECT && !v.reloc) {
         sym->kind = SYM_LABEL;
         sym->sect = v.sect;
         sym->value = (uint32_t)v.i.lo;
         sym->version = NULL;
-        expr_free(e);
         return rest_ok;
+    } else {
+        sym->value = sym_place(sym);
+        sym->kind = SYM_EQU;
+        sym->tree = expr_keep(e);
+        sym->tree_was_reloc = v.kind != V_BAD;
     }
-    expr_free(e);
+    new_version(sym);
     return rest_ok;
 }
 

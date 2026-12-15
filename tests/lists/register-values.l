@@ -29,10 +29,10 @@
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$1;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$1+4;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 lui $2,$1
   msg p.s(2) : Warning : Use of AT register

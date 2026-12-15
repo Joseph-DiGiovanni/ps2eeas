@@ -55,8 +55,8 @@
   exit 0
   object 892
 .lcomm x,4;x=y+1;y=5;la $2,x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 800
 .lcomm x,4;x=5;la $2,x
   exit 0
   object 780
@@ -226,26 +226,27 @@ lui $2,%hi(x);x:
   exit 0
   object 816
 .lcomm x,4;x=y*2;y=5
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 736
 .lcomm x,4;x=y*2;y=5;la $2,x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 800
 .lcomm x,4;x=y*2;la $2,x;y=5
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  exit 0
+  object 804
 .lcomm x,4;x=y-z;y=5;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 752
 x:;x=y*2;y=5;.word x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .globl x;x=y*2;y=5
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 672
 .word 0;x:;x=y*2;y=5;.globl x
-  msg p.s(4) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 lui $2,%hi(x);x=0x18000
   exit 0
   object 720

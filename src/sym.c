@@ -163,6 +163,34 @@ uint32_t sym_place(const struct symbol *sym)
     }
 }
 
+void sym_copy(struct symbol *to, const struct symbol *from)
+{
+    to->kind = from->kind;
+    to->sect = from->sect;
+    to->value = from->value;
+    to->common_size = from->common_size;
+    to->weakext = from->weakext;
+    to->extern_seen = from->extern_seen;
+    to->extern_size_set = from->extern_size_set;
+    to->extern_size = from->extern_size;
+    to->tree = NULL;
+    to->referenced = 1;
+}
+
+const char *sym_register_spelling(const char *name, size_t len)
+{
+    struct symbol *s = lookup(name, len, 0);
+    if (!s)
+        return NULL;
+    for (;;) {
+        if (s->version)
+            s = s->version;
+        if (s->kind != SYM_REG || !s->alias)
+            return s->name;
+        s = s->alias;
+    }
+}
+
 enum regclass sym_register(const char *name, size_t len, int *num)
 {
     const struct symbol *s = lookup(name, len, 0);

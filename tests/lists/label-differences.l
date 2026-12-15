@@ -1,6 +1,6 @@
 x=b-a;a:;nop;.align 4;b:;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 848
 a:;nop;.align 4;b:;li $2,b-a
   exit 0
   object 832
@@ -8,32 +8,32 @@ a:;nop;.align 4;b:;x=b-a;li $2,x
   exit 0
   object 848
 x=b-a;a:;nop;.align 4;b:;.word x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 848
 x=a-b;a:;nop;.align 4;b:;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 848
 x=b-a;a:;nop;.align 3;b:;addiu $2,$3,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 832
 x=b-a;a:;nop;.align 4;b:;lw $2,x($3)
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 848
 x=b-a;a:;nop;.align 4;b:;li $2,x+0x10000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 848
 x=b-a;a:;nop;.align 4;b:;li $2,x*0x1000
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 848
 .data;a:;.word 0;.align 4;b:;.text;li $2,b-a
   exit 0
   object 892
 x=b-a;.data;a:;.word 0;.align 4;b:;.text;li $2,x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 908
 x=b-a;a:;nop;.align 4;b:;nop;li $2,x;.align 5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 848
 a:;nop;.fill 3,4,0;b:;li $2,b-a
   exit 0
   object 820
@@ -77,8 +77,8 @@ a:;nop;.data;.word 0;.text;.align 4;b:;li $2,b-a
   exit 0
   object 896
 x=b-a;a:;nop;.align 4;b:;y=x;li $2,y
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 880
 a:;nop;.align 4;b:;nop;x=b-a;.word 0;.align 3;c:;li $2,c-a+x
   exit 0
   object 912

@@ -143,7 +143,7 @@
   exit 0
   object 720
 .float y;y=x+1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 y=1.5;.float y*2
   exit 0
@@ -155,7 +155,7 @@ y=2.5;y=y+1;.float y
   exit 0
   object 720
 y=x+1.5
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 .double x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

@@ -10,6 +10,7 @@
 #include "expr.h"
 #include "input.h"
 #include "insn.h"
+#include "mdebug.h"
 #include "msg.h"
 #include "sect.h"
 #include "sym.h"
@@ -105,7 +106,8 @@ static enum vtype int_type(i128 n)
 enum node {
     N_CONST,
     N_SYM,
-    N_DOT,
+    N_DOT,                  /* the place I in SECT */
+    N_REG,                  /* a register that is an operand by itself */
     N_NEG,
     N_NOT,
     N_LNOT,
@@ -114,49 +116,66 @@ enum node {
     N_BINARY
 };
 
+/* A node.  Working an expression out changes it in place: what comes to
+   a number is that number from then on, and a name what it stands for,
+   an equate's own expression being shared by all that name it. */
 struct expr {
-    enum node kind;
-    int op;                 /* N_BINARY: the operator */
+    unsigned char kind;     /* enum node */
+    unsigned char op;       /* N_BINARY: the operator */
+    unsigned char type;     /* N_CONST: enum vtype */
+    unsigned char open;     /* its height is being worked out */
+    unsigned slot;          /* its place in SLOTS, counted from 1, or 0 */
+    unsigned seen;          /* the evaluation (SESSION) that found it settled */
+    unsigned measured;      /* the evaluation HEIGHT holds for besides SEEN */
+    int height;             /* the levels of depth from it down */
     struct expr *l, *r;
-    struct value v;         /* N_CONST */
-    struct symbol *sym;     /* N_SYM */
-    int token;              /* N_CONST: the token that made it, from 1 */
+    i128 i;                 /* N_CONST, N_DOT */
+    double f;               /* N_CONST of T_FLOAT */
+    struct symbol *sym;     /* N_SYM, N_REG (NULL if it was read as one) */
     struct section *sect;   /* N_DOT */
-    uint32_t off;           /* N_DOT */
 };
 
-/* Nodes freed are kept for the next ones, chained through L: most
-   expressions are freed as soon as they are evaluated, so a statement
-   reuses the nodes of the one before. */
-static struct expr *spare;
+/* The low 16 bits of the last 128-bit number that each token of a
+   statement was, in this statement or one before. */
+static uint16_t wide[EXPR_MAX_TOKENS + 1];
+
+/* The node E is the number N now, one of 128 bits if IS_WIDE. */
+static void token_number(const struct expr *e, i128 n, int is_wide)
+{
+    if (is_wide && e->slot)
+        wide[e->slot] = (uint16_t)n.lo;
+}
+
+/* A number read, or worked out, as the node E. */
+static void set_node(struct expr *e, const struct value *v)
+{
+    e->kind = N_CONST;
+    e->type = v->type;
+    e->i = v->i;
+    e->f = v->f;
+    e->l = e->r = NULL;
+    token_number(e, v->i, v->type == T_I128);
+}
+
+static struct value node_number(const struct expr *e)
+{
+    struct value v;
+    memset(&v, 0, sizeof v);
+    v.kind = V_CONST;
+    v.type = e->type;
+    v.i = e->i;
+    v.f = e->f;
+    return v;
+}
+
+/* The operand just read, until it has its place in SLOTS. */
+static struct expr atom;
 
 static struct expr *node(enum node kind)
 {
-    struct expr *e = spare;
-    if (e) {
-        spare = e->l;
-        memset(e, 0, sizeof *e);
-    } else {
-        e = xcalloc(1, sizeof *e);
-    }
-    e->kind = kind;
-    return e;
-}
-
-/* Free the node E alone. */
-static void free_node(struct expr *e)
-{
-    e->l = spare;
-    spare = e;
-}
-
-void expr_free(struct expr *e)
-{
-    if (!e)
-        return;
-    expr_free(e->l);
-    expr_free(e->r);
-    free_node(e);
+    memset(&atom, 0, sizeof atom);
+    atom.kind = (unsigned char)kind;
+    return &atom;
 }
 
 /* Reading. */
@@ -166,36 +185,54 @@ static int final_pass;      /* the end of the input: errors quote nothing */
 static int eval_error;      /* an error was reported: report no more */
 static int quiet;           /* report nothing */
 static const char *quiet_error; /* the error left out */
+static int looped;          /* a self-reference was met */
 
-static int operands_ok(void);
+/* What symbols come to is worked out without reporting errors
+   (expr_parse_keep), the first of which is KEPT_ERROR. */
+static int keeping;
+static const char *kept_error;
 
 /* An operand that has been read is worked out before what follows it is
    found wrong, so that its own error comes first. */
 static struct expr *syntax(const char *text)
 {
-    if (!read_error && operands_ok())
-        msg_error("%s", text);
+    if (!read_error)
+        msg_error("%s", kept_error ? kept_error : text);
     read_error = 1;
     return NULL;
 }
 
-static int works_out(struct expr *e, struct value *v);
-static struct expr *fold(struct expr *e);
-static int value_final(struct value *v);
-static int eval_symbol(struct symbol *sym, struct value *v);
+static struct expr *work(struct expr *e);
+static struct expr *make(struct expr *e);
+
+/* The definition of S in force. */
+static struct symbol *definition(struct symbol *s)
+{
+    return s->version ? s->version : s;
+}
+
+static void definition_number(const struct symbol *d, struct value *v)
+{
+    if (d->number) {
+        *v = node_number(d->number);
+        return;
+    }
+    memset(v, 0, sizeof *v);
+    v->kind = V_CONST;
+    v->type = (unsigned char)d->vtype;
+    v->i = d->ival;
+    v->f = d->fval;
+}
+
+static struct arena kept;
 
 static int tokens;          /* read by the statement's operands so far */
 
-/* The low 16 bits of the last 128-bit number that each token of a
-   statement was, in this statement or one before. */
-static uint16_t wide[EXPR_MAX_TOKENS + 1];
-
-/* The token T of the statement is the number V now. */
-static void token_number(int t, const struct value *v)
-{
-    if (v->kind == V_CONST && v->type == T_I128)
-        wide[t] = (uint16_t)v->i.lo;
-}
+/* The nodes of the statement's operands, one to a token, which the next
+   statements' take over one by one.  An equate that a sum was added to
+   (add_into_sum) goes on using the node of that sum, whatever it has
+   become. */
+static struct expr slots[EXPR_MAX_TOKENS];
 
 void expr_statement(void)
 {
@@ -212,28 +249,45 @@ void expr_set_tokens(int n)
     tokens = n;
 }
 
-int expr_count_token(void)
+/* The node of the next token, which becomes a copy of E, or NULL after
+   an error. */
+static struct expr *next_slot(const struct expr *e)
 {
-    if (++tokens <= EXPR_MAX_TOKENS)
-        return 1;
-    syntax("Expression too complex");
-    return 0;
+    struct expr *s;
+    if (tokens >= EXPR_MAX_TOKENS) {
+        syntax("Expression too complex");
+        return NULL;
+    }
+    s = &slots[tokens++];
+    *s = *e;
+    s->slot = (unsigned)tokens;
+    token_number(s, s->i, s->kind == N_CONST && s->type == T_I128);
+    return s;
 }
 
-int expr_count_tokens(int n)
+int expr_count_token(const i128 *number)
 {
-    while (n--)
-        if (!expr_count_token())
-            return 0;
-    return 1;
+    struct expr *e = node(number ? N_CONST : N_REG);
+    if (number)
+        e->i = *number;
+    return next_slot(e) != NULL;
 }
 
-int expr_count_number(const struct value *v)
+/* The expression E as an equate or a record of the second pass keeps it,
+   out of the way of the next statement. */
+static struct expr *keep(struct expr *e)
 {
-    if (!expr_count_token())
-        return 0;
-    token_number(tokens, v);
-    return 1;
+    struct expr *k;
+    if (!e || !e->slot || e->open)
+        return e;
+    k = arena_alloc(&kept, sizeof *k);
+    *k = *e;
+    k->slot = 0;
+    e->open = 1;
+    k->l = keep(e->l);
+    k->r = keep(e->r);
+    e->open = 0;
+    return k;
 }
 
 /* The value of the hexadecimal digit C, or 16. */
@@ -287,9 +341,8 @@ static int read_parts(const char **p, i128 *n)
 static struct expr *const_node(i128 n)
 {
     struct expr *e = node(N_CONST);
-    e->v.kind = V_CONST;
-    e->v.i = n;
-    e->v.type = int_type(n);
+    e->i = n;
+    e->type = int_type(n);
     return e;
 }
 
@@ -304,13 +357,12 @@ static struct expr *read_float(const char **p)
 {
     const char *s = *p, *t = s + (*s == '-');
     struct expr *e = node(N_CONST);
-    e->v.kind = V_CONST;
-    e->v.type = T_FLOAT;
+    e->type = T_FLOAT;
     if (t[0] == '0' && (t[1] == 'x' || t[1] == 'X')) {
         *p = t + 1;
     } else if (is_digit(*t) || (*t == '.' && is_digit(t[1]))) {
         char *end;
-        e->v.f = strtod(s, &end);
+        e->f = strtod(s, &end);
         *p = end;
     }
     return e;
@@ -426,7 +478,7 @@ static struct expr *place_node(struct section *sect, uint32_t off)
 {
     struct expr *e = node(N_DOT);
     e->sect = sect;
-    e->off = off;
+    e->i = i128_from_u64(off);
     return e;
 }
 
@@ -456,18 +508,21 @@ static struct expr *read_symbol(const char **p)
     if (sym->kind == SYM_MACRO)
         return syntax("Illegal use of macro in expression");
     sym->referenced = 1;
-    /* An equate stands for its value where it is used; a symbol not
-       defined yet, for the one it gets last. */
-    if (sym->kind == SYM_EQU) {
+    /* An equate stands for what it is where it is used, a number or an
+       expression; a symbol not defined yet, for the value it gets
+       last. */
+    if (sym->kind == SYM_EQU && !sym->tree && !sym->number) {
+        struct value v;
+        definition_number(definition(sym), &v);
         e = node(N_CONST);
-        eval_symbol(sym, &e->v);
+        set_node(e, &v);
         return e;
     }
     /* So does the name of a section for its start. */
     if (sym->section)
         return place_node(sym->sect, 0);
     e = node(N_SYM);
-    e->sym = sym->kind == SYM_REG && sym->version ? sym->version : sym;
+    e->sym = sym;
     return e;
 }
 
@@ -591,18 +646,13 @@ static struct expr *reduce(struct reader *r, struct expr *e, int level)
 {
     while (e && r->n && r->stack[r->n - 1].kind == P_BINARY &&
            r->stack[r->n - 1].level >= level) {
-        struct expr *b;
-        if (!expr_count_token()) {
-            expr_free(e);
-            return NULL;
-        }
-        b = node(N_BINARY);
+        struct expr *b = node(N_BINARY);
         r->n--;
-        b->op = r->stack[r->n].op;
+        b->op = (unsigned char)r->stack[r->n].op;
         b->l = r->stack[r->n].lhs;
         b->r = e;
-        b->token = tokens;
-        e = fold(b);
+        b = next_slot(b);
+        e = b ? work(b) : NULL;
     }
     return e;
 }
@@ -610,28 +660,10 @@ static struct expr *reduce(struct reader *r, struct expr *e, int level)
 /* The unary operator KIND on E, worked out if E is a constant. */
 static struct expr *fold_unary(int kind, struct expr *e)
 {
-    struct expr *u;
-    if (!expr_count_token()) {
-        expr_free(e);
-        return NULL;
-    }
-    u = node(kind);
+    struct expr *u = node(kind);
     u->l = e;
-    u->token = tokens;
-    return fold(u);
-}
-
-/* The expression being read, or NULL. */
-static struct reader *reading;
-
-static int operands_ok(void)
-{
-    struct value v;
-    size_t i;
-    for (i = 0; reading && i < reading->n; i++)
-        if (reading->stack[i].kind == P_BINARY && !works_out(reading->stack[i].lhs, &v))
-            return 0;
-    return 1;
+    u = next_slot(u);
+    return u ? work(u) : NULL;
 }
 
 /* Read an expression.  The operators of a level are taken from left to
@@ -645,7 +677,7 @@ static struct expr *read_expr(const char **p)
     struct expr *e = NULL;
     r.stack = r.first;
     r.n = 0;
-    reading = &r;
+    kept_error = NULL;
     r.cap = ARRAY_SIZE(r.first);
     for (;;) {
         const char *q;
@@ -673,14 +705,10 @@ static struct expr *read_expr(const char **p)
             }
         }
         e = read_atom(p);
-        if (e && !expr_count_token()) {
-            expr_free(e);
-            goto fail;
-        }
-        if (e && e->kind == N_CONST) {
-            e->token = tokens;
-            token_number(tokens, &e->v);
-        }
+        if (e)
+            e = next_slot(e);
+        if (e)
+            e = work(e);
         for (;;) {
             /* An operand is read: the unary operators before it apply. */
             while (e && r.n && r.stack[r.n - 1].kind == P_UNARY)
@@ -699,7 +727,6 @@ static struct expr *read_expr(const char **p)
                 goto fail;
             if (!r.n) {
                 free_reader(&r);
-                reading = NULL;
                 return e;
             }
             skip_blanks(p);
@@ -708,10 +735,8 @@ static struct expr *read_expr(const char **p)
                 if (r.n > 1 && r.stack[r.n - 2].kind == P_UNARY &&
                     (r.stack[r.n - 2].op == N_HI || r.stack[r.n - 2].op == N_LO))
                     e = fold_unary(r.stack[r.n - 2].op, e);
-                if (e) {
-                    push(&r, P_BINARY, 0, 0, e);
+                if (e)
                     syntax("Missing / misplaced ')' in expression");
-                }
                 goto fail;
             }
             (*p)++;
@@ -722,7 +747,6 @@ static struct expr *read_expr(const char **p)
             goto fail;
         *p = q;
         if (op == '?') {
-            push(&r, P_BINARY, op, level, e);
             syntax("Syntax error in expression");
             goto fail;
         }
@@ -730,20 +754,36 @@ static struct expr *read_expr(const char **p)
         push(&r, P_BINARY, op, level, e);
     }
 fail:
-    while (r.n--)
-        if (r.stack[r.n].kind == P_BINARY)
-            expr_free(r.stack[r.n].lhs);
     free_reader(&r);
     return NULL;
 }
 
 /* Evaluation. */
 
+#define SELF_REFERENCE "Expression is self-referencing. In infinite loop."
+
+/* A symbol is worked out to a depth of at most MAX_DEPTH: each name
+   passed counts one, and inside an equate's expression each operator one
+   more for its operands.  Deeper than that, the symbol is taken to refer
+   to itself. */
+#define MAX_DEPTH 1000
+static int depth;
+static int in_equate;       /* inside an equate's expression */
+static int peak;            /* the deepest depth reached */
+
+/* Counts the evaluations: what one of them found settled it does not
+   work out again. */
+static unsigned session;
+
+/* How the errors of the check of the equates are reported: by themselves
+   at the end of the input, else as those of the statement. */
+static void (*late_error)(const char *fmt, ...) = msg_error_alone;
+
 static int fail(const char *text)
 {
     if (!eval_error && !quiet) {
         if (final_pass)
-            msg_error_alone("%s", text);
+            late_error("%s", text);
         else
             msg_error("%s", text);
     }
@@ -753,9 +793,27 @@ static int fail(const char *text)
     return 0;
 }
 
+static int self_reference(void)
+{
+    looped = 1;
+    return fail(SELF_REFERENCE);
+}
+
 int value_is_zero(const struct value *v)
 {
-    return v->type == T_FLOAT ? v->f == 0 : i128_is_zero(v->i);
+    return v->type == T_FLOAT ? v->f == 0 : v->type != T_NONE && i128_is_zero(v->i);
+}
+
+/* N more levels of depth. */
+static int deeper(int n)
+{
+    depth += n;
+    if (depth > peak)
+        peak = depth;
+    /* Once a statement met a loop, every other name leads into it. */
+    if (depth <= MAX_DEPTH && (final_pass || !looped))
+        return 1;
+    return self_reference();
 }
 
 static int value_is_one(const struct value *v)
@@ -766,32 +824,6 @@ static int value_is_one(const struct value *v)
 i128 value_addend(const struct value *v)
 {
     return v->type == T_FLOAT ? i128_from_double(v->f) : v->i;
-}
-
-static int bad(struct value *v)
-{
-    memset(v, 0, sizeof *v);
-    v->kind = V_BAD;
-    v->type = T_INT;
-    return 1;
-}
-
-/* A defined label or a place: its section and offset. */
-static int place_of(const struct value *v, struct section **sect, i128 *off)
-{
-    if (v->reloc)
-        return 0;
-    if (v->kind == V_SECT) {
-        *sect = v->sect;
-        *off = v->i;
-        return 1;
-    }
-    if (v->kind == V_SYM && v->sym->kind == SYM_LABEL) {
-        *sect = v->sym->sect;
-        *off = i128_add(value_addend(v), i128_from_u64(v->sym->value));
-        return 1;
-    }
-    return 0;
 }
 
 /* Make two numbers one type: an integer meeting a double becomes the
@@ -826,7 +858,7 @@ static int arith(int op, struct value *a, struct value *b)
         unsigned bits, n;
         if (b->type == T_FLOAT)
             return fail("Shift count must be an integer");
-        if (a->type == T_FLOAT)
+        if (a->type == T_FLOAT || a->type == T_NONE)
             return fail("Can only shift integer values");
         bits = type_bits(a->type);
         /* A 32-bit shift takes the count modulo 32, a 64-bit one
@@ -852,6 +884,8 @@ static int arith(int op, struct value *a, struct value *b)
         wrap(a);
         return 1;
     }
+    if (a->type == T_NONE || b->type == T_NONE)
+        return fail(EXPR_NO_NUMBER);
     promote(a, b);
     if (a->type == T_FLOAT) {
         double x = a->f, y = b->f;
@@ -911,187 +945,333 @@ static int arith(int op, struct value *a, struct value *b)
     return 1;
 }
 
-/* Add the number C to the addend of the symbol or place X, or take it
-   away (OP '-'). */
-static int add_to(struct value *x, int op, const struct value *c)
+/* The PLACE moved to the offset OFF, which has 32 bits; the operator E that
+   moves it is the same place from then on. */
+static struct expr *move_place(struct expr *e, struct expr *place, i128 off)
 {
-    struct value n = *c, m;
-    memset(&m, 0, sizeof m);
-    m.kind = V_CONST;
-    m.type = x->type;
-    m.i = x->i;
-    m.f = x->f;
-    if (!arith(op, &m, &n))
-        return 0;
-    x->type = m.type;
-    x->f = m.f;
-    x->i = m.type == T_FLOAT ? i128_from_double(m.f) : m.i;
-    return 1;
+    e->kind = N_DOT;
+    e->sect = place->sect;
+    e->i = place->i = i128_sext(off, 32);
+    e->l = e->r = NULL;
+    return place;
 }
 
-/* An offset in a section has 32 bits. */
-static void wrap_place(struct value *v)
+/* A defined label or a place: its section and offset. */
+static int place_of(const struct expr *e, struct section **sect, i128 *off)
 {
-    if (v->kind == V_SECT) {
-        v->i = i128_sext(v->i, 32);
-        v->type = T_INT;
+    if (e->kind == N_DOT) {
+        *sect = e->sect;
+        *off = e->i;
+        return 1;
+    }
+    if (e->kind == N_SYM) {
+        const struct symbol *d = definition(e->sym);
+        *sect = d->sect;
+        *off = i128_from_u64(d->value);
+        return d->kind == SYM_LABEL;
+    }
+    return 0;
+}
+
+/* The operand of the sum T that is a number, or NULL if T is no such
+   sum. */
+static struct expr **sum_number(struct expr *t)
+{
+    if (t->kind != N_BINARY || t->op != '+')
+        return NULL;
+    return t->r->kind == N_CONST ? &t->r : t->l->kind == N_CONST ? &t->l : NULL;
+}
+
+/* The value that an expression worked out stands for. */
+static void value_of(struct expr *e, struct value *v)
+{
+    struct expr **k;
+    memset(v, 0, sizeof *v);
+    v->kind = V_BAD;
+    v->type = T_INT;
+    switch (e->kind) {
+    case N_CONST:
+        *v = node_number(e);
+        return;
+    case N_DOT:
+        v->kind = V_SECT;
+        v->sect = e->sect;
+        v->i = e->i;
+        return;
+    case N_REG:
+        v->reg = e->sym;
+        return;
+    case N_SYM:
+        v->kind = V_SYM;
+        v->sym = e->sym->orig ? e->sym->orig : e->sym;
+        v->form = F_SYM;
+        return;
+    case N_HI:
+    case N_LO:
+        /* There is no half of a half. */
+        value_of(e->l, v);
+        v->reg = NULL;
+        if (v->kind != V_BAD && v->reloc) {
+            memset(v, 0, sizeof *v);
+            v->kind = V_BAD;
+        } else if (v->kind != V_BAD) {
+            v->reloc = e->kind == N_HI ? RELOC_HI : RELOC_LO;
+        }
+        return;
+    case N_BINARY:
+        k = sum_number(e);
+        if (!k && e->op == '-' && e->r->kind == N_CONST)
+            k = &e->r;
+        if (k) {
+            struct expr *x = k == &e->r ? e->l : e->r;
+            struct value c = node_number(*k);
+            if (x->kind != N_SYM)
+                return;
+            value_of(x, v);
+            v->form = e->op == '+' ? F_SUM : F_DIFF;
+            v->offset = 1;
+            v->type = c.type;
+            v->f = c.f;
+            v->i = c.type == T_FLOAT ? i128_from_double(c.f) : c.i;
+            if (e->op == '-') {
+                v->f = -v->f;
+                v->i = c.type == T_FLOAT ? i128_from_double(v->f)
+                       : c.type == T_I128 ? i128_neg_words(c.i)
+                       : i128_neg(c.i);
+                wrap(v);
+            }
+        }
+        return;
     }
 }
 
-/* An operator with a symbol or a place on one side or both. */
-static int symbolic(int op, struct value *a, struct value *b)
+/* The integer X at the node E met the double at OTHER in an operator: the
+   node, which an equate may share, holds the bits of the double it was
+   taken as, still as an integer of its type.  One of 128 bits starts with
+   its highest word. */
+static void read_as_double(struct expr *e, const struct value *x, const struct expr *other)
 {
-    int ca = a->kind == V_CONST, cb = b->kind == V_CONST;
-    struct value *x = ca ? b : a, *c = ca ? a : b;
+    double d;
+    uint64_t bits;
+    if (x->type == T_FLOAT || other->type != T_FLOAT)
+        return;
+    d = value_to_double(x);
+    memcpy(&bits, &d, sizeof bits);
+    if (e->type == T_I128)
+        e->i.hi = bits << 32 | bits >> 32;
+    else
+        e->i = i128_sext(i128_from_u64(bits), type_bits(e->type));
+}
+
+/* The integer X at the node E is made one of 128 bits.  The node holds that
+   from then on, but still as an integer of its own type, which finds the
+   highest word: nothing but the sign. */
+static void widened(struct expr *e, const struct value *x)
+{
+    token_number(e, x->i, 1);
+    if (x->type != T_I128)
+        e->i = i128_from_i64(i128_is_neg(x->i) ? -1 : 0);
+}
+
+/* The numbers X and Y at the nodes A and B met in the operator OP: a whole
+   number is made one of 128 bits for the other. */
+static void numbers_met(int op, struct expr *a, const struct value *x,
+                        struct expr *b, const struct value *y)
+{
+    if (op != 'l' && op != 'r' && x->type != T_FLOAT && y->type != T_FLOAT &&
+        (x->type == T_I128 || y->type == T_I128)) {
+        widened(a, x);
+        widened(b, y);
+    }
+}
+
+/* The sum T with C, the number that the operator E adds to it; NULL if T
+   is no sum with a number.  The node E becomes the number they add up to
+   and T uses it for its own, so that the whole is T, and an equate that E
+   was the expression of is that number from then on.  The node of an
+   operator in a statement's operand is one of SLOTS, which the next
+   statement may make another number, or an expression that refers to T
+   itself. */
+static struct expr *add_into_sum(struct expr *t, struct expr *e, const struct value *c)
+{
+    struct expr **k = sum_number(t);
+    struct value n, m, n0;
+    struct expr *b = e->l->kind == N_CONST ? e->l : e->r;
+    if (!k)
+        return NULL;
+    n = n0 = node_number(*k);
+    m = *c;
+    if (!arith('+', &n, &m))
+        return NULL;
+    numbers_met('+', b, c, *k, &n0);
+    read_as_double(b, c, *k);
+    read_as_double(*k, &n0, b);
+    set_node(e, &n);
+    *k = e;
+    /* What uses T is not settled any more. */
+    session++;
+    return t;
+}
+
+/* The operator E on two operands that are worked out: the expression it
+   comes to, or NULL after an error. */
+static struct expr *binary(struct expr *e)
+{
+    struct expr *a = e->l, *b = e->r;
+    int ca = a->kind == N_CONST, cb = b->kind == N_CONST, op = e->op;
+    struct value x, y, n;
     struct section *sa, *sb;
     i128 oa, ob;
-    if (a->kind == V_BAD || b->kind == V_BAD) {
-        /* A register times or over 1 is that register. */
-        if ((op == '*' || (op == '/' && cb)) && x->reg && (ca || cb) && value_is_one(c)) {
-            *a = *x;
-            return 1;
-        }
-        return bad(a);
-    }
-    switch (op) {
-    case '+':
-        if (!(ca || cb) || x->reloc || (x->kind == V_SECT && c->type == T_FLOAT))
-            return bad(a);
-        if (x->kind == V_SYM) {
-            if (x->form == F_DIFF)
-                return bad(a);
-            x->form = x->form == F_SYM ? F_SUM : F_MORE;
-            x->offset = 1;
-        }
-        /* A place plus a number of 128 bits is that number. */
-        if (a->kind == V_SECT && b->type == T_I128) {
-            *a = *b;
-            return 1;
-        }
-        if (!add_to(x, '+', c))
-            return 0;
-        wrap_place(x);
-        *a = *x;
-        return 1;
-    case '-':
-        if (!ca && !cb) {
-            /* The distance between two places in one section. */
-            if (place_of(a, &sa, &oa) && place_of(b, &sb, &ob) && sa == sb &&
-                !(a->kind == V_SYM && a->form != F_SYM) &&
-                !(b->kind == V_SYM && b->form != F_SYM)) {
-                i128 d = i128_sub(oa, ob);
-                *a = value_int32(0);
-                a->i = d;
-                a->type = int_type(d);
-                return 1;
-            }
-            return bad(a);
-        }
-        if (ca || a->reloc || (a->kind == V_SECT && b->type == T_FLOAT))
-            return bad(a);
-        if (a->kind == V_SYM) {
-            if (a->form != F_SYM)
-                return bad(a);
-            a->form = F_DIFF;
-            a->offset = 1;
-        }
-        if (a->kind == V_SECT && b->type == T_I128) {
-            *a = *b;
-            return 1;
-        }
-        if (a->kind == V_SYM && b->type == T_I128) {
-            /* The addend is the number negated a word at a time. */
-            a->type = b->type;
-            a->i = i128_neg_words(b->i);
-            return 1;
-        }
-        if (!add_to(a, '-', b))
-            return 0;
-        wrap_place(a);
-        return 1;
-    case '*':
-        if (!(ca || cb) || !value_is_one(c))
-            return bad(a);
-        *a = *x;
-        return 1;
-    case '/':
-        if (!cb || !value_is_one(b))
-            return bad(a);
-        return 1;
-    }
-    return bad(a);
-}
-
-/* Is one of the numbers A and B, or a zero, all that OP on them is? */
-static int shortened(int op, const struct value *a, const struct value *b)
-{
-    if (op == '*' && (value_is_zero(a) || value_is_zero(b) || value_is_one(a)))
-        return 1;
-    return (op == '*' || op == '/') && value_is_one(b);
-}
-
-static int binary(int op, struct value *a, struct value *b)
-{
-    /* Zero times anything is that zero. */
-    if (op == '*' && a->kind == V_CONST && value_is_zero(a))
-        return 1;
-    if (op == '*' && b->kind == V_CONST && value_is_zero(b)) {
-        *a = *b;
-        return 1;
-    }
-    /* A number times 1, 1.0 too, or over it is that number, of its
-       own type. */
-    if (op == '*' && a->kind == V_CONST && b->kind == V_CONST && value_is_one(a)) {
-        *a = *b;
-        return 1;
-    }
-    if ((op == '*' || op == '/') && a->kind == V_CONST && b->kind == V_CONST && value_is_one(b))
-        return 1;
+    if (ca)
+        x = node_number(a);
+    if (cb)
+        y = node_number(b);
+    /* Zero times anything is that zero, and a number times 1, 1.0 too, or
+       over it is that number, of its own type. */
+    if (op == '*' && ca && value_is_zero(&x))
+        return a;
+    if (op == '*' && cb && value_is_zero(&y))
+        return b;
+    if (op == '*' && ca && value_is_one(&x))
+        return b;
+    if ((op == '*' || op == '/') && cb && value_is_one(&y))
+        return a;
     /* Division by zero, an integer or a floating point one, is an
        error whatever is divided, before the remainder of a floating
        point number is refused. */
-    if ((op == '/' || op == '%') && b->kind == V_CONST &&
-        (b->type == T_FLOAT ? b->f == 0 : i128_is_zero(b->i)))
-        return fail(op == '/' ? "Division by zero" : "Remainder by zero");
-    if (a->kind != V_CONST || b->kind != V_CONST)
-        return symbolic(op, a, b);
-    return arith(op, a, b);
+    if ((op == '/' || op == '%') && cb && value_is_zero(&y)) {
+        fail(op == '/' ? "Division by zero" : "Remainder by zero");
+        return NULL;
+    }
+    if (ca && cb) {
+        struct value m = y;
+        n = x;
+        if (!arith(op, &n, &m)) {
+            /* One that no floating point number goes into is 0.0 from then
+               on after a shift, else nothing that an operator takes. */
+            if (x.type == T_FLOAT || (y.type == T_FLOAT && op != 'l' && op != 'r')) {
+                x.type = op == 'l' || op == 'r' || op == '/' ? T_FLOAT : T_NONE;
+                x.f = 0;
+                x.i = i128_from_u64(0);
+                set_node(e, &x);
+            }
+            return NULL;
+        }
+        numbers_met(op, a, &x, b, &y);
+        read_as_double(a, &x, b);
+        y = node_number(b);
+        read_as_double(b, &y, a);
+        set_node(e, &n);
+        return e;
+    }
+    if (op == '+' && (ca || cb)) {
+        struct expr *s = ca ? b : a, *t;
+        struct value *c = ca ? &x : &y;
+        if ((t = add_into_sum(s, e, c)) != NULL || eval_error)
+            return t;
+        if (s->kind == N_DOT && c->type != T_FLOAT) {
+            /* A place plus a number of 128 bits is that number. */
+            if (cb && c->type == T_I128)
+                return b;
+            return move_place(e, s, i128_add(s->i, c->i));
+        }
+    } else if (op == '-' && cb) {
+        if (a->kind == N_DOT && y.type != T_FLOAT) {
+            if (y.type == T_I128)
+                return b;
+            return move_place(e, a, i128_sub(a->i, y.i));
+        }
+    } else if (op == '-' && !ca && place_of(a, &sa, &oa) && place_of(b, &sb, &ob) && sa == sb) {
+        /* The distance between two places in one section. */
+        x = value_int32(0);
+        x.i = i128_sub(oa, ob);
+        x.type = int_type(x.i);
+        set_node(e, &x);
+    }
+    return e;
 }
 
-static int eval(struct expr *e, struct value *v);
-
-/* The value of a symbol where it is used: a constant's number in the
-   definition in force, else the symbol itself. */
-static int eval_symbol(struct symbol *sym, struct value *v)
+/* Make the symbol whose definition in force is V hold it too. */
+static void sync(struct symbol *v)
 {
-    memset(v, 0, sizeof *v);
-    if (sym->version)
-        sym = sym->version;
+    struct symbol *s = v->orig;
+    if (!s || s->version != v)
+        return;
+    s->kind = v->kind;
+    s->vtype = v->vtype;
+    s->ival = v->ival;
+    s->fval = v->fval;
+    s->number = v->number;
+    s->tree = v->tree;
+    s->sect = v->sect;
+    s->value = v->value;
+}
+
+/* Make the definition D the number that the node E is, which every use
+   of D shares. */
+static void set_number(struct symbol *d, struct expr *e)
+{
+    d->kind = SYM_EQU;
+    d->number = e;
+    d->vtype = e->type;
+    d->ival = e->i;
+    d->fval = e->f;
+    d->tree = NULL;
+    sync(d);
+}
+
+static struct expr *eval(struct expr *e);
+
+/* What the name E stands for: a number, the expression of an equate,
+   which is worked out as it is now, or the symbol itself.  What comes to
+   a number keeps it, whatever its symbols are set to later. */
+static struct expr *eval_name(struct expr *e)
+{
+    struct symbol *d = definition(e->sym);
+    struct expr *r, *tree = d->tree;
+    int outer = in_equate;
+    switch (d->kind) {
     /* A name that became a macro or a repeat's variable after it was
        used. */
-    if (sym->kind == SYM_MACRO)
-        return fail("Illegal use of macro in expression");
-    if (sym->kind == SYM_STRING)
-        return fail("Illegal use of string in expression");
-    if (sym->kind == SYM_REG) {
-        bad(v);
-        v->reg = sym;
-    } else if (sym->kind == SYM_EQU) {
-        v->kind = V_CONST;
-        v->type = (enum vtype)sym->vtype;
-        v->i = sym->ival;
-        v->f = sym->fval;
-    } else if (sym->section) {
-        v->kind = V_SECT;
-        v->type = T_INT;
-        v->sect = sym->sect;
-    } else {
-        v->kind = V_SYM;
-        v->type = T_INT;
-        v->sym = sym->orig ? sym->orig : sym;
-        v->form = F_SYM;
+    case SYM_MACRO:
+        fail("Illegal use of macro in expression");
+        return NULL;
+    case SYM_STRING:
+        fail("Illegal use of string in expression");
+        return NULL;
+    case SYM_REG:
+        e->kind = N_REG;
+        e->sym = d;
+        return e;
+    case SYM_EQU:
+        if (tree) {
+            if (!deeper(1))
+                return NULL;
+            in_equate = 1;
+            r = eval(tree);
+            in_equate = outer;
+            if (r && tree->kind == N_CONST)
+                set_number(d, tree);
+            return r;
+        }
+        if (d->number)
+            return d->kind == SYM_EQU || deeper(1) ? d->number : NULL;
+        {
+            struct value v;
+            definition_number(d, &v);
+            set_node(e, &v);
+        }
+        return e;
+    default:
+        if (d->section) {
+            e->kind = N_DOT;
+            e->sect = d->sect;
+            e->i = i128_from_u64(0);
+        } else {
+            e->sym = d->orig ? d->orig : d;
+        }
+        return e;
     }
-    return 1;
 }
 
 struct value value_hi_lo(enum reloc_op op, const struct value *v)
@@ -1113,164 +1293,148 @@ struct value value_hi_lo(enum reloc_op op, const struct value *v)
     return value_int32(0);
 }
 
-/* %lo of the number V as the token T: that of a 128-bit one is the low
-   half of the last 128-bit number the token was itself. */
-static struct value low_half(const struct value *v, int t)
+/* %lo of the number V as the token T (0 for none): that of a 128-bit one
+   is the low half of the last 128-bit number the token was itself. */
+static struct value low_half(const struct value *v, unsigned t)
 {
-    return v->type == T_I128 ? value_int32(wide[t]) : value_hi_lo(RELOC_LO, v);
+    return v->type == T_I128 && t ? value_int32(wide[t]) : value_hi_lo(RELOC_LO, v);
 }
 
 struct value expr_low_token(const struct value *v)
 {
-    if (!expr_count_token())
-        return value_int32(0);
-    return low_half(v, tokens);
+    struct value low = low_half(v, tokens < EXPR_MAX_TOKENS ? (unsigned)tokens + 1 : 0);
+    low.node = expr_number(low.i);
+    return low;
 }
 
-/* %hi and %lo: of a number, its high half (adjusted for the sign of
-   the low half) or its low half; of a symbol, a relocation of it. */
-static int hi_lo(enum reloc_op op, struct value *v)
+void expr_low_after(const struct value *v)
 {
-    if (v->kind == V_BAD) {
-        v->reg = NULL;
-        return 1;
+    struct expr *e = node(N_LO);
+    e->l = v->node;
+    if (tokens < EXPR_MAX_TOKENS && e->l) {
+        make(e);
+        tokens--;
     }
-    if (v->kind == V_CONST) {
-        if (v->type == T_FLOAT)
-            return fail("Cannot perform operation on a floating point value");
-        *v = value_hi_lo(op, v);
-        return 1;
-    }
-    /* A half of a half is worked out once the symbol is a number. */
-    if (v->reloc)
-        return bad(v);
-    v->reloc = op;
-    return 1;
 }
 
-static int eval(struct expr *e, struct value *v)
-{
-    memset(v, 0, sizeof *v);
-    switch (e->kind) {
-    case N_CONST:
-        *v = e->v;
-        /* A symbol plus a constant kept by an equate: the symbol as it
-           is at the end. */
-        return v->kind != V_SYM || !final_pass || value_final(v);
-    case N_SYM:
-        return eval_symbol(e->sym, v);
-    case N_DOT:
-        v->kind = V_SECT;
-        v->type = T_INT;
-        v->sect = e->sect;
-        v->i = i128_from_u64(e->off);
-        return 1;
-    case N_NEG:
-    case N_NOT:
-    case N_LNOT:
-        if (!eval(e->l, v))
-            return 0;
-        if (v->kind != V_CONST)
-            return bad(v);
-        if (e->kind == N_NEG) {
-            if (v->type == T_FLOAT)
-                v->f = -v->f;
-            else if (v->type == T_I128)
-                v->i = i128_neg_words(v->i);
-            else
-                v->i = i128_neg(v->i);
-        } else if (e->kind == N_NOT) {
-            if (v->type == T_FLOAT)
-                return fail("Cannot perform bitwise operation on a floating point value");
-            v->i = i128_not(v->i);
-        } else {
-            *v = value_int32(value_is_zero(v));
-        }
-        wrap(v);
-        return 1;
-    case N_HI:
-    case N_LO:
-        if (!eval(e->l, v))
-            return 0;
-        return hi_lo(e->kind == N_HI ? RELOC_HI : RELOC_LO, v);
-    case N_BINARY: {
-        struct value b;
-        if (!eval(e->l, v) || !eval(e->r, &b))
-            return 0;
-        return binary(e->op, v, &b);
-    }
-    }
-    return 0;
-}
-
-/* The value of E as things are now.  Returns 0 after an error. */
-static int works_out(struct expr *e, struct value *v)
-{
-    final_pass = 0;
-    eval_error = 0;
-    return eval(e, v);
-}
-
-/* The operator E on constants came to V: what its tokens hold.  A whole
-   number is made one of 128 bits for the other operand; an operand that
-   is the result, as in x * 1, stays as it is. */
-static void note_wide(struct expr *e, const struct value *v)
-{
-    const struct value *a = &e->l->v, *b = e->r ? &e->r->v : NULL;
-    if (b) {
-        if (a->kind != V_CONST || b->kind != V_CONST)
-            return;
-        if (shortened(e->op, a, b)) {
-            int left = e->op == '/' || value_is_zero(a) ||
-                       (!value_is_zero(b) && !value_is_one(a));
-            e->token = left ? e->l->token : e->r->token;
-            return;
-        }
-        if (e->op != 'l' && e->op != 'r' && a->type != T_FLOAT && b->type != T_FLOAT &&
-            (a->type == T_I128 || b->type == T_I128)) {
-            wide[e->l->token] = (uint16_t)a->i.lo;
-            wide[e->r->token] = (uint16_t)b->i.lo;
-        }
-    }
-    token_number(e->token, v);
-}
-
-static int is_one(const struct expr *e)
-{
-    return e->kind == N_CONST && e->v.kind == V_CONST && value_is_one(&e->v);
-}
-
-/* An operator on constants is worked out as it is read, so that its
-   errors come before those of the text after it.  What is times or over
-   1 is its operand from then on. */
-static struct expr *fold(struct expr *e)
+/* An operator of one operand that is worked out. */
+static struct expr *unary(struct expr *e)
 {
     struct value v;
-    if (e->l->kind != N_CONST || (e->r && e->r->kind != N_CONST)) {
-        struct expr *one = e->kind != N_BINARY ? NULL
-                           : e->op == '*' && is_one(e->l) ? e->l
-                           : (e->op == '*' || e->op == '/') && is_one(e->r) ? e->r : NULL;
-        struct expr *other = one == e->l ? e->r : e->l;
-        if (!one)
-            return e;
-        free_node(one);
-        free_node(e);
-        return other;
-    }
-    if (e->kind == N_LO && e->l->v.kind == V_CONST && e->l->v.type == T_I128) {
-        v = low_half(&e->l->v, e->token);
-    } else if (!works_out(e, &v)) {
-        expr_free(e);
-        read_error = 1;
+    if (e->l->kind != N_CONST)
+        return e;
+    v = node_number(e->l);
+    if (v.type == T_NONE) {
+        fail(EXPR_NO_NUMBER);
         return NULL;
     }
-    note_wide(e, &v);
-    expr_free(e->l);
-    expr_free(e->r);
-    e->l = e->r = NULL;
-    e->kind = N_CONST;
-    e->v = v;
+    switch (e->kind) {
+    case N_NEG:
+        if (v.type == T_FLOAT)
+            v.f = -v.f;
+        else if (v.type == T_I128)
+            v.i = i128_neg_words(v.i);
+        else
+            v.i = i128_neg(v.i);
+        break;
+    case N_NOT:
+        if (v.type == T_FLOAT) {
+            fail("Cannot perform bitwise operation on a floating point value");
+            v.f = 0;
+            set_node(e, &v);
+            return NULL;
+        }
+        v.i = i128_not(v.i);
+        break;
+    case N_LNOT:
+        v = value_int32(value_is_zero(&v));
+        break;
+    default:
+        if (v.type == T_FLOAT) {
+            fail("Cannot perform operation on a floating point value");
+            v = value_int32(0);
+            set_node(e, &v);
+            return NULL;
+        }
+        v = e->kind == N_HI ? value_hi_lo(RELOC_HI, &v) : low_half(&v, e->slot);
+        break;
+    }
+    wrap(&v);
+    set_node(e, &v);
     return e;
+}
+
+/* Work E out as things are now, in place: the expression it comes to, or
+   NULL after an error. */
+static struct expr *eval(struct expr *e)
+{
+    struct expr *r;
+    int saved = depth, outer = in_equate, outer_peak = peak;
+    unsigned began;
+    if (e->kind == N_CONST || e->kind == N_DOT || e->kind == N_REG)
+        return e;
+    if (e->kind == N_SYM) {
+        r = eval_name(e);
+        depth = saved;
+        return r;
+    }
+    /* What a statement reads counts nothing, but where an equate leads
+       into it. */
+    if (e->slot && final_pass)
+        in_equate = 1;
+    if (e->seen == session) {
+        r = in_equate && !deeper(e->height) ? NULL : e;
+        goto done;
+    }
+    if (in_equate && !deeper(1)) {
+        r = NULL;
+        goto done;
+    }
+    began = session;
+    peak = depth;
+    r = eval(e->l);
+    if (r) {
+        e->l = r;
+        if (e->r)
+            r = eval(e->r);
+    }
+    if (r) {
+        if (e->r)
+            e->r = r;
+        r = e->r ? binary(e) : unary(e);
+    }
+    if (r == e && session == began && in_equate && e->kind >= N_NEG) {
+        e->seen = session;
+        e->height = peak - saved;
+    }
+    if (peak < outer_peak)
+        peak = outer_peak;
+done:
+    in_equate = outer;
+    depth = saved;
+    return r;
+}
+
+/* Work out E, just read, whose operands are: the expression it is, or
+   NULL after an error. */
+static struct expr *work(struct expr *e)
+{
+    struct expr *r;
+    int numbers = e->l && e->l->kind == N_CONST && (!e->r || e->r->kind == N_CONST);
+    final_pass = 0;
+    session++;
+    eval_error = 0;
+    quiet = keeping && !numbers;
+    r = e->r ? binary(e) : e->l ? unary(e) : eval(e);
+    quiet = 0;
+    if (!r && keeping && !numbers) {
+        if (!kept_error)
+            kept_error = quiet_error;
+        return e;
+    }
+    if (!r)
+        read_error = 1;
+    return r;
 }
 
 struct expr *expr_read(const char **p)
@@ -1283,12 +1447,182 @@ struct expr *expr_read(const char **p)
     return e;
 }
 
-int expr_eval(struct expr *e, struct value *v)
+void expr_value(struct expr *e, struct value *v)
 {
+    value_of(e, v);
+}
+
+struct expr *expr_keep(struct expr *e)
+{
+    return keep(e);
+}
+
+struct symbol *expr_name(struct expr *e)
+{
+    return e->sym;
+}
+
+/* Is the expression E a symbol, or one and a number, none of an
+   equate's, which its value alone tells? */
+static int plain(const struct expr *e)
+{
+    return e->slot && (e->kind == N_SYM || plain(e->l->kind == N_CONST ? e->r : e->l));
+}
+
+/* The levels of depth from the expression E down, or -1 if it refers to
+   itself.  Operators count (IN) inside an equate that a name leads to. */
+static int height(struct expr *e, int in)
+{
+    int h, k = 0;
+    if (e->kind == N_SYM) {
+        struct symbol *d = definition(e->sym);
+        if (d->kind != SYM_EQU || !d->tree)
+            return 0;
+        k = height(d->tree, 1);
+        return k < 0 ? -1 : 1 + k;
+    }
+    if (e->kind < N_NEG)
+        return 0;
+    if (e->open)
+        return -1;
+    if (in && e->measured == session)
+        return e->height;
+    e->open = 1;
+    h = height(e->l, in);
+    if (e->r && h >= 0)
+        k = height(e->r, in);
+    e->open = 0;
+    if (h < 0 || k < 0)
+        return -1;
+    if (k > h)
+        h = k;
+    if (!in)
+        return h;
+    e->measured = session;
+    e->height = h + 1;
+    return e->height;
+}
+
+/* Does E lead to the node T? */
+static int leads_to(struct expr *e, const struct expr *t)
+{
+    if (e == t)
+        return 1;
+    if (!e || !e->l || e->measured == session)
+        return 0;
+    e->measured = session;
+    return leads_to(e->l, t) || leads_to(e->r, t);
+}
+
+/* Work out E, made for a statement whose text is read, as its next token.
+   What is wrong with it is told where its value is used. */
+static struct expr *make(struct expr *e)
+{
+    struct expr *r;
+    e = next_slot(e);
+    if (!e)
+        return NULL;
+    /* An operand may lead to a sum of an equate, and the number of that
+       sum be the token which the operator takes over. */
+    session++;
+    if (e->l && (leads_to(e->l, e) || leads_to(e->r, e)))
+        return e;
     final_pass = 0;
+    session++;
     eval_error = 0;
+    quiet = 1;
+    r = e->r ? binary(e) : e->l ? unary(e) : e;
     quiet = 0;
-    return eval(e, v);
+    eval_error = 0;
+    return r ? r : e;
+}
+
+struct expr *expr_number(i128 n)
+{
+    struct expr *e = node(N_CONST);
+    e->i = n;
+    e->type = int_type(n);
+    return make(e);
+}
+
+struct expr *expr_place(struct section *sect, uint32_t off)
+{
+    return make(place_node(sect, off));
+}
+
+struct expr *expr_symbol(struct symbol *sym)
+{
+    struct expr *e = node(N_SYM);
+    e->sym = sym;
+    return make(e);
+}
+
+struct expr *expr_copy(struct expr *e)
+{
+    struct expr k;
+    if (!e)
+        return NULL;
+    k = *e;
+    k.l = keep(e->l);
+    k.r = keep(e->r);
+    return next_slot(&k);
+}
+
+struct expr *expr_minus(struct expr *l)
+{
+    struct expr *e = node(N_NEG);
+    if (!l)
+        return NULL;
+    e->l = l;
+    return make(e);
+}
+
+struct expr *expr_make(int op, struct expr *l, struct expr *r)
+{
+    struct expr *e = node(N_BINARY);
+    if (!l || !r)
+        return NULL;
+    e->op = (unsigned char)op;
+    e->l = l;
+    e->r = r;
+    return make(e);
+}
+
+void expr_late(struct value *v, struct expr *e)
+{
+    memset(v, 0, sizeof *v);
+    v->kind = V_LATE;
+    v->type = T_INT;
+    v->tree = v->node = e;
+}
+
+void expr_operand(struct value *v, struct expr *e)
+{
+    value_of(e, v);
+    v->node = e;
+    if (v->kind == V_BAD) {
+        /* Perhaps the symbols defined further on give it a value: the
+           expression is kept.  An equate that takes a half of an address
+           gives it, as %hi or %lo written here would. */
+        struct symbol *reg = v->reg;
+        memset(v, 0, sizeof *v);
+        v->reg = reg;
+        v->node = e;
+        v->kind = V_LATE;
+        v->type = T_INT;
+    } else if (v->kind != V_SYM || plain(e)) {
+        return;
+    }
+    /* So is one that shares an equate's, whose number may yet change. */
+    if (e->kind == N_HI || e->kind == N_LO) {
+        v->reloc = e->kind == N_HI ? RELOC_HI : RELOC_LO;
+        if (e->slot)
+            v->tree_reloc = v->reloc;
+        if (e->slot)
+            e = e->l;
+    }
+    v->tree = e;
+    v->tree_addend = v->i;
 }
 
 int expr_parse(const char **p, struct value *v)
@@ -1296,54 +1630,53 @@ int expr_parse(const char **p, struct value *v)
     struct expr *e;
     memset(v, 0, sizeof *v);
     e = expr_read(p);
-    if (!e)
-        return 0;
-    if (!expr_eval(e, v)) {
-        expr_free(e);
-        return 0;
+    if (e)
+        expr_operand(v, e);
+    return e != NULL;
+}
+
+/* A node that is kept. */
+static struct expr *kept_node(enum node kind)
+{
+    struct expr *e = arena_alloc(&kept, sizeof *e);
+    memset(e, 0, sizeof *e);
+    e->kind = (unsigned char)kind;
+    return e;
+}
+
+/* The operator OP on L and the number C, kept. */
+static struct expr *kept_sum(int op, struct expr *l, const struct value *c)
+{
+    struct expr *e = kept_node(N_BINARY);
+    e->op = (unsigned char)op;
+    e->l = l;
+    e->r = kept_node(N_CONST);
+    set_node(e->r, c);
+    return e;
+}
+
+/* The symbol V, and the constant as it was added. */
+static struct expr *symbol_sum(const struct value *v)
+{
+    struct expr *e = kept_node(N_SYM);
+    struct value c = *v;
+    e->sym = v->sym;
+    if (v->form == F_SYM)
+        return e;
+    if (v->form == F_DIFF) {
+        c.i = c.type == T_I128 ? i128_neg_words(c.i) : i128_neg(c.i);
+        c.f = -c.f;
     }
-    if (v->kind == V_BAD) {
-        /* Perhaps the symbols defined further on give it a value: the
-           tree is kept.  A %hi or %lo outside is kept as the value's,
-           as it is for a symbol. */
-        struct symbol *reg = v->reg;
-        memset(v, 0, sizeof *v);
-        v->reg = reg;
-        v->kind = V_LATE;
-        v->type = T_INT;
-        if (e->kind == N_HI || e->kind == N_LO) {
-            struct expr *in = e->l;
-            v->reloc = v->tree_reloc = e->kind == N_HI ? RELOC_HI : RELOC_LO;
-            free_node(e);
-            e = in;
-        }
-        v->tree = e;
-        v->tree_addend = v->i;
-        return 1;
-    }
-    expr_free(e);
-    return 1;
+    return kept_sum(v->form == F_DIFF ? '-' : '+', e, &c);
 }
 
 struct value expr_diff_plus(const struct value *v, uint32_t n)
 {
-    struct expr *diff = node(N_BINARY), *sum = node(N_BINARY);
-    struct value w;
-    diff->op = '-';
-    diff->l = node(N_SYM);
-    diff->l->sym = v->sym;
-    diff->r = node(N_CONST);
-    diff->r->v.kind = V_CONST;
-    diff->r->v.type = v->type;
-    diff->r->v.i = v->type == T_I128 ? i128_neg_words(v->i) : i128_neg(v->i);
-    diff->r->v.f = -v->f;
-    sum->op = '+';
-    sum->l = diff;
-    sum->r = const_node(i128_from_u64(n));
+    struct value w, k = value_int32((int32_t)n);
     memset(&w, 0, sizeof w);
     w.kind = V_LATE;
     w.type = T_INT;
-    w.tree = sum;
+    w.tree = kept_sum('+', v->tree ? keep(v->tree) : symbol_sum(v), &k);
     w.reloc = w.tree_reloc = v->reloc;
     return w;
 }
@@ -1352,7 +1685,6 @@ enum regclass value_register(struct value *v, int *num)
 {
     if (v->kind != V_LATE || !v->reg)
         return REG_NONE;
-    expr_free(v->tree);
     v->tree = NULL;
     *num = (int)v->reg->value;
     return v->reg->regclass;
@@ -1362,61 +1694,75 @@ int expr_parse_keep(const char **p, struct value *v)
 {
     struct expr *e;
     memset(v, 0, sizeof *v);
+    keeping = 1;
     e = expr_read(p);
+    keeping = 0;
     if (!e)
         return 0;
-    final_pass = 0;
-    eval_error = 0;
-    quiet = 1;
-    if (!eval(e, v) || v->kind == V_BAD || (v->kind != V_CONST && v->reloc) ||
+    /* An equate that refers to itself is no good later either. */
+    if (kept_error && expr_loop_met(NULL))
+        return 0;
+    if (!kept_error)
+        value_of(e, v);
+    if (kept_error || v->kind == V_BAD || (v->kind != V_CONST && v->reloc) ||
         (v->kind == V_SYM && v->form != F_SYM)) {
         memset(v, 0, sizeof *v);
         v->kind = V_LATE;
         v->type = T_INT;
-        v->tree = e;
-        quiet = 0;
-        return 1;
+        v->tree = keep(e);
     }
-    quiet = 0;
-    expr_free(e);
     return 1;
 }
 
-/* The end of a quiet evaluation that came out as R. */
-static int end_quiet(int r, const char **why)
+/* An evaluation at the end of the input. */
+static int begin_final(void)
 {
+    final_pass = 1;
+    session++;
+    eval_error = 0;
     quiet = 0;
-    if (!r && eval_error)
-        *why = quiet_error;
-    return r;
+    if (looped)
+        return fail(SELF_REFERENCE);
+    return 1;
 }
 
 int expr_eval_quiet(struct expr *e, struct value *v, const char **why)
 {
+    final_pass = 1;
+    session++;
     eval_error = 0;
     quiet = 1;
-    return end_quiet(eval(e, v), why);
+    e = eval(e);
+    quiet = 0;
+    if (e)
+        value_of(e, v);
+    else if (eval_error)
+        *why = quiet_error;
+    return e != NULL;
 }
 
 int expr_symbol_quiet(struct symbol *sym, struct value *v, const char **why)
 {
-    eval_error = 0;
-    quiet = 1;
-    return end_quiet(eval_symbol(sym, v), why);
-}
-
-static void begin_final(void)
-{
-    final_pass = 1;
-    eval_error = 0;
-    quiet = 0;
+    struct expr *e = node(N_SYM);
+    e->sym = sym;
+    return expr_eval_quiet(e, v, why);
 }
 
 struct expr *expr_top_half(struct expr *e, enum reloc_op *op)
 {
-    if (e->kind == N_HI || e->kind == N_LO) {
-        *op = e->kind == N_HI ? RELOC_HI : RELOC_LO;
-        return e->l;
+    int steps = 0;
+    for (;;) {
+        struct symbol *sym;
+        if (e->kind == N_HI || e->kind == N_LO) {
+            *op = e->kind == N_HI ? RELOC_HI : RELOC_LO;
+            return e->l;
+        }
+        if (e->kind != N_SYM)
+            break;
+        sym = e->sym->version ? e->sym->version : e->sym;
+        if (sym->kind != SYM_EQU || !sym->tree || ++steps > 100000)
+            break;
+        e = sym->tree;
     }
     *op = RELOC_NONE;
     return e;
@@ -1425,63 +1771,170 @@ struct expr *expr_top_half(struct expr *e, enum reloc_op *op)
 int expr_eval_final(struct expr *e, struct value *v)
 {
     memset(v, 0, sizeof *v);
-    begin_final();
-    return eval(e, v);
+    if (!begin_final())
+        return 0;
+    /* An expression kept to the end stands as an equate would. */
+    depth = 1;
+    in_equate = 1;
+    e = eval(e);
+    in_equate = 0;
+    depth = 0;
+    if (!e)
+        return 0;
+    value_of(e, v);
+    v->node = e;
+    return 1;
+}
+
+void expr_value_again(struct value *v)
+{
+    struct value now;
+    if (!v->node)
+        return;
+    value_of(v->node, &now);
+    if (now.kind != v->kind) {
+        if (now.kind == V_BAD && v->kind != V_CONST)
+            v->kind = V_BAD;
+        return;
+    }
+    v->i = i128_add(now.i, v->tree_addend);
+    v->f = now.f;
 }
 
 int expr_value_final(struct value *v)
 {
-    begin_final();
-    return value_final(v);
+    struct value c = *v, base;
+    v->node = NULL;
+    if (v->kind != V_SYM)
+        return begin_final();
+    /* The symbol's value now, then the constant. */
+    if (!expr_eval_final(symbol_sum(v), &base))
+        return 0;
+    /* An addend put to the symbol itself (by an expansion that addresses
+       past it) is added as it is. */
+    if (v->form == F_SYM && !value_is_zero(&c) && base.kind != V_BAD) {
+        base.i = i128_add(base.i, c.i);
+        base.tree_addend = c.i;
+        if (base.type == T_FLOAT)
+            base.f += i128_to_double_s(c.i);
+        else
+            wrap(&base);
+    }
+    base.reloc = c.reloc;
+    *v = base;
+    return 1;
 }
 
-static int value_final(struct value *v)
+/* The name in the expression of the equate S, if that was a name with a
+   number added or taken away when S was set; else NULL. */
+static struct expr *summed_name(const struct symbol *s)
 {
-    struct value base, c;
-    enum reloc_op reloc = v->reloc;
-    if (v->kind != V_SYM)
-        return 1;
-    /* The symbol's value now, then the constant as it was added. */
-    memset(&c, 0, sizeof c);
-    c.kind = V_CONST;
-    c.type = v->type;
-    c.i = v->i;
-    c.f = v->f;
-    if (!eval_symbol(v->sym, &base))
+    struct expr *t = s->tree;
+    if (!s->tree_was_reloc || t->kind != N_BINARY || (t->op != '+' && t->op != '-'))
+        return NULL;
+    return t->op == '+' && t->l->slot && !t->r->slot ? t->r : t->l;
+}
+
+/* Work out the expression of the equate S at the end of the input,
+   reporting a failure under the name NAME.  A name with a number added must
+   come to a number or be a section's, but the one added may have become a
+   place. */
+static int check_equate(struct symbol *s, const char *name)
+{
+    struct value v;
+    struct expr *y = summed_name(s);
+    struct expr *e = begin_final() ? eval(s->tree) : NULL;
+    if (!e)
         return 0;
-    switch (v->form) {
-    case F_SYM:
-        /* An addend put to the symbol itself (by an expansion that
-           addresses past it) is added as it is. */
-        if (!value_is_zero(&c) && base.kind != V_BAD) {
-            if (base.kind == V_CONST) {
-                if (!arith('+', &base, &c))
-                    return 0;
-            } else if (!add_to(&base, '+', &c)) {
-                return 0;
-            }
+    value_of(e, &v);
+    if (v.kind == V_CONST) {
+        set_number(s, e);
+    } else if (v.kind == V_SECT && !v.reloc &&
+               (!s->tree_was_reloc || (y && (y = eval(y)) && (y->kind == N_CONST || y->kind == N_DOT)))) {
+        /* A place: a label there. */
+        s->kind = SYM_LABEL;
+        s->sect = v.sect;
+        s->value = (uint32_t)v.i.lo;
+        s->tree = NULL;
+        sync(s);
+    } else if (v.kind == V_SYM && v.form == F_SYM && !v.reloc && !s->tree_was_reloc) {
+        /* A symbol: a copy of it, as an equate set to it is. */
+        sym_copy(s, v.sym);
+        if (s->orig && s->orig->version == s)
+            sym_copy(s->orig, v.sym);
+    } else {
+        /* It is looked at again at the next .file. */
+        s->tree = e;
+        late_error("Failed to evaluate \"%s\"", name);
+        return 0;
+    }
+    return 1;
+}
+
+void expr_second_pass(void)
+{
+    late_error = msg_error_alone;
+}
+
+int expr_loop_met(struct expr *e)
+{
+    session++;
+    if (e && height(e, 1) < 0)
+        looped = 1;
+    if (looped)
+        msg_error("%s", SELF_REFERENCE);
+    return looped;
+}
+
+/* Is S among the symbols that WHEN settles: those first named in the
+   present file, or the others? */
+static int settled(const struct symbol *s, enum equates when)
+{
+    int fdr = s->fdr < 0 ? 0 : s->fdr, now = mdebug_fdr() < 0 ? 0 : mdebug_fdr();
+    return (fdr == now) == (when != EQUATES_REST);
+}
+
+int expr_check_equates(enum equates when)
+{
+    /* The symbol at which the last .file stopped after an error: the ones
+       before it are settled, and the next .file goes on from it. */
+    static struct symbol *left;
+    struct symbol *s, *first = when == EQUATES_FILE && left ? left : symbols;
+    struct value v;
+    late_error = when == EQUATES_FILE ? msg_error : msg_error_alone;
+    /* The depth of each symbol first, before any equate is replaced
+       by its value; its own step is not counted. */
+    final_pass = 1;
+    session++;
+    for (s = first; s; s = s->next) {
+        if (settled(s, when) && s->kind == SYM_EQU && s->tree && height(s->tree, 0) > MAX_DEPTH) {
+            late_error("%s", SELF_REFERENCE);
+            return 0;
         }
-        break;
-    case F_SUM:
-        if (!binary('+', &base, &c))
-            return 0;
-        break;
-    case F_DIFF:
-        if (c.type == T_FLOAT)
-            c.f = -c.f;
-        else
-            c.i = c.type == T_I128 ? i128_neg_words(c.i) : i128_neg(c.i);
-        if (!binary('-', &base, &c))
-            return 0;
-        break;
-    case F_MORE: {
-        struct value zero = value_int32(0);
-        if (!binary('+', &base, &c) || !binary('+', &base, &zero))
-            return 0;
-        break;
     }
+    left = NULL;
+    for (s = first; s; s = s->next) {
+        if (!settled(s, when) || s->kind != SYM_EQU)
+            continue;
+        if (!s->tree) {
+            /* The object holds the number as it is now. */
+            if (when != EQUATES_FILE) {
+                definition_number(definition(s), &v);
+                s->ival = v.i;
+                s->fval = v.f;
+            }
+            continue;
+        }
+        /* Once an equate referred to itself every other is found to. */
+        if (looped && when == EQUATES_FILE) {
+            late_error("%s", SELF_REFERENCE);
+            left = s;
+            return 0;
+        }
+        if (!check_equate(definition(s), s->name)) {
+            left = s;
+            return 0;
+        }
     }
-    *v = base;
-    v->reloc = reloc;
     return 1;
 }

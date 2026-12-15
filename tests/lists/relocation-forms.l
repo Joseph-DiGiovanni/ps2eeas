@@ -180,25 +180,25 @@
   msg p.s(2) : Error : Syntax error in expression
   exit 3
 .half x;x=0x10000|bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=0x10000+bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x+0;x=0x10000|bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=y|0x10000;y=bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=y+0x10000;y=bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x+0x10000;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half 0x10000|x;x=bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -207,7 +207,7 @@
   msg p.s(2) : Error : Value out of range
   exit 3
 .half 0x10000|x;x=bar+1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half %lo(bar)|0x10000
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -372,13 +372,13 @@
   exit 0
   object 836
 .word x-1;x=bar+1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x+1;x=bar-1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x-1;x=bar-1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word bar+1-1+1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -462,16 +462,16 @@ x=bar;.word x-1
   exit 0
   object 836
 x=bar+1;.word x-1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=bar+1;.word x+1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=bar-1;.word x+1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=bar-1;.word x-1
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 .word x+1-1;x=bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -727,19 +727,19 @@ addiu $2,$3,-(-bar)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x;x=-(-bar)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x,x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word (bar|0)+x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word L1-bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -843,136 +843,130 @@ lw $2,bar-foo
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word ~x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x|0;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x+1;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word 1+x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x*2;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=bar|0
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=bar+1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -x;nop;x=-bar
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x,x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x,-x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 x=-bar;.word -x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=-bar;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 .word -(x);x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -y;y=x;x=-bar
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word y;y=-x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=-x;x=bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 lw $2,-x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 lw $2,x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 li $2,-x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half -x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .byte -x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .float -x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .float x;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=-bar;.word -x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=1/y;y=0
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Division by zero
   exit 3
 .word y;y=x;x=-bar
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word y;y=x+1;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=x|0;x=-bar
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 y=x;x=-bar;.word y
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 y=-x;x=-bar;.word y
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=-bar;y=x;.word y
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=-bar;y=-x;.word y
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .word x;x=-bar;y=x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word y;x=-bar;y=x
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;x=-bar;y=-x
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=x;x=bar|0
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word y;y=x;x=z;z=-bar
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "z"
   exit 3
 .word y,x;y=x;x=-bar
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word y;y=x;x=bar+1
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 y=x;x=bar+1;.word y
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .word z;z=y;y=x;x=-bar
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word 1.5+.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

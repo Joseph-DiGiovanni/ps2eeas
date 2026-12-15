@@ -86,7 +86,7 @@ x:;.lcomm x,4
   exit 0
   object 716
 .lcomm x,4;x=3+y
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .lcomm x,4;.size x,8;x=3
   exit 0

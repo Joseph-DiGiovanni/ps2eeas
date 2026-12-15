@@ -173,7 +173,7 @@ j y;y=r
   exit 0
   object 836
 j y;y=r+1
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 j y;y=1.5
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

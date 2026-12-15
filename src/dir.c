@@ -701,8 +701,7 @@ static void d_fill(const char *p)
     i128 count, size = {1, 0};
     struct value v = value_int32(0);
     /* The number of the values is a token of the statement too. */
-    expr_count_token();
-    if (!dir_read_const(&p, &count))
+    if (!expr_number(i128_from_i64(0)) || !dir_read_const(&p, &count))
         return;
     if (dir_read_comma(&p)) {
         /* The size may be left out before a value. */

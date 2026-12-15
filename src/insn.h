@@ -75,12 +75,7 @@ int emit_word_fixup(uint32_t word, int rtype, const struct value *v);
 void emit_delay_slot(uint32_t flags);
 /* Is the statement, a padded one so far, refused under .set nomacro? */
 int insn_padding_refused(void);
-
-/* Minus the immediate V is a token of the statement too, as are the
-   operators and numbers that make a branch's distance in words from its
-   target. */
-void insn_count_minus(const struct value *v);
-#define INSN_BRANCH_TOKENS 4
+struct expr *branch_words(const struct value *target);
 
 /* Print the "Use of AT register" warnings of the statement's operands,
    held until its first other message or its instruction. */

@@ -68,8 +68,8 @@ $vi3=4;viadd $vi1,$vi2,$vi3
   exit 0
   object 704
 $3=$4;addu $2,$3,$5
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 $3=x;addu $2,$3,$5
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -80,9 +80,8 @@ $3=4;x=$3;addu $2,x,$5
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
 x=$3;$3=4;addu $2,x,$5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Illegal addressing mode
-  exit 3
+  exit 0
+  object 704
 $0=4;addu $2,$0,$5
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -244,17 +243,14 @@ $3=4;.set noat;addu $2,$3,$4
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
 x=$3;$3=4;$03=4;addu $2,x,$5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(5) : Error : Illegal addressing mode
-  exit 3
+  exit 0
+  object 704
 x=$3;$3=4;$03=4;$v1=4;addu $2,x,$5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(6) : Error : Illegal addressing mode
-  exit 3
+  exit 0
+  object 704
 x=$f3;$f3=4;add.s $f1,$f2,x
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Illegal addressing mode
-  exit 3
+  exit 0
+  object 704
 $3=4;mtc1 $3,$f1
   msg p.s(3) : Error : Illegal addressing mode
   exit 3

@@ -26,17 +26,14 @@
   exit 0
   object 704
 x1=y+1;x2=x1+1;.word x2;y=5;ld:	.word 4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 812
 x1=y+1;x2=x1+1;.word x2;y=5;.word 4
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 764
 x1=y+1;x2=x1+1;.word x2;y=5;.word 6
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 764
 .macro m. b;.word \b;.endm;m 3,4
   exit 0
   object 704

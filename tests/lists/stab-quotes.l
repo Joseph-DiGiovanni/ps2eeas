@@ -184,47 +184,44 @@
   msg   in macro called from p.s(6)
   exit 3
 x=a*2;a=x;.stabs"",36,0,0,a
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=a*2;a=x;.stabs"",32,0,0,a
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(4) : Error : Constant integer expression required
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=a*2;a=x;.stabs"",38,0,0,a
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=a*2;a=x;.stabs"",68,0,0,a
-  msg p.s(2) : Error : Value could not be calculated
   msg p.s(4) : Error : Unsupported stabs type 44
   exit 3
 x=a*2;a=x;.stabs"f",36,0,0,a
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x;.stabs"f",36,0,0,x
   msg p.s(3) : Error : Could not calculate value for stab record
   exit 3
 x=u+1;.stabs"f",36,0,0,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=u*2;.stabs"f",36,0,0,x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=u*2;.stabs"f",36,0,0,x;u=4
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 .stabs"f",36,0,0,u*2;u=4
   exit 0
   object 684
 x=u*2;.stabs"f",36,0,0,x*3;u=4
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 704
 x=x*2;.stabs"f",36,0,0,x*3
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x*2;.stabs"f",36,0,0,5;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x*2;.stabs"f",36,0,x,5
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Constant integer expression required
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3

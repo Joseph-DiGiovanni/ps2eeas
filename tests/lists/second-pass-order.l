@@ -38,19 +38,19 @@ lui $2,%hi(y);.half x;x=0x10000
   msg p.s(3) : Error : Value out of range
   exit 3
 .word x;x=y+1;y=a;a:
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=0x10000;.word z;z=y+1;y=a;a:
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(2) : Error : Value out of range
   exit 3
 .word z;z=y+1;y=a;a:;.half x;x=0x10000
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Value out of range
   exit 3
 .word z;z=y+1;y=a;a:;.word $3
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "z"
   exit 3
 .word $3;.word z;z=y+1;y=a;a:
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "z"
   exit 3
 .word $3;.fill 2,4,y
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -119,13 +119,13 @@ lui $2,%hi(y);.word $3
   msg p.s(3) : Error : Value out of range
   exit 3
 .float y;.word x;x=y+1;y=a;a:
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 .word x;x=y+1;y=a;a:;.float y
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 .data;.word x;x=y+1;y=a;a:;.text;.word $3
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 .data;.rdata;.text;.word 1;.rdata;.word 2;.data;.word 3
   exit 0
@@ -140,10 +140,12 @@ lui $2,%hi(y);.word $3
   exit 0
   object 836
 .half x;x=0x10000;.word z;z=z+1
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(2) : Error : Value out of range
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .word z;z=z+1;.half x;x=0x10000
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .half x;x=0x10000;b 1f;nop;.space 0x20000;1:
   msg p.s(2) : Error : Value out of range
@@ -158,10 +160,12 @@ b 1f;nop;.half x;x=0x10000;.space 0x20000;1:
   msg p.s(3) : Error : Value out of range
   exit 3
 .word z;z=z+1;.data;.half x;x=0x10000
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .data;.word z;z=z+1;.text;.half x;x=0x10000
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(6) : Error : Value out of range
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .half x;x=0x10000;.half y;y=0x10000
   msg p.s(2) : Error : Value out of range
@@ -180,10 +184,10 @@ lui $2,%hi(x);nop;.half y;y=0x10000;addiu $2,$2,%lo(x);.half z;z=0x10000
   msg p.s(7) : Error : Value out of range
   exit 3
 .word z;z=y+1;y=a;a:;b 1f;nop;.space 0x20000;1:
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(6) : Error : Value out of range
   exit 3
 b 1f;nop;.space 0x20000;1:;.word z;z=y+1;y=a;a:
-  msg p.s(7) : Error : Value could not be calculated
+  msg p.s(2) : Error : Value out of range
   exit 3
 b x;nop;x=0x40000
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -357,38 +361,37 @@ beq $2,$3,x;nop;.data;x:;.word $3
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word $3;.word x;x=y*2;y=x+1
-  msg p.s(4) : Error : Value could not be calculated
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .word x;x=y*2;y=x+1;.word $3
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .half y;y=0x10000;.word x;x=y*2;y=x+1
   msg p.s(2) : Error : Value out of range
   exit 3
 x=1/y;y=0
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Division by zero
   exit 3
 x=1/y;y=0;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Division by zero
   exit 3
 .word x;x=1/y;y=0
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Division by zero
   exit 3
 .word x+1;x=1/y;y=0
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Division by zero
   exit 3
 .word z;z=w+1;w=1/y;y=0
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Division by zero
   exit 3
 li $2,1/y;y=0
   msg p.s(2) : Error : Division by zero
   msg p.s(2) : Error : Division by zero
   exit 3
 li $2,x;x=1/y;y=0
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Division by zero
+  msg p.s(2) : Error : Division by zero
   exit 3
 lw $2,1/y($3);y=0
   msg p.s(2) : Error : Division by zero
@@ -424,7 +427,7 @@ lw $2,1/y($3);y=0
   msg p.s(4) : Error : Division by zero
   exit 3
 b x;nop;x=4/y;y=0
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(2) : Error : Division by zero
   exit 3
 j 4/y;y=0
   msg p.s(2) : Error : Division by zero
@@ -460,5 +463,5 @@ lui $2,%hi(1/y);y=0
   msg p.s(6) : Error : Division by zero
   exit 3
 .word 1/y;y=0;.word x;x=a+1;a=b;b:
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(2) : Error : Division by zero
   exit 3

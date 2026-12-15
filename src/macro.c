@@ -391,17 +391,14 @@ static void load_address(int reg, const struct value *v)
 /* V plus one: the bound of a comparison made strict. */
 static struct value plus_one(const struct value *v)
 {
-    struct value w = *v, one = value_int32(1);
-    w.i = i128_add(w.i, i128_from_i64(1));
-    w.f += 1.0;     /* a floating point number stays one */
-    /* One is made a number of the type it is added to. */
-    if (v->kind == V_CONST)
-        one.type = v->type;
-    expr_count_number(&one);
-    expr_count_number(&w);
-    /* One is added to a half after that is taken. */
-    if (v->kind == V_SYM && v->form == F_DIFF && !v->half)
-        w = expr_diff_plus(v, 1);
+    struct value w = *v;
+    struct expr *e = expr_make('+', v->node, expr_number(i128_from_i64(1)));
+    if (v->kind == V_CONST) {
+        w.i = i128_add(w.i, i128_from_i64(1));
+        w.f += 1.0;     /* a floating point number stays one */
+    } else if (e) {
+        expr_operand(&w, e);
+    }
     return w;
 }
 
@@ -448,7 +445,7 @@ static void place_literal(struct section *lit, int n, struct value *v)
     v->kind = V_SECT;
     v->sect = lit;
     v->i = i128_from_u64(before + pad);
-    expr_count_token();
+    expr_place(lit, before + pad);
     sect_emit(lit, zero, (int)pad);
     if (lit == sect_cur())
         macro_start += pad + (uint32_t)n;
@@ -472,28 +469,31 @@ static void load_literal(int rd, const struct value *v)
 }
 
 /* The value V, known only at the end, in REG: its high half by lui and the
-   low one by ori.  A copy of it, two operators and their numbers are
-   tokens of the statement. */
+   low one by ori. */
 static void load_late(int reg, const struct value *v)
 {
-    expr_count_tokens(5);
+    struct expr *n = expr_number(i128_from_i64(16)), *high = expr_copy(v->node);
+    struct value h, l;
+    expr_late(&h, expr_make('r', high, n));
+    n = expr_number(i128_from_i64(0xffff));
+    expr_late(&l, expr_make('&', v->node, n));
     if (!expanding())
         return;
-    fixup_insn(OP_LUI | rt_(reg), FIELD_HALF_HI, v);
-    fixup_insn(OP_ORI | rs_(reg) | rt_(reg), FIELD_HALF_LO, v);
+    fixup_insn(OP_LUI | rt_(reg), FIELD_HALF_HI, &h);
+    fixup_insn(OP_ORI | rs_(reg) | rt_(reg), FIELD_HALF_LO, &l);
 }
 
 /* li or dli (DBL) of a value known only at the end; dli takes it from a
    literal. */
 static void late_load(int dbl, int rd, struct value *v)
 {
-    asm_whole_number(v);
     single_ok = 1;
     if (dbl) {
+        asm_whole_number(v);
         load_literal(rd, v);
-        return;
+    } else {
+        load_late(rd, v);
     }
-    load_late(rd, v);
 }
 
 /* li, dli, la, dla, li.s and li.d. */
@@ -505,7 +505,7 @@ static void loader(const char *name, struct item *it)
         if (name[3] == 's') {
             uint32_t b = float_bits(&it[1].v);
             if (it[0].kind == IT_GPR) {
-                expr_count_token();
+                expr_number(i128_from_i64((int32_t)b));
                 load_const(rd, i128_from_u64(b), 1);
             } else if (b == 0) {
                 word(OP_MTC1 | rd_(rd));
@@ -525,14 +525,15 @@ static void loader(const char *name, struct item *it)
                     address_lo(OP_LWC1, rd, t, &v);
                 }
             } else if (expanding()) {
-                expr_count_token();
+                expr_number(i128_from_i64((int32_t)b));
                 load_const(AT, i128_from_u64(b), 1);
                 word(OP_MTC1 | rt_(AT) | rd_(rd));
             }
         } else {
             uint64_t b = double_bits(value_to_double(&it[1].v));
+            if (it[0].kind == IT_GPR)
+                expr_number(i128_from_i64((int64_t)b));
             if (it[0].kind == IT_GPR) {
-                expr_count_token();
                 load_const(rd, i128_from_u64(b), 0);
             } else if (b == 0) {
                 word(OP_MTC1 | rd_(rd));
@@ -633,7 +634,7 @@ static void alu(const struct alu *op, int rd, int rs, const struct value *v, int
     if (op->kind == NOR && !expanding())
         return;
     if (op->kind == NEGATED)
-        insn_count_minus(v);
+        expr_minus(v->node);
     if (v->kind == V_CONST) {
         i128 k = value_int(v);
         /* Minus a 128-bit number is taken a word at a time. */
@@ -696,7 +697,7 @@ static void set_op(const char *name, struct item *it, int n)
         switch (kind) {
         case 'q':
             r_insn(F_XOR, rd, rs, rt);
-            expr_count_token();
+            expr_number(i128_from_i64(1));
             i_insn(OP_SLTIU, rd, rd, 1);
             break;
         case 'n': r_insn(F_XOR, rd, rs, rt); r_insn(F_SLTU, rd, 0, rd); break;
@@ -781,7 +782,10 @@ static void set_op(const char *name, struct item *it, int n)
     if (t >= 0)
         r_insn(kind == 'g' ? slt : F_XOR, rd, rs, t);
     switch (kind) {
-    case 'q': expr_count_token(); i_insn(OP_SLTIU, rd, rd, 1); break;
+    case 'q':
+        expr_number(i128_from_i64(1));
+        i_insn(OP_SLTIU, rd, rd, 1);
+        break;
     case 'n': r_insn(F_SLTU, rd, 0, rd); break;
     default: i_insn(OP_XORI, rd, rd, 1); break;
     }
@@ -914,8 +918,9 @@ static void muldiv(const char *name, struct item *it, int n)
     r_insn(is_unsigned ? F_DIVU : F_DIV, 0, rs, rt);
     word(F_BREAK | 7u << 6);
     if (!is_unsigned) {
-        expr_count_tokens(2);
+        expr_number(i128_from_i64(-1));
         i_insn(OP_ADDIU, at(), 0, 0xffff);
+        expr_number(i128_from_i64(INT32_MIN));
         skip(OP_BNE, n == 3 ? rt : insn_third_register(), AT, 4);
         i_insn(OP_LUI, AT, 0, 0x8000);
         skip(OP_BNE, n == 3 ? rs : rt, AT, 2);
@@ -952,7 +957,7 @@ static void branch_to(uint32_t op, int rs, int rt, const struct value *target)
 {
     if (failed)
         return;
-    expr_count_tokens(INSN_BRANCH_TOKENS);
+    branch_words(target);
     if (emit_word_fixup(op | rs_(rs) | rt_(rt), R_MIPS_PC16, target))
         emit_delay_slot(OPF_DELAY);
 }
@@ -985,7 +990,6 @@ static void branch(const char *name, struct item *it)
             rt = at();
             if (!expanding())
                 return;
-            asm_whole_number(&it[1].v);
             load_late(rt, &it[1].v);
             branch_to(op, it[0].reg, rt, target);
             return;
@@ -1124,7 +1128,7 @@ static void memory(uint32_t op, int gpr_load, struct item *it)
             return;
         } else {
             struct value low;
-            expr_count_token();     /* the high half */
+            expr_number(value_hi_lo(RELOC_HI, &a.v).i);
             low = expr_low_token(&a.v);
             if (i128_is_neg(low.i))
                 fail(out_of_range);

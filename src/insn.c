@@ -426,8 +426,6 @@ static int read_base(struct item *it, int paren, const char **p)
         if (base != REG_GPR) {
             msg_error(base == REG_FPR ? "Illegal base register specified"
                                       : "Error in base register specification");
-            if (v.kind == V_LATE)
-                expr_free(v.tree);
             return 0;
         }
         if (at_reading)
@@ -446,7 +444,7 @@ static int read_base(struct item *it, int paren, const char **p)
     if (it->kind == IT_BASE) {
         /* Its offset is 0. */
         it->v = value_int32(0);
-        expr_count_token();
+        it->v.node = expr_number(it->v.i);
         if (at_reading && it->reg == 1)
             at_warnings++;
     }
@@ -680,11 +678,13 @@ static int in_range(const struct opcode *op, int i, const struct value *v)
 static int pref_offset_ok(struct value *v)
 {
     uint32_t u;
-    if (v->kind == V_CONST && v->type == T_I128) {
-        if (asm_fits(1, v->i, 16, 0))
-            return 1;
+    int is_wide = v->kind == V_CONST && v->type == T_I128;
+    if (is_wide && asm_fits(1, v->i, 16, 0))
+        return 1;
+    if (is_wide)
         *v = expr_low_token(v);
-    }
+    else if (v->kind != V_CONST || (v->type != T_FLOAT && !i128_fits_s(v->i, 16)))
+        expr_low_after(v);
     u = (uint32_t)value_int(v).lo;
     if (v->kind == V_CONST && v->type == T_FLOAT && !(v->f >= -32768.0 && v->f < 32768.0)) {
         miss = MISS_CONST;
@@ -725,6 +725,9 @@ static i128 eighths(const struct value *v)
     return q;
 }
 
+/* The number 8 of the statement vcallms. */
+static struct expr *eight;
+
 /* Do the eighths of V fit the 15-bit field of vcallms? */
 static int eighths_fit(const struct value *v)
 {
@@ -747,15 +750,21 @@ static int reg_item(struct item *it, enum regclass rc)
     return it->kind == (rc == REG_GPR ? IT_GPR : IT_FPR);
 }
 
-/* Is IT a coprocessor register written as a number, "$N", or by a
-   name? */
+/* Is IT a coprocessor register written as a number, "$N", or as an
+   equate of a register? */
 static int cop_number(const struct item *it)
 {
     const char *t = it->text;
+    size_t l;
     if (it->kind != IT_GPR)
         return 0;
-    if (t[0] != '$')
-        return 1;
+    /* Another name of a register is read by the register's spelling. */
+    if (t[0] != '$') {
+        for (l = 0; l < it->textlen && is_name_char((unsigned char)t[l]); l++)
+            ;
+        if (!(t = sym_register_spelling(t, l)) || t[0] != '$')
+            return 1;
+    }
     return t[1] >= '0' && t[1] <= '9';
 }
 
@@ -876,9 +885,7 @@ static int fits(const struct opcode *op, int i, struct item *it)
         if (!v)
             return 0;
         if (v->kind == V_CONST && !eighths_fit(v)) {
-            struct value q = *v;
-            q.i = eighths(v);
-            expr_count_number(&q);
+            expr_make('/', v->node, eight);
             miss = MISS_RANGE;
             return 0;
         }
@@ -962,10 +969,17 @@ int emit_word_fixup(uint32_t word, int rtype, const struct value *v)
     struct section *s = sect_cur();
     unsigned char b[4];
     struct value place;
-    uint32_t at;
+    uint32_t at, start;
     asm_align(s, 2, 0);
+    start = sect_offset(s);
     if (hazard_before(s, word))
         padded = 1;
+    if ((rtype == R_MIPS_26 || (rtype == R_MIPS_PC16 && !known_place(v, s, &at))) &&
+        !insn_padding_refused() && expr_loop_met(v->node)) {
+        hazard_back();
+        sect_truncate(s, start);
+        return 0;
+    }
     /* A branch is written with room for the nops of a short loop. */
     if (rtype == R_MIPS_PC16)
         sect_room(s, 20);
@@ -1121,8 +1135,14 @@ static void assemble_row(const char *name, const struct opcode *row, struct item
 {
     struct section *s = sect_cur();
     uint32_t start;
-    int mark = asm_fixup_mark(), errors = msg_errors();
+    int mark = asm_fixup_mark(), errors = msg_errors(), i;
     int failed_late = 0;
+    /* What was read after an operand may have changed it (expr.c). */
+    for (i = 0; i < row->noperands; i++)
+        if (is_expr(&it[i]) && it[i].v.node)
+            expr_operand(&it[i].v, it[i].v.node);
+        else if (it[i].kind == IT_OFFBASE && it[i].offreg == REG_NONE)
+            expr_operand(&it[i].v, it[i].v.node);
     asm_align(s, 2, 0);
     start = sect_offset(s);
     made_branch = 0;
@@ -1298,11 +1318,14 @@ static int check_fields(const struct opcode *row, struct item *it)
     return 1;
 }
 
-void insn_count_minus(const struct value *v)
+/* The words from the delay slot of a branch made here to TARGET, which the
+   branch works out as tokens of its statement. */
+struct expr *branch_words(const struct value *target)
 {
-    struct value minus = *v;
-    minus.i = i128_neg_words(v->i);
-    expr_count_number(&minus);
+    struct section *s = sect_cur();
+    struct expr *four = expr_number(i128_from_i64(4));
+    struct expr *slot = expr_place(s, sect_offset(s) + 4);
+    return expr_make('/', expr_make('-', target->node, slot), four);
 }
 
 static void encode(const struct opcode *op, struct item *it)
@@ -1314,7 +1337,6 @@ static void encode(const struct opcode *op, struct item *it)
         struct item *x = &it[i];
         uint32_t r = (uint32_t)x->reg & 31;
         uint32_t n = x->parsed && !x->bad ? (uint32_t)value_int(&x->v).lo : 0;
-        struct value one;
         switch (op->operands[i]) {
         case TOK_RS: w |= r << 21; break;
         case TOK_RT: w |= r << 16; break;
@@ -1371,7 +1393,7 @@ static void encode(const struct opcode *op, struct item *it)
             }
             break;
         case TOK_IMM16_NEG:
-            insn_count_minus(&x->v);
+            expr_minus(x->v.node);
             if (x->v.kind == V_CONST) {
                 w |= (0u - n) & 0xffff;
             } else {
@@ -1383,34 +1405,29 @@ static void encode(const struct opcode *op, struct item *it)
         case TOK_IMM16_INC:
             /* A floating point number is incremented before it is made
                an integer. */
+            expr_make('+', x->v.node, expr_number(i128_from_i64(1)));
             if (x->v.type == T_FLOAT)
                 n = (uint32_t)i128_from_double(x->v.f + 1.0).lo - 1;
-            one = value_int32(1);
-            one.type = x->v.type;
-            expr_count_number(&one);
-            one.i = i128_add(x->v.i, one.i);
-            expr_count_number(&one);
             w |= (n + 1) & 0xffff;
             break;
         case TOK_SA: w |= (n & 31) << 6; break;
         case TOK_CODE10: w |= (n & 0xfffff) << 6; break;
         case TOK_IMM5: w |= (n & 31) << 6; break;
-        case TOK_IMM5_NEG: w |= ((0u - n) & 31) << 6; break;
+        case TOK_IMM5_NEG:
+            expr_minus(x->v.node);
+            w |= ((0u - n) & 31) << 6;
+            break;
         case TOK_CODE20: w |= (n & 0xfffff) << 6; break;
         case TOK_CODE10H: w |= (n & 0x3ff) << 16; break;
         case TOK_OP5: w |= (n & 31) << 16; break;
         case TOK_PCR: w |= (n & 31) << 1; break;
         case TOK_COFUN25: w |= n & 0x1ffffff; break;
         case TOK_IMM15_8:
-            if (x->v.kind == V_CONST) {
-                struct value q = x->v;
-                q.i = eighths(&x->v);
-                expr_count_number(&q);
-                w |= ((uint32_t)q.i.lo & 0x7fff) << 6;
-            } else {
-                expr_count_token();
+            expr_make('/', x->v.node, eight);
+            if (x->v.kind == V_CONST)
+                w |= ((uint32_t)eighths(&x->v).lo & 0x7fff) << 6;
+            else
                 fix = &x->v, rtype = R_DVP_U15_S3;
-            }
             break;
         case TOK_TARGET_CONST:
             /* The constant, shifted as a signed value, is merged in
@@ -1422,12 +1439,12 @@ static void encode(const struct opcode *op, struct item *it)
             fix = &x->v, rtype = R_MIPS_26;
             break;
         case TOK_LABEL:
-            expr_count_tokens(INSN_BRANCH_TOKENS);
             fix = &x->v, rtype = R_MIPS_PC16;
             /* The nops for it are made there too, before the branch is
                refused. */
             if (hazard_in_slot(w) && st.nomacro)
                 made_in_nomacro = 1;
+            branch_words(&x->v);
             break;
         default:
             break;
@@ -1435,6 +1452,10 @@ static void encode(const struct opcode *op, struct item *it)
     }
     if (op->dest != DEST_NONE)
         w |= (uint32_t)row_dest << 21;
+    /* The codes of break and syscall are 0 where none is written. */
+    if (op->match == 0x0c || op->match == 0x0d)
+        for (i = op->noperands; i < (op->match == 0x0c ? 1 : 2); i++)
+            expr_number(i128_from_u64(0));
     if ((op->flags & OPF_COP1) && op->noperands == 2 && op->operands[1] == TOK_RD)
         hazard_by_number();
     if ((op->flags & OPF_COP0) && op->noperands && op->operands[op->noperands - 1] != TOK_RD)
@@ -1745,7 +1766,8 @@ static int vf_then_text(const struct item *it)
 {
     const char *s = it->text, *e = it->text + it->textlen, *r = s + (*s == '$');
     size_t l;
-    return it->kind == IT_EXPR && e - r > 2 && lower(r[0]) == 'v' && lower(r[1]) == 'f' &&
+    return (it->kind == IT_EXPR || it->kind == IT_OFFBASE) &&
+           e - r > 2 && lower(r[0]) == 'v' && lower(r[1]) == 'f' &&
            vreg_digits(r + 2, &l) >= 0 && r + 2 + l < e;
 }
 
@@ -2193,7 +2215,7 @@ void insn_assemble(const char *mnemonic, size_t len, const char *args)
     n = read_items(args, it, MAX_ITEMS);
     /* What the operand of vcallms is divided by. */
     if (strcmp(name, "vcallms") == 0)
-        expr_count_token();
+        eight = expr_number(i128_from_i64(8));
     at_warnings = 0;
     /* The VU0 macro instructions name no general register. */
     at_reading = !st.noat && reader_of(op, count, it, n) != READ_VU0;
@@ -2205,7 +2227,7 @@ void insn_assemble(const char *mnemonic, size_t len, const char *args)
     if (cop2_operand == 1 && n > 1 && it[1].kind != IT_VI && it[1].kind != IT_VF && !it[0].empty &&
         !it[0].junk) {
         struct item first = it[0];
-        if (first.kind == IT_EXPR ? !eval_item(&first) : !expr_count_token())
+        if (first.kind == IT_EXPR ? !eval_item(&first) : !expr_count_token(NULL))
             return;
         if (first.junk)
             it[0] = first;
@@ -2233,7 +2255,7 @@ void insn_assemble(const char *mnemonic, size_t len, const char *args)
                     at_warnings -= ats;
             }
         } else if (it[i].kind != IT_VF && it[i].kind != IT_VI) {
-            if (!expr_count_token())
+            if (!expr_count_token(NULL))
                 return;
             ats += at_reading && it[i].kind == IT_GPR && it[i].reg == 1;
         }

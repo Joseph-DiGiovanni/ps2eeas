@@ -80,11 +80,11 @@ dli $2,x;x=0x123456789abcdef0123
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword x;x=y+1;y=0x123456789abcdef0123
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Value out of range
   exit 3
 .octa x;x=y+1;y=0x123456789abcdef0123
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 752
 .octa x+y;x=1;y=0x123456789abcdef0123
   exit 0
   object 752
@@ -134,5 +134,5 @@ dli $2,x;x=0x123456789abcdef0123
   exit 0
   object 736
 .octa y;y=x-1;x=0x10000000000000000
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 752

@@ -68,8 +68,8 @@ eq1=.;.file 1 "dir/c.h"
   exit 0
   object 748
  .file 1 "a.c";l:;eq1=l;eq2=l+4;.file 1 "dir/c.h"
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "eq2"
   exit 3
 .stabs "a",128,0,0,1;l:;eq1=l;eq2=l+4;.file 1 "dir/c.h"
-  msg p.s(5) : Error : Value could not be calculated
+  msg p.s(6) : Error : Failed to evaluate "eq2"
   exit 3

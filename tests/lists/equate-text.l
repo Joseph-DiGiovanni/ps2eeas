@@ -74,7 +74,7 @@ li $2,4x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 x=%lo(y)z;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=4=;.word x
   msg p.s(2) : Error : Unexpected end of line in expression

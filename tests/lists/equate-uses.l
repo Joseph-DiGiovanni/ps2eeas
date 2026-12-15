@@ -17,11 +17,11 @@ x=y;y=5;.word x+1;y=6;.word x
   exit 0
   object 828
 x=y+1;y=5;.word x;y=6;.word x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 744
 x=y*2;y=5;.word x;y=6;.word x
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 744
 x=y;y=5;.word 0;y=6;.word x
   exit 0
   object 820
@@ -111,8 +111,8 @@ x=y;.globl u;y=u;.word x;y=5
   exit 0
   object 848
 x=y;y=a+4;a:;.word x;y=5;.word x
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 872
 x=y;y=z;z=a;a:;.word x;z=5;.word y
   exit 0
   object 912

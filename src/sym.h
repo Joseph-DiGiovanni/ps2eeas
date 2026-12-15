@@ -23,6 +23,7 @@
 
 struct section;
 struct expr;
+struct value;
 
 #define STT_NOTYPE 0
 #define STT_OBJECT 1
@@ -31,7 +32,7 @@ struct expr;
 enum symkind {
     SYM_UNDEF,      /* named but not defined */
     SYM_LABEL,      /* section + offset */
-    SYM_EQU,        /* set to a constant */
+    SYM_EQU,        /* set to a constant, or to an expression (tree) */
     SYM_COMMON,     /* .comm */
     SYM_WEAKEXT,    /* .weakext NAME,NAME2 */
     SYM_MACRO,      /* .macro: named in lower case */
@@ -62,6 +63,9 @@ struct symbol {
     enum regclass regclass; /* SYM_REG */
     i128 ival;              /* SYM_EQU */
     double fval;
+    struct expr *number;    /* the node of the number an expression came to */
+    struct symbol *alias;   /* SYM_REG: the register symbol it was set to */
+    struct expr *tree;      /* SYM_EQU: an expression to work out where used */
     struct symbol *version; /* the definition in force: a copy, which keeps it */
     struct symbol *orig;    /* of a copy: the symbol */
     struct symbol *weakext; /* SYM_WEAKEXT: the symbol .weakext named, or NULL
@@ -75,6 +79,7 @@ struct symbol {
     unsigned referenced : 1;
     unsigned local_label : 1;   /* $- and @-names and numeric labels: omitted */
     unsigned extern_seen : 1;
+    unsigned tree_was_reloc : 1;    /* the tree gave a relocatable value when set */
     unsigned extern_size_set : 1;
     unsigned lcomm : 1;             /* defined by .lcomm */
     int vtype;              /* SYM_EQU: the value's type (expr.h) */
@@ -93,6 +98,12 @@ struct symbol *sym_get(const char *name);
 struct symbol *sym_find_n(const char *name, size_t len);
 struct symbol *sym_getn(const char *name, size_t len);
 
+/* Make TO a copy of the symbol FROM as it is now (an equate set to a
+   symbol): a label at the same place, a common symbol of the same
+   size, or a symbol to be defined elsewhere, with what .extern said of
+   it.  TO keeps its own name, binding, type and size. */
+void sym_copy(struct symbol *to, const struct symbol *from);
+
 /* The class of the register that the symbol NAME (LEN characters)
    stands for, with its number in *NUM. */
 enum regclass sym_register(const char *name, size_t len, int *num);
@@ -100,6 +111,11 @@ enum regclass sym_register(const char *name, size_t len, int *num);
 /* The offset of SYM, or the size of a common or external one; of an
    equate, what it was before. */
 uint32_t sym_place(const struct symbol *sym);
+
+/* The name of the register symbol NAME (LEN characters) stands for at
+   the end of its other names: "x = $at" is spelled "$at".  NULL if NAME
+   is no symbol. */
+const char *sym_register_spelling(const char *name, size_t len);
 
 /* The scope of the names that start with '@': those named in another one
    are other symbols, but macros and repeats' variables. */

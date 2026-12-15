@@ -68,8 +68,8 @@ L:;.word %lo(z)+L;z=1
   exit 0
   object 908
 .word bar+%lo(z);z=L2-L1;L1:;nop;L2:
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 928
 .word bar+%lo(z)-%lo(z);z=5
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -195,11 +195,11 @@ lw $2,bar+%lo(z)($3);z=1
   exit 0
   object 832
 .word t;t=bar+%lo(z)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=%lo(z)+1;z=1
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 .word z*bar;z=1
   exit 0
   object 816

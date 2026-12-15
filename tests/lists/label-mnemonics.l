@@ -94,42 +94,28 @@ ctc2 $1: nop
   msg p.s(4) : Error : Missing .end directive at end of file
   exit 3
 x1=y+1;x2=x1+1;x3=x2*1;.word x1,,x2;bal -1
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Syntax error in expression
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x1=y+1;x2=x1+1;x3=x2*1;.word x1
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x1=y+1;x2=x1+1;x3=x2*1;.word x1,,x2
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Syntax error in expression
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x1=y+1;x2=x1+1;x3=x2*1;.word x1,,x2;nop
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Syntax error in expression
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x1=y+1;x2=x1+1;x3=x2*1;.word x1,,;nop
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
-  msg p.s(5) : Error : Syntax error in expression
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x1=y+1;x2=x1+1;x3=x2*1;.word ,x1;nop
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(5) : Error : Syntax error in expression
   exit 3
 x1=y+1;x2=x1+1;x3=x2*1;nop nop;nop
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(5) : Error : Unexpected text at end of line
   exit 3
 x1=y+1;x2=x1+1;x3=x2*1;.word 5;nop nop
-  msg p.s(2) : Error : Value could not be calculated
-  msg p.s(3) : Error : Value could not be calculated
   msg p.s(6) : Error : Unexpected text at end of line
   exit 3
 sqrt.s :nop

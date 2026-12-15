@@ -139,8 +139,11 @@ static int sym_written(const struct symbol *s)
         return 0;
     switch (s->kind) {
     case SYM_LABEL:
-    case SYM_EQU:
         return !s->local_label || opt.keep_locals;
+    case SYM_EQU:
+        /* Constants are listed; an equate left an expression stands for
+           its symbol. */
+        return !s->tree && (!s->local_label || opt.keep_locals);
     case SYM_COMMON:
     case SYM_WEAKEXT:
         return 1;
@@ -156,10 +159,29 @@ static int sym_written(const struct symbol *s)
     return 0;
 }
 
+/* The header E as it is before the section headers are placed. */
+static void first_header(unsigned char *e)
+{
+    memcpy(e, "\177ELF\1\1\1", 7);
+    put_le16(e + 16, 1);            /* ET_REL */
+    put_le16(e + 18, 8);            /* EM_MIPS */
+    put_le32(e + 20, 1);
+    put_le32(e + 36, EF_MIPS_FLAGS | (st.noreorder_seen ? EF_MIPS_NOREORDER : 0));
+    put_le16(e + 40, EHDR_SIZE);
+    put_le16(e + 46, SHDR_SIZE);
+}
+
 int elf_open(const char *path)
 {
+    unsigned char e[EHDR_SIZE] = {0};
     objf = text_open(path, "wb");
-    return objf != NULL;
+    if (!objf)
+        return 0;
+    /* It is begun with the header, unless there was an error. */
+    first_header(e);
+    if (!msg_errors())
+        fwrite(e, 1, sizeof e, objf);
+    return 1;
 }
 
 int elf_write(const char *input, int limit, int stop)
@@ -176,6 +198,7 @@ int elf_write(const char *input, int limit, int stop)
 
     if (partial && asm_empty)
         return fclose(objf) == 0;
+    rewind(objf);
     nlist = sect_ordered(&list);
     out = xmalloc((nlist + 1) * sizeof *out);
     for (i = 0; i < nlist; i++) {
@@ -376,14 +399,8 @@ int elf_write(const char *input, int limit, int stop)
     {
         unsigned char *e = ehdr;
         uint32_t shoff = here();
-        memcpy(e, "\177ELF\1\1\1", 7);
-        put_le16(e + 16, 1);            /* ET_REL */
-        put_le16(e + 18, 8);            /* EM_MIPS */
-        put_le32(e + 20, 1);
+        first_header(e);
         put_le32(e + 32, shoff);
-        put_le32(e + 36, EF_MIPS_FLAGS | (st.noreorder_seen ? EF_MIPS_NOREORDER : 0));
-        put_le16(e + 40, EHDR_SIZE);
-        put_le16(e + 46, SHDR_SIZE);
         put_le16(e + 48, (uint32_t)nsh);
         put_le16(e + 50, (uint32_t)idx_shstr);
     }
@@ -404,18 +421,10 @@ int elf_write(const char *input, int limit, int stop)
     }
 
 write:
-    if (partial) {
-        /* What was written before the error: the header has no
-           section headers yet. */
-        unsigned char *e = ehdr;
-        memcpy(e, "\177ELF\1\1\1", 7);
-        put_le16(e + 16, 1);
-        put_le16(e + 18, 8);
-        put_le32(e + 20, 1);
-        put_le32(e + 36, EF_MIPS_FLAGS | (st.noreorder_seen ? EF_MIPS_NOREORDER : 0));
-        put_le16(e + 40, EHDR_SIZE);
-        put_le16(e + 46, SHDR_SIZE);
-    }
+    /* What was written before the error: the header has no section
+       headers yet. */
+    if (partial)
+        first_header(ehdr);
     flush();
     ok = !write_error && fseek(objf, 0, SEEK_SET) == 0 &&
          fwrite(ehdr, 1, EHDR_SIZE, objf) == EHDR_SIZE;

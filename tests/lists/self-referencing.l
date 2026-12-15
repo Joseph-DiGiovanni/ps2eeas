@@ -2,16 +2,16 @@ x=x;.word x
   exit 0
   object 796
 x=x+0;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=y;y=x;.word x
   exit 0
   object 832
 x=y+1;y=x;.word y
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x
   exit 0
@@ -33,10 +33,10 @@ x=x;.word 1
   exit 0
   object 740
 x=-x;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x*2;.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x;.space x
   msg p.s(3) : Error : Constant integer expression required
@@ -45,7 +45,7 @@ x=x;.globl x
   exit 0
   object 672
 x=%lo(x);.word x
-  msg p.s(2) : Error : Value could not be calculated
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=x;x=x;.word z
   exit 0

@@ -44,7 +44,8 @@ enum vtype {
     T_INT,      /* 32 bits */
     T_LONG,     /* 64 bits */
     T_I128,     /* 128 bits */
-    T_FLOAT     /* double */
+    T_FLOAT,    /* double */
+    T_NONE      /* what a wrong operator leaves */
 };
 
 enum vkind {
@@ -60,8 +61,7 @@ enum vkind {
 enum symform {
     F_SYM,      /* the symbol itself */
     F_SUM,      /* the symbol plus a constant */
-    F_DIFF,     /* the symbol minus a constant */
-    F_MORE      /* a sum with more constants added */
+    F_DIFF      /* the symbol minus a constant */
 };
 
 enum reloc_op {
@@ -69,6 +69,8 @@ enum reloc_op {
     RELOC_HI,
     RELOC_LO
 };
+
+#define EXPR_NO_NUMBER "Can only perform operation on numerical values"
 
 /* A value is kept by every record of the second pass, so its small
    members are bytes, after the wide ones. */
@@ -78,7 +80,10 @@ struct value {
     double f;               /* T_FLOAT: the value, or the addend */
     struct symbol *sym;     /* V_SYM */
     struct section *sect;   /* V_SECT */
-    struct expr *tree;      /* V_LATE: the expression to evaluate again */
+    struct expr *tree;      /* V_LATE, or a value that came through an
+                               equate: the expression to evaluate again */
+    struct expr *node;      /* the expression as read, until the next
+                               statement */
     struct symbol *reg;     /* V_BAD, V_LATE: the register (SYM_REG) it is alone */
     unsigned char kind;     /* enum vkind */
     unsigned char type;     /* enum vtype */
@@ -89,6 +94,7 @@ struct value {
     unsigned char half;     /* a %hi or %lo that is part of the number, as
                                a macro takes it: taken of the value at the
                                end, before any half the field takes */
+    unsigned char whole;    /* the tree still has that half at its top */
 };
 
 /* The operands of a statement hold at most this many tokens: each
@@ -100,41 +106,78 @@ struct value {
 /* A statement begins: none of its tokens are read yet. */
 void expr_statement(void);
 /* A token of the statement's operands is read outside an expression
-   (a register operand); returns 0 after reporting one too many. */
-int expr_count_token(void);
-/* The same for N of the numbers and operators that an instruction makes of
-   its operands, and for the number V alone. */
-int expr_count_tokens(int n);
-int expr_count_number(const struct value *v);
+   (a register operand, or NUMBER if it is not NULL); returns 0 after
+   reporting one too many. */
+int expr_count_token(const i128 *number);
+/* The operators and numbers that an instruction makes of its operands are
+   tokens too, after those of the text: a number, a place, a symbol, a
+   copy of the node E, and - and the binary operators ('l' and 'r' are the
+   shifts) on nodes.  They return the node, or NULL after an error, which
+   an operand that is NULL stands for.  expr_operand makes V the value of
+   such a node, as if it had been read, and expr_late the number that it is
+   at the end of the input. */
+struct expr *expr_number(i128 n);
+struct expr *expr_place(struct section *sect, uint32_t off);
+struct expr *expr_symbol(struct symbol *sym);
+struct expr *expr_copy(struct expr *e);
+struct expr *expr_minus(struct expr *e);
+struct expr *expr_make(int op, struct expr *l, struct expr *r);
+void expr_operand(struct value *v, struct expr *e);
+void expr_late(struct value *v, struct expr *e);
 /* Count the low half of the number V, made by an expansion, as a token. */
 struct value expr_low_token(const struct value *v);
+/* %lo of the operand V in the place of the next token, which that does not
+   count. */
+void expr_low_after(const struct value *v);
 /* How many tokens the statement has read, to be put back with
    expr_set_tokens after reading text again. */
 int expr_tokens(void);
 void expr_set_tokens(int n);
 
 /* Read and evaluate an expression at *P, advancing *P past it.
-   Returns 0 after reporting an error, which ends the statement.  A
-   V_LATE value owns its tree (expr_free). */
+   Returns 0 after reporting an error, which ends the statement. */
 int expr_parse(const char **p, struct value *v);
 
-/* Read an expression into a tree without evaluating it (NULL after an
-   error), and evaluate a tree as expr_parse does.  The tree stays the
-   caller's. */
+/* Read an expression and work it out as things are now (NULL after an
+   error).  It holds until the next statement; expr_keep gives one that
+   lasts.  expr_value is the value it has now, V_BAD if it has none yet. */
 struct expr *expr_read(const char **p);
-int expr_eval(struct expr *e, struct value *v);
+struct expr *expr_keep(struct expr *e);
+void expr_value(struct expr *e, struct value *v);
+/* The name of an expression that is a symbol alone. */
+struct symbol *expr_name(struct expr *e);
 
 /* Evaluate a kept tree at the end of the input, or work out the final
    value of a symbol plus a constant (V_SYM) as it was read.  The value
    may come out V_BAD.  A %hi or %lo of the value as read is left to
    the caller (the value keeps it in RELOC).  Errors are those of the second pass, which quote
-   nothing; returns 0 after reporting one. */
+   nothing; returns 0 after reporting one.  Once an expression has been
+   found to refer to itself, every later evaluation of the second pass
+   reports that again. */
 int expr_eval_final(struct expr *e, struct value *v);
-/* The expression a tree takes a half of (*OP the half), or the tree
-   itself (*OP RELOC_NONE). */
+/* The expression a tree takes a half of, through the equates it names
+   (*OP the half), or the tree itself (*OP RELOC_NONE). */
 struct expr *expr_top_half(struct expr *e, enum reloc_op *op);
 int expr_value_final(struct value *v);
-void expr_free(struct expr *e);
+/* V, so worked out, as its expression is now: what was worked out after it
+   may have changed an equate's that both use. */
+void expr_value_again(struct value *v);
+
+/* The end of the input: errors quote nothing from here on. */
+void expr_second_pass(void);
+
+/* Did a statement use an equate that refers to itself, or does E (NULL for
+   none)?  That is reported again, as it is for any jump to another place
+   than one of the current section. */
+int expr_loop_met(struct expr *e);
+/* The equates set to expressions that had to wait for the end of the
+   input are worked out, in the order of the symbols; the first that
+   still has no value a symbol can hold is reported ("Failed to
+   evaluate") and ends the check.  Returns 0 after an error.  Those first
+   named in a file are settled where a .file ends it, or at the end for
+   the last one; the rest are once the object is begun. */
+enum equates { EQUATES_FILE, EQUATES_LAST, EQUATES_REST };
+int expr_check_equates(enum equates when);
 
 /* V, a symbol less a number, plus N: no relocation stands for it, but the
    symbol may turn out a number at the end of the input.  A half taken of V
@@ -176,7 +219,7 @@ struct value value_hi_lo(enum reloc_op op, const struct value *v);
 int value_is_zero(const struct value *v);
 
 /* The register V, as read, is alone, with its number in *NUM, or REG_NONE;
-   of one the tree is freed. */
+   if it is none. */
 enum regclass value_register(struct value *v, int *num);
 
 void skip_blanks(const char **p);

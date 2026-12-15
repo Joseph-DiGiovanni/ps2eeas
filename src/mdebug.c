@@ -272,7 +272,12 @@ void mdebug_file(const char *p)
         }
         buf_putc(&name, c);
     }
-    if (p == e || !quoted || dir_check_end(p + 1)) {
+    /* The equates are settled where a file ends, before what follows
+       the name is looked at. */
+    if (cur_fdr < 0 || expr_check_equates(EQUATES_FILE)) {
+        /* Text after the name is an error, but the file is begun. */
+        if (p < e && quoted)
+            dir_check_end(p + 1);
         st.file_seen = 1;
         fdr_close(1);
         new_fdr(buf_str(&name));
@@ -575,6 +580,8 @@ void mdebug_stabs(const char *p)
     struct lsym *l;
     struct section *s;
     int t, address;
+    /* One in error is in a file all the same. */
+    fdr_cur();
     if (!(str = stab_string(&p)))
         return;
     if (*p != ',') {
@@ -601,8 +608,6 @@ void mdebug_stabs(const char *p)
     if (!expr_parse_keep(&p, &v))
         return;
     if (!address) {
-        if (v.kind == V_LATE)
-            expr_free(v.tree);
         if (v.kind != V_CONST || v.type == T_FLOAT) {
             msg_error("Constant integer expression required");
             return;
@@ -662,6 +667,7 @@ void mdebug_stabn(const char *p)
     struct symbol *sym;
     struct lsym *l;
     int t;
+    fdr_cur();
     if (!dir_read_const(&p, &type) || !read_comma_or_error(&p)
         || !dir_read_const(&p, &other) || !read_comma_or_error(&p)
         || !dir_read_const(&p, &desc) || !read_comma_or_error(&p))
@@ -680,6 +686,7 @@ void mdebug_stabn(const char *p)
         if (!dir_check_end(p))
             return;
         sym = sym_getn(name, n);
+        expr_symbol(sym);
         l = new_stab(sym->name, t);
         l->value = (int32_t)sym->value;
         l->late = sym->kind == SYM_LABEL && !sym->section ? LATE_NONE : LATE_SYM;

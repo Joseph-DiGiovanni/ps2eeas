@@ -35,8 +35,8 @@ a=b;.word a;.size a,4;b=99
   exit 0
   object 816
 a=b+1;.word a;.weak a;b=99
-  msg p.s(2) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 740
 a=b;.weak a;b=1.5
   exit 0
   object 692

@@ -71,10 +71,10 @@ j x;.data;.space 5;$L3:;x=$L3
   exit 0
   object 884
 j x;.data;.space 5;$L3:;x=$L3+1
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 j x;.data;.space 5;$L3:;x=$L3+3
-  msg p.s(6) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 j $L3+3;.data;.space 5;$L3:
   exit 0

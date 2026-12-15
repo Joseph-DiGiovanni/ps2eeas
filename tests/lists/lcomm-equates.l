@@ -14,10 +14,10 @@
   exit 0
   object 800
 .lcomm x,4;.lcomm y,4;y=x+0
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 .lcomm x,4;.lcomm y,4;y=x+4
-  msg p.s(4) : Error : Value could not be calculated
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 .lcomm x,4;.lcomm y,4;y=z;z=6
   exit 0
@@ -59,11 +59,11 @@
   exit 0
   object 736
 .lcomm x,4;x=y+1;y=5
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 736
 .lcomm x,4;x=y*2;y=5
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 736
 .lcomm x,4;x=y;y:
   exit 0
   object 784
@@ -89,11 +89,11 @@
   exit 0
   object 784
 .lcomm x,4;x=y;y=$3
-  msg p.s(4) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 736
 .lcomm x,4;x=$3
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 700
 .lcomm x,4;x=y;y=1.5
   exit 0
   object 756
@@ -167,10 +167,10 @@
   exit 0
   object 716
 .lcomm x,4;x=%hi(y)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .lcomm x,4;x=%lo(y)
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .size x,4;x=y;y=5
   exit 0
@@ -308,16 +308,16 @@ x=.;.size x,4
   exit 0
   object 756
 .globl x;x=y+1;y=5
-  msg p.s(3) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 672
 .globl x;x=y+1;y:
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 .globl x;x=y+0;y:
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 .globl x;x=y-y
-  msg p.s(3) : Error : Value could not be calculated
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .globl x;x=y;y=1.5
   exit 0
@@ -326,8 +326,8 @@ x=.;.size x,4
   exit 0
   object 692
 .globl x;x=y;y=$3
-  msg p.s(4) : Error : Value could not be calculated
-  exit 3
+  exit 0
+  object 672
 .globl x;x=y;y=x
   exit 0
   object 708
