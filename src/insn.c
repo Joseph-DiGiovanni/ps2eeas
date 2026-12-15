@@ -964,7 +964,7 @@ static int fits(const struct opcode *op, int i, struct item *it)
 }
 
 /* The statement being assembled is a padded one: nops went before an
-   instruction of it for a register an mtc1 wrote. */
+   instruction of it for a hazard. */
 static int padded;
 
 void emit_word(uint32_t word)
@@ -1233,8 +1233,8 @@ static void assemble_row(const char *name, const struct opcode *row, struct item
         return;
     }
     /* Under .set nomacro a padded statement, an instruction or the one
-       instruction a macro allows, is refused as an expansion if
-       the instruction before was made under it too. */
+       instruction a macro allows, is refused as an expansion once an
+       instruction has been made since .set nomacro took effect. */
     if (!in_slot && insn_padding_refused()) {
         drop(s, drop_from, mark);
         hazard_back();

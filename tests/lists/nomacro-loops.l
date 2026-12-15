@@ -71,8 +71,8 @@ mtc1 $2,$f3;.set nomacro;add.s $f3,$f3,$f4
   exit 0
   object 712
 c.lt.s $f1,$f2;.set nomacro;bc1t f;nop;f:
-  exit 0
-  object 768
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 .set nomacro;c.lt.s $f1,$f2;.set macro;bc1t f;nop;f:
   exit 0
   object 768

@@ -11,8 +11,7 @@
 struct section;
 
 /* Before instruction W is appended to S: insert the nops it needs;
-   returns how many went in for a register that was moved or loaded (the
-   nops before a bc1f or bc1t are not counted). */
+   returns how many. */
 int hazard_before(struct section *s, uint32_t w);
 /* The next instruction names a register of a coprocessor by its number
    ("$2" for $f2 or $vf2). */

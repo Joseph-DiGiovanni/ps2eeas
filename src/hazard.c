@@ -208,15 +208,15 @@ int hazard_before(struct section *s, uint32_t w)
 {
     unsigned op = field(w, 26, 6), fmt = field(w, 21, 5);
     int is_bc1 = op == 0x11 && fmt == 8;
-    int pads = 0, made = 0, after_move = 0;
+    int pads = 0, made = 0;
 
     if (!now.in_delay_slot) {
         if (now.mtc1_reg >= 0 && reads_fpr(w, now.mtc1_reg))
-            pads = after_move = 1;
+            pads = 1;
         if (now.load_reg > 0 && st.isa == 1 &&
             (reads_gpr(w, (unsigned)now.load_reg) ||
              (merging && now.whole && field(w, 16, 5) == (unsigned)now.load_reg)))
-            pads = after_move = 1;
+            pads = 1;
         if (is_bc1) {
             if (now.after_compare && pads < 1)
                 pads = 1;
@@ -231,7 +231,7 @@ int hazard_before(struct section *s, uint32_t w)
        was. */
     if (no_register && st.isa == 1 && now.load_reg < 0 && now.mtc1_reg < 0 && reads_gpr(w, 0)) {
         hazard_pad(s, 1);
-        made = after_move = 1;
+        made = 1;
     }
 
     /* The state after W. */
@@ -245,5 +245,5 @@ int hazard_before(struct section *s, uint32_t w)
         now.whole = op >= 0x1e && op != 0x22 && op != 0x26;
     now.in_delay_slot = !now.in_delay_slot && has_delay_slot(w);
     by_number = no_register = unread = merging = 0;
-    return after_move ? made : 0;
+    return made;
 }

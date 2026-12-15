@@ -135,8 +135,8 @@
   exit 0
   object 712
 .set noreorder;.set nomacro;1:ctc1 $2,$31;bc1f 1b;nop
-  exit 0
-  object 720
+  msg p.s(5) : Error : Macro expansion is disabled
+  exit 3
 .set noreorder;.set nomacro;1:ctc1 $2,$31;nop;nop;bc1f 1b;nop
   exit 0
   object 720
@@ -159,11 +159,10 @@
   msg p.s(6) : Error : Instruction is not allowed in a delay slot
   exit 3
 .set noreorder;.set nomacro;b 32;ctc1 $2,$31;bc1f 32
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set noreorder;.set nomacro;ctc1 $2,$31;bc1f 32
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set noreorder;ctc1 $2,$31;b 32;.set nomacro;bc1f 32
   msg p.s(6) : Error : Instruction is not allowed in a delay slot

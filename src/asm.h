@@ -27,7 +27,7 @@ extern struct options opt;
 struct asm_state {
     int noreorder;
     int nomacro;
-    int made_in_nomacro;    /* the last instruction was made under .set nomacro */
+    int made_in_nomacro;    /* an instruction, since .set nomacro took effect */
     int noat;
     int isa;                /* .set mipsN: N, or 0 for all instructions */
     int file_seen;          /* .file named the source */

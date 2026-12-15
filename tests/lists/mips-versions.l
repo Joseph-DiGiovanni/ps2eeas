@@ -1363,82 +1363,102 @@
 .set nomacro;.set mips0;ctc1 $4,$31;.set mips0;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips0;ctc1 $4,$31;.set mips1;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips0;ctc1 $4,$31;.set mips2;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips0;ctc1 $4,$31;.set mips3;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips0;ctc1 $4,$31;.set mips4;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips1;ctc1 $4,$31;.set mips0;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips1;ctc1 $4,$31;.set mips1;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips1;ctc1 $4,$31;.set mips2;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips1;ctc1 $4,$31;.set mips3;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips1;ctc1 $4,$31;.set mips4;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips2;ctc1 $4,$31;.set mips0;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips2;ctc1 $4,$31;.set mips1;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips2;ctc1 $4,$31;.set mips2;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips2;ctc1 $4,$31;.set mips3;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips2;ctc1 $4,$31;.set mips4;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips3;ctc1 $4,$31;.set mips0;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips3;ctc1 $4,$31;.set mips1;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips3;ctc1 $4,$31;.set mips2;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips3;ctc1 $4,$31;.set mips3;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips3;ctc1 $4,$31;.set mips4;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips4;ctc1 $4,$31;.set mips0;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
@@ -1463,82 +1483,102 @@
 .set nomacro;.set mips0;c.eq.s $f2,$f4;.set mips0;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips0;c.eq.s $f2,$f4;.set mips1;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips0;c.eq.s $f2,$f4;.set mips2;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips0;c.eq.s $f2,$f4;.set mips3;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips0;c.eq.s $f2,$f4;.set mips4;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips1;c.eq.s $f2,$f4;.set mips0;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips1;c.eq.s $f2,$f4;.set mips1;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips1;c.eq.s $f2,$f4;.set mips2;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips1;c.eq.s $f2,$f4;.set mips3;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips1;c.eq.s $f2,$f4;.set mips4;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips2;c.eq.s $f2,$f4;.set mips0;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips2;c.eq.s $f2,$f4;.set mips1;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips2;c.eq.s $f2,$f4;.set mips2;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips2;c.eq.s $f2,$f4;.set mips3;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips2;c.eq.s $f2,$f4;.set mips4;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips3;c.eq.s $f2,$f4;.set mips0;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips3;c.eq.s $f2,$f4;.set mips1;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips3;c.eq.s $f2,$f4;.set mips2;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips3;c.eq.s $f2,$f4;.set mips3;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips3;c.eq.s $f2,$f4;.set mips4;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips4;c.eq.s $f2,$f4;.set mips0;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
@@ -1670,9 +1710,11 @@
   exit 3
 .set nomacro;.set mips0;ctc1 $4,$31;add $2,$3;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips0;ctc1 $4,$31;addu $2,$3,$4;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips4;ctc1 $4,$31;addu $2,$3,$4;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
@@ -1682,6 +1724,7 @@
   exit 3
 .set nomacro;.set mips0;ctc1 $4,$31;addu $2,$3,$4;c.eq.s $f2,$f4;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(7) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;.set mips0;ctc1 $4,$31;addu $2,$3,$4;addu $2,$3,$4;bc1t x;nop
   msg p.s(3) : Error : Unexpected text at end of line

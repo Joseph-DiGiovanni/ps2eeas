@@ -1,6 +1,6 @@
 .set nomacro;mtc1 $2,$f2;.set macro;.set nomacro;div.s $f1,$f2
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 712
 .set nomacro;mtc1 $2,$f2;div.s $f1,$f2
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
@@ -14,26 +14,26 @@ mtc1 $2,$f2;.set nomacro;.set macro;.set nomacro;div.s $f1,$f2
   exit 0
   object 712
 .set nomacro;mtc1 $2,$f2;.set macro;.set nomacro;div.s $f1,$f3,$f2
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 712
 .set nomacro;mtc1 $2,$f2;.set macro;.set nomacro;div.s $f1,$f3
   exit 0
   object 708
 .set nomacro;mtc1 $2,$f2;.set macro;.set nomacro;add.s $f1,$f2
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 712
 .set nomacro;mtc1 $2,$f2;.set macro;.set nomacro;add.s $f1,$f2,$f2
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 712
 .set nomacro;mtc1 $2,$f2;.set macro;.set nomacro;add.s $f1,$f3,$f2
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 712
 .set nomacro;mtc1 $2,$f2;.set macro;.set nomacro;sqrt.s $f1,$f2
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 712
 .set nomacro;mtc1 $2,$f2;.set macro;.set nomacro;mov.s $f1,$f2
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 712
 .set nomacro;mtc1 $2,$f2;nop;.set macro;.set nomacro;div.s $f1,$f2
   exit 0
   object 712
@@ -65,8 +65,8 @@ mtc1 $2,$f2;.set nomacro;.set macro;.set nomacro;div.s $f1,$f2
   msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;mtc1 $2,$f2;.set macro;.set macro;.set nomacro;div.s $f1,$f2
-  msg p.s(7) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 712
 .set nomacro;mtc1 $2,$f2;.set nomacro;div.s $f1,$f2
   msg p.s(5) : Error : Macro expansion is disabled
   exit 3
@@ -80,11 +80,11 @@ mtc1 $2,$f2;.set nomacro;.set macro;.set nomacro;div.s $f1,$f2
   exit 0
   object 716
 .set nomacro;mtc1 $2,$f2;.word 1;.set macro;.set nomacro;div.s $f1,$f2
-  msg p.s(7) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 716
 .set push;.set nomacro;mtc1 $2,$f2;.set pop;.set nomacro;div.s $f1,$f2
-  msg p.s(7) : Error : Macro expansion is disabled
-  exit 3
+  exit 0
+  object 712
 .set push;.set nomacro;nop;.set pop;mtc1 $2,$f2;.set nomacro;div.s $f1,$f2
   exit 0
   object 716
@@ -159,8 +159,8 @@ mtc1 $2,$f2;.set nomacro;add $2,$3,99999;.set macro;.set nomacro;div.s $f1,$f2
   exit 0
   object 760
 .set nomacro;.set push;mtc1 $2,$f2;.set pop;div.s $f1,$f2
-  msg p.s(6) : Error : Macro expansion is disabled
-  exit 3
-.set nomacro;mtc1 $2,$f2;.set push;.set macro;nop;.set pop;ctc1 $2,$31;bc1f .+8
   exit 0
-  object 728
+  object 712
+.set nomacro;mtc1 $2,$f2;.set push;.set macro;nop;.set pop;ctc1 $2,$31;bc1f .+8
+  msg p.s(9) : Error : Macro expansion is disabled
+  exit 3

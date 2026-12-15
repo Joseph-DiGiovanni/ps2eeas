@@ -61,12 +61,15 @@
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 .set nomacro;ctc1 $2,$31;bc1f .-8;nop;vdiv
+  msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 .set nomacro;ctc1 $2,$31;bc1f 32;nop;vdiv
+  msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 .set nomacro;ctc1 $2,$31;bc1f 32;vdiv
+  msg p.s(4) : Error : Macro expansion is disabled
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;vdiv.
@@ -861,224 +864,290 @@ c.lt.s $f1,$f2;a=z+5;.word 1,1,a+16;l:bc1f 32+0;z=0;.fail a-l
   msg p.s(6) : Error : .fail 4
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f x;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f x+1;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f %lo(x);.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f %hi(x);.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f .;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f .+4;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f -1;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f 0x12345;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f 0x123456789a;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f 0xffffffffffffffff;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f 1.5;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f (1);.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f 1+1;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f q-1;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f $3;.fail .-1b
   msg p.s(4) : Error : Illegal addressing mode
   msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f (x+1);.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f -x;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f ;.fail .-1b
   msg p.s(4) : Error : Unexpected end of line in expression
   msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1tl .;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1tl .+4;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f .-8;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1tl .-8;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f .-16;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1tl .-16;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f .-64;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1tl .-64;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f 32;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1tl 32;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f foo;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1tl foo;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1tl x;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1f x+4;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1tl x+4;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1tl $3;.fail .-1b
   msg p.s(4) : Error : Illegal addressing mode
   msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1tl 1.5;.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;ctc1 $2,$31;1:bc1tl %lo(x);.fail .-1b
-  msg p.s(5) : Error : .fail 16
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f x;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f x+1;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f %lo(x);.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f %hi(x);.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f .;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f .+4;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f -1;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f 0x12345;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f 0x123456789a;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f 0xffffffffffffffff;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f 1.5;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f (1);.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f 1+1;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f q-1;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f $3;.fail .-1b
   msg p.s(4) : Error : Illegal addressing mode
   msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f (x+1);.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f -x;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f ;.fail .-1b
   msg p.s(4) : Error : Unexpected end of line in expression
   msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1tl .;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1tl .+4;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f .-8;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1tl .-8;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f .-16;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1tl .-16;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f .-64;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1tl .-64;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f 32;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1tl 32;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f foo;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1tl foo;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1tl x;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1f x+4;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1tl x+4;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1tl $3;.fail .-1b
   msg p.s(4) : Error : Illegal addressing mode
   msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1tl 1.5;.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3
 .set nomacro;c.lt.s $f1,$f2;1:bc1tl %lo(x);.fail .-1b
-  msg p.s(5) : Error : .fail 12
+  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : .fail 0
   exit 3

@@ -937,7 +937,7 @@ static void d_balignl(const char *p) { align(p, BALIGN, 4); }
 
 /* The options .set push saves and .set pop restores. */
 struct saved_set {
-    int noreorder, nomacro, noat, isa;
+    int noreorder, nomacro, made_in_nomacro, noat, isa;
     struct saved_set *next;
 };
 static struct saved_set *saved;
@@ -954,6 +954,8 @@ static void d_set(const char *p)
     } else if (IS("reorder")) {
         st.noreorder = 0;
     } else if (IS("nomacro")) {
+        if (!st.nomacro)
+            st.made_in_nomacro = 0;
         st.nomacro = 1;
     } else if (IS("macro")) {
         st.nomacro = 0;
@@ -965,6 +967,7 @@ static void d_set(const char *p)
         struct saved_set *s = xmalloc(sizeof *s);
         s->noreorder = st.noreorder;
         s->nomacro = st.nomacro;
+        s->made_in_nomacro = st.made_in_nomacro;
         s->noat = st.noat;
         s->isa = st.isa;
         s->next = saved;
@@ -977,6 +980,7 @@ static void d_set(const char *p)
         }
         st.noreorder = s->noreorder;
         st.nomacro = s->nomacro;
+        st.made_in_nomacro = s->made_in_nomacro;
         st.noat = s->noat;
         st.isa = s->isa;
         saved = s->next;

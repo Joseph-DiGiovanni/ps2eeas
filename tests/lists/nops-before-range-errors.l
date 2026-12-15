@@ -87,7 +87,7 @@ y=x;x=$3;x=b;b=x*5;.word x;x=y
   msg p.s(5) : Error : Value could not be calculated
   exit 3
 x:.space 0x20000;.set nomacro;ctc1 $4,$31;bc1t x
-  msg p.s(5) : Error : Value out of range
+  msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 x:.space 0x20000;.set noreorder;b 32;ctc1 $4,$31;b 32;bc1t x
   msg p.s(7) : Error : Value out of range
@@ -152,12 +152,15 @@ x:.space 0x20000;.set nomacro;nop;b x
   exit 3
 .set nomacro;ctc1 $4,$31;a=z+5;.word 1,a+16;bc1f.bss;y=a
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;ctc1 $4,$31;a=z+5;.word 1,a+16;bc1f foo;y=a
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;ctc1 $4,$31;a=z+5;.word 1,a+16;bc1f 32;y=a
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(6) : Error : Macro expansion is disabled
   exit 3
 a=z+5;.word 1,a+16;bc1f .bss;y=a
   msg p.s(2) : Error : Value could not be calculated
@@ -167,6 +170,7 @@ a=z+5;.word 1,a+16;b foo;y=a
   exit 3
 .set nomacro;c.lt.s $f1,$f2;a=z+5;.word 1,a+16;.set nomacro;bc1f foo;y=a
   msg p.s(4) : Error : Value could not be calculated
+  msg p.s(7) : Error : Macro expansion is disabled
   exit 3
 y=3;y=b&y;b=1.;b=y+;.fail y
   msg p.s(3) : Error : Value could not be calculated
