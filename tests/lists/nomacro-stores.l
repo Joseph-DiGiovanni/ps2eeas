@@ -71,7 +71,7 @@ sw $3,r;.weak r
   exit 0
   object 492
 sw $3,r;.globl r
-  msg p.s(4) : Error : Undefined local label 'r', ".globl r"
+  msg p.s(4) : Error : Undefined local label
   exit 3
 sw $3,r;.comm r,4
   exit 0

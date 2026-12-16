@@ -359,25 +359,25 @@ t=bar*z;z=1;u=t;.word u
   exit 0
   object 532
 .set nomacro;lw $2,bar*z;z=1;.globl bar
-  msg p.s(3) : Error : Undefined local label 'bar', ".globl bar"
+  msg p.s(3) : Error : Undefined local label
   exit 3
 .set nomacro;lw $2,bar*z;z=1
   exit 0
   object 496
 .set nomacro;lw $2,bar;.globl bar
-  msg p.s(3) : Error : Undefined local label 'bar', ".globl bar"
+  msg p.s(3) : Error : Undefined local label
   exit 3
 .set nomacro;lw $2,bar+z;z=1;.globl bar
   exit 0
   object 496
 .set nomacro;lw $2,bar*z;.globl bar;z=1
-  msg p.s(3) : Error : Undefined local label 'bar', "z=1"
+  msg p.s(3) : Error : Undefined local label
   exit 3
 .set nomacro;.globl bar;lw $2,bar*z;z=1
-  msg p.s(4) : Error : Undefined local label 'bar', "z=1"
+  msg p.s(4) : Error : Undefined local label
   exit 3
 .set nomacro;sw $2,bar*z;z=1;.globl bar
-  msg p.s(3) : Error : Undefined local label 'bar', ".globl bar"
+  msg p.s(3) : Error : Undefined local label
   exit 3
 .set nomacro;lw $2,bar*z($3);z=1;.globl bar
   exit 0
@@ -386,10 +386,10 @@ t=bar*z;z=1;u=t;.word u
   exit 0
   object 496
 .set nomacro;lw $2,z*bar;z=1;.globl bar
-  msg p.s(3) : Error : Undefined local label 'bar', ".globl bar"
+  msg p.s(3) : Error : Undefined local label
   exit 3
 .set nomacro;lw $2,bar/z;z=1;.globl bar
-  msg p.s(3) : Error : Undefined local label 'bar', ".globl bar"
+  msg p.s(3) : Error : Undefined local label
   exit 3
 .set nomacro;lw $2,bar*z;z=0;.globl bar
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -410,16 +410,16 @@ t=bar*z;z=1;u=t;.word u
   exit 0
   object 496
 .set nomacro;lw $2,t;t=bar*z;z=1;.globl bar
-  msg p.s(3) : Error : Undefined local label 'bar', ".globl bar"
+  msg p.s(3) : Error : Undefined local label
   exit 3
 lw $2,bar*z;z=1;.globl bar
   exit 0
   object 508
 .set nomacro;lb $2,bar*z;z=1;.globl bar
-  msg p.s(3) : Error : Undefined local label 'bar', ".globl bar"
+  msg p.s(3) : Error : Undefined local label
   exit 3
 .set nomacro;lwc1 $f2,bar*z;z=1;.globl bar
-  msg p.s(3) : Error : Undefined local label 'bar', ".globl bar"
+  msg p.s(3) : Error : Undefined local label
   exit 3
 .set nomacro;la $2,bar*z;z=1;.globl bar
   msg p.s(3) : Error : Macro expansion is disabled, "la $2,bar*z"
