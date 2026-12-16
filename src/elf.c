@@ -131,6 +131,13 @@ static void pad_to(uint32_t align)
         buf_putc(&file, 0);
 }
 
+/* The size SYM is listed with.  .size gives a size only to an object,
+   or to a symbol .lcomm or .end already sized: the others keep 0. */
+static uint32_t sym_size(const struct symbol *s)
+{
+    return s->size_set && (s->sized || s->type == STT_OBJECT) ? s->size : 0;
+}
+
 /* Does the object's symbol table list SYM? */
 static int sym_written(const struct symbol *s)
 {
@@ -144,7 +151,7 @@ static int sym_written(const struct symbol *s)
         /* An equate left an expression stands for its symbol; one with a
            type or a size other than 0 is listed too. */
         return !s->tree
-               && (s->global || s->weak || opt.keep_constants || s->type || (s->size_set && s->size))
+               && (s->global || s->weak || opt.keep_constants || s->type || sym_size(s))
                && (!s->local_label || opt.keep_locals);
     case SYM_COMMON:
     case SYM_WEAKEXT:
@@ -245,7 +252,7 @@ int elf_write(const char *input, int mdebug, int limit, int stop)
     nlocal = (int)nsyms;
     for (s = symbols; s; s = s->next) {
         int bind, shndx, type = s->type;
-        uint32_t value = 0, size = s->size;
+        uint32_t value = 0, size = sym_size(s);
         s->elf_index = 0;
         if (!sym_written(s))
             continue;
@@ -293,13 +300,6 @@ int elf_write(const char *input, int mdebug, int limit, int stop)
             size = s->extern_size_set ? s->extern_size : 0;
             break;
         }
-        if (s->kind != SYM_LABEL && s->kind != SYM_COMMON && !(s->kind == SYM_UNDEF))
-            size = s->size_set ? s->size : 0;
-        /* The size .size gave a label or equate is kept for a global or
-           typed symbol and for one of .lcomm only. */
-        if ((s->kind == SYM_LABEL || s->kind == SYM_EQU) && bind != STB_GLOBAL &&
-            type == STT_NOTYPE && !s->lcomm)
-            size = 0;
         put_sym(&file, add_str(&strtab, s->name), value, size, bind, type, shndx);
         drain(&file);
     }

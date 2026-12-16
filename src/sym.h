@@ -70,8 +70,9 @@ struct symbol {
     struct symbol *orig;    /* of a copy: the symbol */
     struct symbol *weakext; /* SYM_WEAKEXT: the symbol .weakext named, or NULL
                                if NAME2 is no symbol */
-    uint32_t size;          /* what .size or .lcomm gave */
+    uint32_t size;          /* what .size, .lcomm or .end gave */
     int size_set;
+    unsigned sized : 1;     /* given a size by .lcomm or .end */
     uint32_t common_size;   /* SYM_COMMON: what .comm gave */
     int type;               /* STT_* */
     unsigned global : 1;    /* named by .globl */
@@ -81,7 +82,6 @@ struct symbol {
     unsigned extern_seen : 1;
     unsigned tree_was_reloc : 1;    /* the tree gave a relocatable value when set */
     unsigned extern_size_set : 1;
-    unsigned lcomm : 1;             /* defined by .lcomm */
     int vtype;              /* SYM_EQU: the value's type (expr.h) */
     uint32_t extern_size;   /* the size the first .extern gave */
     int elf_index;

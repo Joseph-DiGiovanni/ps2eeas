@@ -42,10 +42,10 @@ mult $f31,$3
   exit 3
 .size x,8;x=3
   exit 0
-  object 368
+  object 352
 x=3;.size x,8
   exit 0
-  object 368
+  object 352
 .type x,@object;x=3
   exit 0
   object 368

@@ -438,7 +438,7 @@ static void d_lcomm(const char *p)
     s->value = asm_reserve(sect, power, sz);
     s->size = sz;
     s->size_set = 1;
-    s->lcomm = 1;
+    s->sized = 1;
     dir_check_end(p);
 }
 
@@ -493,9 +493,10 @@ static void d_type(const char *p)
         s->type = type;
 }
 
-/* .size NAME,SIZE: the size of a label or equate; a common symbol
-   keeps its size.  The symbol is listed in the object even if it stays
-   undefined, though without the size. */
+/* .size NAME,SIZE: the size of a label or equate of type object, or of
+   one .lcomm or .end sized; a common symbol keeps its size.  The
+   symbol is listed in the object even if it stays undefined, though
+   without the size. */
 static void d_size(const char *p)
 {
     const char *name;

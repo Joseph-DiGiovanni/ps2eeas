@@ -328,7 +328,7 @@ void mdebug_ent(const char *p)
     memset(pr, 0, sizeof *pr);
     pr->sym = sym;
     pr->adr = sect_offset(sect_cur());
-    if (!sym->lcomm) {
+    if (!sym->sized) {
         sym->size = 0 - pr->adr;
         sym->size_set = 1;
     }
@@ -369,6 +369,7 @@ void mdebug_end(const char *p)
     here = sect_offset(sect_cur());
     pr->sym->size = here - pr->adr;
     pr->sym->size_set = 1;
+    pr->sym->sized = 1;
     f = &fdrs[open_fdr];
     v = sym_place(pr->sym);
     f->syms[pr->isym].value = (int32_t)v;

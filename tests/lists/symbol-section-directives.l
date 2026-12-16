@@ -1413,7 +1413,7 @@ x:;.weak x
   object 432
 x=3;.size x,4
   exit 0
-  object 368
+  object 352
 x=3;.size x,y-x
   msg p.s(3) : Error : Constant integer expression required, ".size x,y-x"
   exit 3

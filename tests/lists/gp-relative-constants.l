@@ -13,11 +13,11 @@
 .size x,4;la $2,x;x=3
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
   exit 0
-  object 440
+  object 424
 .size x,4;lw $2,x;x=3
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
   exit 0
-  object 440
+  object 424
 .size x,4;la $2,x;x=y;y=3
   exit 0
   object 504
@@ -26,7 +26,7 @@
   object 504
 .size x,4;x=3;la $2,x
   exit 0
-  object 436
+  object 420
 .lcomm x,4;x=y;la $2,x;y=5
   exit 0
   object 568
