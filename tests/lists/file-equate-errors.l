@@ -24,10 +24,10 @@ x1=y+1;x2=x1+1;.word foo+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
   exit 3
 x1=y+1;x2=x1+1;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
   exit 0
-  object 388
+  object 332
 x1=y+1;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
   exit 0
-  object 368
+  object 332
 x1=y+1;L1=foo+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
   msg p.s(5) : Error : Failed to evaluate "x1"
   msg p.s(6) : Error : Failed to evaluate "x1"
@@ -335,7 +335,7 @@ x=y;y=5;w=w;.file 1"";.file 1;sw $2,-x($3)
   exit 3
 x=y;y=5;w=w;.file 1"";.file 1;.word x
   exit 0
-  object 508
+  object 492
 x=y;y=foo;w=w;.file 1"";.file 1;.word x
   exit 0
   object 528
@@ -398,10 +398,10 @@ x=y;y=$3;.file 1"a";.file 2"b";.word x
   object 472
 x=y;y=$3;.file 1"a";.file 2"b";y=5;.word x
   exit 0
-  object 492
+  object 472
 x=y;y=$3;y=5;.word x
   exit 0
-  object 512
+  object 492
 x=y;y=$3;.file 1"a";.file 2"b";y=q;.word x
   exit 0
   object 508

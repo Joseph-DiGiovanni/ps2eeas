@@ -87,7 +87,7 @@ pref 1,%lo(x)($3)
   object 492
 pref 1,(y)($3);y=8
   exit 0
-  object 436
+  object 420
 pref 1,(x)($3);x:
   exit 0
   object 492
@@ -265,10 +265,10 @@ pref 1,%lo(x+0x12345)($3)
   object 492
 pref 1,y($3);y=0x8000
   exit 0
-  object 436
+  object 420
 pref 1,y($3);y=0x18000
   exit 0
-  object 436
+  object 420
 lw $2,x($3)
   exit 0
   object 508

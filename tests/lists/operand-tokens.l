@@ -547,10 +547,10 @@ x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.,($6),7;.set nomacro;li $2,x
   exit 3
 a=z+5;.half a+16;z=(z)*1;x=y;a=86;b:
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=(q)*1;a=86;b:
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=(q)*1;w=86;b:
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
@@ -661,64 +661,64 @@ a=z+5;.word a+16;.word a;.word (q)*1;.word 86
   exit 3
 a=z+5;.word a+16;z=1;.word (q)*1;.word 86
   exit 0
-  object 536
+  object 500
 a=z+5;.word a+16;.word q*1;.word 86;z=1
   exit 0
-  object 536
+  object 500
 a=z+5;.half a+16;w=(q)*1;a=86
   exit 0
-  object 548
+  object 528
 a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 548
+  object 528
 a=z+5;.byte a+16;w=(q)*1;a=86
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.dword a+16;w=(q)*1;a=86
   exit 0
-  object 556
+  object 532
 a=z+5;.half a+16;a=86
   exit 0
-  object 512
+  object 492
 a=z+5;.half a+16;a=86*1
   exit 0
-  object 512
+  object 492
 a=z+5;.half a+16;a=86*2
   exit 0
-  object 512
+  object 492
 a=z+5;.half a+16;a=86+3
   exit 0
-  object 512
+  object 492
 a=z+5;.half a+16;a=80;.half 1,2,3
   exit 0
-  object 516
+  object 496
 a=z+5;.half a+16;a=80;.word 1,2,3
   exit 0
-  object 524
+  object 504
 a=z+5;.half a+16;.word (q)*1;a=86
   exit 0
-  object 540
+  object 524
 a=z+5;.half a+16;.half (q)*1;a=86
   exit 0
-  object 536
+  object 520
 a=z+5;.half a;.half (q)*1;a=86
   exit 0
-  object 536
+  object 520
 a=z+5;.half a+16;.half (q)*1;a=1
   exit 0
-  object 536
+  object 520
 a=z+5;.half a+16;.half (q)*1;a=1;z=2
   exit 0
-  object 528
+  object 492
 a=z+5;.half a+16;.half q+1;a=1
   exit 0
-  object 536
+  object 520
 a=z+5;.half a+16;.half q*2;a=1
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.half a+16;.half q-1;a=1
   exit 0
-  object 536
+  object 520
 a=z+5;.half a+16;.half -q;a=1
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -727,46 +727,46 @@ a=z+5;.half a+16;.half 1,2,q;a=1
   exit 3
 a=z+5;.half a+16;.half 1,2,3;a=1
   exit 0
-  object 516
+  object 496
 a=z+5;.half a+16;.half q*2;a=1;q=2
   exit 0
-  object 528
+  object 492
 a=z+5;.half a+16;.half q*1;a=1;q=2
   exit 0
-  object 528
+  object 492
 a=z+5;.half a+16;.half q*1;a=1;.half 7
   exit 0
-  object 540
+  object 524
 a=z+5;.half a+16;.half q*1;a=1;nop
   exit 0
-  object 540
+  object 524
 a=z+5;.half a+16;w=q*1;w=1;a=1
   exit 0
-  object 548
+  object 512
 a=z+5;.half a+16;w=q*1;a=1;w=2
   exit 0
-  object 548
+  object 512
 a=z+5;.half a+16;w=q*1;a=1;w=q
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;addiu $2,$3,a+16;w=(q)*1;a=86
   exit 0
-  object 564
+  object 544
 .set nomacro;a=z+5;addiu $2,$3,a+16;w=(q)*1;a=86
   exit 0
-  object 548
+  object 528
 .set nomacro;a=z+5;lw $2,a+16($3);w=(q)*1;a=86
   exit 0
-  object 548
+  object 528
 a=z+5;lw $2,a+16($3);w=(q)*1;a=86
   exit 0
-  object 564
+  object 544
 a=z+5;lw $2,a+16;w=(q)*1;a=86
   exit 0
-  object 560
+  object 540
 a=z+5;la $2,a+16;w=(q)*1;a=86
   exit 0
-  object 560
+  object 540
 a=z+5;li $2,a+16;w=(q)*1;a=86
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -779,91 +779,91 @@ a=z+5;b a+16;w=(q)*1;a=86
   exit 3
 z=1;a=q+5;.half a+16;w=z*1;a=86
   exit 0
-  object 548
+  object 492
 a=z+5;.half a+16;w=q*2;a=86;b:
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;nop
   exit 0
-  object 552
+  object 532
 a=z+5;.half a+16;w=q*2;a=86;nop
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;nop
   exit 0
-  object 568
+  object 552
 a=z+5;.half a+16;w=q*2;a=86;b:;nop
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b: nop
   exit 0
-  object 568
+  object 552
 a=z+5;.half a+16;w=q*2;a=86;b: nop
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.word 5
   exit 0
-  object 568
+  object 552
 a=z+5;.half a+16;w=q*2;a=86;b:;.word 5
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b: .word 5
   exit 0
-  object 568
+  object 552
 a=z+5;.half a+16;w=q*2;a=86;b: .word 5
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;1:
   exit 0
-  object 548
+  object 528
 a=z+5;.half a+16;w=q*2;a=86;1:
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;c:
   exit 0
-  object 584
+  object 564
 a=z+5;.half a+16;w=q*2;a=86;b:;c:
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.text
   exit 0
-  object 548
+  object 528
 a=z+5;.half a+16;w=q*2;a=86;.text
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.set nomacro
   exit 0
-  object 548
+  object 528
 a=z+5;.half a+16;w=q*2;a=86;.set nomacro
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.align 2
   exit 0
-  object 548
+  object 528
 a=z+5;.half a+16;w=q*2;a=86;.align 2
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.globl q
   exit 0
-  object 548
+  object 528
 a=z+5;.half a+16;w=q*2;a=86;.globl q
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;#x
   exit 0
-  object 548
+  object 528
 a=z+5;.half a+16;w=q*2;a=86;#x
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;#x
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;b:;#x
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b: #x
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;b: #x
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
@@ -887,37 +887,37 @@ a=z+5;.half a+16;w=q*2;a=86;lab
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b: 
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;b: 
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86; b:
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=q*2;a=86; b:
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.text
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;b:;.text
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.align 2
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;b:;.align 2
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.globl q
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;b:;.globl q
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;d=5
   exit 0
-  object 584
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;b:;d=5
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
@@ -929,19 +929,19 @@ a=z+5;.half a+16;w=q*2;a=86;b:;d=q
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;d=1+1
   exit 0
-  object 584
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;b:;d=1+1
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;syscall
   exit 0
-  object 552
+  object 532
 a=z+5;.half a+16;w=q*2;a=86;syscall
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;eret
   exit 0
-  object 552
+  object 532
 a=z+5;.half a+16;w=q*2;a=86;eret
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
@@ -953,61 +953,61 @@ a=z+5;.half a+16;w=q*2;a=86;addu $2,$3,$4
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.space 0
   exit 0
-  object 548
+  object 528
 a=z+5;.half a+16;w=q*2;a=86;.space 0
   msg p.s(6) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.macro m;.endm
   exit 0
-  object 548
+  object 528
 a=z+5;.half a+16;w=q*2;a=86;.macro m;.endm
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.if 1;.endif
   exit 0
-  object 548
+  object 528
 a=z+5;.half a+16;w=q*2;a=86;.if 1;.endif
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.if 0;.endif
   exit 0
-  object 548
+  object 528
 a=z+5;.half a+16;w=q*2;a=86;.if 0;.endif
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.if 0;.endif
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;b:;.if 0;.endif
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.macro m;.endm
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;b:;.macro m;.endm
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.macro m;b:;.endm;m
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;.macro m;b:;.endm;m
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.rept 1;b:;.endr
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;.rept 1;b:;.endr
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.rept 1;nop;.endr
   exit 0
-  object 552
+  object 532
 a=z+5;.half a+16;w=q*2;a=86;.rept 1;nop;.endr
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.rept 1;b:;.endr;nop
   exit 0
-  object 568
+  object 552
 a=z+5;.half a+16;w=q*2;a=86;.rept 1;b:;.endr;nop
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
@@ -1037,25 +1037,25 @@ a=z+5;.half a+16;w=q*2;a=86;add
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.data
   exit 0
-  object 548
+  object 528
 a=z+5;.half a+16;w=q*2;a=86;.data
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.data;c:
   exit 0
-  object 584
+  object 564
 a=z+5;.half a+16;w=q*2;a=86;b:;.data;c:
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.data;c:
   exit 0
-  object 564
+  object 548
 a=z+5;.half a+16;w=q*2;a=86;.data;c:
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;nop;c: .word 5
   exit 0
-  object 572
+  object 556
 .half .;b:;b 3
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1076,25 +1076,25 @@ b:;.byte x;nop
   exit 3
 a=z+5;.word a+16;w=(q)*1;a=86;break
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=(q)*1;a=86;break 8
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=(q)*1;a=86;break 8,9
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=(q)*1;a=86;syscall
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=(q)*1;a=86;syscall 3
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=(q)*1;a=86;visubi $vi1,$vi2,8
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=(q)*1;a=86;visub $vi1,8
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=(q)*1;a=86;cfc2 $2,$3
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1106,25 +1106,25 @@ a=z+5;.word a+16;w=(q)*1;a=86;teq $2,$3
   exit 3
 a=z+5;.word a+16;w=1*(q);a=86;break
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=1*(q);a=86;break 8
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=1*(q);a=86;break 8,9
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=1*(q);a=86;syscall
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=1*(q);a=86;syscall 3
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;w=1*(q);a=86;visubi $vi1,$vi2,8
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=1*(q);a=86;visub $vi1,8
   exit 0
-  object 552
+  object 532
 a=z+5;.word a+16;w=1*(q);a=86;cfc2 $2,$3
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3

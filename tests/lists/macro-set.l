@@ -75,10 +75,10 @@
   object 516
 absq = 0x12345;.text;seq $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;seq $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;seq $5,$6,ext;fwd:
   exit 0
   object 536
@@ -138,10 +138,10 @@ abss = 0x10;.text;seq $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;.set noreorder;seq $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;.set noreorder;seq $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;seqi $5,$6,$7;fwd:
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -219,10 +219,10 @@ abss = 0x10;.text;.set noreorder;seq $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;seqi $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;seqi $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;seqi $5,$6,ext;fwd:
   exit 0
   object 536
@@ -282,10 +282,10 @@ abss = 0x10;.text;seqi $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;.set noreorder;seqi $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;.set noreorder;seqi $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;sne $5,$6,$7;fwd:
   exit 0
   object 444
@@ -363,10 +363,10 @@ abss = 0x10;.text;.set noreorder;seqi $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;sne $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;sne $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;sne $5,$6,ext;fwd:
   exit 0
   object 536
@@ -426,10 +426,10 @@ abss = 0x10;.text;sne $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;.set noreorder;sne $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;.set noreorder;sne $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;snei $5,$6,$7;fwd:
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -507,10 +507,10 @@ abss = 0x10;.text;.set noreorder;sne $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;snei $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;snei $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;snei $5,$6,ext;fwd:
   exit 0
   object 536
@@ -570,10 +570,10 @@ abss = 0x10;.text;snei $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;.set noreorder;snei $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;.set noreorder;snei $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;sge $5,$6,$7;fwd:
   exit 0
   object 444
@@ -651,10 +651,10 @@ abss = 0x10;.text;.set noreorder;snei $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;sge $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;sge $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;sge $5,$6,ext;fwd:
   exit 0
   object 536
@@ -714,10 +714,10 @@ abss = 0x10;.text;sge $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;.set noreorder;sge $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;.set noreorder;sge $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;sgei $5,$6,$7;fwd:
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -795,10 +795,10 @@ abss = 0x10;.text;.set noreorder;sge $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;sgei $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;sgei $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;sgei $5,$6,ext;fwd:
   exit 0
   object 536
@@ -858,10 +858,10 @@ abss = 0x10;.text;sgei $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;.set noreorder;sgei $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;.set noreorder;sgei $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;sgeu $5,$6,$7;fwd:
   exit 0
   object 444
@@ -939,10 +939,10 @@ abss = 0x10;.text;.set noreorder;sgei $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;sgeu $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;sgeu $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;sgeu $5,$6,ext;fwd:
   exit 0
   object 536
@@ -1002,10 +1002,10 @@ abss = 0x10;.text;sgeu $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;.set noreorder;sgeu $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;.set noreorder;sgeu $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;sgeiu $5,$6,$7;fwd:
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -1083,10 +1083,10 @@ abss = 0x10;.text;.set noreorder;sgeu $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;sgeiu $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;sgeiu $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;sgeiu $5,$6,ext;fwd:
   exit 0
   object 536
@@ -1146,10 +1146,10 @@ abss = 0x10;.text;sgeiu $5,$6,abss;fwd:
   object 516
 absq = 0x12345;.text;.set noreorder;sgeiu $5,$6,absq;fwd:
   exit 0
-  object 472
+  object 452
 abss = 0x10;.text;.set noreorder;sgeiu $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;sgt $5,$6,$7;fwd:
   exit 0
   object 440
@@ -1221,10 +1221,10 @@ abss = 0x10;.text;.set noreorder;sgeiu $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;sgt $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;sgt $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;sgt $5,$6,ext;fwd:
   exit 0
   object 532
@@ -1284,10 +1284,10 @@ abss = 0x10;.text;sgt $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;sgt $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;sgt $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;sgti $5,$6,$7;fwd:
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -1359,10 +1359,10 @@ abss = 0x10;.text;.set noreorder;sgt $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;sgti $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;sgti $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;sgti $5,$6,ext;fwd:
   exit 0
   object 532
@@ -1422,10 +1422,10 @@ abss = 0x10;.text;sgti $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;sgti $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;sgti $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;sgtu $5,$6,$7;fwd:
   exit 0
   object 440
@@ -1497,10 +1497,10 @@ abss = 0x10;.text;.set noreorder;sgti $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;sgtu $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;sgtu $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;sgtu $5,$6,ext;fwd:
   exit 0
   object 532
@@ -1560,10 +1560,10 @@ abss = 0x10;.text;sgtu $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;sgtu $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;sgtu $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;sgtiu $5,$6,$7;fwd:
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -1635,10 +1635,10 @@ abss = 0x10;.text;.set noreorder;sgtu $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;sgtiu $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;sgtiu $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;sgtiu $5,$6,ext;fwd:
   exit 0
   object 532
@@ -1698,10 +1698,10 @@ abss = 0x10;.text;sgtiu $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;sgtiu $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;sgtiu $5,$6,abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;sle $5,$6,$7;fwd:
   exit 0
   object 444
@@ -1840,10 +1840,10 @@ abss = 0x10;.text;.set noreorder;sgtiu $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;sle $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;sle $5,$6,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;sle $5,$6,ext;fwd:
   exit 0
   object 532
@@ -1904,10 +1904,10 @@ abss = 0x10;.text;sle $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;sle $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;sle $5,$6,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;slei $5,$6,$7;fwd:
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -2046,10 +2046,10 @@ abss = 0x10;.text;.set noreorder;sle $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;slei $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;slei $5,$6,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;slei $5,$6,ext;fwd:
   exit 0
   object 532
@@ -2110,10 +2110,10 @@ abss = 0x10;.text;slei $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;slei $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;slei $5,$6,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;sleu $5,$6,$7;fwd:
   exit 0
   object 444
@@ -2252,10 +2252,10 @@ abss = 0x10;.text;.set noreorder;slei $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;sleu $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;sleu $5,$6,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;sleu $5,$6,ext;fwd:
   exit 0
   object 532
@@ -2316,10 +2316,10 @@ abss = 0x10;.text;sleu $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;sleu $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;sleu $5,$6,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;sleiu $5,$6,$7;fwd:
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -2458,10 +2458,10 @@ abss = 0x10;.text;.set noreorder;sleu $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;sleiu $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;sleiu $5,$6,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;sleiu $5,$6,ext;fwd:
   exit 0
   object 532
@@ -2522,10 +2522,10 @@ abss = 0x10;.text;sleiu $5,$6,abss;fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;sleiu $5,$6,absq;fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noat;seq $5,$6,$7;fwd:
   exit 0
   object 444

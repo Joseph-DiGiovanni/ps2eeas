@@ -1,6 +1,6 @@
 addiu $2,$3,%lo(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 addiu $2,$3,%lo(b)*1
   exit 0
   object 492
@@ -9,7 +9,7 @@ addiu $2,$3,%lo(b)*1;b:
   object 492
 lui $2,%lo(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%lo(b)*1
   exit 0
   object 492
@@ -18,7 +18,7 @@ lui $2,%lo(b)*1;b:
   object 492
 lw $2,%lo(b)*1($3);b=0x12345
   exit 0
-  object 436
+  object 420
 lw $2,%lo(b)*1($3)
   exit 0
   object 492
@@ -28,7 +28,7 @@ lw $2,%lo(b)*1($3);b:
 lw $2,%lo(b)*1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%lo(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -39,7 +39,7 @@ lw $2,%lo(b)*1;b:
   exit 3
 ori $2,$3,%lo(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 ori $2,$3,%lo(b)*1
   exit 0
   object 492
@@ -48,7 +48,7 @@ ori $2,$3,%lo(b)*1;b:
   object 492
 .word %lo(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .word %lo(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -57,7 +57,7 @@ ori $2,$3,%lo(b)*1;b:
   exit 3
 .half %lo(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .half %lo(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -66,7 +66,7 @@ ori $2,$3,%lo(b)*1;b:
   exit 3
 li $2,%lo(b)*1;b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%lo(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -77,7 +77,7 @@ li $2,%lo(b)*1;b:
   exit 3
 pref 1,%lo(b)*1($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%lo(b)*1($2)
   exit 0
   object 492
@@ -86,7 +86,7 @@ pref 1,%lo(b)*1($2);b:
   object 492
 teqi $2,%lo(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%lo(b)*1
   exit 0
   object 436
@@ -104,7 +104,7 @@ j %lo(b)*1;b:
   exit 3
 x=%lo(b)*1;.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b)*1;.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -113,7 +113,7 @@ x=%lo(b)*1;.word x;b:
   exit 3
 x=%lo(b)*1;addiu $2,$3,x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b)*1;addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -122,7 +122,7 @@ x=%lo(b)*1;addiu $2,$3,x;b:
   exit 3
 slti $2,$3,%lo(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 slti $2,$3,%lo(b)*1
   exit 0
   object 492
@@ -131,7 +131,7 @@ slti $2,$3,%lo(b)*1;b:
   object 492
 .float %lo(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .float %lo(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -140,7 +140,7 @@ slti $2,$3,%lo(b)*1;b:
   exit 3
 beq $2,%lo(b)*1,.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%lo(b)*1,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -151,7 +151,7 @@ beq $2,%lo(b)*1,.;b:
   exit 3
 addu $2,$3,%lo(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 addu $2,$3,%lo(b)*1
   exit 0
   object 492
@@ -161,7 +161,7 @@ addu $2,$3,%lo(b)*1;b:
 la $2,%lo(b)*1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%lo(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -172,7 +172,7 @@ la $2,%lo(b)*1;b:
   exit 3
 la $2,%lo(b)*1($3);b=0x12345
   exit 0
-  object 436
+  object 420
 la $2,%lo(b)*1($3)
   exit 0
   object 492
@@ -190,7 +190,7 @@ la $2,%lo(b)*1($3);b:
   exit 3
 vcallms %lo(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %lo(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -199,7 +199,7 @@ vcallms %lo(b)*1;b:
   exit 3
 addiu $2,$3,1*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 addiu $2,$3,1*%lo(b)
   exit 0
   object 492
@@ -208,7 +208,7 @@ addiu $2,$3,1*%lo(b);b:
   object 492
 lui $2,1*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,1*%lo(b)
   exit 0
   object 492
@@ -217,7 +217,7 @@ lui $2,1*%lo(b);b:
   object 492
 lw $2,1*%lo(b)($3);b=0x12345
   exit 0
-  object 436
+  object 420
 lw $2,1*%lo(b)($3)
   exit 0
   object 492
@@ -227,7 +227,7 @@ lw $2,1*%lo(b)($3);b:
 lw $2,1*%lo(b);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,1*%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -238,7 +238,7 @@ lw $2,1*%lo(b);b:
   exit 3
 ori $2,$3,1*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 ori $2,$3,1*%lo(b)
   exit 0
   object 492
@@ -247,7 +247,7 @@ ori $2,$3,1*%lo(b);b:
   object 492
 .word 1*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 .word 1*%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -256,7 +256,7 @@ ori $2,$3,1*%lo(b);b:
   exit 3
 .half 1*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 .half 1*%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -265,7 +265,7 @@ ori $2,$3,1*%lo(b);b:
   exit 3
 li $2,1*%lo(b);b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,1*%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -276,7 +276,7 @@ li $2,1*%lo(b);b:
   exit 3
 pref 1,1*%lo(b)($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,1*%lo(b)($2)
   exit 0
   object 492
@@ -285,7 +285,7 @@ pref 1,1*%lo(b)($2);b:
   object 492
 teqi $2,1*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,1*%lo(b)
   exit 0
   object 436
@@ -303,7 +303,7 @@ j 1*%lo(b);b:
   exit 3
 x=1*%lo(b);.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=1*%lo(b);.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -312,7 +312,7 @@ x=1*%lo(b);.word x;b:
   exit 3
 x=1*%lo(b);addiu $2,$3,x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=1*%lo(b);addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -321,7 +321,7 @@ x=1*%lo(b);addiu $2,$3,x;b:
   exit 3
 slti $2,$3,1*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 slti $2,$3,1*%lo(b)
   exit 0
   object 492
@@ -330,7 +330,7 @@ slti $2,$3,1*%lo(b);b:
   object 492
 .float 1*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 .float 1*%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -339,7 +339,7 @@ slti $2,$3,1*%lo(b);b:
   exit 3
 beq $2,1*%lo(b),.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,1*%lo(b),.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -350,7 +350,7 @@ beq $2,1*%lo(b),.;b:
   exit 3
 addu $2,$3,1*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 addu $2,$3,1*%lo(b)
   exit 0
   object 492
@@ -360,7 +360,7 @@ addu $2,$3,1*%lo(b);b:
 la $2,1*%lo(b);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,1*%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -371,7 +371,7 @@ la $2,1*%lo(b);b:
   exit 3
 la $2,1*%lo(b)($3);b=0x12345
   exit 0
-  object 436
+  object 420
 la $2,1*%lo(b)($3)
   exit 0
   object 492
@@ -389,7 +389,7 @@ la $2,1*%lo(b)($3);b:
   exit 3
 vcallms 1*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms 1*%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -398,7 +398,7 @@ vcallms 1*%lo(b);b:
   exit 3
 addiu $2,$3,%lo(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 addiu $2,$3,%lo(b)/1
   exit 0
   object 492
@@ -407,7 +407,7 @@ addiu $2,$3,%lo(b)/1;b:
   object 492
 lui $2,%lo(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%lo(b)/1
   exit 0
   object 492
@@ -416,7 +416,7 @@ lui $2,%lo(b)/1;b:
   object 492
 lw $2,%lo(b)/1($3);b=0x12345
   exit 0
-  object 436
+  object 420
 lw $2,%lo(b)/1($3)
   exit 0
   object 492
@@ -426,7 +426,7 @@ lw $2,%lo(b)/1($3);b:
 lw $2,%lo(b)/1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%lo(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -437,7 +437,7 @@ lw $2,%lo(b)/1;b:
   exit 3
 ori $2,$3,%lo(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 ori $2,$3,%lo(b)/1
   exit 0
   object 492
@@ -446,7 +446,7 @@ ori $2,$3,%lo(b)/1;b:
   object 492
 .word %lo(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 .word %lo(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -455,7 +455,7 @@ ori $2,$3,%lo(b)/1;b:
   exit 3
 .half %lo(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 .half %lo(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -464,7 +464,7 @@ ori $2,$3,%lo(b)/1;b:
   exit 3
 li $2,%lo(b)/1;b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%lo(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -475,7 +475,7 @@ li $2,%lo(b)/1;b:
   exit 3
 pref 1,%lo(b)/1($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%lo(b)/1($2)
   exit 0
   object 492
@@ -484,7 +484,7 @@ pref 1,%lo(b)/1($2);b:
   object 492
 teqi $2,%lo(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%lo(b)/1
   exit 0
   object 436
@@ -502,7 +502,7 @@ j %lo(b)/1;b:
   exit 3
 x=%lo(b)/1;.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b)/1;.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -511,7 +511,7 @@ x=%lo(b)/1;.word x;b:
   exit 3
 x=%lo(b)/1;addiu $2,$3,x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b)/1;addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -520,7 +520,7 @@ x=%lo(b)/1;addiu $2,$3,x;b:
   exit 3
 slti $2,$3,%lo(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 slti $2,$3,%lo(b)/1
   exit 0
   object 492
@@ -529,7 +529,7 @@ slti $2,$3,%lo(b)/1;b:
   object 492
 .float %lo(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 .float %lo(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -538,7 +538,7 @@ slti $2,$3,%lo(b)/1;b:
   exit 3
 beq $2,%lo(b)/1,.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%lo(b)/1,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -549,7 +549,7 @@ beq $2,%lo(b)/1,.;b:
   exit 3
 addu $2,$3,%lo(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 addu $2,$3,%lo(b)/1
   exit 0
   object 492
@@ -559,7 +559,7 @@ addu $2,$3,%lo(b)/1;b:
 la $2,%lo(b)/1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%lo(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -570,7 +570,7 @@ la $2,%lo(b)/1;b:
   exit 3
 la $2,%lo(b)/1($3);b=0x12345
   exit 0
-  object 436
+  object 420
 la $2,%lo(b)/1($3)
   exit 0
   object 492
@@ -588,7 +588,7 @@ la $2,%lo(b)/1($3);b:
   exit 3
 vcallms %lo(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %lo(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -597,7 +597,7 @@ vcallms %lo(b)/1;b:
   exit 3
 addiu $2,$3,%hi(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 addiu $2,$3,%hi(b)*1
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -606,7 +606,7 @@ addiu $2,$3,%hi(b)*1;b:
   exit 3
 lui $2,%hi(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%hi(b)*1
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -616,7 +616,7 @@ lui $2,%hi(b)*1;b:
 lw $2,%hi(b)*1($3);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 lw $2,%hi(b)*1($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -628,7 +628,7 @@ lw $2,%hi(b)*1($3);b:
 lw $2,%hi(b)*1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%hi(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -639,7 +639,7 @@ lw $2,%hi(b)*1;b:
   exit 3
 ori $2,$3,%hi(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 ori $2,$3,%hi(b)*1
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -648,7 +648,7 @@ ori $2,$3,%hi(b)*1;b:
   exit 3
 .word %hi(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .word %hi(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -657,7 +657,7 @@ ori $2,$3,%hi(b)*1;b:
   exit 3
 .half %hi(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .half %hi(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -666,7 +666,7 @@ ori $2,$3,%hi(b)*1;b:
   exit 3
 li $2,%hi(b)*1;b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%hi(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -677,7 +677,7 @@ li $2,%hi(b)*1;b:
   exit 3
 pref 1,%hi(b)*1($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%hi(b)*1($2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -686,7 +686,7 @@ pref 1,%hi(b)*1($2);b:
   exit 3
 teqi $2,%hi(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%hi(b)*1
   exit 0
   object 436
@@ -704,7 +704,7 @@ j %hi(b)*1;b:
   exit 3
 x=%hi(b)*1;.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%hi(b)*1;.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -713,7 +713,7 @@ x=%hi(b)*1;.word x;b:
   exit 3
 x=%hi(b)*1;addiu $2,$3,x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%hi(b)*1;addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -722,7 +722,7 @@ x=%hi(b)*1;addiu $2,$3,x;b:
   exit 3
 slti $2,$3,%hi(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 slti $2,$3,%hi(b)*1
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -731,7 +731,7 @@ slti $2,$3,%hi(b)*1;b:
   exit 3
 .float %hi(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .float %hi(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -740,7 +740,7 @@ slti $2,$3,%hi(b)*1;b:
   exit 3
 beq $2,%hi(b)*1,.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%hi(b)*1,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -751,7 +751,7 @@ beq $2,%hi(b)*1,.;b:
   exit 3
 addu $2,$3,%hi(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 addu $2,$3,%hi(b)*1
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -761,7 +761,7 @@ addu $2,$3,%hi(b)*1;b:
 la $2,%hi(b)*1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%hi(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -772,7 +772,7 @@ la $2,%hi(b)*1;b:
   exit 3
 la $2,%hi(b)*1($3);b=0x12345
   exit 0
-  object 436
+  object 420
 la $2,%hi(b)*1($3)
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -781,7 +781,7 @@ la $2,%hi(b)*1($3);b:
   exit 3
 .byte %hi(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .byte %hi(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -790,7 +790,7 @@ la $2,%hi(b)*1($3);b:
   exit 3
 vcallms %hi(b)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %hi(b)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -800,7 +800,7 @@ vcallms %hi(b)*1;b:
 addiu $2,$3,%lo(b)+0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 addiu $2,$3,%lo(b)+0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -811,7 +811,7 @@ addiu $2,$3,%lo(b)+0;b:
   exit 3
 lui $2,%lo(b)+0;b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%lo(b)+0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -821,7 +821,7 @@ lui $2,%lo(b)+0;b:
 lw $2,%lo(b)+0($3);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 lw $2,%lo(b)+0($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -833,7 +833,7 @@ lw $2,%lo(b)+0($3);b:
 lw $2,%lo(b)+0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%lo(b)+0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -845,7 +845,7 @@ lw $2,%lo(b)+0;b:
 ori $2,$3,%lo(b)+0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 ori $2,$3,%lo(b)+0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -856,7 +856,7 @@ ori $2,$3,%lo(b)+0;b:
   exit 3
 .word %lo(b)+0;b=0x12345
   exit 0
-  object 436
+  object 420
 .word %lo(b)+0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -865,7 +865,7 @@ ori $2,$3,%lo(b)+0;b:
   exit 3
 .half %lo(b)+0;b=0x12345
   exit 0
-  object 436
+  object 420
 .half %lo(b)+0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -874,7 +874,7 @@ ori $2,$3,%lo(b)+0;b:
   exit 3
 li $2,%lo(b)+0;b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%lo(b)+0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -885,7 +885,7 @@ li $2,%lo(b)+0;b:
   exit 3
 pref 1,%lo(b)+0($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%lo(b)+0($2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -894,7 +894,7 @@ pref 1,%lo(b)+0($2);b:
   exit 3
 teqi $2,%lo(b)+0;b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%lo(b)+0
   exit 0
   object 436
@@ -912,7 +912,7 @@ j %lo(b)+0;b:
   exit 3
 x=%lo(b)+0;.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b)+0;.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -922,7 +922,7 @@ x=%lo(b)+0;.word x;b:
 x=%lo(b)+0;addiu $2,$3,x;b=0x12345
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 428
 x=%lo(b)+0;addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -932,7 +932,7 @@ x=%lo(b)+0;addiu $2,$3,x;b:
 slti $2,$3,%lo(b)+0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 slti $2,$3,%lo(b)+0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -943,7 +943,7 @@ slti $2,$3,%lo(b)+0;b:
   exit 3
 .float %lo(b)+0;b=0x12345
   exit 0
-  object 436
+  object 420
 .float %lo(b)+0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -952,7 +952,7 @@ slti $2,$3,%lo(b)+0;b:
   exit 3
 beq $2,%lo(b)+0,.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%lo(b)+0,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -964,7 +964,7 @@ beq $2,%lo(b)+0,.;b:
 addu $2,$3,%lo(b)+0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 addu $2,$3,%lo(b)+0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -976,7 +976,7 @@ addu $2,$3,%lo(b)+0;b:
 la $2,%lo(b)+0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%lo(b)+0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -988,7 +988,7 @@ la $2,%lo(b)+0;b:
 la $2,%lo(b)+0($3);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 la $2,%lo(b)+0($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1004,7 +1004,7 @@ la $2,%lo(b)+0($3)
   exit 3
 vcallms %lo(b)+0;b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %lo(b)+0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1013,7 +1013,7 @@ vcallms %lo(b)+0;b:
   exit 3
 addiu $2,$3,%lo(b)*1*1;b=0x12345
   exit 0
-  object 436
+  object 420
 addiu $2,$3,%lo(b)*1*1
   exit 0
   object 492
@@ -1022,7 +1022,7 @@ addiu $2,$3,%lo(b)*1*1;b:
   object 492
 lui $2,%lo(b)*1*1;b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%lo(b)*1*1
   exit 0
   object 492
@@ -1031,7 +1031,7 @@ lui $2,%lo(b)*1*1;b:
   object 492
 lw $2,%lo(b)*1*1($3);b=0x12345
   exit 0
-  object 436
+  object 420
 lw $2,%lo(b)*1*1($3)
   exit 0
   object 492
@@ -1041,7 +1041,7 @@ lw $2,%lo(b)*1*1($3);b:
 lw $2,%lo(b)*1*1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%lo(b)*1*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1052,7 +1052,7 @@ lw $2,%lo(b)*1*1;b:
   exit 3
 ori $2,$3,%lo(b)*1*1;b=0x12345
   exit 0
-  object 436
+  object 420
 ori $2,$3,%lo(b)*1*1
   exit 0
   object 492
@@ -1061,7 +1061,7 @@ ori $2,$3,%lo(b)*1*1;b:
   object 492
 .word %lo(b)*1*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .word %lo(b)*1*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1070,7 +1070,7 @@ ori $2,$3,%lo(b)*1*1;b:
   exit 3
 .half %lo(b)*1*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .half %lo(b)*1*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1079,7 +1079,7 @@ ori $2,$3,%lo(b)*1*1;b:
   exit 3
 li $2,%lo(b)*1*1;b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%lo(b)*1*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1090,7 +1090,7 @@ li $2,%lo(b)*1*1;b:
   exit 3
 pref 1,%lo(b)*1*1($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%lo(b)*1*1($2)
   exit 0
   object 492
@@ -1099,7 +1099,7 @@ pref 1,%lo(b)*1*1($2);b:
   object 492
 teqi $2,%lo(b)*1*1;b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%lo(b)*1*1
   exit 0
   object 436
@@ -1117,7 +1117,7 @@ j %lo(b)*1*1;b:
   exit 3
 x=%lo(b)*1*1;.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b)*1*1;.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -1126,7 +1126,7 @@ x=%lo(b)*1*1;.word x;b:
   exit 3
 x=%lo(b)*1*1;addiu $2,$3,x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b)*1*1;addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -1135,7 +1135,7 @@ x=%lo(b)*1*1;addiu $2,$3,x;b:
   exit 3
 slti $2,$3,%lo(b)*1*1;b=0x12345
   exit 0
-  object 436
+  object 420
 slti $2,$3,%lo(b)*1*1
   exit 0
   object 492
@@ -1144,7 +1144,7 @@ slti $2,$3,%lo(b)*1*1;b:
   object 492
 .float %lo(b)*1*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .float %lo(b)*1*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1153,7 +1153,7 @@ slti $2,$3,%lo(b)*1*1;b:
   exit 3
 beq $2,%lo(b)*1*1,.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%lo(b)*1*1,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1164,7 +1164,7 @@ beq $2,%lo(b)*1*1,.;b:
   exit 3
 addu $2,$3,%lo(b)*1*1;b=0x12345
   exit 0
-  object 436
+  object 420
 addu $2,$3,%lo(b)*1*1
   exit 0
   object 492
@@ -1174,7 +1174,7 @@ addu $2,$3,%lo(b)*1*1;b:
 la $2,%lo(b)*1*1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%lo(b)*1*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1185,7 +1185,7 @@ la $2,%lo(b)*1*1;b:
   exit 3
 la $2,%lo(b)*1*1($3);b=0x12345
   exit 0
-  object 436
+  object 420
 la $2,%lo(b)*1*1($3)
   exit 0
   object 492
@@ -1203,7 +1203,7 @@ la $2,%lo(b)*1*1($3);b:
   exit 3
 vcallms %lo(b)*1*1;b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %lo(b)*1*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1213,7 +1213,7 @@ vcallms %lo(b)*1*1;b:
 addiu $2,$3,%lo(b)*2;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 addiu $2,$3,%lo(b)*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1224,7 +1224,7 @@ addiu $2,$3,%lo(b)*2;b:
   exit 3
 lui $2,%lo(b)*2;b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%lo(b)*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1234,7 +1234,7 @@ lui $2,%lo(b)*2;b:
 lw $2,%lo(b)*2($3);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 lw $2,%lo(b)*2($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1246,7 +1246,7 @@ lw $2,%lo(b)*2($3);b:
 lw $2,%lo(b)*2;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%lo(b)*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1258,7 +1258,7 @@ lw $2,%lo(b)*2;b:
 ori $2,$3,%lo(b)*2;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 ori $2,$3,%lo(b)*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1269,7 +1269,7 @@ ori $2,$3,%lo(b)*2;b:
   exit 3
 .word %lo(b)*2;b=0x12345
   exit 0
-  object 436
+  object 420
 .word %lo(b)*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1278,7 +1278,7 @@ ori $2,$3,%lo(b)*2;b:
   exit 3
 .half %lo(b)*2;b=0x12345
   exit 0
-  object 436
+  object 420
 .half %lo(b)*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1287,7 +1287,7 @@ ori $2,$3,%lo(b)*2;b:
   exit 3
 li $2,%lo(b)*2;b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%lo(b)*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1298,7 +1298,7 @@ li $2,%lo(b)*2;b:
   exit 3
 pref 1,%lo(b)*2($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%lo(b)*2($2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1307,7 +1307,7 @@ pref 1,%lo(b)*2($2);b:
   exit 3
 teqi $2,%lo(b)*2;b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%lo(b)*2
   exit 0
   object 436
@@ -1325,7 +1325,7 @@ j %lo(b)*2;b:
   exit 3
 x=%lo(b)*2;.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b)*2;.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -1335,7 +1335,7 @@ x=%lo(b)*2;.word x;b:
 x=%lo(b)*2;addiu $2,$3,x;b=0x12345
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 428
 x=%lo(b)*2;addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -1345,7 +1345,7 @@ x=%lo(b)*2;addiu $2,$3,x;b:
 slti $2,$3,%lo(b)*2;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 slti $2,$3,%lo(b)*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1356,7 +1356,7 @@ slti $2,$3,%lo(b)*2;b:
   exit 3
 .float %lo(b)*2;b=0x12345
   exit 0
-  object 436
+  object 420
 .float %lo(b)*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1365,7 +1365,7 @@ slti $2,$3,%lo(b)*2;b:
   exit 3
 beq $2,%lo(b)*2,.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%lo(b)*2,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1377,7 +1377,7 @@ beq $2,%lo(b)*2,.;b:
 addu $2,$3,%lo(b)*2;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 addu $2,$3,%lo(b)*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1389,7 +1389,7 @@ addu $2,$3,%lo(b)*2;b:
 la $2,%lo(b)*2;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%lo(b)*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1401,7 +1401,7 @@ la $2,%lo(b)*2;b:
 la $2,%lo(b)*2($3);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 la $2,%lo(b)*2($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1421,7 +1421,7 @@ la $2,%lo(b)*2($3);b:
   exit 3
 vcallms %lo(b)*2;b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %lo(b)*2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1430,7 +1430,7 @@ vcallms %lo(b)*2;b:
   exit 3
 addiu $2,$3,%lo(b*1);b=0x12345
   exit 0
-  object 436
+  object 420
 addiu $2,$3,%lo(b*1)
   exit 0
   object 492
@@ -1439,7 +1439,7 @@ addiu $2,$3,%lo(b*1);b:
   object 492
 lui $2,%lo(b*1);b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%lo(b*1)
   exit 0
   object 492
@@ -1448,7 +1448,7 @@ lui $2,%lo(b*1);b:
   object 492
 lw $2,%lo(b*1)($3);b=0x12345
   exit 0
-  object 436
+  object 420
 lw $2,%lo(b*1)($3)
   exit 0
   object 492
@@ -1458,7 +1458,7 @@ lw $2,%lo(b*1)($3);b:
 lw $2,%lo(b*1);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%lo(b*1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1469,7 +1469,7 @@ lw $2,%lo(b*1);b:
   exit 3
 ori $2,$3,%lo(b*1);b=0x12345
   exit 0
-  object 436
+  object 420
 ori $2,$3,%lo(b*1)
   exit 0
   object 492
@@ -1478,7 +1478,7 @@ ori $2,$3,%lo(b*1);b:
   object 492
 .word %lo(b*1);b=0x12345
   exit 0
-  object 436
+  object 420
 .word %lo(b*1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1487,7 +1487,7 @@ ori $2,$3,%lo(b*1);b:
   exit 3
 .half %lo(b*1);b=0x12345
   exit 0
-  object 436
+  object 420
 .half %lo(b*1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1496,7 +1496,7 @@ ori $2,$3,%lo(b*1);b:
   exit 3
 li $2,%lo(b*1);b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%lo(b*1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1507,7 +1507,7 @@ li $2,%lo(b*1);b:
   exit 3
 pref 1,%lo(b*1)($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%lo(b*1)($2)
   exit 0
   object 492
@@ -1516,7 +1516,7 @@ pref 1,%lo(b*1)($2);b:
   object 492
 teqi $2,%lo(b*1);b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%lo(b*1)
   exit 0
   object 436
@@ -1534,7 +1534,7 @@ j %lo(b*1);b:
   exit 3
 x=%lo(b*1);.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b*1);.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -1543,7 +1543,7 @@ x=%lo(b*1);.word x;b:
   exit 3
 x=%lo(b*1);addiu $2,$3,x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b*1);addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -1552,7 +1552,7 @@ x=%lo(b*1);addiu $2,$3,x;b:
   exit 3
 slti $2,$3,%lo(b*1);b=0x12345
   exit 0
-  object 436
+  object 420
 slti $2,$3,%lo(b*1)
   exit 0
   object 492
@@ -1561,7 +1561,7 @@ slti $2,$3,%lo(b*1);b:
   object 492
 .float %lo(b*1);b=0x12345
   exit 0
-  object 436
+  object 420
 .float %lo(b*1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1570,7 +1570,7 @@ slti $2,$3,%lo(b*1);b:
   exit 3
 beq $2,%lo(b*1),.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%lo(b*1),.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1581,7 +1581,7 @@ beq $2,%lo(b*1),.;b:
   exit 3
 addu $2,$3,%lo(b*1);b=0x12345
   exit 0
-  object 436
+  object 420
 addu $2,$3,%lo(b*1)
   exit 0
   object 492
@@ -1591,7 +1591,7 @@ addu $2,$3,%lo(b*1);b:
 la $2,%lo(b*1);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%lo(b*1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1602,7 +1602,7 @@ la $2,%lo(b*1);b:
   exit 3
 la $2,%lo(b*1)($3);b=0x12345
   exit 0
-  object 436
+  object 420
 la $2,%lo(b*1)($3)
   exit 0
   object 492
@@ -1620,7 +1620,7 @@ la $2,%lo(b*1)($3);b:
   exit 3
 vcallms %lo(b*1);b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %lo(b*1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1629,7 +1629,7 @@ vcallms %lo(b*1);b:
   exit 3
 addiu $2,$3,0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 addiu $2,$3,0*%lo(b)
   exit 0
   object 436
@@ -1638,7 +1638,7 @@ addiu $2,$3,0*%lo(b);b:
   object 436
 lui $2,0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,0*%lo(b)
   exit 0
   object 436
@@ -1647,7 +1647,7 @@ lui $2,0*%lo(b);b:
   object 436
 lw $2,0*%lo(b)($3);b=0x12345
   exit 0
-  object 436
+  object 420
 lw $2,0*%lo(b)($3)
   exit 0
   object 436
@@ -1656,7 +1656,7 @@ lw $2,0*%lo(b)($3);b:
   object 436
 lw $2,0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 lw $2,0*%lo(b)
   exit 0
   object 436
@@ -1665,7 +1665,7 @@ lw $2,0*%lo(b);b:
   object 436
 ori $2,$3,0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 ori $2,$3,0*%lo(b)
   exit 0
   object 436
@@ -1674,7 +1674,7 @@ ori $2,$3,0*%lo(b);b:
   object 436
 .word 0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 .word 0*%lo(b)
   exit 0
   object 436
@@ -1683,7 +1683,7 @@ ori $2,$3,0*%lo(b);b:
   object 436
 .half 0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 .half 0*%lo(b)
   exit 0
   object 436
@@ -1692,7 +1692,7 @@ ori $2,$3,0*%lo(b);b:
   object 436
 li $2,0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 li $2,0*%lo(b)
   exit 0
   object 436
@@ -1701,7 +1701,7 @@ li $2,0*%lo(b);b:
   object 436
 pref 1,0*%lo(b)($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,0*%lo(b)($2)
   exit 0
   object 436
@@ -1710,7 +1710,7 @@ pref 1,0*%lo(b)($2);b:
   object 436
 teqi $2,0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,0*%lo(b)
   exit 0
   object 436
@@ -1719,7 +1719,7 @@ teqi $2,0*%lo(b);b:
   object 436
 j 0*%lo(b);b=0x12345
   exit 0
-  object 440
+  object 424
 j 0*%lo(b)
   exit 0
   object 440
@@ -1728,25 +1728,25 @@ j 0*%lo(b);b:
   object 440
 x=0*%lo(b);.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=0*%lo(b);.word x
   exit 0
-  object 456
+  object 436
 x=0*%lo(b);.word x;b:
   exit 0
-  object 456
+  object 436
 x=0*%lo(b);addiu $2,$3,x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=0*%lo(b);addiu $2,$3,x
   exit 0
-  object 456
+  object 436
 x=0*%lo(b);addiu $2,$3,x;b:
   exit 0
-  object 456
+  object 436
 slti $2,$3,0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 slti $2,$3,0*%lo(b)
   exit 0
   object 436
@@ -1755,7 +1755,7 @@ slti $2,$3,0*%lo(b);b:
   object 436
 .float 0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 .float 0*%lo(b)
   exit 0
   object 436
@@ -1764,7 +1764,7 @@ slti $2,$3,0*%lo(b);b:
   object 436
 beq $2,0*%lo(b),.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,0*%lo(b),.
   exit 0
   object 460
@@ -1773,7 +1773,7 @@ beq $2,0*%lo(b),.;b:
   object 460
 addu $2,$3,0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 addu $2,$3,0*%lo(b)
   exit 0
   object 436
@@ -1782,7 +1782,7 @@ addu $2,$3,0*%lo(b);b:
   object 436
 la $2,0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 la $2,0*%lo(b)
   exit 0
   object 436
@@ -1791,7 +1791,7 @@ la $2,0*%lo(b);b:
   object 436
 la $2,0*%lo(b)($3);b=0x12345
   exit 0
-  object 436
+  object 420
 la $2,0*%lo(b)($3)
   exit 0
   object 436
@@ -1800,7 +1800,7 @@ la $2,0*%lo(b)($3);b:
   object 436
 .byte 0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 .byte 0*%lo(b)
   exit 0
   object 436
@@ -1809,7 +1809,7 @@ la $2,0*%lo(b)($3);b:
   object 436
 vcallms 0*%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms 0*%lo(b)
   exit 0
   object 436
@@ -1818,7 +1818,7 @@ vcallms 0*%lo(b);b:
   object 436
 addiu $2,$3,%lo(b)*1.0;b=0x12345
   exit 0
-  object 436
+  object 420
 addiu $2,$3,%lo(b)*1.0
   exit 0
   object 492
@@ -1827,7 +1827,7 @@ addiu $2,$3,%lo(b)*1.0;b:
   object 492
 lui $2,%lo(b)*1.0;b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%lo(b)*1.0
   exit 0
   object 492
@@ -1836,7 +1836,7 @@ lui $2,%lo(b)*1.0;b:
   object 492
 lw $2,%lo(b)*1.0($3);b=0x12345
   exit 0
-  object 436
+  object 420
 lw $2,%lo(b)*1.0($3)
   exit 0
   object 492
@@ -1846,7 +1846,7 @@ lw $2,%lo(b)*1.0($3);b:
 lw $2,%lo(b)*1.0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%lo(b)*1.0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1857,7 +1857,7 @@ lw $2,%lo(b)*1.0;b:
   exit 3
 ori $2,$3,%lo(b)*1.0;b=0x12345
   exit 0
-  object 436
+  object 420
 ori $2,$3,%lo(b)*1.0
   exit 0
   object 492
@@ -1866,7 +1866,7 @@ ori $2,$3,%lo(b)*1.0;b:
   object 492
 .word %lo(b)*1.0;b=0x12345
   exit 0
-  object 436
+  object 420
 .word %lo(b)*1.0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1881,7 +1881,7 @@ ori $2,$3,%lo(b)*1.0;b:
   exit 3
 li $2,%lo(b)*1.0;b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%lo(b)*1.0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1892,7 +1892,7 @@ li $2,%lo(b)*1.0;b:
   exit 3
 pref 1,%lo(b)*1.0($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%lo(b)*1.0($2)
   exit 0
   object 492
@@ -1901,7 +1901,7 @@ pref 1,%lo(b)*1.0($2);b:
   object 492
 teqi $2,%lo(b)*1.0;b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%lo(b)*1.0
   exit 0
   object 436
@@ -1919,7 +1919,7 @@ j %lo(b)*1.0;b:
   exit 3
 x=%lo(b)*1.0;.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b)*1.0;.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -1928,7 +1928,7 @@ x=%lo(b)*1.0;.word x;b:
   exit 3
 x=%lo(b)*1.0;addiu $2,$3,x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b)*1.0;addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -1937,7 +1937,7 @@ x=%lo(b)*1.0;addiu $2,$3,x;b:
   exit 3
 slti $2,$3,%lo(b)*1.0;b=0x12345
   exit 0
-  object 436
+  object 420
 slti $2,$3,%lo(b)*1.0
   exit 0
   object 492
@@ -1946,7 +1946,7 @@ slti $2,$3,%lo(b)*1.0;b:
   object 492
 .float %lo(b)*1.0;b=0x12345
   exit 0
-  object 436
+  object 420
 .float %lo(b)*1.0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1955,7 +1955,7 @@ slti $2,$3,%lo(b)*1.0;b:
   exit 3
 beq $2,%lo(b)*1.0,.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%lo(b)*1.0,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1966,7 +1966,7 @@ beq $2,%lo(b)*1.0,.;b:
   exit 3
 addu $2,$3,%lo(b)*1.0;b=0x12345
   exit 0
-  object 436
+  object 420
 addu $2,$3,%lo(b)*1.0
   exit 0
   object 492
@@ -1976,7 +1976,7 @@ addu $2,$3,%lo(b)*1.0;b:
 la $2,%lo(b)*1.0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%lo(b)*1.0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1987,7 +1987,7 @@ la $2,%lo(b)*1.0;b:
   exit 3
 la $2,%lo(b)*1.0($3);b=0x12345
   exit 0
-  object 436
+  object 420
 la $2,%lo(b)*1.0($3)
   exit 0
   object 492
@@ -2005,7 +2005,7 @@ la $2,%lo(b)*1.0($3);b:
   exit 3
 vcallms %lo(b)*1.0;b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %lo(b)*1.0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2014,7 +2014,7 @@ vcallms %lo(b)*1.0;b:
   exit 3
 addiu $2,$3,%lo(b+4)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 addiu $2,$3,%lo(b+4)*1
   exit 0
   object 492
@@ -2023,7 +2023,7 @@ addiu $2,$3,%lo(b+4)*1;b:
   object 492
 lui $2,%lo(b+4)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%lo(b+4)*1
   exit 0
   object 492
@@ -2032,7 +2032,7 @@ lui $2,%lo(b+4)*1;b:
   object 492
 lw $2,%lo(b+4)*1($3);b=0x12345
   exit 0
-  object 436
+  object 420
 lw $2,%lo(b+4)*1($3)
   exit 0
   object 492
@@ -2042,7 +2042,7 @@ lw $2,%lo(b+4)*1($3);b:
 lw $2,%lo(b+4)*1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%lo(b+4)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2053,7 +2053,7 @@ lw $2,%lo(b+4)*1;b:
   exit 3
 ori $2,$3,%lo(b+4)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 ori $2,$3,%lo(b+4)*1
   exit 0
   object 492
@@ -2062,7 +2062,7 @@ ori $2,$3,%lo(b+4)*1;b:
   object 492
 .word %lo(b+4)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .word %lo(b+4)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2071,7 +2071,7 @@ ori $2,$3,%lo(b+4)*1;b:
   exit 3
 .half %lo(b+4)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .half %lo(b+4)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2080,7 +2080,7 @@ ori $2,$3,%lo(b+4)*1;b:
   exit 3
 li $2,%lo(b+4)*1;b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%lo(b+4)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2091,7 +2091,7 @@ li $2,%lo(b+4)*1;b:
   exit 3
 pref 1,%lo(b+4)*1($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%lo(b+4)*1($2)
   exit 0
   object 492
@@ -2100,7 +2100,7 @@ pref 1,%lo(b+4)*1($2);b:
   object 492
 teqi $2,%lo(b+4)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%lo(b+4)*1
   exit 0
   object 436
@@ -2118,7 +2118,7 @@ j %lo(b+4)*1;b:
   exit 3
 x=%lo(b+4)*1;.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b+4)*1;.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -2127,7 +2127,7 @@ x=%lo(b+4)*1;.word x;b:
   exit 3
 x=%lo(b+4)*1;addiu $2,$3,x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b+4)*1;addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -2136,7 +2136,7 @@ x=%lo(b+4)*1;addiu $2,$3,x;b:
   exit 3
 slti $2,$3,%lo(b+4)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 slti $2,$3,%lo(b+4)*1
   exit 0
   object 492
@@ -2145,7 +2145,7 @@ slti $2,$3,%lo(b+4)*1;b:
   object 492
 .float %lo(b+4)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .float %lo(b+4)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2154,7 +2154,7 @@ slti $2,$3,%lo(b+4)*1;b:
   exit 3
 beq $2,%lo(b+4)*1,.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%lo(b+4)*1,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2165,7 +2165,7 @@ beq $2,%lo(b+4)*1,.;b:
   exit 3
 addu $2,$3,%lo(b+4)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 addu $2,$3,%lo(b+4)*1
   exit 0
   object 492
@@ -2175,7 +2175,7 @@ addu $2,$3,%lo(b+4)*1;b:
 la $2,%lo(b+4)*1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%lo(b+4)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2186,7 +2186,7 @@ la $2,%lo(b+4)*1;b:
   exit 3
 la $2,%lo(b+4)*1($3);b=0x12345
   exit 0
-  object 436
+  object 420
 la $2,%lo(b+4)*1($3)
   exit 0
   object 492
@@ -2204,7 +2204,7 @@ la $2,%lo(b+4)*1($3);b:
   exit 3
 vcallms %lo(b+4)*1;b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %lo(b+4)*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2214,7 +2214,7 @@ vcallms %lo(b+4)*1;b:
 addiu $2,$3,-%lo(b);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 addiu $2,$3,-%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2225,7 +2225,7 @@ addiu $2,$3,-%lo(b);b:
   exit 3
 lui $2,-%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,-%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2235,7 +2235,7 @@ lui $2,-%lo(b);b:
 lw $2,-%lo(b)($3);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 lw $2,-%lo(b)($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2247,7 +2247,7 @@ lw $2,-%lo(b)($3);b:
 lw $2,-%lo(b);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,-%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2259,7 +2259,7 @@ lw $2,-%lo(b);b:
 ori $2,$3,-%lo(b);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 ori $2,$3,-%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2270,7 +2270,7 @@ ori $2,$3,-%lo(b);b:
   exit 3
 .word -%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 .word -%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2279,7 +2279,7 @@ ori $2,$3,-%lo(b);b:
   exit 3
 .half -%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 .half -%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2299,7 +2299,7 @@ li $2,-%lo(b);b:
   exit 3
 pref 1,-%lo(b)($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,-%lo(b)($2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2308,7 +2308,7 @@ pref 1,-%lo(b)($2);b:
   exit 3
 teqi $2,-%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,-%lo(b)
   exit 0
   object 436
@@ -2326,7 +2326,7 @@ j -%lo(b);b:
   exit 3
 x=-%lo(b);.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=-%lo(b);.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -2336,7 +2336,7 @@ x=-%lo(b);.word x;b:
 x=-%lo(b);addiu $2,$3,x;b=0x12345
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 428
 x=-%lo(b);addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -2346,7 +2346,7 @@ x=-%lo(b);addiu $2,$3,x;b:
 slti $2,$3,-%lo(b);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 slti $2,$3,-%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2357,7 +2357,7 @@ slti $2,$3,-%lo(b);b:
   exit 3
 .float -%lo(b);b=0x12345
   exit 0
-  object 436
+  object 420
 .float -%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2378,7 +2378,7 @@ beq $2,-%lo(b),.;b:
 addu $2,$3,-%lo(b);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 addu $2,$3,-%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2390,7 +2390,7 @@ addu $2,$3,-%lo(b);b:
 la $2,-%lo(b);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,-%lo(b)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2402,7 +2402,7 @@ la $2,-%lo(b);b:
 la $2,-%lo(b)($3);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 la $2,-%lo(b)($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2431,7 +2431,7 @@ vcallms -%lo(b);b:
   exit 3
 addiu $2,$3,%lo(%lo(b));b=0x12345
   exit 0
-  object 436
+  object 420
 addiu $2,$3,%lo(%lo(b))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2440,7 +2440,7 @@ addiu $2,$3,%lo(%lo(b));b:
   exit 3
 lui $2,%lo(%lo(b));b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%lo(%lo(b))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2449,7 +2449,7 @@ lui $2,%lo(%lo(b));b:
   exit 3
 lw $2,%lo(%lo(b))($3);b=0x12345
   exit 0
-  object 436
+  object 420
 lw $2,%lo(%lo(b))($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2459,7 +2459,7 @@ lw $2,%lo(%lo(b))($3);b:
 lw $2,%lo(%lo(b));b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%lo(%lo(b))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2470,7 +2470,7 @@ lw $2,%lo(%lo(b));b:
   exit 3
 ori $2,$3,%lo(%lo(b));b=0x12345
   exit 0
-  object 436
+  object 420
 ori $2,$3,%lo(%lo(b))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2479,7 +2479,7 @@ ori $2,$3,%lo(%lo(b));b:
   exit 3
 .word %lo(%lo(b));b=0x12345
   exit 0
-  object 436
+  object 420
 .word %lo(%lo(b))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2488,7 +2488,7 @@ ori $2,$3,%lo(%lo(b));b:
   exit 3
 .half %lo(%lo(b));b=0x12345
   exit 0
-  object 436
+  object 420
 .half %lo(%lo(b))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2497,7 +2497,7 @@ ori $2,$3,%lo(%lo(b));b:
   exit 3
 li $2,%lo(%lo(b));b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%lo(%lo(b))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2508,7 +2508,7 @@ li $2,%lo(%lo(b));b:
   exit 3
 pref 1,%lo(%lo(b))($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%lo(%lo(b))($2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2517,7 +2517,7 @@ pref 1,%lo(%lo(b))($2);b:
   exit 3
 teqi $2,%lo(%lo(b));b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%lo(%lo(b))
   exit 0
   object 436
@@ -2535,7 +2535,7 @@ j %lo(%lo(b));b:
   exit 3
 x=%lo(%lo(b));.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(%lo(b));.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -2544,7 +2544,7 @@ x=%lo(%lo(b));.word x;b:
   exit 3
 x=%lo(%lo(b));addiu $2,$3,x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(%lo(b));addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -2553,7 +2553,7 @@ x=%lo(%lo(b));addiu $2,$3,x;b:
   exit 3
 slti $2,$3,%lo(%lo(b));b=0x12345
   exit 0
-  object 436
+  object 420
 slti $2,$3,%lo(%lo(b))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2562,7 +2562,7 @@ slti $2,$3,%lo(%lo(b));b:
   exit 3
 .float %lo(%lo(b));b=0x12345
   exit 0
-  object 436
+  object 420
 .float %lo(%lo(b))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2571,7 +2571,7 @@ slti $2,$3,%lo(%lo(b));b:
   exit 3
 beq $2,%lo(%lo(b)),.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%lo(%lo(b)),.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2582,7 +2582,7 @@ beq $2,%lo(%lo(b)),.;b:
   exit 3
 addu $2,$3,%lo(%lo(b));b=0x12345
   exit 0
-  object 436
+  object 420
 addu $2,$3,%lo(%lo(b))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2592,7 +2592,7 @@ addu $2,$3,%lo(%lo(b));b:
 la $2,%lo(%lo(b));b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%lo(%lo(b))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2603,7 +2603,7 @@ la $2,%lo(%lo(b));b:
   exit 3
 la $2,%lo(%lo(b))($3);b=0x12345
   exit 0
-  object 436
+  object 420
 la $2,%lo(%lo(b))($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2621,7 +2621,7 @@ la $2,%lo(%lo(b))($3);b:
   exit 3
 vcallms %lo(%lo(b));b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %lo(%lo(b))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2631,7 +2631,7 @@ vcallms %lo(%lo(b));b:
 addiu $2,$3,%lo(b)&1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 addiu $2,$3,%lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2642,7 +2642,7 @@ addiu $2,$3,%lo(b)&1;b:
   exit 3
 lui $2,%lo(b)&1;b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2652,7 +2652,7 @@ lui $2,%lo(b)&1;b:
 lw $2,%lo(b)&1($3);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 lw $2,%lo(b)&1($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2664,7 +2664,7 @@ lw $2,%lo(b)&1($3);b:
 lw $2,%lo(b)&1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2676,7 +2676,7 @@ lw $2,%lo(b)&1;b:
 ori $2,$3,%lo(b)&1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 ori $2,$3,%lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2687,7 +2687,7 @@ ori $2,$3,%lo(b)&1;b:
   exit 3
 .word %lo(b)&1;b=0x12345
   exit 0
-  object 436
+  object 420
 .word %lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2696,7 +2696,7 @@ ori $2,$3,%lo(b)&1;b:
   exit 3
 .half %lo(b)&1;b=0x12345
   exit 0
-  object 436
+  object 420
 .half %lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2705,7 +2705,7 @@ ori $2,$3,%lo(b)&1;b:
   exit 3
 li $2,%lo(b)&1;b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2716,7 +2716,7 @@ li $2,%lo(b)&1;b:
   exit 3
 pref 1,%lo(b)&1($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%lo(b)&1($2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2725,7 +2725,7 @@ pref 1,%lo(b)&1($2);b:
   exit 3
 teqi $2,%lo(b)&1;b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%lo(b)&1
   exit 0
   object 436
@@ -2743,7 +2743,7 @@ j %lo(b)&1;b:
   exit 3
 x=%lo(b)&1;.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b)&1;.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -2753,7 +2753,7 @@ x=%lo(b)&1;.word x;b:
 x=%lo(b)&1;addiu $2,$3,x;b=0x12345
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 428
 x=%lo(b)&1;addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -2763,7 +2763,7 @@ x=%lo(b)&1;addiu $2,$3,x;b:
 slti $2,$3,%lo(b)&1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 slti $2,$3,%lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2774,7 +2774,7 @@ slti $2,$3,%lo(b)&1;b:
   exit 3
 .float %lo(b)&1;b=0x12345
   exit 0
-  object 436
+  object 420
 .float %lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2783,7 +2783,7 @@ slti $2,$3,%lo(b)&1;b:
   exit 3
 beq $2,%lo(b)&1,.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%lo(b)&1,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2795,7 +2795,7 @@ beq $2,%lo(b)&1,.;b:
 addu $2,$3,%lo(b)&1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 addu $2,$3,%lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2807,7 +2807,7 @@ addu $2,$3,%lo(b)&1;b:
 la $2,%lo(b)&1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2819,7 +2819,7 @@ la $2,%lo(b)&1;b:
 la $2,%lo(b)&1($3);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 la $2,%lo(b)&1($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2830,7 +2830,7 @@ la $2,%lo(b)&1($3);b:
   exit 3
 .byte %lo(b)&1;b=0x12345
   exit 0
-  object 436
+  object 420
 .byte %lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2839,7 +2839,7 @@ la $2,%lo(b)&1($3);b:
   exit 3
 vcallms %lo(b)&1;b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %lo(b)&1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2848,7 +2848,7 @@ vcallms %lo(b)&1;b:
   exit 3
 addiu $2,$3,b*1;b=0x12345
   exit 0
-  object 444
+  object 428
 addiu $2,$3,b*1
   exit 0
   object 508
@@ -2866,7 +2866,7 @@ lui $2,b*1;b:
   object 492
 lw $2,b*1($3);b=0x12345
   exit 0
-  object 444
+  object 428
 lw $2,b*1($3)
   exit 0
   object 508
@@ -2875,7 +2875,7 @@ lw $2,b*1($3);b:
   object 508
 lw $2,b*1;b=0x12345
   exit 0
-  object 440
+  object 424
 lw $2,b*1
   exit 0
   object 504
@@ -2884,7 +2884,7 @@ lw $2,b*1;b:
   object 504
 ori $2,$3,b*1;b=0x12345
   exit 0
-  object 444
+  object 428
 ori $2,$3,b*1
   exit 0
   object 508
@@ -2893,7 +2893,7 @@ ori $2,$3,b*1;b:
   object 508
 .word b*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .word b*1
   exit 0
   object 492
@@ -2911,7 +2911,7 @@ ori $2,$3,b*1;b:
   object 492
 li $2,b*1;b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,b*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2922,7 +2922,7 @@ li $2,b*1;b:
   exit 3
 pref 1,b*1($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,b*1($2)
   exit 0
   object 492
@@ -2931,7 +2931,7 @@ pref 1,b*1($2);b:
   object 492
 teqi $2,b*1;b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,b*1
   exit 0
   object 436
@@ -2949,7 +2949,7 @@ j b*1;b:
   object 496
 x=b*1;.word x;b=0x12345
   exit 0
-  object 512
+  object 492
 x=b*1;.word x
   exit 0
   object 512
@@ -2958,7 +2958,7 @@ x=b*1;.word x;b:
   object 512
 x=b*1;addiu $2,$3,x;b=0x12345
   exit 0
-  object 528
+  object 508
 x=b*1;addiu $2,$3,x
   exit 0
   object 528
@@ -2967,7 +2967,7 @@ x=b*1;addiu $2,$3,x;b:
   object 528
 slti $2,$3,b*1;b=0x12345
   exit 0
-  object 444
+  object 428
 slti $2,$3,b*1
   exit 0
   object 508
@@ -2976,7 +2976,7 @@ slti $2,$3,b*1;b:
   object 508
 .float b*1;b=0x12345
   exit 0
-  object 436
+  object 420
 .float b*1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -2985,7 +2985,7 @@ slti $2,$3,b*1;b:
   exit 3
 beq $2,b*1,.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,b*1,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -2996,7 +2996,7 @@ beq $2,b*1,.;b:
   exit 3
 addu $2,$3,b*1;b=0x12345
   exit 0
-  object 444
+  object 428
 addu $2,$3,b*1
   exit 0
   object 508
@@ -3005,7 +3005,7 @@ addu $2,$3,b*1;b:
   object 508
 la $2,b*1;b=0x12345
   exit 0
-  object 440
+  object 424
 la $2,b*1
   exit 0
   object 504
@@ -3014,7 +3014,7 @@ la $2,b*1;b:
   object 504
 la $2,b*1($3);b=0x12345
   exit 0
-  object 444
+  object 428
 la $2,b*1($3)
   exit 0
   object 508
@@ -3032,7 +3032,7 @@ la $2,b*1($3);b:
   exit 3
 vcallms b*1;b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms b*1
   exit 0
   object 492
@@ -3041,7 +3041,7 @@ vcallms b*1;b:
   object 492
 addiu $2,$3,%hi(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 addiu $2,$3,%hi(b)/1
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -3050,7 +3050,7 @@ addiu $2,$3,%hi(b)/1;b:
   exit 3
 lui $2,%hi(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%hi(b)/1
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -3060,7 +3060,7 @@ lui $2,%hi(b)/1;b:
 lw $2,%hi(b)/1($3);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 lw $2,%hi(b)/1($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3072,7 +3072,7 @@ lw $2,%hi(b)/1($3);b:
 lw $2,%hi(b)/1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%hi(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3083,7 +3083,7 @@ lw $2,%hi(b)/1;b:
   exit 3
 ori $2,$3,%hi(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 ori $2,$3,%hi(b)/1
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -3092,7 +3092,7 @@ ori $2,$3,%hi(b)/1;b:
   exit 3
 .word %hi(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 .word %hi(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -3101,7 +3101,7 @@ ori $2,$3,%hi(b)/1;b:
   exit 3
 .half %hi(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 .half %hi(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -3110,7 +3110,7 @@ ori $2,$3,%hi(b)/1;b:
   exit 3
 li $2,%hi(b)/1;b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%hi(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3121,7 +3121,7 @@ li $2,%hi(b)/1;b:
   exit 3
 pref 1,%hi(b)/1($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%hi(b)/1($2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -3130,7 +3130,7 @@ pref 1,%hi(b)/1($2);b:
   exit 3
 teqi $2,%hi(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%hi(b)/1
   exit 0
   object 436
@@ -3148,7 +3148,7 @@ j %hi(b)/1;b:
   exit 3
 x=%hi(b)/1;.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%hi(b)/1;.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -3157,7 +3157,7 @@ x=%hi(b)/1;.word x;b:
   exit 3
 x=%hi(b)/1;addiu $2,$3,x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%hi(b)/1;addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -3166,7 +3166,7 @@ x=%hi(b)/1;addiu $2,$3,x;b:
   exit 3
 slti $2,$3,%hi(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 slti $2,$3,%hi(b)/1
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -3175,7 +3175,7 @@ slti $2,$3,%hi(b)/1;b:
   exit 3
 .float %hi(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 .float %hi(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -3184,7 +3184,7 @@ slti $2,$3,%hi(b)/1;b:
   exit 3
 beq $2,%hi(b)/1,.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%hi(b)/1,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3195,7 +3195,7 @@ beq $2,%hi(b)/1,.;b:
   exit 3
 addu $2,$3,%hi(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 addu $2,$3,%hi(b)/1
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -3205,7 +3205,7 @@ addu $2,$3,%hi(b)/1;b:
 la $2,%hi(b)/1;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%hi(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3216,7 +3216,7 @@ la $2,%hi(b)/1;b:
   exit 3
 la $2,%hi(b)/1($3);b=0x12345
   exit 0
-  object 436
+  object 420
 la $2,%hi(b)/1($3)
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -3225,7 +3225,7 @@ la $2,%hi(b)/1($3);b:
   exit 3
 .byte %hi(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 .byte %hi(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -3234,7 +3234,7 @@ la $2,%hi(b)/1($3);b:
   exit 3
 vcallms %hi(b)/1;b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %hi(b)/1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -3244,7 +3244,7 @@ vcallms %hi(b)/1;b:
 addiu $2,$3,%lo(b)-0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 addiu $2,$3,%lo(b)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3255,7 +3255,7 @@ addiu $2,$3,%lo(b)-0;b:
   exit 3
 lui $2,%lo(b)-0;b=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%lo(b)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -3265,7 +3265,7 @@ lui $2,%lo(b)-0;b:
 lw $2,%lo(b)-0($3);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 lw $2,%lo(b)-0($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3277,7 +3277,7 @@ lw $2,%lo(b)-0($3);b:
 lw $2,%lo(b)-0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,%lo(b)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3289,7 +3289,7 @@ lw $2,%lo(b)-0;b:
 ori $2,$3,%lo(b)-0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 ori $2,$3,%lo(b)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3300,7 +3300,7 @@ ori $2,$3,%lo(b)-0;b:
   exit 3
 .word %lo(b)-0;b=0x12345
   exit 0
-  object 436
+  object 420
 .word %lo(b)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -3309,7 +3309,7 @@ ori $2,$3,%lo(b)-0;b:
   exit 3
 .half %lo(b)-0;b=0x12345
   exit 0
-  object 436
+  object 420
 .half %lo(b)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -3318,7 +3318,7 @@ ori $2,$3,%lo(b)-0;b:
   exit 3
 li $2,%lo(b)-0;b=0x12345
   exit 0
-  object 440
+  object 424
 li $2,%lo(b)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3329,7 +3329,7 @@ li $2,%lo(b)-0;b:
   exit 3
 pref 1,%lo(b)-0($2);b=0x12345
   exit 0
-  object 436
+  object 420
 pref 1,%lo(b)-0($2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -3338,7 +3338,7 @@ pref 1,%lo(b)-0($2);b:
   exit 3
 teqi $2,%lo(b)-0;b=0x12345
   exit 0
-  object 436
+  object 420
 teqi $2,%lo(b)-0
   exit 0
   object 436
@@ -3356,7 +3356,7 @@ j %lo(b)-0;b:
   exit 3
 x=%lo(b)-0;.word x;b=0x12345
   exit 0
-  object 456
+  object 420
 x=%lo(b)-0;.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -3366,7 +3366,7 @@ x=%lo(b)-0;.word x;b:
 x=%lo(b)-0;addiu $2,$3,x;b=0x12345
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 428
 x=%lo(b)-0;addiu $2,$3,x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -3376,7 +3376,7 @@ x=%lo(b)-0;addiu $2,$3,x;b:
 slti $2,$3,%lo(b)-0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 slti $2,$3,%lo(b)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3387,7 +3387,7 @@ slti $2,$3,%lo(b)-0;b:
   exit 3
 .float %lo(b)-0;b=0x12345
   exit 0
-  object 436
+  object 420
 .float %lo(b)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -3396,7 +3396,7 @@ slti $2,$3,%lo(b)-0;b:
   exit 3
 beq $2,%lo(b)-0,.;b=0x12345
   exit 0
-  object 460
+  object 444
 beq $2,%lo(b)-0,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3408,7 +3408,7 @@ beq $2,%lo(b)-0,.;b:
 addu $2,$3,%lo(b)-0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 addu $2,$3,%lo(b)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3420,7 +3420,7 @@ addu $2,$3,%lo(b)-0;b:
 la $2,%lo(b)-0;b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,%lo(b)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3432,7 +3432,7 @@ la $2,%lo(b)-0;b:
 la $2,%lo(b)-0($3);b=0x12345
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 la $2,%lo(b)-0($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -3452,7 +3452,7 @@ la $2,%lo(b)-0($3);b:
   exit 3
 vcallms %lo(b)-0;b=0x12345
   exit 0
-  object 436
+  object 420
 vcallms %lo(b)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -3662,133 +3662,133 @@ lui $2,0x7fffffffffffffffffffffffffff8000+b;ori $3,b;b=0x7ffffffffffffffffffffff
   exit 3
 lui $2,0x7fffffffffffffffffffffffffff8000+b;b=0x7fffffffffffffffffffffffffff8000
   exit 0
-  object 436
+  object 420
 .octa 0x7fffffffffffffffffffffffffff8000+b;b=0x7fffffffffffffffffffffffffff8000
   exit 0
-  object 452
+  object 436
 .octa b+0x7fffffffffffffffffffffffffff8000;b=0x7fffffffffffffffffffffffffff8000
   exit 0
-  object 452
+  object 436
 .octa b+4;b=0x7fffffffffffffffffffffffffff8000
   exit 0
-  object 452
+  object 436
 .octa b-4;b=0x7fffffffffffffffffffffffffff8000
   exit 0
-  object 452
+  object 436
 .octa b-4;b=0xffffffffffffffff0000000000000001
   exit 0
-  object 452
+  object 436
 .octa b-0x10000000000000001;b=0xffffffffffffffff0000000000000001
   exit 0
-  object 452
+  object 436
 .octa b-0x10000000000000001;b=0x10000000000000001
   exit 0
-  object 452
+  object 436
 .octa b-0x10000000000000001;b=1
   exit 0
-  object 452
+  object 436
 .octa b-0x10000000000000001;b=-1
   exit 0
-  object 452
+  object 436
 .octa b-0x10000000000000333;b=0x444
   exit 0
-  object 452
+  object 436
 .octa (b-0x10000000000000333)*1;b=0x444
   exit 0
-  object 452
+  object 436
 .octa (b-0x10000000000000333)+c;b=0x444;c=0
   exit 0
-  object 468
+  object 436
 .octa b+0x10000000000000333;b=0x444
   exit 0
-  object 452
+  object 436
 lui $2,b+0x10000000000000333;b=-0x10000000000000333
   msg p.s(2) : Error : Value out of range
   exit 3
 lui $2,b-0x10000000000000333;b=0x10000000000000333
   exit 0
-  object 436
+  object 420
 lui $2,b-0x10000000000000333;b=0x10000000000000334
   exit 0
-  object 436
+  object 420
 lui $2,b+0xffffffffffffffff0000000000000001;b=5
   exit 0
-  object 436
+  object 420
 lui $2,b+0xffffffffffffffff0000000000000001;b=0xffffffff
   exit 0
-  object 436
+  object 420
 .float(a+0x10000000000008333)+4;a=0x7fffffffffffffffffffffffffff8000
   exit 0
-  object 436
+  object 420
 .float (a+0x10000000000008333)+4;a=0x7fffffffffffffffffffffffffff8000
   exit 0
-  object 436
+  object 420
 .float a+0x10000000000008333;a=0x7fffffffffffffffffffffffffff8000
   exit 0
-  object 436
+  object 420
 .float a+4;a=0x7fffffffffffffffffffffffffff8000
   exit 0
-  object 436
+  object 420
 .float a;a=0x7fffffffffffffffffffffffffff8000
   exit 0
-  object 436
+  object 420
 .octa (a+0x10000000000008333)+4;a=0x7fffffffffffffffffffffffffff8000
   exit 0
-  object 452
+  object 436
 .octa (a+0x10000000000008333)+4;a=5
   exit 0
-  object 452
+  object 436
 .octa (a+0x10000000000008333)-4;a=5
   exit 0
-  object 452
+  object 436
 .octa (a+0x10000000000008333)-4;a=-5
   exit 0
-  object 452
+  object 436
 .float a;a=0x80000000000000000000000000008337
   exit 0
-  object 436
+  object 420
 .float a;a=0x80000000000000010000000000000337
   exit 0
-  object 436
+  object 420
 .float a;a=0x80000000000000010000000000008337
   exit 0
-  object 436
+  object 420
 .float 0x80000000000000010000000000000337
   exit 0
   object 420
 .float a+0;a=0x80000000000000010000000000000337
   exit 0
-  object 436
+  object 420
 .double a+0;a=0x80000000000000010000000000000337
   exit 0
-  object 444
+  object 428
 a=0x10000000000000333;lqc2 vf2,0x80000000000000000000000000000001+a;lw $2,%lo((a))($3)
   exit 0
-  object 440
+  object 424
 a=0x10000000000000333;lqc2 vf2,0x80000000000000000000000000000001+a;lw $2,%lo(a)($3)
   exit 0
-  object 440
+  object 424
 a=0x10000000000000333;lqc2 vf2,0x80000000000000000000000000000001+a;.word 1,2,%lo(0x10000000000000333)
   exit 0
-  object 448
+  object 432
 a=0x10000000000000333;lqc2 vf2,0x80000000000000000000000000000001+a;.word 1,%lo(0x10000000000000333)
   exit 0
-  object 444
+  object 428
 a=0x10000000000000333;lqc2 vf2,0x80000000000000000000000000000001+a;.word 1,2,3,%lo(0x10000000000000333)
   exit 0
-  object 452
+  object 436
 a=0x10000000000000333;lqc2 vf2,0x80000000000000000000000000000001+a;.word 1,2,3,4,%lo(0x10000000000000333)
   exit 0
-  object 456
+  object 440
 a=0x10000000000000333;lqc2 vf2,0x80000000000000000000000000000001+a;.word 1,2,3,4,5,%lo(0x10000000000000333)
   exit 0
-  object 460
+  object 444
 a=0x10000000000000333;lqc2 vf2,a;.word 1,2,%lo(0x10000000000000333)
   exit 0
-  object 452
+  object 436
 a=0x10000000000000333;lqc2 vf2,a;.word 1,2,3,%lo(0x10000000000000333)
   exit 0
-  object 456
+  object 440
 lqc2 vf2,0x80000000000000000000000000000001;.word 1,%lo(0x10000000000000333)
   exit 0
   object 428
@@ -3986,17 +3986,17 @@ ulw $5,%lo(s-3);s:
   exit 3
 ulw $5,%lo(s-3);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-3);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s-3);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -4008,17 +4008,17 @@ ulw $5,%lo(s+3);s:
   object 504
 ulw $5,%lo(s+3);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+3);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s+3);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+3);.lcomm s,4
   exit 0
   object 568
@@ -4030,17 +4030,17 @@ ulw $5,%lo(s);s:
   object 504
 ulw $5,%lo(s);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s);.lcomm s,4
   exit 0
   object 568
@@ -4052,17 +4052,17 @@ ulw $5,%lo(s-0);s:
   exit 3
 ulw $5,%lo(s-0);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s-0);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -4124,17 +4124,17 @@ ulw $5,%lo(s-0x20000);s:
   exit 3
 ulw $5,%lo(s-0x20000);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0x20000);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0x20000);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s-0x20000);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0x20000);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -4149,11 +4149,11 @@ ulw $5,%hi(s-3);s:
 ulw $5,%hi(s-3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,%hi(s-3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,%hi(s-3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -4161,7 +4161,7 @@ ulw $5,%hi(s-3);s=1.5
 ulw $5,%hi(s-3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,%hi(s-3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -4177,11 +4177,11 @@ ulw $5,%hi(s+3);s:
 ulw $5,%hi(s+3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,%hi(s+3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,%hi(s+3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -4189,7 +4189,7 @@ ulw $5,%hi(s+3);s=1.5
 ulw $5,%hi(s+3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,%hi(s+3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -4231,11 +4231,11 @@ ulw $5,s-3;s:
 ulw $5,s-3;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,s-3;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,s-3;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -4243,7 +4243,7 @@ ulw $5,s-3;s=1.5
   exit 3
 ulw $5,s-3;s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulw $5,s-3;.lcomm s,4
   exit 0
   object 576
@@ -4256,11 +4256,11 @@ ulw $5,s+3;s:
 ulw $5,s+3;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,s+3;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,s+3;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -4268,7 +4268,7 @@ ulw $5,s+3;s=1.5
   exit 3
 ulw $5,s+3;s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulw $5,s+3;.lcomm s,4
   exit 0
   object 576
@@ -4310,17 +4310,17 @@ ulw $5,%lo(s*2);s:
   exit 3
 ulw $5,%lo(s*2);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s*2);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s*2);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s*2);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s*2);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -4335,17 +4335,17 @@ ulw $5,%lo(-s);s:
   exit 3
 ulw $5,%lo(-s);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(-s);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(-s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(-s);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(-s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -4358,16 +4358,16 @@ ulw $5,%lo(.-3);s:
   object 504
 ulw $5,%lo(.-3);s=8
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.-3);s=-1
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.-3);s=1.5
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.-3);s=0x12347fff
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.-3);.lcomm s,4
   exit 0
   object 568
@@ -4379,16 +4379,16 @@ ulw $5,%lo(.+3);s:
   object 504
 ulw $5,%lo(.+3);s=8
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.+3);s=-1
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.+3);s=1.5
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.+3);s=0x12347fff
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.+3);.lcomm s,4
   exit 0
   object 568
@@ -4402,7 +4402,7 @@ ulw $5,%lo(s-0x100000000);s:
   exit 3
 ulw $5,%lo(s-0x100000000);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0x100000000);s=-1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -4425,17 +4425,17 @@ ulw $5,%lo(s+0x7fffffff);s:
   object 504
 ulw $5,%lo(s+0x7fffffff);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+0x7fffffff);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+0x7fffffff);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s+0x7fffffff);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+0x7fffffff);.lcomm s,4
   exit 0
   object 568
@@ -4449,17 +4449,17 @@ ulw $5,%lo(3-s);s:
   exit 3
 ulw $5,%lo(3-s);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(3-s);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(3-s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(3-s);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(3-s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -4475,11 +4475,11 @@ ulw $5,%lo(s-3)+1;s:
 ulw $5,%lo(s-3)+1;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,%lo(s-3)+1;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,%lo(s-3)+1;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -4487,7 +4487,7 @@ ulw $5,%lo(s-3)+1;s=1.5
 ulw $5,%lo(s-3)+1;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 ulw $5,%lo(s-3)+1;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -4500,17 +4500,17 @@ ulw $5,%lo(s+0x7fff);s:
   object 504
 ulw $5,%lo(s+0x7fff);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+0x7fff);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+0x7fff);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s+0x7fff);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+0x7fff);.lcomm s,4
   exit 0
   object 568
@@ -4524,17 +4524,17 @@ ulw $5,%lo(%lo(s));s:
   exit 3
 ulw $5,%lo(%lo(s));s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(%lo(s));s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(%lo(s));s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(%lo(s));s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(%lo(s));.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -4547,17 +4547,17 @@ ulw $5,%lo(s-3)($6);s:
   exit 3
 ulw $5,%lo(s-3)($6);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-3)($6);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-3)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s-3)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-3)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -4569,17 +4569,17 @@ ulw $5,%lo(s+3)($6);s:
   object 504
 ulw $5,%lo(s+3)($6);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+3)($6);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+3)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s+3)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+3)($6);.lcomm s,4
   exit 0
   object 568
@@ -4591,17 +4591,17 @@ ulw $5,%lo(s)($6);s:
   object 504
 ulw $5,%lo(s)($6);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s)($6);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s)($6);.lcomm s,4
   exit 0
   object 568
@@ -4613,17 +4613,17 @@ ulw $5,%lo(s-0)($6);s:
   exit 3
 ulw $5,%lo(s-0)($6);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0)($6);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s-0)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -4685,17 +4685,17 @@ ulw $5,%lo(s-0x20000)($6);s:
   exit 3
 ulw $5,%lo(s-0x20000)($6);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0x20000)($6);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0x20000)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s-0x20000)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0x20000)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -4708,18 +4708,18 @@ ulw $5,%hi(s-3)($6);s:
 ulw $5,%hi(s-3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 ulw $5,%hi(s-3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 ulw $5,%hi(s-3)($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%hi(s-3)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ulw $5,%hi(s-3)($6);.lcomm s,4
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -4732,18 +4732,18 @@ ulw $5,%hi(s+3)($6);s:
 ulw $5,%hi(s+3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 ulw $5,%hi(s+3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 ulw $5,%hi(s+3)($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%hi(s+3)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ulw $5,%hi(s+3)($6);.lcomm s,4
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -4780,11 +4780,11 @@ ulw $5,s-3($6);s:
 ulw $5,s-3($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 ulw $5,s-3($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 ulw $5,s-3($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -4792,7 +4792,7 @@ ulw $5,s-3($6);s=1.5
   exit 3
 ulw $5,s-3($6);s=0x12347fff
   exit 0
-  object 452
+  object 436
 ulw $5,s-3($6);.lcomm s,4
   exit 0
   object 580
@@ -4805,11 +4805,11 @@ ulw $5,s+3($6);s:
 ulw $5,s+3($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 ulw $5,s+3($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 ulw $5,s+3($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -4817,7 +4817,7 @@ ulw $5,s+3($6);s=1.5
   exit 3
 ulw $5,s+3($6);s=0x12347fff
   exit 0
-  object 452
+  object 436
 ulw $5,s+3($6);.lcomm s,4
   exit 0
   object 580
@@ -4859,17 +4859,17 @@ ulw $5,%lo(s*2)($6);s:
   exit 3
 ulw $5,%lo(s*2)($6);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s*2)($6);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s*2)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s*2)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s*2)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -4884,17 +4884,17 @@ ulw $5,%lo(-s)($6);s:
   exit 3
 ulw $5,%lo(-s)($6);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(-s)($6);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(-s)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(-s)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(-s)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -4907,16 +4907,16 @@ ulw $5,%lo(.-3)($6);s:
   object 504
 ulw $5,%lo(.-3)($6);s=8
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.-3)($6);s=-1
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.-3)($6);s=1.5
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.-3)($6);s=0x12347fff
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.-3)($6);.lcomm s,4
   exit 0
   object 568
@@ -4928,16 +4928,16 @@ ulw $5,%lo(.+3)($6);s:
   object 504
 ulw $5,%lo(.+3)($6);s=8
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.+3)($6);s=-1
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.+3)($6);s=1.5
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.+3)($6);s=0x12347fff
   exit 0
-  object 504
+  object 488
 ulw $5,%lo(.+3)($6);.lcomm s,4
   exit 0
   object 568
@@ -4951,7 +4951,7 @@ ulw $5,%lo(s-0x100000000)($6);s:
   exit 3
 ulw $5,%lo(s-0x100000000)($6);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s-0x100000000)($6);s=-1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -4974,17 +4974,17 @@ ulw $5,%lo(s+0x7fffffff)($6);s:
   object 504
 ulw $5,%lo(s+0x7fffffff)($6);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+0x7fffffff)($6);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+0x7fffffff)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s+0x7fffffff)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+0x7fffffff)($6);.lcomm s,4
   exit 0
   object 568
@@ -4998,17 +4998,17 @@ ulw $5,%lo(3-s)($6);s:
   exit 3
 ulw $5,%lo(3-s)($6);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(3-s)($6);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(3-s)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(3-s)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(3-s)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -5024,11 +5024,11 @@ ulw $5,%lo(s-3)+1($6);s:
 ulw $5,%lo(s-3)+1($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 ulw $5,%lo(s-3)+1($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 ulw $5,%lo(s-3)+1($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -5036,7 +5036,7 @@ ulw $5,%lo(s-3)+1($6);s=1.5
 ulw $5,%lo(s-3)+1($6);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 ulw $5,%lo(s-3)+1($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -5049,17 +5049,17 @@ ulw $5,%lo(s+0x7fff)($6);s:
   object 504
 ulw $5,%lo(s+0x7fff)($6);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+0x7fff)($6);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+0x7fff)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(s+0x7fff)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(s+0x7fff)($6);.lcomm s,4
   exit 0
   object 568
@@ -5073,17 +5073,17 @@ ulw $5,%lo(%lo(s))($6);s:
   exit 3
 ulw $5,%lo(%lo(s))($6);s=8
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(%lo(s))($6);s=-1
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(%lo(s))($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulw $5,%lo(%lo(s))($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 ulw $5,%lo(%lo(s))($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -5096,17 +5096,17 @@ ulh $5,%lo(s-3);s:
   exit 3
 ulh $5,%lo(s-3);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-3);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s-3);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -5118,17 +5118,17 @@ ulh $5,%lo(s+3);s:
   object 512
 ulh $5,%lo(s+3);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+3);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s+3);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+3);.lcomm s,4
   exit 0
   object 576
@@ -5140,17 +5140,17 @@ ulh $5,%lo(s);s:
   object 512
 ulh $5,%lo(s);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s);.lcomm s,4
   exit 0
   object 576
@@ -5162,17 +5162,17 @@ ulh $5,%lo(s-0);s:
   exit 3
 ulh $5,%lo(s-0);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s-0);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -5234,17 +5234,17 @@ ulh $5,%lo(s-0x20000);s:
   exit 3
 ulh $5,%lo(s-0x20000);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0x20000);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0x20000);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s-0x20000);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0x20000);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -5257,18 +5257,18 @@ ulh $5,%hi(s-3);s:
 ulh $5,%hi(s-3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 ulh $5,%hi(s-3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 ulh $5,%hi(s-3);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%hi(s-3);s=0x12347fff
   exit 0
-  object 452
+  object 436
 ulh $5,%hi(s-3);.lcomm s,4
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -5281,18 +5281,18 @@ ulh $5,%hi(s+3);s:
 ulh $5,%hi(s+3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 ulh $5,%hi(s+3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 ulh $5,%hi(s+3);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%hi(s+3);s=0x12347fff
   exit 0
-  object 452
+  object 436
 ulh $5,%hi(s+3);.lcomm s,4
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -5329,11 +5329,11 @@ ulh $5,s-3;s:
 ulh $5,s-3;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ulh $5,s-3;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ulh $5,s-3;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -5341,7 +5341,7 @@ ulh $5,s-3;s=1.5
   exit 3
 ulh $5,s-3;s=0x12347fff
   exit 0
-  object 460
+  object 444
 ulh $5,s-3;.lcomm s,4
   exit 0
   object 588
@@ -5354,11 +5354,11 @@ ulh $5,s+3;s:
 ulh $5,s+3;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ulh $5,s+3;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ulh $5,s+3;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -5366,7 +5366,7 @@ ulh $5,s+3;s=1.5
   exit 3
 ulh $5,s+3;s=0x12347fff
   exit 0
-  object 460
+  object 444
 ulh $5,s+3;.lcomm s,4
   exit 0
   object 588
@@ -5408,17 +5408,17 @@ ulh $5,%lo(s*2);s:
   exit 3
 ulh $5,%lo(s*2);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s*2);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s*2);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s*2);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s*2);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -5433,17 +5433,17 @@ ulh $5,%lo(-s);s:
   exit 3
 ulh $5,%lo(-s);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(-s);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(-s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(-s);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(-s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -5456,16 +5456,16 @@ ulh $5,%lo(.-3);s:
   object 512
 ulh $5,%lo(.-3);s=8
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.-3);s=-1
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.-3);s=1.5
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.-3);s=0x12347fff
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.-3);.lcomm s,4
   exit 0
   object 576
@@ -5477,16 +5477,16 @@ ulh $5,%lo(.+3);s:
   object 512
 ulh $5,%lo(.+3);s=8
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.+3);s=-1
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.+3);s=1.5
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.+3);s=0x12347fff
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.+3);.lcomm s,4
   exit 0
   object 576
@@ -5500,7 +5500,7 @@ ulh $5,%lo(s-0x100000000);s:
   exit 3
 ulh $5,%lo(s-0x100000000);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0x100000000);s=-1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -5523,17 +5523,17 @@ ulh $5,%lo(s+0x7fffffff);s:
   object 512
 ulh $5,%lo(s+0x7fffffff);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+0x7fffffff);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+0x7fffffff);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s+0x7fffffff);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+0x7fffffff);.lcomm s,4
   exit 0
   object 576
@@ -5547,17 +5547,17 @@ ulh $5,%lo(3-s);s:
   exit 3
 ulh $5,%lo(3-s);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(3-s);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(3-s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(3-s);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(3-s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -5573,11 +5573,11 @@ ulh $5,%lo(s-3)+1;s:
 ulh $5,%lo(s-3)+1;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ulh $5,%lo(s-3)+1;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ulh $5,%lo(s-3)+1;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -5585,7 +5585,7 @@ ulh $5,%lo(s-3)+1;s=1.5
 ulh $5,%lo(s-3)+1;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ulh $5,%lo(s-3)+1;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -5598,17 +5598,17 @@ ulh $5,%lo(s+0x7fff);s:
   object 512
 ulh $5,%lo(s+0x7fff);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+0x7fff);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+0x7fff);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s+0x7fff);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+0x7fff);.lcomm s,4
   exit 0
   object 576
@@ -5622,17 +5622,17 @@ ulh $5,%lo(%lo(s));s:
   exit 3
 ulh $5,%lo(%lo(s));s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(%lo(s));s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(%lo(s));s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(%lo(s));s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(%lo(s));.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -5645,17 +5645,17 @@ ulh $5,%lo(s-3)($6);s:
   exit 3
 ulh $5,%lo(s-3)($6);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-3)($6);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-3)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s-3)($6);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-3)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -5667,17 +5667,17 @@ ulh $5,%lo(s+3)($6);s:
   object 512
 ulh $5,%lo(s+3)($6);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+3)($6);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+3)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s+3)($6);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+3)($6);.lcomm s,4
   exit 0
   object 576
@@ -5689,17 +5689,17 @@ ulh $5,%lo(s)($6);s:
   object 512
 ulh $5,%lo(s)($6);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s)($6);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s)($6);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s)($6);.lcomm s,4
   exit 0
   object 576
@@ -5711,17 +5711,17 @@ ulh $5,%lo(s-0)($6);s:
   exit 3
 ulh $5,%lo(s-0)($6);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0)($6);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s-0)($6);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -5783,17 +5783,17 @@ ulh $5,%lo(s-0x20000)($6);s:
   exit 3
 ulh $5,%lo(s-0x20000)($6);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0x20000)($6);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0x20000)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s-0x20000)($6);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0x20000)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -5808,11 +5808,11 @@ ulh $5,%hi(s-3)($6);s:
 ulh $5,%hi(s-3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,%hi(s-3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,%hi(s-3)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -5820,7 +5820,7 @@ ulh $5,%hi(s-3)($6);s=1.5
 ulh $5,%hi(s-3)($6);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,%hi(s-3)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -5836,11 +5836,11 @@ ulh $5,%hi(s+3)($6);s:
 ulh $5,%hi(s+3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,%hi(s+3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,%hi(s+3)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -5848,7 +5848,7 @@ ulh $5,%hi(s+3)($6);s=1.5
 ulh $5,%hi(s+3)($6);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,%hi(s+3)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -5890,11 +5890,11 @@ ulh $5,s-3($6);s:
 ulh $5,s-3($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,s-3($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,s-3($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -5902,7 +5902,7 @@ ulh $5,s-3($6);s=1.5
   exit 3
 ulh $5,s-3($6);s=0x12347fff
   exit 0
-  object 456
+  object 440
 ulh $5,s-3($6);.lcomm s,4
   exit 0
   object 584
@@ -5915,11 +5915,11 @@ ulh $5,s+3($6);s:
 ulh $5,s+3($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,s+3($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,s+3($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -5927,7 +5927,7 @@ ulh $5,s+3($6);s=1.5
   exit 3
 ulh $5,s+3($6);s=0x12347fff
   exit 0
-  object 456
+  object 440
 ulh $5,s+3($6);.lcomm s,4
   exit 0
   object 584
@@ -5969,17 +5969,17 @@ ulh $5,%lo(s*2)($6);s:
   exit 3
 ulh $5,%lo(s*2)($6);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s*2)($6);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s*2)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s*2)($6);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s*2)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -5994,17 +5994,17 @@ ulh $5,%lo(-s)($6);s:
   exit 3
 ulh $5,%lo(-s)($6);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(-s)($6);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(-s)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(-s)($6);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(-s)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -6017,16 +6017,16 @@ ulh $5,%lo(.-3)($6);s:
   object 512
 ulh $5,%lo(.-3)($6);s=8
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.-3)($6);s=-1
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.-3)($6);s=1.5
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.-3)($6);s=0x12347fff
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.-3)($6);.lcomm s,4
   exit 0
   object 576
@@ -6038,16 +6038,16 @@ ulh $5,%lo(.+3)($6);s:
   object 512
 ulh $5,%lo(.+3)($6);s=8
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.+3)($6);s=-1
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.+3)($6);s=1.5
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.+3)($6);s=0x12347fff
   exit 0
-  object 512
+  object 496
 ulh $5,%lo(.+3)($6);.lcomm s,4
   exit 0
   object 576
@@ -6061,7 +6061,7 @@ ulh $5,%lo(s-0x100000000)($6);s:
   exit 3
 ulh $5,%lo(s-0x100000000)($6);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s-0x100000000)($6);s=-1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -6084,17 +6084,17 @@ ulh $5,%lo(s+0x7fffffff)($6);s:
   object 512
 ulh $5,%lo(s+0x7fffffff)($6);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+0x7fffffff)($6);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+0x7fffffff)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s+0x7fffffff)($6);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+0x7fffffff)($6);.lcomm s,4
   exit 0
   object 576
@@ -6108,17 +6108,17 @@ ulh $5,%lo(3-s)($6);s:
   exit 3
 ulh $5,%lo(3-s)($6);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(3-s)($6);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(3-s)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(3-s)($6);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(3-s)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -6134,11 +6134,11 @@ ulh $5,%lo(s-3)+1($6);s:
 ulh $5,%lo(s-3)+1($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,%lo(s-3)+1($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,%lo(s-3)+1($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -6146,7 +6146,7 @@ ulh $5,%lo(s-3)+1($6);s=1.5
 ulh $5,%lo(s-3)+1($6);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 440
 ulh $5,%lo(s-3)+1($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -6159,17 +6159,17 @@ ulh $5,%lo(s+0x7fff)($6);s:
   object 512
 ulh $5,%lo(s+0x7fff)($6);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+0x7fff)($6);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+0x7fff)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(s+0x7fff)($6);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(s+0x7fff)($6);.lcomm s,4
   exit 0
   object 576
@@ -6183,17 +6183,17 @@ ulh $5,%lo(%lo(s))($6);s:
   exit 3
 ulh $5,%lo(%lo(s))($6);s=8
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(%lo(s))($6);s=-1
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(%lo(s))($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ulh $5,%lo(%lo(s))($6);s=0x12347fff
   exit 0
-  object 448
+  object 432
 ulh $5,%lo(%lo(s))($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -6206,17 +6206,17 @@ ush $5,%lo(s-3);s:
   exit 3
 ush $5,%lo(s-3);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-3);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s-3);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -6228,17 +6228,17 @@ ush $5,%lo(s+3);s:
   object 508
 ush $5,%lo(s+3);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+3);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s+3);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+3);.lcomm s,4
   exit 0
   object 572
@@ -6250,17 +6250,17 @@ ush $5,%lo(s);s:
   object 508
 ush $5,%lo(s);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s);.lcomm s,4
   exit 0
   object 572
@@ -6272,17 +6272,17 @@ ush $5,%lo(s-0);s:
   exit 3
 ush $5,%lo(s-0);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s-0);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -6344,17 +6344,17 @@ ush $5,%lo(s-0x20000);s:
   exit 3
 ush $5,%lo(s-0x20000);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0x20000);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0x20000);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s-0x20000);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0x20000);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -6369,11 +6369,11 @@ ush $5,%hi(s-3);s:
 ush $5,%hi(s-3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,%hi(s-3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,%hi(s-3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -6381,7 +6381,7 @@ ush $5,%hi(s-3);s=1.5
 ush $5,%hi(s-3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,%hi(s-3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -6397,11 +6397,11 @@ ush $5,%hi(s+3);s:
 ush $5,%hi(s+3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,%hi(s+3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,%hi(s+3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -6409,7 +6409,7 @@ ush $5,%hi(s+3);s=1.5
 ush $5,%hi(s+3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,%hi(s+3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -6451,11 +6451,11 @@ ush $5,s-3;s:
 ush $5,s-3;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,s-3;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,s-3;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -6463,7 +6463,7 @@ ush $5,s-3;s=1.5
   exit 3
 ush $5,s-3;s=0x12347fff
   exit 0
-  object 464
+  object 448
 ush $5,s-3;.lcomm s,4
   exit 0
   object 592
@@ -6476,11 +6476,11 @@ ush $5,s+3;s:
 ush $5,s+3;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,s+3;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,s+3;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -6488,7 +6488,7 @@ ush $5,s+3;s=1.5
   exit 3
 ush $5,s+3;s=0x12347fff
   exit 0
-  object 464
+  object 448
 ush $5,s+3;.lcomm s,4
   exit 0
   object 592
@@ -6530,17 +6530,17 @@ ush $5,%lo(s*2);s:
   exit 3
 ush $5,%lo(s*2);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s*2);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s*2);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s*2);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s*2);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -6555,17 +6555,17 @@ ush $5,%lo(-s);s:
   exit 3
 ush $5,%lo(-s);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(-s);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(-s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(-s);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(-s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -6578,16 +6578,16 @@ ush $5,%lo(.-3);s:
   object 508
 ush $5,%lo(.-3);s=8
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.-3);s=-1
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.-3);s=1.5
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.-3);s=0x12347fff
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.-3);.lcomm s,4
   exit 0
   object 572
@@ -6599,16 +6599,16 @@ ush $5,%lo(.+3);s:
   object 508
 ush $5,%lo(.+3);s=8
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.+3);s=-1
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.+3);s=1.5
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.+3);s=0x12347fff
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.+3);.lcomm s,4
   exit 0
   object 572
@@ -6622,7 +6622,7 @@ ush $5,%lo(s-0x100000000);s:
   exit 3
 ush $5,%lo(s-0x100000000);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0x100000000);s=-1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -6645,17 +6645,17 @@ ush $5,%lo(s+0x7fffffff);s:
   object 508
 ush $5,%lo(s+0x7fffffff);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+0x7fffffff);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+0x7fffffff);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s+0x7fffffff);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+0x7fffffff);.lcomm s,4
   exit 0
   object 572
@@ -6669,17 +6669,17 @@ ush $5,%lo(3-s);s:
   exit 3
 ush $5,%lo(3-s);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(3-s);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(3-s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(3-s);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(3-s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -6695,11 +6695,11 @@ ush $5,%lo(s-3)+1;s:
 ush $5,%lo(s-3)+1;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,%lo(s-3)+1;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,%lo(s-3)+1;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -6707,7 +6707,7 @@ ush $5,%lo(s-3)+1;s=1.5
 ush $5,%lo(s-3)+1;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 448
 ush $5,%lo(s-3)+1;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -6720,17 +6720,17 @@ ush $5,%lo(s+0x7fff);s:
   object 508
 ush $5,%lo(s+0x7fff);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+0x7fff);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+0x7fff);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s+0x7fff);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+0x7fff);.lcomm s,4
   exit 0
   object 572
@@ -6744,17 +6744,17 @@ ush $5,%lo(%lo(s));s:
   exit 3
 ush $5,%lo(%lo(s));s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(%lo(s));s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(%lo(s));s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(%lo(s));s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(%lo(s));.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -6767,17 +6767,17 @@ ush $5,%lo(s-3)($6);s:
   exit 3
 ush $5,%lo(s-3)($6);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-3)($6);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-3)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s-3)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-3)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -6789,17 +6789,17 @@ ush $5,%lo(s+3)($6);s:
   object 508
 ush $5,%lo(s+3)($6);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+3)($6);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+3)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s+3)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+3)($6);.lcomm s,4
   exit 0
   object 572
@@ -6811,17 +6811,17 @@ ush $5,%lo(s)($6);s:
   object 508
 ush $5,%lo(s)($6);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s)($6);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s)($6);.lcomm s,4
   exit 0
   object 572
@@ -6833,17 +6833,17 @@ ush $5,%lo(s-0)($6);s:
   exit 3
 ush $5,%lo(s-0)($6);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0)($6);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s-0)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -6905,17 +6905,17 @@ ush $5,%lo(s-0x20000)($6);s:
   exit 3
 ush $5,%lo(s-0x20000)($6);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0x20000)($6);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0x20000)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s-0x20000)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0x20000)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -6928,18 +6928,18 @@ ush $5,%hi(s-3)($6);s:
 ush $5,%hi(s-3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ush $5,%hi(s-3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ush $5,%hi(s-3)($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%hi(s-3)($6);s=0x12347fff
   exit 0
-  object 460
+  object 444
 ush $5,%hi(s-3)($6);.lcomm s,4
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -6952,18 +6952,18 @@ ush $5,%hi(s+3)($6);s:
 ush $5,%hi(s+3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ush $5,%hi(s+3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ush $5,%hi(s+3)($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%hi(s+3)($6);s=0x12347fff
   exit 0
-  object 460
+  object 444
 ush $5,%hi(s+3)($6);.lcomm s,4
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -7000,11 +7000,11 @@ ush $5,s-3($6);s:
 ush $5,s-3($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 468
+  object 452
 ush $5,s-3($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 468
+  object 452
 ush $5,s-3($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -7012,7 +7012,7 @@ ush $5,s-3($6);s=1.5
   exit 3
 ush $5,s-3($6);s=0x12347fff
   exit 0
-  object 468
+  object 452
 ush $5,s-3($6);.lcomm s,4
   exit 0
   object 596
@@ -7025,11 +7025,11 @@ ush $5,s+3($6);s:
 ush $5,s+3($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 468
+  object 452
 ush $5,s+3($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 468
+  object 452
 ush $5,s+3($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -7037,7 +7037,7 @@ ush $5,s+3($6);s=1.5
   exit 3
 ush $5,s+3($6);s=0x12347fff
   exit 0
-  object 468
+  object 452
 ush $5,s+3($6);.lcomm s,4
   exit 0
   object 596
@@ -7079,17 +7079,17 @@ ush $5,%lo(s*2)($6);s:
   exit 3
 ush $5,%lo(s*2)($6);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s*2)($6);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s*2)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s*2)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s*2)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7104,17 +7104,17 @@ ush $5,%lo(-s)($6);s:
   exit 3
 ush $5,%lo(-s)($6);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(-s)($6);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(-s)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(-s)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(-s)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7127,16 +7127,16 @@ ush $5,%lo(.-3)($6);s:
   object 508
 ush $5,%lo(.-3)($6);s=8
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.-3)($6);s=-1
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.-3)($6);s=1.5
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.-3)($6);s=0x12347fff
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.-3)($6);.lcomm s,4
   exit 0
   object 572
@@ -7148,16 +7148,16 @@ ush $5,%lo(.+3)($6);s:
   object 508
 ush $5,%lo(.+3)($6);s=8
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.+3)($6);s=-1
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.+3)($6);s=1.5
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.+3)($6);s=0x12347fff
   exit 0
-  object 508
+  object 492
 ush $5,%lo(.+3)($6);.lcomm s,4
   exit 0
   object 572
@@ -7171,7 +7171,7 @@ ush $5,%lo(s-0x100000000)($6);s:
   exit 3
 ush $5,%lo(s-0x100000000)($6);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s-0x100000000)($6);s=-1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -7194,17 +7194,17 @@ ush $5,%lo(s+0x7fffffff)($6);s:
   object 508
 ush $5,%lo(s+0x7fffffff)($6);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+0x7fffffff)($6);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+0x7fffffff)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s+0x7fffffff)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+0x7fffffff)($6);.lcomm s,4
   exit 0
   object 572
@@ -7218,17 +7218,17 @@ ush $5,%lo(3-s)($6);s:
   exit 3
 ush $5,%lo(3-s)($6);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(3-s)($6);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(3-s)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(3-s)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(3-s)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7244,11 +7244,11 @@ ush $5,%lo(s-3)+1($6);s:
 ush $5,%lo(s-3)+1($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 468
+  object 452
 ush $5,%lo(s-3)+1($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 468
+  object 452
 ush $5,%lo(s-3)+1($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -7256,7 +7256,7 @@ ush $5,%lo(s-3)+1($6);s=1.5
 ush $5,%lo(s-3)+1($6);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 468
+  object 452
 ush $5,%lo(s-3)+1($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7269,17 +7269,17 @@ ush $5,%lo(s+0x7fff)($6);s:
   object 508
 ush $5,%lo(s+0x7fff)($6);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+0x7fff)($6);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+0x7fff)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(s+0x7fff)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(s+0x7fff)($6);.lcomm s,4
   exit 0
   object 572
@@ -7293,17 +7293,17 @@ ush $5,%lo(%lo(s))($6);s:
   exit 3
 ush $5,%lo(%lo(s))($6);s=8
   exit 0
-  object 444
+  object 428
 ush $5,%lo(%lo(s))($6);s=-1
   exit 0
-  object 444
+  object 428
 ush $5,%lo(%lo(s))($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 ush $5,%lo(%lo(s))($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 ush $5,%lo(%lo(s))($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7316,17 +7316,17 @@ usd $5,%lo(s-3);s:
   exit 3
 usd $5,%lo(s-3);s=8
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s-3);s=-1
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s-3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 usd $5,%lo(s-3);s=0x12347fff
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s-3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -7338,17 +7338,17 @@ usd $5,%lo(s+3);s:
   object 504
 usd $5,%lo(s+3);s=8
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s+3);s=-1
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s+3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 usd $5,%lo(s+3);s=0x12347fff
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s+3);.lcomm s,4
   exit 0
   object 568
@@ -7360,17 +7360,17 @@ usd $5,%lo(s);s:
   object 504
 usd $5,%lo(s);s=8
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s);s=-1
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 usd $5,%lo(s);s=0x12347fff
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s);.lcomm s,4
   exit 0
   object 568
@@ -7382,17 +7382,17 @@ usd $5,%lo(s-0);s:
   exit 3
 usd $5,%lo(s-0);s=8
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s-0);s=-1
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s-0);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 usd $5,%lo(s-0);s=0x12347fff
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s-0);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -7454,17 +7454,17 @@ usd $5,%lo(s-0x20000);s:
   exit 3
 usd $5,%lo(s-0x20000);s=8
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s-0x20000);s=-1
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s-0x20000);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 usd $5,%lo(s-0x20000);s=0x12347fff
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s-0x20000);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -7479,11 +7479,11 @@ usd $5,%hi(s-3);s:
 usd $5,%hi(s-3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,%hi(s-3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,%hi(s-3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -7491,7 +7491,7 @@ usd $5,%hi(s-3);s=1.5
 usd $5,%hi(s-3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,%hi(s-3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7507,11 +7507,11 @@ usd $5,%hi(s+3);s:
 usd $5,%hi(s+3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,%hi(s+3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,%hi(s+3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -7519,7 +7519,7 @@ usd $5,%hi(s+3);s=1.5
 usd $5,%hi(s+3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,%hi(s+3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7561,11 +7561,11 @@ usd $5,s-3;s:
 usd $5,s-3;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,s-3;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,s-3;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -7573,7 +7573,7 @@ usd $5,s-3;s=1.5
   exit 3
 usd $5,s-3;s=0x12347fff
   exit 0
-  object 448
+  object 432
 usd $5,s-3;.lcomm s,4
   exit 0
   object 576
@@ -7586,11 +7586,11 @@ usd $5,s+3;s:
 usd $5,s+3;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,s+3;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,s+3;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -7598,7 +7598,7 @@ usd $5,s+3;s=1.5
   exit 3
 usd $5,s+3;s=0x12347fff
   exit 0
-  object 448
+  object 432
 usd $5,s+3;.lcomm s,4
   exit 0
   object 576
@@ -7640,17 +7640,17 @@ usd $5,%lo(s*2);s:
   exit 3
 usd $5,%lo(s*2);s=8
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s*2);s=-1
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s*2);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 usd $5,%lo(s*2);s=0x12347fff
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s*2);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7665,17 +7665,17 @@ usd $5,%lo(-s);s:
   exit 3
 usd $5,%lo(-s);s=8
   exit 0
-  object 440
+  object 424
 usd $5,%lo(-s);s=-1
   exit 0
-  object 440
+  object 424
 usd $5,%lo(-s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 usd $5,%lo(-s);s=0x12347fff
   exit 0
-  object 440
+  object 424
 usd $5,%lo(-s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7688,16 +7688,16 @@ usd $5,%lo(.-3);s:
   object 504
 usd $5,%lo(.-3);s=8
   exit 0
-  object 504
+  object 488
 usd $5,%lo(.-3);s=-1
   exit 0
-  object 504
+  object 488
 usd $5,%lo(.-3);s=1.5
   exit 0
-  object 504
+  object 488
 usd $5,%lo(.-3);s=0x12347fff
   exit 0
-  object 504
+  object 488
 usd $5,%lo(.-3);.lcomm s,4
   exit 0
   object 568
@@ -7709,16 +7709,16 @@ usd $5,%lo(.+3);s:
   object 504
 usd $5,%lo(.+3);s=8
   exit 0
-  object 504
+  object 488
 usd $5,%lo(.+3);s=-1
   exit 0
-  object 504
+  object 488
 usd $5,%lo(.+3);s=1.5
   exit 0
-  object 504
+  object 488
 usd $5,%lo(.+3);s=0x12347fff
   exit 0
-  object 504
+  object 488
 usd $5,%lo(.+3);.lcomm s,4
   exit 0
   object 568
@@ -7732,7 +7732,7 @@ usd $5,%lo(s-0x100000000);s:
   exit 3
 usd $5,%lo(s-0x100000000);s=8
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s-0x100000000);s=-1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -7755,17 +7755,17 @@ usd $5,%lo(s+0x7fffffff);s:
   object 504
 usd $5,%lo(s+0x7fffffff);s=8
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s+0x7fffffff);s=-1
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s+0x7fffffff);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 usd $5,%lo(s+0x7fffffff);s=0x12347fff
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s+0x7fffffff);.lcomm s,4
   exit 0
   object 568
@@ -7779,17 +7779,17 @@ usd $5,%lo(3-s);s:
   exit 3
 usd $5,%lo(3-s);s=8
   exit 0
-  object 440
+  object 424
 usd $5,%lo(3-s);s=-1
   exit 0
-  object 440
+  object 424
 usd $5,%lo(3-s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 usd $5,%lo(3-s);s=0x12347fff
   exit 0
-  object 440
+  object 424
 usd $5,%lo(3-s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7805,11 +7805,11 @@ usd $5,%lo(s-3)+1;s:
 usd $5,%lo(s-3)+1;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,%lo(s-3)+1;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,%lo(s-3)+1;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -7817,7 +7817,7 @@ usd $5,%lo(s-3)+1;s=1.5
 usd $5,%lo(s-3)+1;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 usd $5,%lo(s-3)+1;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7830,17 +7830,17 @@ usd $5,%lo(s+0x7fff);s:
   object 504
 usd $5,%lo(s+0x7fff);s=8
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s+0x7fff);s=-1
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s+0x7fff);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 usd $5,%lo(s+0x7fff);s=0x12347fff
   exit 0
-  object 440
+  object 424
 usd $5,%lo(s+0x7fff);.lcomm s,4
   exit 0
   object 568
@@ -7854,17 +7854,17 @@ usd $5,%lo(%lo(s));s:
   exit 3
 usd $5,%lo(%lo(s));s=8
   exit 0
-  object 440
+  object 424
 usd $5,%lo(%lo(s));s=-1
   exit 0
-  object 440
+  object 424
 usd $5,%lo(%lo(s));s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 usd $5,%lo(%lo(s));s=0x12347fff
   exit 0
-  object 440
+  object 424
 usd $5,%lo(%lo(s));.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -7877,17 +7877,17 @@ uld $5,%lo(s-3)($6);s:
   exit 3
 uld $5,%lo(s-3)($6);s=8
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s-3)($6);s=-1
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s-3)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%lo(s-3)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s-3)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -7899,17 +7899,17 @@ uld $5,%lo(s+3)($6);s:
   object 504
 uld $5,%lo(s+3)($6);s=8
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s+3)($6);s=-1
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s+3)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%lo(s+3)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s+3)($6);.lcomm s,4
   exit 0
   object 568
@@ -7921,17 +7921,17 @@ uld $5,%lo(s)($6);s:
   object 504
 uld $5,%lo(s)($6);s=8
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s)($6);s=-1
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%lo(s)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s)($6);.lcomm s,4
   exit 0
   object 568
@@ -7943,17 +7943,17 @@ uld $5,%lo(s-0)($6);s:
   exit 3
 uld $5,%lo(s-0)($6);s=8
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s-0)($6);s=-1
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s-0)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%lo(s-0)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s-0)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -8015,17 +8015,17 @@ uld $5,%lo(s-0x20000)($6);s:
   exit 3
 uld $5,%lo(s-0x20000)($6);s=8
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s-0x20000)($6);s=-1
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s-0x20000)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%lo(s-0x20000)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s-0x20000)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -8038,18 +8038,18 @@ uld $5,%hi(s-3)($6);s:
 uld $5,%hi(s-3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 uld $5,%hi(s-3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 uld $5,%hi(s-3)($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%hi(s-3)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 uld $5,%hi(s-3)($6);.lcomm s,4
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -8062,18 +8062,18 @@ uld $5,%hi(s+3)($6);s:
 uld $5,%hi(s+3)($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 uld $5,%hi(s+3)($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 uld $5,%hi(s+3)($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%hi(s+3)($6);s=0x12347fff
   exit 0
-  object 444
+  object 428
 uld $5,%hi(s+3)($6);.lcomm s,4
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -8110,11 +8110,11 @@ uld $5,s-3($6);s:
 uld $5,s-3($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 uld $5,s-3($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 uld $5,s-3($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8122,7 +8122,7 @@ uld $5,s-3($6);s=1.5
   exit 3
 uld $5,s-3($6);s=0x12347fff
   exit 0
-  object 452
+  object 436
 uld $5,s-3($6);.lcomm s,4
   exit 0
   object 580
@@ -8135,11 +8135,11 @@ uld $5,s+3($6);s:
 uld $5,s+3($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 uld $5,s+3($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 uld $5,s+3($6);s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8147,7 +8147,7 @@ uld $5,s+3($6);s=1.5
   exit 3
 uld $5,s+3($6);s=0x12347fff
   exit 0
-  object 452
+  object 436
 uld $5,s+3($6);.lcomm s,4
   exit 0
   object 580
@@ -8189,17 +8189,17 @@ uld $5,%lo(s*2)($6);s:
   exit 3
 uld $5,%lo(s*2)($6);s=8
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s*2)($6);s=-1
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s*2)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%lo(s*2)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s*2)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8214,17 +8214,17 @@ uld $5,%lo(-s)($6);s:
   exit 3
 uld $5,%lo(-s)($6);s=8
   exit 0
-  object 440
+  object 424
 uld $5,%lo(-s)($6);s=-1
   exit 0
-  object 440
+  object 424
 uld $5,%lo(-s)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%lo(-s)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 uld $5,%lo(-s)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8237,16 +8237,16 @@ uld $5,%lo(.-3)($6);s:
   object 504
 uld $5,%lo(.-3)($6);s=8
   exit 0
-  object 504
+  object 488
 uld $5,%lo(.-3)($6);s=-1
   exit 0
-  object 504
+  object 488
 uld $5,%lo(.-3)($6);s=1.5
   exit 0
-  object 504
+  object 488
 uld $5,%lo(.-3)($6);s=0x12347fff
   exit 0
-  object 504
+  object 488
 uld $5,%lo(.-3)($6);.lcomm s,4
   exit 0
   object 568
@@ -8258,16 +8258,16 @@ uld $5,%lo(.+3)($6);s:
   object 504
 uld $5,%lo(.+3)($6);s=8
   exit 0
-  object 504
+  object 488
 uld $5,%lo(.+3)($6);s=-1
   exit 0
-  object 504
+  object 488
 uld $5,%lo(.+3)($6);s=1.5
   exit 0
-  object 504
+  object 488
 uld $5,%lo(.+3)($6);s=0x12347fff
   exit 0
-  object 504
+  object 488
 uld $5,%lo(.+3)($6);.lcomm s,4
   exit 0
   object 568
@@ -8281,7 +8281,7 @@ uld $5,%lo(s-0x100000000)($6);s:
   exit 3
 uld $5,%lo(s-0x100000000)($6);s=8
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s-0x100000000)($6);s=-1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -8304,17 +8304,17 @@ uld $5,%lo(s+0x7fffffff)($6);s:
   object 504
 uld $5,%lo(s+0x7fffffff)($6);s=8
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s+0x7fffffff)($6);s=-1
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s+0x7fffffff)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%lo(s+0x7fffffff)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s+0x7fffffff)($6);.lcomm s,4
   exit 0
   object 568
@@ -8328,17 +8328,17 @@ uld $5,%lo(3-s)($6);s:
   exit 3
 uld $5,%lo(3-s)($6);s=8
   exit 0
-  object 440
+  object 424
 uld $5,%lo(3-s)($6);s=-1
   exit 0
-  object 440
+  object 424
 uld $5,%lo(3-s)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%lo(3-s)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 uld $5,%lo(3-s)($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8354,11 +8354,11 @@ uld $5,%lo(s-3)+1($6);s:
 uld $5,%lo(s-3)+1($6);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 uld $5,%lo(s-3)+1($6);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 uld $5,%lo(s-3)+1($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8366,7 +8366,7 @@ uld $5,%lo(s-3)+1($6);s=1.5
 uld $5,%lo(s-3)+1($6);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 uld $5,%lo(s-3)+1($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8379,17 +8379,17 @@ uld $5,%lo(s+0x7fff)($6);s:
   object 504
 uld $5,%lo(s+0x7fff)($6);s=8
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s+0x7fff)($6);s=-1
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s+0x7fff)($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%lo(s+0x7fff)($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 uld $5,%lo(s+0x7fff)($6);.lcomm s,4
   exit 0
   object 568
@@ -8403,17 +8403,17 @@ uld $5,%lo(%lo(s))($6);s:
   exit 3
 uld $5,%lo(%lo(s))($6);s=8
   exit 0
-  object 440
+  object 424
 uld $5,%lo(%lo(s))($6);s=-1
   exit 0
-  object 440
+  object 424
 uld $5,%lo(%lo(s))($6);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 uld $5,%lo(%lo(s))($6);s=0x12347fff
   exit 0
-  object 440
+  object 424
 uld $5,%lo(%lo(s))($6);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8429,11 +8429,11 @@ sle $5,$6,%lo(s-3);s:
 sle $5,$6,%lo(s-3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8441,7 +8441,7 @@ sle $5,$6,%lo(s-3);s=1.5
 sle $5,$6,%lo(s-3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8457,11 +8457,11 @@ sle $5,$6,%lo(s+3);s:
 sle $5,$6,%lo(s+3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s+3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s+3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8469,7 +8469,7 @@ sle $5,$6,%lo(s+3);s=1.5
 sle $5,$6,%lo(s+3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s+3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8485,10 +8485,10 @@ sle $5,$6,%lo(s);s:
 sle $5,$6,%lo(s);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s);s=-1
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8496,7 +8496,7 @@ sle $5,$6,%lo(s);s=1.5
 sle $5,$6,%lo(s);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8512,10 +8512,10 @@ sle $5,$6,%lo(s-0);s:
 sle $5,$6,%lo(s-0);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-0);s=-1
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-0);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8523,7 +8523,7 @@ sle $5,$6,%lo(s-0);s=1.5
 sle $5,$6,%lo(s-0);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-0);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8595,10 +8595,10 @@ sle $5,$6,%lo(s-0x20000);s:
 sle $5,$6,%lo(s-0x20000);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-0x20000);s=-1
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-0x20000);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8606,7 +8606,7 @@ sle $5,$6,%lo(s-0x20000);s=1.5
 sle $5,$6,%lo(s-0x20000);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-0x20000);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8622,11 +8622,11 @@ sle $5,$6,%hi(s-3);s:
 sle $5,$6,%hi(s-3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%hi(s-3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%hi(s-3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8634,7 +8634,7 @@ sle $5,$6,%hi(s-3);s=1.5
 sle $5,$6,%hi(s-3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%hi(s-3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8650,11 +8650,11 @@ sle $5,$6,%hi(s+3);s:
 sle $5,$6,%hi(s+3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%hi(s+3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%hi(s+3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8662,7 +8662,7 @@ sle $5,$6,%hi(s+3);s=1.5
 sle $5,$6,%hi(s+3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%hi(s+3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8706,11 +8706,11 @@ sle $5,$6,s-3;s:
 sle $5,$6,s-3;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,s-3;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,s-3;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8718,7 +8718,7 @@ sle $5,$6,s-3;s=1.5
   exit 3
 sle $5,$6,s-3;s=0x12347fff
   exit 0
-  object 444
+  object 428
 sle $5,$6,s-3;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8732,11 +8732,11 @@ sle $5,$6,s+3;s:
 sle $5,$6,s+3;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,s+3;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,s+3;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8744,7 +8744,7 @@ sle $5,$6,s+3;s=1.5
   exit 3
 sle $5,$6,s+3;s=0x12347fff
   exit 0
-  object 444
+  object 428
 sle $5,$6,s+3;.lcomm s,4
   exit 0
   object 572
@@ -8787,11 +8787,11 @@ sle $5,$6,%lo(s*2);s:
 sle $5,$6,%lo(s*2);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s*2);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s*2);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8799,7 +8799,7 @@ sle $5,$6,%lo(s*2);s=1.5
 sle $5,$6,%lo(s*2);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s*2);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8815,11 +8815,11 @@ sle $5,$6,%lo(-s);s:
 sle $5,$6,%lo(-s);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(-s);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(-s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8827,7 +8827,7 @@ sle $5,$6,%lo(-s);s=1.5
 sle $5,$6,%lo(-s);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(-s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8899,11 +8899,11 @@ sle $5,$6,%lo(s-0x100000000);s:
 sle $5,$6,%lo(s-0x100000000);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-0x100000000);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-0x100000000);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8911,7 +8911,7 @@ sle $5,$6,%lo(s-0x100000000);s=1.5
 sle $5,$6,%lo(s-0x100000000);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-0x100000000);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8927,11 +8927,11 @@ sle $5,$6,%lo(s+0x7fffffff);s:
 sle $5,$6,%lo(s+0x7fffffff);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s+0x7fffffff);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s+0x7fffffff);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8939,7 +8939,7 @@ sle $5,$6,%lo(s+0x7fffffff);s=1.5
 sle $5,$6,%lo(s+0x7fffffff);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s+0x7fffffff);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8955,11 +8955,11 @@ sle $5,$6,%lo(3-s);s:
 sle $5,$6,%lo(3-s);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(3-s);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(3-s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8967,7 +8967,7 @@ sle $5,$6,%lo(3-s);s=1.5
 sle $5,$6,%lo(3-s);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(3-s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -8983,11 +8983,11 @@ sle $5,$6,%lo(s-3)+1;s:
 sle $5,$6,%lo(s-3)+1;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-3)+1;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-3)+1;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -8995,7 +8995,7 @@ sle $5,$6,%lo(s-3)+1;s=1.5
 sle $5,$6,%lo(s-3)+1;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s-3)+1;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9011,11 +9011,11 @@ sle $5,$6,%lo(s+0x7fff);s:
 sle $5,$6,%lo(s+0x7fff);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s+0x7fff);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s+0x7fff);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9023,7 +9023,7 @@ sle $5,$6,%lo(s+0x7fff);s=1.5
 sle $5,$6,%lo(s+0x7fff);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(s+0x7fff);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9039,10 +9039,10 @@ sle $5,$6,%lo(%lo(s));s:
 sle $5,$6,%lo(%lo(s));s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(%lo(s));s=-1
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(%lo(s));s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9050,7 +9050,7 @@ sle $5,$6,%lo(%lo(s));s=1.5
 sle $5,$6,%lo(%lo(s));s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sle $5,$6,%lo(%lo(s));.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9066,11 +9066,11 @@ sleu $5,$5,%lo(s-3);s:
 sleu $5,$5,%lo(s-3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9078,7 +9078,7 @@ sleu $5,$5,%lo(s-3);s=1.5
 sleu $5,$5,%lo(s-3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9094,11 +9094,11 @@ sleu $5,$5,%lo(s+3);s:
 sleu $5,$5,%lo(s+3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s+3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s+3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9106,7 +9106,7 @@ sleu $5,$5,%lo(s+3);s=1.5
 sleu $5,$5,%lo(s+3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s+3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9122,10 +9122,10 @@ sleu $5,$5,%lo(s);s:
 sleu $5,$5,%lo(s);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s);s=-1
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9133,7 +9133,7 @@ sleu $5,$5,%lo(s);s=1.5
 sleu $5,$5,%lo(s);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9149,10 +9149,10 @@ sleu $5,$5,%lo(s-0);s:
 sleu $5,$5,%lo(s-0);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-0);s=-1
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-0);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9160,7 +9160,7 @@ sleu $5,$5,%lo(s-0);s=1.5
 sleu $5,$5,%lo(s-0);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-0);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9232,10 +9232,10 @@ sleu $5,$5,%lo(s-0x20000);s:
 sleu $5,$5,%lo(s-0x20000);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-0x20000);s=-1
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-0x20000);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9243,7 +9243,7 @@ sleu $5,$5,%lo(s-0x20000);s=1.5
 sleu $5,$5,%lo(s-0x20000);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-0x20000);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9259,11 +9259,11 @@ sleu $5,$5,%hi(s-3);s:
 sleu $5,$5,%hi(s-3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%hi(s-3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%hi(s-3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9271,7 +9271,7 @@ sleu $5,$5,%hi(s-3);s=1.5
 sleu $5,$5,%hi(s-3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%hi(s-3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9287,11 +9287,11 @@ sleu $5,$5,%hi(s+3);s:
 sleu $5,$5,%hi(s+3);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%hi(s+3);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%hi(s+3);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9299,7 +9299,7 @@ sleu $5,$5,%hi(s+3);s=1.5
 sleu $5,$5,%hi(s+3);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%hi(s+3);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9343,11 +9343,11 @@ sleu $5,$5,s-3;s:
 sleu $5,$5,s-3;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,s-3;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,s-3;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9355,7 +9355,7 @@ sleu $5,$5,s-3;s=1.5
   exit 3
 sleu $5,$5,s-3;s=0x12347fff
   exit 0
-  object 444
+  object 428
 sleu $5,$5,s-3;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9369,11 +9369,11 @@ sleu $5,$5,s+3;s:
 sleu $5,$5,s+3;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,s+3;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,s+3;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9381,7 +9381,7 @@ sleu $5,$5,s+3;s=1.5
   exit 3
 sleu $5,$5,s+3;s=0x12347fff
   exit 0
-  object 444
+  object 428
 sleu $5,$5,s+3;.lcomm s,4
   exit 0
   object 572
@@ -9424,11 +9424,11 @@ sleu $5,$5,%lo(s*2);s:
 sleu $5,$5,%lo(s*2);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s*2);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s*2);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9436,7 +9436,7 @@ sleu $5,$5,%lo(s*2);s=1.5
 sleu $5,$5,%lo(s*2);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s*2);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9452,11 +9452,11 @@ sleu $5,$5,%lo(-s);s:
 sleu $5,$5,%lo(-s);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(-s);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(-s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9464,7 +9464,7 @@ sleu $5,$5,%lo(-s);s=1.5
 sleu $5,$5,%lo(-s);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(-s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9536,11 +9536,11 @@ sleu $5,$5,%lo(s-0x100000000);s:
 sleu $5,$5,%lo(s-0x100000000);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-0x100000000);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-0x100000000);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9548,7 +9548,7 @@ sleu $5,$5,%lo(s-0x100000000);s=1.5
 sleu $5,$5,%lo(s-0x100000000);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-0x100000000);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9564,11 +9564,11 @@ sleu $5,$5,%lo(s+0x7fffffff);s:
 sleu $5,$5,%lo(s+0x7fffffff);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s+0x7fffffff);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s+0x7fffffff);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9576,7 +9576,7 @@ sleu $5,$5,%lo(s+0x7fffffff);s=1.5
 sleu $5,$5,%lo(s+0x7fffffff);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s+0x7fffffff);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9592,11 +9592,11 @@ sleu $5,$5,%lo(3-s);s:
 sleu $5,$5,%lo(3-s);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(3-s);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(3-s);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9604,7 +9604,7 @@ sleu $5,$5,%lo(3-s);s=1.5
 sleu $5,$5,%lo(3-s);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(3-s);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9620,11 +9620,11 @@ sleu $5,$5,%lo(s-3)+1;s:
 sleu $5,$5,%lo(s-3)+1;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-3)+1;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-3)+1;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9632,7 +9632,7 @@ sleu $5,$5,%lo(s-3)+1;s=1.5
 sleu $5,$5,%lo(s-3)+1;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s-3)+1;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9648,11 +9648,11 @@ sleu $5,$5,%lo(s+0x7fff);s:
 sleu $5,$5,%lo(s+0x7fff);s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s+0x7fff);s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s+0x7fff);s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9660,7 +9660,7 @@ sleu $5,$5,%lo(s+0x7fff);s=1.5
 sleu $5,$5,%lo(s+0x7fff);s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(s+0x7fff);.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9676,10 +9676,10 @@ sleu $5,$5,%lo(%lo(s));s:
 sleu $5,$5,%lo(%lo(s));s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(%lo(s));s=-1
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(%lo(s));s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9687,7 +9687,7 @@ sleu $5,$5,%lo(%lo(s));s=1.5
 sleu $5,$5,%lo(%lo(s));s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sleu $5,$5,%lo(%lo(s));.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9703,11 +9703,11 @@ ble $5,%lo(s-3),.;s:
 ble $5,%lo(s-3),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-3),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-3),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9715,7 +9715,7 @@ ble $5,%lo(s-3),.;s=1.5
 ble $5,%lo(s-3),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-3),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9731,11 +9731,11 @@ ble $5,%lo(s+3),.;s:
 ble $5,%lo(s+3),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s+3),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s+3),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9743,7 +9743,7 @@ ble $5,%lo(s+3),.;s=1.5
 ble $5,%lo(s+3),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s+3),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9759,10 +9759,10 @@ ble $5,%lo(s),.;s:
 ble $5,%lo(s),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s),.;s=-1
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9770,7 +9770,7 @@ ble $5,%lo(s),.;s=1.5
 ble $5,%lo(s),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9786,10 +9786,10 @@ ble $5,%lo(s-0),.;s:
 ble $5,%lo(s-0),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-0),.;s=-1
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-0),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9797,7 +9797,7 @@ ble $5,%lo(s-0),.;s=1.5
 ble $5,%lo(s-0),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-0),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9869,10 +9869,10 @@ ble $5,%lo(s-0x20000),.;s:
 ble $5,%lo(s-0x20000),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-0x20000),.;s=-1
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-0x20000),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9880,7 +9880,7 @@ ble $5,%lo(s-0x20000),.;s=1.5
 ble $5,%lo(s-0x20000),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-0x20000),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9896,11 +9896,11 @@ ble $5,%hi(s-3),.;s:
 ble $5,%hi(s-3),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%hi(s-3),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%hi(s-3),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9908,7 +9908,7 @@ ble $5,%hi(s-3),.;s=1.5
 ble $5,%hi(s-3),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%hi(s-3),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9924,11 +9924,11 @@ ble $5,%hi(s+3),.;s:
 ble $5,%hi(s+3),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%hi(s+3),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%hi(s+3),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9936,7 +9936,7 @@ ble $5,%hi(s+3),.;s=1.5
 ble $5,%hi(s+3),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%hi(s+3),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -9980,11 +9980,11 @@ ble $5,s-3,.;s:
 ble $5,s-3,.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,s-3,.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,s-3,.;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -9992,7 +9992,7 @@ ble $5,s-3,.;s=1.5
   exit 3
 ble $5,s-3,.;s=0x12347fff
   exit 0
-  object 460
+  object 444
 ble $5,s-3,.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10006,11 +10006,11 @@ ble $5,s+3,.;s:
 ble $5,s+3,.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,s+3,.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,s+3,.;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10018,7 +10018,7 @@ ble $5,s+3,.;s=1.5
   exit 3
 ble $5,s+3,.;s=0x12347fff
   exit 0
-  object 460
+  object 444
 ble $5,s+3,.;.lcomm s,4
   exit 0
   object 588
@@ -10061,11 +10061,11 @@ ble $5,%lo(s*2),.;s:
 ble $5,%lo(s*2),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s*2),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s*2),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10073,7 +10073,7 @@ ble $5,%lo(s*2),.;s=1.5
 ble $5,%lo(s*2),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s*2),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10089,11 +10089,11 @@ ble $5,%lo(-s),.;s:
 ble $5,%lo(-s),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(-s),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(-s),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10101,7 +10101,7 @@ ble $5,%lo(-s),.;s=1.5
 ble $5,%lo(-s),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(-s),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10173,11 +10173,11 @@ ble $5,%lo(s-0x100000000),.;s:
 ble $5,%lo(s-0x100000000),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-0x100000000),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-0x100000000),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10185,7 +10185,7 @@ ble $5,%lo(s-0x100000000),.;s=1.5
 ble $5,%lo(s-0x100000000),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-0x100000000),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10201,11 +10201,11 @@ ble $5,%lo(s+0x7fffffff),.;s:
 ble $5,%lo(s+0x7fffffff),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s+0x7fffffff),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s+0x7fffffff),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10213,7 +10213,7 @@ ble $5,%lo(s+0x7fffffff),.;s=1.5
 ble $5,%lo(s+0x7fffffff),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s+0x7fffffff),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10229,11 +10229,11 @@ ble $5,%lo(3-s),.;s:
 ble $5,%lo(3-s),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(3-s),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(3-s),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10241,7 +10241,7 @@ ble $5,%lo(3-s),.;s=1.5
 ble $5,%lo(3-s),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(3-s),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10257,11 +10257,11 @@ ble $5,%lo(s-3)+1,.;s:
 ble $5,%lo(s-3)+1,.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-3)+1,.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-3)+1,.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10269,7 +10269,7 @@ ble $5,%lo(s-3)+1,.;s=1.5
 ble $5,%lo(s-3)+1,.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s-3)+1,.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10285,11 +10285,11 @@ ble $5,%lo(s+0x7fff),.;s:
 ble $5,%lo(s+0x7fff),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s+0x7fff),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s+0x7fff),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10297,7 +10297,7 @@ ble $5,%lo(s+0x7fff),.;s=1.5
 ble $5,%lo(s+0x7fff),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(s+0x7fff),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10313,10 +10313,10 @@ ble $5,%lo(%lo(s)),.;s:
 ble $5,%lo(%lo(s)),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(%lo(s)),.;s=-1
   exit 0
-  object 460
+  object 444
 ble $5,%lo(%lo(s)),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10324,7 +10324,7 @@ ble $5,%lo(%lo(s)),.;s=1.5
 ble $5,%lo(%lo(s)),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 ble $5,%lo(%lo(s)),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10340,11 +10340,11 @@ bgt $5,%lo(s-3),.;s:
 bgt $5,%lo(s-3),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-3),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-3),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10352,7 +10352,7 @@ bgt $5,%lo(s-3),.;s=1.5
 bgt $5,%lo(s-3),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-3),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10368,11 +10368,11 @@ bgt $5,%lo(s+3),.;s:
 bgt $5,%lo(s+3),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s+3),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s+3),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10380,7 +10380,7 @@ bgt $5,%lo(s+3),.;s=1.5
 bgt $5,%lo(s+3),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s+3),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10396,10 +10396,10 @@ bgt $5,%lo(s),.;s:
 bgt $5,%lo(s),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s),.;s=-1
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10407,7 +10407,7 @@ bgt $5,%lo(s),.;s=1.5
 bgt $5,%lo(s),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10423,10 +10423,10 @@ bgt $5,%lo(s-0),.;s:
 bgt $5,%lo(s-0),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-0),.;s=-1
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-0),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10434,7 +10434,7 @@ bgt $5,%lo(s-0),.;s=1.5
 bgt $5,%lo(s-0),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-0),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10506,10 +10506,10 @@ bgt $5,%lo(s-0x20000),.;s:
 bgt $5,%lo(s-0x20000),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-0x20000),.;s=-1
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-0x20000),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10517,7 +10517,7 @@ bgt $5,%lo(s-0x20000),.;s=1.5
 bgt $5,%lo(s-0x20000),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-0x20000),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10533,11 +10533,11 @@ bgt $5,%hi(s-3),.;s:
 bgt $5,%hi(s-3),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%hi(s-3),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%hi(s-3),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10545,7 +10545,7 @@ bgt $5,%hi(s-3),.;s=1.5
 bgt $5,%hi(s-3),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%hi(s-3),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10561,11 +10561,11 @@ bgt $5,%hi(s+3),.;s:
 bgt $5,%hi(s+3),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%hi(s+3),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%hi(s+3),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10573,7 +10573,7 @@ bgt $5,%hi(s+3),.;s=1.5
 bgt $5,%hi(s+3),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%hi(s+3),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10617,11 +10617,11 @@ bgt $5,s-3,.;s:
 bgt $5,s-3,.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,s-3,.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,s-3,.;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10629,7 +10629,7 @@ bgt $5,s-3,.;s=1.5
   exit 3
 bgt $5,s-3,.;s=0x12347fff
   exit 0
-  object 460
+  object 444
 bgt $5,s-3,.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10643,11 +10643,11 @@ bgt $5,s+3,.;s:
 bgt $5,s+3,.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,s+3,.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,s+3,.;s=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10655,7 +10655,7 @@ bgt $5,s+3,.;s=1.5
   exit 3
 bgt $5,s+3,.;s=0x12347fff
   exit 0
-  object 460
+  object 444
 bgt $5,s+3,.;.lcomm s,4
   exit 0
   object 588
@@ -10698,11 +10698,11 @@ bgt $5,%lo(s*2),.;s:
 bgt $5,%lo(s*2),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s*2),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s*2),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10710,7 +10710,7 @@ bgt $5,%lo(s*2),.;s=1.5
 bgt $5,%lo(s*2),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s*2),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10726,11 +10726,11 @@ bgt $5,%lo(-s),.;s:
 bgt $5,%lo(-s),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(-s),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(-s),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10738,7 +10738,7 @@ bgt $5,%lo(-s),.;s=1.5
 bgt $5,%lo(-s),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(-s),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10810,11 +10810,11 @@ bgt $5,%lo(s-0x100000000),.;s:
 bgt $5,%lo(s-0x100000000),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-0x100000000),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-0x100000000),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10822,7 +10822,7 @@ bgt $5,%lo(s-0x100000000),.;s=1.5
 bgt $5,%lo(s-0x100000000),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-0x100000000),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10838,11 +10838,11 @@ bgt $5,%lo(s+0x7fffffff),.;s:
 bgt $5,%lo(s+0x7fffffff),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s+0x7fffffff),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s+0x7fffffff),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10850,7 +10850,7 @@ bgt $5,%lo(s+0x7fffffff),.;s=1.5
 bgt $5,%lo(s+0x7fffffff),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s+0x7fffffff),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10866,11 +10866,11 @@ bgt $5,%lo(3-s),.;s:
 bgt $5,%lo(3-s),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(3-s),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(3-s),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10878,7 +10878,7 @@ bgt $5,%lo(3-s),.;s=1.5
 bgt $5,%lo(3-s),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(3-s),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10894,11 +10894,11 @@ bgt $5,%lo(s-3)+1,.;s:
 bgt $5,%lo(s-3)+1,.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-3)+1,.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-3)+1,.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10906,7 +10906,7 @@ bgt $5,%lo(s-3)+1,.;s=1.5
 bgt $5,%lo(s-3)+1,.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s-3)+1,.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10922,11 +10922,11 @@ bgt $5,%lo(s+0x7fff),.;s:
 bgt $5,%lo(s+0x7fff),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s+0x7fff),.;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s+0x7fff),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10934,7 +10934,7 @@ bgt $5,%lo(s+0x7fff),.;s=1.5
 bgt $5,%lo(s+0x7fff),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(s+0x7fff),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -10950,10 +10950,10 @@ bgt $5,%lo(%lo(s)),.;s:
 bgt $5,%lo(%lo(s)),.;s=8
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(%lo(s)),.;s=-1
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(%lo(s)),.;s=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -10961,7 +10961,7 @@ bgt $5,%lo(%lo(s)),.;s=1.5
 bgt $5,%lo(%lo(s)),.;s=0x12347fff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 bgt $5,%lo(%lo(s)),.;.lcomm s,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

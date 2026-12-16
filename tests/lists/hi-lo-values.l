@@ -3,391 +3,391 @@
   object 420
 t=%hi(x);.word t;x=0
   exit 0
-  object 456
+  object 420
 .dword %hi(0)
   exit 0
   object 428
 .word %lo(x);x=0
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0
   exit 0
-  object 444
+  object 428
 .word %hi(1)
   exit 0
   object 420
 t=%hi(x);.word t;x=1
   exit 0
-  object 456
+  object 420
 .dword %hi(1)
   exit 0
   object 428
 .word %lo(x);x=1
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=1
   exit 0
-  object 444
+  object 428
 .word %hi(0x7fff)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x7fff
   exit 0
-  object 456
+  object 420
 .dword %hi(0x7fff)
   exit 0
   object 428
 .word %lo(x);x=0x7fff
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x7fff
   exit 0
-  object 444
+  object 428
 .word %hi(0x8000)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x8000
   exit 0
-  object 456
+  object 420
 .dword %hi(0x8000)
   exit 0
   object 428
 .word %lo(x);x=0x8000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x8000
   exit 0
-  object 444
+  object 428
 .word %hi(0xffff)
   exit 0
   object 420
 t=%hi(x);.word t;x=0xffff
   exit 0
-  object 456
+  object 420
 .dword %hi(0xffff)
   exit 0
   object 428
 .word %lo(x);x=0xffff
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0xffff
   exit 0
-  object 444
+  object 428
 .word %hi(0x10000)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x10000
   exit 0
-  object 456
+  object 420
 .dword %hi(0x10000)
   exit 0
   object 428
 .word %lo(x);x=0x10000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x10000
   exit 0
-  object 444
+  object 428
 .word %hi(0x18000)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x18000
   exit 0
-  object 456
+  object 420
 .dword %hi(0x18000)
   exit 0
   object 428
 .word %lo(x);x=0x18000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x18000
   exit 0
-  object 444
+  object 428
 .word %hi(0x7fff7fff)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x7fff7fff
   exit 0
-  object 456
+  object 420
 .dword %hi(0x7fff7fff)
   exit 0
   object 428
 .word %lo(x);x=0x7fff7fff
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x7fff7fff
   exit 0
-  object 444
+  object 428
 .word %hi(0x7fff8000)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x7fff8000
   exit 0
-  object 456
+  object 420
 .dword %hi(0x7fff8000)
   exit 0
   object 428
 .word %lo(x);x=0x7fff8000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x7fff8000
   exit 0
-  object 444
+  object 428
 .word %hi(0x7fffffff)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x7fffffff
   exit 0
-  object 456
+  object 420
 .dword %hi(0x7fffffff)
   exit 0
   object 428
 .word %lo(x);x=0x7fffffff
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x7fffffff
   exit 0
-  object 444
+  object 428
 .word %hi(0x80000000)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x80000000
   exit 0
-  object 456
+  object 420
 .dword %hi(0x80000000)
   exit 0
   object 428
 .word %lo(x);x=0x80000000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x80000000
   exit 0
-  object 444
+  object 428
 .word %hi(0x80007fff)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x80007fff
   exit 0
-  object 456
+  object 420
 .dword %hi(0x80007fff)
   exit 0
   object 428
 .word %lo(x);x=0x80007fff
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x80007fff
   exit 0
-  object 444
+  object 428
 .word %hi(0x80008000)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x80008000
   exit 0
-  object 456
+  object 420
 .dword %hi(0x80008000)
   exit 0
   object 428
 .word %lo(x);x=0x80008000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x80008000
   exit 0
-  object 444
+  object 428
 .word %hi(0xffff7fff)
   exit 0
   object 420
 t=%hi(x);.word t;x=0xffff7fff
   exit 0
-  object 456
+  object 420
 .dword %hi(0xffff7fff)
   exit 0
   object 428
 .word %lo(x);x=0xffff7fff
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0xffff7fff
   exit 0
-  object 444
+  object 428
 .word %hi(0xffff8000)
   exit 0
   object 420
 t=%hi(x);.word t;x=0xffff8000
   exit 0
-  object 456
+  object 420
 .dword %hi(0xffff8000)
   exit 0
   object 428
 .word %lo(x);x=0xffff8000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0xffff8000
   exit 0
-  object 444
+  object 428
 .word %hi(0xffffffff)
   exit 0
   object 420
 t=%hi(x);.word t;x=0xffffffff
   exit 0
-  object 456
+  object 420
 .dword %hi(0xffffffff)
   exit 0
   object 428
 .word %lo(x);x=0xffffffff
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0xffffffff
   exit 0
-  object 444
+  object 428
 .word %hi(-1)
   exit 0
   object 420
 t=%hi(x);.word t;x=-1
   exit 0
-  object 456
+  object 420
 .dword %hi(-1)
   exit 0
   object 428
 .word %lo(x);x=-1
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=-1
   exit 0
-  object 444
+  object 428
 .word %hi(-0x8000)
   exit 0
   object 420
 t=%hi(x);.word t;x=-0x8000
   exit 0
-  object 456
+  object 420
 .dword %hi(-0x8000)
   exit 0
   object 428
 .word %lo(x);x=-0x8000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=-0x8000
   exit 0
-  object 444
+  object 428
 .word %hi(-0x8001)
   exit 0
   object 420
 t=%hi(x);.word t;x=-0x8001
   exit 0
-  object 456
+  object 420
 .dword %hi(-0x8001)
   exit 0
   object 428
 .word %lo(x);x=-0x8001
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=-0x8001
   exit 0
-  object 444
+  object 428
 .word %hi(0x100000000)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x100000000
   exit 0
-  object 456
+  object 420
 .dword %hi(0x100000000)
   exit 0
   object 428
 .word %lo(x);x=0x100000000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x100000000
   exit 0
-  object 444
+  object 428
 .word %hi(0x100008000)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x100008000
   exit 0
-  object 456
+  object 420
 .dword %hi(0x100008000)
   exit 0
   object 428
 .word %lo(x);x=0x100008000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x100008000
   exit 0
-  object 444
+  object 428
 .word %hi(0x123456789abc)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x123456789abc
   exit 0
-  object 456
+  object 420
 .dword %hi(0x123456789abc)
   exit 0
   object 428
 .word %lo(x);x=0x123456789abc
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x123456789abc
   exit 0
-  object 444
+  object 428
 .word %hi(0x7fffffffffff8000)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x7fffffffffff8000
   exit 0
-  object 456
+  object 420
 .dword %hi(0x7fffffffffff8000)
   exit 0
   object 428
 .word %lo(x);x=0x7fffffffffff8000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x7fffffffffff8000
   exit 0
-  object 444
+  object 428
 .word %hi(0x8000000000008000)
   exit 0
   object 420
 t=%hi(x);.word t;x=0x8000000000008000
   exit 0
-  object 456
+  object 420
 .dword %hi(0x8000000000008000)
   exit 0
   object 428
 .word %lo(x);x=0x8000000000008000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0x8000000000008000
   exit 0
-  object 444
+  object 428
 .word %hi(0xffffffffffff8000)
   exit 0
   object 420
 t=%hi(x);.word t;x=0xffffffffffff8000
   exit 0
-  object 456
+  object 420
 .dword %hi(0xffffffffffff8000)
   exit 0
   object 428
 .word %lo(x);x=0xffffffffffff8000
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0xffffffffffff8000
   exit 0
-  object 444
+  object 428
 .word %hi(0xffffffffffff7fff)
   exit 0
   object 420
 t=%hi(x);.word t;x=0xffffffffffff7fff
   exit 0
-  object 456
+  object 420
 .dword %hi(0xffffffffffff7fff)
   exit 0
   object 428
 .word %lo(x);x=0xffffffffffff7fff
   exit 0
-  object 436
+  object 420
 .dword %lo(x);x=0xffffffffffff7fff
   exit 0
-  object 444
+  object 428
 addiu $2,$gp,%gp_rel(x)
   msg p.s(2) : Error : Error in binary constant
   exit 3
@@ -429,7 +429,7 @@ addiu $2,$3,%lo (x);x=5
   exit 3
 addiu $2,$3,%lo((x));x=5
   exit 0
-  object 436
+  object 420
 addiu $2,$3,%lo(x)(x);x=5
   msg p.s(2) : Error : Error in base register specification
   exit 3
@@ -439,22 +439,22 @@ addiu $2,$3,%hi(x)%lo(x);x=5
 addiu $2,$3,%hi(x)%10;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 .word %hi(x)%10;x=0x18000
   exit 0
-  object 436
+  object 420
 .word %hi(x)%%10;x=0x18000
   exit 0
-  object 436
+  object 420
 .word 3%%hi(x);x=0x18000
   exit 0
-  object 436
+  object 420
 teq $2,%hi(x)+1;x=5
   exit 0
-  object 436
+  object 420
 teq $2,%hi(x);x=5
   exit 0
-  object 436
+  object 420
 teq $2,%hi(x)
   exit 0
   object 436
@@ -463,46 +463,46 @@ teq $2,%hi(x)+1
   object 436
 teq $2,x*2;x=5
   exit 0
-  object 436
+  object 420
 tge $2,%lo(x)+1;x=0x18000
   exit 0
-  object 436
+  object 420
 beq $2,%hi(x),1f;1:;x=0x18000
   exit 0
-  object 444
+  object 428
 bne $2,%lo(x)*2,1f;1:;x=0x18000
   exit 0
-  object 444
+  object 428
 blt $2,%lo(x)+1,1f;1:;x=0x18000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 bge $2,%hi(%lo(x)),1f;1:;x=0x18000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 .set nomacro;addiu $2,$3,%hi(x)+1;x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;addiu $2,$3,x*2;x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;addiu $2,$3,x*2
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lui $2,%hi(x)+1;x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;lw $2,%hi(x)($3);x=5
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 436
+  object 420
 .set nomacro;lw $2,%hi(x)+1($3);x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;lw $2,x*2($3);x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;li $2,%hi(x);x=5
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
@@ -512,33 +512,33 @@ bge $2,%hi(%lo(x)),1f;1:;x=0x18000
 .set nomacro;addu $2,$3,%hi(%lo(x));x=0x18000
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 436
+  object 420
 .set nomacro;sub $2,$3,%hi(x)+1;x=5
   exit 0
-  object 436
+  object 420
 b 1f;addiu $2,$3,%hi(x)+1;1:;x=5
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;addiu $2,$3,%hi(%lo(x));1:;x=5
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 b 1f;sub $2,$3,%lo(x);1:;x=5
   exit 0
-  object 440
+  object 424
 b 1f;lui $2,%hi(x)+1;1:;x=5
   exit 0
-  object 440
+  object 424
 dla $2,%hi(x)+1;x=0x80008000
   exit 0
-  object 564
+  object 548
 dli $2,%lo(x)*2;x=0x80008000
   exit 0
-  object 564
+  object 548
 dla $2,x*2($3);x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 sll $2,$3,%lo(x);x=5
   msg p.s(2) : Error : Operand must be a constant
   exit 3
@@ -550,59 +550,59 @@ sll $2,$3,x;x=5
   exit 3
 vcallms %lo(x);x=8
   exit 0
-  object 436
+  object 420
 la $2,%hi(x)+1($3);x=0x18000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 la $2,%lo(x)*2($3);x=0x18000
   exit 0
-  object 444
+  object 428
 lw $2,%lo(x)*2($3);x=0x18000
   exit 0
-  object 444
+  object 428
 lw $2,%lo(x)*2($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 t=%hi(x);u=t+1;.word u;x=0x18000
   exit 0
-  object 472
+  object 420
 t=%hi(x);u=t;lui $2,u;x=0x18000
   exit 0
-  object 472
+  object 420
 t=%hi(x);addiu $2,$3,t+1;x=0x18000
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 428
 t=%hi(x);addiu $2,$3,-t;x=0x18000
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 428
 t=%hi(x);.word -t;x=0x18000
   exit 0
-  object 456
+  object 420
 t=%lo(x);u=t;lw $2,u($3);x=0x18000
   exit 0
-  object 472
+  object 420
 t=%lo(x);u=t;lw $2,u($3)
   msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);t=5;addiu $2,$3,t
   exit 0
-  object 456
+  object 436
 t=%hi(x);addiu $2,$3,t;t=5;x=0x18000
   exit 0
-  object 456
+  object 420
 x=0x18000;t=%hi(x);addiu $2,$3,t
   exit 0
-  object 456
+  object 420
 .word %hi(x)+%lo(y);x=0x18000;y=0x18000
   exit 0
-  object 456
+  object 420
 .word %hi(x)-%hi(x);x=0x18000
   exit 0
-  object 436
+  object 420
 .word %hi(x)-%hi(x)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -620,10 +620,10 @@ li.d $f0,%hi(x)+1;x=5
   exit 3
 .float %hi(x);x=0x18000
   exit 0
-  object 436
+  object 420
 .double %lo(x)+1;x=0x18000
   exit 0
-  object 444
+  object 428
 .fill %hi(x),1,0;x=0x18000
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -635,79 +635,79 @@ li.d $f0,%hi(x)+1;x=5
   exit 3
 .fill 2,4,%hi(x)+1;x=0x18000
   exit 0
-  object 440
+  object 424
 .fill 2,2,%lo(x);x=0x18000
   exit 0
-  object 436
+  object 420
 .half %hi(x)+1;x=0x7fff8000
   exit 0
-  object 436
+  object 420
 .byte -%lo(x);x=0x7f
   exit 0
-  object 436
+  object 420
 .word %hi(%hi(x));x=0x7fff8000
   exit 0
-  object 436
+  object 420
 .word %lo(%lo(x));x=0x80008000
   exit 0
-  object 436
+  object 420
 .word %lo(x)>>1;x=0x80008000
   exit 0
-  object 436
+  object 420
 .dword %lo(x)>>1;x=0x80008000
   exit 0
-  object 444
+  object 428
 .dword %lo(x)/2;x=0x18000
   exit 0
-  object 444
+  object 428
 .word %hi(x)==1;x=0x8000
   exit 0
-  object 436
+  object 420
 .word %hi(x)&&1;x=0x8000
   msg p.s(2) : Error : Syntax error in expression
   exit 3
 .word !%lo(x);x=0x10000
   exit 0
-  object 436
+  object 420
 .word ~%hi(x);x=0x8000
   exit 0
-  object 436
+  object 420
 .word %hi(x)<<16|%lo(x);x=0x12345678
   exit 0
-  object 436
+  object 420
 .set nomacro;sub $2,$3,x;x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;sub $2,$3,x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;subu $2,$3,x*2;x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;subu $2,$3,x*2
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;dsub $2,$3,%hi(x)+1;x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;dsubu $2,$3,-x;x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;sub $2,$3,x+1;x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;addu $2,$3,x*2;x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;addu $2,$3,x+1;x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;addu $2,$3,%hi(x)+1;x=0x18000
   exit 0
-  object 436
+  object 420
 .set nomacro;and $2,$3,%hi(x)+1;x=0x18000
   exit 0
-  object 436
+  object 420
 .set nomacro;and $2,$3,x*2;x=0x8000
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -719,34 +719,34 @@ li.d $f0,%hi(x)+1;x=5
   exit 3
 .set nomacro;sub $2,$3,x;x=0x8000
   exit 0
-  object 436
+  object 420
 .set nomacro;sub $2,$3,x;x=-0x8000
   msg p.s(3) : Error : Value out of range
   exit 3
 vcallms x;x=8
   exit 0
-  object 436
+  object 420
 vcallms x*2;x=8
   exit 0
-  object 436
+  object 420
 vcallms %lo(x)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 vcallms %hi(x);x=0x80000
   exit 0
-  object 436
+  object 420
 vcallms %lo(x)+8;x=8
   exit 0
-  object 436
+  object 420
 vcallms x+8;x=8
   exit 0
-  object 436
+  object 420
 vcallms %lo(x);x=9
   exit 0
-  object 436
+  object 420
 vcallms %lo(x);x=0x40000
   exit 0
-  object 436
+  object 420
 .word % lo(5)
   msg p.s(2) : Error : Error in binary constant
   exit 3
@@ -761,10 +761,10 @@ addiu $2,$3,% hi(x);x=5
   exit 3
 addiu $2,$3,%lo( x);x=5
   exit 0
-  object 436
+  object 420
 addiu $2,$3,%lo(x );x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;addiu $2,$3,x+0x8000
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -782,13 +782,13 @@ addiu $2,$3,%lo(x );x=5
   object 492
 .set nomacro;ori $2,$3,x;x=0xffff
   exit 0
-  object 436
+  object 420
 .set nomacro;ori $2,$3,x;x=-1
   msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;addiu $2,$3,x;x=-0x8000
   exit 0
-  object 436
+  object 420
 .set nomacro;addiu $2,$3,x;x=-0x8001
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -815,7 +815,7 @@ lui $2,x+0xffff
   exit 3
 vcallms x;x=0x3fff8
   exit 0
-  object 436
+  object 420
 vcallms x;x=0x40000
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -824,7 +824,7 @@ vcallms x;x=-8
   exit 3
 vcallms x;x=7
   exit 0
-  object 436
+  object 420
 vcallms x;x=0x7fff8
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -848,7 +848,7 @@ vcallms x+0x40000
   exit 3
 .set nomacro;xori $2,$3,x;x=0x8000
   exit 0
-  object 436
+  object 420
 .set nomacro;sltiu $2,$3,x;x=0x8000
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -860,13 +860,13 @@ vcallms x+0x40000
   exit 3
 .set nomacro;andi $2,$3,%lo(x);x=0x7fff8000
   exit 0
-  object 436
+  object 420
 .set nomacro;andi $2,$3,%lo(x);x=-1
   exit 0
-  object 436
+  object 420
 .set nomacro;addiu $2,$3,%lo(x);x=0x8000
   exit 0
-  object 436
+  object 420
 .set nomacro;lw $2,x+1($3);x=0x7fff
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -881,52 +881,52 @@ vcallms x+0x40000
   exit 3
 .set nomacro;pref 1,x($3);x=0x8000
   exit 0
-  object 436
+  object 420
 .set nomacro;tgei $2,x;x=0x8000
   exit 0
-  object 436
+  object 420
 .set nomacro;teqi $2,x;x=0x8000
   exit 0
-  object 436
+  object 420
 sub $2,$3,%hi(x);x=5
   exit 0
-  object 436
+  object 420
 sub $2,$3,%hi(x);x=0x80008000
   exit 0
-  object 436
+  object 420
 sub $2,$3,%hi(x)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sub $2,$3,%lo(x);x=0x7fff8000
   exit 0
-  object 436
+  object 420
 sub $2,$3,%lo(x);x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sub $2,$3,(%lo(x));x=0x18000
   exit 0
-  object 436
+  object 420
 sub $2,$3,(%lo(x));x=-0x8000
   exit 0
-  object 436
+  object 420
 sub $2,$3,%hi(%lo(x));x=5
   exit 0
-  object 436
+  object 420
 sub $2,$3,%hi(%lo(x));x=0x80008000
   exit 0
-  object 436
+  object 420
 sub $2,$3,%hi(%lo(x))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sub $2,$3,%lo(x*2);x=0x7fff8000
   exit 0
-  object 436
+  object 420
 sub $2,$3,%lo(x*2);x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sub $2,$3,%lo(x);x=5
   exit 0
-  object 436
+  object 420
 subu $2,$3,%hi(x);x=0x7fff8000
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -935,13 +935,13 @@ subu $2,$3,%hi(x);x:
   exit 3
 subu $2,$3,%lo(x);x=0x18000
   exit 0
-  object 436
+  object 420
 subu $2,$3,%lo(x);x=-0x8000
   exit 0
-  object 436
+  object 420
 subu $2,$3,(%lo(x));x=5
   exit 0
-  object 436
+  object 420
 subu $2,$3,(%lo(x));x=0x80008000
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -950,28 +950,28 @@ subu $2,$3,(%lo(x))
   exit 3
 subu $2,$3,%hi(%lo(x));x=0x7fff8000
   exit 0
-  object 436
+  object 420
 subu $2,$3,%hi(%lo(x));x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 subu $2,$3,%lo(x*2);x=0x18000
   exit 0
-  object 436
+  object 420
 subu $2,$3,%lo(x*2);x=-0x8000
   exit 0
-  object 436
+  object 420
 subu $2,%lo(x);x=5
   exit 0
-  object 436
+  object 420
 dsub $2,$3,%hi(x);x=0x18000
   exit 0
-  object 436
+  object 420
 dsub $2,$3,%hi(x);x=-0x8000
   exit 0
-  object 436
+  object 420
 dsub $2,$3,%lo(x);x=5
   exit 0
-  object 436
+  object 420
 dsub $2,$3,%lo(x);x=0x80008000
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -980,64 +980,64 @@ dsub $2,$3,%lo(x)
   exit 3
 dsub $2,$3,(%lo(x));x=0x7fff8000
   exit 0
-  object 436
+  object 420
 dsub $2,$3,(%lo(x));x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 dsub $2,$3,%hi(%lo(x));x=0x18000
   exit 0
-  object 436
+  object 420
 dsub $2,$3,%hi(%lo(x));x=-0x8000
   exit 0
-  object 436
+  object 420
 dsub $2,$3,%lo(x*2);x=5
   exit 0
-  object 436
+  object 420
 dsub $2,$3,%lo(x*2);x=0x80008000
   exit 0
-  object 436
+  object 420
 dsub $2,$3,%lo(x*2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 dsubu $2,$3,%hi(x);x=5
   exit 0
-  object 436
+  object 420
 dsubu $2,$3,%hi(x);x=0x80008000
   exit 0
-  object 436
+  object 420
 dsubu $2,$3,%hi(x)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 dsubu $2,$3,%lo(x);x=0x7fff8000
   exit 0
-  object 436
+  object 420
 dsubu $2,$3,%lo(x);x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 dsubu $2,$3,(%lo(x));x=0x18000
   exit 0
-  object 436
+  object 420
 dsubu $2,$3,(%lo(x));x=-0x8000
   exit 0
-  object 436
+  object 420
 dsubu $2,$3,%hi(%lo(x));x=5
   exit 0
-  object 436
+  object 420
 dsubu $2,$3,%hi(%lo(x));x=0x80008000
   exit 0
-  object 436
+  object 420
 dsubu $2,$3,%hi(%lo(x))
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 dsubu $2,$3,%lo(x*2);x=0x7fff8000
   exit 0
-  object 436
+  object 420
 dsubu $2,$3,%lo(x*2);x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;dsubu $2,$3,%lo(x);x=5
   exit 0
-  object 436
+  object 420
 t=%hi(x);lui $2,t
   msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
@@ -1067,14 +1067,14 @@ t=%lo(x);lw $2,t($3)
   exit 3
 t=%lo(x);lw $2,t($3);x=5
   exit 0
-  object 456
+  object 420
 t=%lo(x);lw $2,t($3);x:
   msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);lw $2,t($3);x=5
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 428
 t=%lo(x);lui $2,%hi(x);addiu $2,$2,t;x:
   msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
@@ -1084,15 +1084,15 @@ t=%lo(x);lui $2,%hi(x);addiu $2,$2,t
 t=%hi(x);u=t;addiu $2,$3,u;x=5
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 472
+  object 420
 t=%hi(x);addiu $2,$3,t+0;x=5
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 464
+  object 428
 t=%hi(x);addiu $2,$3,(t);x=5
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 456
+  object 420
 t=%hi(x);.word t
   msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
@@ -1105,25 +1105,25 @@ t=%hi(x);li $2,t
 t=%hi(x);la $2,t;x=5
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 424
 t=%hi(x);la $2,t
   msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
 t=%hi(x);sub $2,$3,t;x=5
   exit 0
-  object 456
+  object 420
 x=5;t=%hi(x);addiu $2,$3,t
   exit 0
-  object 456
+  object 420
 t=%hi(5);addiu $2,$3,t
   exit 0
-  object 436
+  object 420
 t=%hi(x+1);addiu $2,$3,t;x=0x18000
   exit 0
-  object 456
+  object 420
 t=%hi(x*2);addiu $2,$3,t;x=0x18000
   exit 0
-  object 456
+  object 420
 t=%hi(x*2);addiu $2,$3,t
   msg p.s(3) : Error : Failed to evaluate "t"
   exit 3
@@ -1132,7 +1132,7 @@ t=%hi(x*2);addiu $2,$3,t;x:
   exit 3
 addiu $2,$3,%hi(x*2);x=0x18000
   exit 0
-  object 436
+  object 420
 addiu $2,$3,%hi(x*2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1141,26 +1141,26 @@ addiu $2,$3,%hi(x*2);x:
   exit 3
 addiu $2,$3,%hi(-x);x=0x18000
   exit 0
-  object 436
+  object 420
 lui $2,%hi(x*2);x=0x18000
   exit 0
-  object 436
+  object 420
 lw $2,%lo(x*2)($3);x=0x18000
   exit 0
-  object 436
+  object 420
 lw $2,%lo(x*2)($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %hi(x*2);x=0x18000
   exit 0
-  object 436
+  object 420
 sub $2,$3,%hi(x);x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sub $2,$3,%hi(x*2);x=0x18000
   exit 0
-  object 436
+  object 420
 sub $2,$3,%lo(x)+1;x=0x18000
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428

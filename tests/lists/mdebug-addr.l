@@ -66,7 +66,7 @@ L: nop;M: nop;.stabs "w",100,0,0,M-L;.stabs "w",38,0,0,M-L;.stabs "w",40,0,0,M-L
   exit 3
 X = 5;.stabs "e",38,0,0,X
   exit 0
-  object 632
+  object 616
 X = L;L: nop;.stabs "e",38,0,0,X
   msg p.s(5) : Error : Could not calculate value for stab record
   exit 3

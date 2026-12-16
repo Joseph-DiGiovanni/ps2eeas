@@ -477,13 +477,13 @@ x=!y
   exit 3
 .word L1 >> 2;L1 = 1.5*0
   exit 0
-  object 436
+  object 420
 .word (1.5*0) >> 2
   exit 0
   object 420
 .word L1 >> 2;L1 = 0*1.5
   exit 0
-  object 436
+  object 420
 .word (0*1.5) >> 2
   exit 0
   object 420
@@ -513,31 +513,31 @@ x=!y
   exit 3
 .word L1 >> 2;L1 = 1.5*(1-1)
   exit 0
-  object 436
+  object 420
 .word (1.5*(1-1)) >> 2
   exit 0
   object 420
 .word L1 >> 2;L1 = 0*1e10
   exit 0
-  object 436
+  object 420
 .word (0*1e10) >> 2
   exit 0
   object 420
 .word L1 >> 2;L1 = 1e10*0
   exit 0
-  object 436
+  object 420
 .word (1e10*0) >> 2
   exit 0
   object 420
 .word L1 >> 2;L1 = -1.5*0
   exit 0
-  object 436
+  object 420
 .word (-1.5*0) >> 2
   exit 0
   object 420
 .word L1 >> 2;L1 = 1.5*-0
   exit 0
-  object 436
+  object 420
 .word (1.5*-0) >> 2
   exit 0
   object 420
@@ -555,13 +555,13 @@ x=!y
   exit 3
 .word L1 >> 2;L1 = 0*0.0
   exit 0
-  object 436
+  object 420
 .word (0*0.0) >> 2
   exit 0
   object 420
 .word L1 >> 2;L1 = 1.5*0+1
   exit 0
-  object 436
+  object 420
 .word (1.5*0+1) >> 2
   exit 0
   object 420
@@ -585,19 +585,19 @@ x=!y
   exit 3
 .word L1 >> 2;L1 = 1.0*3
   exit 0
-  object 436
+  object 420
 .word (1.0*3) >> 2
   exit 0
   object 420
 .word L1 >> 2;L1 = 3*1.0
   exit 0
-  object 436
+  object 420
 .word (3*1.0) >> 2
   exit 0
   object 420
 .word L1 >> 2;L1 = 1.5*0x100000000*0
   exit 0
-  object 436
+  object 420
 .word (1.5*0x100000000*0) >> 2
   exit 0
   object 420
@@ -630,13 +630,13 @@ x=!y
   exit 3
 .dword L1;L1 = 1e10*'a' ^ 32 & 0x100000000
   exit 0
-  object 444
+  object 428
 .dword L1;L1 = 1e10*'a' ^ 32
   exit 0
-  object 444
+  object 428
 .dword L1;L1 = 1e10*'a'
   exit 0
-  object 444
+  object 428
 .dword L1;L1 = 1.5 & 0x100000000
   msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -645,25 +645,25 @@ x=!y
   exit 3
 .dword L1;L1 = 1e10*97 & 0x100000000
   exit 0
-  object 444
+  object 428
 .dword L1;L1 = 1e10*97 ^ 32 & 0x100000000
   exit 0
-  object 444
+  object 428
 .dword L1;L1 = 1e10*2 ^ 32 & 0x100000000
   exit 0
-  object 444
+  object 428
 .dword L1;L1 = 1e10 ^ 32 & 0x100000000
   msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .dword L1;L1 = 1e10*2 ^ 32
   exit 0
-  object 444
+  object 428
 .dword L1;L1 = 1e10*2 & 0x100000000
   exit 0
-  object 444
+  object 428
 .dword L1;L1 = 1e10*2 & 1
   exit 0
-  object 444
+  object 428
 .dword L1;L1 = 3*1.5 & 1
   msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -681,16 +681,16 @@ x=!y
   object 428
 .word L1 >> 2;L1 = 1e10*2 & 1
   exit 0
-  object 436
+  object 420
 .word (1e10*2 & 1) >> 2
   exit 0
   object 420
 L1 = 1e10*2 & 1;.word L1 >> 2
   exit 0
-  object 436
+  object 420
 .word L1 >> 2;L1 = 1e10*2 & 0x100000000
   exit 0
-  object 436
+  object 420
 .word L1 >> 2;L1 = 1e10*2 | 0
   msg p.s(2) : Error : Can only shift integer values
   exit 3
@@ -705,28 +705,28 @@ L1 = 1e10*2 & 1;.word L1 >> 2
   exit 3
 .word L1 << 2;L1 = 1e10*2 & 1
   exit 0
-  object 436
+  object 420
 .word L1 + 2;L1 = 1e10*2 & 1
   exit 0
-  object 436
+  object 420
 .word L1 | 2;L1 = 1e10*2 & 1
   exit 0
-  object 436
+  object 420
 .word L1 % 2;L1 = 1e10*2 & 1
   exit 0
-  object 436
+  object 420
 .word 2 >> L1;L1 = 1e10*2 & 1
   exit 0
-  object 436
+  object 420
 .float L1;L1 = 1e10*2 & 1
   exit 0
-  object 436
+  object 420
 .word L1 >> 2;L1 = 1.5*3 & 1
   msg p.s(2) : Error : Can only shift integer values
   exit 3
 .word L1 >> 2;L1 = 1e10*2 < 1
   exit 0
-  object 436
+  object 420
 .word L1 >> 2;L1 = (1e10*2) / 3
   msg p.s(2) : Error : Can only shift integer values
   exit 3

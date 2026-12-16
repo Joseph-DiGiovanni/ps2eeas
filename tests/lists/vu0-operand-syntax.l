@@ -453,7 +453,7 @@ $vf1=3;vadd $vf1,$vf1,$vf2
   object 420
 vf1=3;vadd vf1,$vf1,$vf2
   exit 0
-  object 440
+  object 420
 x=$vf2;vadd x,$vf1,$vf2
   msg p.s(3) : Error : Illegal addressing mode
   exit 3

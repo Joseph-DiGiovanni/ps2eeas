@@ -1,27 +1,27 @@
 .word 2.5+x;x=-3
   exit 0
-  object 436
+  object 420
 .word 1.5-x;x=2
   exit 0
-  object 436
+  object 420
 .word x-1.5;x=2
   exit 0
-  object 436
+  object 420
 .word x-2.5;x=7
   exit 0
-  object 436
+  object 420
 .word 1.5-x;x=y;y=3
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 0.5-x+1;x=2
   exit 0
-  object 436
+  object 420
 .word x/1.5;x=2
   exit 0
-  object 436
+  object 420
 .word x/2.5;x=7
   exit 0
-  object 436
+  object 420
 .word 1.5%x;x=2
   msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
@@ -150,46 +150,46 @@
   exit 3
 .word -1.5+x;x=2
   exit 0
-  object 436
+  object 420
 .word -x+1.5;x=2
   exit 0
-  object 436
+  object 420
 .word 1.5-x-1;x=2
   exit 0
-  object 436
+  object 420
 .word 1.5-(x);x=2
   exit 0
-  object 436
+  object 420
 .word (1.5)-x;x=2
   exit 0
-  object 436
+  object 420
 .word 1.5e0-x;x=2
   exit 0
-  object 436
+  object 420
 .word 1.5-x*2;x=2
   exit 0
-  object 436
+  object 420
 .word 1.5-2*x;x=2
   exit 0
-  object 436
+  object 420
 .word 1.5-x+0.5;x=2
   exit 0
-  object 436
+  object 420
 .byte 1.5-x;x=2
   exit 0
-  object 436
+  object 420
 .byte 1.5<<x;x=2
   msg p.s(2) : Error : Can only shift integer values
   exit 3
 .half 1.5-x;x=2
   exit 0
-  object 436
+  object 420
 .half 1.5<<x;x=2
   msg p.s(2) : Error : Can only shift integer values
   exit 3
 .dword 1.5-x;x=2
   exit 0
-  object 444
+  object 428
 .dword 1.5<<x;x=2
   msg p.s(2) : Error : Can only shift integer values
   exit 3
@@ -217,49 +217,49 @@ li $2,1.5+x;x=2
   exit 3
 .word x+1.5+1.5;x=2
   exit 0
-  object 436
+  object 420
 .word x+1.5+1.5;x=-2
   exit 0
-  object 436
+  object 420
 .word bar+1.5+1.5
   exit 0
   object 496
 .word x-1.5+1;x=2
   exit 0
-  object 436
+  object 420
 .word 0.5+x+0.5;x=0
   exit 0
-  object 436
+  object 420
 .word 0.5+x+0.5;x=-1
   exit 0
-  object 436
+  object 420
 .word 0.5+bar+0.5
   exit 0
   object 496
 .word x-0.5;x=1
   exit 0
-  object 436
+  object 420
 .word x+0.5;x=-1
   exit 0
-  object 436
+  object 420
 .word x+-0.5;x=1
   exit 0
-  object 436
+  object 420
 .word x-(-0.5);x=-1
   exit 0
-  object 436
+  object 420
 .word (x-1.5)*2;x=2
   exit 0
-  object 436
+  object 420
 .word 2*(x-1.5);x=2
   exit 0
-  object 436
+  object 420
 .word (x-1.5)/1;x=2
   exit 0
-  object 436
+  object 420
 .word -(x-1.5);x=2
   exit 0
-  object 436
+  object 420
 .word ~(x-1.5);x=2
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -271,37 +271,37 @@ li $2,1.5+x;x=2
   exit 3
 .word (x-1.5)!=0;x=1.5
   exit 0
-  object 436
+  object 420
 y=x-1.5;x=2;.word y
   exit 0
-  object 456
+  object 420
 y=x-1.5;.word y;x=2
   exit 0
-  object 456
+  object 420
 .word y;y=x-1.5;x=2
   exit 0
-  object 456
+  object 420
 .word y-0.5;y=x+1;x=2
   exit 0
-  object 456
+  object 420
 .half x-1.5;x=2
   exit 0
-  object 436
+  object 420
 .byte x-1.5;x=2
   exit 0
-  object 436
+  object 420
 .dword x-1.5;x=2
   exit 0
-  object 444
+  object 428
 .word x-1.5;x=0x7fffffff
   exit 0
-  object 436
+  object 420
 .word x-1.5;x=0x100000000
   exit 0
-  object 436
+  object 420
 .dword x+0.5;x=0x7fffffffffffffff
   exit 0
-  object 444
+  object 428
 lw $2,x-1.5($3);x=2
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -371,49 +371,49 @@ addiu $2,$3,1.5+x;x=2
   exit 3
 .globl y;y=x-1.5;x=2
   exit 0
-  object 388
+  object 368
 .globl y;y=x+1.5;x=2
   exit 0
-  object 388
+  object 368
 .globl y;y=1.5-x;x=2
   exit 0
-  object 388
+  object 368
 .fill 2,1,x-1.5;x=3
   exit 0
-  object 436
+  object 420
 .fill 2,4,1.5-x;x=3
   exit 0
-  object 440
+  object 424
 .half x+0.5,1;x=-1
   exit 0
-  object 436
+  object 420
 .word -x+0.5;x=1
   exit 0
-  object 436
+  object 420
 .word -x-0.5;x=-1
   exit 0
-  object 436
+  object 420
 .word ~x+1.5;x=2
   exit 0
-  object 436
+  object 420
 .word (x+0.5)+(y+0.5);x=2;y=1
   exit 0
-  object 456
+  object 420
 .word (x-0.5)-(y+0.5);x=2;y=1
   exit 0
-  object 456
+  object 420
 .word (x+0.5)*(y+0.5);x=2;y=1
   exit 0
-  object 456
+  object 420
 .word x+0.5;x=y+0.5;y=1
   exit 0
-  object 456
+  object 420
 y=x+0.5;.word y+0.5;x=1
   exit 0
-  object 456
+  object 420
 y=x+0.5;.word y*2;x=1
   exit 0
-  object 456
+  object 420
 y=x+0.5;.word y<<1;x=1
   msg p.s(3) : Error : Can only shift integer values
   exit 3
@@ -443,10 +443,10 @@ lw $2,%lo(x+0.5)($3);x=8
   exit 3
 .equ y,x-0.5;.word y;x=1
   exit 0
-  object 456
+  object 420
 .octa x-0.5;x=5
   exit 0
-  object 452
+  object 436
 x = 1f
   exit 0
   object 392

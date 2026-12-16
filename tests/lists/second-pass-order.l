@@ -345,7 +345,7 @@ lui $2,%hi(x);x=0x10;.half y;y=0x10000
   exit 3
 .half y;y=0x10000;.word x-y;x:;y=4
   exit 0
-  object 516
+  object 496
 .word $3;.word z;z=z
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

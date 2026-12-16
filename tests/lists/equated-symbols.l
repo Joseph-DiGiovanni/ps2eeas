@@ -60,7 +60,7 @@ _f:;nop;f=_f;lui $2,%hi(f);addiu $2,$2,%lo(f)
   object 528
 x=5;.word x
   exit 0
-  object 436
+  object 420
 x=5;.globl x;.word x
   exit 0
   object 436

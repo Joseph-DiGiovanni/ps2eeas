@@ -191,14 +191,14 @@ x=x;.stabn 36,0,0,x
   exit 3
 x=y+4;x=x+1;y=3;pref x,($3)
   exit 0
-  object 456
+  object 420
 x=y+4;x=x+1;y=3;sgt(0x8000000000000000*0x10000000000000000;pref x,($3)
   msg p.s(5) : Error : Missing / misplaced ')' in expression
   msg p.s(6) : Error : Value out of range
   exit 3
 x=y+4;x=x+1;y=3;.word 1,2,3;pref x,($3)
   exit 0
-  object 468
+  object 432
 x=y+4;x=x+1;y=3;.word(5*3;pref x,($3)
   msg p.s(5) : Error : Missing / misplaced ')' in expression
   exit 3
@@ -210,55 +210,55 @@ x=y+4;x=x+1;y=3;.octa 5,6,0x10000000000000000;pref x,($3)
   exit 3
 x=y+4;x=x+1;y=3;.octa 5,6,0x10000000000000000;.octa x
   exit 0
-  object 516
+  object 484
 x=y+4;x=x+1;y=3;.octa 5,6,0x10000000000000003;.octa x
   exit 0
-  object 516
+  object 484
 x=y+4;x=x+1;y=3;.octa 5,6,7;.octa x
   exit 0
-  object 516
+  object 484
 x=y+4;x=x+1;y=3;.octa 5*3,2;.octa x
   exit 0
-  object 500
+  object 468
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000),2;.octa x
   exit 0
-  object 500
+  object 468
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);.octa x
   exit 0
-  object 484
+  object 452
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x30000000000000000);.octa x
   exit 0
-  object 484
+  object 452
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x100000000000000000);.octa x
   exit 0
-  object 484
+  object 452
 x=y+4;x=x+1;y=3;.octa (5+0x10000000000000003);.octa x
   exit 0
-  object 484
+  object 452
 x=y+4;x=x+1;y=3;.octa (0x800000000000*2);.octa x
   exit 0
-  object 484
+  object 452
 x=y+4;x=x+1;y=3;sgt 0x80000000,2,0x1000000000;.octa x
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 x=y+4;x=x+1;y=3;lwu 0,($6);.octa x
   exit 0
-  object 484
+  object 452
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu 0,($6);.octa x
   exit 0
-  object 500
+  object 468
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu 0,($6);pref x,($3)
   exit 0
-  object 484
+  object 452
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu $2,($6);.octa x
   exit 0
-  object 500
+  object 468
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu $2,0($6);.octa x
   msg p.s(7) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);nop;.octa x
   exit 0
-  object 500
+  object 468
 .half u-;L1=foo<';.file 1"";.file 2"";u=y+z;.file 3
   msg p.s(2) : Error : Unexpected end of line in expression
   msg p.s(5) : Error : Failed to evaluate "L1"

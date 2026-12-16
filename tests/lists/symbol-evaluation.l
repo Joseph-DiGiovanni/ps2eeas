@@ -51,7 +51,7 @@ x=y+1
   exit 3
 x=y+1;y=3
   exit 0
-  object 388
+  object 352
 x=y+1;y:
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
@@ -60,31 +60,31 @@ x=y+1;.word x;y:
   exit 3
 x=y+1;y=3;.word x
   exit 0
-  object 456
+  object 420
 x=y+1;y=z;z=4
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+1;y=z+1;z=4
   exit 0
-  object 404
+  object 352
 x=y+1;y=z+1;z=4;.word x
   exit 0
-  object 472
+  object 420
 x=y+1;y=z;z:
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+1;y=3*w;w=2
   exit 0
-  object 404
+  object 352
 x=y+1;y=3*w
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 x=y+1;y=w-v;w:;v:
   exit 0
-  object 424
+  object 388
 x=y+1;y=w-v;w:;nop;v:;.word x
   exit 0
-  object 496
+  object 460
 x=a*2;a=x;.word z;z=w+1
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
@@ -452,10 +452,10 @@ x=y*1+0;.word x
   object 492
 x=y*1;y=4;.word x
   exit 0
-  object 512
+  object 492
 x=y*3;y=4;.word x
   exit 0
-  object 456
+  object 420
 x=y*1
   exit 0
   object 388
@@ -485,10 +485,10 @@ x=y*2+1
   exit 3
 x=y*2+1;y=3;.word x
   exit 0
-  object 456
+  object 420
 x=(y*2)*3;y=1;.word x
   exit 0
-  object 456
+  object 420
 .word (y*2)*3;nop
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -657,16 +657,16 @@ nop;1:;2:;.word 2b-1b;zz=v+1
   exit 3
 .word x;.word k;.word u;k=3;x=a;a=x
   exit 0
-  object 564
+  object 544
 .word x;.word m;.word u;m=n;x=a;a=x
   exit 0
   object 588
 .word x;.word m;.word u;m=n+1;n=3;x=a;a=x
   exit 0
-  object 580
+  object 544
 .word x;.word m;.word u;m=n*2;n=3;x=a;a=x
   exit 0
-  object 580
+  object 544
 .word x;.word m;.word u;m=n*2;x=a;a=x
   msg p.s(4) : Error : Failed to evaluate "m"
   exit 3
@@ -780,22 +780,22 @@ x=-y;y:
   exit 3
 x=y-z;y:;nop;z:
   exit 0
-  object 472
+  object 456
 x=y-z;y:;.data;z:
   msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 x=y+1;y=4;.word x
   exit 0
-  object 456
+  object 420
 x=1+y;y=4;.word x
   exit 0
-  object 456
+  object 420
 x=y;y=4;.word x
   exit 0
-  object 512
+  object 492
 x=y;y=z+1;z=4;.word x
   exit 0
-  object 528
+  object 492
 x=y;y=z+1;.word x
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
@@ -810,7 +810,7 @@ x=y+1;y=z;z=x
   exit 3
 x=1;x=x+1
   exit 0
-  object 368
+  object 352
 x=y+1;.globl x
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3

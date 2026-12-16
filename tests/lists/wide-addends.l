@@ -384,7 +384,7 @@ x=0x10000000000000005;.dword y+x
   exit 3
 x=0x10000000000000005;.octa -x
   exit 0
-  object 452
+  object 436
 x=0xffffffffffffffff0000000000000005;.dword y-x
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -393,10 +393,10 @@ x=0xffffffffffffffff0000000000000005;.word y-x
   exit 3
 x=0xffffffffffffffff0000000000000005;.dword y+x
   exit 0
-  object 516
+  object 500
 x=0xffffffffffffffff0000000000000005;.octa -x
   exit 0
-  object 452
+  object 436
 x=0x7fffffff00000005;.dword y-x
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -408,7 +408,7 @@ x=0x7fffffff00000005;.dword y+x
   exit 3
 x=0x7fffffff00000005;.octa -x
   exit 0
-  object 452
+  object 436
 x=0xffffffff80000005;.dword y-x
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -420,31 +420,31 @@ x=0xffffffff80000005;.dword y+x
   exit 3
 x=0xffffffff80000005;.octa -x
   exit 0
-  object 452
+  object 436
 x=0xffffffffffffffffffffffff80000005;.dword y-x
   exit 0
-  object 516
+  object 500
 x=0xffffffffffffffffffffffff80000005;.word y-x
   exit 0
-  object 512
+  object 492
 x=0xffffffffffffffffffffffff80000005;.dword y+x
   exit 0
-  object 516
+  object 500
 x=0xffffffffffffffffffffffff80000005;.octa -x
   exit 0
-  object 452
+  object 436
 x=0x80000000000000000000000000000000;.dword y-x
   exit 0
-  object 516
+  object 500
 x=0x80000000000000000000000000000000;.word y-x
   exit 0
-  object 512
+  object 492
 x=0x80000000000000000000000000000000;.dword y+x
   exit 0
-  object 516
+  object 500
 x=0x80000000000000000000000000000000;.octa -x
   exit 0
-  object 452
+  object 436
 x=0xfffffffffffffffb;.dword y-x
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -456,31 +456,31 @@ x=0xfffffffffffffffb;.dword y+x
   exit 3
 x=0xfffffffffffffffb;.octa -x
   exit 0
-  object 452
+  object 436
 x=0x1000000020000000300000004;.dword y-x
   exit 0
-  object 516
+  object 500
 x=0x1000000020000000300000004;.word y-x
   exit 0
-  object 512
+  object 492
 x=0x1000000020000000300000004;.dword y+x
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x1000000020000000300000004;.octa -x
   exit 0
-  object 452
+  object 436
 x=0x1ffffffffffffffffffffff04;.dword y-x
   exit 0
-  object 516
+  object 500
 x=0x1ffffffffffffffffffffff04;.word y-x
   exit 0
-  object 512
+  object 492
 x=0x1ffffffffffffffffffffff04;.dword y+x
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x1ffffffffffffffffffffff04;.octa -x
   exit 0
-  object 452
+  object 436
 x=0xfffffffffffffffeffffff04;.dword y-x
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -492,7 +492,7 @@ x=0xfffffffffffffffeffffff04;.dword y+x
   exit 3
 x=0xfffffffffffffffeffffff04;.octa -x
   exit 0
-  object 452
+  object 436
  \; .if 1;nop;.endif
   msg p.s(3) : Error : Syntax Error
   msg p.s(5) : Error : Unexpected .endif

@@ -80,10 +80,10 @@ teq $2,$3,0x100000000>>31
   object 436
 x=0xffffffffffffffff;teq $2,$3,-%lo(x)
   exit 0
-  object 436
+  object 420
 x=0xffffffffffffffff;.octa -%lo(x)
   exit 0
-  object 452
+  object 436
 x1=y+1;.word x1+0;.word x1+1;.word x1
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
@@ -95,7 +95,7 @@ x1=y+1;.word x1+1;.word x1+0;.word x1
   exit 3
 x1=y+1;.word x1+0;y=5;.word x1+1;.word x1
   exit 0
-  object 464
+  object 428
 x1=y+1;.word x1+1;.word x1+1;y=5;.word x1
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3

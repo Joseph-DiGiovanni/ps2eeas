@@ -37,6 +37,7 @@ static const char *const help[] = {
     "-I directory         specify directory to search for include files",
     "-L                   output local symbol information",
     "--keep-locals        same as -L",
+    "--keep-constants     output constants in symbol table",
     "-o <output file>     specify output file name",
     "-sn                  activate SN Systems' extensions",
     "--version            print version information",
@@ -397,6 +398,8 @@ static int read_option(const char *w)
         return strcmp(w, "-O") != 0 || read_level(&p) || option_error(start);
     if (strcmp(w, "-L") == 0 || strcmp(w, "--keep-locals") == 0) {
         opt.keep_locals = 1;
+    } else if (strcmp(w, "-keep-constants") == 0) {
+        opt.keep_constants = 1;
     } else if (strcmp(w, "-sn") == 0) {
         /* It does nothing after an @FILE. */
         if (!nread) {

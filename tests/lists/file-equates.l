@@ -101,7 +101,7 @@ t=x+4;u=t+z;v=t+z;.file 1 "y.c";.file 2 "z.c";nop
   object 496
 u=y+z;.file 1 "y.c";u=6;.file 1 "y.c";nop
   exit 0
-  object 452
+  object 436
 .file 1 "y.c";u=y+z;v=y+z;w=y+4;.file 2 "z.c";nop;bad;.file 3 "z.c"
   msg p.s(6) : Error : Failed to evaluate "u"
   msg p.s(8) : Error : Unrecognised opcode "bad"
@@ -112,13 +112,13 @@ u=y+z;.file 1 "y.c";u=6;.file 1 "y.c";nop
   exit 3
 .file 1 "y.c";u=y*2;y=8;.word u;.file 2 "z.c";y=9;.word u
   exit 0
-  object 440
+  object 404
 .file 1 "y.c";u=y*2;.word u;.file 2 "z.c";y=9;.word u
   msg p.s(5) : Error : Failed to evaluate "u"
   exit 3
 u=y*2;.word u;.file 2 "z.c";y=9;.word u
   exit 0
-  object 440
+  object 404
 .file 1 "y.c";u=y*2;.file 2 "z.c";y=9
   msg p.s(4) : Error : Failed to evaluate "u"
   exit 3

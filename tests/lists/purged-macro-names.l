@@ -6,7 +6,7 @@
   object 492
 .macro b;.endm;.purgem b;b=5
   exit 0
-  object 368
+  object 352
 a: .space 6;.ent b;.size b,0;b:
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
@@ -58,7 +58,7 @@ a: .space 6;.ent b;b:;.size b,0
   object 492
 .macro b;.endm;.purgem b;.equiv b,4
   exit 0
-  object 368
+  object 352
 .macro b;.endm;.purgem b;.ent b;nop;.end b
   exit 0
   object 436

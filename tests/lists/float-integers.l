@@ -201,10 +201,10 @@ addiu $2,$3,1e19
   object 428
 x=1e19;.dword x
   exit 0
-  object 444
+  object 428
 .dword x;x=1e19
   exit 0
-  object 444
+  object 428
 li $2,2e19
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -264,7 +264,7 @@ x=-2e19;.dword x
   object 436
 x=1e19;.octa x
   exit 0
-  object 452
+  object 436
 .octa 1e19+1
   exit 0
   object 436

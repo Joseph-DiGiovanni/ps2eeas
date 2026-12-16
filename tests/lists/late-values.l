@@ -131,7 +131,7 @@
   object 492
 .comm x,8;.word x-x;x=4
   exit 0
-  object 436
+  object 420
 .comm x,8;.word y-x;y:
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -205,25 +205,25 @@
   exit 3
 x=5;.word %hi(x-x)
   exit 0
-  object 436
+  object 420
 a:;.word %hi(a-a)
   exit 0
   object 436
 .octa x;x=-1
   exit 0
-  object 452
+  object 436
 .octa x+1;x=0x80000000
   exit 0
-  object 452
+  object 436
 .octa x;x=0x123456789
   exit 0
-  object 452
+  object 436
 .octa -x;x=1
   exit 0
-  object 452
+  object 436
 .octa x;x=1.5
   exit 0
-  object 452
+  object 436
 .octa x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -232,13 +232,13 @@ a:;.word %hi(a-a)
   exit 3
 .data;.octa x;x=3
   exit 0
-  object 452
+  object 436
 .octa x*2;x=3
   exit 0
-  object 452
+  object 436
 .octa x>>1;x=4
   exit 0
-  object 452
+  object 436
 .octa x;x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -250,16 +250,16 @@ a:;.word %hi(a-a)
   exit 3
 .octa x,y;x=1;y=2
   exit 0
-  object 484
+  object 452
 .octa x;x=0x7fffffff
   exit 0
-  object 452
+  object 436
 .octa x;x=0xffffffff
   exit 0
-  object 452
+  object 436
 .octa x;x=-0x80000000
   exit 0
-  object 452
+  object 436
 .octa x;.comm x,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -271,23 +271,23 @@ a:;.word %hi(a-a)
   object 468
 .octa %hi(x);x=0x12345678
   exit 0
-  object 452
+  object 436
 .octa x;x=$3
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;x='a'
   exit 0
-  object 452
+  object 436
 .octa x;x=.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;.equ x,5
   exit 0
-  object 452
+  object 436
 .bss;.octa x;x=1
   msg p.s(3) : Error : Initialised data in bss section
   exit 3
-  object 123
+  object 105
 .octa x-.;x=.+4
   exit 0
   object 452
@@ -356,19 +356,19 @@ li $2,2<<x;x=1.5
   exit 3
 .word 2<<x;x=2
   exit 0
-  object 436
+  object 420
 .word x*2;x=1.5
   exit 0
-  object 436
+  object 420
 .float x*2;x=1.5
   exit 0
-  object 436
+  object 420
 .word 2^x;x=1.5
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .word !x;x=1.5
   exit 0
-  object 436
+  object 420
 .word x&&1;x=1.5
   msg p.s(2) : Error : Syntax error in expression
   exit 3

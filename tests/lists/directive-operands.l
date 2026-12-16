@@ -81,7 +81,7 @@
   object 352
 .space 4,x;x=1
   exit 0
-  object 436
+  object 420
 .space 4,x;x=300
   msg p.s(2) : Error : Value out of range
   exit 3

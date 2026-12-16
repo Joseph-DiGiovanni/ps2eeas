@@ -1419,13 +1419,13 @@ x=3;.size x,y-x
   exit 3
 x=3;.comm x,4
   exit 0
-  object 368
+  object 352
 x=3;.lcomm x,4
   msg p.s(3) : Error : Label x multiply defined
   exit 3
 x=3;.xcom x,4
   exit 0
-  object 368
+  object 352
 x=3;.weakext x
   exit 0
   object 368
@@ -1434,7 +1434,7 @@ x=3;.xdef x
   object 368
 x=3;.xref x
   exit 0
-  object 368
+  object 352
 x=3;.type x,@object
   exit 0
   object 368
@@ -1443,7 +1443,7 @@ x=3;.globl x
   object 368
 x=3;.extern x,4
   exit 0
-  object 368
+  object 352
 x=3;.weak x
   exit 0
   object 368
@@ -3601,7 +3601,7 @@ x=3;.weak x
   object 352
 .sleb128 x;x=3
   exit 0
-  object 368
+  object 352
 .uleb128 1.5
   exit 0
   object 352
@@ -4109,7 +4109,7 @@ nop x;.abort;nop x
   exit 3
 .word 2<<x;x=1
   exit 0
-  object 436
+  object 420
 .word 1<<0.0
   msg p.s(2) : Error : Shift count must be an integer
   exit 3

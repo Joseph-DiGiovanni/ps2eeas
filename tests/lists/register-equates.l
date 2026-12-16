@@ -122,7 +122,7 @@ x=$3;addu $2,$3,x;x=$4;addu $2,$3,x
   object 424
 x=$3;x=5;addu $2,$3,x
   exit 0
-  object 436
+  object 420
 x=5;x=$3;addu $2,$3,x
   exit 0
   object 420
@@ -223,7 +223,7 @@ x=$3;.set x,4;addu $2,$3,x
   exit 3
 x=$3;.equ x,4
   exit 0
-  object 368
+  object 352
 .set x,$3;addu $2,$3,x
   msg p.s(2) : Error : Unrecognised option in .set directive
   exit 3
@@ -778,7 +778,7 @@ x=$3;y=x;x=$f4;addu $2,$3,y
   object 420
 x=$3;y=x;x=5;addu $2,$3,y
   exit 0
-  object 436
+  object 420
 x=$f3;y=x;x=$4;add.s $f1,$f2,y
   exit 0
   object 420
@@ -790,7 +790,7 @@ x=y;y=$3;addu $2,$3,x;y=$f4;addu $2,$3,x
   object 536
 x=y;y=$3;addu $2,$3,x;y=5;addu $2,$3,x
   exit 0
-  object 556
+  object 536
 x=($3);addu $2,$3,x
   exit 0
   object 420
@@ -886,7 +886,7 @@ x=y;y=$3;y=$4;addu $2,$3,x
   object 508
 x=y;y=$3;y=5;addu $2,$3,x
   exit 0
-  object 528
+  object 508
 x=y;y=5;y=$3;addu $2,$3,x
   exit 0
   object 508

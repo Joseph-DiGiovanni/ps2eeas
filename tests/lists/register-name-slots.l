@@ -57,7 +57,7 @@ x=3;.size x,8
   object 368
 .extern x;x=3
   exit 0
-  object 368
+  object 352
 .extern x,4;x=3
   exit 0
-  object 368
+  object 352

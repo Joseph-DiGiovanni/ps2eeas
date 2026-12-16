@@ -97,14 +97,14 @@ blt $2,%hi(x),1f;nop;1:
 seq $2,$3,y;y=4
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 seq $2,$3,y;y=0x12345
   exit 0
-  object 448
+  object 432
 bgt $2,y,1f;nop;1:;y=4
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 452
+  object 436
 seq $2,$3,x+4
   exit 0
   object 512
@@ -185,13 +185,13 @@ bgt $2,x+0x7fff,1f;nop;1:
   object 516
 beq $2,y,1f;nop;1:;y=4
   exit 0
-  object 448
+  object 432
 bne $2,y,1f;nop;1:;y=0x12345
   exit 0
-  object 448
+  object 432
 bgt $2,y,1f;nop;1:;y=0x12345
   exit 0
-  object 452
+  object 436
 li $2,x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

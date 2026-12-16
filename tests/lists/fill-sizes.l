@@ -48,7 +48,7 @@
   exit 3
 .fill 2,1,x;x=3
   exit 0
-  object 436
+  object 420
 .fill 2,1,u
   msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
@@ -57,7 +57,7 @@
   exit 3
 .space 2,x;x=3
   exit 0
-  object 436
+  object 420
 .space 2,x;x=300
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -72,19 +72,19 @@
   exit 3
 .fill 2,1,x;x=3.5
   exit 0
-  object 436
+  object 420
 .space 2,x;x=3.5
   exit 0
-  object 436
+  object 420
 .space 2,x;x=-3
   exit 0
-  object 436
+  object 420
 .fill 2,2,x;x=-3
   exit 0
-  object 436
+  object 420
 .fill 2,1,x;x=-3
   exit 0
-  object 436
+  object 420
 .fill 2,16,1
   exit 0
   object 448

@@ -209,13 +209,13 @@ x=u*2;.stabs"f",36,0,0,x
   exit 3
 x=u*2;.stabs"f",36,0,0,x;u=4
   exit 0
-  object 704
+  object 668
 .stabs"f",36,0,0,u*2;u=4
   exit 0
-  object 684
+  object 668
 x=u*2;.stabs"f",36,0,0,x*3;u=4
   exit 0
-  object 704
+  object 668
 x=x*2;.stabs"f",36,0,0,x*3
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3

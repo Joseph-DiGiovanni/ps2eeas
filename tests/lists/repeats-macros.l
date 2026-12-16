@@ -48,7 +48,7 @@
   exit 3
 y=2;.rept y;.word 1;.endr
   exit 0
-  object 440
+  object 424
 .endr
   msg p.s(2) : Error : Unexpected .endr
   exit 3
@@ -208,7 +208,7 @@ y=2;.rept y;.word 1;.endr
   object 424
 .irp x,a,b;.word \x;.endr;a=1;b=2
   exit 0
-  object 460
+  object 424
 .irp x,1,2;.endr
   exit 0
   object 352
@@ -614,7 +614,7 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .irp x,1;.endr;x=3;.word x
   exit 0
-  object 436
+  object 420
 .irp x,1;.word x+1;.endr
   msg p.s(3) : Error : Illegal use of string in expression
   exit 3
@@ -1075,7 +1075,7 @@ x=1;.macro x;.endm
   exit 3
 .macro x;.endm;x=1
   exit 0
-  object 368
+  object 352
 .macro x;.endm;.globl x
   exit 0
   object 352
@@ -1088,7 +1088,7 @@ x=1;.macro x;.endm
   exit 3
 .macro x;.endm;.equ x,1
   exit 0
-  object 368
+  object 352
 .macro x;.endm;.comm x,4
   exit 0
   object 352

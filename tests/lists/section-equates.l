@@ -28,7 +28,7 @@ x=foo;y=x;.section foo
   object 388
 x=foo;.section foo;x=5
   exit 0
-  object 368
+  object 352
 x=foo;.word x;.section foo;.word 1
   exit 0
   object 556
@@ -82,13 +82,13 @@ x=foo+0;.section foo
   object 368
 x=foo+4+y;.section foo;y=5
   exit 0
-  object 388
+  object 368
 x=foo+y;.section foo;y=5
   exit 0
-  object 388
+  object 368
 x=foo+y;.section y;foo=4
   exit 0
-  object 388
+  object 368
 x=foo+y;.section y;foo:
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
@@ -130,7 +130,7 @@ x=foo;.type x,@object;.size x,4;.section foo;.word 1
   object 432
 x=foo-4;foo=9
   exit 0
-  object 388
+  object 352
 x=foo-4;foo:
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
@@ -142,13 +142,13 @@ x=y-4;y=foo-4;.section foo
   exit 3
 x=foo-y;y=4;.section foo
   exit 0
-  object 388
+  object 368
 x=foo-y;y=4
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=foo-foo;.section foo
   exit 0
-  object 368
+  object 352
 x=.-foo;.section foo
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
@@ -172,7 +172,7 @@ x=q-4;.file 1"a";.file 2"b"
   exit 3
 x=foo-4;y=foo+2;z=1;.section foo;.word 1
   exit 0
-  object 468
+  object 452
 x=y-4;y=.+3
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3

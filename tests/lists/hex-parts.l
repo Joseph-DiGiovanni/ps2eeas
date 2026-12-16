@@ -294,7 +294,7 @@ dli $2,0x1_12345678
   exit 3
 x=0x1_2_3_123456789;.octa x
   exit 0
-  object 452
+  object 436
 .octa 0x1_2_3_123456789,5
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -309,16 +309,16 @@ x=0x1_2_3_123456789;.octa x
   exit 3
 x=0x1_2_3_123456789+1;.octa x
   exit 0
-  object 452
+  object 436
 x=0x1_2_3_123456789ABCDEF;.octa x
   exit 0
-  object 452
+  object 436
 .octa (0x1_2_3_123456789)
   msg p.s(2) : Error : Missing / misplaced ')' in expression
   exit 3
 x=0x123456789_3;.octa x
   exit 0
-  object 452
+  object 436
 x=0x1_2_3_100000000;.octa x
   exit 0
-  object 452
+  object 436

@@ -168,13 +168,13 @@ y=x;x=$3;$3=4;$03=4;$v1=4;lw y,0($4)
   exit 3
 $3=4;$03=4;$v1=4;x=$3;.word x
   exit 0
-  object 436
+  object 420
 y=x;x=$3;$3=4;$03=4;$v1=4;.word y
   exit 0
   object 492
 $3=4;$03=4;$v1=4;x=$3;li $2,x
   exit 0
-  object 436
+  object 420
 y=x;x=$3;$3=4;$03=4;$v1=4;li $2,y
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
@@ -256,7 +256,7 @@ x=$3;$3=4;$03=4;$v1=4;addiu $2,$4,x
   exit 3
 $3=4;$03=4;$v1=4;x=$3;addiu $2,$4,x
   exit 0
-  object 436
+  object 420
 y=x;x=$3;$3=4;$03=4;$v1=4;addiu $2,$4,y
   exit 0
   object 508
@@ -265,7 +265,7 @@ x=$3;$3=4;$03=4;$v1=4;lw $2,x($4)
   exit 3
 $3=4;$03=4;$v1=4;x=$3;lw $2,x($4)
   exit 0
-  object 436
+  object 420
 y=x;x=$3;$3=4;$03=4;$v1=4;lw $2,y($4)
   exit 0
   object 508
@@ -397,7 +397,7 @@ x=$3;$3=4;$03=4;$v1=4;.word x;x=5
   exit 3
 x=$3;$3=y;$03=y;$v1=y;y=4;addu $2,x,$5
   exit 0
-  object 496
+  object 476
 x=$3;$3=$4;$03=$4;$v1=$4;addu $2,x,$5
   exit 0
   object 420
@@ -582,10 +582,10 @@ x=$3;$3=4;.word %lo(x)
   exit 3
 $3=4;x=$3;.word x
   exit 0
-  object 436
+  object 420
 $3=4;x=$3;li $2,x+1
   exit 0
-  object 436
+  object 420
 y=$3;x=y;$3=4;.word x
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3

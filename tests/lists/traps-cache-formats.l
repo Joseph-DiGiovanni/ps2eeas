@@ -165,10 +165,10 @@ div.ss $f1,$f2,$f3
   object 436
 .set nomacro;teq $3,x;x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;x=5;teq $3,x
   exit 0
-  object 436
+  object 420
 .set nomacro;teq $3,x;x:
   exit 0
   object 436
@@ -186,7 +186,7 @@ tne $3,x
   object 436
 teq $3,x;x=5
   exit 0
-  object 436
+  object 420
 .set nomacro;b 1f;teq $3,x;1:
   exit 0
   object 440

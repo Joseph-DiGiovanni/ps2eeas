@@ -21,13 +21,13 @@
   exit 3
 .lcomm x,4;.lcomm y,4;y=z;z=6
   exit 0
-  object 468
+  object 452
 .lcomm x,4;.lcomm y,4;.word y;y=4
   exit 0
   object 516
 .comm x,4;.comm y,4;y=4
   exit 0
-  object 388
+  object 368
 .lcomm x,4;.lcomm y,4;y=1.5
   exit 0
   object 452
@@ -36,13 +36,13 @@
   object 452
 .lcomm x,4;x=y;y=5
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y;y=5;.word x
   exit 0
-  object 576
+  object 556
 .lcomm x,4;x=y;y=5;lw $2,x
   exit 0
-  object 588
+  object 568
 .lcomm x,4;x=y
   exit 0
   object 452
@@ -57,13 +57,13 @@
   object 452
 .lcomm x,4;y=5;x=y
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y+1;y=5
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y*2;y=5
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y;y:
   exit 0
   object 452
@@ -75,7 +75,7 @@
   object 516
 .lcomm x,4;x=y;y=z;z=5
   exit 0
-  object 468
+  object 452
 .lcomm x,4;x=y;.lcomm y,8
   exit 0
   object 452
@@ -96,7 +96,7 @@
   object 416
 .lcomm x,4;x=y;y=1.5
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=.
   exit 0
   object 432
@@ -174,16 +174,16 @@
   exit 3
 .size x,4;x=y;y=5
   exit 0
-  object 388
+  object 368
 .type x,@object;x=y;y=5
   exit 0
-  object 388
+  object 368
 .weak x;x=y;y=5
   exit 0
-  object 388
+  object 368
 .globl x;x=y;y=5
   exit 0
-  object 388
+  object 368
 .size x,4;x=.
   exit 0
   object 368
@@ -201,19 +201,19 @@
   object 368
 x=1.5
   exit 0
-  object 368
+  object 352
 x='abcdefghi'
   exit 0
-  object 368
+  object 352
 x=1.5;.size x,4
   exit 0
   object 368
 x=y;y=5;.size x,4
   exit 0
-  object 388
+  object 368
 x=y;.size x,4;y=5
   exit 0
-  object 388
+  object 368
 x=.;.size x,4
   exit 0
   object 368
@@ -225,7 +225,7 @@ x=.;.size x,4
   object 440
 .word 0;y:;y=4
   exit 0
-  object 436
+  object 420
 .word 0;.size y,8;y:;.word 0
   exit 0
   object 440
@@ -237,31 +237,31 @@ x=.;.size x,4
   object 436
 .word 0;x:;x=3;.word x
   exit 0
-  object 440
+  object 424
 .word 0;x:;.word x;x=3
   exit 0
-  object 440
+  object 424
 .word 0;x:;x=3
   exit 0
-  object 436
+  object 420
 .globl x;.word 0;x:;x=3
   exit 0
   object 436
 .data;.word 0;.word 0;x:;x=3;.word x
   exit 0
-  object 444
+  object 428
 .word 0;x=.;x=3;.word x
   exit 0
-  object 440
+  object 424
 .word 0;x=.;.word x;x=3
   exit 0
-  object 440
+  object 424
 .globl x;y=5;x=y
   exit 0
-  object 388
+  object 368
 .globl x;x=y;y=5;.word x
   exit 0
-  object 512
+  object 492
 .globl x;x=y;y:
   exit 0
   object 388
@@ -303,13 +303,13 @@ x=.;.size x,4
   object 576
 .globl x;x=y;y=z;z=5
   exit 0
-  object 404
+  object 388
 .globl x;x=y;y=z;z:
   exit 0
   object 404
 .globl x;x=y+1;y=5
   exit 0
-  object 388
+  object 368
 .globl x;x=y+1;y:
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
@@ -321,10 +321,10 @@ x=.;.size x,4
   exit 3
 .globl x;x=y;y=1.5
   exit 0
-  object 388
+  object 368
 .globl x;x=y;y='abcdefghi'
   exit 0
-  object 388
+  object 368
 .globl x;x=y;y=$3
   exit 0
   object 368
@@ -354,7 +354,7 @@ x=.;.size x,4
   object 388
 .type x,@function;x=y;y=5
   exit 0
-  object 388
+  object 368
 .size x,4;x=y
   exit 0
   object 388
@@ -375,17 +375,17 @@ x=.;.size x,4
   object 452
 .lcomm x,4;x=y;y=5;la $2,x
   exit 0
-  object 588
+  object 568
 .lcomm x,4;x=y;y=5;li $2,x
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;x=y;y=5;addiu $2,$3,x
   exit 0
-  object 592
+  object 572
 .lcomm x,4;x=y;y=5;lw $2,x+4
   exit 0
-  object 588
+  object 568
 .lcomm x,4;x=5;lw $2,x
   exit 0
   object 496
@@ -403,13 +403,13 @@ x=.;.size x,4
   object 496
 .lcomm x,4;lw $2,x;x=y;y=3
   exit 0
-  object 576
+  object 556
 .lcomm x,4;la $2,x;x=y;y=3
   exit 0
-  object 576
+  object 556
 .lcomm x,4;.word x;x=y;y=3
   exit 0
-  object 576
+  object 556
 .size x,4;la $2,x;x=3
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
@@ -425,14 +425,14 @@ x=.;.size x,4
 la $2,x;x=3
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,x;x=3
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 .word x;x=3
   exit 0
-  object 436
+  object 420
 .globl x;x=3;la $2,x
   exit 0
   object 436

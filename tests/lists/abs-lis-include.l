@@ -132,4 +132,4 @@ li.s $f1,( $f2 )
   exit 3
 .ifndef done;done=1;.include "p.s";.endif;.word 3
   exit 0
-  object 444
+  object 424

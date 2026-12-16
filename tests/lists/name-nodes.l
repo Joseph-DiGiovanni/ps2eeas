@@ -6,52 +6,52 @@ a=b;.byte a;.weak a;b=99
   exit 3
 a=b;.weak a;b=99
   exit 0
-  object 388
+  object 368
 a=b;.weak a;.word 1;b=99
   exit 0
-  object 456
+  object 436
 a=b;.weak a;b=99;.word 1
   exit 0
-  object 456
+  object 436
 a=b;.globl a;b=99
   exit 0
-  object 388
+  object 368
 a=b;.word a;.globl a;b=99
   exit 0
-  object 512
+  object 492
 a=b;.word a;.weak a;b=99
   exit 0
-  object 512
+  object 492
 a=b;.weak a;.word a;b=99
   exit 0
-  object 512
+  object 492
 a=b;.word a;.weak a;b:
   exit 0
   object 512
 a=b;.word a;.type a,@function;b=99
   exit 0
-  object 512
+  object 492
 a=b;.word a;.size a,4;b=99
   exit 0
-  object 512
+  object 492
 a=b+1;.word a;.weak a;b=99
   exit 0
-  object 456
+  object 436
 a=b;.weak a;b=1.5
   exit 0
-  object 388
+  object 368
 b=99;a=b;.weak a
   exit 0
-  object 388
+  object 368
 b=99;a=b;.word a;.weak a
   exit 0
-  object 456
+  object 436
 a=b;.weak a;b=99;b=98
   exit 0
-  object 388
+  object 368
 a=b;.weak a;.word a;b=1.5
   exit 0
-  object 512
+  object 492
 a=b;.byte a=1.;.weak a;b=99
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -66,13 +66,13 @@ a=b;.word a*2;.weak a;b=99
   exit 3
 a=b;.word a+1.5;.weak a;b=99
   exit 0
-  object 512
+  object 492
 a=b;.word b=1.;.weak a;b=99
   exit 0
-  object 456
+  object 436
 a=b;.word 1.;.weak a;b=99
   exit 0
-  object 456
+  object 436
 .if 0+;.word y-x
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -90,7 +90,7 @@ a=b;.word 1.;.weak a;b=99
   exit 3
 .dword y-x;x=1
   exit 0
-  object 516
+  object 500
 .octa 'abc\;.if 0+
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -130,13 +130,13 @@ a=b;.word a+1.5;.word b;.weak a;.globl b;b=99
   object 516
 a=b;c=a;.word a+1.5;.word c;.weak a;.globl c;b=99
   exit 0
-  object 540
+  object 524
 a=b;c=a;.word c+1.5;.word a;.weak a;.globl c;b=99
   exit 0
-  object 540
+  object 524
 a=b;.word a+1.5;.half b;.byte a;.weak a;.globl b;b=99
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=b;.word a+1.5,a+1;.weak a;b=99
   exit 0
-  object 524
+  object 504

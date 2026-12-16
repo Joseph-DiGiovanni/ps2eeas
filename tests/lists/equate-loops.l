@@ -530,7 +530,7 @@ x1=y+1;x2=x1+1;x3=x2+1
   exit 3
 y=4;x1=y+1;x2=x1+1;x3=x2+1;.word x3
   exit 0
-  object 492
+  object 420
 x=y+4;z=x+1;x=z+1;.word x
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3

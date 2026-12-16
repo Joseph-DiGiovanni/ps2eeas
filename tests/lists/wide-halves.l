@@ -1,6 +1,6 @@
 .set nomacro;x=0xffffffffffff8000;subu $2,%lo(x)
   exit 0
-  object 436
+  object 420
 .set nomacro;x=0xffffffffffff8000;.word 1/x;subu $2,%lo(x)
   msg p.s(5) : Error : Value out of range
   exit 3
@@ -135,34 +135,34 @@ x=0x100000000;pref x,($3)
   exit 3
 x=0x100000000;y=x+1;y=3;pref 0,($3)
   exit 0
-  object 456
+  object 420
 x=0xffffffffffff8000;.dword %lo(x),%hi(x)
   exit 0
-  object 452
+  object 436
 x=0xffffffffffff8000;.word 1/x;.dword %lo(x),%hi(x)
   exit 0
-  object 460
+  object 444
 x=0xffffffffffff8000;.word 1/x;.dword x,x
   exit 0
-  object 460
+  object 444
 x=0xffffffffffff8000;.word 1/x;.octa x,x
   exit 0
-  object 484
+  object 468
 x=0xffffffffffff8000;.octa x,x
   exit 0
-  object 468
+  object 452
 x=0xffffffffffff8000;y=0xffffffffffff8000;.word 1/x;.dword %lo(y),%hi(y)
   exit 0
-  object 476
+  object 444
 x=0xffffffffffff8000;.word 1/x;.dword %lo(0xffffffffffff8000),%hi(0xffffffffffff8000)
   exit 0
-  object 460
+  object 444
 x=0xffffffffffff8000;.word 1/x;.dword %lo(0x1ffffffffffff8000)
   exit 0
-  object 452
+  object 436
 x=0xffffffffffff8000;.word 1/x;.dword %lo(0x1ffffffffffff1234)
   exit 0
-  object 452
+  object 436
 .word 1/0xffffffffffff8000;.dword %lo(0x1ffffffffffff1234)
   exit 0
   object 436
@@ -240,70 +240,70 @@ x=0xffffffffffff8000;.word 1/x;.dword %lo(0x1ffffffffffff1234)
   object 452
 x=0x10000000000000000+7;.word 5*3;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 440
+  object 424
 x=0x10000000000000000+7;.dword 0x700000000*3;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 452
+  object 436
 x=0x10000000000000000+7;.octa 0x70000000000000000<<3;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 468
+  object 452
 x=0x10000000000000000+7;.octa 0x70000000000000009>>3;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 468
+  object 452
 x=0x10000000000000000+7;.word 1<<3;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 440
+  object 424
 x=0x10000000000000000+7;.word 1.5*2;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 440
+  object 424
 x=0x10000000000000000+7;.float 0x70000000000000009;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 440
+  object 424
 x=0x10000000000000000+7;.double 0x70000000000000009*1.5;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 452
+  object 436
 x=0x10000000000000000+7;.double 1.5*0x70000000000000009;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 452
+  object 436
 x=0x10000000000000000+7;.octa 0x70000000000000009;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 468
+  object 452
 x=0x10000000000000000+7;.octa 0x70000000000000009*0;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 468
+  object 452
 x=0x10000000000000000+7;.octa 0x70000000000000009*1;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 468
+  object 452
 x=0x10000000000000000+7;.octa 1*0x70000000000000009;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 468
+  object 452
 x=0x10000000000000000+7;.octa 0x70000000000000009/1;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 468
+  object 452
 x=0x10000000000000000+7;.octa 0x70000000000000009/0;.word %lo(0x1ffffffffffff1234);.word %hi(z*2)
   msg p.s(3) : Error : Division by zero
   exit 3
 x=0x10000000000000000+7;.octa +0x70000000000000009;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 468
+  object 452
 x=0x10000000000000000+7;.word %hi(0x70000000000000009);.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 440
+  object 424
 x=0x10000000000000000+7;.word -5;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 440
+  object 424
 x=0x10000000000000000+7;.word ~5;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 440
+  object 424
 x=0x10000000000000000+7;.fill 3,1,2;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 440
+  object 424
 x=0x10000000000000000+7;li $2,0x70000000000000009;.word %lo(0x1ffffffffffff1234)
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x10000000000000000+7;lw $2,0x70000000000000009;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 444
+  object 428
 x=0x10000000000000000+7;la $2,0x70000000000000009;.word %lo(0x1ffffffffffff1234)
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -312,34 +312,34 @@ x=0x10000000000000000+7;la $2,0x70000000000000009($3);.word %lo(0x1ffffffffffff1
   exit 3
 x=0x10000000000000000+7;addu $2,$3,0xffffffffffff1234;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 448
+  object 432
 x=0x10000000000000000+7;sgt $2,$3,0xffffffffffff1234;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 448
+  object 432
 x=0x10000000000000000+7;sgt $2,$3,0x5;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 444
+  object 428
 x=0x10000000000000000+7;slt $2,$3,0xffffffffffff1234;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 448
+  object 432
 x=0x10000000000000000+7;addiu $2,$3,0xffffffffffff1234;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 448
+  object 432
 x=0x10000000000000000+7;subu $2,$3,0xffffffffffff1234;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 448
+  object 432
 x=0x10000000000000000+7;beq $2,0xffffffffffff1234,3f;.word %lo(0x1ffffffffffff1234);3:
   exit 0
-  object 452
+  object 436
 x=0x10000000000000000+7;bgt $2,0xffffffffffff1234,3f;.word %lo(0x1ffffffffffff1234);3:
   exit 0
-  object 456
+  object 440
 x=0x10000000000000000+7;li $2,-0x70000000000000009;.word %lo(0x1ffffffffffff1234)
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x10000000000000000+7;.word y+1;.word %lo(0x1ffffffffffff1234)
   exit 0
-  object 516
+  object 496
 x=0x10000000000000000+7;.word y+1+0x10000000000000003;.word %lo(0x1ffffffffffff1234)
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -348,10 +348,10 @@ x=0x10000000000000000+7;.word y+1+0x10000000000000003;.word %lo(z);z=0x1ffffffff
   exit 3
 x=0x10000000000000000+7;.word %lo(z),%lo(z+0x10000000000000003),%lo(z);z=0x1ffffffffffff1234
   exit 0
-  object 464
+  object 428
 x=0x10000000000000000+7;.word %lo(z);x=1;z=0x1ffffffffffff1234;w=u+0x10000000000000003;u=0x20000000000000005
   exit 0
-  object 492
+  object 420
 la $2,0x10000000000000000+7
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -402,10 +402,10 @@ li $2,0x1ffffffffffff1234
   object 428
 x=1+(0x10000000000000005+7);lw $2,0x30000000000000000
   exit 0
-  object 440
+  object 424
 x=1+(0x10000000000000005+7);sw $2,0x30000000000000000
   exit 0
-  object 440
+  object 424
 .octa 1,2,3,4,0x10000000000000009,0x10000000000000019,0x10000000000000029;lw $2,0x30000000000000000
   exit 0
   object 548
@@ -429,14 +429,14 @@ x=1+(0x10000000000000005+7);sw $2,0x30000000000000000
   object 516
 .octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009,0x10000000000000019,0x10000000000000029;.word %lo(z);z=0x30000000000000000
   exit 0
-  object 532
+  object 516
 .octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009,0x10000000000000019,0x10000000000000029;lw $2,%lo(z);z=0x30000000000000000
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 532
+  object 516
 .octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009,0x10000000000000019,0x10000000000000029;addiu $2,$3,%lo(z);z=0x30000000000000000
   exit 0
-  object 532
+  object 516
 .octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009,0x10000000000000019,0x10000000000000029;lw $2,z;z=0x30000000000000000
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -445,19 +445,19 @@ x=1+(0x10000000000000005+7);sw $2,0x30000000000000000
   exit 3
 x=%lo(z);.octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009;.word x;z=0x30000000000000000
   exit 0
-  object 516
+  object 484
 .octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009;x=%lo(z);.word x;z=0x30000000000000000
   exit 0
-  object 516
+  object 484
 x=0x10000000000000005;.double x*1.5;.octa x
   exit 0
-  object 468
+  object 452
 x=0x10000000000000005;.double 1.5*x;.octa x
   exit 0
-  object 468
+  object 452
 x=0x10000000000000005;.double x*1.5;.word 1,%lo(0x30000000000000000)
   exit 0
-  object 452
+  object 436
 .octa 1,2,0x10000000000000005;.double 1,x*1.5;.word 1,%lo(0x30000000000000000)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -481,4 +481,4 @@ x=y+3;y=0x10000000000000004;.word x;.word %lo(0x30000000000000000)
   exit 3
 x=y+3;w=x+4;y=0x10000000000000004;.word 1,2,3;.word %lo(0x30000000000000000)
   exit 0
-  object 484
+  object 432

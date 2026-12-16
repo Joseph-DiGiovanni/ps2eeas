@@ -1034,37 +1034,37 @@ nop;.ent f;.align 3;.space 4;;$
   exit 3
 .ent f;.align 3;x=1;.end f
   exit 0
-  object 776
+  object 756
 .ent f;.align 3;x=1;.end f;nop
   exit 0
-  object 848
+  object 832
 .ent f;x=1;.align 3
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
 .ent f;x=1;.align 3;.end f
   exit 0
-  object 776
+  object 756
 .ent f;x=1;.align 3;.end f;nop
   exit 0
-  object 848
+  object 832
 .ent f;x=1;.align 3;nop
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;x=1;.align 3;nop;.end f
   exit 0
-  object 852
+  object 836
 .ent f;x=1;.align 3;nop;.end f;nop
   exit 0
-  object 852
+  object 836
 .ent f;x=1;.align 3;x=1
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;x=1;.align 3;x=1;.end f
   exit 0
-  object 776
+  object 756
 .ent f;x=1;.align 3;x=1;.end f;nop
   exit 0
-  object 848
+  object 832
 .ent f;nop;.align 3
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
@@ -1088,10 +1088,10 @@ nop;.ent f;.align 3;.space 4;;$
   exit 3
 .ent f;nop;.align 3;x=1;.end f
   exit 0
-  object 852
+  object 836
 .ent f;nop;.align 3;x=1;.end f;nop
   exit 0
-  object 860
+  object 844
 .ent f;nop;nop;.align 3;nop;nop
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
@@ -1106,28 +1106,28 @@ nop;.ent f;.align 3;.space 4;;$
   exit 3
 .ent f;nop;x=1;.end f
   exit 0
-  object 848
+  object 828
 .ent f;nop;x=1;.end f;nop
   exit 0
-  object 852
+  object 832
 .ent f;nop;x=1;nop
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 .ent f;nop;x=1;nop;.end f
   exit 0
-  object 852
+  object 832
 .ent f;nop;x=1;nop;.end f;nop
   exit 0
-  object 856
+  object 836
 .ent f;nop;x=1;nop;x=1
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 .ent f;nop;x=1;nop;x=1;.end f
   exit 0
-  object 852
+  object 832
 .ent f;nop;x=1;nop;x=1;.end f;nop
   exit 0
-  object 856
+  object 836
 nop;.ent f;.align 3
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
@@ -1151,37 +1151,37 @@ nop;.ent f;.align 3;x=1
   exit 3
 nop;.ent f;.align 3;x=1;.end f
   exit 0
-  object 848
+  object 832
 nop;.ent f;.align 3;x=1;.end f;nop
   exit 0
-  object 856
+  object 840
 nop;.ent f;x=1;.align 3
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;x=1;.align 3;.end f
   exit 0
-  object 848
+  object 832
 nop;.ent f;x=1;.align 3;.end f;nop
   exit 0
-  object 856
+  object 840
 nop;.ent f;x=1;.align 3;nop
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;x=1;.align 3;nop;.end f
   exit 0
-  object 856
+  object 840
 nop;.ent f;x=1;.align 3;nop;.end f;nop
   exit 0
-  object 856
+  object 840
 nop;.ent f;x=1;.align 3;x=1
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;x=1;.align 3;x=1;.end f
   exit 0
-  object 848
+  object 832
 nop;.ent f;x=1;.align 3;x=1;.end f;nop
   exit 0
-  object 856
+  object 840
 nop;.ent f;nop;.align 3
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
@@ -1205,10 +1205,10 @@ nop;.ent f;nop;.align 3;x=1
   exit 3
 nop;.ent f;nop;.align 3;x=1;.end f
   exit 0
-  object 852
+  object 836
 nop;.ent f;nop;.align 3;x=1;.end f;nop
   exit 0
-  object 860
+  object 844
 nop;.ent f;nop;nop;.align 3;nop;nop
   msg p.s(9) : Error : Missing .end directive at end of file
   exit 3
@@ -1223,28 +1223,28 @@ nop;.ent f;nop;x=1
   exit 3
 nop;.ent f;nop;x=1;.end f
   exit 0
-  object 852
+  object 832
 nop;.ent f;nop;x=1;.end f;nop
   exit 0
-  object 856
+  object 836
 nop;.ent f;nop;x=1;nop
   msg p.s(7) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;nop;x=1;nop;.end f
   exit 0
-  object 856
+  object 836
 nop;.ent f;nop;x=1;nop;.end f;nop
   exit 0
-  object 860
+  object 840
 nop;.ent f;nop;x=1;nop;x=1
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
 nop;.ent f;nop;x=1;nop;x=1;.end f
   exit 0
-  object 856
+  object 836
 nop;.ent f;nop;x=1;nop;x=1;.end f;nop;
   exit 0
-  object 860
+  object 840
 .ent f;.data;.text;nop;.end f
   exit 0
   object 828
@@ -1334,7 +1334,7 @@ nop;.ent f;.end f
   object 832
 .macro m;nop;nop;.endm;nop;.ent f;x=1;m;nop;.end f
   exit 0
-  object 860
+  object 840
 .ent f;.rept 0;nop;nop
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
@@ -1430,7 +1430,7 @@ nop;.file 1 "a.c";.ent f;nop;.end f
   object 864
 .ent f;add $2,$3,x;nop;.end f;x=0x123456
   exit 0
-  object 860
+  object 840
 .ent f;div.s $f1,$f2,$f3;mult $2,$3;mflo $2;mult $2,$3;nop;.end f;
   exit 0
   object 848

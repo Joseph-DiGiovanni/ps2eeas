@@ -27,7 +27,7 @@ x=y+4;y=a;.word x;a:
   exit 3
 x=y+4;y=5;.word x
   exit 0
-  object 456
+  object 420
 x=a+4;a:;.word x
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
@@ -90,7 +90,7 @@ x=y+4;y=a;a:;.word x-a
   exit 3
 x=y+4;y=a;a:;.word x;x=5
   exit 0
-  object 528
+  object 512
 x=y+4;y=a;a:;b=x
   msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
@@ -111,43 +111,43 @@ x=y+4;y=a;a:;b x
   exit 3
 x=y+4;y=a;nop;a:;.word x;x=5
   exit 0
-  object 532
+  object 516
 x=y+4;y=a;nop;a:;lw $2,x;x=5
   exit 0
-  object 544
+  object 528
 x=y+4;y=a;nop;a:;.word x;x=b;b:
   exit 0
   object 552
 x=y+4;y=a;nop;a:;.word x;.word x;x=5
   exit 0
-  object 544
+  object 528
 x=y+4;y=a;.word x;a:;x=5
   exit 0
-  object 528
+  object 512
 x=a+4;a:;.word x;x=5
   exit 0
-  object 512
+  object 492
 x=a+4;a:;la $2,x;x=5
   exit 0
-  object 524
+  object 504
 x=a-4;.data;a:;.text;.word x;x=5
   exit 0
-  object 512
+  object 492
 x=a+4;.globl a;a:;.word x;x=5
   exit 0
-  object 512
+  object 492
 x=a+4;.lcomm a,4;.word x;x=5
   exit 0
-  object 576
+  object 556
 x=a+4;.comm a,4;.word x;x=5
   exit 0
-  object 512
+  object 492
 x=a+4;.extern a;.word x;x=5
   exit 0
-  object 512
+  object 492
 x=a+4;a:;.word x+1;x=5
   exit 0
-  object 512
+  object 492
 x=a+4;a:;.word -x;x=5
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -159,7 +159,7 @@ x=a+4;a:;y=x;.word y;x=5
   exit 3
 x=a+4;a:;j x;x=5
   exit 0
-  object 512
+  object 492
 x=a+4;a:;b x;x=5
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -169,46 +169,46 @@ x=a+4;a:;li $2,x;x=5
   exit 3
 x=a+4;a:;addiu $2,$3,x;x=5
   exit 0
-  object 528
+  object 508
 x=a+4;a:;addiu $2,$3,%lo(x);x=5
   exit 0
-  object 512
+  object 492
 x=a+4;a:;.word %lo(x);x=5
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y+4;.word x;y=5
   exit 0
-  object 456
+  object 420
 x=y+4;.word x;y=a;a:
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;.word x;y=5;x=3
   exit 0
-  object 456
+  object 420
 x=y+4;.word x;x=3
   exit 0
-  object 512
+  object 492
 x=y+4;.word x;x=3;y=5
   exit 0
-  object 456
+  object 420
 x=y+4;.word x;y=a;a:;x=3
   exit 0
-  object 528
+  object 512
 x=y+4;y=a;.word x;x=3
   exit 0
-  object 528
+  object 512
 x=y+4;y=a;.word x;x=3;a:
   exit 0
-  object 528
+  object 512
 x=y+4;y=a;.word x;x=3;y=b;b:
   exit 0
-  object 548
+  object 528
 x=a+4;.word x;x=3;a:
   exit 0
-  object 512
+  object 492
 x=a+4;.word x;x=3
   exit 0
-  object 512
+  object 492
 x=a+4;a:;.word x-a;x=5
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -232,7 +232,7 @@ x=y;y=a;a:;b x
   exit 3
 x=a+4;a:;jal x;x=5
   exit 0
-  object 512
+  object 492
 x=a+4;a:;lw $2,x-a;x=5
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -261,49 +261,49 @@ a:;.word (a+4)-a
   exit 3
 x=y+4;y=a;.word x;x=3;y=b;nop;b:
   exit 0
-  object 552
+  object 532
 x=y+4;y=a;nop;a:;.word x;x=3;y=b;nop;b:
   exit 0
-  object 556
+  object 536
 x=y+4;y=z;.word x;x=3;z=b;nop;b:
   exit 0
-  object 552
+  object 532
 x=y+4;y=z;.word x;y=c;x=3;z=b;nop;b:;c:
   exit 0
-  object 568
+  object 552
 x=y*2;.word x;x=3;y=5
   exit 0
-  object 456
+  object 420
 x=y*2;y=5;.word x;x=3
   exit 0
-  object 456
+  object 420
 x=y;.word x;x=3;y=b;nop;b:
   exit 0
-  object 476
+  object 460
 x=y;.word x;x=3
   exit 0
-  object 456
+  object 436
 x=y+4;.word x;y=5;.word x;y=6;.word x
   exit 0
-  object 464
+  object 428
 x=y+4;.word x;y=5;y=6
   exit 0
-  object 456
+  object 420
 x=y+4;.word x;x=3;y=a;a:
   exit 0
-  object 528
+  object 512
 x=y;.word x;x=3;y=a;a:
   exit 0
-  object 472
+  object 456
 x=y;.word x;y=5;.word x;y=6;.word x
   exit 0
-  object 536
+  object 516
 x=y*2;.word x;y=5;.word x;y=6;.word x
   exit 0
-  object 464
+  object 428
 x=y+4;.word x;y=a;nop;a:;.word x;x=3
   exit 0
-  object 544
+  object 528
 a:;.word a-(a+4)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3

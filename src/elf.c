@@ -141,9 +141,11 @@ static int sym_written(const struct symbol *s)
     case SYM_LABEL:
         return !s->local_label || opt.keep_locals;
     case SYM_EQU:
-        /* Constants are listed; an equate left an expression stands for
-           its symbol. */
-        return !s->tree && (!s->local_label || opt.keep_locals);
+        /* An equate left an expression stands for its symbol; one with a
+           type or a size other than 0 is listed too. */
+        return !s->tree
+               && (s->global || s->weak || opt.keep_constants || s->type || (s->size_set && s->size))
+               && (!s->local_label || opt.keep_locals);
     case SYM_COMMON:
     case SYM_WEAKEXT:
         return 1;

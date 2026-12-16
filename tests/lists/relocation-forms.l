@@ -358,10 +358,10 @@
   object 496
 .word bar+x;x=1
   exit 0
-  object 512
+  object 496
 .word bar-x;x=1
   exit 0
-  object 512
+  object 496
 .word (bar+1)-x;x=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -448,13 +448,13 @@
   object 476
 .word x+1-1;x=5
   exit 0
-  object 436
+  object 420
 .word x-1-1;x=5
   exit 0
-  object 436
+  object 420
 x=5;.word x+1-1
   exit 0
-  object 436
+  object 420
 x=bar;.word x+1-1
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -538,16 +538,16 @@ bar:;.word bar+1-1
   exit 3
 .word bar+(x-1);x=1
   exit 0
-  object 512
+  object 496
 .word bar+x+(-1);x=1
   exit 0
-  object 512
+  object 496
 .word bar+(-x);x=1
   exit 0
-  object 512
+  object 496
 .word bar+1+(-x);x=1
   exit 0
-  object 512
+  object 496
 .word bar-1+(1-1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1085,7 +1085,7 @@ addiu $2,$3,-bar
 lw $2,x-1-1;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,x+1-1;x=bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1093,20 +1093,20 @@ lw $2,x+1-1;x=bar
 la $2,x+1-1;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 li $2,x+1-1;x=5
   exit 0
-  object 440
+  object 424
 li $2,x-1-1;x=0x12345
   exit 0
-  object 440
+  object 424
 addiu $2,$3,x+1-1;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 addiu $2,$3,x+1-1;x=0x12345
   exit 0
-  object 444
+  object 428
 lw $2,(L2-L1)-1;L1:;nop;L2:
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
@@ -1121,11 +1121,11 @@ addiu $2,$3,(L2-L1)-1;L1:;nop;L2:
 lw $2,x+1;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 lw $2,x-1;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 j x+1-1;x=0x100
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1146,17 +1146,17 @@ beq $2,$3,x+4-4;nop;x:
   exit 3
 lui $2,%hi(x+1-1);x=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%hi(x+1-1);addiu $2,$2,%lo(x+1-1);x=0x12345
   exit 0
-  object 440
+  object 424
 .word bar|0,bar|0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %lo(x+1-1);x=0x18000
   exit 0
-  object 436
+  object 420
 sw $2,bar+1-1($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

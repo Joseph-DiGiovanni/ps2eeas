@@ -1,57 +1,57 @@
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   exit 0
-  object 444
+  object 428
 .dword x
   msg (COMMAND LINE) : Error : Error in command line option "--defsym x=08 -o p.o p.s"
   exit 3
@@ -108,25 +108,25 @@
   object 420
 .word 1
   exit 0
-  object 440
+  object 420
 .word 1
   exit 0
-  object 436
+  object 420
 .word 1
   exit 0
-  object 436
+  object 420
 .word 1
   exit 0
-  object 436
+  object 420
 .word 1
   exit 0
-  object 436
+  object 420
 .word 1
   exit 0
-  object 436
+  object 420
 .word 1
   exit 0
-  object 636
+  object 420
 .word 1
   msg (COMMAND LINE) : Error : Error in command line option "--defsym 1x=5 -o p.o p.s"
   exit 3
@@ -153,16 +153,16 @@
   exit 3
  .word x
   exit 0
-  object 436
+  object 420
  .globl x;.word x
   exit 0
   object 436
 nop
   exit 0
-  object 436
+  object 420
  x=6;.word x
   exit 0
-  object 436
+  object 420
  x:;.word x
   msg p.s(2) : Error : Label x multiply defined
   exit 3
@@ -171,25 +171,25 @@ nop
   exit 3
 .comm x,4
   exit 0
-  object 368
+  object 352
 .extern x;.word x
   exit 0
-  object 436
+  object 420
 .ifdef x;.word 1;.endif
   exit 0
-  object 436
+  object 420
 .if x==5;.word 1;.endif
   exit 0
-  object 436
+  object 420
 li $2,x
   exit 0
-  object 436
+  object 420
 .word y;y=x
   exit 0
-  object 456
+  object 420
 .equ x,6
   exit 0
-  object 368
+  object 352
 .equiv x,6
   msg p.s(2) : Error : Cannot redefine symbol x
   exit 3
@@ -207,28 +207,28 @@ li $2,x
   exit 3
 lw $2,x($3)
   exit 0
-  object 436
+  object 420
 .word x
   exit 0
-  object 436
+  object 420
 .word x
   exit 0
-  object 720
+  object 704
 .file 1 "a.c";.loc 1 2;.word x
   msg p.s(3) : Error : Unrecognised opcode ".loc"
   exit 3
 .word x
   exit 0
-  object 436
+  object 420
 .word 1
   msg (COMMAND LINE) : Error : Error in command line option "--defsym y=x -o p.o p.s"
   exit 3
 .word x,y
   exit 0
-  object 460
+  object 424
 li $2,x
   exit 0
-  object 436
+  object 420
 li $2,x
   exit 0
-  object 440
+  object 424

@@ -70,10 +70,10 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   object 480
 .half 9;f1:;x=1;nop
   exit 0
-  object 460
+  object 440
 .half 9;f1:;x=1;g1: nop
   exit 0
-  object 480
+  object 460
 .half 9;f1:;.set noat;g1: nop
   exit 0
   object 460

@@ -20,6 +20,7 @@ struct options {
     int gp_size;            /* -G: largest object addressed off $gp */
     int debug;              /* -g: write .mdebug */
     int keep_locals;        /* -L, --keep-locals */
+    int keep_constants;     /* --keep-constants */
     int sn;                 /* -sn */
 };
 extern struct options opt;

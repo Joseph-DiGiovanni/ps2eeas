@@ -479,7 +479,7 @@
   object 420
 x=1;.ifdef x;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifdef x;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -506,7 +506,7 @@ x=y;.ifdef x;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifdef y;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifdef y;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -533,7 +533,7 @@ x=y;.ifdef y;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifdef $3;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifdef $3;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -731,7 +731,7 @@ x=y;.ifdef (x);.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifdef .;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifdef .;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -848,7 +848,7 @@ x=y;.ifdef "x";.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifdef z;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifdef z;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -875,7 +875,7 @@ x=y;.ifdef z;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifdef L1;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifdef L1;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -902,7 +902,7 @@ x=y;.ifdef L1;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifdef foo;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -929,7 +929,7 @@ x=y;.ifdef foo;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifndef x;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifndef x;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -956,7 +956,7 @@ x=y;.ifndef x;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifndef y;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifndef y;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -983,7 +983,7 @@ x=y;.ifndef y;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifndef $3;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifndef $3;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -1181,7 +1181,7 @@ x=y;.ifndef (x);.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifndef .;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifndef .;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -1298,7 +1298,7 @@ x=y;.ifndef "x";.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifndef z;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifndef z;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -1325,7 +1325,7 @@ x=y;.ifndef z;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifndef L1;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifndef L1;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -1352,7 +1352,7 @@ x=y;.ifndef L1;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifndef foo;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifndef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -1379,7 +1379,7 @@ x=y;.ifndef foo;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifnotdef x;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifnotdef x;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -1406,7 +1406,7 @@ x=y;.ifnotdef x;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifnotdef y;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifnotdef y;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -1433,7 +1433,7 @@ x=y;.ifnotdef y;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifnotdef $3;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifnotdef $3;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -1631,7 +1631,7 @@ x=y;.ifnotdef (x);.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifnotdef .;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifnotdef .;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -1748,7 +1748,7 @@ x=y;.ifnotdef "x";.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifnotdef z;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifnotdef z;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -1775,7 +1775,7 @@ x=y;.ifnotdef z;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifnotdef L1;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifnotdef L1;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -1802,7 +1802,7 @@ x=y;.ifnotdef L1;.word 1;.else;.word 2;.endif
   object 420
 x=1;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
-  object 436
+  object 420
 x:;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 436
@@ -2198,10 +2198,10 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   object 420
 x=1;.if x;.word 1;.endif
   exit 0
-  object 436
+  object 420
 x=0;.if x;.word 1;.endif
   exit 0
-  object 368
+  object 352
 .if y;.word 1;.endif;y=1
   msg p.s(2) : Error : Constant integer expression required
   msg p.s(4) : Error : Unexpected .endif

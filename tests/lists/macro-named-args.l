@@ -42,7 +42,7 @@
   exit 3
 .macro m a,b;.word \a;.endm;m a==1,b=2
   exit 0
-  object 372
+  object 352
 .macro m a,b;.word \a;.endm;m 1==1,2
   exit 0
   object 420
@@ -52,4 +52,4 @@
   exit 3
 .macro m a;.word \a;.endm;m =1
   exit 0
-  object 368
+  object 352

@@ -32,7 +32,7 @@ x=1;.word 1;y: .word 1;.data;.word y;.sbss;.word 1;.sdata;.word %hi(z)*2
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   msg p.s(10) : Error : Initialised data in bss section
   exit 3
-  object 228
+  object 212
 .word 1;.word x*y;.sbss;.word 1
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Initialised data in bss section
@@ -83,7 +83,7 @@ x=1;.word 1;y: .word 1;.data;.word y;.sbss;.word 1;.sdata;.word %hi(z)*2
 .word 1;.data;.fill 2,4,y;y=3;.sbss;.word 1
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
-  object 168
+  object 152
 .word 1;.rdata;.word 1b;.sbss;.word 1
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
@@ -166,17 +166,17 @@ x=1;.word 1;y: .word 1;.data;.word y;.sbss;.word 1;.sdata;.word %hi(z)*2
   msg p.s(4) : Error : Initialised data in bss section
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
-  object 123
+  object 105
 .sbss;.word 1;.fill 2,4,x;x=0
   msg p.s(4) : Error : Initialised data in bss section
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
-  object 123
+  object 105
 .sbss;.word 1;.fill 2,4,x*2;x=0
   msg p.s(4) : Error : Initialised data in bss section
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
-  object 123
+  object 105
 .sbss;.word 1;.fill 2,4,1.5*x
   msg p.s(4) : Error : Initialised data in bss section
   msg p.s(4) : Error : Initialised data in bss section
@@ -375,28 +375,28 @@ x=1;.word 1;y: .word 1;.data;.word y;.sbss;.word 1;.sdata;.word %hi(z)*2
   msg p.s(4) : Error : Initialised data in bss section
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
-  object 123
+  object 105
 .sbss;.word 1;.space 4,x;x=0
   msg p.s(4) : Error : Initialised data in bss section
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
-  object 123
+  object 105
 .sbss;.word 1;.double x;x=1.5
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
-  object 123
+  object 105
 .sbss;.word 1;.double x;x=0
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
-  object 123
+  object 105
 .sbss;.double x;.word 1;x=0
   msg p.s(3) : Error : Initialised data in bss section
   exit 3
-  object 123
+  object 105
 .sbss;.double x;.word 1;x=2;nop
   msg p.s(3) : Error : Initialised data in bss section
   exit 3
-  object 123
+  object 105
 .sbss;.word x;.double y;.word 1
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Initialised data in bss section
