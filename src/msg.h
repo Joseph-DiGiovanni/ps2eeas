@@ -4,8 +4,9 @@
 
        FILE(LINE) : Error : TEXT, "STATEMENT"
 
-   Nothing is printed while the assembly goes well; the banner only when
-   asked for.
+   Nothing is printed while the assembly goes well.  The banner is
+   printed before the first message, so that a clean assembly is
+   silent.
 
    Copyright (c) 2026 Joseph DiGiovanni
    SPDX-License-Identifier: MIT */
@@ -21,10 +22,10 @@ struct srcpos {
     unsigned long line;     /* its low 32 bits are printed, as signed */
 };
 
-void msg_init(void);
+void msg_init(const char *program_path);
 void msg_use_stdout(void);
 void msg_disable_warnings(void);
-/* Print the banner on stdout now (-v, -V, --version). */
+/* Print the banner on stdout now (-V, --version). */
 void msg_banner_stdout(void);
 
 /* The statement messages quote and the place they point at. */

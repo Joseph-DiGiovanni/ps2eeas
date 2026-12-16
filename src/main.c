@@ -12,6 +12,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 #include "asm.h"
 #include "dir.h"
 #include "elf.h"
@@ -254,6 +258,20 @@ static int add_defsym(const char *arg)
     return 1;
 }
 
+static const char *program_path(const char *argv0)
+{
+#ifdef _WIN32
+    static char path[MAX_PATH + 1];
+    DWORD n = GetModuleFileNameA(NULL, path, MAX_PATH);
+    (void)argv0;
+    if (n > 0 && n <= MAX_PATH)
+        return path;
+    return text_full_path(argv0);
+#else
+    return text_full_path(argv0);
+#endif
+}
+
 /* The object's name when -o names none: the input's with its extension
    replaced by .o, or a.out for the standard input. */
 static char *default_output(const char *input)
@@ -462,7 +480,7 @@ int main(int argc, char **argv)
     size_t len;
     int i, ok;
 
-    msg_init();
+    msg_init(program_path(argv[0]));
     join_args(argc, argv);
     if (!*line) {
         msg_banner_stdout();
