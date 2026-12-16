@@ -47,6 +47,8 @@ static const char *const help[] = {
     "--version            print version information",
     "--stdout             print error messages on stdout rather than stderr",
     "-W                   disable warnings",
+    "-no-align            disable data auto-alignment",
+    "-no-align-warn       disable data auto-alignment, but warn about mis-aligned data",
     "",
     "@<file name>         include text of file as it it was on the command line",
 };
@@ -426,6 +428,10 @@ static int read_option(const char *w)
         }
     } else if (strcmp(w, "-W") == 0) {
         msg_disable_warnings();
+    } else if (strcmp(w, "-no-align") == 0) {
+        opt.no_align = 1;
+    } else if (strcmp(w, "-no-align-warn") == 0) {
+        opt.no_align = opt.no_align_warn = 1;
     } else if (strcmp(w, "--stdout") == 0) {
         msg_use_stdout();
     } else if (w[1] == 'v' || w[1] == 'V' || strcmp(w, "--version") == 0) {

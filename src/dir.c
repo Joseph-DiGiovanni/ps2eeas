@@ -526,11 +526,22 @@ static unsigned natural_power(int size)
     return size == 1 ? 0 : size == 2 ? 1 : size == 4 ? 2 : size == 8 ? 3 : 4;
 }
 
+/* Align data to its SIZE where it is aligned; -no-align-warn warns
+   where it is not. */
+static void align_data(int size)
+{
+    struct section *s = sect_cur();
+    if (!sect_unaligned_data)
+        asm_align(s, natural_power(size), 0);
+    else if (opt.no_align_warn && sect_offset(s) % (unsigned)size)
+        msg_warning("Padding required, but -no-align has stopped this being added");
+}
+
 static void data(const char *p, int size, int aligned)
 {
     struct section *s = sect_cur();
-    if (aligned && !sect_unaligned_data)
-        asm_align(s, natural_power(size), 0);
+    if (aligned)
+        align_data(size);
     for (;;) {
         struct value v;
         if (!expr_parse(&p, &v))
@@ -552,8 +563,8 @@ static void data(const char *p, int size, int aligned)
 static void floats(const char *p, int size, int aligned)
 {
     struct section *s = sect_cur();
-    if (aligned && !sect_unaligned_data)
-        asm_align(s, natural_power(size), 0);
+    if (aligned)
+        align_data(size);
     for (;;) {
         struct value v;
         if (!expr_parse(&p, &v))

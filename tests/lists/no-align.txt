@@ -1,0 +1,19 @@
+## opt: -no-align
+.data;.align 2;.text;.data;.half 1;.word 2
+.data;.align 2;.data;.half 1;.word 2
+.data;.align 2;.half 1;.text;.half 1;.word 5;.data;.word 2
+.section foo,"aw";.align 2;.section foo;.half 1;.word 5
+.data;.half 1;.word 0
+.data;.half b-k;.word 0
+.data;.byte 1;y: .word 0
+y: .word 0;.dword 5
+y: .word 0;.dword %hi(0xffff8000)
+.word 0;.dword x
+mult $5,$3;.octa 1
+.byte 1;.half 0
+.byte 1;.half 0;.word 1
+.byte 1;.float 1.5
+.byte 1;nop
+.byte 1;y:;.word 1
+.byte 1;.word 1;.word 1
+nop;.dword 0;.dword 1

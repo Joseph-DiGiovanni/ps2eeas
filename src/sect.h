@@ -111,8 +111,9 @@ struct section *sect_get(const char *name);
 /* Does the object have the section S: it holds something, or was named
    with a flags string? */
 int sect_written(const struct section *s);
-/* Whether data is left unaligned: from .align 0 until the next .align or
-   section directive. */
+/* Whether data is left unaligned: from .align 0, or under -no-align from
+   the start, until the next .align or (but for -no-align) section
+   directive. */
 extern int sect_unaligned_data;
 /* Switch to S, remembering the section before (even if it is S) for
    .previous. */
