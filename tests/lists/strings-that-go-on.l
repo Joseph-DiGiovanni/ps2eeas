@@ -3,7 +3,8 @@
   msg p.s(4) : Error : Missing closing quote, ".include "a/b\"
   exit 3
 .word 1,2,3,4,5,6,"7";.incbin"\
-  msg p.s(4) : Error : Unrecognised opcode ".incbin", ".incbin"\"
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".incbin"\"
+  msg p.s(4) : Error : Could not open file \, ".incbin"\"
   exit 3
 .word 12345678901234567890123456789;.include "a\
   msg p.s(2) : Error : Value out of range, ".word 12345678901234567890123456789"
@@ -90,7 +91,7 @@
   msg p.s(2) : Error : Value out of range, ".word 12345678901234567890123456789"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.incbin "a\\
-  msg p.s(4) : Error : Unrecognised opcode ".incbin", ".incbin "a\\"
+  msg p.s(4) : Error : Missing closing quote, ".incbin "a\\"
   exit 3
 .ascii "ab";.rept "a\
   exit 0
@@ -184,7 +185,8 @@
   exit 0
   object 420
 .ascii "ab";.incbin "a\
-  msg p.s(4) : Error : Unrecognised opcode ".incbin", ".incbin "a\"
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".incbin "a\"
+  msg p.s(4) : Error : Missing closing quote, ".incbin "a\"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw;.stabn "a\
   msg p.s(4) : Error : Unexpected text at end of line, ".ascii "abcdefghijklmnopqrstuvw.stabn "a"
@@ -297,7 +299,8 @@
   msg p.s(4) : Error : Unexpected end of file search for end of macro definition, ".macro m a="a\"
   exit 3
 .word 1,2,3,4,5,6,"7";.incbin "a\
-  msg p.s(4) : Error : Unrecognised opcode ".incbin", ".incbin "a\"
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".incbin "a\"
+  msg p.s(4) : Error : Could not open file a\, ".incbin "a\"
   exit 3
 .word 12345678901234567890123456789;.sdata "a\
   msg p.s(2) : Error : Value out of range, ".word 12345678901234567890123456789"
@@ -331,7 +334,8 @@
   msg p.s(4) : Error : Illegal name specified, ".globl "a\"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.incbin"\
-  msg p.s(4) : Error : Unrecognised opcode ".incbin", ".incbin"\"
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".incbin"\"
+  msg p.s(4) : Error : Could not open file \, ".incbin"\"
   exit 3
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.stabd "a\
   msg p.s(4) : Error : Unexpected text at end of line, ".ascii "abcdefgh","ij","k\"l" ,"mn"o"p"q".stabd "a"
@@ -343,11 +347,13 @@
   msg p.s(4) : Error : Unexpected text at end of line, ".ascii "abcdefghijklmnopqrstuvw.macro m a="a"
   exit 3
 .ascii "ab";.incbin"\
-  msg p.s(4) : Error : Unrecognised opcode ".incbin", ".incbin"\"
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".incbin"\"
+  msg p.s(4) : Error : Could not open file \, ".incbin"\"
   exit 3
 .word 12345678901234567890123456789;.incbin"\
   msg p.s(2) : Error : Value out of range, ".word 12345678901234567890123456789"
-  msg p.s(4) : Error : Unrecognised opcode ".incbin", ".incbin"\"
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".incbin"\"
+  msg p.s(4) : Error : Missing closing quote, ".incbin"\"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.sdata "a\
   msg p.s(4) : Error : Unexpected text at end of line, ".sdata "a\"
@@ -443,7 +449,8 @@
   exit 3
 .word 12345678901234567890123456789;.incbin "a\
   msg p.s(2) : Error : Value out of range, ".word 12345678901234567890123456789"
-  msg p.s(4) : Error : Unrecognised opcode ".incbin", ".incbin "a\"
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".incbin "a\"
+  msg p.s(4) : Error : Missing closing quote, ".incbin "a\"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.string "a\
   msg p.s(4) : Warning : Unknown escape sequence in string, ".string "a\"

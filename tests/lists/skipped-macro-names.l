@@ -76,9 +76,8 @@
   exit 0
   object 352
 .macro .incbin;:q;.endm;.if 0;.incbin
-  msg p.s(3) : Error : Syntax Error, ":q"
-  msg   in macro called from p.s(6)
-  exit 3
+  exit 0
+  object 352
 .macro .local;:q;.endm;.if 0;.local
   msg p.s(3) : Error : Syntax Error, ":q"
   msg   in macro called from p.s(6)
