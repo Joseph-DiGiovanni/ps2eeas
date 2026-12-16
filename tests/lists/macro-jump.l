@@ -60,7 +60,7 @@ absq = 0x12345;.text;j absq;fwd:
   object 500
 abss = 0x10;.text;j abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;j ext;fwd:
   exit 0
   object 516
@@ -123,7 +123,7 @@ absq = 0x12345;.text;.set noreorder;j absq;fwd:
   object 496
 abss = 0x10;.text;.set noreorder;j abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;j $5;fwd:
   exit 0
   object 444
@@ -192,7 +192,7 @@ absq = 0x12345;.text;jal absq;fwd:
   object 500
 abss = 0x10;.text;jal abss;fwd:
   exit 0
-  object 464
+  object 444
 .text;.set noreorder;jal ext;fwd:
   exit 0
   object 516
@@ -255,7 +255,7 @@ absq = 0x12345;.text;.set noreorder;jal absq;fwd:
   object 496
 abss = 0x10;.text;.set noreorder;jal abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;jal $5;fwd:
   exit 0
   object 444

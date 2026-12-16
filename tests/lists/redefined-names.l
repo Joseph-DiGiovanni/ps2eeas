@@ -45,7 +45,7 @@ y=x;z=y;.irp x,a;nop;.endr
   object 456
 y=x;.irp x,a;nop;.endr;x=5
   exit 0
-  object 456
+  object 436
 x=5;y=x;.irp x,a;nop;.endr
   msg p.s(4) : Error : Symbol x is already defined
   msg p.s(6) : Error : Unexpected .endr
@@ -63,7 +63,7 @@ x=5;.irp x,a;nop;.endr;.word x
   exit 3
 .irp x,a;nop;.endr;x=5;.word x
   exit 0
-  object 440
+  object 424
 .irp x,a;nop;.endr;x:
   msg p.s(5) : Error : Label x multiply defined
   exit 3
@@ -175,7 +175,7 @@ y=x;.irp x,a;nop;.endr;.file 1 "a";.word y
   object 476
 y=x;.irp x,a;nop;.endr;.file 1 "a";x=5
   exit 0
-  object 436
+  object 416
 y=x;.irp x,a;nop;.endr;.file 1 "a";.file 2 "b"
   exit 0
   object 416
@@ -224,13 +224,13 @@ y=$2;.irp $2,a;nop;.endr
   exit 3
 y=x;.irp x,a;nop;.endr;y=5
   exit 0
-  object 436
+  object 420
 y=x;.irp x,a;nop;.endr;y=z
   exit 0
   object 456
 y=x;y=5;.irp x,a;nop;.endr
   exit 0
-  object 436
+  object 420
 .equ y,x;.irp x,a;nop;.endr
   exit 0
   object 436
@@ -296,10 +296,10 @@ y=q&v;x=y
   exit 3
 .equ x,y+1;y=5
   exit 0
-  object 388
+  object 352
 .equ x,y;y=5;.word x
   exit 0
-  object 512
+  object 492
 .equ x,y;.word x;.word y
   exit 0
   object 524

@@ -27,7 +27,7 @@ x: nop;.type x,@object;.type x,@function
   object 688
 X = 5;Y = X+1;x: nop
   exit 0
-  object 736
+  object 700
 .data;x: .word 0;.size x,4;.type x,@object
   exit 0
   object 700

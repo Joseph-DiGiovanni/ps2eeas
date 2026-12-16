@@ -48,10 +48,10 @@
   object 432
 .comm x,4;x=3
   exit 0
-  object 368
+  object 352
 .comm x,4;x=3;.word x
   exit 0
-  object 436
+  object 420
 .comm x,4;x:
   msg p.s(3) : Error : Label x multiply defined
   exit 3
@@ -63,7 +63,7 @@ x=3;.lcomm x,4
   exit 3
 x=3;.comm x,4
   exit 0
-  object 368
+  object 352
 x:;.lcomm x,4
   msg p.s(3) : Error : Label x multiply defined
   exit 3
@@ -75,10 +75,10 @@ x:;.lcomm x,4
   object 432
 .extern x,4;x=3
   exit 0
-  object 368
+  object 352
 .extern x;x=3
   exit 0
-  object 368
+  object 352
 .lcomm x,100;x=3
   exit 0
   object 432
@@ -102,7 +102,7 @@ x:;.lcomm x,4
   object 452
 .lcomm x,4;x=3;y=x
   exit 0
-  object 452
+  object 432
 .lcomm x,4;.lcomm y,4;x=y
   exit 0
   object 452
@@ -114,4 +114,4 @@ x:;.lcomm x,4
   object 432
 .lcomm x,0;x=3
   exit 0
-  object 432
+  object 416

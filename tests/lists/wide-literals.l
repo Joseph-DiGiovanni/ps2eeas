@@ -123,16 +123,16 @@ dli $2,0x123456789abcdef01>>8
   exit 3
 x=0x123456789abcdef01
   exit 0
-  object 368
+  object 352
 x=0x123456789abcdef01;.word x>>64
   exit 0
-  object 436
+  object 420
 x=0x123456789abcdef01;.word x
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x123456789abcdef01;.dword x>>8
   exit 0
-  object 444
+  object 428
 .globl x;x=0x123456789abcdef01
   exit 0
   object 368

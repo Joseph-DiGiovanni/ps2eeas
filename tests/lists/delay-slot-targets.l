@@ -663,7 +663,7 @@ a:;nop;bc1t a*1;nop
   object 460
 a:;nop;beq $2,$3,a*z;nop;z=1
   exit 0
-  object 464
+  object 444
 .word a*1;a:
   exit 0
   object 492

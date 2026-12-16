@@ -22,11 +22,11 @@ la $2,%hi(y)
 la $2,%hi(y);y=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 440
+  object 424
 la $2,(w+2)*%lo(y);w=-1;y=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 424
 la $2,(w+2)*%lo(y);w=-1;y:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -38,7 +38,7 @@ la $2,(w+2)*%lo(y)
 la $2,(w+2)*%lo(y);w=-2
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 440
 la $2,%lo(y)/w;w=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -89,7 +89,7 @@ lui $2,(w+2)*%lo(y);w=-1
   exit 3
 .half (w+2)*%lo(y);w=-1;y=0x12345678
   exit 0
-  object 456
+  object 420
 addu $2,$3,(w+2)*%lo(y);w=-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -161,7 +161,7 @@ la $2,%hi(w*%lo(y));w=1
   exit 3
 lw $2,%lo(w*y)($3);w=1
   exit 0
-  object 512
+  object 492
 lw $2,w*%lo(y)($3);w=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -220,11 +220,11 @@ la $2,x;x=%lo(y);y:
 la $2,x;x=%lo(y);y=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 424
 lw $2,x;x=%lo(y)*w;w=1
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 lw $2,x;x=%lo(y)*w;w=1;y=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 476
+  object 424

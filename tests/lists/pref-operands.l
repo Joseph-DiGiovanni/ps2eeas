@@ -15,7 +15,7 @@ q=5;l:lw $2,8($4);pref %lo(x),0x123456789a;s=0x12345
   exit 3
 q=5;l:lw $2,8($4);pref .-l,.-l($3);s=0x12345
   exit 0
-  object 476
+  object 440
 q=5;l:lw $2,8($4);pref %lo(5),32768.0($3);s=0x12345
   msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
@@ -120,7 +120,7 @@ q=5;l:lw $2,8($4);pref x,.;s=0x12345
   exit 3
 .set nomacro;nop;l:mtc1 $2,$f1;pref 2,x($3);s=0x12345
   exit 0
-  object 536
+  object 520
 .set nomacro;nop;l:mtc1 $2,$f1;pref 2,-5e10;s=0x12345
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
@@ -234,7 +234,7 @@ q=5;l:lw $2,8($4);pref %lo(x),%hi(x);s=0x12345
   exit 3
 q=5;l:lw $2,8($4);pref 1.5,($3);s=0x12345
   exit 0
-  object 476
+  object 440
 .set nomacro;nop;l:mtc1 $2,$f1;pref 32,.;s=0x12345
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
@@ -246,7 +246,7 @@ q=5;l:lw $2,8($4);pref %lo(x),%lo(5e10)($3);s=0x12345
   exit 3
 .set nomacro;nop;l:mtc1 $2,$f1;pref 1.5,-0x8001($3);s=0x12345
   exit 0
-  object 464
+  object 444
 .set nomacro;nop;l:mtc1 $2,$f1;pref 40,($2) x;s=0x12345
   msg p.s(5) : Error : Hint code out of range
   exit 3
@@ -402,7 +402,7 @@ q=5;l:lw $2,8($4);pref -0x123456789a,0x100000000000000ff($3);s=0x12345
   exit 3
 q=5;l:lw $2,8($4);pref 1.5,0x100000000000000ff($3);s=0x12345
   exit 0
-  object 476
+  object 440
 q=5;l:lw $2,8($4);pref -2,0x123456789a;s=0x12345
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
@@ -414,7 +414,7 @@ q=5;l:lw $2,8($4);pref -2,0x123456789a;s=0x12345
   exit 3
 .set nomacro;nop;l:mtc1 $2,$f1;pref .-l,0x12345($3);s=0x12345
   exit 0
-  object 464
+  object 444
 q=5;l:lw $2,8($4);pref %lo(x),0x12345;s=0x12345
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
@@ -426,7 +426,7 @@ q=5;l:lw $2,8($4);pref -0x123456789a,%hi(x)($3);s=0x12345
   exit 3
 .set nomacro;nop;l:mtc1 $2,$f1;pref 1.5,8($3);s=0x12345
   exit 0
-  object 464
+  object 444
 .set nomacro;nop;l:mtc1 $2,$f1;pref .-l,0x8000;s=0x12345
   msg p.s(5) : Error : Illegal addressing mode
   exit 3

@@ -432,10 +432,10 @@ vmtir $vi1(x),$vf2x
   object 440
 .word 1.5*x;x=2
   exit 0
-  object 436
+  object 420
 .word x*1.5;x=2
   exit 0
-  object 436
+  object 420
 .word 1.5*foo
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -465,31 +465,31 @@ vmtir $vi1(x),$vf2x
   exit 3
 .word 2.5*x;x=3
   exit 0
-  object 436
+  object 420
 .word 2.5*x;x=1.5
   exit 0
-  object 436
+  object 420
 .word 1.5*x+1;x=2
   exit 0
-  object 436
+  object 420
 .word 1.5*(x+1);x=2
   exit 0
-  object 436
+  object 420
 .word (1.5*x);x=2
   exit 0
-  object 436
+  object 420
 .word 3/x*1.5;x=2
   exit 0
-  object 436
+  object 420
 .word x*x*1.5;x=2
   exit 0
-  object 436
+  object 420
 .word 1.5*x*x;x=2
   exit 0
-  object 436
+  object 420
 .word 1.5*x;x=-2
   exit 0
-  object 436
+  object 420
 .byte 0.0*~foo
   exit 0
   object 440

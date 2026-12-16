@@ -126,7 +126,7 @@ nop
   object 436
 x=5
   exit 0
-  object 368
+  object 352
 x=5;.globl x
   exit 0
   object 368

@@ -84,7 +84,7 @@
   object 420
 xy=3;.word x\;y
   exit 0
-  object 436
+  object 420
 .irp xy,5;.word \x\;y;.endr
   msg p.s(4) : Error : Syntax error in expression
   exit 3

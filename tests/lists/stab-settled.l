@@ -51,13 +51,13 @@
   exit 3
 .stabs "s",36,0,0,a;a=1.5
   exit 0
-  object 684
+  object 668
 .stabs "s",36,0,0,a+0;a=1.5
   exit 0
-  object 684
+  object 668
 .stabs "s",36,0,0,a+1;a=1.5
   exit 0
-  object 684
+  object 668
 .stabs "s",38,0,0,1f;.stabs "s",40,0,0,1.5
   msg p.s(2) : Error : Could not calculate value for stab record
   exit 3
@@ -186,10 +186,10 @@ nop;a:;.stabs "s",36,0,0,(a);.stabs "s",36,0,0,a*1;.stabs "s",36,0,0,-(-a)
   exit 3
 .stabn 192,0,0,a;a=1.5
   exit 0
-  object 684
+  object 668
 a=1.5;.stabn 192,0,0,a
   exit 0
-  object 684
+  object 668
 .stabs "s",36,0,0,%lo(0x12345678);.stabs "s",36,0,0,%hi(0x12345678);.stabs "s",36,0,0,%lo(1.5)
   msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
@@ -246,7 +246,7 @@ a=1.5;.stabn 192,0,0,a
   exit 3
 .stabs "s",36,0,0,five;big=0x100000000;five=5;und2=3;zero=0;nop
   exit 0
-  object 816
+  object 736
 .stabs "s",36,0,0,%hi(1.5)+und2*0;big=0x100000000;five=5;und2=3;zero=0;nop
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
@@ -435,7 +435,7 @@ a=1.5;.stabn 192,0,0,a
   exit 3
 .stabs "s",36,0,0,five;.stabs "s",36,0,0,five;big=0x100000000;five=5;und2=3;zero=0;nop
   exit 0
-  object 828
+  object 748
 .stabs "s",36,0,0,five;.stabs "s",36,0,0,%hi(1.5)+und2*0;big=0x100000000;five=5;und2=3;zero=0;nop
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3

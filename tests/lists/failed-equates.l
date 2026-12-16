@@ -106,7 +106,7 @@ x=1+;.ifdef x;.word 1;.endif
   exit 3
 x=1 junk;.word x
   exit 0
-  object 436
+  object 420
 x=(1;.word x
   msg p.s(2) : Error : Missing / misplaced ')' in expression
   exit 3
@@ -359,7 +359,7 @@ x=1+;.ent x;x:
   exit 3
 .lcomm bar,0;bar=4
   exit 0
-  object 436
+  object 416
 .lcomm bar,0;.globl bar
   exit 0
   object 436
@@ -425,7 +425,7 @@ bar:;.comm bar,16,8
   object 436
 bar=4;.comm bar,16,8
   exit 0
-  object 372
+  object 352
 bar=4;.comm bar,16,8 junk
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3

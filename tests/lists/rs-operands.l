@@ -120,7 +120,7 @@ lab .rsw x
   exit 3
 .rsw x,1
   exit 0
-  object 388
+  object 352
 lab .rsw x,1
   msg p.s(2) : Error : Unrecognised opcode "lab"
   exit 3
@@ -189,7 +189,7 @@ lab .rsq x
   exit 3
 .rsq x,1
   exit 0
-  object 388
+  object 352
 .rsq x,
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -819,7 +819,7 @@ lab .ds.b 1,.
   exit 3
 .dc.b 1
   exit 0
-  object 440
+  object 420
 lab .dc.b 1
   msg p.s(2) : Error : Unrecognised opcode "lab"
   exit 3
@@ -840,7 +840,7 @@ lab .dc.b x,1,
   exit 3
 .dc.b 1,"a"
   exit 0
-  object 440
+  object 420
 lab .dc.b 1,x y
   msg p.s(2) : Error : Unrecognised opcode "lab"
   exit 3
@@ -936,10 +936,10 @@ lab .dcb.b -1,x
   exit 3
 .rsb z ,1
   exit 0
-  object 388
+  object 352
 .rsb z , 1
   exit 0
-  object 388
+  object 352
 .rsb 1/0,3
   msg p.s(2) : Error : Division by zero
   exit 3
@@ -954,10 +954,10 @@ lab .dcb.b -1,x
   exit 3
 .rsd (y),2
   exit 0
-  object 388
+  object 352
 .rsd z ,1
   exit 0
-  object 388
+  object 352
 .rsd 1+,2
   msg p.s(2) : Error : Syntax error in expression
   exit 3
@@ -1009,7 +1009,7 @@ s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,z+1;.word z
   exit 3
 .dc.b \;1
   exit 0
-  object 440
+  object 420
 .dc.b \;x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1043,16 +1043,16 @@ s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,z+1;.word z
   exit 3
 .ds.b \; 4
   exit 0
-  object 440
+  object 420
 .ds.b \; x
   msg p.s(3) : Error : Constant integer expression required
   exit 3
 .dc \; x
   exit 0
-  object 512
+  object 492
 .ds \; 4
   exit 0
-  object 444
+  object 424
 .dc.w \; \; x
   msg p.s(4) : Error : Syntax error in expression
   exit 3
@@ -1061,10 +1061,10 @@ s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,z+1;.word z
   exit 3
 .word \; x
   exit 0
-  object 512
+  object 492
 .dc.b 1 \;+1
   exit 0
-  object 440
+  object 420
 .dc.b " \;a"
   msg p.s(3) : Error : Value out of range
   exit 3

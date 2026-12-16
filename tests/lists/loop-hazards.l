@@ -992,22 +992,22 @@ l:;1:;c.lt.s $f1,$f2;m:;bc1fl .-4
   exit 3
 a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;bc1f .-20
   exit 0
-  object 552
+  object 536
 a=z+5;.word 1,1,1,a+16;a=86;l:nop;bc1f .-20
   exit 0
-  object 552
+  object 536
 a=z+5;.word 1,1,1,a+16;a=86;l:nop;bc1f .+4
   exit 0
-  object 552
+  object 536
 a=z+5;.word 1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .-12
   exit 0
-  object 552
+  object 536
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .+4
   exit 0
-  object 584
+  object 568
 a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1f l
   exit 0
-  object 572
+  object 556
 a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-4
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1016,14 +1016,14 @@ a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f .-16
   exit 3
 a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-20
   exit 0
-  object 556
+  object 540
 a=z+5;.word a+16;a=86;l:nop;bc1f x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .+4
   exit 0
-  object 568
+  object 552
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-12
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -1036,10 +1036,10 @@ a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f .+8
   exit 3
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1f .-16
   exit 0
-  object 564
+  object 548
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1f .+4
   exit 0
-  object 576
+  object 560
 a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .+4
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -1048,19 +1048,19 @@ a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-20
   exit 3
 a=z+5;.word 1,a+16;a=86;l:nop;bc1f .+4
   exit 0
-  object 544
+  object 528
 a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-20
   msg p.s(8) : Error : Instruction is not allowed in a delay slot
   exit 3
 a=z+5;.word 1,a+16;a=86;l:nop;bc1f .+8
   exit 0
-  object 544
+  object 528
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-4
   exit 0
-  object 572
+  object 556
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-12
   exit 0
-  object 564
+  object 548
 a=z+5;.word 1,1,a+16;a=86;l:nop;bc1tl .+8
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1069,7 +1069,7 @@ a=z+5;.word 1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .-20
   exit 3
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1f .-16
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-4
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -1079,7 +1079,7 @@ a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl x
   exit 3
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-4
   exit 0
-  object 576
+  object 560
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-4
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -1088,7 +1088,7 @@ a=z+5;.word 1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .+4
   exit 3
 a=z+5;.word 1,1,1,a+16;a=86;l:nop;bc1tl .-16
   exit 0
-  object 556
+  object 540
 a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f l
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -1097,7 +1097,7 @@ a=z+5;.word 1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-20
   exit 3
 a=z+5;.word 1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl l
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-16
   msg p.s(8) : Error : Instruction is not allowed in a delay slot
   exit 3
@@ -1106,34 +1106,34 @@ a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f .-20
   exit 3
 a=z+5;.word 1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-12
   exit 0
-  object 552
+  object 536
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .-4
   exit 0
-  object 572
+  object 556
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f l
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .
   exit 0
-  object 568
+  object 552
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl l
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1f .-20
   exit 0
-  object 556
+  object 540
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .+4
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-4
   exit 0
-  object 572
+  object 556
 a=z+5;.word a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .+4
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f l
   exit 0
-  object 568
+  object 552
 a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-12
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1142,34 +1142,34 @@ a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .+8
   exit 3
 a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .
   exit 0
-  object 572
+  object 556
 a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .-12
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .+4
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .
   exit 0
-  object 576
+  object 560
 a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-4
   exit 0
-  object 568
+  object 552
 a=z+5;.word 1,1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .-12
   exit 0
-  object 564
+  object 548
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-16
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;bc1f .-12
   exit 0
-  object 552
+  object 536
 a=z+5;.word a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-20
   msg p.s(8) : Error : Instruction is not allowed in a delay slot
   exit 3
 a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1tl .-16
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f x
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1184,25 +1184,25 @@ a=z+5;.word a+16;a=86;l:ctc1 $2,$31;nop;bc1f l
   exit 3
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-20
   exit 0
-  object 564
+  object 548
 a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-4
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,1,a+16;a=86;l:nop;bc1f .-12
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl x
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,1,a+16;a=86;l:nop;bc1f .
   exit 0
-  object 572
+  object 556
 a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1f .-16
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .-16
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-4
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -1211,16 +1211,16 @@ a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-4
   exit 3
 a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl l
   exit 0
-  object 564
+  object 548
 a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1tl .-20
   exit 0
-  object 556
+  object 540
 a=z+5;.word 1,1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .+8
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .+4
   exit 0
-  object 576
+  object 560
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-20
   msg p.s(8) : Error : Instruction is not allowed in a delay slot
   exit 3
@@ -1233,7 +1233,7 @@ a=z+5;.word 1,a+16;a=86;l:nop;bc1tl x
   exit 3
 a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl l
   exit 0
-  object 568
+  object 552
 a=z+5;.word 1,1,a+16;a=86;l:nop;bc1tl x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -1249,31 +1249,31 @@ a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f .-12
   exit 3
 a=z+5;.word 1,a+16;a=86;l:nop;bc1f .-12
   exit 0
-  object 552
+  object 536
 a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .+4
   exit 0
-  object 576
+  object 560
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1f .-4
   exit 0
-  object 568
+  object 552
 a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1tl .+4
   exit 0
-  object 556
+  object 540
 a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .+8
   msg p.s(8) : Error : Instruction is not allowed in a delay slot
   exit 3
 a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;bc1tl .
   exit 0
-  object 564
+  object 548
 a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .-4
   exit 0
-  object 568
+  object 552
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .+4
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-12
   exit 0
-  object 556
+  object 540
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-4
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -1289,7 +1289,7 @@ a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;bc1tl x
   exit 3
 a=z+5;.word 1,1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-20
   exit 0
-  object 560
+  object 544
 a=z+5;.word a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-4
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -1310,13 +1310,13 @@ a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1f x
   exit 3
 a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-12
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .+8
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .-20
   exit 0
-  object 564
+  object 548
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .-16
   msg p.s(8) : Error : Instruction is not allowed in a delay slot
   exit 3
@@ -1325,37 +1325,37 @@ a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .+4
   exit 3
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1tl .-20
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-20
   msg p.s(8) : Error : Instruction is not allowed in a delay slot
   exit 3
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .-12
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .
   exit 0
-  object 572
+  object 556
 a=z+5;.word 1,1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f l
   exit 0
-  object 572
+  object 556
 a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f l
   exit 0
-  object 564
+  object 548
 a=z+5;.word 1,1,1,1,a+16;a=86;l:nop;bc1f .
   exit 0
-  object 576
+  object 560
 a=z+5;.word 1,a+16;a=86;l:c.lt.s $f1,$f2;bc1f .-4
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,a+16;a=86;l:ctc1 $2,$31;bc1f .+8
   exit 0
-  object 572
+  object 556
 a=z+5;.word a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-4
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl .+8
   exit 0
-  object 584
+  object 568
 a=z+5;.word 1,1,a+16;a=86;l:nop;bc1f x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -1365,19 +1365,19 @@ a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1f x
   exit 3
 a=z+5;.word 1,1,1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .-20
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1tl .
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot
   exit 3
 a=z+5;.word 1,1,1,a+16;a=86;l:ctc1 $2,$31;bc1tl l
   exit 0
-  object 568
+  object 552
 a=z+5;.word 1,1,1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .
   exit 0
-  object 580
+  object 564
 a=z+5;.word 1,1,1,a+16;a=86;l:nop;bc1tl .-4
   exit 0
-  object 568
+  object 552
 a=z+5;.word 1,1,a+16;a=86;l:ctc1 $2,$31;nop;bc1f .+8
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1390,7 +1390,7 @@ a=z+5;.word a+16;a=86;l:ctc1 $2,$31;.set noreorder;b 8;bc1f .-12
   exit 3
 a=z+5;.word 1,a+16;a=86;l:nop;bc1f .-4
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,a+16;a=86;l:c.lt.s $f1,$f2;bc1tl .+4
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3

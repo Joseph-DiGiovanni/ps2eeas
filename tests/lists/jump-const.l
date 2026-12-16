@@ -165,7 +165,7 @@ j f+1;f:
   exit 3
 y=4;j y
   exit 0
-  object 440
+  object 424
 j y;y=4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

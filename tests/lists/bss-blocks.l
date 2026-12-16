@@ -377,7 +377,7 @@
 .bss;.word 5;.rept 1024;.word 0;.endr;.fill 1000,1,q;q=1
   msg p.s(7) : Error : Initialised data in bss section
   exit 3
-  object 123
+  object 105
 .bss;.word 5;.rept 1024;.word 0;.endr;.space 4;.sbss;.word 5;.rept 1024;.word 0;.endr;.space 4
   msg p.s(7) : Error : Initialised data in bss section
   exit 3
@@ -461,7 +461,7 @@
 .bss;.word 5;.rept 1200;.word 0;.endr;.fill 1000,1,q;q=1
   msg p.s(7) : Error : Initialised data in bss section
   exit 3
-  object 123
+  object 105
 .bss;.word 5;.rept 1200;.word 0;.endr;.space 4;.sbss;.word 5;.rept 1200;.word 0;.endr;.space 4
   msg p.s(7) : Error : Initialised data in bss section
   exit 3

@@ -36,7 +36,7 @@
   object 432
 .extern y;y=3
   exit 0
-  object 368
+  object 352
 .extern y;y=.
   exit 0
   object 368
@@ -122,7 +122,7 @@
   object 432
 .extern y,0;y=3
   exit 0
-  object 368
+  object 352
 .extern y,0;y=.
   exit 0
   object 368
@@ -215,7 +215,7 @@
   object 432
 .extern y,1;y=3
   exit 0
-  object 368
+  object 352
 .extern y,1;y=.
   exit 0
   object 368
@@ -308,7 +308,7 @@
   object 432
 .extern y,4;y=3
   exit 0
-  object 368
+  object 352
 .extern y,4;y=.
   exit 0
   object 368
@@ -401,7 +401,7 @@
   object 432
 .extern y,8;y=3
   exit 0
-  object 368
+  object 352
 .extern y,8;y=.
   exit 0
   object 368
@@ -494,7 +494,7 @@
   object 432
 .extern y,9;y=3
   exit 0
-  object 368
+  object 352
 .extern y,9;y=.
   exit 0
   object 368
@@ -590,7 +590,7 @@
   object 432
 .extern y,16;y=3
   exit 0
-  object 368
+  object 352
 .extern y,16;y=.
   exit 0
   object 368
@@ -686,7 +686,7 @@
   object 432
 .extern y,-1;y=3
   exit 0
-  object 368
+  object 352
 .extern y,-1;y=.
   exit 0
   object 368
@@ -779,7 +779,7 @@
   object 432
 .extern y,0x80000000;y=3
   exit 0
-  object 368
+  object 352
 .extern y,0x80000000;y=.
   exit 0
   object 368

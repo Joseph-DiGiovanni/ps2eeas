@@ -1,6 +1,6 @@
 .word %lo(z)+bar;z=1
   exit 0
-  object 512
+  object 496
 .word %lo(z)+bar;z=L;L:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -12,31 +12,31 @@
   exit 3
 .word %hi(z)+bar;z=0x18000
   exit 0
-  object 512
+  object 496
 .half %lo(z)+bar;z=1
   exit 0
-  object 512
+  object 496
 .half %lo(z)+bar;z=0xffff
   exit 0
-  object 512
+  object 496
 .dword %lo(z)+bar;z=1
   exit 0
-  object 516
+  object 500
 .byte %lo(z)+bar;z=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-%lo(z);z=1
   exit 0
-  object 512
+  object 496
 .word %lo(z)-bar;z=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+%lo(z)+1;z=1
   exit 0
-  object 512
+  object 496
 .word bar+1+%lo(z);z=1
   exit 0
-  object 512
+  object 496
 .word (bar+1)-%lo(z);z=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -45,31 +45,31 @@
   exit 3
 .word bar+%lo(z)*2;z=1
   exit 0
-  object 512
+  object 496
 .word bar*%lo(z);z=1
   exit 0
-  object 512
+  object 496
 .word bar+%lo(z)+%hi(z);z=0x18000
   exit 0
-  object 512
+  object 496
 .word bar+z+%lo(z);z=1
   exit 0
-  object 512
+  object 496
 .word L+%lo(z);L:;z=1
   exit 0
-  object 512
+  object 492
 .word %lo(z)+L;z=1;L:
   exit 0
-  object 512
+  object 492
 L:;.word %lo(z)+L;z=1
   exit 0
-  object 512
+  object 492
 .word bar+%lo(L2-L1);L1:;nop;L2:
   exit 0
   object 536
 .word bar+%lo(z);z=L2-L1;L1:;nop;L2:
   exit 0
-  object 556
+  object 536
 .word bar+%lo(z)-%lo(z);z=5
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -81,68 +81,68 @@ L:;.word %lo(z)+L;z=1
   exit 3
 .word bar+%lo(z);z='abcde'
   exit 0
-  object 512
+  object 496
 .word bar+%lo(z);z=0x123456789
   exit 0
-  object 512
+  object 496
 .word bar+%hi(z);z=0x123456789
   exit 0
-  object 512
+  object 496
 .word bar+%lo(z)+0xffff0000;z=0xffff
   exit 0
-  object 512
+  object 496
 .word bar+%lo(z)+0xffff0001;z=0xffff
   msg p.s(2) : Error : Value out of range
   exit 3
 .word -%lo(z)+bar;z=1
   exit 0
-  object 512
+  object 496
 .word ~%lo(z)+bar;z=1
   exit 0
-  object 512
+  object 496
 .word (%lo(z))+bar;z=1
   exit 0
-  object 512
+  object 496
 .word bar+(%lo(z));z=1
   exit 0
-  object 512
+  object 496
 .word bar+%lo(z+1);z=1
   exit 0
-  object 512
+  object 496
 .word bar+%lo(z*2);z=1
   exit 0
-  object 512
+  object 496
 .word bar+%lo(%hi(z));z=0x10000
   exit 0
-  object 512
+  object 496
 .word %lo(z)+%lo(y)+bar;z=1;y=2
   exit 0
-  object 532
+  object 496
 .word bar+%lo(z);.globl bar;z=1
   exit 0
-  object 512
+  object 496
 .word bar+%lo(z);bar=4;z=1
   exit 0
-  object 456
+  object 420
 .word bar+%lo(z);bar=y;z=1
   exit 0
-  object 532
+  object 512
 .word bar+%lo(z);.comm bar,4;z=1
   exit 0
-  object 512
+  object 496
 .word .+%lo(z);z=1
   exit 0
-  object 492
+  object 476
 .word %lo(z)+.;z=1
   exit 0
-  object 492
+  object 476
 li $2,bar+%lo(z);z=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,bar+%lo(z);z=1
   exit 0
-  object 524
+  object 508
 .word (bar+1)-z;z=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -154,7 +154,7 @@ lw $2,bar+%lo(z);z=1
   exit 3
 .word bar*z;z=1
   exit 0
-  object 512
+  object 496
 .word bar*z;z=2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -163,16 +163,16 @@ lw $2,bar+%lo(z);z=1
   object 496
 .word L+z;L:;z=1
   exit 0
-  object 512
+  object 492
 .word z+L;z=1;L:
   exit 0
-  object 512
+  object 492
 .word L+1;L:
   exit 0
   object 492
 .word bar+z;z=1.5
   exit 0
-  object 512
+  object 496
 .word %lo(z);z=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
@@ -181,52 +181,52 @@ lw $2,bar+%lo(z);z=1
   exit 3
 lw $2,bar+z;z=1
   exit 0
-  object 524
+  object 508
 lw $2,%lo(z)+bar;z=1
   exit 0
-  object 524
+  object 508
 la $2,bar+%lo(z);z=1
   exit 0
-  object 524
+  object 508
 sw $2,bar+%hi(z);z=0x18000
   exit 0
-  object 524
+  object 508
 lw $2,bar+%lo(z)($3);z=1
   exit 0
-  object 528
+  object 512
 .word t;t=bar+%lo(z)
   msg p.s(2) : Error : Failed to evaluate "t"
   exit 3
 .word t;t=%lo(z)+1;z=1
   exit 0
-  object 456
+  object 420
 .word z*bar;z=1
   exit 0
-  object 512
+  object 496
 .word bar/z;z=1
   exit 0
-  object 512
+  object 496
 .word bar*z;z=1.0
   exit 0
-  object 512
+  object 496
 .word bar*z;z=1.5
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar*z;z=0
   exit 0
-  object 456
+  object 440
 .word z*bar;z=0
   exit 0
-  object 456
+  object 440
 .word bar*z;z=0.0
   exit 0
-  object 456
+  object 440
 .word 0*bar
   exit 0
   object 440
 .word bar/z;z=1.0
   exit 0
-  object 512
+  object 496
 .word bar%z;z=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -247,55 +247,55 @@ lw $2,bar+%lo(z)($3);z=1
   exit 3
 .word bar*z+1;z=1
   exit 0
-  object 512
+  object 496
 .word (bar*z)+1;z=1
   exit 0
-  object 512
+  object 496
 .word 1+bar*z;z=1
   exit 0
-  object 512
+  object 496
 .word bar*z-1;z=1
   exit 0
-  object 512
+  object 496
 .word bar+1*z;z=1
   exit 0
-  object 512
+  object 496
 .word (bar+1)*z;z=1
   exit 0
-  object 512
+  object 496
 .word (bar-1)*z;z=1
   exit 0
-  object 512
+  object 496
 .word bar*z*y;z=1;y=1
   exit 0
-  object 532
+  object 496
 .word bar*z;z=y;y=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar*(z);z=1
   exit 0
-  object 512
+  object 496
 .word bar*%lo(z);z=0x10001
   exit 0
-  object 512
+  object 496
 .half bar*z;z=1
   exit 0
-  object 512
+  object 496
 .dword bar*z;z=1
   exit 0
-  object 516
+  object 500
 .word bar*z;z=1;.globl bar
   exit 0
-  object 512
+  object 496
 L:;.word L*z;z=1
   exit 0
-  object 512
+  object 492
 .word -bar*z;z=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar*-z;z=-1
   exit 0
-  object 512
+  object 496
 .word bar+(2<<z);z=1.5
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
@@ -415,7 +415,7 @@ L:;.word L*z;z=1
   exit 3
 .word z+bar;z=1
   exit 0
-  object 512
+  object 496
 .word z+bar+0x123456789;z=1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -424,10 +424,10 @@ L:;.word L*z;z=1
   exit 3
 .word z+bar+0x123456789;z=-0x123456789
   exit 0
-  object 512
+  object 496
 .word z*2+bar;z=1
   exit 0
-  object 512
+  object 496
 .word z*2+bar+0x100000000;z=1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -436,7 +436,7 @@ L:;.word L*z;z=1
   exit 3
 .word bar+%lo(z);z=0x12345678
   exit 0
-  object 512
+  object 496
 .word bar+%lo(z)+0xffffffff;z=1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -460,13 +460,13 @@ L:;.word L*z;z=1
   exit 3
 .word bar+z+0x100000000;z=-1
   exit 0
-  object 512
+  object 496
 .half bar+z;z=0x10000
   msg p.s(2) : Error : Value out of range
   exit 3
 .half z+bar+0x10000;z=-1
   exit 0
-  object 512
+  object 496
 .half z+bar+0x10000;z=1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -553,7 +553,7 @@ L:;.word L*z;z=1
   exit 3
 .dword bar+z;z=0xffffffff
   exit 0
-  object 516
+  object 500
 .dword L+0x100000000;L:
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -607,7 +607,7 @@ L:;.dword L+0x100000000
   object 492
 .dword .+z;z=0x100000000
   exit 0
-  object 500
+  object 484
 .word bar+0xffffffffffffffff
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -646,7 +646,7 @@ L:;.dword L+0x100000000
   exit 3
 .dword bar+z;z=-1
   exit 0
-  object 516
+  object 500
 .half bar+0xffffffffffffffff
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -700,10 +700,10 @@ L:;.dword L+0x100000000
   exit 3
 .word 0*%hi(x);x=0x12345678
   exit 0
-  object 436
+  object 420
 .word 1*%hi(x);x=0x12345678
   exit 0
-  object 436
+  object 420
 .word 0&%hi(x)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -715,10 +715,10 @@ L:;.dword L+0x100000000
   object 436
 lw $2,z+bar;z=1
   exit 0
-  object 524
+  object 508
 lw $2,bar-z;z=1
   exit 0
-  object 524
+  object 508
 lw $2,(bar+1)-z;z=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -729,11 +729,11 @@ lw $2,bar+z-z;z=1
   exit 3
 lw $2,bar*z;z=1
   exit 0
-  object 524
+  object 508
 lw $2,bar*z;z=0
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 460
+  object 444
 lw $2,bar*z;z=2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -752,59 +752,59 @@ lw $2,bar+z;z=0x100000000
   exit 3
 lw $2,bar+z;z=0x12345678
   exit 0
-  object 524
+  object 508
 lw $2,bar+z;z=0xffffffffffffffff
   msg p.s(2) : Error : Value out of range
   msg p.s(2) : Error : Value out of range
   exit 3
 lw $2,bar+z($3);z=1
   exit 0
-  object 528
+  object 512
 lw $2,bar+z($0);z=1
   exit 0
-  object 528
+  object 512
 lw $2,L+z;L:;z=1
   exit 0
-  object 524
+  object 504
 L:;lw $2,L+z;z=1
   exit 0
-  object 524
+  object 504
 lw $2,L+z;L:;z=-4
   exit 0
-  object 524
+  object 504
 lw $2,.+z;z=1
   exit 0
-  object 504
+  object 488
 sw $2,bar+z;z=1
   exit 0
-  object 524
+  object 508
 lb $2,bar+z;z=1
   exit 0
-  object 524
+  object 508
 sd $2,bar+z;z=1
   exit 0
-  object 524
+  object 508
 ld $2,bar+z;z=1
   exit 0
-  object 524
+  object 508
 lq $2,bar+z;z=1
   exit 0
-  object 524
+  object 508
 lwc1 $f2,bar+z;z=1
   exit 0
-  object 524
+  object 508
 ulw $2,bar+z;z=1
   exit 0
-  object 532
+  object 516
 la $2,bar+z;z=1
   exit 0
-  object 524
+  object 508
 la $2,bar+z($3);z=1
   exit 0
-  object 528
+  object 512
 dla $2,bar+z;z=1
   exit 0
-  object 644
+  object 628
 li $2,bar+z;z=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -815,58 +815,58 @@ lw $2,bar+%lo(y);z=1
   exit 3
 lw $2,bar+%hi(z);z=0x18000
   exit 0
-  object 524
+  object 508
 lw $2,bar+(2<<z);z=1.5
   msg p.s(2) : Error : Shift count must be an integer
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 lw $2,bar+z;z=1.5
   exit 0
-  object 524
+  object 508
 la $2,bar+z;z=1.5
   exit 0
-  object 524
+  object 508
 lw $2,bar|z;z=0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addiu $2,$3,bar+z;z=1
   exit 0
-  object 528
+  object 512
 addiu $2,$3,z;z=1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 444
+  object 428
 lui $2,bar+z;z=1
   exit 0
-  object 512
+  object 496
 .set nomacro;lw $2,bar+z;z=1
   exit 0
-  object 512
+  object 496
 lw $2,bar+z;.globl bar;z=1
   exit 0
-  object 524
+  object 508
 lw $2,bar+z;.comm bar,4;z=1
   exit 0
-  object 524
+  object 508
 .comm bar,4;lw $2,bar+z;z=1
   exit 0
-  object 524
+  object 508
 .lcomm bar,4;lw $2,bar+z;z=1
   exit 0
-  object 588
+  object 572
 lw $2,bar+z;.lcomm bar,4;z=1
   exit 0
-  object 588
+  object 572
 .sdata;bar:.word 0;.text;lw $2,bar+z;z=1
   exit 0
-  object 592
+  object 576
 j bar+z;z=1
   msg p.s(2) : Error : Value out of range
   exit 3
 jal bar+z;z=4
   exit 0
-  object 512
+  object 496
 b bar+z;z=4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -875,71 +875,71 @@ beq $2,$3,bar+z;z=4
   exit 3
 .set nomacro;lw $2,bar+z($3);z=1
   exit 0
-  object 512
+  object 496
 .set nomacro;lw $2,bar*z;z=1
   exit 0
-  object 512
+  object 496
 .set nomacro;lw $2,bar*z;z=2
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lw $2,L+z;L:;z=1
   exit 0
-  object 512
+  object 492
 .set nomacro;lw $2,bar+z;.globl bar;z=1
   exit 0
-  object 512
+  object 496
 .set nomacro;lw $2,bar+z;.comm bar,4;z=1
   exit 0
-  object 512
+  object 496
 .set nomacro;lw $2,bar+z;.extern bar;z=1
   exit 0
-  object 512
+  object 496
 .set nomacro;la $2,bar+z;z=1
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;sw $2,bar+z;z=1
   exit 0
-  object 512
+  object 496
 .set nomacro;lw $2,bar+z;z=0x10000
   msg p.s(3) : Error : Value out of range
   exit 3
 .sdata;bar:.word 0;.text;.set nomacro;lw $2,bar+z;z=1
   exit 0
-  object 580
+  object 564
 dla $2,bar+z;z=2
   exit 0
-  object 644
+  object 628
 dla $2,bar*z;z=2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 dla $2,L+z;L:;z=2
   exit 0
-  object 644
+  object 620
 dla $2,bar+z;z=0x100000000
   msg p.s(2) : Error : Value out of range
   exit 3
 dla $2,bar+z($3);z=1
   exit 0
-  object 528
+  object 512
 .set nomacro;dla $2,bar+z;z=1
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 lw $2,bar+z;z=0x8000
   exit 0
-  object 524
+  object 508
 lw $2,bar+z;z=-0x80000000
   exit 0
-  object 524
+  object 508
 lw $2,bar+z;z=0xffffffff
   exit 0
-  object 524
+  object 508
 la $2,bar+z;z=0x100000000
   msg p.s(2) : Error : Value out of range
   msg p.s(2) : Error : Value out of range
   exit 3
 .set nomacro;lw $2,bar+z;z=0
   exit 0
-  object 512
+  object 496
 .set nomacro;lw $2,bar+0
   exit 0
   object 496
@@ -951,22 +951,22 @@ la $2,bar+z;z=0x100000000
   object 496
 .set nomacro;lw $2,bar*z;z=1;.extern bar
   exit 0
-  object 512
+  object 496
 .set nomacro;lw $2,bar*z;z=1;.comm bar,4
   exit 0
-  object 512
+  object 496
 .set nomacro;lw $2,bar*z;z=1;.globl bar
   msg p.s(3) : Error : Undefined local label 'bar'
   exit 3
 .set nomacro;lw $2,bar*z;bar:;z=1
   exit 0
-  object 512
+  object 496
 .set nomacro;lw $2,bar*z;.data;bar:;z=1
   exit 0
-  object 512
+  object 496
 .set nomacro;lw $2,bar*z($3);z=1
   exit 0
-  object 512
+  object 496
 .set nomacro;lw $2,bar+z($3);z=0x10000
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -981,7 +981,7 @@ la $2,bar+z;z=0x100000000
   exit 3
 .set nomacro;lw $2,L+z($3);L:;z=4
   exit 0
-  object 512
+  object 492
 .set nomacro;sw $2,bar+z($0);z=4
   exit 0
-  object 512
+  object 496

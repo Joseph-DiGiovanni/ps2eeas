@@ -66,19 +66,19 @@
   object 556
 .lit8;.word 1;.text;dli $2,x;x=5
   exit 0
-  object 572
+  object 556
 .lit8;.byte 1;.text;dla $2,x;x=5
   exit 0
-  object 572
+  object 556
 .lit8;.word 1;li.d $f0,1.1
   exit 0
   object 500
 .lit8;.word 1;dli $2,x;x=5
   exit 0
-  object 516
+  object 500
 .lit8;.word 1;dla $2,x;x=5
   exit 0
-  object 516
+  object 500
 .lit4;.word 1;li.d $f0,1.1
   exit 0
   object 556

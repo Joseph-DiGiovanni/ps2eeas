@@ -31,13 +31,13 @@
   exit 3
 .ifndef d;d=1;.include "p.s";.endif
   exit 0
-  object 368
+  object 352
 .ifndef d;d=1;.include "p.s";.else
   exit 0
-  object 368
+  object 352
 .ifndef d;d=1;.include "p.s"
   exit 0
-  object 368
+  object 352
 .if 1;nop
   exit 0
   object 420
@@ -47,10 +47,10 @@
   exit 3
 .ifndef d;d=1;.include "p.s";.endif;.if 1
   exit 0
-  object 368
+  object 352
 .ifndef d;d=1;.include "./p.s";.endif;.if 1
   exit 0
-  object 368
+  object 352
 .ifndef d;d=1;.include "p.s";.endif;.endr
   msg p.s(6) : Error : Unexpected .endr
   msg p.s(6) : Error : Unexpected .endr
@@ -64,7 +64,7 @@
   exit 3
 .ifndef d;d=1;.include "p.s";.endif;.rept 5
   exit 0
-  object 368
+  object 352
 .ifndef d;d=1;.include "p.s";.endif;.ent f
   msg p.s(6) : Error : Missing .end directive for previous .ent
   msg p.s(7) : Error : Missing .end directive at end of file
@@ -87,13 +87,13 @@ bad;.ifndef d;d=1;.include "p.s";.endif
   exit 3
 .ifndef d;d=1;.include "P.S";.word 7;.endif;.word d
   exit 0
-  object 444
+  object 428
 .ifndef d;d=1;.include "p.s";.word 7;.endif;.word d
   exit 0
-  object 444
+  object 428
 .ifndef d;d=1;.include "./P.s";.endif;.word d
   exit 0
-  object 440
+  object 424
 .include "Q.S";.word 1
   msg p.s(2) : Error : Could not open file Q.S
   exit 3

@@ -3,31 +3,31 @@
   exit 3
 .word .sdata-.sdata;.sdata=4
   exit 0
-  object 440
+  object 420
 .word .sdata*0;.sdata=4
   exit 0
-  object 440
+  object 420
 .word .sdata==.sdata;.sdata=4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .stabn 192,0,0,.sdata;.sdata=5
   exit 0
-  object 692
+  object 672
 .stabn 192,0,0,.sdata;.sdata=.+4;nop
   exit 0
   object 804
 nop;.sdata=.;.stabn 192,0,0,.sdata;.sdata=5
   exit 0
-  object 760
+  object 740
 .stabn 192,0,0,a;a=.sdata;nop
   exit 0
   object 784
 .stabs "s",36,0,0,.sdata;.sdata=5
   exit 0
-  object 688
+  object 668
 .stabs "s",36,0,0,.sdata+4;.sdata=5
   exit 0
-  object 688
+  object 668
 a=.sdata;.word a*2;.sdata=4
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -36,7 +36,7 @@ a=.sdata;.word a*2;.sdata=4
   exit 3
 .word foo+4;.section foo;.word 1;foo=5
   exit 0
-  object 504
+  object 484
 .stabs "",132,0,0,f+4;.section f
   exit 0
   object 668

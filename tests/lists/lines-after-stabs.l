@@ -131,7 +131,7 @@ nop;.stabs"",36,0,3,f1;f1:;nop;.bss;.fill 3,,7;nop;.stabs"",100,0,0,eq1;nop
 .stabs"",36,0,3,e;.stabs"",36,0,3,f2;.stabs"",36,0,3,f3;.bss;.fill 3,,7;.text;f1:;f2:;f3:;e=5
   msg p.s(2) : Error : Initialised data in bss section
   exit 3
-  object 180
+  object 162
 .stabs"",100,0,0,eq1;.stabs"",36,0,3,f2;.stabs"",36,0,3,f3;.bss;.fill 3,,7;.text;f1:;f2:;f3:;eq1:
   msg p.s(2) : Error : Initialised data in bss section
   exit 3

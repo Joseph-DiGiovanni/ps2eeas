@@ -237,13 +237,13 @@ li $2,0.0*x+3
   exit 3
 .word bar+(7>>(z*bar));z=0
   exit 0
-  object 512
+  object 496
 .word bar*z;z=0.0
   exit 0
-  object 456
+  object 440
 .word z*bar;z=0.0
   exit 0
-  object 456
+  object 440
 .word (bar*z)|1;z=0.0
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -255,19 +255,19 @@ li $2,0.0*x+3
   exit 3
 .word bar+((z*bar)|1);z=0
   exit 0
-  object 512
+  object 496
 .word bar+((bar*z)%2);z=0.0
   msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .float bar*z;z=0.0
   exit 0
-  object 456
+  object 440
 .word t;t=7>>(x*0.0)
   msg p.s(3) : Error : Shift count must be an integer
   exit 3
 .word t;t=x*0.0;x=1
   exit 0
-  object 456
+  object 420
 x=7>>(y*0.0)
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
@@ -596,52 +596,52 @@ x=1.5|%lo(1e10)
   exit 3
 .octa x;x=1e19
   exit 0
-  object 452
+  object 436
 .octa x;x=-1e19
   exit 0
-  object 452
+  object 436
 .octa x;x=1.5
   exit 0
-  object 452
+  object 436
 .octa x;x=-1.5
   exit 0
-  object 452
+  object 436
 .octa x;x=1e30
   exit 0
-  object 452
+  object 436
 .octa x;x=-1e30
   exit 0
-  object 452
+  object 436
 .octa x;x=1e40
   msg p.s(2) : Error : Value out of range
   exit 3
 .octa x;x=4294967296.0
   exit 0
-  object 452
+  object 436
 .octa x;x=18446744073709551616.0
   exit 0
-  object 452
+  object 436
 .octa x;x=9223372036854775808.0
   exit 0
-  object 452
+  object 436
 .octa x;x=-9223372036854775808.0
   exit 0
-  object 452
+  object 436
 .octa x;x=2147483648.0
   exit 0
-  object 452
+  object 436
 .octa x;x=-2147483649.0
   exit 0
-  object 452
+  object 436
 .octa x+1;x=1e19
   exit 0
-  object 452
+  object 436
 .octa x-1;x=1e19
   exit 0
-  object 452
+  object 436
 .octa x*2;x=1e19
   exit 0
-  object 452
+  object 436
 .octa 1e19
   exit 0
   object 436
@@ -653,7 +653,7 @@ x=1.5|%lo(1e10)
   object 436
 .dword x;x=1e19
   exit 0
-  object 444
+  object 428
 .dword x;x=-1e19
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -665,13 +665,13 @@ x=1.5|%lo(1e10)
   exit 3
 .octa x;x=1e19+1
   exit 0
-  object 452
+  object 436
 .octa x;x=0.0
   exit 0
-  object 452
+  object 436
 .octa x;x=-0.0
   exit 0
-  object 452
+  object 436
 .octa x;x=1e300
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -680,46 +680,46 @@ x=1.5|%lo(1e10)
   exit 3
 .octa x+1;x=1.5
   exit 0
-  object 452
+  object 436
 .octa x+1;x=-1.5
   exit 0
-  object 452
+  object 436
 .octa x-1;x=-1.5
   exit 0
-  object 452
+  object 436
 .octa x+0x100000000;x=1.5
   exit 0
-  object 452
+  object 436
 .octa x+1;x=4294967296.0
   exit 0
-  object 452
+  object 436
 .octa x+1;x=1e30
   exit 0
-  object 452
+  object 436
 .octa x*1;x=1e19
   exit 0
-  object 452
+  object 436
 .octa -x;x=1e19
   exit 0
-  object 452
+  object 436
 .octa -x;x=-1e19
   exit 0
-  object 452
+  object 436
 .octa -x;x=1.5
   exit 0
-  object 452
+  object 436
 .octa x+1.5;x=1e19
   exit 0
-  object 452
+  object 436
 .octa 1+x;x=1e19
   exit 0
-  object 452
+  object 436
 .octa x;x=3.4e38
   exit 0
-  object 452
+  object 436
 .octa x;x=3.402823669209384e38
   exit 0
-  object 452
+  object 436
 .octa x;x=-3.4e38
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -728,34 +728,34 @@ x=1.5|%lo(1e10)
   exit 3
 .octa 2*x;x=1e19
   exit 0
-  object 452
+  object 436
 .octa x/1;x=1e19
   exit 0
-  object 452
+  object 436
 .octa x+y;x=1e19;y=1
   exit 0
-  object 468
+  object 436
 .octa x;x=y+1;y=1e19
   exit 0
-  object 468
+  object 436
 .octa x+1;x=1e19;.globl x
   exit 0
   object 452
 .dword x+1;x=1.5
   exit 0
-  object 444
+  object 428
 .dword x-1;x=-1.5
   exit 0
-  object 444
+  object 428
 .dword x+1;x=1e19
   exit 0
-  object 444
+  object 428
 .octa x+1;x=2
   exit 0
-  object 452
+  object 436
 .octa x+1;x=0x10000000000000000
   exit 0
-  object 452
+  object 436
 .octa ~x;x=1.5
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -764,37 +764,37 @@ x=1.5|%lo(1e10)
   exit 3
 .octa x+0;x=1e19
   exit 0
-  object 452
+  object 436
 .octa x;x=1.5e19
   exit 0
-  object 452
+  object 436
 .octa x;x=-1.5e19
   exit 0
-  object 452
+  object 436
 .octa x;x=1e20
   exit 0
-  object 452
+  object 436
 .octa x;x=-1e20
   exit 0
-  object 452
+  object 436
 .octa x;x=-1e10
   exit 0
-  object 452
+  object 436
 .octa x;x=1e10
   exit 0
-  object 452
+  object 436
 .octa x;x=-1.7e38
   exit 0
-  object 452
+  object 436
 .octa x;x=-1.8e38
   msg p.s(2) : Error : Value out of range
   exit 3
 .octa x;x=-1.7014118346046923e38
   exit 0
-  object 452
+  object 436
 .octa x;x=-1.701411834604692e38
   exit 0
-  object 452
+  object 436
 .octa x;x=-2e38
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -812,10 +812,10 @@ x=1.5|%lo(1e10)
   exit 3
 .octa x;x=1.7014118346046923e38
   exit 0
-  object 452
+  object 436
 .octa x;x=-170141183460469231731687303715884105728.0
   exit 0
-  object 452
+  object 436
 .octa x;x=-170141183460469212842221372237303250944.0
   exit 0
-  object 452
+  object 436

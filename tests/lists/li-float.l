@@ -72,7 +72,7 @@ li.d $f4,x
   exit 3
 y=1.5;li.s $f2,y
   exit 0
-  object 440
+  object 424
 li.s $f2,
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3

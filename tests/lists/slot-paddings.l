@@ -215,70 +215,70 @@
   exit 3
 x=y+4;x=x+1;y=3;.set nomacro;li $2,x
   exit 0
-  object 456
+  object 420
 x=y+4;y=3;.set nomacro;li $2,x
   exit 0
-  object 456
+  object 420
 x=y+4;x=x+1;y=3;li $2,x
   exit 0
-  object 456
+  object 420
 x=y+4;x=x+1;y=3;.set nomacro;li $2,x;li $2,x
   exit 0
-  object 460
+  object 424
 x=y+4;x=x+1;y=3;.set nomacro;addiu $2,$3,x
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=y+4;x=x+1;y=3;.set nomacro;li $2,x+0
   exit 0
-  object 456
+  object 420
 x=y+4;x=x+1;y=3;.word x;.word x
   exit 0
-  object 460
+  object 424
 x=y+4;x=x+1;y=3;x=x+1;.set nomacro;li $2,x
   exit 0
-  object 456
+  object 420
 x=y+4;y=3;x=x+1;.set nomacro;li $2,x
   exit 0
-  object 456
+  object 420
 x=y+4;z=x+1;y=3;.set nomacro;li $2,x
   exit 0
-  object 472
+  object 420
 x=y+4;z=x+1;y=3;.set nomacro;li $2,z
   exit 0
-  object 472
+  object 420
 x=y+4;z=x+1;y=3;.set nomacro;li $2,z;li $2,x
   exit 0
-  object 476
+  object 424
 y=3;.set nomacro;li $2,y
   exit 0
-  object 436
+  object 420
 y=3;x=y;.set nomacro;li $2,x
   exit 0
-  object 456
+  object 420
 x=y;y=3;.set nomacro;li $2,x
   msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 x=y*4;y=3;.set nomacro;li $2,x
   exit 0
-  object 456
+  object 420
 x=y*4;x=x*2;y=3;.set nomacro;li $2,x
   exit 0
-  object 456
+  object 420
 x=y+4;x=x+1;y=3;.if x==8;nop;.endif
   exit 0
-  object 456
+  object 420
 x=y+4;y=3;.if x==7;nop;.endif
   exit 0
-  object 456
+  object 420
 x=y+4;y=3;.set nomacro;li $2,x;li $2,x
   exit 0
-  object 460
+  object 424
 x=y+4;x=x+1;y=3;.space x
   exit 0
-  object 460
+  object 424
 x=y+4;x=x+1;y=3;.word 1;.set nomacro;li $2,x
   exit 0
-  object 460
+  object 424
 x=y+4;x=x+1;y=3;seq 5,6,cs;.set nomacro;li $2,x
   msg p.s(5) : Error : Illegal addressing mode
   msg p.s(7) : Error : Macro expansion is disabled
@@ -291,13 +291,13 @@ x=y+4;x=x+1;y=3;seq 5,6,7;.set nomacro;li $2,x
   exit 3
 x=y+4;x=x+1;y=3;.word 1,2,3;.set nomacro;li $2,x
   exit 0
-  object 468
+  object 432
 x=y+4;x=x+1;y=3;.word 1+1;.set nomacro;li $2,x
   exit 0
-  object 460
+  object 424
 x=y+4;x=x+1;y=3;.word cs;.set nomacro;li $2,x
   exit 0
-  object 532
+  object 496
 x=y+4;x=x+1;y=3;.word cs+1;.set nomacro;li $2,x
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3

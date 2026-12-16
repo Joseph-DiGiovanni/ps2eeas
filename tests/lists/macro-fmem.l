@@ -111,10 +111,10 @@
   object 508
 absq = 0x12345;.text;lwc1 $f5,absq;fwd:
   exit 0
-  object 464
+  object 444
 abss = 0x10;.text;lwc1 $f5,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;lwc1 $f5,ext;fwd:
   exit 0
   object 528
@@ -174,10 +174,10 @@ abss = 0x10;.text;lwc1 $f5,abss;fwd:
   object 508
 absq = 0x12345;.text;.set noreorder;lwc1 $f5,absq;fwd:
   exit 0
-  object 464
+  object 444
 abss = 0x10;.text;.set noreorder;lwc1 $f5,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;lwc1 $f5,ext($6);fwd:
   exit 0
   object 532
@@ -237,10 +237,10 @@ abss = 0x10;.text;.set noreorder;lwc1 $f5,abss;fwd:
   object 512
 absq = 0x12345;.text;lwc1 $f5,absq($6);fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;lwc1 $f5,abss($6);fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;lwc1 $f5,ext($6);fwd:
   exit 0
   object 532
@@ -300,10 +300,10 @@ abss = 0x10;.text;lwc1 $f5,abss($6);fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;lwc1 $f5,absq($6);fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;lwc1 $f5,abss($6);fwd:
   exit 0
-  object 460
+  object 440
 .text;lwc1 $f5,($6);fwd:
   exit 0
   object 440
@@ -423,10 +423,10 @@ abss = 0x10;.text;.set noreorder;lwc1 $f5,abss($6);fwd:
   object 508
 absq = 0x12345;.text;swc1 $f5,absq;fwd:
   exit 0
-  object 464
+  object 444
 abss = 0x10;.text;swc1 $f5,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;swc1 $f5,ext;fwd:
   exit 0
   object 528
@@ -486,10 +486,10 @@ abss = 0x10;.text;swc1 $f5,abss;fwd:
   object 508
 absq = 0x12345;.text;.set noreorder;swc1 $f5,absq;fwd:
   exit 0
-  object 464
+  object 444
 abss = 0x10;.text;.set noreorder;swc1 $f5,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;swc1 $f5,ext($6);fwd:
   exit 0
   object 532
@@ -549,10 +549,10 @@ abss = 0x10;.text;.set noreorder;swc1 $f5,abss;fwd:
   object 512
 absq = 0x12345;.text;swc1 $f5,absq($6);fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;swc1 $f5,abss($6);fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;swc1 $f5,ext($6);fwd:
   exit 0
   object 532
@@ -612,10 +612,10 @@ abss = 0x10;.text;swc1 $f5,abss($6);fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;swc1 $f5,absq($6);fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;swc1 $f5,abss($6);fwd:
   exit 0
-  object 460
+  object 440
 .text;swc1 $f5,($6);fwd:
   exit 0
   object 440
@@ -735,10 +735,10 @@ abss = 0x10;.text;.set noreorder;swc1 $f5,abss($6);fwd:
   object 508
 absq = 0x12345;.text;l.s $f5,absq;fwd:
   exit 0
-  object 464
+  object 444
 abss = 0x10;.text;l.s $f5,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;l.s $f5,ext;fwd:
   exit 0
   object 528
@@ -798,10 +798,10 @@ abss = 0x10;.text;l.s $f5,abss;fwd:
   object 508
 absq = 0x12345;.text;.set noreorder;l.s $f5,absq;fwd:
   exit 0
-  object 464
+  object 444
 abss = 0x10;.text;.set noreorder;l.s $f5,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;l.s $f5,ext($6);fwd:
   exit 0
   object 532
@@ -861,10 +861,10 @@ abss = 0x10;.text;.set noreorder;l.s $f5,abss;fwd:
   object 512
 absq = 0x12345;.text;l.s $f5,absq($6);fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;l.s $f5,abss($6);fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;l.s $f5,ext($6);fwd:
   exit 0
   object 532
@@ -924,10 +924,10 @@ abss = 0x10;.text;l.s $f5,abss($6);fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;l.s $f5,absq($6);fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;l.s $f5,abss($6);fwd:
   exit 0
-  object 460
+  object 440
 .text;l.s $f5,($6);fwd:
   exit 0
   object 440
@@ -1047,10 +1047,10 @@ abss = 0x10;.text;.set noreorder;l.s $f5,abss($6);fwd:
   object 508
 absq = 0x12345;.text;s.s $f5,absq;fwd:
   exit 0
-  object 464
+  object 444
 abss = 0x10;.text;s.s $f5,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;s.s $f5,ext;fwd:
   exit 0
   object 528
@@ -1110,10 +1110,10 @@ abss = 0x10;.text;s.s $f5,abss;fwd:
   object 508
 absq = 0x12345;.text;.set noreorder;s.s $f5,absq;fwd:
   exit 0
-  object 464
+  object 444
 abss = 0x10;.text;.set noreorder;s.s $f5,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;s.s $f5,ext($6);fwd:
   exit 0
   object 532
@@ -1173,10 +1173,10 @@ abss = 0x10;.text;.set noreorder;s.s $f5,abss;fwd:
   object 512
 absq = 0x12345;.text;s.s $f5,absq($6);fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;s.s $f5,abss($6);fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;s.s $f5,ext($6);fwd:
   exit 0
   object 532
@@ -1236,10 +1236,10 @@ abss = 0x10;.text;s.s $f5,abss($6);fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;s.s $f5,absq($6);fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;s.s $f5,abss($6);fwd:
   exit 0
-  object 460
+  object 440
 .text;s.s $f5,($6);fwd:
   exit 0
   object 440
@@ -1359,10 +1359,10 @@ abss = 0x10;.text;.set noreorder;s.s $f5,abss($6);fwd:
   object 508
 absq = 0x12345;.text;l.d $f5,absq;fwd:
   exit 0
-  object 464
+  object 444
 abss = 0x10;.text;l.d $f5,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;l.d $f5,ext;fwd:
   exit 0
   object 528
@@ -1422,10 +1422,10 @@ abss = 0x10;.text;l.d $f5,abss;fwd:
   object 508
 absq = 0x12345;.text;.set noreorder;l.d $f5,absq;fwd:
   exit 0
-  object 464
+  object 444
 abss = 0x10;.text;.set noreorder;l.d $f5,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;l.d $f5,ext($6);fwd:
   exit 0
   object 532
@@ -1485,10 +1485,10 @@ abss = 0x10;.text;.set noreorder;l.d $f5,abss;fwd:
   object 512
 absq = 0x12345;.text;l.d $f5,absq($6);fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;l.d $f5,abss($6);fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;l.d $f5,ext($6);fwd:
   exit 0
   object 532
@@ -1548,10 +1548,10 @@ abss = 0x10;.text;l.d $f5,abss($6);fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;l.d $f5,absq($6);fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;l.d $f5,abss($6);fwd:
   exit 0
-  object 460
+  object 440
 .text;l.d $f5,($6);fwd:
   exit 0
   object 440
@@ -1671,10 +1671,10 @@ abss = 0x10;.text;.set noreorder;l.d $f5,abss($6);fwd:
   object 508
 absq = 0x12345;.text;s.d $f5,absq;fwd:
   exit 0
-  object 464
+  object 444
 abss = 0x10;.text;s.d $f5,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;s.d $f5,ext;fwd:
   exit 0
   object 528
@@ -1734,10 +1734,10 @@ abss = 0x10;.text;s.d $f5,abss;fwd:
   object 508
 absq = 0x12345;.text;.set noreorder;s.d $f5,absq;fwd:
   exit 0
-  object 464
+  object 444
 abss = 0x10;.text;.set noreorder;s.d $f5,abss;fwd:
   exit 0
-  object 460
+  object 440
 .text;s.d $f5,ext($6);fwd:
   exit 0
   object 532
@@ -1797,10 +1797,10 @@ abss = 0x10;.text;.set noreorder;s.d $f5,abss;fwd:
   object 512
 absq = 0x12345;.text;s.d $f5,absq($6);fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;s.d $f5,abss($6);fwd:
   exit 0
-  object 460
+  object 440
 .text;.set noreorder;s.d $f5,ext($6);fwd:
   exit 0
   object 532
@@ -1860,10 +1860,10 @@ abss = 0x10;.text;s.d $f5,abss($6);fwd:
   object 512
 absq = 0x12345;.text;.set noreorder;s.d $f5,absq($6);fwd:
   exit 0
-  object 468
+  object 448
 abss = 0x10;.text;.set noreorder;s.d $f5,abss($6);fwd:
   exit 0
-  object 460
+  object 440
 .text;s.d $f5,($6);fwd:
   exit 0
   object 440

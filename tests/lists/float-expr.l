@@ -135,25 +135,25 @@
   exit 3
 .float y;y=3
   exit 0
-  object 436
+  object 420
 .float y+0.5;y=3
   exit 0
-  object 436
+  object 420
 .float y*2;y=1.5
   exit 0
-  object 436
+  object 420
 .float y;y=x+1
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 y=1.5;.float y*2
   exit 0
-  object 436
+  object 420
 y=2.5;y=y+1;.float y
   exit 0
-  object 436
+  object 420
 .equ y,1.5;.float y
   exit 0
-  object 436
+  object 420
 y=x+1.5
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
@@ -243,10 +243,10 @@ y=x+1.5
   object 492
 .word y;y=1.5
   exit 0
-  object 436
+  object 420
 y=1.5;.word y
   exit 0
-  object 436
+  object 420
 li $2,1.5
   exit 0
   object 420

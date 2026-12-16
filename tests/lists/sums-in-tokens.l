@@ -1,6 +1,6 @@
 y=x+ofs;.word 0,0,0,0,0,y+5.;.word (x)*1;x=1;ofs=x+1;sqc2 $2,y($3);nop
   exit 0
-  object 508
+  object 452
 y=-x;v=1+x;.word 0,0,y+0x10;ofs=x;x=ext;.word 0,v+3;tlei $2,y+4,0x10+v
   msg p.s(8) : Error : Code must be a constant
   exit 3
@@ -49,10 +49,10 @@ y=-ofs;v=%hi(ofs);x=ext;ofs=x;.word 0,0,0,0,y-1;addi $2,$3,v
   exit 3
 y=ofs+0x500;v=ofs+1;x=1;ofs=x;.word 0,0,3+v;.word y+1;.octa y;y=ext
   exit 0
-  object 548
+  object 484
 y=x-1;.word 0,0,0,0,0,y;.word 0,0,.;l:;x=1;ofs=8;swr $2,y($3)
   exit 0
-  object 584
+  object 528
 y=ofs;v=ofs-0x10;.file 1 "a.c";.half 8+y;.word 0,0,ext+0x500;lbu $2,v+0x12345;x=1;ofs=1.5
   msg p.s(7) : Error : Cannot perform operation on a floating point value
   msg p.s(7) : Error : Cannot perform operation on a floating point value
@@ -68,7 +68,7 @@ y=v;v=x+0x11111111111111111111;.word 0,0,0,y;.file 1 "a.c";x=ext;.word 0,0,0+v;t
   exit 3
 y=-v;v=x+3;.word 0,0,0,0,y;x=1;ofs=l;.word 0,0,.+0x100000001;sle $2,$3,y+0x10
   exit 0
-  object 600
+  object 544
 y=q+0x12345;v=.+ofs;q=x;.word 0,0,0,0,l-m;.sdata;x=l;ofs=x;.word 0,0,0,0,y+4;.word 0,0,0,0,v+0;tle $2,$3,q+8
   msg p.s(11) : Error : Code must be a constant
   exit 3
@@ -141,7 +141,7 @@ y=ofs+ofs;v=ofs;.word 0,.+-4;x=ext;ofs=x;.word 0,0,0,0,v+8;bc1tl v
   exit 3
 y=v+0x500;v=ofs;x=1;.word 0,0,0,0,0,v+0x500;tle $2,y+0x12345;ofs=1;y=ext
   exit 0
-  object 592
+  object 556
 y=ofs-0x12345;v=(ofs+8)+0x500;.word 0,v-0x10;.word 0,$l;.file 1 "a.c";x=ext;ofs=x;usd $2,v+0x10($3)
   msg p.s(9) : Error : Failed to evaluate "y"
   exit 3
@@ -159,13 +159,13 @@ y=x-x;v=-x;.word 0,0,0,0,l+0x500;x=1;ofs=4;pref $l,($3)
   exit 3
 y=ofs*1;x=1;ofs=l;.word 0,ext;.word 0,0,0,-x;l:;sqc2 $2,1+y
   exit 0
-  object 612
+  object 596
 y=x+0x12345;.dword -x;ofs=1;.word y;.word 0,0,ext-1;bc0f y+0x12345;x=1
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs*1;.word 0,0,$l-0x500;.word 0,0,0,0,y-0x10;vcallms 3+y;w=1*($l);x=1;ofs=x
   exit 0
-  object 616
+  object 576
 y=x+x;v=%hi(q);q=x+0x10;.word 0,0,0,q-1;.space v;.word 0,q-5.;ball v;q=ext-0x500;x=4;ofs=x
   msg p.s(6) : Error : Constant integer expression required
   exit 3
@@ -248,10 +248,10 @@ y=x*1;v=x+1;.word 0,v;ofs=1;x=1;.word 0,0,0,0,v-0x10;daddi $2,y-0x12345;b 8+y
   exit 3
 y=ofs+0x12345;.word 0,0,0,ext-1;.word 0,0,0,y;subiu $2,7;x=1;ofs=8
   exit 0
-  object 584
+  object 528
 y=ofs+1;.word 0,0,0,0,0,l;ofs=1;.word 0,0,l+3;.globl ext;slti $2,$3,y+0x12345;y=ext;x=ext
   exit 0
-  object 620
+  object 600
 y=-x;.word %hi(l+1);.byte .;.extern ext,4;.word 0,0,0,$l;ofs=x;x=1;sw $2,y+1
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -298,10 +298,10 @@ y=-ofs;x=l;ofs=x+1;.word 0,0,0,4+y;.word 0,0,0,0,0,l+0x12345;l:;psllh $2,y;.word
   exit 3
 y=x+x;.word 0,0,0,y+0x10;.word y;.word 0,0,0,0,y+0x500;.space 4;x=1;ofs=x+1
   exit 0
-  object 516
+  object 460
 y=ofs;.word 0,0,0,y+4;.word 0,y-4;ofs=x+1;x=1;xori $2,$3,y+3
   exit 0
-  object 588
+  object 548
 y=x*1;v=ofs+1;.word 0,y+8;.word 0,0,0,0,%hi(l);x=l;ofs=l;bltz $2,y+0x12345
   msg p.s(8) : Error : Failed to evaluate "v"
   exit 3
@@ -372,14 +372,14 @@ y=ofs-l;v=-y;.word 0,0,0x10+v;lui $2,%hi(v-1);x=1;ofs=8
   exit 3
 y=x+1;.set noreorder;.word (ext-4)*1;x=l;ofs=8;.word .;tgeiu $2,1+y;y=ofs
   exit 0
-  object 584
+  object 548
 y=ofs;v=1+ofs;.word v;.octa y+0x10;.word 0,0,0,0,0,y-1;la $2,v+0x500($3);ofs=8;x=1
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=v*1;v=x;x=l;ofs=4;.word ext-0x12345;.word 0,0,0,0,ext-3;dsubiu $2,$3,y-8
   exit 0
-  object 644
+  object 624
 y=v+1;v=(ofs+1)+1;.word 0x12345+y;.word 0,0,v+0x500;seq $2,$3,y;ofs=4
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
@@ -390,7 +390,7 @@ y=ofs+x;v=x;.word 0,0x500+v;ofs=1.5;.word 0,0,0,0,0,y;.set nomacro;.word 0x10000
   exit 3
 y=x+1;.word y;.word 0,0,1*(ext);uld $2,l+1;x=1;ofs=ext
   exit 0
-  object 612
+  object 576
 y=%hi(x);v=%hi(x);q=x+x;.word 0,0,0,0,0,l+5.;.word 0,0,0,0,0,1*(ofs);bltl $2,$3,y+-4;x=1.5;ofs=x;b q+-4
   msg p.s(7) : Error : Cannot perform operation on a floating point value
   exit 3
@@ -416,13 +416,13 @@ y=x+1;v=y-1;.word 0,y+0x10;.word 0,(ofs)*1;x=1;ofs=l;.word 0,v+4;bc1fl y+8
   exit 3
 y=(v+0x10)+0x10;v=-ofs;.word 0,0,0,0,4+y;.word ext;.fill 1,,y-3;.fill 1,,y+8;.word 0,0,0,y+4;x=1;ofs=x+1
   exit 0
-  object 608
+  object 536
 y=(ofs+4)+0x12345;.word 0,0,0,0,0,.+0x10;.word x;pref 0x10+y,y+0x10($3);x=l;ofs=x+1
   msg p.s(5) : Error : Hint code must be a constant
   exit 3
 y=ofs+1;.word 8+y;.word 0,0,0,0,y;xor $2,$3,l;.word 0,0,0,0,0,y+3;x=1;ofs=8
   exit 0
-  object 612
+  object 556
 y=x-ofs;v=q-1;q=ofs+ofs;x=ext;ofs=1;.word 0,0,0,0,q-4;.word 0,7;visubi $vi1,1*($l);b v
   msg p.s(9) : Error : Constant operand required
   exit 3
@@ -435,7 +435,7 @@ y=x+0x500;v=ofs-1;x=l;.comm ext,8;.word 0,0,0,0,l-m;.word 0,0,v+4;ofs=8;lb $2,3+
 y=v+4;v=-x;.word %hi(v-4);slei $2,$3,v+0x10;x=1;ofs=x+1;.word 0,0,0,$l+0x10
   msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 596
+  object 520
 y=ofs+0x10;v=(x+3)+4;.space 0x10+y;.word 0,0,0,0,0,1*(ext);v=x+x;x=1;usw $2,y
   msg p.s(4) : Error : Constant integer expression required
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
@@ -495,7 +495,7 @@ y=x+0x11111111111111111111;.word 1+y;.extern ext,4;.word 0,0,0,$l+0x500;.word 0,
   exit 3
 y=x-1;v=ofs*1;x=1;ofs=1;.word 0,0,0x12345+v;.word 0,0,0,v;lw $2,%lo(y+0x500)($2)
   exit 0
-  object 584
+  object 528
 y=ofs;v=ofs+8;.fill y+0x500,1;x=1;ofs=x+1;.word 0,0,0,0,0,.;.word 0,0,0,0,0,3+v;.comm ext,8;lw $2,%lo(v+0x500)($2)
   msg p.s(4) : Error : Constant integer expression required
   exit 3
@@ -504,16 +504,16 @@ y=.+ofs;v=.+ofs;.word 0,0,y+3;.word $l;x=l+4;ofs=x;.word 0,0,0,y-0x1111111111111
   exit 3
 y=4+ofs;x=1;ofs=x;.word y;ori $2,$3,y-4
   exit 0
-  object 480
+  object 424
 y=x*1;v=(y+3)+8;q=ofs*1;.word ofs+4;.word -x+3;.set nomacro;.fill q,1;ori $2,$3,q;x=1;ofs=8
   msg p.s(8) : Error : Constant integer expression required
   exit 3
 y=x+ofs;.word 0,0,0,y;ofs=8;x=1;.word y+0x10;swr $2,x
   exit 0
-  object 496
+  object 440
 y=-ofs;x=1;ofs=1;.word $l;addiu $2,$3,y-0x500
   exit 0
-  object 552
+  object 496
 y=(ofs+-4)+0x100000001;v=ofs*1;q=%hi(v);.word 0,q;x=ext;ofs=x;.word 0,0,0,0,v+0x12345;.word 0x11111111111111111111+q;ulw $2,q+0x8000($3)
   msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
@@ -525,7 +525,7 @@ y=x-ofs;v=ofs-1;ofs=1;.word y+0x12345;x=ext;ulhu $2,v+4
   exit 3
 y=ofs+ofs;v=ofs+1;x=1;ofs=x;.word $l-1;tltiu $2,y+0x12345
   exit 0
-  object 572
+  object 496
 y=x+3;x=l;ofs=x+1;.space .+0x100000001;.word 0,0,y;ld $2,ext+1
   msg p.s(5) : Error : Constant integer expression required
   exit 3

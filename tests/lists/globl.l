@@ -69,7 +69,7 @@
   object 368
 .globl a b;b=3
   exit 0
-  object 388
+  object 368
 .globl a b;.extern b,4
   exit 0
   object 388

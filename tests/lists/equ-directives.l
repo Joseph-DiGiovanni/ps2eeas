@@ -73,7 +73,7 @@ y=$3;.equ x,y
   msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
   msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
   exit 0
-  object 368
+  object 352
 x=4;.equ x,$3
   msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
   msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
@@ -161,10 +161,10 @@ x:;.equiv x,5;.word x
   exit 3
 .equiv x,4;x=5;.word x
   exit 0
-  object 436
+  object 420
 .equiv x,4;.equ x,5;.word x
   exit 0
-  object 436
+  object 420
 .equiv x,4;x:;.word x
   msg p.s(3) : Error : Label x multiply defined
   exit 3
@@ -182,10 +182,10 @@ x:;.equiv x,5;.word x
   object 512
 .word x;.equiv x,4
   exit 0
-  object 436
+  object 420
 x=y;.equiv x,4;.word x
   exit 0
-  object 456
+  object 436
 .equiv x,$3;.equiv x,$4
   msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
   msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
@@ -256,10 +256,10 @@ x=y;.equiv x,4;.word x
   exit 3
 .equ x,4 ;.word x
   exit 0
-  object 436
+  object 420
 .equ .,8
   exit 0
-  object 368
+  object 352
 .equ x y,4
   msg p.s(2) : Error : Missing / misplaced comma
   exit 3
@@ -280,7 +280,7 @@ x=y;.equiv x,4;.word x
   exit 3
 .equiv .,8
   exit 0
-  object 368
+  object 352
 x=$3;.equiv x,$4
   msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr.
   msg p.s(3) : Warning :     .equr is available when -sn is used on the command line.
@@ -308,7 +308,7 @@ x:;.equiv x,$4
   exit 3
 .equ x,4;.equ x,5;.word x
   exit 0
-  object 436
+  object 420
 .equiv $3,4
   msg p.s(2) : Error : Cannot redefine symbol $3
   exit 3

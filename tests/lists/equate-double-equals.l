@@ -33,10 +33,10 @@ x==(4)
   exit 3
 x=4==4
   exit 0
-  object 368
+  object 352
 x=(4==4)
   exit 0
-  object 368
+  object 352
 .word x==4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -54,7 +54,7 @@ x=;.word x
   exit 3
 .word =4
   exit 0
-  object 372
+  object 352
 li $2,=4
   msg p.s(2) : Error : Syntax error in expression
   exit 3
@@ -81,22 +81,22 @@ x=\=4
   exit 3
 x=!4
   exit 0
-  object 368
+  object 352
 x=~4
   exit 0
-  object 368
+  object 352
 x=-4
   exit 0
-  object 368
+  object 352
 x=+4
   exit 0
-  object 368
+  object 352
 x=4=4
   exit 0
-  object 368
+  object 352
 x=4 =4
   exit 0
-  object 368
+  object 352
 x=4;x==5
   msg p.s(3) : Error : Syntax error in expression
   exit 3

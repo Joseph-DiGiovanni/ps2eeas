@@ -24,7 +24,7 @@ x=x+1;x:
   exit 3
 x=x;x=1
   exit 0
-  object 368
+  object 352
 x=x;.globl x;x:
   exit 0
   object 368
@@ -36,7 +36,7 @@ x:;x=x
   object 368
 x:;x=3
   exit 0
-  object 368
+  object 352
 x=%lo(y);x:
   msg p.s(3) : Error : Label x multiply defined
   exit 3
@@ -57,7 +57,7 @@ x=x;x: nop
   exit 3
 x:;.equ x,3
   exit 0
-  object 368
+  object 352
 1:;1:
   exit 0
   object 352
@@ -72,10 +72,10 @@ x:;.lcomm x,4
   object 368
 .comm x,4;x=3
   exit 0
-  object 368
+  object 352
 x=3;.comm x,4
   exit 0
-  object 368
+  object 352
 .globl x;x:;x:
   msg p.s(4) : Error : Label x multiply defined
   exit 3

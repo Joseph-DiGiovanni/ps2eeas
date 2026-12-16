@@ -33,10 +33,10 @@ li $2,'abcdefghi'&0xff
   exit 3
 x='abcdefghi';.word x
   exit 0
-  object 436
+  object 420
 x='abcdefghi';li $2,x-x
   exit 0
-  object 436
+  object 420
 lw $2,'abcdefghi'
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3

@@ -26,13 +26,13 @@
   exit 3
 a: .word 1;.L2: .word 1;b (a);a=.L2-.L2
   exit 0
-  object 480
+  object 464
 a: .word 1;b a;nop;a=0
   exit 0
-  object 464
+  object 448
 a: .word 1;b a;nop;a=5
   exit 0
-  object 464
+  object 448
 b a;nop;a=5
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -42,7 +42,7 @@ a: .word 1;j a;nop;a=5
 a: .word 1;beq $2,$3,a;nop;.word a;lw $2,a;a=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 476
+  object 460
 a: .word 1;.data;x: .word a;.text;beq $2,$3,a;a=x
   exit 0
   object 604

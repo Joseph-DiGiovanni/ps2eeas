@@ -1,6 +1,6 @@
 .irpc x,ab;.word \x  ;.endr;a=1;b=2
   exit 0
-  object 460
+  object 424
 .irpc x,a;addu $2,  $3,$4;.endr
   exit 0
   object 420
@@ -469,7 +469,7 @@
   exit 3
 .irp x,a;.word '',\x;.endr;a=1
   exit 0
-  object 440
+  object 424
 .irp x,a;.word 'bc'+\x;.endr;a=1
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -484,7 +484,7 @@
   exit 3
 .irp x,a;.word "'",\x;.endr;a=1
   exit 0
-  object 440
+  object 424
 .irp x,1;.word '\\x';.endr
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -810,7 +810,7 @@ addiu $2,$3,'a''b'
   exit 3
 x="a""b";.word x
   exit 0
-  object 436
+  object 420
 .byte '''
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3

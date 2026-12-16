@@ -57,13 +57,13 @@
   object 428
 .float x;x=528143108957798399
   exit 0
-  object 436
+  object 420
 .float x-528143108957798399;x=0
   exit 0
-  object 436
+  object 420
 .double x;x=9007199254740993
   exit 0
-  object 444
+  object 428
 .float 528143108957798399+0.0
   exit 0
   object 420

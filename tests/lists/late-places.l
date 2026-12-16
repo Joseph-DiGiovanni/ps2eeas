@@ -1,18 +1,18 @@
 .ent f;f:nop;y=q+.;.end f;q=1
   exit 0
-  object 896
+  object 880
 .file 1"";y=.+1
   exit 0
   object 628
 .file 1"";y=q+.;q=1
   exit 0
-  object 648
+  object 628
 .file 1"";y=q+1;q=1
   exit 0
-  object 616
+  object 580
 .file 1"a.c";q=1;y=q+.
   exit 0
-  object 652
+  object 632
 .file 1"a.c";y=.
   exit 0
   object 632
@@ -24,34 +24,34 @@
   object 736
 .file 1"a.c";y=q+.;q=1
   exit 0
-  object 652
+  object 632
 .file 1"a.c";y=q+.;q=1;.file 2"b.c"
   exit 0
-  object 756
+  object 736
 .file 1"a.c";y=q+l;l:nop;q=1
   msg p.s(6) : Error : Failed to evaluate "y"
   exit 3
 .file 1;y=q+.;q=1
   exit 0
-  object 648
+  object 628
 y=.+4
   exit 0
   object 684
 y=.;q=1
   exit 0
-  object 704
+  object 684
 y=l;l:nop
   exit 0
   object 788
 y=q+.;q=1
   exit 0
-  object 704
+  object 684
 y=q+.;q=1;.globl y
   exit 0
-  object 692
+  object 672
 y=q+.;q=1;.word y
   exit 0
-  object 828
+  object 808
 y=q+l;l:nop;q=1
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3

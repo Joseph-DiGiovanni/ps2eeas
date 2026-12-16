@@ -6,34 +6,34 @@ a=z+5;.word 1,a+16;a=86;ld $4,%lo(x)($5)
   exit 3
 a=z+5;.word 1,1,a+16;a=86;ld $4,%lo(x)($5)
   exit 0
-  object 548
+  object 532
 a=z+5;.word 1,1,1,1,a+16;a=86;ld $4,%lo(x)($5)
   exit 0
-  object 556
+  object 540
 a=z+5;.word a+16;a=86;j -1
   exit 0
-  object 540
+  object 520
 a=z+5;.word 1,a+16;a=86;j -1
   exit 0
-  object 544
+  object 524
 a=z+5;.word 1,1,a+16;a=86;j -1
   exit 0
-  object 548
+  object 528
 a=z+5;.word 1,1,1,1,a+16;a=86;j -1
   exit 0
-  object 556
+  object 536
 a=z+5;.word a+16;a=86;jal -1
   exit 0
-  object 540
+  object 520
 a=z+5;.word 1,a+16;a=86;jal -1
   exit 0
-  object 544
+  object 524
 a=z+5;.word 1,1,a+16;a=86;jal -1
   exit 0
-  object 548
+  object 528
 a=z+5;.word 1,1,1,1,a+16;a=86;jal -1
   exit 0
-  object 556
+  object 536
 a=z+5;.word a+16;a=86;ulw $4,%lo(x)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -42,7 +42,7 @@ a=z+5;.word 1,a+16;a=86;ulw $4,%lo(x)
   exit 3
 a=z+5;.word 1,1,a+16;a=86;ulw $4,%lo(x)
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,1,a+16;a=86;ulw $4,%lo(x)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -66,7 +66,7 @@ a=z+5;.word 1,a+16;a=86;uld $4,%lo(x)
   exit 3
 a=z+5;.word 1,1,a+16;a=86;uld $4,%lo(x)
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,1,a+16;a=86;uld $4,%lo(x)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -78,7 +78,7 @@ a=z+5;.word 1,a+16;a=86;ulh $4,%lo(x)
   exit 3
 a=z+5;.word 1,1,a+16;a=86;ulh $4,%lo(x)
   exit 0
-  object 568
+  object 552
 a=z+5;.word 1,1,1,1,a+16;a=86;ulh $4,%lo(x)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -102,7 +102,7 @@ a=z+5;.word 1,a+16;a=86;ush $4,%lo(x)
   exit 3
 a=z+5;.word 1,1,a+16;a=86;ush $4,%lo(x)
   exit 0
-  object 564
+  object 548
 a=z+5;.word 1,1,1,1,a+16;a=86;ush $4,%lo(x)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -126,7 +126,7 @@ a=z+5;.word 1,a+16;a=86;usw $4,%lo(x)
   exit 3
 a=z+5;.word 1,1,a+16;a=86;usw $4,%lo(x)
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,1,a+16;a=86;usw $4,%lo(x)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -138,7 +138,7 @@ a=z+5;.word 1,a+16;a=86;usd $4,%lo(x)
   exit 3
 a=z+5;.word 1,1,a+16;a=86;usd $4,%lo(x)
   exit 0
-  object 560
+  object 544
 a=z+5;.word 1,1,1,1,a+16;a=86;usd $4,%lo(x)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -150,10 +150,10 @@ a=z+5;.word 1,a+16;a=86;pref 1,%lo(x)($5)
   exit 3
 a=z+5;.word 1,1,a+16;a=86;pref 1,%lo(x)($5)
   exit 0
-  object 548
+  object 532
 a=z+5;.word 1,1,1,1,a+16;a=86;pref 1,%lo(x)($5)
   exit 0
-  object 556
+  object 540
 a=z+5;.word a+16;a=86;vcallms $3
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -178,10 +178,10 @@ e=x+3;uld $4,%lo(e);uld $4,%lo(e)
   exit 3
 e=x+3;ulh $4,%lo(e);.word e;x=5
   exit 0
-  object 472
+  object 436
 e=x-3;ulh $4,%lo(e);.word e;x=5
   exit 0
-  object 472
+  object 436
 e=x+3;f=e;ush $4,%lo(e);.word e,f;x:
   msg p.s(5) : Error : Failed to evaluate "e"
   exit 3
@@ -193,16 +193,16 @@ e=x+3;f=e+1;ush $4,%lo(f);.word e,f
   exit 3
 e=%lo(x+3);usw $4,e;.word e;x=9
   exit 0
-  object 464
+  object 428
 e=%lo(x);usw $4,e($5);.half e;x=9
   exit 0
-  object 464
+  object 428
 e=.+4;usw $4,%lo(e);.word e
   exit 0
   object 516
 usw $4,%lo(x-3);x=9
   exit 0
-  object 440
+  object 424
 usw $4,%lo(x-3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -212,7 +212,7 @@ usw $4,%lo(x*2)
   exit 3
 usw $4,%lo(x*2);x=9
   exit 0
-  object 440
+  object 424
 ulh $4,%lo(x*2);x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -229,7 +229,7 @@ e=x+0x123456789;uld $4,%lo(e);.word e
   exit 3
 e=x+0x7fffffff;uld $4,%lo(e);.dword e;x=5
   exit 0
-  object 468
+  object 436
 e=x+0x7fffffff;uld $4,%lo(e);.dword e
   msg p.s(4) : Error : Failed to evaluate "e"
   exit 3
@@ -238,7 +238,7 @@ e=x+3;pref 1,%lo(e)($5);.word e
   exit 3
 e=-3;j e;.word e
   exit 0
-  object 456
+  object 440
 e=-3;j e;.word e;b e
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -252,7 +252,7 @@ uld $4,%lo(x)+3
 uld $4,%lo(x)+3;x=3
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 448
+  object 432
 uld $4,%lo(x+3)($4)
   exit 0
   object 504

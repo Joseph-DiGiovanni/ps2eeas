@@ -129,19 +129,19 @@ l:;beq $2,-1e-310,l
   object 428
 x=1e-310;.word !x
   exit 0
-  object 436
+  object 420
 x=1e-310;.double x*1e10
   exit 0
-  object 444
+  object 428
 .double x*1e10;x=1e-310
   exit 0
-  object 444
+  object 428
 .word !x;x=1e-310
   exit 0
-  object 436
+  object 420
 .word 1e-310*y;x=1
   exit 0
-  object 456
+  object 436
 li.s $f2,1e-310
   exit 0
   object 420

@@ -12,16 +12,16 @@ x=%lo(y);lw $2,x($3)
   exit 3
 x=%lo(4)
   exit 0
-  object 368
+  object 352
 x=%hi(0x12345)
   exit 0
-  object 368
+  object 352
 x=%lo(y);y=4
   exit 0
-  object 388
+  object 352
 x=%lo(y);y=4;.word x
   exit 0
-  object 456
+  object 420
 x=%lo(y);y:
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
@@ -39,7 +39,7 @@ x=%gp_rel(y)
   exit 3
 x=%lo(4);.word x
   exit 0
-  object 436
+  object 420
 w=v+1;x=%lo(y)
   msg p.s(4) : Error : Failed to evaluate "w"
   exit 3
@@ -54,13 +54,13 @@ x=%lo(x)
   exit 3
 x=y;x=3;.word x
   exit 0
-  object 456
+  object 436
 x=y+1;x=3;.word x
   exit 0
-  object 456
+  object 436
 x=%lo(y);x=3;.word x
   exit 0
-  object 456
+  object 436
 x=3;x=y;.word x
   exit 0
   object 512

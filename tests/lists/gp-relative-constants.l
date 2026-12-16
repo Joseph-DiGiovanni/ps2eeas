@@ -20,22 +20,22 @@
   object 440
 .size x,4;la $2,x;x=y;y=3
   exit 0
-  object 524
+  object 504
 .size x,4;x=y;y=3;la $2,x
   exit 0
-  object 524
+  object 504
 .size x,4;x=3;la $2,x
   exit 0
   object 436
 .lcomm x,4;x=y;la $2,x;y=5
   exit 0
-  object 588
+  object 568
 .lcomm x,4;x=y;y=5;la $2,x
   exit 0
-  object 588
+  object 568
 .lcomm x,4;x=y;y=5;lw $2,x
   exit 0
-  object 588
+  object 568
 .lcomm x,4;x=y;y:;la $2,x
   exit 0
   object 588
@@ -53,10 +53,10 @@
   object 588
 .lcomm x,4;x=y;y=5;la $2,x+4
   exit 0
-  object 588
+  object 568
 .lcomm x,4;x=y+1;y=5;la $2,x
   exit 0
-  object 516
+  object 496
 .lcomm x,4;x=5;la $2,x
   exit 0
   object 496
@@ -65,10 +65,10 @@
   object 496
 .lcomm x,4;x=y;y=50000;la $2,x
   exit 0
-  object 588
+  object 568
 .lcomm x,4;x=y;la $2,x;y=50000
   exit 0
-  object 588
+  object 568
 .lcomm x,4;x=.;la $2,x
   exit 0
   object 568
@@ -77,19 +77,19 @@
   object 568
 .comm x,4;x=y;y=5;la $2,x
   exit 0
-  object 524
+  object 504
 .comm x,4;x=5;la $2,x
   exit 0
-  object 436
+  object 420
 x=y;y=5;la $2,x
   exit 0
-  object 524
+  object 504
 x=y;la $2,x;y=5
   exit 0
-  object 524
+  object 504
 .extern x,4;x=y;y=5;la $2,x
   exit 0
-  object 524
+  object 504
 .lcomm x,4;la $2,x;x=3
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -150,14 +150,14 @@ x=y;la $2,x;y=5
   object 500
 x=y;la $2,x;y=50000
   exit 0
-  object 524
+  object 504
 lui $2,%hi(x);x=3
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 436
+  object 420
 lui $2,%hi(x);x=0x12345
   exit 0
-  object 436
+  object 420
 .lcomm x,4;lui $2,%hi(x);x=0x12345
   exit 0
   object 496
@@ -224,36 +224,36 @@ lui $2,%hi(x);x:
   exit 3
 .comm x,4;la $2,x;x=y;y=3
   exit 0
-  object 512
+  object 492
 .lcomm x,4;x=y*2;y=5
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y*2;y=5;la $2,x
   exit 0
-  object 516
+  object 496
 .lcomm x,4;x=y*2;la $2,x;y=5
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 520
+  object 500
 .lcomm x,4;x=y-z;y=5;z=1
   exit 0
-  object 468
+  object 432
 x:;x=y*2;y=5;.word x
   exit 0
-  object 456
+  object 420
 .globl x;x=y*2;y=5
   exit 0
-  object 388
+  object 368
 .word 0;x:;x=y*2;y=5;.globl x
   exit 0
-  object 456
+  object 436
 lui $2,%hi(x);x=0x18000
   exit 0
-  object 436
+  object 420
 lui $2,%hi(x);x=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 436
+  object 420
 lui $2,%hi(x);x=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -263,16 +263,16 @@ lui $2,%hi(x);x=y;y=0x12345
   exit 3
 lui $2,%hi(x+4);x=0x12345
   exit 0
-  object 436
+  object 420
 lui $2,%hi(x);lui $3,%hi(x);x=0x12345
   exit 0
-  object 440
+  object 424
 lui $2,%hi(x);lui $3,%hi(y);x=0x12345
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 lui $2,%hi(x);addiu $2,$2,%lo(y);x=0x12345
   exit 0
-  object 516
+  object 496
 lui $2,%hi(x);.data;.word 0;x=0x12345
   exit 0
-  object 500
+  object 484

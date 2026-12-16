@@ -72,7 +72,7 @@
 .bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "a",36,0,0,u2;nop;u2=5
   msg p.s(11) : Error : Initialised data in bss section
   exit 3
-  object 124
+  object 105
 .bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "a",36,0,0,u2;.text;u2:
   msg p.s(11) : Error : Initialised data in bss section
   exit 3

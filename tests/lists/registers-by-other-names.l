@@ -30,7 +30,7 @@ z=b+1;z=z+1;.file 1 "a";.file 2 "b";.file 3 "c"
   exit 3
 z=b+1;z=z+1;b=5;.file 1 "a";.file 2 "b";.file 3 "c"
   exit 0
-  object 368
+  object 332
 z=b+0;x=y;y=$3;addu $2,$3,x;z=b;.file 1 "a";.file 2 "b"
   exit 0
   object 524
@@ -62,7 +62,7 @@ z=b+0;b=z+3-=;z=z+1;.file 1"";.file 2;.file 3
   exit 3
 v=ofs+3;.word 0,v+8;x=y;y=$3;addu $2,$3,$4;.word v;ofs=1
   exit 0
-  object 488
+  object 448
 v=ofs+3;.word v+8;x=y;y=$3;addu $2,$3,x;.word v;ofs=1
   msg p.s(7) : Error : Failed to evaluate "v"
   exit 3
@@ -71,19 +71,19 @@ v=ofs+3;.word v+8;x=y;y=$3;addu $2,$3,x;.word 0,0,v;ofs=1
   exit 3
 v=ofs+3;.word v+8;x=y;y=$3;addu $2,$3,x;.word v;.word 0,0,0;ofs=1
   exit 0
-  object 568
+  object 528
 v=ofs+3;.word v+8;x=y;y=$3;addu $2,$3,x;.word v;y=5;ofs=1
   msg p.s(7) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+3;.word v+8;x=y;y=$3;addu $2,$3,y;.word v;.word 0,0,0;ofs=1
   exit 0
-  object 496
+  object 456
 v=ofs+3;.word v+8;x=y;y=$3;addu $2,$3,$4;.word v;.word 0,0,0;ofs=1
   exit 0
-  object 496
+  object 456
 v=ofs*3;x=y;y=$3;.word 0,0,v*8;addu $2,$3,x;.word v;.word 0,0,0;ofs=1
   exit 0
-  object 576
+  object 536
 v=ofs+3;.word 0,0,v+8;x=y;y=$3;move $2,x;addu $2,$3,x;.word v;.word 0,0,0,0,0;ofs=1
   msg p.s(6) : Error : Illegal addressing mode
   exit 3

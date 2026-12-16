@@ -98,7 +98,7 @@
   exit 3
 .=5;.word .
   exit 0
-  object 492
+  object 476
 .=x;.word .
   exit 0
   object 512

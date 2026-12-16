@@ -671,7 +671,7 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=5
   exit 0
-  object 404
+  object 388
 .file 1"";w=z;z=q; .file 1;z=text
   exit 0
   object 404
@@ -710,7 +710,7 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=%lo(5)
   exit 0
-  object 404
+  object 388
 .file 1"";w=z;z=q; .file 1;q=%lo(x)
   msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
@@ -720,28 +720,28 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   object 528
 .file 1"";w=z;z=q; .file 1;z=5;.word w
   exit 0
-  object 508
+  object 492
 .file 1"";w=z;z=q; .file 1;z=5;.word w;q=3
   exit 0
-  object 508
+  object 472
 .file 1"";w=z;z=q; .file 1;z=text;q=1;.word w
   exit 0
-  object 528
+  object 512
 .file 1"";w=z;z=q; .file 1;q=1;.word w
   exit 0
-  object 508
+  object 492
 .file 1"";w=z;z=q;v=w; .file 1;z=5;.word v;q=3
   exit 0
-  object 528
+  object 492
 .file 1"";w=z;z=q;v=w; .file 1;w=5;.word v;q=3
   exit 0
-  object 528
+  object 492
 .file 1"";w=z;z=q;v=w; .file 1;q=9;w=5;.word v;q=3
   exit 0
-  object 528
+  object 492
 .file 1"";z=q;w=z; .file 1;z=text;.word w;q=3
   exit 0
-  object 528
+  object 512
 .file 1"";z=q;w=z; .file 1;z=text;q=x+4
   msg p.s(8) : Error : Failed to evaluate "q"
   exit 3
@@ -752,10 +752,10 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;x=5;.word w
   exit 0
-  object 548
+  object 512
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;x=5
   exit 0
-  object 424
+  object 388
 .file 1"";w=z;z=q; .file 1;z=text;.globl w
   exit 0
   object 404
@@ -779,25 +779,25 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   object 528
 .file 1"";w=z;z=q; .file 1;z=text; .file 2;q=5;.word w
   exit 0
-  object 528
+  object 512
 .file 1"";w=z;z=q; .file 1;z=text;q=1;x=w;.word x
   exit 0
-  object 548
+  object 528
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;.word w;.weak w
   exit 0
   object 528
 .file 1"";w=z;z=q; .file 1;z=5;.word w;.weak w
   exit 0
-  object 508
+  object 492
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=1;.word w;.weak w
   exit 0
-  object 528
+  object 512
 .file 1"";w=z;z=q; .file 1;q=1;.word w;.weak w
   exit 0
-  object 508
+  object 492
 .file 1"";z=q;w=z; .file 1;z=text;.data;text:.text;.word w;q=3
   exit 0
-  object 528
+  object 512
 .file 1"";z=q;w=z; .file 1;z=text;.data;text:.text;q=x+4
   msg p.s(10) : Error : Failed to evaluate "q"
   exit 3
@@ -808,10 +808,10 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;x=5;.word w;.weak w
   exit 0
-  object 548
+  object 512
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;x=5
   exit 0
-  object 424
+  object 388
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;.globl w
   exit 0
   object 404
@@ -835,64 +835,64 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   object 528
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text; .file 2;q=5;.word w;.weak w
   exit 0
-  object 528
+  object 512
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=1;x=w;.word x
   exit 0
-  object 548
+  object 528
 .file 1"";w=z;z=q;v=w+4; .file 1;z=text;.word v;q=3
   msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 .file 1"";w=z;z=q;.word w+4; .file 1;z=5;q=3
   exit 0
-  object 508
+  object 472
 .file 1"";v=w+4;w=z;z=q; .file 1;z=5;.word v;q=3
   msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 .file 1"";v=w;w=z;z=q; .file 1;w=5;.word v;q=3
   exit 0
-  object 528
+  object 492
 .file 1"";v=w;w=z;z=q; .file 1;z=5;.word v;q=3
   exit 0
-  object 528
+  object 492
 .file 1"";v=w;w=z;z=q; .file 1;z=5;w=6;.word v;q=3
   exit 0
-  object 528
+  object 472
 .file 1"";w=z;z=q;z=r; .file 1;z=5;.word w;q=3;r=4
   exit 0
-  object 528
+  object 472
 .file 1"";w=z;z=q; .file 1;z=5;w=7;.word w;q=3;r=4
   exit 0
-  object 472
+  object 400
 .file 1"";w=z;z=.text; .file 1;z=5;.word w
   exit 0
-  object 492
+  object 472
 .file 1"";w=z;z=$3; .file 1;z=5;.word w
   exit 0
-  object 492
+  object 472
 .file 1"";w=z;z=$3; .file 1;z=5;addu $2,$2,w
   exit 0
-  object 508
+  object 488
 .file 1"";w=z;z=l;l:nop; .file 1;z=5;.word w
   exit 0
-  object 512
+  object 496
 .file 1"";w=z;z=l;l:nop; .file 1;l=5;.word w
   exit 0
-  object 512
+  object 496
 .file 1"";w=z;z=foo;.comm foo,4; .file 1;z=5;.word w
   exit 0
-  object 512
+  object 492
 .file 1"";w=z;z=foo;.globl foo; .file 1;z=5;.word w
   exit 0
-  object 512
+  object 492
 .file 1"";w=z;z=w; .file 1
   exit 0
   object 368
 .file 1"";.word w;w=z; .file 1;z=5
   exit 0
-  object 492
+  object 472
 .file 1"";.word w;w=z;z=q; .file 1;z=5;q=6
   exit 0
-  object 508
+  object 472
 .file 1"";.word w;w=z;z=q+4; .file 1;z=5;q=6
   msg p.s(6) : Error : Failed to evaluate "z"
   exit 3

@@ -60,7 +60,7 @@ nop;#70"q:";000
   exit 3
 nop;#70"q:";z='
   exit 0
-  object 436
+  object 416
 nop;#70"q:x";000
   msg q:x(70) : Error : Syntax Error
   exit 3
@@ -91,7 +91,7 @@ nop;x=x+1;#9"q:x";z='
   exit 3
 nop;#9"q:";z='
   exit 0
-  object 436
+  object 416
 nop;x=x+1;#9"/q/r";z='
   msg /q/r(10) : Error : Expression is self-referencing. In infinite loop.
   exit 3
