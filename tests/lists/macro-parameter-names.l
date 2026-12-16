@@ -345,7 +345,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   object 436
 .irp q,12;q=5;.size q,3;.endr
   exit 0
-  object 368
+  object 352
 .irp q,12;.endr;q=5;.word .-q
   exit 0
   object 476

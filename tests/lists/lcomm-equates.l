@@ -189,10 +189,10 @@
   object 368
 .size x,4;x=1.5
   exit 0
-  object 368
+  object 352
 .size x,4;x='abcdefghi'
   exit 0
-  object 368
+  object 352
 .weak x;x=1.5
   exit 0
   object 368
@@ -207,7 +207,7 @@ x='abcdefghi'
   object 352
 x=1.5;.size x,4
   exit 0
-  object 368
+  object 352
 x=y;y=5;.size x,4
   exit 0
   object 368
@@ -222,7 +222,7 @@ x=.;.size x,4
   object 436
 .size y,4;.word 0;.word 0;y=4
   exit 0
-  object 440
+  object 424
 .word 0;y:;y=4
   exit 0
   object 420
@@ -231,10 +231,10 @@ x=.;.size x,4
   object 440
 .data;.word 0;.word 0;.size y,4;y=4
   exit 0
-  object 440
+  object 424
 .size y,4;.data;.word 0;y:;y=5
   exit 0
-  object 436
+  object 420
 .word 0;x:;x=3;.word x
   exit 0
   object 424
@@ -413,7 +413,7 @@ x=.;.size x,4
 .size x,4;la $2,x;x=3
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
   exit 0
-  object 440
+  object 424
 .globl x;la $2,x;x=3
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
   exit 0
