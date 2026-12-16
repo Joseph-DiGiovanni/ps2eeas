@@ -22,6 +22,8 @@ struct options {
     int keep_locals;        /* -L, --keep-locals */
     int keep_constants;     /* --keep-constants */
     int sn;                 /* -sn */
+    int no_align;           /* -no-align */
+    int no_align_warn;      /* -no-align-warn */
 };
 extern struct options opt;
 

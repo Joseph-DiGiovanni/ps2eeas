@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "asm.h"
 #include "msg.h"
 #include "sect.h"
 #include "sym.h"
@@ -81,6 +82,7 @@ void sect_init(void)
         if (!sect_get(known[i].name))
             return;
     cur_sect = sect_get(".text");
+    sect_unaligned_data = opt.no_align;
     /* The literal sections hold words and doublewords. */
     sect_lit4 = sect_get(".lit4");
     sect_lit4->align = 4;
@@ -92,7 +94,8 @@ void sect_switch(struct section *s)
 {
     prev_sect = cur_sect;
     cur_sect = s;
-    sect_unaligned_data = 0;
+    if (!opt.no_align)
+        sect_unaligned_data = 0;
 }
 
 int sect_has_previous(void)
@@ -104,7 +107,8 @@ void sect_previous(void)
 {
     cur_sect = prev_sect;
     prev_sect = NULL;
-    sect_unaligned_data = 0;
+    if (!opt.no_align)
+        sect_unaligned_data = 0;
 }
 
 struct section *sect_cur(void)

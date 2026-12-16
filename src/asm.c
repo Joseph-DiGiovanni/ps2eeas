@@ -21,7 +21,7 @@
 
 #define UNREPRESENTABLE "Required relocation can't be represented in ELF format"
 
-struct options opt = {8, 0, 0, 0, 0};
+struct options opt = {8, 0, 0, 0, 0, 0, 0};
 struct asm_state st;
 
 /* The last label defined, which an alignment of its section still at
