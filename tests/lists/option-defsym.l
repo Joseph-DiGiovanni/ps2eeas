@@ -1,57 +1,57 @@
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   exit 0
-  object 728
+  object 444
 .dword x
   msg (COMMAND LINE) : Error : Error in command line option "--defsym x=08 -o p.o p.s"
   exit 3
@@ -105,28 +105,28 @@
   exit 3
 .word 1
   exit 0
-  object 704
+  object 420
 .word 1
   exit 0
-  object 724
+  object 440
 .word 1
   exit 0
-  object 720
+  object 436
 .word 1
   exit 0
-  object 720
+  object 436
 .word 1
   exit 0
-  object 720
+  object 436
 .word 1
   exit 0
-  object 720
+  object 436
 .word 1
   exit 0
-  object 720
+  object 436
 .word 1
   exit 0
-  object 920
+  object 636
 .word 1
   msg (COMMAND LINE) : Error : Error in command line option "--defsym 1x=5 -o p.o p.s"
   exit 3
@@ -153,16 +153,16 @@
   exit 3
  .word x
   exit 0
-  object 720
+  object 436
  .globl x;.word x
   exit 0
-  object 720
+  object 436
 nop
   exit 0
-  object 720
+  object 436
  x=6;.word x
   exit 0
-  object 720
+  object 436
  x:;.word x
   msg p.s(2) : Error : Label x multiply defined
   exit 3
@@ -171,46 +171,46 @@ nop
   exit 3
 .comm x,4
   exit 0
-  object 652
+  object 368
 .extern x;.word x
   exit 0
-  object 720
+  object 436
 .ifdef x;.word 1;.endif
   exit 0
-  object 720
+  object 436
 .if x==5;.word 1;.endif
   exit 0
-  object 720
+  object 436
 li $2,x
   exit 0
-  object 720
+  object 436
 .word y;y=x
   exit 0
-  object 740
+  object 456
 .equ x,6
   exit 0
-  object 652
+  object 368
 .equiv x,6
   msg p.s(2) : Error : Cannot redefine symbol x
   exit 3
 .weak x
   exit 0
-  object 652
+  object 368
 .size x,4
   exit 0
-  object 652
+  object 368
 .type x,@object
   exit 0
-  object 652
+  object 368
 .set x,6
   msg p.s(2) : Error : Unrecognised option in .set directive
   exit 3
 lw $2,x($3)
   exit 0
-  object 720
+  object 436
 .word x
   exit 0
-  object 720
+  object 436
 .word x
   exit 0
   object 720
@@ -219,16 +219,16 @@ lw $2,x($3)
   exit 3
 .word x
   exit 0
-  object 720
+  object 436
 .word 1
   msg (COMMAND LINE) : Error : Error in command line option "--defsym y=x -o p.o p.s"
   exit 3
 .word x,y
   exit 0
-  object 744
+  object 460
 li $2,x
   exit 0
-  object 720
+  object 436
 li $2,x
   exit 0
-  object 724
+  object 440

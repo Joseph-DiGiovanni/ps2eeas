@@ -49,7 +49,7 @@ add.s $f1,$f2,$1
   exit 3
 mfc1 $2,$1
   exit 0
-  object 704
+  object 420
 mtc1 $1,$f1 x
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Unexpected text at end of line

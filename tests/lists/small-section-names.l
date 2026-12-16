@@ -1,9 +1,9 @@
 .extern es,100;.bss=5;.lcomm cs,100;nop
   exit 0
-  object 872
+  object 536
 .extern es,100;.bss=5;.sbss=5;.lcomm cs,100;nop
   exit 0
-  object 896
+  object 560
 .extern es,4;.bss=5;.lcomm cs,100;nop
   msg p.s(4) : Error : Illegal use of .bss as section
   exit 3
@@ -15,7 +15,7 @@
   exit 3
 .extern es,0;.sbss=5;.lcomm cs,4;nop
   exit 0
-  object 876
+  object 540
 .extern es,100;.sbss=5;.lcomm cs,4;nop
   msg p.s(4) : Error : Illegal use of .sbss as section
   exit 3
@@ -24,7 +24,7 @@
   exit 3
 .sbss=5;.extern es,100;nop
   exit 0
-  object 764
+  object 460
 .bss=5;.extern es,100;nop
   msg p.s(3) : Error : Illegal use of .bss as section
   exit 3

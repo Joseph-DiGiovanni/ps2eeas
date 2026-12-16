@@ -3,10 +3,10 @@
   exit 3
 .text;dsll $5,$6,0;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsll $5,$6,32;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsll $5,$6,64;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -15,10 +15,10 @@
   exit 3
 .text;.set noreorder;dsll $5,$6,0;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsll $5,$6,32;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsll $5,$6,64;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -27,10 +27,10 @@
   exit 3
 .text;dsll $5,0;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsll $5,32;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsll $5,64;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -39,10 +39,10 @@
   exit 3
 .text;.set noreorder;dsll $5,0;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsll $5,32;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsll $5,64;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -51,10 +51,10 @@
   exit 3
 .text;dsra $5,$6,0;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsra $5,$6,32;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsra $5,$6,64;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -63,10 +63,10 @@
   exit 3
 .text;.set noreorder;dsra $5,$6,0;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsra $5,$6,32;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsra $5,$6,64;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -75,10 +75,10 @@
   exit 3
 .text;dsra $5,0;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsra $5,32;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsra $5,64;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -87,10 +87,10 @@
   exit 3
 .text;.set noreorder;dsra $5,0;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsra $5,32;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsra $5,64;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -99,10 +99,10 @@
   exit 3
 .text;dsrl $5,$6,0;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsrl $5,$6,32;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsrl $5,$6,64;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -111,10 +111,10 @@
   exit 3
 .text;.set noreorder;dsrl $5,$6,0;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsrl $5,$6,32;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsrl $5,$6,64;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -123,10 +123,10 @@
   exit 3
 .text;dsrl $5,0;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsrl $5,32;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsrl $5,64;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -135,16 +135,16 @@
   exit 3
 .text;.set noreorder;dsrl $5,0;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsrl $5,32;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsrl $5,64;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
 .text;.set noat;dsll $5,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsll $5,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -153,7 +153,7 @@
   exit 3
 .text;.set nomacro;dsll $5,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsll $5,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -162,7 +162,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsll $5,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsll $5,$6,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -171,7 +171,7 @@
   exit 3
 .text;dsll $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsll $5,$5,32768;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -180,7 +180,7 @@
   exit 3
 .text;.set noreorder;dsll $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsll $5,$5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -189,7 +189,7 @@
   exit 3
 .text;.set noat;dsll $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsll $5,$5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -198,7 +198,7 @@
   exit 3
 .text;.set nomacro;dsll $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsll $5,$5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -207,7 +207,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsll $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsll $5,$5,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -216,7 +216,7 @@
   exit 3
 .text;dsll $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsll $0,$6,32768;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -225,7 +225,7 @@
   exit 3
 .text;.set noreorder;dsll $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsll $0,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -234,7 +234,7 @@
   exit 3
 .text;.set noat;dsll $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsll $0,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -243,7 +243,7 @@
   exit 3
 .text;.set nomacro;dsll $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsll $0,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -252,7 +252,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsll $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsll $0,$6,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -261,7 +261,7 @@
   exit 3
 .text;dsll $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsll $5,$0,32768;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -270,7 +270,7 @@
   exit 3
 .text;.set noreorder;dsll $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsll $5,$0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -279,7 +279,7 @@
   exit 3
 .text;.set noat;dsll $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsll $5,$0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -288,7 +288,7 @@
   exit 3
 .text;.set nomacro;dsll $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsll $5,$0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -297,7 +297,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsll $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsll $5,$0,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -307,7 +307,7 @@
 .text;dsll $1,$6,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;dsll $1,$6,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   msg p.s(3) : Error : Illegal operand value
@@ -319,7 +319,7 @@
 .text;.set noreorder;dsll $1,$6,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsll $1,$6,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -330,7 +330,7 @@
   exit 3
 .text;.set noat;dsll $1,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsll $1,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -340,7 +340,7 @@
 .text;.set nomacro;dsll $1,$6,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsll $1,$6,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -351,7 +351,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsll $1,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsll $1,$6,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -361,7 +361,7 @@
 .text;dsll $5,$1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;dsll $5,$1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   msg p.s(3) : Error : Illegal operand value
@@ -373,7 +373,7 @@
 .text;.set noreorder;dsll $5,$1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsll $5,$1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -384,7 +384,7 @@
   exit 3
 .text;.set noat;dsll $5,$1,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsll $5,$1,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -394,7 +394,7 @@
 .text;.set nomacro;dsll $5,$1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsll $5,$1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -405,7 +405,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsll $5,$1,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsll $5,$1,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -414,7 +414,7 @@
   exit 3
 .text;.set noat;dsll $5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsll $5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -423,7 +423,7 @@
   exit 3
 .text;.set nomacro;dsll $5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsll $5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -432,7 +432,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsll $5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsll $5,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -441,7 +441,7 @@
   exit 3
 .text;dsll $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsll $0,32768;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -450,7 +450,7 @@
   exit 3
 .text;.set noreorder;dsll $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsll $0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -459,7 +459,7 @@
   exit 3
 .text;.set noat;dsll $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsll $0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -468,7 +468,7 @@
   exit 3
 .text;.set nomacro;dsll $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsll $0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -477,7 +477,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsll $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsll $0,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -487,7 +487,7 @@
 .text;dsll $1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;dsll $1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   msg p.s(3) : Error : Illegal operand value
@@ -499,7 +499,7 @@
 .text;.set noreorder;dsll $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsll $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -510,7 +510,7 @@
   exit 3
 .text;.set noat;dsll $1,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsll $1,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -520,7 +520,7 @@
 .text;.set nomacro;dsll $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsll $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -531,7 +531,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsll $1,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsll $1,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -540,7 +540,7 @@
   exit 3
 .text;.set noat;dsra $5,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsra $5,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -549,7 +549,7 @@
   exit 3
 .text;.set nomacro;dsra $5,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsra $5,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -558,7 +558,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsra $5,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsra $5,$6,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -567,7 +567,7 @@
   exit 3
 .text;dsra $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsra $5,$5,32768;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -576,7 +576,7 @@
   exit 3
 .text;.set noreorder;dsra $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsra $5,$5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -585,7 +585,7 @@
   exit 3
 .text;.set noat;dsra $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsra $5,$5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -594,7 +594,7 @@
   exit 3
 .text;.set nomacro;dsra $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsra $5,$5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -603,7 +603,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsra $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsra $5,$5,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -612,7 +612,7 @@
   exit 3
 .text;dsra $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsra $0,$6,32768;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -621,7 +621,7 @@
   exit 3
 .text;.set noreorder;dsra $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsra $0,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -630,7 +630,7 @@
   exit 3
 .text;.set noat;dsra $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsra $0,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -639,7 +639,7 @@
   exit 3
 .text;.set nomacro;dsra $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsra $0,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -648,7 +648,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsra $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsra $0,$6,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -657,7 +657,7 @@
   exit 3
 .text;dsra $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsra $5,$0,32768;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -666,7 +666,7 @@
   exit 3
 .text;.set noreorder;dsra $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsra $5,$0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -675,7 +675,7 @@
   exit 3
 .text;.set noat;dsra $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsra $5,$0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -684,7 +684,7 @@
   exit 3
 .text;.set nomacro;dsra $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsra $5,$0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -693,7 +693,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsra $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsra $5,$0,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -703,7 +703,7 @@
 .text;dsra $1,$6,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;dsra $1,$6,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   msg p.s(3) : Error : Illegal operand value
@@ -715,7 +715,7 @@
 .text;.set noreorder;dsra $1,$6,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsra $1,$6,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -726,7 +726,7 @@
   exit 3
 .text;.set noat;dsra $1,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsra $1,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -736,7 +736,7 @@
 .text;.set nomacro;dsra $1,$6,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsra $1,$6,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -747,7 +747,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsra $1,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsra $1,$6,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -757,7 +757,7 @@
 .text;dsra $5,$1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;dsra $5,$1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   msg p.s(3) : Error : Illegal operand value
@@ -769,7 +769,7 @@
 .text;.set noreorder;dsra $5,$1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsra $5,$1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -780,7 +780,7 @@
   exit 3
 .text;.set noat;dsra $5,$1,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsra $5,$1,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -790,7 +790,7 @@
 .text;.set nomacro;dsra $5,$1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsra $5,$1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -801,7 +801,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsra $5,$1,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsra $5,$1,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -810,7 +810,7 @@
   exit 3
 .text;.set noat;dsra $5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsra $5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -819,7 +819,7 @@
   exit 3
 .text;.set nomacro;dsra $5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsra $5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -828,7 +828,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsra $5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsra $5,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -837,7 +837,7 @@
   exit 3
 .text;dsra $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsra $0,32768;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -846,7 +846,7 @@
   exit 3
 .text;.set noreorder;dsra $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsra $0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -855,7 +855,7 @@
   exit 3
 .text;.set noat;dsra $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsra $0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -864,7 +864,7 @@
   exit 3
 .text;.set nomacro;dsra $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsra $0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -873,7 +873,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsra $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsra $0,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -883,7 +883,7 @@
 .text;dsra $1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;dsra $1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   msg p.s(3) : Error : Illegal operand value
@@ -895,7 +895,7 @@
 .text;.set noreorder;dsra $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsra $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -906,7 +906,7 @@
   exit 3
 .text;.set noat;dsra $1,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsra $1,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -916,7 +916,7 @@
 .text;.set nomacro;dsra $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsra $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -927,7 +927,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsra $1,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsra $1,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -936,7 +936,7 @@
   exit 3
 .text;.set noat;dsrl $5,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsrl $5,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -945,7 +945,7 @@
   exit 3
 .text;.set nomacro;dsrl $5,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsrl $5,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -954,7 +954,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsrl $5,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsrl $5,$6,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -963,7 +963,7 @@
   exit 3
 .text;dsrl $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsrl $5,$5,32768;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -972,7 +972,7 @@
   exit 3
 .text;.set noreorder;dsrl $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsrl $5,$5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -981,7 +981,7 @@
   exit 3
 .text;.set noat;dsrl $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsrl $5,$5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -990,7 +990,7 @@
   exit 3
 .text;.set nomacro;dsrl $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsrl $5,$5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -999,7 +999,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsrl $5,$5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsrl $5,$5,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -1008,7 +1008,7 @@
   exit 3
 .text;dsrl $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsrl $0,$6,32768;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -1017,7 +1017,7 @@
   exit 3
 .text;.set noreorder;dsrl $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsrl $0,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1026,7 +1026,7 @@
   exit 3
 .text;.set noat;dsrl $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsrl $0,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1035,7 +1035,7 @@
   exit 3
 .text;.set nomacro;dsrl $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsrl $0,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1044,7 +1044,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsrl $0,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsrl $0,$6,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -1053,7 +1053,7 @@
   exit 3
 .text;dsrl $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsrl $5,$0,32768;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -1062,7 +1062,7 @@
   exit 3
 .text;.set noreorder;dsrl $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsrl $5,$0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1071,7 +1071,7 @@
   exit 3
 .text;.set noat;dsrl $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsrl $5,$0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1080,7 +1080,7 @@
   exit 3
 .text;.set nomacro;dsrl $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsrl $5,$0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1089,7 +1089,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsrl $5,$0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsrl $5,$0,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -1099,7 +1099,7 @@
 .text;dsrl $1,$6,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;dsrl $1,$6,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   msg p.s(3) : Error : Illegal operand value
@@ -1111,7 +1111,7 @@
 .text;.set noreorder;dsrl $1,$6,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsrl $1,$6,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -1122,7 +1122,7 @@
   exit 3
 .text;.set noat;dsrl $1,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsrl $1,$6,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1132,7 +1132,7 @@
 .text;.set nomacro;dsrl $1,$6,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsrl $1,$6,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -1143,7 +1143,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsrl $1,$6,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsrl $1,$6,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -1153,7 +1153,7 @@
 .text;dsrl $5,$1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;dsrl $5,$1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   msg p.s(3) : Error : Illegal operand value
@@ -1165,7 +1165,7 @@
 .text;.set noreorder;dsrl $5,$1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsrl $5,$1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -1176,7 +1176,7 @@
   exit 3
 .text;.set noat;dsrl $5,$1,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsrl $5,$1,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1186,7 +1186,7 @@
 .text;.set nomacro;dsrl $5,$1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsrl $5,$1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -1197,7 +1197,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsrl $5,$1,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsrl $5,$1,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -1206,7 +1206,7 @@
   exit 3
 .text;.set noat;dsrl $5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsrl $5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1215,7 +1215,7 @@
   exit 3
 .text;.set nomacro;dsrl $5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsrl $5,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1224,7 +1224,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsrl $5,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsrl $5,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -1233,7 +1233,7 @@
   exit 3
 .text;dsrl $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;dsrl $0,32768;fwd:
   msg p.s(3) : Error : Illegal operand value
   exit 3
@@ -1242,7 +1242,7 @@
   exit 3
 .text;.set noreorder;dsrl $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsrl $0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1251,7 +1251,7 @@
   exit 3
 .text;.set noat;dsrl $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsrl $0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1260,7 +1260,7 @@
   exit 3
 .text;.set nomacro;dsrl $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsrl $0,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1269,7 +1269,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsrl $0,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsrl $0,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -1279,7 +1279,7 @@
 .text;dsrl $1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;dsrl $1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   msg p.s(3) : Error : Illegal operand value
@@ -1291,7 +1291,7 @@
 .text;.set noreorder;dsrl $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;dsrl $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -1302,7 +1302,7 @@
   exit 3
 .text;.set noat;dsrl $1,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noat;dsrl $1,32768;fwd:
   msg p.s(4) : Error : Illegal operand value
   exit 3
@@ -1312,7 +1312,7 @@
 .text;.set nomacro;dsrl $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 760
+  object 440
 .text;.set nomacro;dsrl $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal operand value
@@ -1323,7 +1323,7 @@
   exit 3
 .text;.set noreorder;.set noat;dsrl $1,3;fwd:
   exit 0
-  object 760
+  object 440
 .text;.set noreorder;.set noat;dsrl $1,32768;fwd:
   msg p.s(5) : Error : Illegal operand value
   exit 3

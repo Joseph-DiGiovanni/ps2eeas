@@ -101,13 +101,13 @@
   exit 3
 .macro m a,b;.word \a;.endm;m "a",
   exit 0
-  object 704
+  object 420
 .macro m a,b;.word \a;.endm;m "a",b
   exit 0
-  object 704
+  object 420
 .macro m a,b;.word \a;.endm;m "a
   exit 0
-  object 704
+  object 420
 .macro m a,b;.word \a;.endm;m a"b
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(6)

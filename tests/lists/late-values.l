@@ -1,79 +1,79 @@
 .lcomm x,0x80000000
   exit 0
-  object 748
+  object 432
 .lcomm x,0x7fffffff
   exit 0
-  object 748
+  object 432
 .lcomm x,0x80000000;.lcomm y,4
   exit 0
-  object 800
+  object 452
 .lcomm x,0xffffffff
   exit 0
-  object 748
+  object 432
 .lcomm x,-1
   exit 0
-  object 748
+  object 432
 .lcomm x,-4;.lcomm y,4
   exit 0
-  object 800
+  object 452
 .lcomm x,0x100000000
   exit 0
-  object 748
+  object 432
 .lcomm x,0x80000000;.word 1
   exit 0
-  object 812
+  object 496
 .lcomm x,0x80000001;.lcomm y,1
   exit 0
-  object 800
+  object 452
 .lcomm x,9;.lcomm y,0x80000000
   exit 0
-  object 860
+  object 512
 .lcomm x,0xfffffffc;.lcomm y,8
   exit 0
-  object 800
+  object 452
 .lcomm x,-8;.lcomm y,4;.lcomm z,16
   exit 0
-  object 908
+  object 528
 .lcomm x,0x80000000;.lcomm y,0x80000000;.lcomm z,4
   exit 0
-  object 848
+  object 468
 .lcomm x,0x80000000;la $2,x
   exit 0
-  object 872
+  object 556
 .lcomm x,0x80000000;.lcomm y,4;la $2,y
   exit 0
-  object 924
+  object 576
 .lcomm x,-4;.lcomm y,4;lw $2,y
   exit 0
-  object 924
+  object 576
 .lcomm x,-4,16;.lcomm y,4
   exit 0
-  object 800
+  object 452
 .lcomm x,0x80000000;.sbss;.word 1
   msg p.s(2) : Error : Initialised data in bss section
   exit 3
   object 123
 .lcomm x,0x80000000;.sbss;.space 4;.lcomm y,4
   exit 0
-  object 800
+  object 452
 .lcomm x,-4;.lcomm y,4;.word y
   exit 0
-  object 924
+  object 576
 .lcomm x,-2;.lcomm y,1;.lcomm z,2
   exit 0
-  object 848
+  object 468
 .lcomm x,0x80000000;x=.;.word x
   exit 0
-  object 872
+  object 556
 .lcomm x,-4;.size x,4
   exit 0
-  object 748
+  object 432
 .comm x,8;.size x,y-x
   msg p.s(3) : Error : Constant integer expression required
   exit 3
 .comm x,8;.size x,4
   exit 0
-  object 672
+  object 368
 .comm x,8;.size x,x-x
   msg p.s(3) : Error : Constant integer expression required
   exit 3
@@ -94,7 +94,7 @@
   exit 3
 .comm x,8;.word x+1
   exit 0
-  object 796
+  object 492
 .comm x,8;y:;.word y-x
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -128,10 +128,10 @@
   exit 3
 .comm x,8;.word x-4
   exit 0
-  object 796
+  object 492
 .comm x,8;.word x-x;x=4
   exit 0
-  object 720
+  object 436
 .comm x,8;.word y-x;y:
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -196,7 +196,7 @@
   exit 3
 .comm x,8;.org x-x
   exit 0
-  object 672
+  object 368
 .comm x,8;.word x-x-y
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -205,25 +205,25 @@
   exit 3
 x=5;.word %hi(x-x)
   exit 0
-  object 720
+  object 436
 a:;.word %hi(a-a)
   exit 0
-  object 752
+  object 436
 .octa x;x=-1
   exit 0
-  object 736
+  object 452
 .octa x+1;x=0x80000000
   exit 0
-  object 736
+  object 452
 .octa x;x=0x123456789
   exit 0
-  object 736
+  object 452
 .octa -x;x=1
   exit 0
-  object 736
+  object 452
 .octa x;x=1.5
   exit 0
-  object 736
+  object 452
 .octa x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -232,13 +232,13 @@ a:;.word %hi(a-a)
   exit 3
 .data;.octa x;x=3
   exit 0
-  object 736
+  object 452
 .octa x*2;x=3
   exit 0
-  object 736
+  object 452
 .octa x>>1;x=4
   exit 0
-  object 736
+  object 452
 .octa x;x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -250,16 +250,16 @@ a:;.word %hi(a-a)
   exit 3
 .octa x,y;x=1;y=2
   exit 0
-  object 768
+  object 484
 .octa x;x=0x7fffffff
   exit 0
-  object 736
+  object 452
 .octa x;x=0xffffffff
   exit 0
-  object 736
+  object 452
 .octa x;x=-0x80000000
   exit 0
-  object 736
+  object 452
 .octa x;.comm x,4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -268,29 +268,29 @@ a:;.word %hi(a-a)
   exit 3
 .octa x-y;x:;y:
   exit 0
-  object 816
+  object 468
 .octa %hi(x);x=0x12345678
   exit 0
-  object 736
+  object 452
 .octa x;x=$3
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;x='a'
   exit 0
-  object 736
+  object 452
 .octa x;x=.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;.equ x,5
   exit 0
-  object 736
+  object 452
 .bss;.octa x;x=1
   msg p.s(3) : Error : Initialised data in bss section
   exit 3
   object 123
 .octa x-.;x=.+4
   exit 0
-  object 768
+  object 452
 .word 2&x;x=1.5
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -305,7 +305,7 @@ a:;.word %hi(a-a)
   exit 3
 .word 2
   exit 0
-  object 704
+  object 420
 .word ~x;x=1.5
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -356,19 +356,19 @@ li $2,2<<x;x=1.5
   exit 3
 .word 2<<x;x=2
   exit 0
-  object 720
+  object 436
 .word x*2;x=1.5
   exit 0
-  object 720
+  object 436
 .float x*2;x=1.5
   exit 0
-  object 720
+  object 436
 .word 2^x;x=1.5
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .word !x;x=1.5
   exit 0
-  object 720
+  object 436
 .word x&&1;x=1.5
   msg p.s(2) : Error : Syntax error in expression
   exit 3
@@ -444,7 +444,7 @@ cop2 -1
   exit 3
 cop2 0x1ffffff
   exit 0
-  object 704
+  object 420
 cop2 $vf1
   msg p.s(2) : Error : Operand must be a constant
   exit 3
@@ -462,7 +462,7 @@ cop2 -0x80000001
   exit 3
 cop2 1.5
   exit 0
-  object 704
+  object 420
 cop2 $f1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -483,7 +483,7 @@ cop2
   exit 3
 cop1 0x1ffffff
   exit 0
-  object 704
+  object 420
 cop0 -1
   msg p.s(2) : Error : Illegal operand value
   exit 3
@@ -498,55 +498,55 @@ cop2 $3+1
   exit 3
 .section .reginfo;.word 1
   exit 0
-  object 708
+  object 424
 .section .reginfo;.word 1,2,3,4,5,6,7
   exit 0
-  object 732
+  object 448
 .section .reginfo
   exit 0
-  object 636
+  object 352
 .section .reginfo;.word 1;addu $3,$4,$5
   exit 0
-  object 712
+  object 428
 .section .reginfo,"a";.word 1
   exit 0
-  object 708
+  object 424
 .data;.word 2;.section .reginfo;.word 1;.section .foo;.word 3
   exit 0
-  object 836
+  object 552
 .section .reginfo,"ax";.word 1
   exit 0
-  object 708
+  object 424
 .section .reginfo;x:;.word x
   exit 0
-  object 816
+  object 500
 .section .reginfo;.word y
   exit 0
-  object 804
+  object 500
 .section .reginfo;.space 4;.bss;.section .reginfo;.word 2
   exit 0
-  object 712
+  object 428
 .section .reginfo,"w",@nobits;.space 8
   exit 0
-  object 704
+  object 420
 .section .REGINFO;.word 1
   exit 0
-  object 708
+  object 424
 .section .reginfo;.byte 1
   exit 0
-  object 704
+  object 420
 .section .mdebug;.word 1
   exit 0
-  object 704
+  object 420
 .section .pdr;.word 1
   exit 0
-  object 704
+  object 420
 .section .MIPS.options;.word 1
   exit 0
-  object 712
+  object 428
 .reginfo;.word 1
   msg p.s(2) : Error : Unrecognised opcode ".reginfo"
   exit 3
 .section .reginfo;.align 4;.word 1
   exit 0
-  object 724
+  object 440

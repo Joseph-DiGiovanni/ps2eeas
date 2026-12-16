@@ -1,7 +1,7 @@
 nop
   banner 1
   exit 0
-  object 704
+  object 420
 .word y+
   msg p.s(2) : Error : Unexpected end of line in expression
   banner 1
@@ -13,11 +13,11 @@ nop
 nop
   banner 2
   exit 0
-  object 704
+  object 420
 nop
   banner 2
   exit 0
-  object 704
+  object 420
 .word y+
   msg p.s(2) : Error : Unexpected end of line in expression
   banner 2
@@ -25,11 +25,11 @@ nop
 nop
   banner 1
   exit 0
-  object 704
+  object 420
 nop
   banner 1
   exit 0
-  object 704
+  object 420
 .word y+
   msg p.s(2) : Error : Unexpected end of line in expression
   banner 1
@@ -41,7 +41,7 @@ nop
 .word 1;.align 3;.word 2
   banner 1
   exit 0
-  object 720
+  object 436
 nop
   msg (COMMAND LINE) : Error : Error in command line option "-zz -o p.o p.s"
   banner 1

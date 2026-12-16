@@ -1,18 +1,18 @@
 .rept 2;.word 1;.endr
   exit 0
-  object 708
+  object 424
 .rept 0;.word 1;.endr
   exit 0
-  object 636
+  object 352
 .rept -1;.word 1;.endr
   exit 0
-  object 636
+  object 352
 .rept 3;.word 1;.endr;.word 2
   exit 0
-  object 716
+  object 432
 .rep 2;.word 1;.endr
   exit 0
-  object 708
+  object 424
 .rept 2;.word 1;.endm
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -21,10 +21,10 @@
   exit 3
 .rept 2;.word 1
   exit 0
-  object 704
+  object 420
 .rept 2
   exit 0
-  object 636
+  object 352
 .rept 2 x;.word 1;.endr
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -48,7 +48,7 @@
   exit 3
 y=2;.rept y;.word 1;.endr
   exit 0
-  object 724
+  object 440
 .endr
   msg p.s(2) : Error : Unexpected .endr
   exit 3
@@ -57,25 +57,25 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .rept 2;.rept 2;.word 1;.endr;.endr
   exit 0
-  object 716
+  object 432
 .rept 2;.rept 2;.word 1;.endr
   exit 0
-  object 708
+  object 424
 .rept 2;x:;.endr
   msg p.s(3) : Error : Label x multiply defined
   exit 3
 .rept 2;1:;.endr;.word 1b
   exit 0
-  object 760
+  object 476
 .rept 2;.if 1;.word 1;.endif;.endr
   exit 0
-  object 708
+  object 424
 .rept 2;.if 1;.word 1;.endr;.endif
   exit 0
-  object 708
+  object 424
 .rept 2;.if 1;.word 1;.endr
   exit 0
-  object 708
+  object 424
 .rept 2;.endif;.endr
   msg p.s(3) : Error : Unexpected .endif
   msg p.s(3) : Error : Unexpected .endif
@@ -106,10 +106,10 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .rept 2;.macro m;.endr;.endm
   exit 0
-  object 636
+  object 352
 .rept 0;.bogus;.endr
   exit 0
-  object 636
+  object 352
 .rept 2;.bogus;.endr
   msg p.s(3) : Error : Unrecognised opcode ".bogus"
   msg p.s(3) : Error : Unrecognised opcode ".bogus"
@@ -120,19 +120,19 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .rept 0x100000002;.word 1;.endr
   exit 0
-  object 708
+  object 424
 .rept 0x80000001;.endr
   exit 0
-  object 636
+  object 352
 .REPT 2;.WORD 1;.ENDR
   exit 0
-  object 708
+  object 424
 .rept 2;.word 1;.ENDR
   exit 0
-  object 708
+  object 424
 .rept 2;  .endr;.word 1
   exit 0
-  object 704
+  object 420
 .rept 2;.endr;.endr
   msg p.s(4) : Error : Unexpected .endr
   exit 3
@@ -142,10 +142,10 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .rept 2;.word 1 # .endr;.endr
   exit 0
-  object 708
+  object 424
 .rept 2;.ascii ".endr";.endr
   exit 0
-  object 712
+  object 428
 .rept 2;.endrx;.endr
   msg p.s(3) : Error : Unrecognised opcode ".endrx"
   msg p.s(3) : Error : Unrecognised opcode ".endrx"
@@ -162,7 +162,7 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .irp x,1,2;.word \x;.endr
   exit 0
-  object 708
+  object 424
 .irp x;.word \x;.endr
   msg p.s(3) : Error : Unexpected end of line in expression
   exit 3
@@ -190,7 +190,7 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .irp x,1,,2;.word \x+0;.endr
   exit 0
-  object 712
+  object 428
 .irp 1,2;.word 1;.endr
   msg p.s(2) : Error : Illegal name specified
   msg p.s(4) : Error : Unexpected .endr
@@ -205,43 +205,43 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .irp x,1,2;.word \x\x;.endr
   exit 0
-  object 708
+  object 424
 .irp x,a,b;.word \x;.endr;a=1;b=2
   exit 0
-  object 744
+  object 460
 .irp x,1,2;.endr
   exit 0
-  object 636
+  object 352
 .irp x,1,2
   exit 0
-  object 636
+  object 352
 .irp x,1,2;.word \x
   exit 0
-  object 704
+  object 420
 .irpc x,12;.word \x;.endr
   exit 0
-  object 708
+  object 424
 .irpc x,1,2;.word \x;.endr
   msg p.s(3) : Error : Syntax error in expression
   exit 3
 .irpc x,"12";.word \x;.endr
   exit 0
-  object 716
+  object 432
 .irep x,1,2;.word \x;.endr
   exit 0
-  object 708
+  object 424
 .irepc x,12;.word \x;.endr
   exit 0
-  object 708
+  object 424
 .irp x,1,2;.irp y,3,4;.word \x*10+\y;.endr;.endr
   exit 0
-  object 716
+  object 432
 .irp x,1,2;.word \x;.endm
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
 .irp xy,1;.word \xy;.endr
   exit 0
-  object 704
+  object 420
 .irp xy,1;.word \x;.endr
   msg p.s(3) : Error : Syntax error in expression
   exit 3
@@ -253,10 +253,10 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .irp x,1;.ascii "\x";.endr
   exit 0
-  object 704
+  object 420
 .irp x,1;.word 1\x;.endr
   exit 0
-  object 704
+  object 420
 .irp x,1;.word \x\();.endr
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -281,77 +281,77 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .macro m;.word 1;.endm;m;m
   exit 0
-  object 708
+  object 424
 .macro m;.word 1;.endm
   exit 0
-  object 636
+  object 352
 .macro m;.word 1;.endm;m x
   exit 0
-  object 704
+  object 420
 .macro m a;.word \a;.endm;m 3
   exit 0
-  object 704
+  object 420
 .macro m a;.word a;.endm;m 3
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(5)
   exit 3
 .macro m a,b;.word \a,\b;.endm;m 3,4
   exit 0
-  object 708
+  object 424
 .macro m a b;.word \a,\b;.endm;m 3,4
   exit 0
-  object 708
+  object 424
 .macro m a,b;.word \a,\b;.endm;m 3 4
   exit 0
-  object 708
+  object 424
 .macro m a,b;.word \a,\b;.endm;m 3
   msg p.s(3) : Error : Unexpected end of line in expression
   msg   in macro called from p.s(5)
   exit 3
 .macro m a,b;.word \a+0,\b+0;.endm;m 3
   exit 0
-  object 708
+  object 424
 .macro m a,b;.word \a,\b;.endm;m 3,4,5
   exit 0
-  object 708
+  object 424
 .macro m a=5;.word \a;.endm;m
   exit 0
-  object 704
+  object 420
 .macro m a=5;.word \a;.endm;m 2
   exit 0
-  object 704
+  object 420
 .macro m a;.word \a;.endm;m a=7
   exit 0
-  object 704
+  object 420
 .macro m a,b;.word \a,\b;.endm;m b=1,a=2
   exit 0
-  object 708
+  object 424
 .macro m;.word \1;.endm;m 3
   exit 0
-  object 704
+  object 420
 .macro m;.word \0;.endm;m 3
   msg p.s(3) : Error : Unexpected end of line in expression
   msg   in macro called from p.s(5)
   exit 3
 .macro m;.word \@;.endm;m;m
   exit 0
-  object 708
+  object 424
 .macro m;.word \1,\2;.endm;m 3,4
   exit 0
-  object 708
+  object 424
 .macro m;.word narg;.endm;m 3,4
   exit 0
-  object 804
+  object 496
 .macro m;.word \narg;.endm;m 3,4
   msg p.s(3) : Error : Syntax error in expression
   msg   in macro called from p.s(5)
   exit 3
 .macro m a;.exitm;.word 1;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro m a;.mexit;.word 1;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro m a;.word 2;.exitm x;.word 1;.endm;m 1
   msg p.s(7) : Error : Unexpected text at end of line
   exit 3
@@ -361,7 +361,7 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .macro m;.endm;.purgem m;.macro m;.endm
   exit 0
-  object 636
+  object 352
 .macro m;.endm;.purgem m;m
   msg p.s(5) : Error : Unrecognised opcode "m"
   exit 3
@@ -382,41 +382,41 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .macro nop;.word 7;.endm;nop
   exit 0
-  object 704
+  object 420
 .macro addu;.word 7;.endm;addu
   msg p.s(5) : Error : Unexpected end of line in expression
   exit 3
 .macro word;.word 7;.endm;word
   exit 0
-  object 704
+  object 420
 .macro .word;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .x;.word 7;.endm;.x
   exit 0
-  object 704
+  object 420
 .macro M;.word 7;.endm;m
   exit 0
-  object 704
+  object 420
 .macro m;.word 7;.endm;M
   exit 0
-  object 704
+  object 420
 .macro m;.word 7;.endm;m.x
   exit 0
-  object 704
+  object 420
 .macro 1m;.endm
   msg p.s(2) : Error : Illegal name specified
   msg p.s(3) : Error : Not legal outside macro expansion
   exit 3
 .macro m$;.endm
   exit 0
-  object 636
+  object 352
 .macro $m;.endm
   exit 0
-  object 636
+  object 352
 .macro m_x.y;.word 1;.endm;m_x.y
   exit 0
-  object 704
+  object 420
 .macro m;.endm x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -431,22 +431,22 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .macro m;.macro n;.word 2;.endm;.word 1;.endm;m;n
   exit 0
-  object 708
+  object 424
 .macro m;.macro n;.word 2;.endm;.endm;.word 1
   exit 0
-  object 704
+  object 420
 .macro m;.word 1;.endm;.macro n;m;m;.endm;n
   exit 0
-  object 708
+  object 424
 .macro m;.if 1;.word 1;.endm;m;.endif
   exit 0
-  object 704
+  object 420
 .macro m;.endif;.endm;.if 1;m
   exit 0
-  object 636
+  object 352
 .macro m a;.irp x,\a;.word \x;.endr;.endm;m 5
   exit 0
-  object 704
+  object 420
 .macro m;.word 1;nop x;.endm;m;m
   msg p.s(4) : Error : Unexpected text at end of line
   msg   in macro called from p.s(6)
@@ -462,7 +462,7 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .macro m a;.word \a;.endm;m "1,2"
   exit 0
-  object 704
+  object 420
 .macro m a;.word \a;.endm;m <1,2>
   msg p.s(3) : Error : Syntax error in expression
   msg   in macro called from p.s(5)
@@ -473,17 +473,17 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .macro m a;.ascii "\a";.endm;m xyz
   exit 0
-  object 704
+  object 420
 .macro m a;.ascii "\a";.endm;m "xyz"
   msg p.s(3) : Error : Unexpected text at end of line
   msg   in macro called from p.s(5)
   exit 3
 .macro m a;.word \a;.endm;m  5
   exit 0
-  object 704
+  object 420
 .macro m a;.word \a;.endm;m 5 
   exit 0
-  object 704
+  object 420
 .macro m a,b;.word \a;.word \b;.endm;m ,6
   msg p.s(3) : Error : Unexpected end of line in expression
   msg   in macro called from p.s(6)
@@ -494,16 +494,16 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .macro m a,;.endm
   exit 0
-  object 636
+  object 352
 .macro m ,a;.endm
   exit 0
-  object 636
+  object 352
 .macro m a b c;.word \a+\b+\c;.endm;m 1,2,3
   exit 0
-  object 704
+  object 420
 .macro m a=;.word \a+0;.endm;m
   exit 0
-  object 704
+  object 420
 .macro m a:req;.word \a;.endm;m
   msg p.s(2) : Error : Illegal name specified
   msg p.s(3) : Error : Syntax error in expression
@@ -522,10 +522,10 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .macro m a;x\a:;.endm;m 1;.word x1
   exit 0
-  object 808
+  object 492
 .macro m a;.word \a\a;.endm;m 2
   exit 0
-  object 704
+  object 420
 .macro m a;.word \ab;.endm;m 2
   msg p.s(3) : Error : Syntax error in expression
   msg   in macro called from p.s(5)
@@ -549,25 +549,25 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .macro m;"x";.endm
   exit 0
-  object 636
+  object 352
 .macro m;.endm;.rept 2;m;.endr
   exit 0
-  object 636
+  object 352
 .macro m;.word 1;.endm;.irp x,1,2;m;.endr
   exit 0
-  object 708
+  object 424
 .macro m;.word 1;.endm;.if 0;m;.endif
   exit 0
-  object 636
+  object 352
 .macro m;.word 1;.endm;.if 0;.purgem m;.endif;m
   exit 0
-  object 704
+  object 420
 .macro m;.word 1;.endm;.rept 0;m;.endr
   exit 0
-  object 636
+  object 352
 .macro m a;.ifc \a,x;.word 1;.else;.word 2;.endif;.endm;m x;m y
   exit 0
-  object 708
+  object 424
 .macro m a;.ifb \a;.word 1;.endif;.endm;m
   msg p.s(3) : Error : Unrecognised opcode ".ifb"
   msg   in macro called from p.s(7)
@@ -582,23 +582,23 @@ y=2;.rept y;.word 1;.endr
   exit 3
 .macro m;.word 1;.endm;x: m
   exit 0
-  object 752
+  object 436
 .macro m;.word 1;.endm;x:m
   exit 0
-  object 752
+  object 436
 .macro m;x:;.endm;m;m
   msg p.s(3) : Error : Label x multiply defined
   msg   in macro called from p.s(6)
   exit 3
 .macro m;1:;.word 1b;.endm;m;m
   exit 0
-  object 772
+  object 488
 .irp x,1;.endr;.word x
   msg p.s(4) : Error : Illegal use of string in expression
   exit 3
 .irp x,1;.endr;.irp x,2;.word \x;.endr
   exit 0
-  object 704
+  object 420
 x:;.irp x,1;.word \x;.endr
   msg p.s(3) : Error : Symbol x is already defined
   msg p.s(4) : Error : Syntax error in expression
@@ -614,93 +614,93 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .irp x,1;.endr;x=3;.word x
   exit 0
-  object 720
+  object 436
 .irp x,1;.word x+1;.endr
   msg p.s(3) : Error : Illegal use of string in expression
   exit 3
 .irp x,1;nop;.endr;.globl x
   exit 0
-  object 704
+  object 420
 .irpc x,1;.endr;.word x
   msg p.s(4) : Error : Illegal use of string in expression
   exit 3
 .irp x,1;.word \x;.endr;.irp x,1;.word \x;.endr
   exit 0
-  object 708
+  object 424
 .macro m a;.endm;.word a
   exit 0
-  object 796
+  object 492
 .macro m a;.endm;a:
   exit 0
-  object 684
+  object 368
 .macro m a;.endm;m 1;.word a
   exit 0
-  object 796
+  object 492
 .macro m a;.word a;.endm
   exit 0
-  object 636
+  object 352
 .macro m a;.endm;.irp a,1;.word \a;.endr
   exit 0
-  object 704
+  object 420
 .macro m,a;.word \a;.endm;m 1
   msg p.s(3) : Error : Unexpected end of line in expression
   msg   in macro called from p.s(5)
   exit 3
 .macro m a b,c;.word \a,\b,\c;.endm;m 1,2,3
   exit 0
-  object 712
+  object 428
 .macro m a=1,b=2;.word \a,\b;.endm;m ,5
   exit 0
-  object 708
+  object 424
 .macro m a=1,b=2;.word \a,\b;.endm;m b=5
   exit 0
-  object 708
+  object 424
 .macro m a=1,b=2;.word \a,\b;.endm;m c=5
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .macro m a=1,b=2;.word \a,\b;.endm;m a = 5
   exit 0
-  object 708
+  object 424
 .macro m a;.word \a;.endm;m 'a,b'
   exit 0
-  object 704
+  object 420
 .macro m a;.word \a;.endm;m "a",1
   exit 0
-  object 704
+  object 420
 .macro m a,b;.word \a;.word \b;.endm;m "1" ,2
   exit 0
-  object 708
+  object 424
 .macro m a,b;.word \a;.word \b;.endm;m (1),2
   exit 0
-  object 708
+  object 424
 .macro m a;.ascii "\a";.endm;m a\b
   exit 0
-  object 704
+  object 420
 .macro m a;.word \a;.endm;m \a
   msg p.s(3) : Error : Syntax error in expression
   msg   in macro called from p.s(5)
   exit 3
 .macro m;.word \9;.endm;m 1,2,3,4,5,6,7,8,9
   exit 0
-  object 704
+  object 420
 .macro m;.word \10;.endm;m 1,2,3,4,5,6,7,8,9,10
   exit 0
-  object 704
+  object 420
 .macro m a;.word \1;.endm;m 5
   exit 0
-  object 704
+  object 420
 .macro m a;.word \1+\a;.endm;m 5
   exit 0
-  object 704
+  object 420
 .macro m;.word \@;.endm;m;.irp x,1;m;.endr;m
   exit 0
-  object 712
+  object 428
 .macro m;.word \@;.word \@;.endm;m;m
   exit 0
-  object 716
+  object 432
 .macro m;.ascii "\@";.endm;m
   exit 0
-  object 704
+  object 420
 .macro m a;.word \a;.endm;m;m 1;m
   msg p.s(3) : Error : Unexpected end of line in expression
   msg   in macro called from p.s(5)
@@ -715,7 +715,7 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .macro .m;.word 1;.endm;.m
   exit 0
-  object 704
+  object 420
 .macro .m;.word 1;.endm;m
   msg p.s(5) : Error : Unrecognised opcode "m"
   exit 3
@@ -725,16 +725,16 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .macro m.x;.word 1;.endm;m.x
   exit 0
-  object 704
+  object 420
 .macro m.x;.word 1;.endm;m
   exit 0
-  object 704
+  object 420
 .macro m;.word 1;.endm;m.xyz 1
   exit 0
-  object 704
+  object 420
 .macro m a;.word \a;.endm;m.q 7
   exit 0
-  object 796
+  object 492
 .macro lw;.word 1;.endm;lw
   msg p.s(5) : Error : Unexpected end of line in expression
   exit 3
@@ -752,7 +752,7 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .macro m;.word 1;.endm;x: m;.word x
   exit 0
-  object 812
+  object 496
 .macro m;.endm;.macro M;.endm
   msg p.s(4) : Error : Attempt to redefine m as a macro
   msg p.s(5) : Error : Not legal outside macro expansion
@@ -769,25 +769,25 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .macro m a;.word \a;.endm;.rept 2;m 1;.endr
   exit 0
-  object 708
+  object 424
 .macro m;.rept 2;.word 1;.endr;.endm;m
   exit 0
-  object 708
+  object 424
 .macro m;.rept 2;.word 1;.endm;m;.endr
   exit 0
-  object 708
+  object 424
 .macro m a;.irpc c,\a;.word \c;.endr;.endm;m 12
   exit 0
-  object 708
+  object 424
 .macro m;.word 1;.exitm;.word 2;.endm;.rept 2;m;.endr
   exit 0
-  object 708
+  object 424
 .macro m;.if 1;.exitm;.endif;.word 2;.endm;m;.word 3
   exit 0
-  object 704
+  object 420
 .macro m;.if 1;.exitm;.endif;.word 2;.endm;m;.endif;.word 3
   exit 0
-  object 704
+  object 420
 .rept 2;.exitm;.endr
   msg p.s(3) : Error : Not legal outside macro expansion
   msg p.s(3) : Error : Not legal outside macro expansion
@@ -819,15 +819,15 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .macro m;.word x;.endm;m
   exit 0
-  object 796
+  object 492
 .macro m;.word 1;.endm;m;m;m
   exit 0
-  object 712
+  object 428
 .macro m;.fail 600;.endm;m
   msg p.s(3) : Warning : .fail 600
   msg   in macro called from p.s(5)
   exit 0
-  object 636
+  object 352
 .macro m;.err;.endm;m
   msg p.s(3) : Error : .err directive
   msg   in macro called from p.s(5)
@@ -838,31 +838,31 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .macro .byte;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .half;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .dword;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .float;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .double;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .ascii;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .asciiz;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .align;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .space;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .data;.word 7;.endm
   msg p.s(2) : Error : Attempt to redefine .data as a macro
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -877,46 +877,46 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .macro .globl;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .set;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .equ;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .ent;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .end;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .if;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .else;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .endif;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .rept;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .endr;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .macro;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .endm;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .include;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .section;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .rdata;.word 7;.endm
   msg p.s(2) : Error : Attempt to redefine .rdata as a macro
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -927,58 +927,58 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .macro .comm;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .lcomm;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .extern;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .file;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .frame;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .mask;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .org;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .fill;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .quad;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .octa;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .int;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .long;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .short;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .single;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .string;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .zero;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .skip;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .hword;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .sbss;.word 7;.endm
   msg p.s(2) : Error : Attempt to redefine .sbss as a macro
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -989,49 +989,49 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .macro .err;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .fail;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .abort;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .weak;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .type;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .size;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .gpword;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .cpload;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .option;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .previous;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .irp;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .exitm;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .purgem;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .eject;.word 7;.endm
   exit 0
-  object 636
+  object 352
 .macro .list;.word 7;.endm
   exit 0
-  object 636
+  object 352
 x:;.macro x;.endm
   msg p.s(3) : Error : Attempt to redefine x as a macro
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -1042,7 +1042,7 @@ x=1;.macro x;.endm
   exit 3
 .globl x;.macro x;.endm
   exit 0
-  object 636
+  object 352
 .extern x;.macro x;.endm
   msg p.s(3) : Error : Attempt to redefine x as a macro
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -1065,7 +1065,7 @@ x=1;.macro x;.endm
   exit 3
 .macro .comment;.endm
   exit 0
-  object 636
+  object 352
 .section .foo;.macro .foo;.endm
   msg p.s(3) : Error : Attempt to redefine .foo as a macro
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -1075,10 +1075,10 @@ x=1;.macro x;.endm
   exit 3
 .macro x;.endm;x=1
   exit 0
-  object 652
+  object 368
 .macro x;.endm;.globl x
   exit 0
-  object 636
+  object 352
 .macro x;.endm;.word x
   msg p.s(4) : Error : Illegal use of macro in expression
   exit 3
@@ -1088,22 +1088,22 @@ x=1;.macro x;.endm
   exit 3
 .macro x;.endm;.equ x,1
   exit 0
-  object 652
+  object 368
 .macro x;.endm;.comm x,4
   exit 0
-  object 636
+  object 352
 .macro x;.endm;.ifdef x;.word 1;.endif
   exit 0
-  object 704
+  object 420
 .macro X;.endm;X:
   exit 0
-  object 684
+  object 368
 .macro X;.endm;x:
   msg p.s(4) : Error : Label x multiply defined
   exit 3
 .macro $x;.endm;$x
   exit 0
-  object 636
+  object 352
 .macro m;.endm;.purgem m;m:
   exit 0
-  object 684
+  object 368

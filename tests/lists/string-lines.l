@@ -39,25 +39,25 @@
   exit 3
 .irp x,5;.word \x\;1;.endr
   exit 0
-  object 704
+  object 420
 .irp x,5;.word \x\;y;.endr
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .macro m a;.word \a\;1;.endm;m 5
   exit 0
-  object 704
+  object 420
 .macro m a;.ascii "c\a;b";.endm;m 5
   exit 0
-  object 704
+  object 420
 .macro m a;.ascii "c\1;2";.endm;m 5
   exit 0
-  object 704
+  object 420
 .macro m a;.ascii "c\@;2";.endm;m 5
   exit 0
-  object 704
+  object 420
 .irp x,5;.ascii "c\x;y";.endr
   exit 0
-  object 704
+  object 420
 .irp x,5;.ascii "c\;x";.endr
   msg p.s(4) : Error : Missing hex digits in escape sequence in string
   exit 3
@@ -69,22 +69,22 @@
   exit 3
 .ascii "a\x4;1"
   exit 0
-  object 704
+  object 420
 .ascii "a\1;2"
   exit 0
-  object 704
+  object 420
 .ascii "a\;n"
   exit 0
-  object 704
+  object 420
 .word 1\;2
   exit 0
-  object 704
+  object 420
 .wo\;rd 12
   exit 0
-  object 704
+  object 420
 xy=3;.word x\;y
   exit 0
-  object 720
+  object 436
 .irp xy,5;.word \x\;y;.endr
   msg p.s(4) : Error : Syntax error in expression
   exit 3
@@ -93,4 +93,4 @@ xy=3;.word x\;y
   exit 3
 .macro m a;.ascii "c\a;b";.word 5;.endm;m 5
   exit 0
-  object 708
+  object 424

@@ -108,6 +108,7 @@ struct fdr {
     uint32_t adr;
     struct lsym *syms;
     int nsyms, capsyms;
+    int nbefore_labels;     /* symbols made before its close listed labels */
     struct proc *procs;
     int nprocs, capprocs;
     int *auxend;            /* the stEnd entry of each procedure ended here */
@@ -170,7 +171,12 @@ static struct lsym *new_lsym(struct fdr *f, const char *name, int name_from)
 
 int mdebug_fdr(void)
 {
-    return cur_fdr < 0 ? 0 : cur_fdr;
+    return cur_fdr;
+}
+
+int mdebug_wanted(void)
+{
+    return opt.debug || stabs_seen;
 }
 
 /* The class of a symbol defined in S, by its section's name: only .text
@@ -202,11 +208,12 @@ static void place_class(struct lsym *l, const struct section *s)
 
 /* A file descriptor ends at the next .file or at the end of the input:
    the labels named while it was current and defined by now join it,
-   local labels too, unless they are functions or global by then.  With
-   no .file at all, the object's file symbol comes first and the
-   compiler's $-labels and numeric labels stay out.  A descriptor ended
-   by .file (AT_FILE) keeps its labels' places as they are then, before
-   an alignment that follows moves them or an equate sets them. */
+   compiler-local ones ($L...) included if .file made or ends it, unless
+   they are functions or global by then.  The first descriptor, made by
+   .file or for want of one, also takes the labels named before there was
+   any.  A descriptor ended by .file (AT_FILE) keeps its labels' places as
+   they are then, before an alignment that follows moves them or an equate
+   sets them. */
 static void fdr_close(int at_file)
 {
     struct fdr *f;
@@ -214,14 +221,11 @@ static void fdr_close(int at_file)
     if (cur_fdr < 0)
         return;
     f = &fdrs[cur_fdr];
-    if (!st.file_seen) {
-        struct lsym *l = new_lsym(f, NULL, NAME_FILE);
-        l->st = ST_STATIC;
-        l->sc = SC_ABS;
-    }
+    f->nbefore_labels = f->nsyms;
     for (s = symbols; s; s = s->next) {
         struct lsym *l;
-        if (s->fdr != cur_fdr || s->kind != SYM_LABEL || s->section || s->global || s->weak
+        int fdr = s->fdr < 0 ? 0 : s->fdr;
+        if (fdr != cur_fdr || s->kind != SYM_LABEL || s->section || s->global || s->weak
             || s->type == STT_FUNC || (!st.file_seen && s->local_label))
             continue;
         l = new_lsym(f, s->name, NAME_OWN);
@@ -495,7 +499,8 @@ void mdebug_align(uint32_t before, uint32_t after)
 void mdebug_end_input(void)
 {
     /* A source with no file descriptor yet gets one here. */
-    fdr_cur();
+    if (mdebug_wanted())
+        fdr_cur();
     fdr_close(0);
     if (open_proc >= 0 && !input_macro_open())
         msg_error_at(msg_pos(), "Missing .end directive at end of file");
@@ -887,8 +892,9 @@ static void put_lines(struct buf *out, const struct proc *pr, int start)
     }
 }
 
-/* The first and the last line of procedure PR, (unsigned long)-1 if it
-   has no statement: of its first entry and those from START on. */
+/* The line of the first statement of procedure PR and the last line of
+   that and the entries from START on, (unsigned long)-1 if it has no
+   statement. */
 static void line_range(const struct proc *pr, int start, unsigned long *lo, unsigned long *hi)
 {
     int i;
@@ -896,8 +902,6 @@ static void line_range(const struct proc *pr, int start, unsigned long *lo, unsi
     if (start < 0)
         return;
     for (i = start; i + 1 < pr->nlines; i++) {
-        if (pr->lines[i].line < *lo)
-            *lo = pr->lines[i].line;
         if (pr->lines[i].line > *hi)
             *hi = pr->lines[i].line;
     }
@@ -934,8 +938,20 @@ void mdebug_write(struct buf *out, uint32_t base, int file_sym)
             }
         }
 
+    /* With no .file at all, the file symbol is the one local symbol of
+       the object in the file descriptor, ahead of the labels. */
     for (i = 0; i < nfdrs; i++) {
         struct fdr *f = &fdrs[i];
+        if (file_sym && i == nfdrs - 1) {
+            struct lsym l;
+            new_lsym(f, NULL, NAME_FILE);
+            l = f->syms[f->nsyms - 1];
+            l.st = ST_STATIC;
+            l.sc = SC_ABS;
+            memmove(&f->syms[f->nbefore_labels + 1], &f->syms[f->nbefore_labels],
+                    (size_t)(f->nsyms - 1 - f->nbefore_labels) * sizeof *f->syms);
+            f->syms[f->nbefore_labels] = l;
+        }
         f->isym_base = isym_base;
         isym_base += f->nsyms + 2;
     }
@@ -1091,7 +1107,7 @@ void mdebug_write(struct buf *out, uint32_t base, int file_sym)
         if (s->weak && (s->kind == SYM_LABEL || s->kind == SYM_WEAKEXT))
             bits |= 4;
         put_le16(e, (uint32_t)bits);
-        put_le16(e + 2, (uint32_t)s->fdr);
+        put_le16(e + 2, (uint32_t)(s->fdr > 0 ? s->fdr : 0));
         buf_put(&exts, e, 4);
         put_symr(&exts, (uint32_t)ssext.len, (int32_t)value, st_, sc, index);
         buf_puts(&ssext, s->name);

@@ -75,10 +75,10 @@ tgei $2,bar+1 x
   exit 3
 tgei $2,x=1
   exit 0
-  object 740
+  object 436
 tgei $2,4,5
   exit 0
-  object 704
+  object 420
 andi $2,$3,4 x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -87,10 +87,10 @@ andi $2,$3,bar x y
   exit 3
 andi $2,$3,bar$3
   exit 0
-  object 820
+  object 512
 ori $2,$3,bar
   exit 0
-  object 816
+  object 512
 ori $2,$3,bar,
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -206,7 +206,7 @@ j bar x y
   exit 3
 j bar$3
   exit 0
-  object 804
+  object 496
 beq $2,$3,bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -323,7 +323,7 @@ li $4,0x10000,1
   exit 3
 addi $4,$3,bar
   exit 0
-  object 816
+  object 512
 addi $4,$3,-0x8001 x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -347,7 +347,7 @@ andi $4,$3,0x10000,1
   exit 3
 daddi $4,$3,bar
   exit 0
-  object 816
+  object 512
 daddi $4,$3,-0x8001 x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -395,7 +395,7 @@ ori $4,$3,0x10000,1
   exit 3
 slti $4,$3,bar
   exit 0
-  object 816
+  object 512
 slti $4,$3,-0x8001 x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -416,10 +416,10 @@ teqi $3,0x10000 x
   exit 3
 teqi $3,0x10000,1
   exit 0
-  object 704
+  object 420
 teq $3,bar
   exit 0
-  object 744
+  object 440
 teq $3,-0x8001 x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -431,7 +431,7 @@ tgei $3,bar+1 x
   exit 3
 tgei $3,bar,1
   exit 0
-  object 744
+  object 440
 tge $3,bar x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -440,10 +440,10 @@ tge $3,0x10000 x
   exit 3
 tge $3,0x10000,1
   exit 0
-  object 704
+  object 420
 tgeiu $3,bar
   exit 0
-  object 744
+  object 440
 tgeiu $3,-0x8001 x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -455,7 +455,7 @@ tgeu $3,bar+1 x
   exit 3
 tgeu $3,bar,1
   exit 0
-  object 744
+  object 440
 tlti $3,bar x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -464,10 +464,10 @@ tlti $3,0x10000 x
   exit 3
 tlti $3,0x10000,1
   exit 0
-  object 704
+  object 420
 tlt $3,bar
   exit 0
-  object 744
+  object 440
 tlt $3,-0x8001 x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -479,7 +479,7 @@ tltiu $3,bar+1 x
   exit 3
 tltiu $3,bar,1
   exit 0
-  object 744
+  object 440
 tltu $3,bar x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -488,10 +488,10 @@ tltu $3,0x10000 x
   exit 3
 tltu $3,0x10000,1
   exit 0
-  object 704
+  object 420
 tnei $3,bar
   exit 0
-  object 744
+  object 440
 tnei $3,-0x8001 x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -503,7 +503,7 @@ tne $3,bar+1 x
   exit 3
 tne $3,bar,1
   exit 0
-  object 744
+  object 440
 xori $4,$3,bar x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -608,7 +608,7 @@ mtsab $3,0xffff y
   exit 3
 .set nomacro;addi $4,$3,bar
   exit 0
-  object 800
+  object 496
 .set nomacro;addi $4,$3,-0x8001 x
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -632,7 +632,7 @@ mtsab $3,0xffff y
   exit 3
 .set nomacro;daddi $4,$3,bar
   exit 0
-  object 800
+  object 496
 .set nomacro;daddi $4,$3,-0x8001 x
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -680,7 +680,7 @@ mtsab $3,0xffff y
   exit 3
 .set nomacro;slti $4,$3,bar
   exit 0
-  object 800
+  object 496
 .set nomacro;slti $4,$3,-0x8001 x
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -701,10 +701,10 @@ mtsab $3,0xffff y
   exit 3
 .set nomacro;teqi $3,0x10000,1
   exit 0
-  object 704
+  object 420
 .set nomacro;teq $3,bar
   exit 0
-  object 744
+  object 440
 .set nomacro;teq $3,-0x8001 x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -716,7 +716,7 @@ mtsab $3,0xffff y
   exit 3
 .set nomacro;tgei $3,bar,1
   exit 0
-  object 744
+  object 440
 .set nomacro;tge $3,bar x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -725,10 +725,10 @@ mtsab $3,0xffff y
   exit 3
 .set nomacro;tge $3,0x10000,1
   exit 0
-  object 704
+  object 420
 .set nomacro;tgeiu $3,bar
   exit 0
-  object 744
+  object 440
 .set nomacro;tgeiu $3,-0x8001 x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -740,7 +740,7 @@ mtsab $3,0xffff y
   exit 3
 .set nomacro;tgeu $3,bar,1
   exit 0
-  object 744
+  object 440
 .set nomacro;tlti $3,bar x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -749,10 +749,10 @@ mtsab $3,0xffff y
   exit 3
 .set nomacro;tlti $3,0x10000,1
   exit 0
-  object 704
+  object 420
 .set nomacro;tlt $3,bar
   exit 0
-  object 744
+  object 440
 .set nomacro;tlt $3,-0x8001 x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -764,7 +764,7 @@ mtsab $3,0xffff y
   exit 3
 .set nomacro;tltiu $3,bar,1
   exit 0
-  object 744
+  object 440
 .set nomacro;tltu $3,bar x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -773,10 +773,10 @@ mtsab $3,0xffff y
   exit 3
 .set nomacro;tltu $3,0x10000,1
   exit 0
-  object 704
+  object 420
 .set nomacro;tnei $3,bar
   exit 0
-  object 744
+  object 440
 .set nomacro;tnei $3,-0x8001 x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -788,7 +788,7 @@ mtsab $3,0xffff y
   exit 3
 .set nomacro;tne $3,bar,1
   exit 0
-  object 744
+  object 440
 .set nomacro;xori $4,$3,bar x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -830,13 +830,13 @@ mtsah $3,%hi(bar)($4)
   exit 3
 .set nomacro;ori $2,$3,bar
   exit 0
-  object 800
+  object 496
 .set nomacro;daddiu $2,$3,bar
   exit 0
-  object 800
+  object 496
 .set nomacro;sltiu $2,$3,bar
   exit 0
-  object 800
+  object 496
 .set nomacro;li $2,bar
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
@@ -845,7 +845,7 @@ mtsah $3,%hi(bar)($4)
   exit 3
 .set nomacro;addiu $4,$3,bar
   exit 0
-  object 800
+  object 496
 .set nomacro;addiu $4,$3,0x123456789
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -881,7 +881,7 @@ mtsah $3,%hi(bar)($4)
   exit 3
 .set nomacro;daddiu $4,$3,bar+1
   exit 0
-  object 800
+  object 496
 .set nomacro;daddiu $4,$3,0x10000,1
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -914,13 +914,13 @@ mtsah $3,%hi(bar)($4)
   exit 3
 .set nomacro;ori $4,$3,bar
   exit 0
-  object 800
+  object 496
 .set nomacro;ori $4,$3,0x123456789
   msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;ori $4,$3,0x8000
   exit 0
-  object 704
+  object 420
 .set nomacro;ori $4,$3,%hi(bar) x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -947,7 +947,7 @@ mtsah $3,%hi(bar)($4)
   exit 3
 .set nomacro;slti $4,$3,bar+1
   exit 0
-  object 800
+  object 496
 .set nomacro;slti $4,$3,0x10000,1
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -974,7 +974,7 @@ mtsah $3,%hi(bar)($4)
   exit 3
 .set nomacro;li $4,0x10000
   exit 0
-  object 704
+  object 420
 .set nomacro;li $4,bar
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
@@ -983,7 +983,7 @@ mtsah $3,%hi(bar)($4)
   exit 3
 .set nomacro;li $4,0x8000
   exit 0
-  object 704
+  object 420
 .set nomacro;li $4,%hi(bar) x
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
@@ -1010,10 +1010,10 @@ mtsah $3,%hi(bar)($4)
   exit 3
 .set nomacro;teqi $4,bar+1
   exit 0
-  object 744
+  object 440
 .set nomacro;teqi $4,0x10000,1
   exit 0
-  object 704
+  object 420
 .set nomacro;teqi $4,0xffff x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -1034,22 +1034,22 @@ mtsah $3,%hi(bar)($4)
   exit 3
 .set nomacro;tgei $4,%hi(bar)
   exit 0
-  object 744
+  object 440
 .set nomacro;tgei $4,'abcdefghi' x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 .set nomacro;teq $4,0x10000
   exit 0
-  object 704
+  object 420
 .set nomacro;teq $4,bar
   exit 0
-  object 744
+  object 440
 .set nomacro;teq $4,0x123456789
   exit 0
-  object 704
+  object 420
 .set nomacro;teq $4,0x8000
   exit 0
-  object 704
+  object 420
 .set nomacro;teq $4,%hi(bar) x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -1079,7 +1079,7 @@ mtsah $3,%hi(bar)($4)
   exit 3
 .set nomacro;and $4,$3,bar+1
   exit 0
-  object 800
+  object 496
 .set nomacro;and $4,$3,0x10000,1
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -1166,10 +1166,10 @@ mtsah $3,%hi(bar)($4)
   exit 3
 .set nomacro;dsll $2,$3,32
   exit 0
-  object 704
+  object 420
 .set nomacro;dsll $2,$3,33
   exit 0
-  object 704
+  object 420
 .set nomacro;dsll $2,$3,33 x
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -1568,7 +1568,7 @@ sqc2 $vf1,$3,5
   exit 3
 .set nomacro;lw $4,%lo(bar)($3)
   exit 0
-  object 800
+  object 496
 .set nomacro;lw $4,%hi(bar)($0)
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -1586,13 +1586,13 @@ sqc2 $vf1,$3,5
   exit 3
 .set nomacro;lb $4,%hi(4)
   exit 0
-  object 704
+  object 420
 .set nomacro;lh $4,%hi(bar)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lh $4,%lo(bar)($3)
   exit 0
-  object 800
+  object 496
 .set nomacro;lh $4,%hi(bar)($0)
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -1610,13 +1610,13 @@ sqc2 $vf1,$3,5
   exit 3
 .set nomacro;sd $4,%hi(4)
   exit 0
-  object 704
+  object 420
 .set nomacro;lwc1 $f2,%hi(bar)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lwc1 $f2,%lo(bar)($3)
   exit 0
-  object 800
+  object 496
 .set nomacro;lwc1 $f2,%hi(bar)($0)
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -1634,13 +1634,13 @@ sqc2 $vf1,$3,5
   exit 3
 .set nomacro;lq $4,%hi(4)
   exit 0
-  object 704
+  object 420
 .set nomacro;sq $4,%hi(bar)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sq $4,%lo(bar)($3)
   exit 0
-  object 800
+  object 496
 .set nomacro;sq $4,%hi(bar)($0)
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
@@ -1658,14 +1658,14 @@ sqc2 $vf1,$3,5
   exit 3
 .set nomacro;lwl $4,%hi(4)
   exit 0
-  object 704
+  object 420
 lw $4,%hi(bar)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $4,%lo(bar)($3)
   exit 0
-  object 800
+  object 496
 lw $4,%hi(bar)($0)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1688,14 +1688,14 @@ lb $4,%lo(bar)
   exit 3
 lb $4,%hi(4)
   exit 0
-  object 704
+  object 420
 lh $4,%hi(bar)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lh $4,%lo(bar)($3)
   exit 0
-  object 800
+  object 496
 lh $4,%hi(bar)($0)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1718,14 +1718,14 @@ sd $4,%lo(bar)
   exit 3
 sd $4,%hi(4)
   exit 0
-  object 704
+  object 420
 lwc1 $f2,%hi(bar)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lwc1 $f2,%lo(bar)($3)
   exit 0
-  object 800
+  object 496
 lwc1 $f2,%hi(bar)($0)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1748,14 +1748,14 @@ lq $4,%lo(bar)
   exit 3
 lq $4,%hi(4)
   exit 0
-  object 704
+  object 420
 sq $4,%hi(bar)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sq $4,%lo(bar)($3)
   exit 0
-  object 800
+  object 496
 sq $4,%hi(bar)($0)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1778,4 +1778,4 @@ lwl $4,%lo(bar)
   exit 3
 lwl $4,%hi(4)
   exit 0
-  object 704
+  object 420

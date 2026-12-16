@@ -130,11 +130,11 @@ b"
 nop
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 712
+  object 428
 nop
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 712
+  object 428
 nop
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -179,7 +179,7 @@ nop
   exit 3
 nop
   exit 0
-  object 712
+  object 428
 nop
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3

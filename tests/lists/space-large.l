@@ -9,25 +9,25 @@
   exit 3
 .bss;.space -1
   exit 0
-  object 700
+  object 416
 .sbss;.space -2
   exit 0
-  object 700
+  object 416
 .lcomm x,4;.bss;.space -1
   exit 0
-  object 808
+  object 492
 .section .foo,"aw",@nobits;.space -1
   exit 0
-  object 700
+  object 416
 .bss;.space 0x80000000
   exit 0
-  object 700
+  object 416
 nor $2,$3,4
   exit 0
-  object 708
+  object 424
 xor $2,$3,r
   exit 0
-  object 812
+  object 508
 .data;.space -1
   msg p.s(3) : Error : Error writing output file. Disk full?
   exit 3

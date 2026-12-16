@@ -36,10 +36,10 @@ lw $2,4(3)
   exit 3
 lw $2,4($3 )
   exit 0
-  object 704
+  object 420
 lw $2,4( $3)
   exit 0
-  object 704
+  object 420
 lw $2,4($3,$4)
   msg p.s(2) : Error : Missing / misplaced ')' in expression
   exit 3
@@ -66,10 +66,10 @@ lw $2,4($vf3)
   exit 3
 lw $2,4($sp)
   exit 0
-  object 704
+  object 420
 lw $2,4($s8)
   exit 0
-  object 704
+  object 420
 lw $2,4($32)
   msg p.s(2) : Error : Error in base register specification
   exit 3

@@ -129,16 +129,16 @@ s.s $5,8($2)
   exit 3
 mtc1 $2,$5
   exit 0
-  object 704
+  object 420
 mfc1 $2,$5
   exit 0
-  object 704
+  object 420
 ctc1 $2,$5
   exit 0
-  object 704
+  object 420
 cfc1 $2,$5
   exit 0
-  object 704
+  object 420
 add.s $5,$f2,$f4
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -159,19 +159,19 @@ madd.s $f1,$5,$f2
   exit 3
 li.s $5,1.5
   exit 0
-  object 704
+  object 420
 lwc1 $f5,8($2)
   exit 0
-  object 704
+  object 420
 mtc1 $2,$f5
   exit 0
-  object 704
+  object 420
 mfpc $2,0
   exit 0
-  object 704
+  object 420
 mfpc $2,1
   exit 0
-  object 704
+  object 420
 mfpc $2,2
   msg p.s(2) : Error : Illegal operand value
   exit 3
@@ -183,19 +183,19 @@ mfpc $2,-1
   exit 3
 mfps $2,0
   exit 0
-  object 704
+  object 420
 mfps $2,1
   exit 0
-  object 704
+  object 420
 mtpc $2,1
   exit 0
-  object 704
+  object 420
 mtps $2,0
   exit 0
-  object 704
+  object 420
 mtps $2,1
   exit 0
-  object 704
+  object 420
 mfpc $2
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -213,37 +213,37 @@ mfpc $2,31
   exit 3
 rsqrt.s $f2,$f4
   exit 0
-  object 704
+  object 420
 rsqrt.s $f2,$f4,$f6
   exit 0
-  object 704
+  object 420
 sqrt.s $f2,$f4
   exit 0
-  object 704
+  object 420
 add.s $f2,$f4
   exit 0
-  object 704
+  object 420
 sub.s $f2,$f4
   exit 0
-  object 704
+  object 420
 mul.s $f2,$f4
   exit 0
-  object 704
+  object 420
 div.s $f2,$f4
   exit 0
-  object 704
+  object 420
 max.s $f2,$f4
   exit 0
-  object 704
+  object 420
 min.s $f2,$f4
   exit 0
-  object 704
+  object 420
 madd.s $f2,$f4
   exit 0
-  object 704
+  object 420
 msub.s $f2,$f4
   exit 0
-  object 704
+  object 420
 adda.s $f2
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -315,13 +315,13 @@ mfpc $2,-2
   exit 3
 mfpc $2,1.5
   exit 0
-  object 704
+  object 420
 mfpc $2,'a'
   msg p.s(2) : Error : Illegal operand value
   exit 3
 mfpc $2,%lo(1)
   exit 0
-  object 704
+  object 420
 mtps $2,2
   msg p.s(2) : Error : Illegal operand value
   exit 3
@@ -333,7 +333,7 @@ mfpc $2,2;nop
   exit 3
 mfpc $2,(1)
   exit 0
-  object 704
+  object 420
 mfpc $2,1+1
   msg p.s(2) : Error : Illegal operand value
   exit 3

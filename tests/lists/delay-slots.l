@@ -47,16 +47,16 @@ b 1f;b 1f;la $2,x;1:nop
   exit 3
 .set reorder;b 1f;b 1f;1:nop
   exit 0
-  object 720
+  object 436
 .set reorder;b 1f;la $2,x;1:nop
   exit 0
-  object 820
+  object 516
 .set reorder;b 1f;.set noreorder;b 1f;1:nop
   exit 0
-  object 716
+  object 432
 .set reorder;b 1f;.set noreorder;la $2,x;1:nop
   exit 0
-  object 820
+  object 516
 b 1f;.set nomacro;la $2,x;1:nop
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
@@ -104,7 +104,7 @@ b 1f
   exit 3
 b 1f;nop;b 1f;nop;1:nop
   exit 0
-  object 720
+  object 436
 b 1f;.set at;la $2,x;1:nop
   msg p.s(4) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -116,7 +116,7 @@ beq $2,$3,1f;bge $2,$3,1f;1:nop
   exit 3
 bge $2,$3,1f;nop;1:nop
   exit 0
-  object 716
+  object 432
 bge $2,$3,1f;b 1f;1:nop
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   exit 3
@@ -125,7 +125,7 @@ bge $2,$3,1f;la $2,x;1:nop
   exit 3
 .set reorder;bge $2,$3,1f;b 1f;1:nop
   exit 0
-  object 724
+  object 440
 b 1f;foo $2;b 1f;1:nop
   msg p.s(3) : Error : Unrecognised opcode "foo"
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
@@ -184,7 +184,7 @@ b 1f;b 1f
   exit 3
 b 1f;.section .data2;nop;.previous;b 1f;1:nop
   exit 0
-  object 780
+  object 496
 b 1f;.mask 0,0;b 1f;1:nop
   msg p.s(3) : Error : .mask without no corresponding .ent directive
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
@@ -205,13 +205,13 @@ b 1f;.end;b 1f;1:nop
   exit 3
 eret;eret;1:nop
   exit 0
-  object 712
+  object 428
 eret;b 1f;1:nop
   exit 0
-  object 712
+  object 428
 syscall;b 1f;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;eret;eret;1:nop
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
@@ -301,46 +301,46 @@ b 1f;mul $2,$3,1/0;1:nop
   exit 3
 b 1f;add.s $f0,$f1;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;div.s $f0,$f1,$f2;1:nop
   exit 0
-  object 712
+  object 428
 mtc1 $2,$f0;b 1f;add.s $f0,$f0,$f0;1:nop
   exit 0
-  object 716
+  object 432
 ctc1 $2,$31;b 1f;bc1t 1f;1:nop
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;ctc1 $2,$31;bc1t 1f;1:nop
   exit 0
-  object 724
+  object 440
 ctc1 $2,$31;bc1t 1f;nop;1:nop
   exit 0
-  object 724
+  object 440
 2:nop;b 2b;b 2b;1:nop
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
 2:nop;b 2b;nop;b 2b;nop
   exit 0
-  object 736
+  object 452
 2:b 2b;b 2b
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   exit 3
 b 1f;mtc1 $2,$f0;1:nop
   exit 0
-  object 712
+  object 428
 mult $2,$3;b 1f;mflo $2;1:nop
   exit 0
-  object 716
+  object 432
 div $0,$2,$3;b 1f;mflo $2;1:nop
   exit 0
-  object 716
+  object 432
 b 1f;vcallms 0;vcallms 0;1:nop
   exit 0
-  object 716
+  object 432
 div.s $f0,$f1,$f2;b 1f;nop;1:nop
   exit 0
-  object 716
+  object 432
 b 1f;.set noreorder;b 1f;1:nop
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
@@ -361,34 +361,34 @@ b 1f;x: .word 0;b 1f;1:nop
   exit 3
 b 1f;.set reorder;nop;b 1f;1:nop
   exit 0
-  object 720
+  object 436
 .set reorder;b 1f;.set noreorder;nop;b 1f;1:nop
   exit 0
-  object 720
+  object 436
 .set reorder;2:nop;b 2b;b 1f;1:nop
   exit 0
-  object 740
+  object 456
 .set reorder;mtc1 $2,$f0;b 1f;b 1f;1:nop
   exit 0
-  object 724
+  object 440
 .set reorder;beql $2,$3,1f;b 1f;1:nop
   exit 0
-  object 720
+  object 436
 .set reorder;jr $31;b 1f;1:nop
   exit 0
-  object 720
+  object 436
 .set reorder;addu $2,$3,$4;b 1f;b 1f;1:nop
   exit 0
-  object 724
+  object 440
 .set reorder;lw $2,0($3);b 1f;b 1f;1:nop
   exit 0
-  object 724
+  object 440
 .set reorder;bge $2,$3,1f;la $2,x;1:nop
   exit 0
-  object 824
+  object 520
 b 1f;.set reorder;addu $2,$3,$4;b 1f;1:nop
   exit 0
-  object 720
+  object 436
 b 1f;.set reorder;b 1f;b 1f;1:nop
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   msg p.s(5) : Error : Instruction is not allowed in a delay slot
@@ -404,7 +404,7 @@ b 1f;.set macro;li $2,0x12345;1:nop
   exit 3
 b 1f;nop;.set reorder;b 1f;1:nop
   exit 0
-  object 720
+  object 436
 b 1f;.data
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -419,7 +419,7 @@ b 1f;.data
   exit 3
 .data;b 1f;.text;nop;.data;b 1f;1:nop
   exit 0
-  object 776
+  object 492
 b 1f;li.s $f0,1.5,;1:nop
   msg p.s(3) : Error : Unexpected end of line in expression
   exit 3
@@ -473,13 +473,13 @@ b 1f;lw $2,0x123456789($3);1:nop
   exit 3
 b 1f;.set noat;li.d $f2,1.5;1:nop
   exit 0
-  object 840
+  object 556
 b 1f;.set noat;li.d $f2,0x123;1:nop
   exit 0
-  object 840
+  object 556
 b 1f;.set noat;li.s $f2,1.5;1:nop
   exit 0
-  object 836
+  object 552
 b 1f;sge $2,$3,0x123456789;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -503,37 +503,37 @@ b 1f;div $2,$3,0x123456789;1:nop
   exit 3
 b 1f;teq $2,0x123456789;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;li.d $2,6.0e-315;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;li.d $2,1e-320;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;dli $2,-0x80000000;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;dli $2,0x7fffffff;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dli $2,0x7fff0000;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;dli $2,0xffffffff80000000;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;li $2,0xffffffff80000000;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;li $2,0xffffffff7fffffff;1:nop
   exit 0
-  object 724
+  object 440
 b 1f;dli $2,0xffffffff7fffffff;1:nop
   exit 0
-  object 724
+  object 440
 b 1f;li $2,0x0000ffff00000000;1:nop
   exit 0
-  object 716
+  object 432
 b 1f;li $2,'abcd';1:nop
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -686,13 +686,13 @@ b 1f;beqz $0,1f;1:nop
   exit 3
 b 1f;move $2,$3;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;neg $2,$3;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;not $2;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;rem $2,$3,1;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -722,34 +722,34 @@ b 1f;cache 1,x;1:nop
   exit 3
 b 1f;lui $2,x;1:nop
   exit 0
-  object 804
+  object 500
 b 1f;lui $2,%hi(x);addiu $2,$2,%lo(x);1:nop
   exit 0
-  object 816
+  object 512
 b 1f;mfc0 $2,$9;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;ei;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;di;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;break;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;tlbwi;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;vnop;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;vwaitq;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;vcallmsr $vi27;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;bc0f;1:nop
   msg p.s(3) : Error : Unexpected end of line in expression
   exit 3

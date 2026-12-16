@@ -129,16 +129,16 @@ lui $2,%hi(y);.word $3
   exit 3
 .data;.rdata;.text;.word 1;.rdata;.word 2;.data;.word 3
   exit 0
-  object 836
+  object 552
 .rdata;.data;.text;.word 1;.rdata;.word 2;.data;.word 3
   exit 0
-  object 836
+  object 552
 .sdata;.rdata;.data;.word 4;.text;.word 1;.rdata;.word 2;.sdata;.word 3
   exit 0
-  object 904
+  object 620
 .section .foo;.word 5;.data;.word 4;.text;.word 1
   exit 0
-  object 836
+  object 552
 .half x;x=0x10000;.word z;z=z+1
   msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
@@ -345,7 +345,7 @@ lui $2,%hi(x);x=0x10;.half y;y=0x10000
   exit 3
 .half y;y=0x10000;.word x-y;x:;y=4
   exit 0
-  object 832
+  object 516
 .word $3;.word z;z=z
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

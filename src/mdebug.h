@@ -2,7 +2,7 @@
    numbers and the external symbols, in the symbolic header layout of
    MIPS objects.
 
-   Every object has the section.  Each
+   The section is written under -g or when the source has stabs.  Each
    .file starts a file descriptor; without one, a single descriptor
    named after the input is made when first needed.  A descriptor holds
    local symbols: the stabs in the order they were read (each tagged
@@ -37,8 +37,8 @@ void mdebug_stabn(const char *p);
 void mdebug_stabd(const char *p);
 void mdebug_livereg(const char *p);
 
-/* The index of the file descriptor a symbol named now belongs to: a
-   symbol named before the first one belongs to it. */
+/* The index of the file descriptor a symbol named now belongs to, or
+   -1 before the first one. */
 int mdebug_fdr(void);
 
 /* Before a statement that is not blank: note its line and the place it
@@ -60,6 +60,8 @@ void mdebug_finish(void);
 /* Second pass, after that: stop if the line numbers of a procedure, whose
    places go backwards from one section to another, cannot be written. */
 void mdebug_check_lines(void);
+/* Does the object get a .mdebug? */
+int mdebug_wanted(void);
 
 /* Append the section to OUT, which places it at file offset BASE (the
    section's offsets are file offsets).  FILE_SYM is set when the object

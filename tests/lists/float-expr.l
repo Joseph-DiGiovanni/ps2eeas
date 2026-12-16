@@ -9,34 +9,34 @@
   exit 3
 .float 1+1
   exit 0
-  object 704
+  object 420
 .float 2*3
   exit 0
-  object 704
+  object 420
 .float (1)
   exit 0
-  object 704
+  object 420
 .float 1.5+1
   exit 0
-  object 704
+  object 420
 .float 3/2
   exit 0
-  object 704
+  object 420
 .float 7/2.0
   exit 0
-  object 704
+  object 420
 .float -(1.5)
   exit 0
-  object 704
+  object 420
 .float ~1
   exit 0
-  object 704
+  object 420
 .float 1<<2
   exit 0
-  object 704
+  object 420
 .float 5%3
   exit 0
-  object 704
+  object 420
 .float 5.5%3
   msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
@@ -51,25 +51,25 @@
   exit 3
 .float (1.5+1)*2
   exit 0
-  object 704
+  object 420
 .float 1<2
   exit 0
-  object 704
+  object 420
 .float 0x10
   exit 0
-  object 704
+  object 420
 .float 0xffffffff
   exit 0
-  object 704
+  object 420
 .float 1e3
   exit 0
-  object 704
+  object 420
 .float 1.e3
   exit 0
-  object 704
+  object 420
 .float 1e-3
   exit 0
-  object 704
+  object 420
 .float 1.5e
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -81,19 +81,19 @@
   exit 3
 .float !0
   exit 0
-  object 704
+  object 420
 .float "a"
   exit 0
-  object 704
+  object 420
 .float 'a'
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 .float %101
   exit 0
-  object 704
+  object 420
 .float 1 + 1
   exit 0
-  object 704
+  object 420
 .float 1/0
   msg p.s(2) : Error : Division by zero
   exit 3
@@ -102,25 +102,25 @@
   exit 3
 .float 1e40
   exit 0
-  object 704
+  object 420
 .float 1e-40
   exit 0
-  object 704
+  object 420
 .float 1e-50
   exit 0
-  object 704
+  object 420
 .float 10000000000
   exit 0
-  object 704
+  object 420
 .float 0.1+0.2
   exit 0
-  object 704
+  object 420
 .float 65536*65536
   exit 0
-  object 704
+  object 420
 .float 4294967296
   exit 0
-  object 704
+  object 420
 .float x+4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -135,25 +135,25 @@
   exit 3
 .float y;y=3
   exit 0
-  object 720
+  object 436
 .float y+0.5;y=3
   exit 0
-  object 720
+  object 436
 .float y*2;y=1.5
   exit 0
-  object 720
+  object 436
 .float y;y=x+1
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 y=1.5;.float y*2
   exit 0
-  object 720
+  object 436
 y=2.5;y=y+1;.float y
   exit 0
-  object 720
+  object 436
 .equ y,1.5;.float y
   exit 0
-  object 720
+  object 436
 y=x+1.5
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
@@ -165,16 +165,16 @@ y=x+1.5
   exit 3
 .double 1.0/3
   exit 0
-  object 712
+  object 428
 .double 0.1+0.2
   exit 0
-  object 712
+  object 428
 .double 1e400
   exit 0
-  object 712
+  object 428
 .double 1e-320
   exit 0
-  object 712
+  object 428
 .double y;y=x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -186,37 +186,37 @@ y=x+1.5
   exit 3
 .word 1.5
   exit 0
-  object 704
+  object 420
 .word 2.5+1
   exit 0
-  object 704
+  object 420
 .word -1.5
   exit 0
-  object 704
+  object 420
 .word 3.9
   exit 0
-  object 704
+  object 420
 .word -3.9
   exit 0
-  object 704
+  object 420
 .word 0.5
   exit 0
-  object 704
+  object 420
 .byte 1.5
   exit 0
-  object 704
+  object 420
 .half 2.7
   exit 0
-  object 704
+  object 420
 .dword 1.5
   exit 0
-  object 712
+  object 428
 .word 1e10
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 1.
   exit 0
-  object 704
+  object 420
 .word 1.e
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -231,31 +231,31 @@ y=x+1.5
   exit 3
 .word 08.5
   exit 0
-  object 704
+  object 420
 .word 07.5
   exit 0
-  object 704
+  object 420
 .word 1E-1
   exit 0
-  object 704
+  object 420
 .word x+1.5
   exit 0
-  object 796
+  object 492
 .word y;y=1.5
   exit 0
-  object 720
+  object 436
 y=1.5;.word y
   exit 0
-  object 720
+  object 436
 li $2,1.5
   exit 0
-  object 704
+  object 420
 addiu $2,$3,1.5
   exit 0
-  object 704
+  object 420
 lw $2,1.5($3)
   exit 0
-  object 704
+  object 420
 .space 1.5
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -273,4 +273,4 @@ lw $2,1.5($3)
   exit 3
 .space 2,1.5
   exit 0
-  object 704
+  object 420

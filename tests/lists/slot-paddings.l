@@ -60,7 +60,7 @@
   exit 3
 .set noreorder;1:b .+8;.set nomacro;dli $2,x
   exit 0
-  object 932
+  object 628
 .set noreorder;1:b .+8;.set nomacro;la $2,x
   msg p.s(5) : Error : Macro expansion is disabled
   exit 3
@@ -69,7 +69,7 @@
   exit 3
 .set noreorder;1:b .+8;.set nomacro;mfc1 $2,$f3
   exit 0
-  object 708
+  object 424
 .set noreorder;1:b .+8;.set nomacro;sge $2,$3,$4
   msg p.s(5) : Error : Macro expansion is disabled
   exit 3
@@ -127,7 +127,7 @@
   exit 3
 .set noreorder;1:ctc1 $2,$31;.set nomacro;bnez $2,1b
   exit 0
-  object 724
+  object 440
 .set noreorder;.set nomacro;1:ctc1 $2,$31;b 32;bc1f 1b;bnez $2,1b
   msg p.s(6) : Error : Macro expansion is disabled
   msg p.s(7) : Error : Macro expansion is disabled
@@ -143,13 +143,13 @@
   exit 3
 .set noreorder;.set nomacro;1:b 1b;nop
   exit 0
-  object 728
+  object 444
 .set noreorder;.set nomacro;1:nop;b 1b;nop
   msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 .set nomacro;1:b 1b;nop
   exit 0
-  object 732
+  object 448
 .set nomacro;1:nop;b 1b;nop
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
@@ -215,70 +215,70 @@
   exit 3
 x=y+4;x=x+1;y=3;.set nomacro;li $2,x
   exit 0
-  object 740
+  object 456
 x=y+4;y=3;.set nomacro;li $2,x
   exit 0
-  object 740
+  object 456
 x=y+4;x=x+1;y=3;li $2,x
   exit 0
-  object 740
+  object 456
 x=y+4;x=x+1;y=3;.set nomacro;li $2,x;li $2,x
   exit 0
-  object 744
+  object 460
 x=y+4;x=x+1;y=3;.set nomacro;addiu $2,$3,x
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=y+4;x=x+1;y=3;.set nomacro;li $2,x+0
   exit 0
-  object 740
+  object 456
 x=y+4;x=x+1;y=3;.word x;.word x
   exit 0
-  object 744
+  object 460
 x=y+4;x=x+1;y=3;x=x+1;.set nomacro;li $2,x
   exit 0
-  object 740
+  object 456
 x=y+4;y=3;x=x+1;.set nomacro;li $2,x
   exit 0
-  object 740
+  object 456
 x=y+4;z=x+1;y=3;.set nomacro;li $2,x
   exit 0
-  object 756
+  object 472
 x=y+4;z=x+1;y=3;.set nomacro;li $2,z
   exit 0
-  object 756
+  object 472
 x=y+4;z=x+1;y=3;.set nomacro;li $2,z;li $2,x
   exit 0
-  object 760
+  object 476
 y=3;.set nomacro;li $2,y
   exit 0
-  object 720
+  object 436
 y=3;x=y;.set nomacro;li $2,x
   exit 0
-  object 740
+  object 456
 x=y;y=3;.set nomacro;li $2,x
   msg p.s(5) : Error : Macro expansion is disabled
   exit 3
 x=y*4;y=3;.set nomacro;li $2,x
   exit 0
-  object 740
+  object 456
 x=y*4;x=x*2;y=3;.set nomacro;li $2,x
   exit 0
-  object 740
+  object 456
 x=y+4;x=x+1;y=3;.if x==8;nop;.endif
   exit 0
-  object 740
+  object 456
 x=y+4;y=3;.if x==7;nop;.endif
   exit 0
-  object 740
+  object 456
 x=y+4;y=3;.set nomacro;li $2,x;li $2,x
   exit 0
-  object 744
+  object 460
 x=y+4;x=x+1;y=3;.space x
   exit 0
-  object 744
+  object 460
 x=y+4;x=x+1;y=3;.word 1;.set nomacro;li $2,x
   exit 0
-  object 744
+  object 460
 x=y+4;x=x+1;y=3;seq 5,6,cs;.set nomacro;li $2,x
   msg p.s(5) : Error : Illegal addressing mode
   msg p.s(7) : Error : Macro expansion is disabled
@@ -291,13 +291,13 @@ x=y+4;x=x+1;y=3;seq 5,6,7;.set nomacro;li $2,x
   exit 3
 x=y+4;x=x+1;y=3;.word 1,2,3;.set nomacro;li $2,x
   exit 0
-  object 752
+  object 468
 x=y+4;x=x+1;y=3;.word 1+1;.set nomacro;li $2,x
   exit 0
-  object 744
+  object 460
 x=y+4;x=x+1;y=3;.word cs;.set nomacro;li $2,x
   exit 0
-  object 836
+  object 532
 x=y+4;x=x+1;y=3;.word cs+1;.set nomacro;li $2,x
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3

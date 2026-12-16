@@ -11,7 +11,7 @@
   exit 3
 .set nomacro;mtc1 $0,$f0;nop;s.s $f0,x
   exit 0
-  object 804
+  object 500
 .set nomacro;mtc1 $0,$f0;s.s $f0,x
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
@@ -109,7 +109,7 @@
   exit 3
 mtc1 $0,$f0;.set nomacro;swc1 $f0,0($2)
   exit 0
-  object 712
+  object 428
 ctc2 $1 x,$2
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Missing / misplaced comma

@@ -3,34 +3,34 @@ li.d $f4,0x1p-1022
   exit 3
 li.d $f4,0x10
   exit 0
-  object 708
+  object 424
 li.s $f4,0x10
   exit 0
-  object 708
+  object 424
 li.s $f4,0x1p3
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 li.d $f4,1e-320
   exit 0
-  object 704
+  object 420
 li.d $f4,1.0e-310
   exit 0
-  object 704
+  object 420
 li.d $f4,1e400
   exit 0
-  object 708
+  object 424
 li.d $f4,-1e400
   exit 0
-  object 708
+  object 424
 li.s $f4,1e40
   exit 0
-  object 708
+  object 424
 li.s $f4,1e-50
   exit 0
-  object 704
+  object 420
 li.s $f4,1e-40
   exit 0
-  object 712
+  object 428
 li.s $f4,1.5e
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -54,13 +54,13 @@ li.s $f4,'a'
   exit 3
 li.s $f2,1+1
   exit 0
-  object 708
+  object 424
 li.d $f2,1+1
   exit 0
-  object 708
+  object 424
 li.d $f2,1.5*2
   exit 0
-  object 708
+  object 424
 li.s $f2,y;y=2
   msg p.s(2) : Error : Operand must be a constant
   exit 3
@@ -72,7 +72,7 @@ li.d $f4,x
   exit 3
 y=1.5;li.s $f2,y
   exit 0
-  object 724
+  object 440
 li.s $f2,
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -114,7 +114,7 @@ addu $2,$3,$4 x
   exit 3
 addu $2,$3,$4x
   exit 0
-  object 816
+  object 512
 add.s $f1,$f2,$f3x
   msg p.s(2) : Error : Illegal addressing mode
   exit 3

@@ -1,6 +1,6 @@
 add.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 add.d $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -24,7 +24,7 @@ add. $f1,$f2,$f3
   exit 3
 add.S $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 add.ss $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -63,7 +63,7 @@ add.x
   exit 3
 sub.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 sub.d $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -87,7 +87,7 @@ sub. $f1,$f2,$f3
   exit 3
 sub.S $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 sub.ss $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -126,7 +126,7 @@ sub.x
   exit 3
 mul.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 mul.d $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -150,7 +150,7 @@ mul. $f1,$f2,$f3
   exit 3
 mul.S $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 mul.ss $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -189,7 +189,7 @@ mul.x
   exit 3
 div.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 div.d $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -213,7 +213,7 @@ div. $f1,$f2,$f3
   exit 3
 div.S $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 div.ss $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -252,7 +252,7 @@ div.x
   exit 3
 max.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 max.d $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -276,7 +276,7 @@ max. $f1,$f2,$f3
   exit 3
 max.S $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 max.ss $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -315,7 +315,7 @@ max.x
   exit 3
 min.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 min.d $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -339,7 +339,7 @@ min. $f1,$f2,$f3
   exit 3
 min.S $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 min.ss $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -378,7 +378,7 @@ min.x
   exit 3
 madd.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 madd.d $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -402,7 +402,7 @@ madd. $f1,$f2,$f3
   exit 3
 madd.S $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 madd.ss $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -441,7 +441,7 @@ madd.x
   exit 3
 msub.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 msub.d $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -465,7 +465,7 @@ msub. $f1,$f2,$f3
   exit 3
 msub.S $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 msub.ss $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -504,7 +504,7 @@ msub.x
   exit 3
 rsqrt.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 rsqrt.d $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -528,7 +528,7 @@ rsqrt. $f1,$f2,$f3
   exit 3
 rsqrt.S $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 rsqrt.ss $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -567,7 +567,7 @@ rsqrt.x
   exit 3
 sqrt.s $f1,$f2
   exit 0
-  object 704
+  object 420
 sqrt.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -591,7 +591,7 @@ sqrt. $f1,$f2
   exit 3
 sqrt.S $f1,$f2
   exit 0
-  object 704
+  object 420
 sqrt.ss $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -630,7 +630,7 @@ sqrt.x
   exit 3
 abs.s $f1,$f2
   exit 0
-  object 704
+  object 420
 abs.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -654,7 +654,7 @@ abs. $f1,$f2
   exit 3
 abs.S $f1,$f2
   exit 0
-  object 704
+  object 420
 abs.ss $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -693,7 +693,7 @@ abs.x
   exit 3
 mov.s $f1,$f2
   exit 0
-  object 704
+  object 420
 mov.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -717,7 +717,7 @@ mov. $f1,$f2
   exit 3
 mov.S $f1,$f2
   exit 0
-  object 704
+  object 420
 mov.ss $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -756,7 +756,7 @@ mov.x
   exit 3
 neg.s $f1,$f2
   exit 0
-  object 704
+  object 420
 neg.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -780,7 +780,7 @@ neg. $f1,$f2
   exit 3
 neg.S $f1,$f2
   exit 0
-  object 704
+  object 420
 neg.ss $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -819,7 +819,7 @@ neg.x
   exit 3
 adda.s $f1,$f2
   exit 0
-  object 704
+  object 420
 adda.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -843,7 +843,7 @@ adda. $f1,$f2
   exit 3
 adda.S $f1,$f2
   exit 0
-  object 704
+  object 420
 adda.ss $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -882,7 +882,7 @@ adda.x
   exit 3
 suba.s $f1,$f2
   exit 0
-  object 704
+  object 420
 suba.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -906,7 +906,7 @@ suba. $f1,$f2
   exit 3
 suba.S $f1,$f2
   exit 0
-  object 704
+  object 420
 suba.ss $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -945,7 +945,7 @@ suba.x
   exit 3
 mula.s $f1,$f2
   exit 0
-  object 704
+  object 420
 mula.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -969,7 +969,7 @@ mula. $f1,$f2
   exit 3
 mula.S $f1,$f2
   exit 0
-  object 704
+  object 420
 mula.ss $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -1008,7 +1008,7 @@ mula.x
   exit 3
 madda.s $f1,$f2
   exit 0
-  object 704
+  object 420
 madda.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -1032,7 +1032,7 @@ madda. $f1,$f2
   exit 3
 madda.S $f1,$f2
   exit 0
-  object 704
+  object 420
 madda.ss $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -1071,7 +1071,7 @@ madda.x
   exit 3
 msuba.s $f1,$f2
   exit 0
-  object 704
+  object 420
 msuba.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -1095,7 +1095,7 @@ msuba. $f1,$f2
   exit 3
 msuba.S $f1,$f2
   exit 0
-  object 704
+  object 420
 msuba.ss $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -1134,13 +1134,13 @@ msuba.x
   exit 3
 cvt.s.s $f1,$f2
   exit 0
-  object 704
+  object 420
 cvt.s.d $f1,$f2
   exit 0
-  object 704
+  object 420
 cvt.s.w $f1,$f2
   exit 0
-  object 704
+  object 420
 cvt.s.l $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -1158,7 +1158,7 @@ cvt.s. $f1,$f2
   exit 3
 cvt.s.S $f1,$f2
   exit 0
-  object 704
+  object 420
 cvt.s.ss $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -1197,7 +1197,7 @@ cvt.s.x
   exit 3
 cvt.w.s $f1,$f2
   exit 0
-  object 704
+  object 420
 cvt.w.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -1221,7 +1221,7 @@ cvt.w. $f1,$f2
   exit 3
 cvt.w.S $f1,$f2
   exit 0
-  object 704
+  object 420
 cvt.w.ss $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2199,7 +2199,7 @@ movf.x
   exit 3
 c.f.s $f1,$f2
   exit 0
-  object 704
+  object 420
 c.f.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2217,7 +2217,7 @@ c.f.ps $f1,$f2
   exit 3
 c.f.S $f1,$f2
   exit 0
-  object 704
+  object 420
 c.f.ob $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2247,7 +2247,7 @@ c.un.ob $f1,$f2
   exit 3
 c.eq.s $f1,$f2
   exit 0
-  object 704
+  object 420
 c.eq.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2265,7 +2265,7 @@ c.eq.ps $f1,$f2
   exit 3
 c.eq.S $f1,$f2
   exit 0
-  object 704
+  object 420
 c.eq.ob $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2295,7 +2295,7 @@ c.ueq.ob $f1,$f2
   exit 3
 c.olt.s $f1,$f2
   exit 0
-  object 704
+  object 420
 c.olt.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2313,7 +2313,7 @@ c.olt.ps $f1,$f2
   exit 3
 c.olt.S $f1,$f2
   exit 0
-  object 704
+  object 420
 c.olt.ob $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2343,7 +2343,7 @@ c.ult.ob $f1,$f2
   exit 3
 c.ole.s $f1,$f2
   exit 0
-  object 704
+  object 420
 c.ole.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2361,7 +2361,7 @@ c.ole.ps $f1,$f2
   exit 3
 c.ole.S $f1,$f2
   exit 0
-  object 704
+  object 420
 c.ole.ob $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2487,7 +2487,7 @@ c.ngl.ob $f1,$f2
   exit 3
 c.lt.s $f1,$f2
   exit 0
-  object 704
+  object 420
 c.lt.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2505,7 +2505,7 @@ c.lt.ps $f1,$f2
   exit 3
 c.lt.S $f1,$f2
   exit 0
-  object 704
+  object 420
 c.lt.ob $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2535,7 +2535,7 @@ c.nge.ob $f1,$f2
   exit 3
 c.le.s $f1,$f2
   exit 0
-  object 704
+  object 420
 c.le.d $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2553,7 +2553,7 @@ c.le.ps $f1,$f2
   exit 3
 c.le.S $f1,$f2
   exit 0
-  object 704
+  object 420
 c.le.ob $f1,$f2
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2685,22 +2685,22 @@ dmult.x $2,$3
   exit 3
 c.EQ.s $f1,$f2
   exit 0
-  object 704
+  object 420
 C.eq.s $f1,$f2
   exit 0
-  object 704
+  object 420
 cvt.S.w $f1,$f2
   exit 0
-  object 704
+  object 420
 cvt.W.s $f1,$f2
   exit 0
-  object 704
+  object 420
 cvt.s.W $f1,$f2
   exit 0
-  object 704
+  object 420
 cvt.s.D $f1,$f2
   exit 0
-  object 704
+  object 420
 cvt.D.s $f1,$f2
   msg p.s(2) : Error : Opcode not available for this processor
   exit 3
@@ -2709,7 +2709,7 @@ cvt.s.d $f1
   exit 3
 ADD.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 Add.X $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -2718,13 +2718,13 @@ sync.x
   exit 3
 sync.l
   exit 0
-  object 704
+  object 420
 li.s $f1,1
   exit 0
-  object 708
+  object 424
 li.d $f1,1
   exit 0
-  object 708
+  object 424
 li.x $f1,1
   msg p.s(2) : Error : Unrecognised opcode
   exit 3
@@ -2733,16 +2733,16 @@ li. $f1,1
   exit 3
 l.s $f1,0($2)
   exit 0
-  object 704
+  object 420
 l.d $f1,0($2)
   exit 0
-  object 704
+  object 420
 l.x $f1,0($2)
   msg p.s(2) : Error : Opcode not recognised
   exit 3
 s.d $f1,0($2)
   exit 0
-  object 704
+  object 420
 s.x $f1,0($2)
   msg p.s(2) : Error : Opcode not recognised
   exit 3
@@ -2769,13 +2769,13 @@ nop.x
   exit 3
 pmfhl.lw $2
   exit 0
-  object 704
+  object 420
 pmfhl.x $2
   msg p.s(2) : Error : Unrecognised format specifier
   exit 3
 pmthl.lw $2
   exit 0
-  object 704
+  object 420
 pmthl.x $2
   msg p.s(2) : Error : Unrecognised format specifier
   exit 3

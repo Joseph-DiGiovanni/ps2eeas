@@ -15,16 +15,16 @@ pintoh $4,$5,$6
   exit 3
 pexeh $4,$5
   exit 0
-  object 704
+  object 420
 div1 $4,$3
   exit 0
-  object 704
+  object 420
 divu1 $4,$3
   exit 0
-  object 704
+  object 420
 div1 $0,$4,$3
   exit 0
-  object 704
+  object 420
 divu1 $0,$3
   exit 0
-  object 704
+  object 420

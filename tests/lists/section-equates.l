@@ -1,6 +1,6 @@
 .bss;.word x
   exit 0
-  object 792
+  object 488
 .bss; lui $4,%hi(5)
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
@@ -10,100 +10,100 @@ lui $4,%hi(x)
   exit 3
 x=foo;.section foo
   exit 0
-  object 672
+  object 368
 x=foo;.section foo;.word 1
   exit 0
-  object 736
+  object 432
 x=foo;.section foo;.word x
   exit 0
-  object 792
+  object 488
 x=foo;.section foo;.word foo
   exit 0
-  object 792
+  object 488
 .word foo;.section foo;.word 1
   exit 0
-  object 824
+  object 540
 x=foo;y=x;.section foo
   exit 0
-  object 708
+  object 388
 x=foo;.section foo;x=5
   exit 0
-  object 652
+  object 368
 x=foo;.word x;.section foo;.word 1
   exit 0
-  object 860
+  object 556
 x=foo;.globl x;.section foo
   exit 0
-  object 672
+  object 368
 x=foo;.globl foo;.section foo
   exit 0
-  object 672
+  object 368
 x=foo;.globl foo
   exit 0
-  object 712
+  object 388
 x=foo+4;.section foo
   exit 0
-  object 672
+  object 368
 x=foo;.section foo,"aw"
   exit 0
-  object 672
+  object 368
 x=foo;.data
   exit 0
-  object 712
+  object 388
 x=.data
   exit 0
-  object 684
+  object 368
 x=.foo;.section .foo
   exit 0
-  object 672
+  object 368
 .globl foo;.section foo
   exit 0
-  object 636
+  object 352
 x=foo;.pushsection foo
   msg p.s(3) : Error : Unrecognised opcode ".pushsection"
   exit 3
 x=.sdata;.sdata
   exit 0
-  object 684
+  object 368
 x=foo;foo:
   exit 0
-  object 728
+  object 388
 x=foo;.comm foo,4
   exit 0
-  object 712
+  object 388
 x=4+foo;.section foo
   exit 0
-  object 672
+  object 368
 x=foo-4;.section foo
   exit 0
-  object 672
+  object 368
 x=foo+0;.section foo
   exit 0
-  object 672
+  object 368
 x=foo+4+y;.section foo;y=5
   exit 0
-  object 692
+  object 388
 x=foo+y;.section foo;y=5
   exit 0
-  object 692
+  object 388
 x=foo+y;.section y;foo=4
   exit 0
-  object 692
+  object 388
 x=foo+y;.section y;foo:
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=foo+4;.section foo;.globl x
   exit 0
-  object 672
+  object 368
 x=foo+0x100000000;.section foo
   exit 0
-  object 672
+  object 368
 x=foo+1.;.section foo
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=foo*1;.section foo
   exit 0
-  object 672
+  object 368
 x=foo*2;.section foo
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
@@ -112,25 +112,25 @@ x=%lo(foo);.section foo
   exit 3
 x=foo;.section foo;.file 1"a";.file 2"b";.word x
   exit 0
-  object 840
+  object 468
 x=foo+4;.section foo;.file 1"a";.file 2"b";.word x
   exit 0
-  object 852
+  object 468
 x=y;y=foo;.section foo;.word x,y
   exit 0
-  object 840
+  object 520
 x=y+4;y=.
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=foo;.weak x;.section foo
   exit 0
-  object 672
+  object 368
 x=foo;.type x,@object;.size x,4;.section foo;.word 1
   exit 0
-  object 736
+  object 432
 x=foo-4;foo=9
   exit 0
-  object 672
+  object 388
 x=foo-4;foo:
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
@@ -142,37 +142,37 @@ x=y-4;y=foo-4;.section foo
   exit 3
 x=foo-y;y=4;.section foo
   exit 0
-  object 692
+  object 388
 x=foo-y;y=4
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=foo-foo;.section foo
   exit 0
-  object 652
+  object 368
 x=.-foo;.section foo
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=foo-4-4;.section foo
   exit 0
-  object 672
+  object 368
 x=foo+4-4;.section foo
   exit 0
-  object 672
+  object 368
 x=foo-4+4;.section foo
   exit 0
-  object 672
+  object 368
 x=foo-4+4;foo:
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=foo-4;.section foo;.file 1"a";.file 2"b"
   exit 0
-  object 732
+  object 348
 x=q-4;.file 1"a";.file 2"b"
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=foo-4;y=foo+2;z=1;.section foo;.word 1
   exit 0
-  object 788
+  object 468
 x=y-4;y=.+3
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3

@@ -72,16 +72,16 @@
   exit 3
 .org 4;.word 1
   exit 0
-  object 704
+  object 420
 .word 2;.org 8;.word 1
   exit 0
-  object 708
+  object 424
 .org 4,1
   exit 0
-  object 636
+  object 352
 .space 4,x;x=1
   exit 0
-  object 720
+  object 436
 .space 4,x;x=300
   msg p.s(2) : Error : Value out of range
   exit 3

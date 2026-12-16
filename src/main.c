@@ -32,7 +32,7 @@ static const char *const help[] = {
     "-a[list-options]     produce listing (not implemented)",
     "--defsym sym=value   define integer symbol",
     "-G<size>             set size of data items placed in.sdata/.sbss",
-    "--gstabs             produce stabs debug info",
+    "-g                   produce debug info",
     "--help               print help",
     "-I directory         specify directory to search for include files",
     "-L                   output local symbol information",
@@ -294,8 +294,7 @@ static int read_level(const char **p)
     return 1;
 }
 
-/* Options of other assemblers, accepted and ignored.  The debugging
-   information is always written. */
+/* Options of other assemblers, accepted and ignored. */
 static const char *const ignored[] = {
     "--gstabs", "-O", "-w", "-f", "-K", "-X", "-Z", "-D", "-J", "-M", "-nocpp",
     "--trap", "--no-trap", "--break", "--no-break", "--statistics",
@@ -387,12 +386,11 @@ static int read_option(const char *w)
         return 1;
     }
     if (w[1] == 'g' && (!w[2] || all_digits(w + 2))) {
-        /* A level other than 0 keeps the local labels as -L does. */
+        /* The debugging information is written unless the level is 0. */
         p = w[2] ? start + 2 : NULL;
         if (!w[2] && !read_level(&p))
             return option_error(start);
-        if (!p || sym_number(p) != 0)
-            opt.keep_locals = 1;
+        opt.debug = !p || sym_number(p) != 0;
         return 1;
     }
     if (is_ignored(w))
@@ -510,7 +508,8 @@ int main(int argc, char **argv)
         msg_exit();
     sect_finish();
     /* Data in a NOBITS section stops the object where it was found. */
-    if (!elf_write(input_name(), asm_partial ? asm_written : -1, asm_partial ? asm_stop : -1)) {
+    if (!elf_write(input_name(), mdebug_wanted(), asm_partial ? asm_written : -1,
+                   asm_partial ? asm_stop : -1)) {
         msg_error_alone("Error writing output file. Disk full?");
         msg_exit();
     }

@@ -24,10 +24,10 @@ break 0x400,1
   exit 3
 break 1,0x400
   exit 0
-  object 704
+  object 420
 break 1,0x3ff
   exit 0
-  object 704
+  object 420
 break 1,1+x
   msg p.s(2) : Error : Operand must be a constant
   exit 3
@@ -66,10 +66,10 @@ break 1,2,3
   exit 3
 break 1.5
   exit 0
-  object 704
+  object 420
 break 1,1.5
   exit 0
-  object 704
+  object 420
 break 0xfffff,%hi(x)
   msg p.s(2) : Error : Operand must be a constant
   exit 3
@@ -108,13 +108,13 @@ break x;x=1
   exit 3
 x=1;break 1,x
   exit 0
-  object 720
+  object 436
 x=1;break x
   exit 0
-  object 720
+  object 436
 x=1;break x,x
   exit 0
-  object 720
+  object 436
 break 1,x-x
   msg p.s(2) : Error : Operand must be a constant
   exit 3
@@ -330,7 +330,7 @@ pref -1,%hi(y)($3)
   exit 3
 pref 1,%hi(0x12345678)($3)
   exit 0
-  object 704
+  object 420
 pref x,%hi(0x12345678)($3)
   msg p.s(2) : Error : Hint code must be a constant
   exit 3
@@ -375,13 +375,13 @@ pref 1,%hi(y)+1($3)
   exit 3
 pref 1,%hi(y)($3);y=4
   exit 0
-  object 720
+  object 436
 pref 1,-0x8000($3)
   exit 0
-  object 704
+  object 420
 pref 1,-0x8001($3)
   exit 0
-  object 704
+  object 420
 pref 1,-0x18000($3)
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -402,10 +402,10 @@ pref 1,0x18000($3)
   exit 3
 pref 1,%hi(y)($3);y=0x12348678
   exit 0
-  object 720
+  object 436
 pref 1,%hi(y)($3);y=0x8000
   exit 0
-  object 720
+  object 436
 pref 1,%hi(y)($3);y=L;L:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -417,10 +417,10 @@ L:;pref 1,%hi(L)($3)
   exit 3
 pref 1,%hi(y+1)($3);y=0x12348678
   exit 0
-  object 720
+  object 436
 pref 1,%hi(y*2)($3);y=0x12348678
   exit 0
-  object 720
+  object 436
 pref 1,%hi(y*2)($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -438,16 +438,16 @@ pref 1,%hi(y)($3);.comm y,4
   exit 3
 pref 1,%lo(y)($3);y=0x12348678
   exit 0
-  object 720
+  object 436
 pref 1,%lo(y)($3)
   exit 0
-  object 796
+  object 492
 pref 1,%lo(L)($3);L:
   exit 0
-  object 808
+  object 492
 pref 1,%hi(y)($3);y=0x123456789
   exit 0
-  object 720
+  object 436
 pref 1,%hi(y)($3);y=1.5
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
@@ -468,4 +468,4 @@ pref 1,%hi(y),($3)
   exit 3
 cache 1,%hi(0x12348678)($3)
   exit 0
-  object 704
+  object 420

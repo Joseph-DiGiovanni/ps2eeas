@@ -65,10 +65,10 @@ x=y+1;y=x;addu x,$4,$5
   exit 3
 .word 5/'\'
   exit 0
-  object 704
+  object 420
 .word 5/''
   exit 0
-  object 704
+  object 420
 t=x+fwd;.file 1 "y.c";.file 2 "z.c";x:;fwd:
   msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
@@ -98,10 +98,10 @@ t=x+4;u=t+z;v=t+z;.file 1 "y.c";.file 2 "z.c";nop
   exit 3
 .file 1 "y.c";.word u;u=y;y=u;.file 1 "y.c";nop
   exit 0
-  object 888
+  object 496
 u=y+z;.file 1 "y.c";u=6;.file 1 "y.c";nop
   exit 0
-  object 844
+  object 452
 .file 1 "y.c";u=y+z;v=y+z;w=y+4;.file 2 "z.c";nop;bad;.file 3 "z.c"
   msg p.s(6) : Error : Failed to evaluate "u"
   msg p.s(8) : Error : Unrecognised opcode "bad"
@@ -112,22 +112,22 @@ u=y+z;.file 1 "y.c";u=6;.file 1 "y.c";nop
   exit 3
 .file 1 "y.c";u=y*2;y=8;.word u;.file 2 "z.c";y=9;.word u
   exit 0
-  object 796
+  object 440
 .file 1 "y.c";u=y*2;.word u;.file 2 "z.c";y=9;.word u
   msg p.s(5) : Error : Failed to evaluate "u"
   exit 3
 u=y*2;.word u;.file 2 "z.c";y=9;.word u
   exit 0
-  object 692
+  object 440
 .file 1 "y.c";u=y*2;.file 2 "z.c";y=9
   msg p.s(4) : Error : Failed to evaluate "u"
   exit 3
 w=w;.file 1 "a";.file 1
   exit 0
-  object 720
+  object 348
 w=w;.word w;.file 1 "a";.file 1
   exit 0
-  object 844
+  object 472
 eu=foo+4;z=z+1;.word z;.file 1 "a";.file 1
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.

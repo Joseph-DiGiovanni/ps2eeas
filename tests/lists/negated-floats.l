@@ -1,18 +1,18 @@
 .set nomacro;sub $5,$6,s;s=1.5
   exit 0
-  object 720
+  object 436
 .set nomacro;sub $5,$6,s;s=-1.5
   exit 0
-  object 720
+  object 436
 .set nomacro;sub $5,$6,s;s=-0.5
   exit 0
-  object 720
+  object 436
 .set nomacro;sub $5,$6,s;s=32768.
   exit 0
-  object 720
+  object 436
 .set nomacro;sub $5,$6,s;s=-32767.
   exit 0
-  object 720
+  object 436
 .set nomacro;sub $5,$6,s;s=65536.
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -24,7 +24,7 @@
   exit 3
 .set nomacro;sub $5,$6,s;s=-32767
   exit 0
-  object 720
+  object 436
 .set nomacro;sub $5,$6,s;s=0xffffffff
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -33,7 +33,7 @@
   exit 3
 .set nomacro;sub $5,$6,s;s=0xffffffffffffffffffffffffffffffff
   exit 0
-  object 720
+  object 436
 .set nomacro;sub $5,$6,s;s=0x10000000000000001
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -79,11 +79,11 @@ sub $5,$6,s;s=1e10
 sub $5,$6,s;s=1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 sub $5,$6,s;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 sub $5,$6,s;s=0xffffffff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Value out of range
@@ -91,7 +91,7 @@ sub $5,$6,s;s=0xffffffff
 sub $5,$6,s;s=0xffffffffffffffffffffffffffffffff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;sub $5,$6,s;s=1.
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Cannot perform operation on a floating point value
@@ -124,15 +124,15 @@ sub $5,$6,s;s=0xffffffffffffffffffffffffffffffff
 .set noat;sub $5,$6,s;s=1
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;sub $5,$6,s;s=-1
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;sub $5,$6,s;s=32768
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;sub $5,$6,s;s=0xffffffff
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Value out of range
@@ -142,13 +142,13 @@ sub $5,$6,s;s=0xffffffffffffffffffffffffffffffff
   exit 3
 .set nomacro;subu $5,$6,s;s=1.
   exit 0
-  object 720
+  object 436
 .set nomacro;subu $5,$6,s;s=-1.
   exit 0
-  object 720
+  object 436
 .set nomacro;subu $5,$6,s;s=32767.
   exit 0
-  object 720
+  object 436
 .set nomacro;subu $5,$6,s;s=32769.
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -160,13 +160,13 @@ sub $5,$6,s;s=0xffffffffffffffffffffffffffffffff
   exit 3
 .set nomacro;subu $5,$6,s;s=1
   exit 0
-  object 720
+  object 436
 .set nomacro;subu $5,$6,s;s=-1
   exit 0
-  object 720
+  object 436
 .set nomacro;subu $5,$6,s;s=32768
   exit 0
-  object 720
+  object 436
 .set nomacro;subu $5,$6,s;s=32769
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -199,15 +199,15 @@ subu $5,$6,s;s=-1e10
 subu $5,$6,s;s=1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 subu $5,$6,s;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 subu $5,$6,s;s=-32768
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 subu $5,$6,s;s=0xffffffff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Value out of range
@@ -254,7 +254,7 @@ subu $5,$6,s;s=0xffffffff
 .set noat;subu $5,$6,s;s=32769
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;subu $5,$6,s;s=0xffffffff
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Value out of range
@@ -265,22 +265,22 @@ subu $5,$6,s;s=0xffffffff
 .set noat;subu $5,$6,s;s=0xffffffffffffffffffffffffffffffff
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set nomacro;dsub $5,$6,s;s=1.
   exit 0
-  object 720
+  object 436
 .set nomacro;dsub $5,$6,s;s=1.5
   exit 0
-  object 720
+  object 436
 .set nomacro;dsub $5,$6,s;s=32767.
   exit 0
-  object 720
+  object 436
 .set nomacro;dsub $5,$6,s;s=32769.
   msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;dsub $5,$6,s;s=-32767.5
   exit 0
-  object 720
+  object 436
 .set nomacro;dsub $5,$6,s;s=65536.
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -292,7 +292,7 @@ subu $5,$6,s;s=0xffffffff
   exit 3
 .set nomacro;dsub $5,$6,s;s=32768
   exit 0
-  object 720
+  object 436
 .set nomacro;dsub $5,$6,s;s=0xffffffff
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -301,7 +301,7 @@ subu $5,$6,s;s=0xffffffff
   exit 3
 .set nomacro;dsub $5,$6,s;s=0xffffffffffffffffffffffffffffffff
   exit 0
-  object 720
+  object 436
 dsub $5,$6,s;s=1.
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -348,7 +348,7 @@ dsub $5,$6,s;s=1e30
 dsub $5,$6,s;s=32768
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 dsub $5,$6,s;s=0xffffffff
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Value out of range
@@ -400,11 +400,11 @@ dsub $5,$6,s;s=0x10000000000000001
 .set noat;dsub $5,$6,s;s=-32768
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;dsub $5,$6,s;s=-32767
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;dsub $5,$6,s;s=0xffffffff
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Value out of range
@@ -412,19 +412,19 @@ dsub $5,$6,s;s=0x10000000000000001
 .set noat;dsub $5,$6,s;s=0xffffffffffffffffffffffffffffffff
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set nomacro;dsubu $5,$6,s;s=1.5
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,s;s=0.
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,s;s=0.5
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,s;s=32767.
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,s;s=32768.5
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -439,25 +439,25 @@ dsub $5,$6,s;s=0x10000000000000001
   exit 3
 .set nomacro;dsubu $5,s;s=-1.
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,s+1;s=-1.
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,-s;s=-1.
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,s;s=0.5
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,s+1;s=0.5
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,%lo(s);s=-0.5
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;dsubu $5,$6,-s;s=32767.
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,s+1;s=32768.
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -475,7 +475,7 @@ dsub $5,$6,s;s=0x10000000000000001
   exit 3
 .set nomacro;dsubu $5,$6,s+1;s=-32767.
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,%lo(s);s=-32767.
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
@@ -487,10 +487,10 @@ dsub $5,$6,s;s=0x10000000000000001
   exit 3
 .set nomacro;dsubu $5,s;s=-32767.5
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,-s;s=-32767.5
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,%lo(s);s=40000.
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
@@ -526,10 +526,10 @@ dsub $5,$6,s;s=0x10000000000000001
   exit 3
 .set nomacro;dsubu $5,s;s=1
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,%lo(s);s=1
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,s+1;s=32768
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -538,25 +538,25 @@ dsub $5,$6,s;s=0x10000000000000001
   exit 3
 .set nomacro;dsubu $5,s;s=-32767
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,-s;s=-32767
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,%lo(s);s=0xffffffffffffffff
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,s+1;s=0xffffffffffffffffffffffffffffffff
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,$6,-s;s=0xffffffffffffffffffffffffffffffff
   exit 0
-  object 720
+  object 436
 .set nomacro;dsubu $5,s;s=0x10000000000000001
   msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;dsubu $5,$6,%lo(s);s=0x10000000000000001
   exit 0
-  object 720
+  object 436
 dsubu $5,$6,s;s=1.
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -608,11 +608,11 @@ dsubu $5,$6,s;s=1e30
 dsubu $5,$6,s;s=1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 dsubu $5,$6,s;s=32769
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 dsubu $5,$6,s;s=0xffffffffffffffff
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -775,34 +775,34 @@ dsubu $5,s;s=-1e10
   exit 3
 dsubu $5,$6,%lo(s);s=1
   exit 0
-  object 720
+  object 436
 dsubu $5,$6,s+1;s=-1
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 dsubu $5,$6,-s;s=32768
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 dsubu $5,$6,s+1;s=-32768
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 dsubu $5,$6,-s;s=-32768
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 dsubu $5,s;s=32769
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 dsubu $5,$6,%lo(s);s=32769
   msg p.s(2) : Error : Value out of range
   exit 3
 dsubu $5,$6,-s;s=-32767
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 dsubu $5,$6,-s;s=0xffffffff
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -826,19 +826,19 @@ dsubu $5,$6,s+1;s=0x10000000000000001
 .set noat;dsubu $5,$6,s;s=1
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;dsubu $5,$6,s;s=-1
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;dsubu $5,$6,s;s=32768
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;dsubu $5,$6,s;s=-32767
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;dsubu $5,$6,s;s=0xffffffff
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Value out of range
@@ -968,31 +968,31 @@ dsubu $5,$6,s+1;s=0x10000000000000001
   exit 3
 .set noat;dsubu $5,$6,%lo(s);s=1
   exit 0
-  object 720
+  object 436
 .set noat;dsubu $5,s;s=-1
   msg p.s(3) : Error : Assembler does not have AT register available
   exit 3
 .set noat;dsubu $5,$6,-s;s=32768
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;dsubu $5,s;s=-32768
   msg p.s(3) : Error : Assembler does not have AT register available
   exit 3
 .set noat;dsubu $5,$6,-s;s=-32768
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;dsubu $5,$6,%lo(s);s=-32768
   exit 0
-  object 720
+  object 436
 .set noat;dsubu $5,s;s=-32767
   msg p.s(3) : Error : Assembler does not have AT register available
   exit 3
 .set noat;dsubu $5,$6,-s;s=-32767
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 .set noat;dsubu $5,s;s=0xffffffffffffffff
   msg p.s(3) : Error : Assembler does not have AT register available
   exit 3

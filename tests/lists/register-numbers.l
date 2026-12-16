@@ -4,10 +4,10 @@ addiu $2,$001,1
 addiu $2,$01,1
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 addiu $2,$00,1
   exit 0
-  object 704
+  object 420
 addiu $2,$031,1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -31,14 +31,14 @@ add.s $f0,$f00,$f2
   exit 3
 add.s $f0,$f31,$f2
   exit 0
-  object 704
+  object 420
 lw $2,0($001)
   msg p.s(2) : Error : Error in base register specification
   exit 3
 lw $2,0($01)
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 lw $2,0($f01)
   msg p.s(2) : Error : Error in base register specification
   exit 3
@@ -55,7 +55,7 @@ mtc1 $1,$f001
   exit 3
 .word $001
   exit 0
-  object 804
+  object 496
 .word $01
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -69,10 +69,10 @@ li $2,$01
   exit 3
 la $2,$001
   exit 0
-  object 816
+  object 508
 $001:
   exit 0
-  object 636
+  object 352
 lwc1 $f001,0($2)
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -88,20 +88,20 @@ jr $001
 jr $01
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 move $001,$2
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 move $01,$2
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 mfc0 $2,$001
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 mfc0 $2,$01
   exit 0
-  object 704
+  object 420
 add $001,$2,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -113,16 +113,16 @@ c.eq.s $f01,$f2
   exit 3
 vadd.xyz $vf01,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadd.xyz $vf001,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 viadd $vi01,$vi2,$vi3
   exit 0
-  object 704
+  object 420
 viadd $vi001,$vi2,$vi3
   exit 0
-  object 704
+  object 420
 .word $00
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -131,16 +131,16 @@ viadd $vi001,$vi2,$vi3
   exit 3
 .word $010
   exit 0
-  object 804
+  object 496
 .word $f01
   exit 0
-  object 804
+  object 496
 .word $001+1
   exit 0
-  object 804
+  object 496
 lw $2,$001
   exit 0
-  object 816
+  object 508
 sw $2,$01
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Illegal addressing mode
@@ -148,7 +148,7 @@ sw $2,$01
 lw $2,4($01)
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 lw $2,4($001)
   msg p.s(2) : Error : Error in base register specification
   exit 3
@@ -169,33 +169,33 @@ lw $2,4 ($001)
   exit 3
 lw $2,($001)
   exit 0
-  object 816
+  object 508
 lw $2,(($01))
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 lw $2,(($001))
   exit 0
-  object 816
+  object 508
 lui $2,($001)
   exit 0
-  object 804
+  object 496
 lui $2,($01)
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 ld $2,$001
   exit 0
-  object 816
+  object 508
 cfc2 $2,$vi01
   exit 0
-  object 704
+  object 420
 cfc2 $2,$001
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 ctc1 $2,$01
   exit 0
-  object 704
+  object 420
 ctc1 $2,$001
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -204,7 +204,7 @@ mfc1 $2,$f00
   exit 3
 mfc1 $2,$f0
   exit 0
-  object 704
+  object 420
 lwc1 $f00,0($2)
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -217,7 +217,7 @@ vmtir $01,$vf1x
 qmtc2 $01,$vf1
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 .mask 0x80000000,-4
   msg p.s(2) : Error : .mask without no corresponding .ent directive
   exit 3
@@ -236,7 +236,7 @@ sllv $2,$3,$001
 sllv $2,$3,$01
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 teq $001,$2
   msg p.s(2) : Error : Illegal addressing mode
   exit 3

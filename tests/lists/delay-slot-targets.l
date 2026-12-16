@@ -87,22 +87,22 @@ b 1f;bgez $2,.;1:
   exit 3
 b 1f;rsqrt.s $f29,$f16,$f11;1:
   exit 0
-  object 708
+  object 424
 b 1f;rsqrt.s $f29,$f16;1:
   exit 0
-  object 708
+  object 424
 b 1f;div.s $f1,$f2,$f3;1:
   exit 0
-  object 708
+  object 424
 b 1f;sqrt.s $f1,$f2;1:
   exit 0
-  object 708
+  object 424
 b 1f;div.s $f1,$f2;1:
   exit 0
-  object 708
+  object 424
 b 1f;rsqrt.s $f1,$f1,$f2;1:
   exit 0
-  object 708
+  object 424
 b 1f;beq $2,$3,.+4;1:
   msg p.s(3) : Error : Instruction is not allowed in a delay slot
   exit 3
@@ -297,10 +297,10 @@ b x;.set reorder;rsqrt.s $f29,$f16,$f11
   exit 3
 .word 0;rsqrt.s $f29,$f16,$f11
   exit 0
-  object 708
+  object 424
 .word 0;div.s $f1,$f2,$f3
   exit 0
-  object 708
+  object 424
 b x;.word 0;add.s $f1,$f2,$f3
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -345,10 +345,10 @@ beq $2,$3,x;nop;.data;.word 0;.word 0;.text;div.s $f1,$f2,$f3
   exit 3
 nop;1:;div.s $f1,$f2,$f3
   exit 0
-  object 708
+  object 424
 1:;div.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 b x;1:;div.s $f1,$f2,$f3
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -372,10 +372,10 @@ beq $2,$3,x;nop;.word 0;div.s $f1,$f2,$f3
   exit 3
 j x;.word 0;div.s $f1,$f2,$f3
   exit 0
-  object 804
+  object 500
 jr $31;.word 0;div.s $f1,$f2,$f3
   exit 0
-  object 712
+  object 428
 b x;.word 0;vdiv Q,$vf1x,$vf2y
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -399,94 +399,94 @@ b x;.align 4;div.s $f1,$f2,$f3
   exit 3
 beq $2,$3,1f;nop;.data;.word 0;.text;div.s $f1,$f2,$f3;1:
   exit 0
-  object 776
+  object 492
 beq $2,$3,1f;nop;.data;.word 0;.word 0;.text;div.s $f1,$f2,$f3;1:
   exit 0
-  object 780
+  object 496
 beq $2,$3,1f;nop;div.s $f1,$f2,$f3;1:
   exit 0
-  object 712
+  object 428
 beq $2,$3,1f;nop;.space 4;div.s $f1,$f2,$f3;1:
   exit 0
-  object 716
+  object 432
 beq $2,$3,1f;nop;.word 0;div.s $f1,$f2,$f3;1:
   exit 0
-  object 716
+  object 432
 beq $2,$3,1f;nop;.align 4;div.s $f1,$f2,$f3;1:
   exit 0
-  object 736
+  object 452
 beq $2,$3,1f;nop;.space 8;div.s $f1,$f2,$f3;1:
   exit 0
-  object 720
+  object 436
 nop;2:;.data;.word 0;.text;div.s $f1,$f2,$f3
   exit 0
-  object 772
+  object 488
 nop;2:;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 712
+  object 428
 nop;2:;.word 0;div.s $f1,$f2,$f3
   exit 0
-  object 712
+  object 428
 b 1f;.data;.word 0;.word 0;.word 0;.text;div.s $f1,$f2,$f3;1:
   exit 0
-  object 780
+  object 496
 b 1f;.space 8;div.s $f1,$f2,$f3;1:
   exit 0
-  object 716
+  object 432
 b 1f;.space 4;div.s $f1,$f2,$f3;1:
   exit 0
-  object 712
+  object 428
 b 1f;.space 12;div.s $f1,$f2,$f3;1:
   exit 0
-  object 720
+  object 436
 b 1f;.word 0;div.s $f1,$f2,$f3;1:
   exit 0
-  object 712
+  object 428
 b 1f;.align 4;div.s $f1,$f2,$f3;1:
   exit 0
-  object 736
+  object 452
 b 1f;1:;div.s $f1,$f2,$f3
   exit 0
-  object 708
+  object 424
 .data;b 1f;.word 0;div.s $f1,$f2,$f3;1:
   exit 0
-  object 712
+  object 428
 .set reorder;beq $2,$3,1f;.data;.word 0;.text;div.s $f1,$f2,$f3;1:
   exit 0
-  object 776
+  object 492
 .set reorder;beq $2,$3,1f;.space 4;div.s $f1,$f2,$f3;1:
   exit 0
-  object 716
+  object 432
 .data;1:;.text;div.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 nop;.data;1:;.text;div.s $f1,$f2,$f3
   exit 0
-  object 708
+  object 424
 nop;nop;.data;1:;.text;div.s $f1,$f2,$f3
   exit 0
-  object 712
+  object 428
 nop;nop;.data;nop;1:;.text;div.s $f1,$f2,$f3
   exit 0
-  object 776
+  object 492
 .data;beq $2,$3,1f;nop;1:;.text;div.s $f1,$f2,$f3
   exit 0
-  object 772
+  object 488
 nop;nop;nop;nop;.data;beq $2,$3,1f;nop;1:;.text;div.s $f1,$f2,$f3
   exit 0
-  object 788
+  object 504
 nop;nop;nop;nop;.data;beq $2,$3,1f;nop;1:;.text;nop;div.s $f1,$f2,$f3
   exit 0
-  object 792
+  object 508
 nop;nop;nop;nop;.data;beq $2,$3,1f;nop;.word 0;.text;div.s $f1,$f2,$f3;.data;1:
   exit 0
-  object 792
+  object 508
 beq $2,$3,1f;nop;.data;nop;nop;nop;nop;.text;div.s $f1,$f2,$f3;1:
   exit 0
-  object 788
+  object 504
 1:;.data;nop;nop;.text;div.s $f1,$f2,$f3
   exit 0
-  object 772
+  object 488
 a:;.space 0x20000;b 1f;beq $2,$3,a;1:
   msg p.s(5) : Error : Value out of range
   exit 3
@@ -534,7 +534,7 @@ b 1f;bc1t a;a:;1:
   exit 3
 a:;b 1f;teq $2,$3;1:
   exit 0
-  object 756
+  object 440
 a:;b 1f;jr $2;1:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot
   exit 3
@@ -555,19 +555,19 @@ a:;b 1f;b a 1;1:
   exit 3
 b 1f;.word 0;vsqrt Q,$vf1x;1:
   exit 0
-  object 712
+  object 428
 b 1f;.word 0;vrsqrt Q,$vf1x,$vf2y;1:
   exit 0
-  object 712
+  object 428
 b 1f;.byte 0;div.s $f1,$f2,$f3;1:
   exit 0
-  object 712
+  object 428
 b 1f;.word 0;div.s $f1,$f2,$f3 x;1:
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 b 1f;.word 0;div.s $f1,$f2;1:
   exit 0
-  object 712
+  object 428
 b 1f;.word 0;div.d $f1,$f2,$f3;1:
   msg p.s(4) : Error : Illegal format specified
   exit 3
@@ -576,28 +576,28 @@ b 1f;.word 0;sqrt.d $f1,$f2;1:
   exit 3
 .set nomacro;b 1f;.word 0;div.s $f1,$f2,$f3;1:
   exit 0
-  object 712
+  object 428
 b 1f;.word 0;1:;div.s $f1,$f2,$f3
   exit 0
-  object 712
+  object 428
 bc1t 1f;.word 0;div.s $f1,$f2,$f3;1:
   exit 0
-  object 712
+  object 428
 beql $2,$3,1f;.word 0;div.s $f1,$f2,$f3;1:
   exit 0
-  object 712
+  object 428
 b 1f;.word 0;.word 0;div.s $f1,$f2,$f3;1:
   exit 0
-  object 716
+  object 432
 b 1f;.word 0;.word 0;.word 0;div.s $f1,$f2,$f3;1:
   exit 0
-  object 720
+  object 436
 b 1f;nop;.word 0;div.s $f1,$f2,$f3;1:
   exit 0
-  object 716
+  object 432
 b 1f;.word 0;div.s $f1,$f2,$f3;nop;1:
   exit 0
-  object 716
+  object 432
 a:;nop;beq $2,$3,a+0;nop
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -609,25 +609,25 @@ a:;nop;beq $2,$3,a-4;nop
   exit 3
 a:;nop;beq $2,$3,a;nop
   exit 0
-  object 776
+  object 460
 a:;nop;beq $2,$3,a*1;nop
   exit 0
-  object 776
+  object 460
 a:;nop;beq $2,$3,.-4;nop
   exit 0
-  object 776
+  object 460
 a:;nop;beq $2,$3,.-4+0;nop
   exit 0
-  object 776
+  object 460
 a:;nop;beq $2,$3,.+0;nop
   exit 0
-  object 780
+  object 464
 2:;nop;beq $2,$3,2b+0;nop
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=.;nop;beq $2,$3,x;nop
   exit 0
-  object 776
+  object 460
 a:;x=a+0;nop;beq $2,$3,x;nop
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
@@ -636,43 +636,43 @@ a:;x=a+0;nop;beq $2,$3,x;nop
   exit 3
 beq $2,$3,a*1;nop;a:
   exit 0
-  object 756
+  object 440
 beq $2,$3,x*1;nop
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 a:;nop;beq $2,$3,1*a;nop
   exit 0
-  object 776
+  object 460
 a:;nop;beq $2,$3,a/1;nop
   exit 0
-  object 776
+  object 460
 a:;nop;b a*1;nop
   exit 0
-  object 776
+  object 460
 a:;nop;j a*1;nop
   exit 0
-  object 816
+  object 500
 a:;nop;beq $2,$3,(a);nop
   exit 0
-  object 776
+  object 460
 a:;nop;beq $2,$3,+a;nop
   exit 0
-  object 776
+  object 460
 a:;nop;bc1t a*1;nop
   exit 0
-  object 776
+  object 460
 a:;nop;beq $2,$3,a*z;nop;z=1
   exit 0
-  object 780
+  object 464
 .word a*1;a:
   exit 0
-  object 808
+  object 492
 a:;nop;beqz $2,a*1;nop
   exit 0
-  object 776
+  object 460
 a:;nop;beql $2,$3,a*1;nop
   exit 0
-  object 776
+  object 460
 s.s $f32,1000(x)
   msg p.s(2) : Error : Error in base register specification
   exit 3
@@ -801,13 +801,13 @@ lwxc1 $f32,$2($3)
   exit 3
 lw $2,4(($3))
   exit 0
-  object 704
+  object 420
 lw $32,4(($3))
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 s.s $f1,4(($3))
   exit 0
-  object 704
+  object 420
 s.s $f32,4(($3)
   msg p.s(2) : Error : Missing / misplaced ')' in expression
   exit 3
@@ -831,19 +831,19 @@ lwc1 $f32,4((x))
   exit 3
 lw $2,4((($3)))
   exit 0
-  object 704
+  object 420
 x=$3;lw $2,4(x)
   exit 0
-  object 704
+  object 420
 lw $2,(($3))
   exit 0
-  object 704
+  object 420
 lw $2,4(+$3)
   exit 0
-  object 704
+  object 420
 lw $2,4($3*1)
   exit 0
-  object 704
+  object 420
 lw $2,4(-$3)
   msg p.s(2) : Error : Error in base register specification
   exit 3
@@ -852,13 +852,13 @@ lw $2,4(($3)+0)
   exit 3
 lw $2,4(( $3 ))
   exit 0
-  object 704
+  object 420
 lw $2,4(($3) )
   exit 0
-  object 704
+  object 420
 lw $2,4(($sp))
   exit 0
-  object 704
+  object 420
 lw $2,4(($f3))
   msg p.s(2) : Error : Illegal base register specified
   exit 3
@@ -876,31 +876,31 @@ lw $2,4($3))
   exit 3
 sw $2,4(($3))
   exit 0
-  object 704
+  object 420
 lb $2,4(($3))
   exit 0
-  object 704
+  object 420
 lwc1 $f2,4(($3))
   exit 0
-  object 704
+  object 420
 lq $2,4(($3))
   exit 0
-  object 704
+  object 420
 cache 1,4(($3))
   exit 0
-  object 704
+  object 420
 pref 1,4(($3))
   exit 0
-  object 704
+  object 420
 lw $2,(($3))4
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 la $2,4(($3))
   exit 0
-  object 704
+  object 420
 lw $2,x(($3))
   exit 0
-  object 812
+  object 508
 lw $2,4(($3))(4)
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -909,19 +909,19 @@ lw $2,4($3*2)
   exit 3
 lw $2,4($3/1)
   exit 0
-  object 704
+  object 420
 lw $2,4(1*$3)
   exit 0
-  object 704
+  object 420
 lw $2,4($3+0)
   msg p.s(2) : Error : Error in base register specification
   exit 3
 lw $2,4(++$3)
   exit 0
-  object 704
+  object 420
 x=$3;lw $2,4((x))
   exit 0
-  object 704
+  object 420
 lw $2,4($3|0)
   msg p.s(2) : Error : Error in base register specification
   exit 3
@@ -933,19 +933,19 @@ lw $2,4(- -$3)
   exit 3
 lw $2,4($3*1.0)
   exit 0
-  object 704
+  object 420
 lw $2,4($3 * 1)
   exit 0
-  object 704
+  object 420
 lw $2,4((+$3))
   exit 0
-  object 704
+  object 420
 lw $2,4(+($3))
   exit 0
-  object 704
+  object 420
 lw $2,4(+ $3)
   exit 0
-  object 704
+  object 420
 lw $2,4($3*z);z=1
   msg p.s(2) : Error : Error in base register specification
   exit 3
@@ -954,7 +954,7 @@ lw $2,4($3*1+0)
   exit 3
 lw $2,4($3*(1))
   exit 0
-  object 704
+  object 420
 lw $2,4(!$3)
   msg p.s(2) : Error : Error in base register specification
   exit 3
@@ -963,10 +963,10 @@ lw $2,4($3-0)
   exit 3
 lw $2,4($zero*1)
   exit 0
-  object 704
+  object 420
 lw $2,4($sp*1)
   exit 0
-  object 704
+  object 420
 lw $2,4(+$f3)
   msg p.s(2) : Error : Illegal base register specified
   exit 3

@@ -1,78 +1,78 @@
 .lcomm x,4;la $2,x;x=y
   exit 0
-  object 896
+  object 576
 .lcomm x,4;la $2,x;x=y;.globl y
   exit 0
-  object 896
+  object 576
 .lcomm x,4;la $2,x;x=y;.extern y
   exit 0
-  object 896
+  object 576
 .lcomm x,4;la $2,x;x=y;.extern y,4
   exit 0
-  object 896
+  object 576
 .lcomm x,4;la $2,x;x=y;.weak y
   exit 0
-  object 896
+  object 576
 .lcomm x,4;la $2,x;x=y;.comm y,4
   exit 0
-  object 896
+  object 576
 .lcomm x,8;la $2,x+4;x=y
   exit 0
-  object 908
+  object 588
 .lcomm x,8;la $2,x+4;x=y;.globl y
   exit 0
-  object 908
+  object 588
 .lcomm x,4;lw $2,x;x=y
   exit 0
-  object 896
+  object 576
 .lcomm x,4;lw $2,x;x=y;.globl y
   exit 0
-  object 896
+  object 576
 .lcomm x,4;sw $2,x;x=y;.globl y
   exit 0
-  object 896
+  object 576
 .lcomm x,4;la $2,x;x=y;.globl y;y:
   exit 0
-  object 896
+  object 576
 .lcomm x,4;la $2,x;x=y;y=z
   exit 0
-  object 932
+  object 592
 .lcomm x,4;la $2,x;x=y;y=z;.globl z
   exit 0
-  object 932
+  object 592
 .extern x,4;la $2,x
   exit 0
-  object 796
+  object 492
 .extern x,8;la $2,x+4
   exit 0
-  object 808
+  object 504
 .lcomm x,4;la $2,x;.globl x
   exit 0
-  object 860
+  object 556
 .lcomm x,4;la $2,x;x=y;.weak y;.type y,@object
   exit 0
-  object 896
+  object 576
 .lcomm x,4;la $2,x;x=y;y=x
   exit 0
-  object 896
+  object 576
 .lcomm x,4;la $2,x;la $3,x;x=y;.globl y
   exit 0
-  object 908
+  object 588
 .lcomm x,4;la $2,x;x=y;.globl y;.globl y
   exit 0
-  object 896
+  object 576
 .sdata;x:;.word 0;.text;la $2,x;x=y;.globl y
   exit 0
-  object 900
+  object 580
 .lcomm x,4;la $2,x;.globl y;x=y
   exit 0
-  object 896
+  object 576
 .lcomm x,4;.globl y;la $2,x;x=y
   exit 0
-  object 896
+  object 576
 .extern x,4;la $2,x;x=y;.globl y
   exit 0
-  object 832
+  object 512
 .gpword 3
   msg p.s(2) : Error : .gpword not implemented
   exit 3

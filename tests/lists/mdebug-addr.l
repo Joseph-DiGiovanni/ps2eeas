@@ -6,10 +6,10 @@ L: nop;M: nop;.stabs "w",36,0,0,M-L
   object 788
 $L: nop;$M: nop;.stabs "w",36,0,0,$M-$L
   exit 0
-  object 792
+  object 716
 L: nop;$M: nop;.stabs "w",36,0,0,$M-L
   exit 0
-  object 792
+  object 752
 .ent g;g: nop;.end g;M: .stabs "",36,0,0,M-g
   exit 0
   object 856
@@ -21,10 +21,10 @@ L: nop;$M: nop;.stabs "w",36,0,0,$M-L
   object 772
 .ent g;g: nop;.end g;$M: .stabs "",36,0,0,$M-g
   exit 0
-  object 860
+  object 820
 .globl g;.ent g;g: nop;.end g;$M: .stabs "",36,0,0,$M-g
   exit 0
-  object 860
+  object 820
 .ent g;g: nop;.end g;.stabs "s",36,0,0,g
   exit 0
   object 804

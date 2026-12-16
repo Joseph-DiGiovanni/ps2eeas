@@ -250,13 +250,13 @@
   exit 3
 .word bar+1
   exit 0
-  object 800
+  object 496
 .word bar-1
   exit 0
-  object 800
+  object 496
 .word bar+1+1
   exit 0
-  object 800
+  object 496
 .word bar+1-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -274,22 +274,22 @@
   exit 3
 .word (bar+1)+1
   exit 0
-  object 800
+  object 496
 .word (bar-1)+1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1+bar
   exit 0
-  object 800
+  object 496
 .word 1+bar+1
   exit 0
-  object 800
+  object 496
 .word 1+bar-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1-1+bar
   exit 0
-  object 800
+  object 496
 .word (1+bar)-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -298,19 +298,19 @@
   exit 3
 .word 1+(bar+1)
   exit 0
-  object 800
+  object 496
 .word 2-(1-bar)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-0
   exit 0
-  object 800
+  object 496
 .word bar+0
   exit 0
-  object 800
+  object 496
 .word (bar)-0
   exit 0
-  object 800
+  object 496
 .word (bar+0)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -322,46 +322,46 @@
   exit 3
 .word -1+bar
   exit 0
-  object 800
+  object 496
 .word bar+-1
   exit 0
-  object 800
+  object 496
 .word bar- -1
   exit 0
-  object 800
+  object 496
 .word bar-(-1)
   exit 0
-  object 800
+  object 496
 .word bar+(2-1)
   exit 0
-  object 800
+  object 496
 .word bar-(2-1)
   exit 0
-  object 800
+  object 496
 .word (bar+1)-(2-1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1*1
   exit 0
-  object 800
+  object 496
 .word bar*1-1
   exit 0
-  object 800
+  object 496
 .word (bar*1)-1
   exit 0
-  object 800
+  object 496
 .word bar/1-1
   exit 0
-  object 800
+  object 496
 .word bar-1*1
   exit 0
-  object 800
+  object 496
 .word bar+x;x=1
   exit 0
-  object 816
+  object 512
 .word bar-x;x=1
   exit 0
-  object 816
+  object 512
 .word (bar+1)-x;x=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -370,7 +370,7 @@
   exit 3
 .word x-1;x=bar
   exit 0
-  object 836
+  object 512
 .word x-1;x=bar+1
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
@@ -394,19 +394,19 @@
   exit 3
 .word bar+(L1-L1);L1:
   exit 0
-  object 848
+  object 512
 .word bar+(L2-L1);L1:;L2:
   exit 0
-  object 904
+  object 532
 .word bar+((L2-L1)-1);L1:;nop;L2:
   exit 0
-  object 908
+  object 536
 .word (bar+(L2-L1))-1;L1:;nop;L2:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word L1-1;L1:
   exit 0
-  object 808
+  object 492
 .word (L1+1)-1;L1:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -415,10 +415,10 @@
   exit 3
 .word (.+1)-1
   exit 0
-  object 760
+  object 476
 .word .-1
   exit 0
-  object 760
+  object 476
 .word (bar+0x1)-0x1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -436,31 +436,31 @@
   exit 3
 .word .+1-1+1
   exit 0
-  object 760
+  object 476
 .word .+(.+1-1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (.-1)+1
   exit 0
-  object 760
+  object 476
 .word .-0-0
   exit 0
-  object 760
+  object 476
 .word x+1-1;x=5
   exit 0
-  object 720
+  object 436
 .word x-1-1;x=5
   exit 0
-  object 720
+  object 436
 x=5;.word x+1-1
   exit 0
-  object 720
+  object 436
 x=bar;.word x+1-1
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=bar;.word x-1
   exit 0
-  object 836
+  object 512
 x=bar+1;.word x-1
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -523,7 +523,7 @@ bar:;.word bar+1-1
   exit 3
 .word bar-1.5
   exit 0
-  object 800
+  object 496
 .word bar+1-x;x=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -538,16 +538,16 @@ bar:;.word bar+1-1
   exit 3
 .word bar+(x-1);x=1
   exit 0
-  object 816
+  object 512
 .word bar+x+(-1);x=1
   exit 0
-  object 816
+  object 512
 .word bar+(-x);x=1
   exit 0
-  object 816
+  object 512
 .word bar+1+(-x);x=1
   exit 0
-  object 816
+  object 512
 .word bar-1+(1-1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -556,31 +556,31 @@ bar:;.word bar+1-1
   exit 3
 .word bar+1*0
   exit 0
-  object 800
+  object 496
 .word bar-1*0
   exit 0
-  object 800
+  object 496
 .word bar-1+1*0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1+1*0
   exit 0
-  object 800
+  object 496
 .word (bar|0)+1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+%lo(1)
   exit 0
-  object 800
+  object 496
 .word bar+1-%lo(1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1+%hi(1)
   exit 0
-  object 800
+  object 496
 .word bar+1>>0
   exit 0
-  object 800
+  object 496
 .word (bar+1)<<0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1000,43 +1000,43 @@ y=x;x=bar+1;.word y
   exit 3
 .word 1.5+bar
   exit 0
-  object 800
+  object 496
 .word -1.5+bar
   exit 0
-  object 800
+  object 496
 .word (-1.5)+bar
   exit 0
-  object 800
+  object 496
 .word bar+(-1.5)
   exit 0
-  object 800
+  object 496
 .word bar+1.5
   exit 0
-  object 800
+  object 496
 .word bar-(-1.5)
   exit 0
-  object 800
+  object 496
 .word -(1.5)+bar
   exit 0
-  object 800
+  object 496
 .word (0-1.5)+bar
   exit 0
-  object 800
+  object 496
 .word (-1)+bar
   exit 0
-  object 800
+  object 496
 .word (+-1)+bar
   exit 0
-  object 800
+  object 496
 .word +-1+bar
   exit 0
-  object 800
+  object 496
 .word (-(1))+bar
   exit 0
-  object 800
+  object 496
 .word -(-1.5)+bar
   exit 0
-  object 800
+  object 496
 .word ~1.5+bar
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -1085,7 +1085,7 @@ addiu $2,$3,-bar
 lw $2,x-1-1;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 724
+  object 440
 lw $2,x+1-1;x=bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1093,39 +1093,39 @@ lw $2,x+1-1;x=bar
 la $2,x+1-1;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 724
+  object 440
 li $2,x+1-1;x=5
   exit 0
-  object 724
+  object 440
 li $2,x-1-1;x=0x12345
   exit 0
-  object 724
+  object 440
 addiu $2,$3,x+1-1;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 addiu $2,$3,x+1-1;x=0x12345
   exit 0
-  object 728
+  object 444
 lw $2,(L2-L1)-1;L1:;nop;L2:
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 816
+  object 464
 li $2,(L2-L1)-1;L1:;nop;L2:
   exit 0
-  object 816
+  object 464
 addiu $2,$3,(L2-L1)-1;L1:;nop;L2:
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 820
+  object 468
 lw $2,x+1;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 724
+  object 440
 lw $2,x-1;x=5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 724
+  object 440
 j x+1-1;x=0x100
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1146,17 +1146,17 @@ beq $2,$3,x+4-4;nop;x:
   exit 3
 lui $2,%hi(x+1-1);x=0x12345
   exit 0
-  object 720
+  object 436
 lui $2,%hi(x+1-1);addiu $2,$2,%lo(x+1-1);x=0x12345
   exit 0
-  object 724
+  object 440
 .word bar|0,bar|0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %lo(x+1-1);x=0x18000
   exit 0
-  object 720
+  object 436
 sw $2,bar+1-1($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1167,7 +1167,7 @@ lw $2,bar+1-1($3)
   exit 3
 lw $2,bar-1($3)
   exit 0
-  object 816
+  object 512
 lb $2,bar+1-1($0)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1186,53 +1186,53 @@ lqc2 $vf2,bar+1-1
   exit 3
 lw $2,($32)
   exit 0
-  object 812
+  object 508
 lw $2,4($32)
   msg p.s(2) : Error : Error in base register specification
   exit 3
 lw $2,($33)
   exit 0
-  object 812
+  object 508
 .word ($32)
   exit 0
-  object 800
+  object 496
 .word $32
   exit 0
-  object 800
+  object 496
 lw $2,$32
   exit 0
-  object 812
+  object 508
 la $2,($32)
   exit 0
-  object 812
+  object 508
 li $2,($32)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,($31)
   exit 0
-  object 704
+  object 420
 lw $2,($vf1)
   exit 0
-  object 816
+  object 508
 lw $2,($vi1)
   exit 0
-  object 816
+  object 508
 lw $2,($f1)
   msg p.s(2) : Error : Illegal base register specified
   exit 3
 lw $2,($fcc1)
   exit 0
-  object 816
+  object 508
 lw $2,(foo)
   exit 0
-  object 812
+  object 508
 lw $2,4(foo)
   msg p.s(2) : Error : Error in base register specification
   exit 3
 lw $2,(4)
   exit 0
-  object 704
+  object 420
 lw $2,4(4)
   msg p.s(2) : Error : Error in base register specification
   exit 3
@@ -1283,7 +1283,7 @@ pmthi 1
   exit 3
 pmthi $2,$3
   exit 0
-  object 704
+  object 420
 pmtlo (1)
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1325,7 +1325,7 @@ ld $2,-2.5e3($f3)
   exit 3
 ld $2,-2.5e3($3)
   exit 0
-  object 704
+  object 420
 ld $2,4($f3)
   msg p.s(2) : Error : Illegal base register specified
   exit 3
@@ -1361,7 +1361,7 @@ qmtc2.i $30,($vi2++)
   exit 3
 qmtc2 $26,$vf1
   exit 0
-  object 704
+  object 420
 qmtc2 $26,($vi2)
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1530,7 +1530,7 @@ vilwr.x ($vi2++),$vi1
   exit 3
 vlqi $vf1,($vi2++)
   exit 0
-  object 704
+  object 420
 vlqi $vf1,(x)
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1557,7 +1557,7 @@ lh $18,0x100000000 4
   exit 3
 lh $18,0x100000000
   exit 0
-  object 708
+  object 424
 lh $18,0x100000000,4
   msg p.s(2) : Error : Illegal addressing mode
   exit 3

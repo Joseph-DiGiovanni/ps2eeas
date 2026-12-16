@@ -42,22 +42,22 @@ mult $f31,$3
   exit 3
 .size x,8;x=3
   exit 0
-  object 652
+  object 368
 x=3;.size x,8
   exit 0
-  object 652
+  object 368
 .type x,@object;x=3
   exit 0
-  object 652
+  object 368
 .type x,@function;x=3
   exit 0
-  object 652
+  object 368
 .weak x;x=3
   exit 0
-  object 652
+  object 368
 .extern x;x=3
   exit 0
-  object 652
+  object 368
 .extern x,4;x=3
   exit 0
-  object 652
+  object 368

@@ -24,10 +24,10 @@ x1=y+1;x2=x1+1;.word foo+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
   exit 3
 x1=y+1;x2=x1+1;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
   exit 0
-  object 944
+  object 388
 x1=y+1;y=5;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
   exit 0
-  object 924
+  object 368
 x1=y+1;L1=foo+9;.file 1"a";.file 2"b";.file 3"c";.file 4"d"
   msg p.s(5) : Error : Failed to evaluate "x1"
   msg p.s(6) : Error : Failed to evaluate "x1"
@@ -231,7 +231,7 @@ x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-x($3)
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,x($3)
   exit 0
-  object 892
+  object 508
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,y($3)
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
@@ -250,16 +250,16 @@ x=y;y=$3;w=w;.file 1"";.file 1;.word -q
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.word x
   exit 0
-  object 876
+  object 492
 x=y;y=$3;w=w;.file 1"";.file 1;.word q
   exit 0
-  object 912
+  object 508
 x=y;y=$3;w=w;.file 1"";.file 1;.word 1
   exit 0
-  object 820
+  object 436
 x=y;y=$3;w=w;.file 1"";.file 1;.word w
   exit 0
-  object 876
+  object 492
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-x($3)
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
@@ -298,7 +298,7 @@ x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,-y
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,x
   exit 0
-  object 892
+  object 508
 x=y;y=$3;w=w;.file 1"";.file 1;b x
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -310,10 +310,10 @@ x=y;y=$3;w=w;.file 1"";.file 1;b q
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;j x
   exit 0
-  object 880
+  object 496
 x=y;y=$3;w=w;.file 1"";.file 1;u=x
   exit 0
-  object 788
+  object 384
 x=y;y=$3;w=w;.file 1"";.file 1;u=-x
   msg p.s(8) : Error : Failed to evaluate "u"
   exit 3
@@ -335,10 +335,10 @@ x=y;y=5;w=w;.file 1"";.file 1;sw $2,-x($3)
   exit 3
 x=y;y=5;w=w;.file 1"";.file 1;.word x
   exit 0
-  object 892
+  object 508
 x=y;y=foo;w=w;.file 1"";.file 1;.word x
   exit 0
-  object 952
+  object 528
 x=y;y=foo;w=w;.file 1"";.file 1;.word -x
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -395,16 +395,16 @@ x=y;y=$3;addu $2,x,x;y=$4;addu $2,x,x
   exit 3
 x=y;y=$3;.file 1"a";.file 2"b";.word x
   exit 0
-  object 844
+  object 472
 x=y;y=$3;.file 1"a";.file 2"b";y=5;.word x
   exit 0
-  object 864
+  object 492
 x=y;y=$3;y=5;.word x
   exit 0
-  object 816
+  object 512
 x=y;y=$3;.file 1"a";.file 2"b";y=q;.word x
   exit 0
-  object 916
+  object 508
 w=w;x=y;y=$3;.file 1"";.file 1;.word -x
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3

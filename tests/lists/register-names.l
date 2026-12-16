@@ -1,37 +1,37 @@
 addu $zero,$at,$v0
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 addu $v1,$a0,$a1
   exit 0
-  object 704
+  object 420
 addu $a2,$a3,$t0
   exit 0
-  object 704
+  object 420
 addu $t1,$t2,$t3
   exit 0
-  object 704
+  object 420
 addu $t4,$t5,$t6
   exit 0
-  object 704
+  object 420
 addu $t7,$s0,$s1
   exit 0
-  object 704
+  object 420
 addu $s2,$s3,$s4
   exit 0
-  object 704
+  object 420
 addu $s5,$s6,$s7
   exit 0
-  object 704
+  object 420
 addu $t8,$t9,$k0
   exit 0
-  object 704
+  object 420
 addu $k1,$gp,$sp
   exit 0
-  object 704
+  object 420
 addu $fp,$s8,$ra
   exit 0
-  object 704
+  object 420
 addu $kt0,$kt1,$31
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -46,76 +46,76 @@ addu $r4,$r5,$r6
   exit 3
 addu $4,$5,$a8
   exit 0
-  object 816
+  object 512
 lw $2,0($sp)
   exit 0
-  object 704
+  object 420
 lwc1 $f0,0($a0)
   exit 0
-  object 704
+  object 420
 add.s $f0,$f1,$f31
   exit 0
-  object 704
+  object 420
 mfc0 $2,$12
   exit 0
-  object 704
+  object 420
 mfc0 $a0,$12
   exit 0
-  object 704
+  object 420
 lw $2,($sp)
   exit 0
-  object 704
+  object 420
 lw $2,4 ( $sp )
   exit 0
-  object 704
+  object 420
 .set noat;addu $1,$at,$1
   exit 0
-  object 704
+  object 420
 $$vf1=$f31;vadd $$vf1,vf2
   exit 0
-  object 704
+  object 420
 $$vf1=$f31;vadd $$vf1,$vf2
   exit 0
-  object 704
+  object 420
 $$vf1=$f31;vadd $$vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 $$vf1=$3;vadd $$vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 $$vf1=5;vadd $$vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 $$vf1=x;vadd $$vf1,$vf2,$vf3
   exit 0
-  object 784
+  object 460
 $vf1=$3;vadd $vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 $vf1=$f3;vadd $vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vf1=$f3;vadd vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vf1=$3;vadd $vf2,vf1,$vf3
   exit 0
-  object 704
+  object 420
 $$vf1=$f3;vadd $vf2,$$vf1,$vf3
   exit 0
-  object 704
+  object 420
 $$vf1=$f3;vmove $$vf1,$vf2
   exit 0
-  object 704
+  object 420
 $$vi1=$3;viadd $$vi1,$vi2,$vi3
   exit 0
-  object 704
+  object 420
 $vi1=$3;viadd $vi1,$vi2,$vi3
   exit 0
-  object 704
+  object 420
 $vi1=$3;viadd $vi2,$vi1,$vi3
   exit 0
-  object 704
+  object 420
 $vf1=$3;vlqd. $vf1(
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -166,52 +166,52 @@ $$vf1=$f31;vlqd $$vf1,(--$vi1)
   exit 3
 $$vf1=$f31;vaddx $$vf1,$vf2,$vf3x
   exit 0
-  object 704
+  object 420
 $vi1=$3;cfc2 $2,$vi1
   exit 0
-  object 704
+  object 420
 $vf1=$3;qmfc2 $2,$vf1
   exit 0
-  object 704
+  object 420
 $vf1=$3;qmtc2 $2,$vf1
   exit 0
-  object 704
+  object 420
 $vf1=$3;lqc2 $vf1,4($3)
   exit 0
-  object 704
+  object 420
 $vf1=$3;lqc2 $2,$vf1
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $vi1=$3;ctc2 $vi1,$vi1
   exit 0
-  object 704
+  object 420
 $vf1=$3;addu $vf1,$vf1,$vf1
   exit 0
-  object 704
+  object 420
 $ACC=$3;vadda $ACC,$vf1,$vf2
   exit 0
-  object 704
+  object 420
 ACC=$3;vadda ACC,$vf1,$vf2
   exit 0
-  object 704
+  object 420
 Q=$3;vaddq $vf1,$vf2,Q
   exit 0
-  object 704
+  object 420
 $Q=$3;vaddq $vf1,$vf2,$Q
   exit 0
-  object 704
+  object 420
 $Q=5;vaddq $vf1,$vf2,$Q
   exit 0
-  object 704
+  object 420
 $vf40=$3;vadd $vf1,$vf2,$vf40
   msg p.s(3) : Error : Illegal register usage
   exit 3
 $vf1x=$3;vaddx $vf1,$vf2,$vf1x
   exit 0
-  object 704
+  object 420
 $vi1=$3;vlqi $vf1,($vi1++)
   exit 0
-  object 704
+  object 420
 $3=$vi1;vlqi $vf1,($3++)
   msg p.s(3) : Error : Syntax error in expression
   exit 3

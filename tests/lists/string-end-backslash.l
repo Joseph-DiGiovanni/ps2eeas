@@ -12,10 +12,10 @@
   exit 3
 .byte 'a\
   exit 0
-  object 704
+  object 420
 .word "ab\
   exit 0
-  object 704
+  object 420
 .ascii "ab\\
   msg p.s(3) : Error : Unterminated string literal
   exit 3

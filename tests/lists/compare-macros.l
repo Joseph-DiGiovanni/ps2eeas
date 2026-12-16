@@ -1,72 +1,72 @@
 seq $2,$3,x
   exit 0
-  object 816
+  object 512
 sne $2,$3,x
   exit 0
-  object 816
+  object 512
 slt $2,$3,x
   exit 0
-  object 812
+  object 508
 sltu $2,$3,x
   exit 0
-  object 812
+  object 508
 sge $2,$3,x
   exit 0
-  object 816
+  object 512
 sgeu $2,$3,x
   exit 0
-  object 816
+  object 512
 sle $2,$3,x
   exit 0
-  object 812
+  object 508
 sleu $2,$3,x
   exit 0
-  object 812
+  object 508
 seq $2,$3,%lo(x)
   exit 0
-  object 800
+  object 496
 seq $2,$3,%hi(x)
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 sne $2,$3,%lo(x)
   exit 0
-  object 800
+  object 496
 slt $2,$3,%lo(x)
   exit 0
-  object 796
+  object 492
 sge $2,$3,%lo(x)
   exit 0
-  object 800
+  object 496
 bgt $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 blt $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 bge $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 ble $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 bgtu $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 bltu $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 bgeu $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 bleu $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 bgtl $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 bltl $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 beq $2,x,1f;nop;1:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -97,26 +97,26 @@ blt $2,%hi(x),1f;nop;1:
 seq $2,$3,y;y=4
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 732
+  object 448
 seq $2,$3,y;y=0x12345
   exit 0
-  object 732
+  object 448
 bgt $2,y,1f;nop;1:;y=4
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 736
+  object 452
 seq $2,$3,x+4
   exit 0
-  object 816
+  object 512
 seq $2,x
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 bgt $2,x+4,1f;nop;1:
   exit 0
-  object 820
+  object 516
 .set noat;seq $2,$3,x
   exit 0
-  object 816
+  object 512
 .set noat;bgt $2,x,1f;nop;1:
   msg p.s(3) : Error : Assembler does not have AT register available
   exit 3
@@ -125,19 +125,19 @@ bgt $2,x+4,1f;nop;1:
   exit 3
 seq $2,$2,x
   exit 0
-  object 816
+  object 512
 sne $2,$2,x
   exit 0
-  object 816
+  object 512
 sge $2,$2,x
   exit 0
-  object 816
+  object 512
 sle $2,$2,x
   exit 0
-  object 812
+  object 508
 slt $2,$2,x
   exit 0
-  object 812
+  object 508
 .set noat;seq $2,$2,x
   msg p.s(3) : Error : Assembler does not have AT register available
   exit 3
@@ -155,16 +155,16 @@ sleu $2,$3,%lo(x)
   exit 3
 sgeu $2,$3,%lo(x)
   exit 0
-  object 800
+  object 496
 sne $2,$3,%hi(x)
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 seq $2,$3,0x12345
   exit 0
-  object 716
+  object 432
 sle $2,$3,0x12345
   exit 0
-  object 712
+  object 428
 seq $2,$3,'abcdefghi'
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -173,1017 +173,1017 @@ dseq $2,$3,x
   exit 3
 sgt $2,$3,4
   exit 0
-  object 708
+  object 424
 sgt $2,$3,0x12345
   exit 0
-  object 712
+  object 428
 sle $2,$3,x+0x7fff
   exit 0
-  object 812
+  object 508
 bgt $2,x+0x7fff,1f;nop;1:
   exit 0
-  object 820
+  object 516
 beq $2,y,1f;nop;1:;y=4
   exit 0
-  object 732
+  object 448
 bne $2,y,1f;nop;1:;y=0x12345
   exit 0
-  object 732
+  object 448
 bgt $2,y,1f;nop;1:;y=0x12345
   exit 0
-  object 736
+  object 452
 li $2,x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 seq $2,$3,x;.set noreorder
   exit 0
-  object 816
+  object 512
 seq $2,$3,0
   exit 0
-  object 708
+  object 424
 seq $2,$3,1
   exit 0
-  object 708
+  object 424
 seq $2,$3,4
   exit 0
-  object 708
+  object 424
 seq $2,$3,-4
   exit 0
-  object 712
+  object 428
 seq $2,$3,0x7fff
   exit 0
-  object 708
+  object 424
 seq $2,$3,0x8000
   exit 0
-  object 708
+  object 424
 seq $2,$3,0xffff
   exit 0
-  object 708
+  object 424
 seq $2,$3,0x10000
   exit 0
-  object 712
+  object 428
 seq $2,$3,-0x8000
   exit 0
-  object 712
+  object 428
 seq $2,$3,-0x8001
   exit 0
-  object 716
+  object 432
 seq $2,$3,-0x12345
   exit 0
-  object 716
+  object 432
 seq $2,$3,0x7fffffff
   exit 0
-  object 716
+  object 432
 seq $2,$3,0xffffffff
   exit 0
-  object 712
+  object 428
 seq $2,$2,0x12345
   exit 0
-  object 716
+  object 432
 seq $2,$2,4
   exit 0
-  object 708
+  object 424
 sne $2,$3,0
   exit 0
-  object 708
+  object 424
 sne $2,$3,1
   exit 0
-  object 708
+  object 424
 sne $2,$3,4
   exit 0
-  object 708
+  object 424
 sne $2,$3,-4
   exit 0
-  object 712
+  object 428
 sne $2,$3,0x7fff
   exit 0
-  object 708
+  object 424
 sne $2,$3,0x8000
   exit 0
-  object 708
+  object 424
 sne $2,$3,0xffff
   exit 0
-  object 708
+  object 424
 sne $2,$3,0x10000
   exit 0
-  object 712
+  object 428
 sne $2,$3,-0x8000
   exit 0
-  object 712
+  object 428
 sne $2,$3,-0x8001
   exit 0
-  object 716
+  object 432
 sne $2,$3,0x12345
   exit 0
-  object 716
+  object 432
 sne $2,$3,-0x12345
   exit 0
-  object 716
+  object 432
 sne $2,$3,0x7fffffff
   exit 0
-  object 716
+  object 432
 sne $2,$3,0xffffffff
   exit 0
-  object 712
+  object 428
 sne $2,$2,0x12345
   exit 0
-  object 716
+  object 432
 sne $2,$2,4
   exit 0
-  object 708
+  object 424
 sge $2,$3,0
   exit 0
-  object 708
+  object 424
 sge $2,$3,1
   exit 0
-  object 708
+  object 424
 sge $2,$3,4
   exit 0
-  object 708
+  object 424
 sge $2,$3,-4
   exit 0
-  object 708
+  object 424
 sge $2,$3,0x7fff
   exit 0
-  object 708
+  object 424
 sge $2,$3,0x8000
   exit 0
-  object 712
+  object 428
 sge $2,$3,0xffff
   exit 0
-  object 712
+  object 428
 sge $2,$3,0x10000
   exit 0
-  object 712
+  object 428
 sge $2,$3,-0x8000
   exit 0
-  object 708
+  object 424
 sge $2,$3,-0x8001
   exit 0
-  object 716
+  object 432
 sge $2,$3,0x12345
   exit 0
-  object 716
+  object 432
 sge $2,$3,-0x12345
   exit 0
-  object 716
+  object 432
 sge $2,$3,0x7fffffff
   exit 0
-  object 716
+  object 432
 sge $2,$3,0xffffffff
   exit 0
-  object 712
+  object 428
 sge $2,$2,0x12345
   exit 0
-  object 716
+  object 432
 sge $2,$2,4
   exit 0
-  object 708
+  object 424
 sgeu $2,$3,0
   exit 0
-  object 708
+  object 424
 sgeu $2,$3,1
   exit 0
-  object 708
+  object 424
 sgeu $2,$3,4
   exit 0
-  object 708
+  object 424
 sgeu $2,$3,-4
   exit 0
-  object 712
+  object 428
 sgeu $2,$3,0x7fff
   exit 0
-  object 708
+  object 424
 sgeu $2,$3,0x8000
   exit 0
-  object 708
+  object 424
 sgeu $2,$3,0xffff
   exit 0
-  object 708
+  object 424
 sgeu $2,$3,0x10000
   exit 0
-  object 712
+  object 428
 sgeu $2,$3,-0x8000
   exit 0
-  object 712
+  object 428
 sgeu $2,$3,-0x8001
   exit 0
-  object 716
+  object 432
 sgeu $2,$3,0x12345
   exit 0
-  object 716
+  object 432
 sgeu $2,$3,-0x12345
   exit 0
-  object 716
+  object 432
 sgeu $2,$3,0x7fffffff
   exit 0
-  object 716
+  object 432
 sgeu $2,$3,0xffffffff
   exit 0
-  object 712
+  object 428
 sgeu $2,$2,0x12345
   exit 0
-  object 716
+  object 432
 sgeu $2,$2,4
   exit 0
-  object 708
+  object 424
 sle $2,$3,0
   exit 0
-  object 704
+  object 420
 sle $2,$3,1
   exit 0
-  object 704
+  object 420
 sle $2,$3,4
   exit 0
-  object 704
+  object 420
 sle $2,$3,-4
   exit 0
-  object 704
+  object 420
 sle $2,$3,0x7fff
   exit 0
-  object 708
+  object 424
 sle $2,$3,0x8000
   exit 0
-  object 708
+  object 424
 sle $2,$3,0xffff
   exit 0
-  object 708
+  object 424
 sle $2,$3,0x10000
   exit 0
-  object 712
+  object 428
 sle $2,$3,-0x8000
   exit 0
-  object 704
+  object 420
 sle $2,$3,-0x8001
   exit 0
-  object 704
+  object 420
 sle $2,$3,-0x12345
   exit 0
-  object 712
+  object 428
 sle $2,$3,0x7fffffff
   exit 0
-  object 708
+  object 424
 sle $2,$3,0xffffffff
   exit 0
-  object 712
+  object 428
 sle $2,$2,0x12345
   exit 0
-  object 712
+  object 428
 sle $2,$2,4
   exit 0
-  object 704
+  object 420
 sleu $2,$3,0
   exit 0
-  object 704
+  object 420
 sleu $2,$3,1
   exit 0
-  object 704
+  object 420
 sleu $2,$3,4
   exit 0
-  object 704
+  object 420
 sleu $2,$3,-4
   exit 0
-  object 708
+  object 424
 sleu $2,$3,0x7fff
   exit 0
-  object 704
+  object 420
 sleu $2,$3,0x8000
   exit 0
-  object 704
+  object 420
 sleu $2,$3,0xffff
   exit 0
-  object 708
+  object 424
 sleu $2,$3,0x10000
   exit 0
-  object 712
+  object 428
 sleu $2,$3,-0x8000
   exit 0
-  object 708
+  object 424
 sleu $2,$3,-0x8001
   exit 0
-  object 708
+  object 424
 sleu $2,$3,0x12345
   exit 0
-  object 712
+  object 428
 sleu $2,$3,-0x12345
   exit 0
-  object 712
+  object 428
 sleu $2,$3,0x7fffffff
   exit 0
-  object 708
+  object 424
 sleu $2,$3,0xffffffff
   exit 0
-  object 712
+  object 428
 sleu $2,$2,0x12345
   exit 0
-  object 712
+  object 428
 sleu $2,$2,4
   exit 0
-  object 704
+  object 420
 sgt $2,$3,0
   exit 0
-  object 708
+  object 424
 sgt $2,$3,1
   exit 0
-  object 708
+  object 424
 sgt $2,$3,-4
   exit 0
-  object 708
+  object 424
 sgt $2,$3,0x7fff
   exit 0
-  object 708
+  object 424
 sgt $2,$3,0x8000
   exit 0
-  object 708
+  object 424
 sgt $2,$3,0xffff
   exit 0
-  object 708
+  object 424
 sgt $2,$3,0x10000
   exit 0
-  object 708
+  object 424
 sgt $2,$3,-0x8000
   exit 0
-  object 708
+  object 424
 sgt $2,$3,-0x8001
   exit 0
-  object 712
+  object 428
 sgt $2,$3,-0x12345
   exit 0
-  object 712
+  object 428
 sgt $2,$3,0x7fffffff
   exit 0
-  object 712
+  object 428
 sgt $2,$3,0xffffffff
   exit 0
-  object 708
+  object 424
 sgt $2,$2,0x12345
   exit 0
-  object 712
+  object 428
 sgt $2,$2,4
   exit 0
-  object 708
+  object 424
 sgtu $2,$3,0
   exit 0
-  object 708
+  object 424
 sgtu $2,$3,1
   exit 0
-  object 708
+  object 424
 sgtu $2,$3,4
   exit 0
-  object 708
+  object 424
 sgtu $2,$3,-4
   exit 0
-  object 708
+  object 424
 sgtu $2,$3,0x7fff
   exit 0
-  object 708
+  object 424
 sgtu $2,$3,0x8000
   exit 0
-  object 708
+  object 424
 sgtu $2,$3,0xffff
   exit 0
-  object 708
+  object 424
 sgtu $2,$3,0x10000
   exit 0
-  object 708
+  object 424
 sgtu $2,$3,-0x8000
   exit 0
-  object 708
+  object 424
 sgtu $2,$3,-0x8001
   exit 0
-  object 712
+  object 428
 sgtu $2,$3,0x12345
   exit 0
-  object 712
+  object 428
 sgtu $2,$3,-0x12345
   exit 0
-  object 712
+  object 428
 sgtu $2,$3,0x7fffffff
   exit 0
-  object 712
+  object 428
 sgtu $2,$3,0xffffffff
   exit 0
-  object 708
+  object 424
 sgtu $2,$2,0x12345
   exit 0
-  object 712
+  object 428
 sgtu $2,$2,4
   exit 0
-  object 708
+  object 424
 beq $2,0,1f;nop;1:
   exit 0
-  object 708
+  object 424
 beq $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 beq $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 beq $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 beq $2,0x7fff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 beq $2,0x8000,1f;nop;1:
   exit 0
-  object 712
+  object 428
 beq $2,0xffff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 beq $2,0x10000,1f;nop;1:
   exit 0
-  object 712
+  object 428
 beq $2,0x12345,1f;nop;1:
   exit 0
-  object 716
+  object 432
 beq $2,0x7fffffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 beq $2,0xffffffff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bne $2,0,1f;nop;1:
   exit 0
-  object 708
+  object 424
 bne $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bne $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bne $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bne $2,0x7fff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bne $2,0x8000,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bne $2,0xffff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bne $2,0x10000,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bne $2,0x12345,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bne $2,0x7fffffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bne $2,0xffffffff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgt $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgt $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgt $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgt $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgt $2,0x7fff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgt $2,0x8000,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgt $2,0xffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgt $2,0x10000,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgt $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgt $2,0x7fffffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgt $2,0xffffffff,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bge $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bge $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bge $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bge $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bge $2,0x7fff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bge $2,0x8000,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bge $2,0xffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bge $2,0x10000,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bge $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bge $2,0x7fffffff,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bge $2,0xffffffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 blt $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blt $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blt $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blt $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blt $2,0x7fff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blt $2,0x8000,1f;nop;1:
   exit 0
-  object 716
+  object 432
 blt $2,0xffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 blt $2,0x10000,1f;nop;1:
   exit 0
-  object 716
+  object 432
 blt $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 blt $2,0x7fffffff,1f;nop;1:
   exit 0
-  object 720
+  object 436
 blt $2,0xffffffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 ble $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 ble $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 ble $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 ble $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 ble $2,0x7fff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 ble $2,0x8000,1f;nop;1:
   exit 0
-  object 716
+  object 432
 ble $2,0xffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 ble $2,0x10000,1f;nop;1:
   exit 0
-  object 720
+  object 436
 ble $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 ble $2,0x7fffffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 ble $2,0xffffffff,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgtu $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtu $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtu $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtu $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtu $2,0x7fff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtu $2,0x8000,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtu $2,0xffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgtu $2,0x10000,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgtu $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgtu $2,0x7fffffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgtu $2,0xffffffff,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgeu $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeu $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeu $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeu $2,-1,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgeu $2,0x7fff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeu $2,0x8000,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeu $2,0xffff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeu $2,0x10000,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgeu $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgeu $2,0x7fffffff,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgeu $2,0xffffffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bltu $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltu $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltu $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltu $2,-1,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bltu $2,0x7fff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltu $2,0x8000,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltu $2,0xffff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltu $2,0x10000,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bltu $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bltu $2,0x7fffffff,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bltu $2,0xffffffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bleu $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleu $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleu $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleu $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleu $2,0x7fff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleu $2,0x8000,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleu $2,0xffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bleu $2,0x10000,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bleu $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bleu $2,0x7fffffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bleu $2,0xffffffff,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgtl $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtl $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtl $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtl $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtl $2,0x7fff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgtl $2,0x8000,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgtl $2,0xffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgtl $2,0x10000,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgtl $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgtl $2,0x7fffffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgtl $2,0xffffffff,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bleul $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleul $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleul $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleul $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleul $2,0x7fff,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleul $2,0x8000,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleul $2,0xffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bleul $2,0x10000,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bleul $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bleul $2,0x7fffffff,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bleul $2,0xffffffff,1f;nop;1:
   exit 0
-  object 720
+  object 436
 seq $2,$0,4
   exit 0
-  object 708
+  object 424
 sne $2,$0,4
   exit 0
-  object 708
+  object 424
 seq $2,$0,x
   exit 0
-  object 816
+  object 512
 slt $2,$3,%lo(x)+1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sge $2,$0,4
   exit 0
-  object 708
+  object 424
 bltl $2,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltl $2,$0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltl $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltl $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltl $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltl $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltl $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bltl $0,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltl $0,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgel $2,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgel $2,$0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgel $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgel $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgel $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgel $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgel $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgel $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 bgel $0,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgel $0,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltul $2,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltul $2,$0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltul $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltul $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltul $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltul $2,-1,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bltul $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bltul $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 bltul $0,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bltul $0,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeul $2,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeul $2,$0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeul $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeul $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeul $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeul $2,-1,1f;nop;1:
   exit 0
-  object 716
+  object 432
 bgeul $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgeul $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 bgeul $0,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgeul $0,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtl $2,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtl $2,$0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtl $0,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtl $0,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blel $2,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blel $2,$0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blel $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blel $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blel $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blel $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blel $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 blel $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 blel $0,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 blel $0,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtul $2,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtul $2,$0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtul $2,0,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtul $2,1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtul $2,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtul $2,-1,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtul $2,0x12345,1f;nop;1:
   exit 0
-  object 720
+  object 436
 bgtul $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 bgtul $0,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bgtul $0,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleul $2,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleul $2,x,1f;nop;1:
   exit 0
-  object 820
+  object 516
 bleul $0,4,1f;nop;1:
   exit 0
-  object 712
+  object 428
 bleul $0,$3,1f;nop;1:
   exit 0
-  object 712
+  object 428
 seq $2,4
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1312,70 +1312,70 @@ sltiu $2,0x12345
   exit 3
 and $2,$3
   exit 0
-  object 704
+  object 420
 and $2,4
   exit 0
-  object 704
+  object 420
 and $2,0x12345
   exit 0
-  object 712
+  object 428
 add $2,$3
   exit 0
-  object 704
+  object 420
 add $2,4
   exit 0
-  object 704
+  object 420
 add $2,0x12345
   exit 0
-  object 712
+  object 428
 addu $2,$3
   exit 0
-  object 704
+  object 420
 addu $2,4
   exit 0
-  object 704
+  object 420
 addu $2,0x12345
   exit 0
-  object 712
+  object 428
 sub $2,$3
   exit 0
-  object 704
+  object 420
 sub $2,4
   exit 0
-  object 704
+  object 420
 sub $2,0x12345
   exit 0
-  object 712
+  object 428
 or $2,$3
   exit 0
-  object 704
+  object 420
 or $2,4
   exit 0
-  object 704
+  object 420
 or $2,0x12345
   exit 0
-  object 712
+  object 428
 xor $2,$3
   exit 0
-  object 704
+  object 420
 xor $2,4
   exit 0
-  object 704
+  object 420
 xor $2,0x12345
   exit 0
-  object 712
+  object 428
 nor $2,$3
   exit 0
-  object 704
+  object 420
 nor $2,4
   exit 0
-  object 708
+  object 424
 nor $2,0x12345
   exit 0
-  object 712
+  object 428
 sllv $2,$3
   exit 0
-  object 704
+  object 420
 sllv $2,4
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1384,55 +1384,55 @@ sllv $2,0x12345
   exit 3
 sll $2,$3
   exit 0
-  object 704
+  object 420
 sll $2,4
   exit 0
-  object 704
+  object 420
 sll $2,0x12345
   msg p.s(2) : Error : Illegal operand value
   exit 3
 rol $2,$3
   exit 0
-  object 716
+  object 432
 rol $2,4
   exit 0
-  object 712
+  object 428
 rol $2,0x12345
   msg p.s(2) : Error : Illegal operand value
   exit 3
 mul $2,$3
   exit 0
-  object 708
+  object 424
 mul $2,4
   exit 0
-  object 712
+  object 428
 mul $2,0x12345
   exit 0
-  object 716
+  object 432
 rem $2,$3
   exit 0
-  object 736
+  object 452
 rem $2,4
   exit 0
-  object 712
+  object 428
 rem $2,0x12345
   exit 0
-  object 716
+  object 432
 srlv $2,$3
   exit 0
-  object 704
+  object 420
 srav $2,$3
   exit 0
-  object 704
+  object 420
 dsllv $2,$3
   exit 0
-  object 704
+  object 420
 dsrlv $2,$3
   exit 0
-  object 704
+  object 420
 dsrav $2,$3
   exit 0
-  object 704
+  object 420
 sllv $2,$3,4
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1444,7 +1444,7 @@ movz $2,$3
   exit 3
 mult $2,$3
   exit 0
-  object 704
+  object 420
 dmult $2,$3
   msg p.s(2) : Error : Opcode not available for this processor
   exit 3
@@ -1453,19 +1453,19 @@ mfhi $2,$3
   exit 3
 srl $2,4
   exit 0
-  object 704
+  object 420
 sra $2,4
   exit 0
-  object 704
+  object 420
 dsll $2,4
   exit 0
-  object 704
+  object 420
 dsll32 $2,4
   exit 0
-  object 704
+  object 420
 psllvw $2,$3
   exit 0
-  object 704
+  object 420
 pmaxw $2,$3
   exit 0
-  object 704
+  object 420

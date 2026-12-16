@@ -834,16 +834,16 @@ b 2f;jal -7;2:
   exit 3
 j -1
   exit 0
-  object 724
+  object 440
 j -5
   exit 0
-  object 708
+  object 424
 j -6
   exit 0
-  object 704
+  object 420
 j -7
   exit 0
-  object 704
+  object 420
 b -1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

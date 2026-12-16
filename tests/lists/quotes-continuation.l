@@ -21,7 +21,7 @@ syscall'ab
   exit 3
 syscall''
   exit 0
-  object 704
+  object 420
 .word 'a'
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -36,7 +36,7 @@ syscall''
   exit 3
 .word ''
   exit 0
-  object 704
+  object 420
 .word 'a'+1
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -45,13 +45,13 @@ syscall''
   exit 3
 .word "a'b"
   exit 0
-  object 704
+  object 420
 .word 'a,2
   exit 0
-  object 708
+  object 424
 .word 'a#'
   exit 0
-  object 704
+  object 420
 .word '\x41'
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -73,7 +73,7 @@ syscall''
   exit 3
 nop\
   exit 0
-  object 704
+  object 420
 nop\;nop
   msg p.s(3) : Error : Unrecognised opcode "nopnop"
   exit 3
@@ -82,10 +82,10 @@ nop\;  x
   exit 3
 addu $2,\;  $3,$4
   exit 0
-  object 704
+  object 420
 .word 1,\;2
   exit 0
-  object 708
+  object 424
 nop\;nop\;addu $2,$3
   msg p.s(4) : Error : Unrecognised opcode "nopnopaddu"
   exit 3
@@ -104,7 +104,7 @@ syscall\x
 .ascii "ab\;cd"
   msg p.s(3) : Warning : Unknown escape sequence in string
   exit 0
-  object 704
+  object 420
 '
   msg p.s(2) : Error : Syntax Error
   exit 3
@@ -122,13 +122,13 @@ x: '
   exit 3
 *
   exit 0
-  object 636
+  object 352
 * foo
   exit 0
-  object 636
+  object 352
 *;nop
   exit 0
-  object 704
+  object 420
   * foo
   msg p.s(2) : Error : Syntax Error
   exit 3

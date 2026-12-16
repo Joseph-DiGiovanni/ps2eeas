@@ -296,13 +296,13 @@ li $5,.sdata+0x100000000
   exit 3
 subu $5,.sdata+0xffffffffffffffff
   exit 0
-  object 708
+  object 424
 addu $5,.sdata+0xffffffffffffffff
   exit 0
-  object 708
+  object 424
 la $5,.sdata+0xffffffffffffffff
   exit 0
-  object 704
+  object 420
 .set nomacro;la $5,.sdata+0xffffffffffffffff($6)
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
@@ -317,7 +317,7 @@ la $5,.sdata+0xffffffffffffffff
   exit 3
 .set nomacro;addiu $5,$6,%lo(.sdata+0xffffffffffffffff)
   exit 0
-  object 704
+  object 420
 addiu $5,$28,%gp_rel(.sdata+0xffffffffffffffff)
   msg p.s(2) : Error : Error in binary constant
   exit 3
@@ -344,7 +344,7 @@ la $5,.sbss-0x100000($6)
   exit 3
 la $5,.sbss+0xffffffffffffffff($6)
   exit 0
-  object 708
+  object 424
 .half .data+0x12345
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -353,91 +353,91 @@ j .data+0x80000000
   exit 3
 sub $5,.data+0xffffffffffffffff
   exit 0
-  object 708
+  object 424
 .word .data+0xffffffffffffffff
   msg p.s(2) : Error : Value out of range
   exit 3
 la $5,.text
   exit 0
-  object 772
+  object 488
 .half .text
   exit 0
-  object 760
+  object 476
 sub $5,$6,.text+0x100
   exit 0
-  object 776
+  object 492
 la $5,.text+0x100($6)
   exit 0
-  object 776
+  object 492
 j .text+0x100
   exit 0
-  object 764
+  object 480
 la $5,.text+0x3fff
   exit 0
-  object 772
+  object 488
 la $5,.text+0x4000
   exit 0
-  object 772
+  object 488
 lw $5,.text+0x4000($6)
   exit 0
-  object 776
+  object 492
 la $5,.text+0xbfff
   exit 0
-  object 772
+  object 488
 .word .text+0xbfff
   exit 0
-  object 760
+  object 476
 lw $5,.text+0xc000
   exit 0
-  object 772
+  object 488
 sub $5,.text+0x12345
   exit 0
-  object 776
+  object 492
 lw $5,.text+0x12345
   exit 0
-  object 772
+  object 488
 .half .text+0x12345
   msg p.s(2) : Error : Value out of range
   exit 3
 la $5,.text-0x4000($6)
   exit 0
-  object 776
+  object 492
 lw $5,.text-0x4001
   exit 0
-  object 772
+  object 488
 lw $5,.text-0x4001($6)
   exit 0
-  object 776
+  object 492
 lw $5,.text-1
   exit 0
-  object 772
+  object 488
 .word .text-1
   exit 0
-  object 760
+  object 476
 sub $5,.text-0x100000
   exit 0
-  object 776
+  object 492
 la $5,.text-0x100000
   exit 0
-  object 772
+  object 488
 la $5,.text+0x80000000($6)
   exit 0
-  object 776
+  object 492
 sub $5,$6,.text+0x100000000
   exit 0
-  object 776
+  object 492
 la $5,.text+0x100000000($6)
   exit 0
-  object 776
+  object 492
 .half .text+0x100000000
   exit 0
-  object 760
+  object 476
 sub $5,.text+0xffffffffffffffff
   exit 0
-  object 708
+  object 424
 lw $5,.text+0xffffffffffffffff
   exit 0
-  object 708
+  object 424
 lw $5,.text+0xffffffffffffffff($6)
   msg p.s(2) : Error : Value out of range
   exit 3

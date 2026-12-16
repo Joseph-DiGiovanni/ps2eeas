@@ -1,15 +1,15 @@
 x=$3;$3=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;addu x,$4,$5
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;lw $2,0(x)
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;lw x,0($4)
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;.word x
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -18,16 +18,16 @@ x=$3;$3=4;li $2,x
   exit 3
 x=$3;$03=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3;$03=4;addu x,$4,$5
   exit 0
-  object 704
+  object 420
 x=$3;$03=4;lw $2,0(x)
   exit 0
-  object 704
+  object 420
 x=$3;$03=4;lw x,0($4)
   exit 0
-  object 704
+  object 420
 x=$3;$03=4;.word x
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -36,16 +36,16 @@ x=$3;$03=4;li $2,x
   exit 3
 x=$3;$v1=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3;$v1=4;addu x,$4,$5
   exit 0
-  object 704
+  object 420
 x=$3;$v1=4;lw $2,0(x)
   exit 0
-  object 704
+  object 420
 x=$3;$v1=4;lw x,0($4)
   exit 0
-  object 704
+  object 420
 x=$3;$v1=4;.word x
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -54,16 +54,16 @@ x=$3;$v1=4;li $2,x
   exit 3
 x=$3;$3=4;$03=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$03=4;addu x,$4,$5
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$03=4;lw $2,0(x)
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$03=4;lw x,0($4)
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$03=4;.word x
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -72,16 +72,16 @@ x=$3;$3=4;$03=4;li $2,x
   exit 3
 x=$3;$3=4;$v1=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$v1=4;addu x,$4,$5
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$v1=4;lw $2,0(x)
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$v1=4;lw x,0($4)
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$v1=4;.word x
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -90,16 +90,16 @@ x=$3;$3=4;$v1=4;li $2,x
   exit 3
 x=$3;$03=4;$v1=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3;$03=4;$v1=4;addu x,$4,$5
   exit 0
-  object 704
+  object 420
 x=$3;$03=4;$v1=4;lw $2,0(x)
   exit 0
-  object 704
+  object 420
 x=$3;$03=4;$v1=4;lw x,0($4)
   exit 0
-  object 704
+  object 420
 x=$3;$03=4;$v1=4;.word x
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -108,16 +108,16 @@ x=$3;$03=4;$v1=4;li $2,x
   exit 3
 x=$3;$3=4;$03=4;$v1=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$03=4;$v1=4;addu x,$4,$5
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$03=4;$v1=4;lw $2,0(x)
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$03=4;$v1=4;lw x,0($4)
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$03=4;$v1=4;.word x
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -126,16 +126,16 @@ x=$3;$3=4;$03=4;$v1=4;li $2,x
   exit 3
 x=$3;$v1=4;$03=4;$3=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3;$v1=4;$03=4;$3=4;addu x,$4,$5
   exit 0
-  object 704
+  object 420
 x=$3;$v1=4;$03=4;$3=4;lw $2,0(x)
   exit 0
-  object 704
+  object 420
 x=$3;$v1=4;$03=4;$3=4;lw x,0($4)
   exit 0
-  object 704
+  object 420
 x=$3;$v1=4;$03=4;$3=4;.word x
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -168,20 +168,20 @@ y=x;x=$3;$3=4;$03=4;$v1=4;lw y,0($4)
   exit 3
 $3=4;$03=4;$v1=4;x=$3;.word x
   exit 0
-  object 720
+  object 436
 y=x;x=$3;$3=4;$03=4;$v1=4;.word y
   exit 0
-  object 796
+  object 492
 $3=4;$03=4;$v1=4;x=$3;li $2,x
   exit 0
-  object 720
+  object 436
 y=x;x=$3;$3=4;$03=4;$v1=4;li $2,y
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;$03=4;$v1=4;jr x
   exit 0
-  object 704
+  object 420
 $3=4;$03=4;$v1=4;x=$3;jr x
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -190,7 +190,7 @@ y=x;x=$3;$3=4;$03=4;$v1=4;jr y
   exit 3
 x=$3;$3=4;$03=4;$v1=4;sll $2,x,2
   exit 0
-  object 704
+  object 420
 $3=4;$03=4;$v1=4;x=$3;sll $2,x,2
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -199,7 +199,7 @@ y=x;x=$3;$3=4;$03=4;$v1=4;sll $2,y,2
   exit 3
 x=$3;$3=4;$03=4;$v1=4;mult x,$4
   exit 0
-  object 704
+  object 420
 $3=4;$03=4;$v1=4;x=$3;mult x,$4
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -208,7 +208,7 @@ y=x;x=$3;$3=4;$03=4;$v1=4;mult y,$4
   exit 3
 x=$3;$3=4;$03=4;$v1=4;beq x,$4,.+8
   exit 0
-  object 704
+  object 420
 $3=4;$03=4;$v1=4;x=$3;beq x,$4,.+8
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -217,7 +217,7 @@ y=x;x=$3;$3=4;$03=4;$v1=4;beq y,$4,.+8
   exit 3
 x=$3;$3=4;$03=4;$v1=4;addiu $2,x,4
   exit 0
-  object 704
+  object 420
 $3=4;$03=4;$v1=4;x=$3;addiu $2,x,4
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -226,7 +226,7 @@ y=x;x=$3;$3=4;$03=4;$v1=4;addiu $2,y,4
   exit 3
 x=$3;$3=4;$03=4;$v1=4;move $2,x
   exit 0
-  object 704
+  object 420
 $3=4;$03=4;$v1=4;x=$3;move $2,x
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -235,7 +235,7 @@ y=x;x=$3;$3=4;$03=4;$v1=4;move $2,y
   exit 3
 x=$3;$3=4;$03=4;$v1=4;sw x,4($5)
   exit 0
-  object 704
+  object 420
 $3=4;$03=4;$v1=4;x=$3;sw x,4($5)
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -244,7 +244,7 @@ y=x;x=$3;$3=4;$03=4;$v1=4;sw y,4($5)
   exit 3
 x=$3;$3=4;$03=4;$v1=4;mtc0 x,$12
   exit 0
-  object 704
+  object 420
 $3=4;$03=4;$v1=4;x=$3;mtc0 x,$12
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -256,22 +256,22 @@ x=$3;$3=4;$03=4;$v1=4;addiu $2,$4,x
   exit 3
 $3=4;$03=4;$v1=4;x=$3;addiu $2,$4,x
   exit 0
-  object 720
+  object 436
 y=x;x=$3;$3=4;$03=4;$v1=4;addiu $2,$4,y
   exit 0
-  object 812
+  object 508
 x=$3;$3=4;$03=4;$v1=4;lw $2,x($4)
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
 $3=4;$03=4;$v1=4;x=$3;lw $2,x($4)
   exit 0
-  object 720
+  object 436
 y=x;x=$3;$3=4;$03=4;$v1=4;lw $2,y($4)
   exit 0
-  object 812
+  object 508
 x=$3;$3=4;$03=4;$v1=4;teq x,$4
   exit 0
-  object 704
+  object 420
 $3=4;$03=4;$v1=4;x=$3;teq x,$4
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -280,7 +280,7 @@ y=x;x=$3;$3=4;$03=4;$v1=4;teq y,$4
   exit 3
 x=$3;$3=4;$03=4;$v1=4;abs $2,x
   exit 0
-  object 712
+  object 428
 $3=4;$03=4;$v1=4;x=$3;abs $2,x
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -289,85 +289,85 @@ y=x;x=$3;$3=4;$03=4;$v1=4;abs $2,y
   exit 3
 x=$29;$29=4;$sp=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$sp;$29=4;$sp=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$29;$29=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$30;$30=4;$s8=4;$fp=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$s8;$30=4;$s8=4;$fp=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$30;$30=4;$s8=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$4;$4=4;$a0=4;$04=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$a0;$4=4;$a0=4;$04=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$4;$4=4;$a0=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$1;$1=4;$at=4;$01=4;addu $2,x,$5
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 x=$at;$1=4;$at=4;$01=4;addu $2,x,$5
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 x=$1;$1=4;$at=4;addu $2,x,$5
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 x=$31;$31=4;$ra=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$ra;$31=4;$ra=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$31;$31=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$0;$0=4;$zero=4;$00=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$zero;$0=4;$zero=4;$00=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$0;$0=4;$zero=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$28;$28=4;$gp=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$gp;$28=4;$gp=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$28;$28=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$26;$26=4;$k0=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$k0;$26=4;$k0=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$26;$26=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$f3;$f3=4;add.s $f1,$f2,x
   exit 0
-  object 704
+  object 420
 x=$f3;$f3=4;$f03=4;add.s $f1,$f2,x
   exit 0
-  object 704
+  object 420
 x=$f3;$f3=4;.word x
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -385,10 +385,10 @@ x=$vi3;$vi3=4;$vi03=4;viadd $vi1,$vi2,x
   exit 3
 x=$f3;$f3=4;lwc1 x,0($4)
   exit 0
-  object 704
+  object 420
 x=$f3;$f3=4;mtc1 $2,x
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$03=4;$v1=4;x=5;addu $2,x,$5
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
@@ -397,10 +397,10 @@ x=$3;$3=4;$03=4;$v1=4;.word x;x=5
   exit 3
 x=$3;$3=y;$03=y;$v1=y;y=4;addu $2,x,$5
   exit 0
-  object 840
+  object 496
 x=$3;$3=$4;$03=$4;$v1=$4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3+0;$3=4;$03=4;$v1=4;addu $2,x,$5
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -417,7 +417,7 @@ x=$3;$3=4;$03=4;$v1=4;addu $2,$03,$5
   msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
   msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
   exit 0
-  object 704
+  object 420
 .set x,$3;.set $3,4;.set $03,4;.set $v1,4;addu $2,x,$5
   msg p.s(2) : Error : Unrecognised option in .set directive
   msg p.s(3) : Error : Unrecognised option in .set directive
@@ -440,31 +440,31 @@ x=$3;$3=4;$03=4;$v1=4;la $2,x
   exit 3
 x=$3;y=x;$3=4;$03=4;$v1=4;addu $2,y,$5
   exit 0
-  object 704
+  object 420
 x=$v1;$3=4;$03=4;$v1=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$03;$3=4;$03=4;$v1=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$v1;$v1=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$03;$03=4;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;$03=4;$v1=4;.set noat;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 addu $2,x,$5;x=$3;$3=4;$03=4;$v1=4
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 x=$3;addu $2,x,$5;$3=4;$03=4;$v1=4;addu $2,x,$5
   exit 0
-  object 708
+  object 424
 x=$3;$3=4;$03=4;$v1=4;$3=5;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3;.word x;x=5
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -555,10 +555,10 @@ x=$3;$3=4;.align x
   exit 3
 x=$3;$3=4;sll $2,$4,x
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;j x
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;b x
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
@@ -582,10 +582,10 @@ x=$3;$3=4;.word %lo(x)
   exit 3
 $3=4;x=$3;.word x
   exit 0
-  object 720
+  object 436
 $3=4;x=$3;li $2,x+1
   exit 0
-  object 720
+  object 436
 y=$3;x=y;$3=4;.word x
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -597,10 +597,10 @@ x=$3;x=x;.word x
   exit 3
 x=$3;x=x;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3;$3=4;x=x;addu $2,x,$5
   exit 0
-  object 704
+  object 420
 x=$3;x=x+0;.word x
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
@@ -609,13 +609,13 @@ x=$3;x=x+1;.word x
   exit 3
 $3=$3;addu $2,$3,$5
   exit 0
-  object 704
+  object 420
 $3=$3;.word $3
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$f3;x=x;add.s $f1,$f2,x
   exit 0
-  object 704
+  object 420
 lui $2,%hi($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

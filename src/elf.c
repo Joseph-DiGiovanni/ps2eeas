@@ -184,7 +184,7 @@ int elf_open(const char *path)
     return 1;
 }
 
-int elf_write(const char *input, int limit, int stop)
+int elf_write(const char *input, int mdebug, int limit, int stop)
 {
     struct section **list, **out;
     struct buf strtab = {0}, shstr = {0};
@@ -208,7 +208,7 @@ int elf_write(const char *input, int limit, int stop)
     }
     for (i = 0; i < nout; i++)
         out[i]->index = i + 1;
-    nsh = 1 + nout + 5;
+    nsh = 1 + nout + 4 + (mdebug ? 1 : 0);
     for (i = 0; i < nout; i++)
         if (out[i]->nrelocs)
             nsh++;
@@ -307,7 +307,7 @@ int elf_write(const char *input, int limit, int stop)
     set_header(&sh[idx_strtab], SHT_STRTAB, here(), (uint32_t)strtab.len, 1, 0);
     put_direct(strtab.p, strtab.len);
     {
-        int rel = idx_reginfo + 2;
+        int rel = idx_reginfo + 1 + (mdebug ? 1 : 0);
         for (i = 0; i < nlist; i++) {
             struct section *sec = list[i];
             struct shdr past, *h;
@@ -363,10 +363,12 @@ int elf_write(const char *input, int limit, int stop)
     pad_to(4);
     set_header(&sh[idx_reginfo], SHT_MIPS_REGINFO, here(), sizeof reginfo, 4, 1);
     buf_put(&file, reginfo, sizeof reginfo);
-    pad_to(4);
-    at = here();
-    mdebug_write(&file, at, !st.file_seen);
-    set_header(&sh[idx_reginfo + 1], SHT_MIPS_DEBUG, at, here() - at, 4, 1);
+    if (mdebug) {
+        pad_to(4);
+        at = here();
+        mdebug_write(&file, at, !st.file_seen);
+        set_header(&sh[idx_reginfo + 1], SHT_MIPS_DEBUG, at, here() - at, 4, 1);
+    }
 
     /* The section names, in the order of the headers. */
     buf_putc(&shstr, 0);
@@ -376,9 +378,10 @@ int elf_write(const char *input, int limit, int stop)
     sh[idx_strtab].name = add_str(&shstr, ".strtab");
     sh[idx_shstr].name = add_str(&shstr, ".shstrtab");
     sh[idx_reginfo].name = add_str(&shstr, ".reginfo");
-    sh[idx_reginfo + 1].name = add_str(&shstr, ".mdebug");
+    if (mdebug)
+        sh[idx_reginfo + 1].name = add_str(&shstr, ".mdebug");
     {
-        int rel = idx_reginfo + 2;
+        int rel = idx_reginfo + 1 + (mdebug ? 1 : 0);
         for (i = 0; i < nout; i++) {
             if (out[i]->nrelocs) {
                 char *n = xmalloc(strlen(out[i]->name) + 5);

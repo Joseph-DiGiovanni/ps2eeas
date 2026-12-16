@@ -20,7 +20,7 @@
   exit 3
 .macro m a,b;.word \a;.endm;m a='x,b=1
   exit 0
-  object 704
+  object 420
 .macro m a,b;.ascii "\a";.endm;m a="x\",y",b=1
   msg p.s(5) : Error : If any parameters are named then all must be
   exit 3
@@ -45,7 +45,7 @@
   exit 3
 .macro m a,b;.word \a;.endm;m a=1,b=2,
   exit 0
-  object 704
+  object 420
 .macro m a,b;.word \a;.endm;m a=1,,b=2
   exit 0
-  object 704
+  object 420

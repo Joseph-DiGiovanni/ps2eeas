@@ -1,75 +1,75 @@
 x=y+4; .word x;x=3
   exit 0
-  object 816
+  object 512
 x=y+4; .word x;x=3;y=7
   exit 0
-  object 740
+  object 456
 x=y+4; .word x;x=z+3
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a; .word x;x=3
   exit 0
-  object 848
+  object 528
 x=y+4; .word x;y=a;x=3
   exit 0
-  object 848
+  object 528
 x=y+4; .word x;y=a;x=3;y=9
   exit 0
-  object 776
+  object 472
 x=y+4;y=8; .word x;x=3
   exit 0
-  object 740
+  object 456
 x=y+4; .word x;y=8;x=3
   exit 0
-  object 740
+  object 456
 x=y+4; .word x;y=8
   exit 0
-  object 740
+  object 456
 x=y; .word x;y=8;x=5
   exit 0
-  object 740
+  object 456
 x=y*2; .word x;y=8;x=5
   exit 0
-  object 740
+  object 456
 x=-y; .word x;y=8;x=5
   exit 0
-  object 740
+  object 456
 x=y+4;z=x+1; .word z;x=5;y=1
   exit 0
-  object 756
+  object 472
 x=y+4;z=x+1;x=5; .word z;y=1
   exit 0
-  object 756
+  object 472
 x=y*4;z=x*2;x=5; .word z;y=1
   exit 0
-  object 756
+  object 472
 x=y*4;z=x*2; .word z;x=5;y=1
   exit 0
-  object 756
+  object 472
 x=y*4;z=x*2; .word z;z=5;y=1
   exit 0
-  object 756
+  object 472
 x=y*4;z=x; .word z;x=5;y=1
   exit 0
-  object 756
+  object 472
 x=y*4;z=x;x=5; .word z;y=1
   exit 0
-  object 756
+  object 472
 x=y*4; .word x+1;x=5;y=1
   exit 0
-  object 740
+  object 456
 x=y*4; .word -x;x=5;y=1
   exit 0
-  object 740
+  object 456
 x=y*4; .word -x;x=q;y=1
   exit 0
-  object 792
+  object 472
 x=y*4; .word -x;y=1
   exit 0
-  object 740
+  object 456
  .word -x;x=y*4; .word -x;x=5; .word -x;y=1
   exit 0
-  object 748
+  object 464
 .word bar+(z%0
   msg p.s(2) : Error : Remainder by zero
   exit 3
@@ -139,25 +139,25 @@ x=y+4;.word %lo(%hi(x)
   exit 3
 x=y;y=a==4;.word x;y=5
   exit 0
-  object 848
+  object 528
 x=y;y=a==4;.word x
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 x=y;y=a*4;.word x;y=5
   exit 0
-  object 848
+  object 528
 x=y;y=a+4;.word x;y=5
   exit 0
-  object 848
+  object 528
 x=y;.word x;y=5
   exit 0
-  object 816
+  object 512
 x=y;.word x;y=a+4;y=5
   exit 0
-  object 848
+  object 528
 x:;x=y;.word x
   exit 0
-  object 832
+  object 512
 x=y;y=x+1;.word x
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
@@ -166,7 +166,7 @@ x=y;y=5;.word x;y=a+6
   exit 3
 x=y;.word x;y=a+6;.word x;y=6;.word x
   exit 0
-  object 872
+  object 552
 x=y;y=a+6;u=x+1;y=6;.word u
   msg p.s(6) : Error : Failed to evaluate "u"
   exit 3
@@ -199,31 +199,31 @@ x=y;z=x;y=a+6;u=z+1;y=6;.word u
   exit 3
 t=%hi(x); addiu $2,$3,t;t=5;x=0x18000
   exit 0
-  object 740
+  object 456
  li. $f1,1
   msg p.s(2) : Error : Unrecognised opcode
   exit 3
 x=3; .weakext x
   exit 0
-  object 652
+  object 368
  .weak x;x=1.5
   exit 0
-  object 652
+  object 368
  .weak x;x=3
   exit 0
-  object 652
+  object 368
 x=3; .weak x
   exit 0
-  object 652
+  object 368
 x=3; .globl x
   exit 0
-  object 652
+  object 368
  .weak x;x=y;y=5
   exit 0
-  object 692
+  object 388
 x=y+4;y=a;a:; .word x;x=5
   exit 0
-  object 860
+  object 528
 x=a+4;a:; .word -x;x=5
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3

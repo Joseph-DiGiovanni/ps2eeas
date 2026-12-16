@@ -1,771 +1,771 @@
 .text;blt $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blt $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;blt $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;blt $5,-32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blt $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;blt $5,-32768,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;ble $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;ble $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 780
+  object 460
 .text;ble $5,-2147483649,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;ble $5,-1610547201,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;ble $5,-268435457,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;ble $5,-131073,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;ble $5,-65537,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;ble $5,-32769,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;ble $5,65535,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;ble $5,131071,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;ble $5,262143,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;ble $5,536870911,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;ble $5,18446744073709551615,fwd;fwd:
   msg p.s(3) : Error : Value out of range
   exit 3
 .text;.set noreorder;ble $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ble $5,-2147483649,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,-1610547201,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,-268435457,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,-131073,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,-65537,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,-32769,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ble $5,65535,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,131071,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,262143,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,536870911,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,18446744073709551615,fwd;fwd:
   msg p.s(4) : Error : Value out of range
   exit 3
 .text;bgt $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bgt $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 780
+  object 460
 .text;bgt $5,-2147483649,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgt $5,-1610547201,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgt $5,-268435457,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgt $5,-131073,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgt $5,-65537,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgt $5,-32769,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgt $5,65535,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgt $5,131071,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgt $5,262143,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgt $5,536870911,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgt $5,18446744073709551615,fwd;fwd:
   msg p.s(3) : Error : Value out of range
   exit 3
 .text;.set noreorder;bgt $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bgt $5,-2147483649,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,-1610547201,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,-268435457,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,-131073,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,-65537,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,-32769,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgt $5,65535,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,131071,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,262143,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,536870911,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,18446744073709551615,fwd;fwd:
   msg p.s(4) : Error : Value out of range
   exit 3
 .text;bge $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bge $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bge $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;bge $5,-32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bge $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bge $5,-32768,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bltu $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltu $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bltu $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;bltu $5,0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltu $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bltu $5,0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bleu $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bleu $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 780
+  object 460
 .text;bleu $5,-2147483649,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleu $5,-1610547201,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleu $5,-268435457,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleu $5,-131073,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleu $5,-65537,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleu $5,-1,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bleu $5,65535,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleu $5,131071,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleu $5,262143,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleu $5,536870911,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleu $5,18446744073709551615,fwd;fwd:
   msg p.s(3) : Error : Value out of range
   exit 3
 .text;.set noreorder;bleu $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bleu $5,-2147483649,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,-1610547201,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,-268435457,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,-131073,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,-65537,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,-1,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bleu $5,65535,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,131071,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,262143,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,536870911,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,18446744073709551615,fwd;fwd:
   msg p.s(4) : Error : Value out of range
   exit 3
 .text;bgtu $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bgtu $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 780
+  object 460
 .text;bgtu $5,-2147483649,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtu $5,-1610547201,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtu $5,-268435457,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtu $5,-131073,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtu $5,-65537,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtu $5,-1,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgtu $5,65535,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtu $5,131071,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtu $5,262143,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtu $5,536870911,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtu $5,18446744073709551615,fwd;fwd:
   msg p.s(3) : Error : Value out of range
   exit 3
 .text;.set noreorder;bgtu $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bgtu $5,-2147483649,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,-1610547201,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,-268435457,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,-131073,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,-65537,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,-1,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtu $5,65535,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,131071,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,262143,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,536870911,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,18446744073709551615,fwd;fwd:
   msg p.s(4) : Error : Value out of range
   exit 3
 .text;bgeu $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeu $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bgeu $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;bgeu $5,0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeu $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bgeu $5,0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bltl $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltl $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bltl $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;bltl $5,-32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltl $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bltl $5,-32768,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;blel $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;blel $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 780
+  object 460
 .text;blel $5,-2147483649,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;blel $5,-1610547201,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;blel $5,-268435457,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;blel $5,-131073,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;blel $5,-65537,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;blel $5,-32769,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;blel $5,65535,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;blel $5,131071,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;blel $5,262143,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;blel $5,536870911,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;blel $5,18446744073709551615,fwd;fwd:
   msg p.s(3) : Error : Value out of range
   exit 3
 .text;.set noreorder;blel $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;blel $5,-2147483649,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,-1610547201,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,-268435457,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,-131073,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,-65537,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,-32769,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;blel $5,65535,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,131071,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,262143,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,536870911,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,18446744073709551615,fwd;fwd:
   msg p.s(4) : Error : Value out of range
   exit 3
 .text;bgtl $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bgtl $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 780
+  object 460
 .text;bgtl $5,-2147483649,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtl $5,-1610547201,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtl $5,-268435457,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtl $5,-131073,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtl $5,-65537,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtl $5,-32769,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgtl $5,65535,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtl $5,131071,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtl $5,262143,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtl $5,536870911,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtl $5,18446744073709551615,fwd;fwd:
   msg p.s(3) : Error : Value out of range
   exit 3
 .text;.set noreorder;bgtl $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bgtl $5,-2147483649,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,-1610547201,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,-268435457,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,-131073,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,-65537,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,-32769,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtl $5,65535,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,131071,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,262143,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,536870911,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,18446744073709551615,fwd;fwd:
   msg p.s(4) : Error : Value out of range
   exit 3
 .text;bgel $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgel $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bgel $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;bgel $5,-32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgel $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bgel $5,-32768,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bltul $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltul $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bltul $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;bltul $5,0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltul $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bltul $5,0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bleul $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bleul $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 780
+  object 460
 .text;bleul $5,-2147483649,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleul $5,-1610547201,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleul $5,-268435457,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleul $5,-131073,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleul $5,-65537,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleul $5,-1,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bleul $5,65535,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleul $5,131071,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleul $5,262143,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleul $5,536870911,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bleul $5,18446744073709551615,fwd;fwd:
   msg p.s(3) : Error : Value out of range
   exit 3
 .text;.set noreorder;bleul $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bleul $5,-2147483649,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,-1610547201,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,-268435457,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,-131073,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,-65537,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,-1,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bleul $5,65535,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,131071,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,262143,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,536870911,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,18446744073709551615,fwd;fwd:
   msg p.s(4) : Error : Value out of range
   exit 3
 .text;bgtul $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bgtul $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 780
+  object 460
 .text;bgtul $5,-2147483649,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtul $5,-1610547201,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtul $5,-268435457,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtul $5,-131073,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtul $5,-65537,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtul $5,-1,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgtul $5,65535,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtul $5,131071,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtul $5,262143,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtul $5,536870911,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;bgtul $5,18446744073709551615,fwd;fwd:
   msg p.s(3) : Error : Value out of range
   exit 3
 .text;.set noreorder;bgtul $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bgtul $5,-2147483649,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,-1610547201,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,-268435457,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,-131073,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,-65537,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,-1,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtul $5,65535,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,131071,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,262143,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,536870911,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,18446744073709551615,fwd;fwd:
   msg p.s(4) : Error : Value out of range
   exit 3
 .text;bgeul $5,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeul $5,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;bgeul $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;bgeul $5,0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeul $5,-9223372036854775808,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bgeul $5,0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;blt $5,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -777,10 +777,10 @@
   exit 3
 .text;blt $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blt $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;blt $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -792,10 +792,10 @@
   exit 3
 .text;blt $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blt $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;blt $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -807,10 +807,10 @@
   exit 3
 .text;blt $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blt $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;blt $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -823,11 +823,11 @@
 .text;blt $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blt $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;blt $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -840,11 +840,11 @@
 .text;blt $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blt $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;blt $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -865,16 +865,16 @@
   exit 3
 .text;blt $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;blt $0,32768,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;blt $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;blt $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;blt $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -887,19 +887,19 @@
 .text;blt $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;blt $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;blt $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;blt $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;blt $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -920,10 +920,10 @@
   exit 3
 .text;ble $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ble $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -935,10 +935,10 @@
   exit 3
 .text;ble $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ble $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -950,10 +950,10 @@
   exit 3
 .text;ble $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ble $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -966,11 +966,11 @@
 .text;ble $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;ble $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -983,11 +983,11 @@
 .text;ble $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ble $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;ble $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1008,16 +1008,16 @@
   exit 3
 .text;ble $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;ble $0,32768,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ble $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ble $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;ble $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1030,19 +1030,19 @@
 .text;ble $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;ble $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ble $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ble $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;ble $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1063,10 +1063,10 @@
   exit 3
 .text;bgt $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgt $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1078,10 +1078,10 @@
   exit 3
 .text;bgt $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgt $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1093,10 +1093,10 @@
   exit 3
 .text;bgt $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgt $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1109,11 +1109,11 @@
 .text;bgt $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgt $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1126,11 +1126,11 @@
 .text;bgt $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgt $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgt $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1151,16 +1151,16 @@
   exit 3
 .text;bgt $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgt $0,32768,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bgt $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgt $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;bgt $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1173,19 +1173,19 @@
 .text;bgt $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bgt $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bgt $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgt $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;bgt $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1206,10 +1206,10 @@
   exit 3
 .text;bge $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bge $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bge $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1221,10 +1221,10 @@
   exit 3
 .text;bge $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bge $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bge $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1236,10 +1236,10 @@
   exit 3
 .text;bge $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bge $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bge $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1252,11 +1252,11 @@
 .text;bge $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bge $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bge $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1269,11 +1269,11 @@
 .text;bge $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bge $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bge $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1294,16 +1294,16 @@
   exit 3
 .text;bge $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bge $0,32768,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bge $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bge $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;bge $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1316,19 +1316,19 @@
 .text;bge $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bge $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bge $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bge $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;bge $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1349,10 +1349,10 @@
   exit 3
 .text;bltu $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltu $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltu $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1364,10 +1364,10 @@
   exit 3
 .text;bltu $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltu $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltu $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1379,10 +1379,10 @@
   exit 3
 .text;bltu $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltu $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltu $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1395,11 +1395,11 @@
 .text;bltu $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltu $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltu $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1412,11 +1412,11 @@
 .text;bltu $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltu $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltu $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1437,22 +1437,22 @@
   exit 3
 .text;bltu $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bltu $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bltu $0,74565,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bltu $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bltu $0,32768,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bltu $0,74565,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;bltu $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1465,27 +1465,27 @@
 .text;bltu $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bltu $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bltu $1,74565,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bltu $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bltu $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bltu $1,74565,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;bltu $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1506,10 +1506,10 @@
   exit 3
 .text;bleu $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bleu $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1521,10 +1521,10 @@
   exit 3
 .text;bleu $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bleu $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1536,10 +1536,10 @@
   exit 3
 .text;bleu $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bleu $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1552,11 +1552,11 @@
 .text;bleu $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bleu $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1569,11 +1569,11 @@
 .text;bleu $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleu $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bleu $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1594,22 +1594,22 @@
   exit 3
 .text;bleu $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bleu $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bleu $0,74565,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bleu $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bleu $0,32768,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bleu $0,74565,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;bleu $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1622,27 +1622,27 @@
 .text;bleu $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bleu $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bleu $1,74565,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bleu $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bleu $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bleu $1,74565,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;bleu $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1663,10 +1663,10 @@
   exit 3
 .text;bgtu $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtu $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1678,10 +1678,10 @@
   exit 3
 .text;bgtu $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtu $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1693,10 +1693,10 @@
   exit 3
 .text;bgtu $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtu $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1709,11 +1709,11 @@
 .text;bgtu $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtu $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1726,11 +1726,11 @@
 .text;bgtu $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtu $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtu $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1751,22 +1751,22 @@
   exit 3
 .text;bgtu $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgtu $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgtu $0,74565,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bgtu $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtu $0,32768,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtu $0,74565,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;bgtu $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1779,27 +1779,27 @@
 .text;bgtu $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bgtu $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bgtu $1,74565,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bgtu $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtu $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtu $1,74565,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;bgtu $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1820,10 +1820,10 @@
   exit 3
 .text;bgeu $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeu $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgeu $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1835,10 +1835,10 @@
   exit 3
 .text;bgeu $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeu $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgeu $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1850,10 +1850,10 @@
   exit 3
 .text;bgeu $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeu $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgeu $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1866,11 +1866,11 @@
 .text;bgeu $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeu $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgeu $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1883,11 +1883,11 @@
 .text;bgeu $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeu $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgeu $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1908,22 +1908,22 @@
   exit 3
 .text;bgeu $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgeu $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgeu $0,74565,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bgeu $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgeu $0,32768,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgeu $0,74565,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;bgeu $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1936,27 +1936,27 @@
 .text;bgeu $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bgeu $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bgeu $1,74565,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bgeu $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgeu $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgeu $1,74565,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;bgeu $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1977,10 +1977,10 @@
   exit 3
 .text;bltl $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltl $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltl $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -1992,10 +1992,10 @@
   exit 3
 .text;bltl $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltl $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltl $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2007,10 +2007,10 @@
   exit 3
 .text;bltl $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltl $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltl $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2023,11 +2023,11 @@
 .text;bltl $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltl $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltl $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2040,11 +2040,11 @@
 .text;bltl $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltl $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltl $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2065,16 +2065,16 @@
   exit 3
 .text;bltl $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bltl $0,32768,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bltl $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bltl $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;bltl $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2087,19 +2087,19 @@
 .text;bltl $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bltl $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bltl $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bltl $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;bltl $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2120,10 +2120,10 @@
   exit 3
 .text;blel $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;blel $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2135,10 +2135,10 @@
   exit 3
 .text;blel $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;blel $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2150,10 +2150,10 @@
   exit 3
 .text;blel $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;blel $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2166,11 +2166,11 @@
 .text;blel $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;blel $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2183,11 +2183,11 @@
 .text;blel $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;blel $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;blel $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2208,16 +2208,16 @@
   exit 3
 .text;blel $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;blel $0,32768,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;blel $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;blel $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;blel $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2230,19 +2230,19 @@
 .text;blel $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;blel $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;blel $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;blel $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;blel $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2263,10 +2263,10 @@
   exit 3
 .text;bgtl $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtl $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2278,10 +2278,10 @@
   exit 3
 .text;bgtl $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtl $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2293,10 +2293,10 @@
   exit 3
 .text;bgtl $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtl $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2309,11 +2309,11 @@
 .text;bgtl $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtl $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2326,11 +2326,11 @@
 .text;bgtl $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtl $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtl $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2351,16 +2351,16 @@
   exit 3
 .text;bgtl $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgtl $0,32768,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bgtl $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtl $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;bgtl $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2373,19 +2373,19 @@
 .text;bgtl $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bgtl $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bgtl $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtl $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;bgtl $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2406,10 +2406,10 @@
   exit 3
 .text;bgel $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgel $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgel $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2421,10 +2421,10 @@
   exit 3
 .text;bgel $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgel $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgel $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2436,10 +2436,10 @@
   exit 3
 .text;bgel $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgel $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgel $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2452,11 +2452,11 @@
 .text;bgel $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgel $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgel $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2469,11 +2469,11 @@
 .text;bgel $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgel $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgel $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2494,16 +2494,16 @@
   exit 3
 .text;bgel $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgel $0,32768,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bgel $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgel $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;bgel $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2516,19 +2516,19 @@
 .text;bgel $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bgel $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;bgel $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgel $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;bgel $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2549,10 +2549,10 @@
   exit 3
 .text;bltul $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltul $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltul $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2564,10 +2564,10 @@
   exit 3
 .text;bltul $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltul $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltul $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2579,10 +2579,10 @@
   exit 3
 .text;bltul $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltul $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltul $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2595,11 +2595,11 @@
 .text;bltul $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltul $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltul $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2612,11 +2612,11 @@
 .text;bltul $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bltul $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bltul $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2637,22 +2637,22 @@
   exit 3
 .text;bltul $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bltul $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bltul $0,74565,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bltul $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bltul $0,32768,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bltul $0,74565,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;bltul $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2665,27 +2665,27 @@
 .text;bltul $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bltul $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bltul $1,74565,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bltul $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bltul $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bltul $1,74565,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;bltul $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2706,10 +2706,10 @@
   exit 3
 .text;bleul $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bleul $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2721,10 +2721,10 @@
   exit 3
 .text;bleul $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bleul $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2736,10 +2736,10 @@
   exit 3
 .text;bleul $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bleul $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2752,11 +2752,11 @@
 .text;bleul $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bleul $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2769,11 +2769,11 @@
 .text;bleul $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bleul $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bleul $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2794,22 +2794,22 @@
   exit 3
 .text;bleul $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bleul $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bleul $0,74565,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bleul $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bleul $0,32768,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bleul $0,74565,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;bleul $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2822,27 +2822,27 @@
 .text;bleul $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bleul $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bleul $1,74565,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bleul $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bleul $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bleul $1,74565,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;bleul $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2863,10 +2863,10 @@
   exit 3
 .text;bgtul $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtul $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2878,10 +2878,10 @@
   exit 3
 .text;bgtul $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtul $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2893,10 +2893,10 @@
   exit 3
 .text;bgtul $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtul $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2909,11 +2909,11 @@
 .text;bgtul $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtul $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2926,11 +2926,11 @@
 .text;bgtul $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgtul $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgtul $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2951,22 +2951,22 @@
   exit 3
 .text;bgtul $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgtul $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgtul $0,74565,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bgtul $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtul $0,32768,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtul $0,74565,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;bgtul $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2979,27 +2979,27 @@
 .text;bgtul $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bgtul $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bgtul $1,74565,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bgtul $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtul $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgtul $1,74565,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;bgtul $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3020,10 +3020,10 @@
   exit 3
 .text;bgeul $5,$5,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeul $5,$5,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgeul $5,$5,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3035,10 +3035,10 @@
   exit 3
 .text;bgeul $0,$6,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeul $0,$6,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgeul $0,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3050,10 +3050,10 @@
   exit 3
 .text;bgeul $5,$0,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeul $5,$0,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgeul $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3066,11 +3066,11 @@
 .text;bgeul $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeul $1,$6,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgeul $1,$6,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3083,11 +3083,11 @@
 .text;bgeul $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;bgeul $5,$1,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;bgeul $5,$1,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3108,22 +3108,22 @@
   exit 3
 .text;bgeul $0,3,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgeul $0,32768,fwd;fwd:
   exit 0
-  object 768
+  object 448
 .text;bgeul $0,74565,fwd;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bgeul $0,3,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgeul $0,32768,fwd;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgeul $0,74565,fwd;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;bgeul $0,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3136,27 +3136,27 @@
 .text;bgeul $1,3,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bgeul $1,32768,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;bgeul $1,74565,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;bgeul $1,3,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgeul $1,32768,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;bgeul $1,74565,fwd;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;bgeul $1,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3

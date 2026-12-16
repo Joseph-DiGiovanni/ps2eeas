@@ -69,7 +69,7 @@ madd.x $f1,$f2,$f3
   exit 3
 madd.s $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 mul.x $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -123,7 +123,7 @@ DIV.X $f1,$f2,$f3
   exit 3
 div.S $f1,$f2,$f3
   exit 0
-  object 704
+  object 420
 div.x.s $f1,$f2,$f3
   msg p.s(2) : Error : Illegal format specified
   exit 3
@@ -135,61 +135,61 @@ div.ss $f1,$f2,$f3
   exit 3
 .set nomacro;teq $3,x
   exit 0
-  object 740
+  object 436
 .set nomacro;teq $3,5
   exit 0
-  object 704
+  object 420
 .set nomacro;teq $3,0x12345
   exit 0
-  object 704
+  object 420
 .set nomacro;tne $3,x
   exit 0
-  object 740
+  object 436
 .set nomacro;tge $3,x
   exit 0
-  object 740
+  object 436
 .set nomacro;tgeu $3,x
   exit 0
-  object 740
+  object 436
 .set nomacro;tlt $3,x
   exit 0
-  object 740
+  object 436
 .set nomacro;tltu $3,x
   exit 0
-  object 740
+  object 436
 .set nomacro;teq $3,x+4
   exit 0
-  object 740
+  object 436
 .set nomacro;teq $3,%lo(x)
   exit 0
-  object 740
+  object 436
 .set nomacro;teq $3,x;x=5
   exit 0
-  object 720
+  object 436
 .set nomacro;x=5;teq $3,x
   exit 0
-  object 720
+  object 436
 .set nomacro;teq $3,x;x:
   exit 0
-  object 752
+  object 436
 .set nomacro;teqi $3,x
   exit 0
-  object 740
+  object 436
 .set nomacro;tgei $3,x
   exit 0
-  object 740
+  object 436
 teq $3,x
   exit 0
-  object 740
+  object 436
 tne $3,x
   exit 0
-  object 740
+  object 436
 teq $3,x;x=5
   exit 0
-  object 720
+  object 436
 .set nomacro;b 1f;teq $3,x;1:
   exit 0
-  object 744
+  object 440
 .set nomacro;flush
   msg p.s(3) : Error : Unrecognised opcode "flush"
   exit 3
@@ -216,10 +216,10 @@ teq $3,x;x=5
   exit 3
 .set nomacro;sync
   exit 0
-  object 704
+  object 420
 .set nomacro;cache 0,0($2)
   exit 0
-  object 704
+  object 420
 flush
   msg p.s(2) : Error : Unrecognised opcode "flush"
   exit 3

@@ -1,63 +1,63 @@
 lw $2,0x10000($0)
   exit 0
-  object 712
+  object 428
 lw $2,x($0)
   exit 0
-  object 812
+  object 508
 lw $2,0x8000($0)
   exit 0
-  object 712
+  object 428
 lw $2,4($0)
   exit 0
-  object 704
+  object 420
 lw $2,x+4($0)
   exit 0
-  object 812
+  object 508
 .sdata;x:.word 1;.text;lw $2,x($0)
   exit 0
-  object 892
+  object 576
 sw $2,0x10000($zero)
   exit 0
-  object 712
+  object 428
 lb $2,0x10000($0)
   exit 0
-  object 712
+  object 428
 ld $2,x($0)
   exit 0
-  object 812
+  object 508
 lw $2,%lo(x)($0)
   exit 0
-  object 796
+  object 492
 .set noat;lw $2,0x10000($0)
   exit 0
-  object 712
+  object 428
 lw $2,-0x8001($0)
   exit 0
-  object 712
+  object 428
 lwc1 $f2,x($0)
   exit 0
-  object 812
+  object 508
 s.d $f5,x($zero)
   exit 0
-  object 812
+  object 508
 sqc2 $14,0xffff($0)
   exit 0
-  object 712
+  object 428
 l.d $f4,0x10000($0)
   exit 0
-  object 712
+  object 428
 lq $2,0x10000($0)
   exit 0
-  object 712
+  object 428
 la $2,x($0)
   exit 0
-  object 808
+  object 504
 ulh $2,0x10000($0)
   exit 0
-  object 720
+  object 436
 lw $2,($0)
   exit 0
-  object 704
+  object 420
 beq $2,$3,0x100
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -111,7 +111,7 @@ bltu $2,$3,0x100;nop
   exit 3
 blt $2,$3,.+8
   exit 0
-  object 708
+  object 424
 bgt $2,5,x;x=0x100
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -198,16 +198,16 @@ lw $2,4($f3)
   exit 3
 lw $2,($vf1)
   exit 0
-  object 816
+  object 508
 lw $2,4($vi1)
   msg p.s(2) : Error : Error in base register specification
   exit 3
 lw $2,($x)
   exit 0
-  object 808
+  object 504
 lw $2,(x)
   exit 0
-  object 808
+  object 504
 lqc2 $vf1,($f1)
   msg p.s(2) : Error : Illegal base register specified
   exit 3
@@ -219,7 +219,7 @@ sw $2,($f31)
   exit 3
 sw $2,($f32)
   exit 0
-  object 816
+  object 508
 lw $2,($f3)+4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -229,7 +229,7 @@ lw $2,( $f3 )
   exit 3
 lw $2,($f03)
   exit 0
-  object 816
+  object 508
 ld $2,($f0)
   msg p.s(2) : Error : Illegal base register specified
   exit 3
@@ -244,7 +244,7 @@ lw $2,($f3)($3)
   exit 3
 .half bar
   exit 0
-  object 800
+  object 496
 .half 0x10000+bar
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -271,7 +271,7 @@ lw $2,($f3)($3)
   exit 3
 .half bar+0x8000
   exit 0
-  object 800
+  object 496
 .half bar-0x8001
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -283,4 +283,4 @@ lw $2,($f3)($3)
   exit 3
 .half x
   exit 0
-  object 796
+  object 492

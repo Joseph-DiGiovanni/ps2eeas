@@ -307,23 +307,23 @@ x=1;.word 1;y: .word 1;.data;.word y;.sbss;.word 1;.sdata;.word %hi(z)*2
   object 128
 .sbss;.double 0
   exit 0
-  object 700
+  object 416
 .sbss;.double 0.0;nop
   exit 0
-  object 700
+  object 416
 .sbss;.float 0;nop
   exit 0
-  object 700
+  object 416
 .sbss;.dword x
   exit 0
-  object 792
+  object 488
 .sbss;.dword 1.5
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
   object 105
 .sbss;.half x
   exit 0
-  object 792
+  object 488
 .sbss;.byte x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -436,16 +436,16 @@ x=1;.word 1;y: .word 1;.data;.word y;.sbss;.word 1;.sdata;.word %hi(z)*2
   object 139
 .comm x,8;.type x,@function
   exit 0
-  object 672
+  object 368
 .type x,@function;.comm x,8
   exit 0
-  object 672
+  object 368
 .comm x,8;.type x,@notype
   msg p.s(3) : Error : Unrecognised type
   exit 3
 .comm x,8;.type x,@object
   exit 0
-  object 672
+  object 368
 .comm x,8;.type x,function
   msg p.s(3) : Error : Unrecognised type
   exit 3
@@ -466,43 +466,43 @@ x=1;.word 1;y: .word 1;.data;.word y;.sbss;.word 1;.sdata;.word %hi(z)*2
   exit 3
 .extern x,4;.type x,@function
   exit 0
-  object 672
+  object 368
 .type x,@function;.extern x,4
   exit 0
-  object 672
+  object 368
 .comm x,8;.type x,@function;.globl x
   exit 0
-  object 672
+  object 368
 .comm x,8;.type x,@function;.size x,4
   exit 0
-  object 672
+  object 368
 .comm x,8;.type x,@function;la $2,x
   exit 0
-  object 796
+  object 492
 .comm x,0;.type x,@function
   exit 0
-  object 672
+  object 368
 .comm x,8;.type x,@function;.lcomm x,4
   msg p.s(4) : Error : Label x multiply defined
   exit 3
 .lcomm x,4;.comm x,8;.type x,@function
   exit 0
-  object 736
+  object 432
 .comm x,8;.weak x;.type x,@function
   exit 0
-  object 672
+  object 368
 .comm x,8;.type x,@function;.type x,@object
   exit 0
-  object 672
+  object 368
 .comm x,8;.type x,@function;x:
   msg p.s(4) : Error : Label x multiply defined
   exit 3
 x:;.comm x,8;.type x,@function
   exit 0
-  object 672
+  object 368
 .comm x,8;.type x,@function;.word x
   exit 0
-  object 796
+  object 492
 .comm x,8;.type x,@function;.local x
   msg p.s(4) : Error : Unrecognised opcode ".local"
   exit 3
@@ -511,7 +511,7 @@ x:;.comm x,8;.type x,@function
   exit 3
 .comm x,8;.type x , @function
   exit 0
-  object 672
+  object 368
 .comm x,8;.type x,%function
   msg p.s(3) : Error : Unrecognised type
   exit 3

@@ -9,22 +9,22 @@
   exit 3
 .comm x,4
   exit 0
-  object 672
+  object 368
 .comm x,4,8
   exit 0
-  object 672
+  object 368
 .comm x,4,3
   exit 0
-  object 672
+  object 368
 .comm x 4
   msg p.s(2) : Error : Missing / misplaced comma
   exit 3
 .comm x,-1
   exit 0
-  object 672
+  object 368
 .comm x,0
   exit 0
-  object 672
+  object 368
 .comm x,y
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -36,22 +36,22 @@
   exit 3
 .comm $3,4
   exit 0
-  object 636
+  object 352
 .comm "x",4
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .comm x.y,4
   exit 0
-  object 676
+  object 372
 .comm x$,4
   exit 0
-  object 672
+  object 368
 .comm .x,4
   exit 0
-  object 672
+  object 368
 .comm x,0x80000000
   exit 0
-  object 672
+  object 368
 .comm x,1.5
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -63,10 +63,10 @@
   exit 3
 .comm x ,4
   exit 0
-  object 672
+  object 368
 .comm x, 4
   exit 0
-  object 672
+  object 368
 .comm ,4
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -96,10 +96,10 @@
   exit 3
 .lcomm x,4
   exit 0
-  object 748
+  object 432
 .lcomm x,4,8
   exit 0
-  object 748
+  object 432
 .lcomm x,4,3
   msg p.s(2) : Error : Alignment boundary (3) must be a power of 2
   exit 3
@@ -108,10 +108,10 @@
   exit 3
 .lcomm x,-1
   exit 0
-  object 748
+  object 432
 .lcomm x,0
   exit 0
-  object 748
+  object 432
 .lcomm x,y
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -129,13 +129,13 @@
   exit 3
 .lcomm x.y,4
   exit 0
-  object 756
+  object 436
 .lcomm x$,4
   exit 0
-  object 748
+  object 432
 .lcomm .x,4
   exit 0
-  object 748
+  object 432
 .lcomm x,1.5
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -147,10 +147,10 @@
   exit 3
 .lcomm x ,4
   exit 0
-  object 748
+  object 432
 .lcomm x, 4
   exit 0
-  object 748
+  object 432
 .lcomm ,4
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -180,22 +180,22 @@
   exit 3
 .xcom x,4
   exit 0
-  object 672
+  object 368
 .xcom x,4,8
   exit 0
-  object 672
+  object 368
 .xcom x,4,3
   exit 0
-  object 672
+  object 368
 .xcom x 4
   msg p.s(2) : Error : Missing / misplaced comma
   exit 3
 .xcom x,-1
   exit 0
-  object 672
+  object 368
 .xcom x,0
   exit 0
-  object 672
+  object 368
 .xcom x,y
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -207,22 +207,22 @@
   exit 3
 .xcom $3,4
   exit 0
-  object 636
+  object 352
 .xcom "x",4
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .xcom x.y,4
   exit 0
-  object 676
+  object 372
 .xcom x$,4
   exit 0
-  object 672
+  object 368
 .xcom .x,4
   exit 0
-  object 672
+  object 368
 .xcom x,0x80000000
   exit 0
-  object 672
+  object 368
 .xcom x,1.5
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -234,10 +234,10 @@
   exit 3
 .xcom x ,4
   exit 0
-  object 672
+  object 368
 .xcom x, 4
   exit 0
-  object 672
+  object 368
 .xcom ,4
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -267,7 +267,7 @@
   exit 3
 .size x,4
   exit 0
-  object 672
+  object 368
 .size x,4,8
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -279,10 +279,10 @@
   exit 3
 .size x,-1
   exit 0
-  object 672
+  object 368
 .size x,0
   exit 0
-  object 672
+  object 368
 .size x,y
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -294,22 +294,22 @@
   exit 3
 .size $3,4
   exit 0
-  object 636
+  object 352
 .size "x",4
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .size x.y,4
   exit 0
-  object 676
+  object 372
 .size x$,4
   exit 0
-  object 672
+  object 368
 .size .x,4
   exit 0
-  object 672
+  object 368
 .size x,0x80000000
   exit 0
-  object 672
+  object 368
 .size x,1.5
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -321,10 +321,10 @@
   exit 3
 .size x ,4
   exit 0
-  object 672
+  object 368
 .size x, 4
   exit 0
-  object 672
+  object 368
 .size ,4
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -435,7 +435,7 @@
   exit 3
 .weakext x
   exit 0
-  object 672
+  object 368
 .weakext x,
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -510,16 +510,16 @@
   exit 3
 .weakext x;x:
   exit 0
-  object 672
+  object 368
 .xdef
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .xdef x
   exit 0
-  object 672
+  object 368
 .xdef x,
   exit 0
-  object 672
+  object 368
 .xdef x,4
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -540,7 +540,7 @@
   exit 3
 .xdef x,y
   exit 0
-  object 708
+  object 388
 .xdef x,4x
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -594,22 +594,22 @@
   exit 3
 .xdef x,.
   exit 0
-  object 708
+  object 388
 .xdef x;x:
   exit 0
-  object 672
+  object 368
 .xref
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .xref x
   exit 0
-  object 672
+  object 368
 .xref x,
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
 .xref x,4
   exit 0
-  object 672
+  object 368
 .xref x,4,8
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -621,10 +621,10 @@
   exit 3
 .xref x,-1
   exit 0
-  object 672
+  object 368
 .xref x,0
   exit 0
-  object 672
+  object 368
 .xref x,y
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -636,22 +636,22 @@
   exit 3
 .xref $3,4
   exit 0
-  object 636
+  object 352
 .xref "x",4
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .xref x.y,4
   exit 0
-  object 676
+  object 372
 .xref x$,4
   exit 0
-  object 672
+  object 368
 .xref .x,4
   exit 0
-  object 672
+  object 368
 .xref x,0x80000000
   exit 0
-  object 672
+  object 368
 .xref x,1.5
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -663,10 +663,10 @@
   exit 3
 .xref x ,4
   exit 0
-  object 672
+  object 368
 .xref x, 4
   exit 0
-  object 672
+  object 368
 .xref ,4
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -684,19 +684,19 @@
   exit 3
 .xref x;x:
   exit 0
-  object 684
+  object 368
 .extern
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .extern x
   exit 0
-  object 672
+  object 368
 .extern x,
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
 .extern x,4
   exit 0
-  object 672
+  object 368
 .extern x,4,8
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -708,10 +708,10 @@
   exit 3
 .extern x,-1
   exit 0
-  object 672
+  object 368
 .extern x,0
   exit 0
-  object 672
+  object 368
 .extern x,y
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -723,22 +723,22 @@
   exit 3
 .extern $3,4
   exit 0
-  object 636
+  object 352
 .extern "x",4
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .extern x.y,4
   exit 0
-  object 676
+  object 372
 .extern x$,4
   exit 0
-  object 672
+  object 368
 .extern .x,4
   exit 0
-  object 672
+  object 368
 .extern x,0x80000000
   exit 0
-  object 672
+  object 368
 .extern x,1.5
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -750,10 +750,10 @@
   exit 3
 .extern x ,4
   exit 0
-  object 672
+  object 368
 .extern x, 4
   exit 0
-  object 672
+  object 368
 .extern ,4
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -771,13 +771,13 @@
   exit 3
 .extern x;x:
   exit 0
-  object 684
+  object 368
 .globl
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .globl x
   exit 0
-  object 672
+  object 368
 .globl x,
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -858,13 +858,13 @@
   exit 3
 .globl x;x:
   exit 0
-  object 672
+  object 368
 .global
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .global x
   exit 0
-  object 672
+  object 368
 .global x,
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -945,13 +945,13 @@
   exit 3
 .global x;x:
   exit 0
-  object 672
+  object 368
 .weak
   msg p.s(2) : Error : Illegal name specified
   exit 3
 .weak x
   exit 0
-  object 672
+  object 368
 .weak x,
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -975,7 +975,7 @@
   exit 3
 .weak x,y
   exit 0
-  object 708
+  object 388
 .weak x,4x
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -1029,10 +1029,10 @@
   exit 3
 .weak x,.
   exit 0
-  object 708
+  object 388
 .weak x;x:
   exit 0
-  object 672
+  object 368
 .local
   msg p.s(2) : Error : Unrecognised opcode ".local"
   exit 3
@@ -1209,16 +1209,16 @@
   exit 3
 .type x,@object
   exit 0
-  object 672
+  object 368
 x:;.type x,@object
   exit 0
-  object 684
+  object 368
 .type x,@function
   exit 0
-  object 672
+  object 368
 x:;.type x,@function
   exit 0
-  object 672
+  object 368
 .type x,object
   msg p.s(2) : Error : Unrecognised type
   exit 3
@@ -1275,214 +1275,214 @@ x:;.type x,1
   exit 3
 x:;.size x,4
   exit 0
-  object 684
+  object 368
 x:;.size x,y-x
   msg p.s(3) : Error : Constant integer expression required
   exit 3
 x:;.comm x,4
   exit 0
-  object 684
+  object 368
 x:;.lcomm x,4
   msg p.s(3) : Error : Label x multiply defined
   exit 3
 x:;.xcom x,4
   exit 0
-  object 684
+  object 368
 x:;.weakext x
   exit 0
-  object 672
+  object 368
 x:;.xdef x
   exit 0
-  object 672
+  object 368
 x:;.xref x
   exit 0
-  object 684
+  object 368
 x:;.globl x
   exit 0
-  object 672
+  object 368
 x:;.extern x,4
   exit 0
-  object 684
+  object 368
 x:;.weak x
   exit 0
-  object 672
+  object 368
 .globl x;.size x,4
   exit 0
-  object 672
+  object 368
 .globl x;.size x,y-x
   msg p.s(3) : Error : Constant integer expression required
   exit 3
 .globl x;.comm x,4
   exit 0
-  object 672
+  object 368
 .globl x;.lcomm x,4
   exit 0
-  object 736
+  object 432
 .globl x;.xcom x,4
   exit 0
-  object 672
+  object 368
 .globl x;.weakext x
   exit 0
-  object 672
+  object 368
 .globl x;.xdef x
   exit 0
-  object 672
+  object 368
 .globl x;.xref x
   exit 0
-  object 672
+  object 368
 .globl x;.type x,@object
   exit 0
-  object 672
+  object 368
 .globl x;.globl x
   exit 0
-  object 672
+  object 368
 .globl x;.extern x,4
   exit 0
-  object 672
+  object 368
 .globl x;.weak x
   exit 0
-  object 672
+  object 368
 .comm x,8;.size x,4
   exit 0
-  object 672
+  object 368
 .comm x,8;.comm x,4
   exit 0
-  object 672
+  object 368
 .comm x,8;.lcomm x,4
   msg p.s(3) : Error : Label x multiply defined
   exit 3
 .comm x,8;.xcom x,4
   exit 0
-  object 672
+  object 368
 .comm x,8;.weakext x
   exit 0
-  object 672
+  object 368
 .comm x,8;.xdef x
   exit 0
-  object 672
+  object 368
 .comm x,8;.xref x
   exit 0
-  object 672
+  object 368
 .comm x,8;.type x,@object
   exit 0
-  object 672
+  object 368
 .comm x,8;.globl x
   exit 0
-  object 672
+  object 368
 .comm x,8;.extern x,4
   exit 0
-  object 672
+  object 368
 .comm x,8;.weak x
   exit 0
-  object 672
+  object 368
 .lcomm x,8;.size x,4
   exit 0
-  object 748
+  object 432
 .lcomm x,8;.size x,y-x
   msg p.s(3) : Error : Constant integer expression required
   exit 3
 .lcomm x,8;.comm x,4
   exit 0
-  object 748
+  object 432
 .lcomm x,8;.lcomm x,4
   msg p.s(3) : Error : Label x multiply defined
   exit 3
 .lcomm x,8;.xcom x,4
   exit 0
-  object 748
+  object 432
 .lcomm x,8;.weakext x
   exit 0
-  object 736
+  object 432
 .lcomm x,8;.xdef x
   exit 0
-  object 736
+  object 432
 .lcomm x,8;.xref x
   exit 0
-  object 748
+  object 432
 .lcomm x,8;.type x,@object
   exit 0
-  object 748
+  object 432
 .lcomm x,8;.globl x
   exit 0
-  object 736
+  object 432
 .lcomm x,8;.extern x,4
   exit 0
-  object 748
+  object 432
 .lcomm x,8;.weak x
   exit 0
-  object 736
+  object 432
 x=3;.size x,4
   exit 0
-  object 652
+  object 368
 x=3;.size x,y-x
   msg p.s(3) : Error : Constant integer expression required
   exit 3
 x=3;.comm x,4
   exit 0
-  object 652
+  object 368
 x=3;.lcomm x,4
   msg p.s(3) : Error : Label x multiply defined
   exit 3
 x=3;.xcom x,4
   exit 0
-  object 652
+  object 368
 x=3;.weakext x
   exit 0
-  object 652
+  object 368
 x=3;.xdef x
   exit 0
-  object 652
+  object 368
 x=3;.xref x
   exit 0
-  object 652
+  object 368
 x=3;.type x,@object
   exit 0
-  object 652
+  object 368
 x=3;.globl x
   exit 0
-  object 652
+  object 368
 x=3;.extern x,4
   exit 0
-  object 652
+  object 368
 x=3;.weak x
   exit 0
-  object 652
+  object 368
 .extern x;.size x,4
   exit 0
-  object 672
+  object 368
 .extern x;.size x,y-x
   msg p.s(3) : Error : Constant integer expression required
   exit 3
 .extern x;.comm x,4
   exit 0
-  object 672
+  object 368
 .extern x;.lcomm x,4
   exit 0
-  object 748
+  object 432
 .extern x;.xcom x,4
   exit 0
-  object 672
+  object 368
 .extern x;.weakext x
   exit 0
-  object 672
+  object 368
 .extern x;.xdef x
   exit 0
-  object 672
+  object 368
 .extern x;.xref x
   exit 0
-  object 672
+  object 368
 .extern x;.type x,@object
   exit 0
-  object 672
+  object 368
 .extern x;.globl x
   exit 0
-  object 672
+  object 368
 .extern x;.extern x,4
   exit 0
-  object 672
+  object 368
 .extern x;.weak x
   exit 0
-  object 672
+  object 368
 .abort
   msg p.s(2) : Error : ABORT directive
   exit 3
@@ -1683,13 +1683,13 @@ x=3;.weak x
   exit 3
 .balignw
   exit 0
-  object 636
+  object 352
 .balignw x
   msg p.s(2) : Error : Constant integer expression required
   exit 3
 .balignw 1
   exit 0
-  object 636
+  object 352
 .balignw "x"
   msg p.s(2) : Error : Alignment boundary (120) must be a power of 2
   exit 3
@@ -1698,10 +1698,10 @@ x=3;.weak x
   exit 3
 .balignw 1,2
   exit 0
-  object 636
+  object 352
 .balignw 1,2,3
   exit 0
-  object 636
+  object 352
 .balignw x y
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -1713,16 +1713,16 @@ x=3;.weak x
   exit 3
 .balignw ""
   exit 0
-  object 636
+  object 352
 .balignl
   exit 0
-  object 636
+  object 352
 .balignl x
   msg p.s(2) : Error : Constant integer expression required
   exit 3
 .balignl 1
   exit 0
-  object 636
+  object 352
 .balignl "x"
   msg p.s(2) : Error : Alignment boundary (120) must be a power of 2
   exit 3
@@ -1731,10 +1731,10 @@ x=3;.weak x
   exit 3
 .balignl 1,2
   exit 0
-  object 636
+  object 352
 .balignl 1,2,3
   exit 0
-  object 636
+  object 352
 .balignl x y
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -1746,16 +1746,16 @@ x=3;.weak x
   exit 3
 .balignl ""
   exit 0
-  object 636
+  object 352
 .p2alignw
   exit 0
-  object 636
+  object 352
 .p2alignw x
   msg p.s(2) : Error : Constant integer expression required
   exit 3
 .p2alignw 1
   exit 0
-  object 636
+  object 352
 .p2alignw "x"
   msg p.s(2) : Error : Alignment boundary 16777216 too large
   exit 3
@@ -1764,10 +1764,10 @@ x=3;.weak x
   exit 3
 .p2alignw 1,2
   exit 0
-  object 636
+  object 352
 .p2alignw 1,2,3
   exit 0
-  object 636
+  object 352
 .p2alignw x y
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -1779,16 +1779,16 @@ x=3;.weak x
   exit 3
 .p2alignw ""
   exit 0
-  object 636
+  object 352
 .p2alignl
   exit 0
-  object 636
+  object 352
 .p2alignl x
   msg p.s(2) : Error : Constant integer expression required
   exit 3
 .p2alignl 1
   exit 0
-  object 636
+  object 352
 .p2alignl "x"
   msg p.s(2) : Error : Alignment boundary 16777216 too large
   exit 3
@@ -1797,10 +1797,10 @@ x=3;.weak x
   exit 3
 .p2alignl 1,2
   exit 0
-  object 636
+  object 352
 .p2alignl 1,2,3
   exit 0
-  object 636
+  object 352
 .p2alignl x y
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -1812,16 +1812,16 @@ x=3;.weak x
   exit 3
 .p2alignl ""
   exit 0
-  object 636
+  object 352
 .balign
   exit 0
-  object 636
+  object 352
 .balign x
   msg p.s(2) : Error : Constant integer expression required
   exit 3
 .balign 1
   exit 0
-  object 636
+  object 352
 .balign "x"
   msg p.s(2) : Error : Alignment boundary (120) must be a power of 2
   exit 3
@@ -1830,10 +1830,10 @@ x=3;.weak x
   exit 3
 .balign 1,2
   exit 0
-  object 636
+  object 352
 .balign 1,2,3
   exit 0
-  object 636
+  object 352
 .balign x y
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -1845,16 +1845,16 @@ x=3;.weak x
   exit 3
 .balign ""
   exit 0
-  object 636
+  object 352
 .p2align
   exit 0
-  object 636
+  object 352
 .p2align x
   msg p.s(2) : Error : Constant integer expression required
   exit 3
 .p2align 1
   exit 0
-  object 636
+  object 352
 .p2align "x"
   msg p.s(2) : Error : Alignment boundary 16777216 too large
   exit 3
@@ -1863,10 +1863,10 @@ x=3;.weak x
   exit 3
 .p2align 1,2
   exit 0
-  object 636
+  object 352
 .p2align 1,2,3
   exit 0
-  object 636
+  object 352
 .p2align x y
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -1878,517 +1878,517 @@ x=3;.weak x
   exit 3
 .p2align ""
   exit 0
-  object 636
+  object 352
 .eject
   exit 0
-  object 636
+  object 352
 .eject x
   exit 0
-  object 636
+  object 352
 .eject 1
   exit 0
-  object 636
+  object 352
 .eject "x"
   exit 0
-  object 636
+  object 352
 .eject "x",1
   exit 0
-  object 636
+  object 352
 .eject 1,2
   exit 0
-  object 636
+  object 352
 .eject 1,2,3
   exit 0
-  object 636
+  object 352
 .eject x y
   exit 0
-  object 636
+  object 352
 .eject 'a'
   exit 0
-  object 636
+  object 352
 .eject -1
   exit 0
-  object 636
+  object 352
 .eject ""
   exit 0
-  object 636
+  object 352
 .list
   exit 0
-  object 636
+  object 352
 .list x
   exit 0
-  object 636
+  object 352
 .list 1
   exit 0
-  object 636
+  object 352
 .list "x"
   exit 0
-  object 636
+  object 352
 .list "x",1
   exit 0
-  object 636
+  object 352
 .list 1,2
   exit 0
-  object 636
+  object 352
 .list 1,2,3
   exit 0
-  object 636
+  object 352
 .list x y
   exit 0
-  object 636
+  object 352
 .list 'a'
   exit 0
-  object 636
+  object 352
 .list -1
   exit 0
-  object 636
+  object 352
 .list ""
   exit 0
-  object 636
+  object 352
 .nolist
   exit 0
-  object 636
+  object 352
 .nolist x
   exit 0
-  object 636
+  object 352
 .nolist 1
   exit 0
-  object 636
+  object 352
 .nolist "x"
   exit 0
-  object 636
+  object 352
 .nolist "x",1
   exit 0
-  object 636
+  object 352
 .nolist 1,2
   exit 0
-  object 636
+  object 352
 .nolist 1,2,3
   exit 0
-  object 636
+  object 352
 .nolist x y
   exit 0
-  object 636
+  object 352
 .nolist 'a'
   exit 0
-  object 636
+  object 352
 .nolist -1
   exit 0
-  object 636
+  object 352
 .nolist ""
   exit 0
-  object 636
+  object 352
 .page
   exit 0
-  object 636
+  object 352
 .page x
   exit 0
-  object 636
+  object 352
 .page 1
   exit 0
-  object 636
+  object 352
 .page "x"
   exit 0
-  object 636
+  object 352
 .page "x",1
   exit 0
-  object 636
+  object 352
 .page 1,2
   exit 0
-  object 636
+  object 352
 .page 1,2,3
   exit 0
-  object 636
+  object 352
 .page x y
   exit 0
-  object 636
+  object 352
 .page 'a'
   exit 0
-  object 636
+  object 352
 .page -1
   exit 0
-  object 636
+  object 352
 .page ""
   exit 0
-  object 636
+  object 352
 .llen
   exit 0
-  object 636
+  object 352
 .llen x
   exit 0
-  object 636
+  object 352
 .llen 1
   exit 0
-  object 636
+  object 352
 .llen "x"
   exit 0
-  object 636
+  object 352
 .llen "x",1
   exit 0
-  object 636
+  object 352
 .llen 1,2
   exit 0
-  object 636
+  object 352
 .llen 1,2,3
   exit 0
-  object 636
+  object 352
 .llen x y
   exit 0
-  object 636
+  object 352
 .llen 'a'
   exit 0
-  object 636
+  object 352
 .llen -1
   exit 0
-  object 636
+  object 352
 .llen ""
   exit 0
-  object 636
+  object 352
 .plen
   exit 0
-  object 636
+  object 352
 .plen x
   exit 0
-  object 636
+  object 352
 .plen 1
   exit 0
-  object 636
+  object 352
 .plen "x"
   exit 0
-  object 636
+  object 352
 .plen "x",1
   exit 0
-  object 636
+  object 352
 .plen 1,2
   exit 0
-  object 636
+  object 352
 .plen 1,2,3
   exit 0
-  object 636
+  object 352
 .plen x y
   exit 0
-  object 636
+  object 352
 .plen 'a'
   exit 0
-  object 636
+  object 352
 .plen -1
   exit 0
-  object 636
+  object 352
 .plen ""
   exit 0
-  object 636
+  object 352
 .psize
   exit 0
-  object 636
+  object 352
 .psize x
   exit 0
-  object 636
+  object 352
 .psize 1
   exit 0
-  object 636
+  object 352
 .psize "x"
   exit 0
-  object 636
+  object 352
 .psize "x",1
   exit 0
-  object 636
+  object 352
 .psize 1,2
   exit 0
-  object 636
+  object 352
 .psize 1,2,3
   exit 0
-  object 636
+  object 352
 .psize x y
   exit 0
-  object 636
+  object 352
 .psize 'a'
   exit 0
-  object 636
+  object 352
 .psize -1
   exit 0
-  object 636
+  object 352
 .psize ""
   exit 0
-  object 636
+  object 352
 .title
   exit 0
-  object 636
+  object 352
 .title x
   exit 0
-  object 636
+  object 352
 .title 1
   exit 0
-  object 636
+  object 352
 .title "x"
   exit 0
-  object 636
+  object 352
 .title "x",1
   exit 0
-  object 636
+  object 352
 .title 1,2
   exit 0
-  object 636
+  object 352
 .title 1,2,3
   exit 0
-  object 636
+  object 352
 .title x y
   exit 0
-  object 636
+  object 352
 .title 'a'
   exit 0
-  object 636
+  object 352
 .title -1
   exit 0
-  object 636
+  object 352
 .title ""
   exit 0
-  object 636
+  object 352
 .sbttl
   exit 0
-  object 636
+  object 352
 .sbttl x
   exit 0
-  object 636
+  object 352
 .sbttl 1
   exit 0
-  object 636
+  object 352
 .sbttl "x"
   exit 0
-  object 636
+  object 352
 .sbttl "x",1
   exit 0
-  object 636
+  object 352
 .sbttl 1,2
   exit 0
-  object 636
+  object 352
 .sbttl 1,2,3
   exit 0
-  object 636
+  object 352
 .sbttl x y
   exit 0
-  object 636
+  object 352
 .sbttl 'a'
   exit 0
-  object 636
+  object 352
 .sbttl -1
   exit 0
-  object 636
+  object 352
 .sbttl ""
   exit 0
-  object 636
+  object 352
 .ttl
   exit 0
-  object 636
+  object 352
 .ttl x
   exit 0
-  object 636
+  object 352
 .ttl 1
   exit 0
-  object 636
+  object 352
 .ttl "x"
   exit 0
-  object 636
+  object 352
 .ttl "x",1
   exit 0
-  object 636
+  object 352
 .ttl 1,2
   exit 0
-  object 636
+  object 352
 .ttl 1,2,3
   exit 0
-  object 636
+  object 352
 .ttl x y
   exit 0
-  object 636
+  object 352
 .ttl 'a'
   exit 0
-  object 636
+  object 352
 .ttl -1
   exit 0
-  object 636
+  object 352
 .ttl ""
   exit 0
-  object 636
+  object 352
 .lsym
   exit 0
-  object 636
+  object 352
 .lsym x
   exit 0
-  object 636
+  object 352
 .lsym 1
   exit 0
-  object 636
+  object 352
 .lsym "x"
   exit 0
-  object 636
+  object 352
 .lsym "x",1
   exit 0
-  object 636
+  object 352
 .lsym 1,2
   exit 0
-  object 636
+  object 352
 .lsym 1,2,3
   exit 0
-  object 636
+  object 352
 .lsym x y
   exit 0
-  object 636
+  object 352
 .lsym 'a'
   exit 0
-  object 636
+  object 352
 .lsym -1
   exit 0
-  object 636
+  object 352
 .lsym ""
   exit 0
-  object 636
+  object 352
 .octa
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
 .octa 1
   exit 0
-  object 720
+  object 436
 .octa "x"
   exit 0
-  object 720
+  object 436
 .octa "x",1
   exit 0
-  object 736
+  object 452
 .octa 1,2
   exit 0
-  object 736
+  object 452
 .octa 1,2,3
   exit 0
-  object 752
+  object 468
 .octa 'a'
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 .octa -1
   exit 0
-  object 720
+  object 436
 .octa ""
   exit 0
-  object 720
+  object 436
 .offset
   exit 0
-  object 636
+  object 352
 .offset x
   exit 0
-  object 636
+  object 352
 .offset 1
   exit 0
-  object 636
+  object 352
 .offset "x"
   exit 0
-  object 636
+  object 352
 .offset "x",1
   exit 0
-  object 636
+  object 352
 .offset 1,2
   exit 0
-  object 636
+  object 352
 .offset 1,2,3
   exit 0
-  object 636
+  object 352
 .offset x y
   exit 0
-  object 636
+  object 352
 .offset 'a'
   exit 0
-  object 636
+  object 352
 .offset -1
   exit 0
-  object 636
+  object 352
 .offset ""
   exit 0
-  object 636
+  object 352
 .struct
   exit 0
-  object 636
+  object 352
 .struct x
   exit 0
-  object 636
+  object 352
 .struct 1
   exit 0
-  object 636
+  object 352
 .struct "x"
   exit 0
-  object 636
+  object 352
 .struct "x",1
   exit 0
-  object 636
+  object 352
 .struct 1,2
   exit 0
-  object 636
+  object 352
 .struct 1,2,3
   exit 0
-  object 636
+  object 352
 .struct x y
   exit 0
-  object 636
+  object 352
 .struct 'a'
   exit 0
-  object 636
+  object 352
 .struct -1
   exit 0
-  object 636
+  object 352
 .struct ""
   exit 0
-  object 636
+  object 352
 .rva
   exit 0
-  object 636
+  object 352
 .rva x
   exit 0
-  object 636
+  object 352
 .rva 1
   exit 0
-  object 636
+  object 352
 .rva "x"
   exit 0
-  object 636
+  object 352
 .rva "x",1
   exit 0
-  object 636
+  object 352
 .rva 1,2
   exit 0
-  object 636
+  object 352
 .rva 1,2,3
   exit 0
-  object 636
+  object 352
 .rva x y
   exit 0
-  object 636
+  object 352
 .rva 'a'
   exit 0
-  object 636
+  object 352
 .rva -1
   exit 0
-  object 636
+  object 352
 .rva ""
   exit 0
-  object 636
+  object 352
 .sleb128
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
 .sleb128 x
   exit 0
-  object 672
+  object 368
 .sleb128 1
   exit 0
-  object 636
+  object 352
 .sleb128 "x"
   exit 0
-  object 636
+  object 352
 .sleb128 "x",1
   exit 0
-  object 636
+  object 352
 .sleb128 1,2
   exit 0
-  object 636
+  object 352
 .sleb128 1,2,3
   exit 0
-  object 636
+  object 352
 .sleb128 x y
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -2397,31 +2397,31 @@ x=3;.weak x
   exit 3
 .sleb128 -1
   exit 0
-  object 636
+  object 352
 .sleb128 ""
   exit 0
-  object 636
+  object 352
 .uleb128
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
 .uleb128 x
   exit 0
-  object 672
+  object 368
 .uleb128 1
   exit 0
-  object 636
+  object 352
 .uleb128 "x"
   exit 0
-  object 636
+  object 352
 .uleb128 "x",1
   exit 0
-  object 636
+  object 352
 .uleb128 1,2
   exit 0
-  object 636
+  object 352
 .uleb128 1,2,3
   exit 0
-  object 636
+  object 352
 .uleb128 x y
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -2430,142 +2430,142 @@ x=3;.weak x
   exit 3
 .uleb128 -1
   exit 0
-  object 636
+  object 352
 .uleb128 ""
   exit 0
-  object 636
+  object 352
 .ident
   exit 0
-  object 636
+  object 352
 .ident x
   exit 0
-  object 636
+  object 352
 .ident 1
   exit 0
-  object 636
+  object 352
 .ident "x"
   exit 0
-  object 636
+  object 352
 .ident "x",1
   exit 0
-  object 636
+  object 352
 .ident 1,2
   exit 0
-  object 636
+  object 352
 .ident 1,2,3
   exit 0
-  object 636
+  object 352
 .ident x y
   exit 0
-  object 636
+  object 352
 .ident 'a'
   exit 0
-  object 636
+  object 352
 .ident -1
   exit 0
-  object 636
+  object 352
 .ident ""
   exit 0
-  object 636
+  object 352
 .insn
   exit 0
-  object 636
+  object 352
 .insn x
   exit 0
-  object 636
+  object 352
 .insn 1
   exit 0
-  object 636
+  object 352
 .insn "x"
   exit 0
-  object 636
+  object 352
 .insn "x",1
   exit 0
-  object 636
+  object 352
 .insn 1,2
   exit 0
-  object 636
+  object 352
 .insn 1,2,3
   exit 0
-  object 636
+  object 352
 .insn x y
   exit 0
-  object 636
+  object 352
 .insn 'a'
   exit 0
-  object 636
+  object 352
 .insn -1
   exit 0
-  object 636
+  object 352
 .insn ""
   exit 0
-  object 636
+  object 352
 .func
   exit 0
-  object 636
+  object 352
 .func x
   exit 0
-  object 636
+  object 352
 .func 1
   exit 0
-  object 636
+  object 352
 .func "x"
   exit 0
-  object 636
+  object 352
 .func "x",1
   exit 0
-  object 636
+  object 352
 .func 1,2
   exit 0
-  object 636
+  object 352
 .func 1,2,3
   exit 0
-  object 636
+  object 352
 .func x y
   exit 0
-  object 636
+  object 352
 .func 'a'
   exit 0
-  object 636
+  object 352
 .func -1
   exit 0
-  object 636
+  object 352
 .func ""
   exit 0
-  object 636
+  object 352
 .endfunc
   exit 0
-  object 636
+  object 352
 .endfunc x
   exit 0
-  object 636
+  object 352
 .endfunc 1
   exit 0
-  object 636
+  object 352
 .endfunc "x"
   exit 0
-  object 636
+  object 352
 .endfunc "x",1
   exit 0
-  object 636
+  object 352
 .endfunc 1,2
   exit 0
-  object 636
+  object 352
 .endfunc 1,2,3
   exit 0
-  object 636
+  object 352
 .endfunc x y
   exit 0
-  object 636
+  object 352
 .endfunc 'a'
   exit 0
-  object 636
+  object 352
 .endfunc -1
   exit 0
-  object 636
+  object 352
 .endfunc ""
   exit 0
-  object 636
+  object 352
 .previous
   msg p.s(2) : Error : No previous section to switch back to
   exit 3
@@ -2604,13 +2604,13 @@ x=3;.weak x
   exit 3
 .section x
   exit 0
-  object 636
+  object 352
 .section 1
   msg p.s(2) : Error : Missing / illegal section name specified
   exit 3
 .section "x"
   exit 0
-  object 636
+  object 352
 .section "x",1
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -2634,202 +2634,202 @@ x=3;.weak x
   exit 3
 .spc
   exit 0
-  object 636
+  object 352
 .spc x
   exit 0
-  object 636
+  object 352
 .spc 1
   exit 0
-  object 636
+  object 352
 .spc "x"
   exit 0
-  object 636
+  object 352
 .spc "x",1
   exit 0
-  object 636
+  object 352
 .spc 1,2
   exit 0
-  object 636
+  object 352
 .spc 1,2,3
   exit 0
-  object 636
+  object 352
 .spc x y
   exit 0
-  object 636
+  object 352
 .spc 'a'
   exit 0
-  object 636
+  object 352
 .spc -1
   exit 0
-  object 636
+  object 352
 .spc ""
   exit 0
-  object 636
+  object 352
 .name
   exit 0
-  object 636
+  object 352
 .name x
   exit 0
-  object 636
+  object 352
 .name 1
   exit 0
-  object 636
+  object 352
 .name "x"
   exit 0
-  object 636
+  object 352
 .name "x",1
   exit 0
-  object 636
+  object 352
 .name 1,2
   exit 0
-  object 636
+  object 352
 .name 1,2,3
   exit 0
-  object 636
+  object 352
 .name x y
   exit 0
-  object 636
+  object 352
 .name 'a'
   exit 0
-  object 636
+  object 352
 .name -1
   exit 0
-  object 636
+  object 352
 .name ""
   exit 0
-  object 636
+  object 352
 .format
   exit 0
-  object 636
+  object 352
 .format x
   exit 0
-  object 636
+  object 352
 .format 1
   exit 0
-  object 636
+  object 352
 .format "x"
   exit 0
-  object 636
+  object 352
 .format "x",1
   exit 0
-  object 636
+  object 352
 .format 1,2
   exit 0
-  object 636
+  object 352
 .format 1,2,3
   exit 0
-  object 636
+  object 352
 .format x y
   exit 0
-  object 636
+  object 352
 .format 'a'
   exit 0
-  object 636
+  object 352
 .format -1
   exit 0
-  object 636
+  object 352
 .format ""
   exit 0
-  object 636
+  object 352
 .noformat
   exit 0
-  object 636
+  object 352
 .noformat x
   exit 0
-  object 636
+  object 352
 .noformat 1
   exit 0
-  object 636
+  object 352
 .noformat "x"
   exit 0
-  object 636
+  object 352
 .noformat "x",1
   exit 0
-  object 636
+  object 352
 .noformat 1,2
   exit 0
-  object 636
+  object 352
 .noformat 1,2,3
   exit 0
-  object 636
+  object 352
 .noformat x y
   exit 0
-  object 636
+  object 352
 .noformat 'a'
   exit 0
-  object 636
+  object 352
 .noformat -1
   exit 0
-  object 636
+  object 352
 .noformat ""
   exit 0
-  object 636
+  object 352
 .lflags
   exit 0
-  object 636
+  object 352
 .lflags x
   exit 0
-  object 636
+  object 352
 .lflags 1
   exit 0
-  object 636
+  object 352
 .lflags "x"
   exit 0
-  object 636
+  object 352
 .lflags "x",1
   exit 0
-  object 636
+  object 352
 .lflags 1,2
   exit 0
-  object 636
+  object 352
 .lflags 1,2,3
   exit 0
-  object 636
+  object 352
 .lflags x y
   exit 0
-  object 636
+  object 352
 .lflags 'a'
   exit 0
-  object 636
+  object 352
 .lflags -1
   exit 0
-  object 636
+  object 352
 .lflags ""
   exit 0
-  object 636
+  object 352
 .livereg
   exit 0
-  object 636
+  object 352
 .livereg x
   exit 0
-  object 636
+  object 352
 .livereg 1
   exit 0
-  object 636
+  object 352
 .livereg "x"
   exit 0
-  object 636
+  object 352
 .livereg "x",1
   exit 0
-  object 636
+  object 352
 .livereg 1,2
   exit 0
-  object 636
+  object 352
 .livereg 1,2,3
   exit 0
-  object 636
+  object 352
 .livereg x y
   exit 0
-  object 636
+  object 352
 .livereg 'a'
   exit 0
-  object 636
+  object 352
 .livereg -1
   exit 0
-  object 636
+  object 352
 .livereg ""
   exit 0
-  object 636
+  object 352
 .weakext 1
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -2871,7 +2871,7 @@ x=3;.weak x
   exit 3
 .xdef x y
   exit 0
-  object 708
+  object 388
 .xdef 'a'
   msg p.s(2) : Error : Illegal name specified
   exit 3
@@ -2985,22 +2985,22 @@ x=3;.weak x
   exit 3
 .2byte x
   exit 0
-  object 796
+  object 492
 .2byte 1
   exit 0
-  object 704
+  object 420
 .2byte "x"
   exit 0
-  object 704
+  object 420
 .2byte "x",1
   exit 0
-  object 704
+  object 420
 .2byte 1,2
   exit 0
-  object 704
+  object 420
 .2byte 1,2,3
   exit 0
-  object 708
+  object 424
 .2byte x y
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3009,31 +3009,31 @@ x=3;.weak x
   exit 3
 .2byte -1
   exit 0
-  object 704
+  object 420
 .2byte ""
   exit 0
-  object 704
+  object 420
 .4byte
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
 .4byte x
   exit 0
-  object 796
+  object 492
 .4byte 1
   exit 0
-  object 704
+  object 420
 .4byte "x"
   exit 0
-  object 704
+  object 420
 .4byte "x",1
   exit 0
-  object 708
+  object 424
 .4byte 1,2
   exit 0
-  object 708
+  object 424
 .4byte 1,2,3
   exit 0
-  object 712
+  object 428
 .4byte x y
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3042,31 +3042,31 @@ x=3;.weak x
   exit 3
 .4byte -1
   exit 0
-  object 704
+  object 420
 .4byte ""
   exit 0
-  object 704
+  object 420
 .8byte
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
 .8byte x
   exit 0
-  object 800
+  object 496
 .8byte 1
   exit 0
-  object 708
+  object 424
 .8byte "x"
   exit 0
-  object 708
+  object 424
 .8byte "x",1
   exit 0
-  object 716
+  object 432
 .8byte 1,2
   exit 0
-  object 716
+  object 432
 .8byte 1,2,3
   exit 0
-  object 724
+  object 440
 .8byte x y
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3075,31 +3075,31 @@ x=3;.weak x
   exit 3
 .8byte -1
   exit 0
-  object 708
+  object 424
 .8byte ""
   exit 0
-  object 708
+  object 424
 .hword
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
 .hword x
   exit 0
-  object 796
+  object 492
 .hword 1
   exit 0
-  object 704
+  object 420
 .hword "x"
   exit 0
-  object 704
+  object 420
 .hword "x",1
   exit 0
-  object 704
+  object 420
 .hword 1,2
   exit 0
-  object 704
+  object 420
 .hword 1,2,3
   exit 0
-  object 708
+  object 424
 .hword x y
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3108,31 +3108,31 @@ x=3;.weak x
   exit 3
 .hword -1
   exit 0
-  object 704
+  object 420
 .hword ""
   exit 0
-  object 704
+  object 420
 .int
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
 .int x
   exit 0
-  object 796
+  object 492
 .int 1
   exit 0
-  object 704
+  object 420
 .int "x"
   exit 0
-  object 704
+  object 420
 .int "x",1
   exit 0
-  object 708
+  object 424
 .int 1,2
   exit 0
-  object 708
+  object 424
 .int 1,2,3
   exit 0
-  object 712
+  object 428
 .int x y
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3141,31 +3141,31 @@ x=3;.weak x
   exit 3
 .int -1
   exit 0
-  object 704
+  object 420
 .int ""
   exit 0
-  object 704
+  object 420
 .long
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
 .long x
   exit 0
-  object 796
+  object 492
 .long 1
   exit 0
-  object 704
+  object 420
 .long "x"
   exit 0
-  object 704
+  object 420
 .long "x",1
   exit 0
-  object 708
+  object 424
 .long 1,2
   exit 0
-  object 708
+  object 424
 .long 1,2,3
   exit 0
-  object 712
+  object 428
 .long x y
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3174,31 +3174,31 @@ x=3;.weak x
   exit 3
 .long -1
   exit 0
-  object 704
+  object 420
 .long ""
   exit 0
-  object 704
+  object 420
 .short
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
 .short x
   exit 0
-  object 796
+  object 492
 .short 1
   exit 0
-  object 704
+  object 420
 .short "x"
   exit 0
-  object 704
+  object 420
 .short "x",1
   exit 0
-  object 704
+  object 420
 .short 1,2
   exit 0
-  object 704
+  object 420
 .short 1,2,3
   exit 0
-  object 708
+  object 424
 .short x y
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3207,31 +3207,31 @@ x=3;.weak x
   exit 3
 .short -1
   exit 0
-  object 704
+  object 420
 .short ""
   exit 0
-  object 704
+  object 420
 .quad
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
 .quad x
   exit 0
-  object 804
+  object 500
 .quad 1
   exit 0
-  object 712
+  object 428
 .quad "x"
   exit 0
-  object 712
+  object 428
 .quad "x",1
   exit 0
-  object 720
+  object 436
 .quad 1,2
   exit 0
-  object 720
+  object 436
 .quad 1,2,3
   exit 0
-  object 728
+  object 444
 .quad x y
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3240,10 +3240,10 @@ x=3;.weak x
   exit 3
 .quad -1
   exit 0
-  object 712
+  object 428
 .quad ""
   exit 0
-  object 712
+  object 428
 .zero
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -3252,16 +3252,16 @@ x=3;.weak x
   exit 3
 .zero 1
   exit 0
-  object 704
+  object 420
 .zero "x"
   exit 0
-  object 820
+  object 536
 .zero "x",1
   exit 0
-  object 820
+  object 536
 .zero 1,2
   exit 0
-  object 704
+  object 420
 .zero 1,2,3
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3273,7 +3273,7 @@ x=3;.weak x
   exit 3
 .zero ""
   exit 0
-  object 700
+  object 416
 .skip
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -3282,16 +3282,16 @@ x=3;.weak x
   exit 3
 .skip 1
   exit 0
-  object 704
+  object 420
 .skip "x"
   exit 0
-  object 820
+  object 536
 .skip "x",1
   exit 0
-  object 820
+  object 536
 .skip 1,2
   exit 0
-  object 704
+  object 420
 .skip 1,2,3
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3303,7 +3303,7 @@ x=3;.weak x
   exit 3
 .skip ""
   exit 0
-  object 700
+  object 416
 .single
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -3312,19 +3312,19 @@ x=3;.weak x
   exit 3
 .single 1
   exit 0
-  object 704
+  object 420
 .single "x"
   exit 0
-  object 704
+  object 420
 .single "x",1
   exit 0
-  object 708
+  object 424
 .single 1,2
   exit 0
-  object 708
+  object 424
 .single 1,2,3
   exit 0
-  object 712
+  object 428
 .single x y
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3333,10 +3333,10 @@ x=3;.weak x
   exit 3
 .single -1
   exit 0
-  object 704
+  object 420
 .single ""
   exit 0
-  object 704
+  object 420
 .string
   msg p.s(2) : Error : Expecting string literal
   exit 3
@@ -3348,7 +3348,7 @@ x=3;.weak x
   exit 3
 .string "x"
   exit 0
-  object 704
+  object 420
 .string "x",1
   msg p.s(2) : Error : Expecting string literal
   exit 3
@@ -3369,7 +3369,7 @@ x=3;.weak x
   exit 3
 .string ""
   exit 0
-  object 636
+  object 352
 .asciz
   msg p.s(2) : Error : Expecting string literal
   exit 3
@@ -3381,7 +3381,7 @@ x=3;.weak x
   exit 3
 .asciz "x"
   exit 0
-  object 704
+  object 420
 .asciz "x",1
   msg p.s(2) : Error : Expecting string literal
   exit 3
@@ -3402,14 +3402,14 @@ x=3;.weak x
   exit 3
 .asciz ""
   exit 0
-  object 704
+  object 420
 .fail 0
   msg p.s(2) : Error : .fail 0
   exit 3
 .fail 500
   msg p.s(2) : Warning : .fail 500
   exit 0
-  object 636
+  object 352
 .fail x;x=1
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -3424,142 +3424,142 @@ x=3;.weak x
   exit 3
 .balign 4,1
   exit 0
-  object 636
+  object 352
 .balign 4,1,2
   exit 0
-  object 636
+  object 352
 .balignw 4,0x1234
   exit 0
-  object 636
+  object 352
 .balignl 8,0x12345678
   exit 0
-  object 636
+  object 352
 .balignw 4,1,2
   exit 0
-  object 636
+  object 352
 .balign 3
   msg p.s(2) : Error : Alignment boundary (3) must be a power of 2
   exit 3
 .balign 0
   exit 0
-  object 636
+  object 352
 .p2alignw 2,0x1234
   exit 0
-  object 636
+  object 352
 .p2alignl 3,0x12345678
   exit 0
-  object 636
+  object 352
 .word 1;.balign 8
   exit 0
-  object 712
+  object 428
 .word 1;.balignw 8,0x1234
   exit 0
-  object 712
+  object 428
 .word 1;.balignl 16,0x12345678
   exit 0
-  object 720
+  object 436
 .byte 1;.balignw 4,0x1234
   exit 0
-  object 704
+  object 420
 .byte 1;.balignl 8,1
   exit 0
-  object 712
+  object 428
 .byte 1;.balign 4,7
   exit 0
-  object 704
+  object 420
 .data;.byte 1;.balignw 4,0x1234
   exit 0
-  object 704
+  object 420
 .section .foo
   exit 0
-  object 636
+  object 352
 .section .foo,"aw"
   exit 0
-  object 636
+  object 352
 .section .foo,"ax"
   exit 0
-  object 636
+  object 352
 .section .foo,"a"
   exit 0
-  object 636
+  object 352
 .section .foo,"w"
   exit 0
-  object 636
+  object 352
 .section .foo,""
   exit 0
-  object 636
+  object 352
 .section .foo,"z"
   msg p.s(2) : Error : Unrecognised section attribute z
   exit 3
 .section .foo,"aw",@progbits
   exit 0
-  object 636
+  object 352
 .section .foo,"aw",@nobits
   exit 0
-  object 636
+  object 352
 .section .foo,aw
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 .section .foo,#alloc
   exit 0
-  object 636
+  object 352
 .section .foo x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 .section "foo"
   exit 0
-  object 636
+  object 352
 .section .text,"aw"
   exit 0
-  object 636
+  object 352
 .section .data
   exit 0
-  object 636
+  object 352
 .section .bss
   exit 0
-  object 636
+  object 352
 .section .bss,"aw"
   exit 0
-  object 636
+  object 352
 .section .rdata
   exit 0
-  object 636
+  object 352
 .section .sdata
   exit 0
-  object 636
+  object 352
 .section .sbss
   exit 0
-  object 636
+  object 352
 .section .foo;.word 1
   exit 0
-  object 704
+  object 420
 .section .foo,"aw";.word 1
   exit 0
-  object 704
+  object 420
 .section .foo,"a";.word 1
   exit 0
-  object 704
+  object 420
 .section .foo,"ax";.word 1
   exit 0
-  object 704
+  object 420
 .section .foo;.previous;.word 1
   exit 0
-  object 704
+  object 420
 .data;.previous;.word 1
   exit 0
-  object 704
+  object 420
 .data;.text;.previous;.word 1
   exit 0
-  object 704
+  object 420
 .section .foo;.section .bar;.previous;.word 1
   exit 0
-  object 704
+  object 420
 .section .foo;.previous;.previous;.word 1
   msg p.s(4) : Error : No previous section to switch back to
   exit 3
 .data;.section .foo;.previous;.word 1
   exit 0
-  object 704
+  object 420
 .option pic0
   msg p.s(2) : Error : PIC mode not supported
   exit 3
@@ -3571,10 +3571,10 @@ x=3;.weak x
   exit 3
 .ident "x";.ident "y"
   exit 0
-  object 636
+  object 352
 .ident "GCC: (GNU) 2.95"
   exit 0
-  object 636
+  object 352
 .linkonce discard
   msg p.s(2) : Error : .linkonce not supported
   exit 3
@@ -3589,58 +3589,58 @@ x=3;.weak x
   exit 3
 .octa 0x123456789abcdef0123456789abcdef
   exit 0
-  object 720
+  object 436
 .octa 1.5
   exit 0
-  object 720
+  object 436
 .sleb128 300
   exit 0
-  object 636
+  object 352
 .uleb128 300
   exit 0
-  object 636
+  object 352
 .sleb128 x;x=3
   exit 0
-  object 652
+  object 368
 .uleb128 1.5
   exit 0
-  object 636
+  object 352
 .rva x;x:
   exit 0
-  object 684
+  object 368
 .insn;nop
   exit 0
-  object 704
+  object 420
 .lsym x,4
   exit 0
-  object 636
+  object 352
 .lsym x,4;.word x
   exit 0
-  object 796
+  object 492
 .struct 4;x:;.text;.word x
   exit 0
-  object 808
+  object 492
 .offset 4;x:;.text;.word x
   exit 0
-  object 808
+  object 492
 .struct;x:
   exit 0
-  object 684
+  object 368
 .offset 8;x:.word 1
   exit 0
-  object 752
+  object 436
 .func f
   exit 0
-  object 636
+  object 352
 .func f,g
   exit 0
-  object 636
+  object 352
 .func f;.endfunc
   exit 0
-  object 636
+  object 352
 .endfunc;.endfunc
   exit 0
-  object 636
+  object 352
 .abicalls;.word 1
   msg p.s(2) : Error : .abicalls not implemented
   exit 3
@@ -3670,7 +3670,7 @@ nop x;.abort;nop x
 .fail 500;.word 1
   msg p.s(2) : Warning : .fail 500
   exit 0
-  object 704
+  object 420
 .fail 0x100000000
   msg p.s(2) : Error : .fail 0
   exit 3
@@ -3719,7 +3719,7 @@ nop x;.abort;nop x
   exit 3
 .p2align 15
   exit 0
-  object 636
+  object 352
 .p2align 16
   msg p.s(2) : Error : Alignment boundary 65536 too large
   exit 3
@@ -3743,22 +3743,22 @@ nop x;.abort;nop x
   exit 3
 .p2align 32
   exit 0
-  object 636
+  object 352
 .p2align 33
   exit 0
-  object 636
+  object 352
 .p2align 47
   exit 0
-  object 636
+  object 352
 .p2align -31
   exit 0
-  object 636
+  object 352
 .p2align 0x80000000
   exit 0
-  object 636
+  object 352
 .balign 0x8000
   exit 0
-  object 636
+  object 352
 .balign 0x10000
   msg p.s(2) : Error : Alignment boundary 65536 too large
   exit 3
@@ -3776,13 +3776,13 @@ nop x;.abort;nop x
   exit 3
 .balign 2,0x12345
   exit 0
-  object 636
+  object 352
 .balign 4,0x12345
   exit 0
-  object 636
+  object 352
 .balign 4,-1
   exit 0
-  object 636
+  object 352
 .balign 4,x
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -3791,16 +3791,16 @@ nop x;.abort;nop x
   exit 3
 .balign 4,1,1
   exit 0
-  object 636
+  object 352
 .balign 4,1,0
   exit 0
-  object 636
+  object 352
 .balign 8,1,3
   exit 0
-  object 636
+  object 352
 .balign 8,,3
   exit 0
-  object 636
+  object 352
 .balign 4,
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -3809,58 +3809,58 @@ nop x;.abort;nop x
   exit 3
 .byte 1;.balign 8,7,3
   exit 0
-  object 712
+  object 428
 .byte 1;.balign 8,7,6
   exit 0
-  object 712
+  object 428
 .byte 1;.balign 8,7,7
   exit 0
-  object 712
+  object 428
 .byte 1;.balign 8,,7
   exit 0
-  object 712
+  object 428
 .byte 1;.balignw 8,0x1234
   exit 0
-  object 712
+  object 428
 .byte 1;.balignw 8,0x1234,3
   exit 0
-  object 712
+  object 428
 .byte 1;.balignl 16,0x12345678
   exit 0
-  object 720
+  object 436
 .byte 1;.byte 2;.balignl 16,0x12345678
   exit 0
-  object 720
+  object 436
 .byte 1;.byte 2;.byte 3;.balignl 16,0x12345678
   exit 0
-  object 720
+  object 436
 .half 1;.balignl 16,0x12345678
   exit 0
-  object 720
+  object 436
 .half 1;.balignw 16,0x1234
   exit 0
-  object 720
+  object 436
 .byte 1;.p2alignw 3,0x1234
   exit 0
-  object 712
+  object 428
 .byte 1;.p2alignl 4,0x12345678
   exit 0
-  object 720
+  object 436
 .byte 1;.p2alignl 4,0x12345678,8
   exit 0
-  object 720
+  object 436
 .byte 1;.balignl 4,0x12345678
   exit 0
-  object 704
+  object 420
 .byte 1;.balignw 2,0x1234
   exit 0
-  object 704
+  object 420
 .byte 1;.balignw 4
   exit 0
-  object 704
+  object 420
 .byte 1;.balignl 8
   exit 0
-  object 712
+  object 428
 .byte 1;.balignl 8,
   msg p.s(3) : Error : Unexpected end of line in expression
   exit 3
@@ -3869,23 +3869,23 @@ nop x;.abort;nop x
   exit 3
 .byte 1;.balignw 4,0x123456
   exit 0
-  object 704
+  object 420
 .byte 1;.balignl 8,0x123456789
   exit 0
-  object 712
+  object 428
 .bss;.byte 1;.balignl 8,1
   msg p.s(5) : Error : Initialised data in bss section
   exit 3
   object 105
 .data;.byte 1;.balign 8,7
   exit 0
-  object 712
+  object 428
 .byte 1;.p2align 3,7
   exit 0
-  object 712
+  object 428
 .byte 1;.p2align 3,7,2
   exit 0
-  object 712
+  object 428
 .sleb128 1 2
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3903,65 +3903,65 @@ nop x;.abort;nop x
   exit 3
 .uleb128 $3
   exit 0
-  object 636
+  object 352
 .sleb128 1.5
   exit 0
-  object 636
+  object 352
 .uleb128 "abc"
   exit 0
-  object 636
+  object 352
 .uleb128 1;.word 2
   exit 0
-  object 704
+  object 420
 .octa 1 2
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 .octa 0x123456789abcdef01
   exit 0
-  object 720
+  object 436
 .section .foo,"aw";.word 1;.section .foo;.word 2
   exit 0
-  object 708
+  object 424
 .section .foo,"aw";.section .foo,"ax"
   exit 0
-  object 636
+  object 352
 .section .foo,"AW"
   msg p.s(2) : Error : Unrecognised section attribute A
   exit 3
 .section .foo,"wa"
   exit 0
-  object 636
+  object 352
 .section .foo,"x"
   exit 0
-  object 636
+  object 352
 .section .foo,"axw"
   exit 0
-  object 636
+  object 352
 .section .foo,"aa"
   exit 0
-  object 636
+  object 352
 .section .foo,"a" x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 .section .foo, "a"
   exit 0
-  object 636
+  object 352
 .section .foo ,"a"
   exit 0
-  object 636
+  object 352
 .section .foo,
   exit 0
-  object 636
+  object 352
 .section .foo,"a",
   exit 0
-  object 636
+  object 352
 .section .foo,"a",@nobits;.word 1
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
   object 105
 .section .foo,"aw",@progbits;.word 1
   exit 0
-  object 704
+  object 420
 .section .foo,"aw",@foo
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -3985,19 +3985,19 @@ nop x;.abort;nop x
   exit 3
 .section .foo.bar
   exit 0
-  object 636
+  object 352
 .section foo
   exit 0
-  object 636
+  object 352
 .section _foo;.word 1
   exit 0
-  object 704
+  object 420
 .section $foo
   exit 0
-  object 636
+  object 352
 .section .foo$x
   exit 0
-  object 636
+  object 352
 .section .foo-x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -4006,13 +4006,13 @@ nop x;.abort;nop x
   exit 3
 .section .data,"a";.word 1
   exit 0
-  object 704
+  object 420
 .section .text,"w";.word 1
   exit 0
-  object 704
+  object 420
 .section .text,"ax"
   exit 0
-  object 636
+  object 352
 .section .bss,"aw";.word 1
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
@@ -4023,46 +4023,46 @@ nop x;.abort;nop x
   object 105
 .section .rodata;.word 1
   exit 0
-  object 704
+  object 420
 .section .rdata;.word 1
   exit 0
-  object 704
+  object 420
 .section .lit4;.word 1
   exit 0
-  object 704
+  object 420
 .section .comment;.word 1
   exit 0
-  object 708
+  object 424
 .section .mdebug;.word 1
   exit 0
-  object 704
+  object 420
 .section .shstrtab;.word 1
   exit 0
-  object 708
+  object 424
 .section .symtab;.word 1
   exit 0
-  object 704
+  object 420
 .section .rel.text;.word 1
   exit 0
-  object 708
+  object 424
 .section .FOO;.word 1
   exit 0
-  object 704
+  object 420
 .section .Text;.word 1
   exit 0
-  object 704
+  object 420
 .section .text x
   exit 0
-  object 636
+  object 352
 .section .text;.previous
   exit 0
-  object 636
+  object 352
 .data;.data;.previous;.word 1
   exit 0
-  object 704
+  object 420
 .data;.sdata;.previous;.word 1
   exit 0
-  object 704
+  object 420
 .data;.section .foo;.previous;.previous;.word 1
   msg p.s(5) : Error : No previous section to switch back to
   exit 3
@@ -4079,19 +4079,19 @@ nop x;.abort;nop x
   exit 3
 .rdata;.previous;.word 1
   exit 0
-  object 704
+  object 420
 .bss;.previous;.word 1
   exit 0
-  object 704
+  object 420
 .sbss;.previous;.word 1
   exit 0
-  object 704
+  object 420
 .lit8;.previous;.word 1
   exit 0
-  object 704
+  object 420
 .section .data;.previous;.word 1
   exit 0
-  object 704
+  object 420
 .word 1<<1.5
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
@@ -4109,7 +4109,7 @@ nop x;.abort;nop x
   exit 3
 .word 2<<x;x=1
   exit 0
-  object 720
+  object 436
 .word 1<<0.0
   msg p.s(2) : Error : Shift count must be an integer
   exit 3

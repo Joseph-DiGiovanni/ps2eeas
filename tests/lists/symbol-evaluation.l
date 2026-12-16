@@ -51,7 +51,7 @@ x=y+1
   exit 3
 x=y+1;y=3
   exit 0
-  object 672
+  object 388
 x=y+1;y:
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
@@ -60,31 +60,31 @@ x=y+1;.word x;y:
   exit 3
 x=y+1;y=3;.word x
   exit 0
-  object 740
+  object 456
 x=y+1;y=z;z=4
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+1;y=z+1;z=4
   exit 0
-  object 688
+  object 404
 x=y+1;y=z+1;z=4;.word x
   exit 0
-  object 756
+  object 472
 x=y+1;y=z;z:
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+1;y=3*w;w=2
   exit 0
-  object 688
+  object 404
 x=y+1;y=3*w
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 x=y+1;y=w-v;w:;v:
   exit 0
-  object 772
+  object 424
 x=y+1;y=w-v;w:;nop;v:;.word x
   exit 0
-  object 844
+  object 496
 x=a*2;a=x;.word z;z=w+1
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
@@ -105,16 +105,16 @@ x=a*2;a=x;b=c;c=b
   exit 3
 x=a;a=x
   exit 0
-  object 708
+  object 388
 x=a;a=x;.word x
   exit 0
-  object 832
+  object 512
 x=x
   exit 0
-  object 672
+  object 368
 x=x;.word 0
   exit 0
-  object 740
+  object 436
 x=x;.word w;w=v+1
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
@@ -171,19 +171,19 @@ v=x+1;x=x;nop;.word v
   exit 3
 x=x;nop;.word u;nop;.word v
   exit 0
-  object 888
+  object 548
 x=x;nop;lw $2,u;nop;nop
   exit 0
-  object 856
+  object 536
 x=x;nop;j u;nop;nop
   exit 0
-  object 844
+  object 524
 x=x;nop;b u;nop;nop
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=x;.word u;y=y;.word t
   exit 0
-  object 916
+  object 560
 w=v+1;.word w;nop;.word w
   msg p.s(5) : Error : Failed to evaluate "w"
   exit 3
@@ -253,7 +253,7 @@ b=v+1;a=u*2;.word a;nop;.word b
   exit 3
 .word z;x=x
   exit 0
-  object 832
+  object 512
 b u;nop;x=x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -271,10 +271,10 @@ nop;.word z;w=v+1;.word 0
   exit 3
 lw $2,u;x=x
   exit 0
-  object 844
+  object 524
 x=x;lw $2,u
   exit 0
-  object 844
+  object 524
 .float u;nop;w=v+1
   msg p.s(2) : Error : Failed to evaluate "w"
   exit 3
@@ -407,28 +407,28 @@ nop;.dword u;nop;w=v+1
   exit 3
 x=y*1;y:;.word x
   exit 0
-  object 844
+  object 512
 x=y*1;.word x
   exit 0
-  object 832
+  object 512
 x=y*2;y:;.word x
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=1*y;y:;.word x
   exit 0
-  object 844
+  object 512
 x=y/1;y:;.word x
   exit 0
-  object 844
+  object 512
 x=y<<0;y:;.word x
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=(y);y:;.word x
   exit 0
-  object 844
+  object 512
 x=+y;y:;.word x
   exit 0
-  object 844
+  object 512
 x=y+0;.word x
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -443,22 +443,22 @@ x=y*1+0;.word x
   exit 3
 .word y*1
   exit 0
-  object 796
+  object 492
 .word y+0
   exit 0
-  object 796
+  object 492
 .word y*1;y:
   exit 0
-  object 808
+  object 492
 x=y*1;y=4;.word x
   exit 0
-  object 816
+  object 512
 x=y*3;y=4;.word x
   exit 0
-  object 740
+  object 456
 x=y*1
   exit 0
-  object 708
+  object 388
 x=y*2
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
@@ -485,10 +485,10 @@ x=y*2+1
   exit 3
 x=y*2+1;y=3;.word x
   exit 0
-  object 740
+  object 456
 x=(y*2)*3;y=1;.word x
   exit 0
-  object 740
+  object 456
 .word (y*2)*3;nop
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -546,7 +546,7 @@ x=(y*2)*3;y=1;.word x
   exit 3
 .word u;x=x;.bss;.space 4
   exit 0
-  object 896
+  object 576
 .data;.space 4;.text;.word u;zz=v+1
   msg p.s(3) : Error : Failed to evaluate "zz"
   exit 3
@@ -555,16 +555,16 @@ x=(y*2)*3;y=1;.word x
   exit 3
 .word x;.word u;x=a;a=x
   exit 0
-  object 880
+  object 540
 .word u;.word x;x=a;a=x
   exit 0
-  object 880
+  object 540
 .word z;.word x;.word u;z=w+1;x=a;a=x;b=b
   msg p.s(4) : Error : Failed to evaluate "z"
   exit 3
 .word x;.word y;.word u;x=a;a=x;y=b;b=y
   exit 0
-  object 964
+  object 588
 z=w+1;.word x;.word u;x=a;a=x
   msg p.s(4) : Error : Failed to evaluate "z"
   exit 3
@@ -582,13 +582,13 @@ x=x;.word z;.word u;z=w+1
   exit 3
 .word x;.word x;.word u;x=a;a=x
   exit 0
-  object 892
+  object 552
 .word x;nop;.word x;.word u;x=a;a=x
   exit 0
-  object 896
+  object 556
 .word x;nop;.word x+1;.word u;x=a;a=x
   exit 0
-  object 896
+  object 556
 .word z;.word u;z=w+1;.word x;x=a;a=x
   msg p.s(5) : Error : Failed to evaluate "z"
   exit 3
@@ -600,10 +600,10 @@ x=x;.word z;.word u;z=w+1
   exit 3
 .word x;x=a;a=x
   exit 0
-  object 832
+  object 512
 nop;.word x;x=a;a=x
   exit 0
-  object 836
+  object 516
 nop;1:;2:;.word 2b-1b;zz=v+1
   msg p.s(7) : Error : Failed to evaluate "zz"
   exit 3
@@ -657,31 +657,31 @@ nop;1:;2:;.word 2b-1b;zz=v+1
   exit 3
 .word x;.word k;.word u;k=3;x=a;a=x
   exit 0
-  object 904
+  object 564
 .word x;.word m;.word u;m=n;x=a;a=x
   exit 0
-  object 964
+  object 588
 .word x;.word m;.word u;m=n+1;n=3;x=a;a=x
   exit 0
-  object 920
+  object 580
 .word x;.word m;.word u;m=n*2;n=3;x=a;a=x
   exit 0
-  object 920
+  object 580
 .word x;.word m;.word u;m=n*2;x=a;a=x
   msg p.s(4) : Error : Failed to evaluate "m"
   exit 3
 .word x;.word m;.word u;m:;x=a;a=x
   exit 0
-  object 940
+  object 572
 .word x;.word m+1;.word u;m=n;x=a;a=x
   exit 0
-  object 964
+  object 588
 .word x;.word 1f;.word u;1:;x=a;a=x
   exit 0
-  object 892
+  object 552
 .word x;.word u+1;.word t;x=a;a=x
   exit 0
-  object 928
+  object 572
 beq $2,$3,1f;.space 0x40000;1:
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -690,7 +690,7 @@ beq $2,$3,1f;nop;.space 0x20000;1:
   exit 3
 beq $2,$3,1f;nop;.space 0x1fff8;1:
   exit 0
-  object 131772
+  object 131488
 beq $2,$3,1b;nop
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -699,7 +699,7 @@ beq $2,$3,1b;nop
   exit 3
 1:;.space 0x1fffc;beq $2,$3,1b;nop
   exit 0
-  object 131776
+  object 131492
 b 1f;nop;.space 0x20000;1:
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -723,10 +723,10 @@ blt $2,$3,1f;nop;.space 0x20000;1:
   exit 3
 .word x;.space 4;x=a;a=x
   exit 0
-  object 836
+  object 516
 .word x;.space 4;.word u;x=a;a=x
   exit 0
-  object 884
+  object 544
 .word x;.float u;x=a;a=x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -735,16 +735,16 @@ blt $2,$3,1f;nop;.space 0x20000;1:
   exit 3
 .word x;.data;.space 4;x=a;a=x
   exit 0
-  object 900
+  object 580
 .word x;.data;.word u;x=a;a=x
   exit 0
-  object 992
+  object 652
 .data;.word x;.text;.word u;x=a;a=x
   exit 0
-  object 992
+  object 652
 .word x;.word u;.word t;.space 4;x=a;a=x
   exit 0
-  object 932
+  object 576
 b 1f;.space 0x40000;1:;.word u*2
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -762,7 +762,7 @@ x=y-1;y:
   exit 3
 x=y*1;y:
   exit 0
-  object 720
+  object 388
 x=y+0;y:
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
@@ -780,22 +780,22 @@ x=-y;y:
   exit 3
 x=y-z;y:;nop;z:
   exit 0
-  object 820
+  object 472
 x=y-z;y:;.data;z:
   msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 x=y+1;y=4;.word x
   exit 0
-  object 740
+  object 456
 x=1+y;y=4;.word x
   exit 0
-  object 740
+  object 456
 x=y;y=4;.word x
   exit 0
-  object 816
+  object 512
 x=y;y=z+1;z=4;.word x
   exit 0
-  object 832
+  object 528
 x=y;y=z+1;.word x
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
@@ -810,7 +810,7 @@ x=y+1;y=z;z=x
   exit 3
 x=1;x=x+1
   exit 0
-  object 652
+  object 368
 x=y+1;.globl x
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3

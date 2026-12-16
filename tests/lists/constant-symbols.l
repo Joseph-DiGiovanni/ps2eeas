@@ -1,36 +1,36 @@
 .lcomm x,4;x=3
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x=3;.word x
   exit 0
-  object 780
+  object 496
 .lcomm x,4;.word x;x=3
   exit 0
-  object 780
+  object 496
 .lcomm x,4;x=y
   exit 0
-  object 772
+  object 452
 .lcomm x,4;x=x
   exit 0
-  object 748
+  object 432
 .lcomm x,4;x=3;x=4
   exit 0
-  object 716
+  object 432
 .lcomm x,4;.set x,3
   msg p.s(3) : Error : Unrecognised option in .set directive
   exit 3
 .lcomm x,4;.equ x,3
   exit 0
-  object 716
+  object 432
 .lcomm x,8;x=0x12345678
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x=3;.globl x
   exit 0
-  object 716
+  object 432
 .globl x;.lcomm x,4;x=3
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x:
   msg p.s(3) : Error : Label x multiply defined
   exit 3
@@ -45,73 +45,73 @@
   exit 3
 .lcomm x,4;.comm x,4
   exit 0
-  object 748
+  object 432
 .comm x,4;x=3
   exit 0
-  object 652
+  object 368
 .comm x,4;x=3;.word x
   exit 0
-  object 720
+  object 436
 .comm x,4;x:
   msg p.s(3) : Error : Label x multiply defined
   exit 3
 .comm x,4;x=y
   exit 0
-  object 708
+  object 388
 x=3;.lcomm x,4
   msg p.s(3) : Error : Label x multiply defined
   exit 3
 x=3;.comm x,4
   exit 0
-  object 652
+  object 368
 x:;.lcomm x,4
   msg p.s(3) : Error : Label x multiply defined
   exit 3
 .lcomm x,4;x=3;la $2,x
   exit 0
-  object 780
+  object 496
 .lcomm x,4;.extern x;x=3
   exit 0
-  object 716
+  object 432
 .extern x,4;x=3
   exit 0
-  object 652
+  object 368
 .extern x;x=3
   exit 0
-  object 652
+  object 368
 .lcomm x,100;x=3
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x=-1
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x=3+y
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .lcomm x,4;.size x,8;x=3
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x=3;.size x,8
   exit 0
-  object 716
+  object 432
 .lcomm x,4;.type x,@object;x=3
   exit 0
-  object 716
+  object 432
 .lcomm x,4;y=x;x=3
   exit 0
-  object 768
+  object 452
 .lcomm x,4;x=3;y=x
   exit 0
-  object 736
+  object 452
 .lcomm x,4;.lcomm y,4;x=y
   exit 0
-  object 800
+  object 452
 .bss;.lcomm x,4;x=3
   exit 0
-  object 716
+  object 432
 .lcomm x,4;.sdata;x=3
   exit 0
-  object 716
+  object 432
 .lcomm x,0;x=3
   exit 0
-  object 716
+  object 432

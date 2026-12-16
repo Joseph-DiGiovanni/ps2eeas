@@ -1,33 +1,33 @@
 .lit4;.word 5
   exit 0
-  object 704
+  object 420
 .lit8;.word 5
   exit 0
-  object 712
+  object 428
 .lit4;x: .word 1;.text;lw $2,x
   exit 0
-  object 876
+  object 560
 .lit8;x: .word 1;.text;lw $2,x
   exit 0
-  object 880
+  object 564
 .lit4;.byte 1
   exit 0
-  object 704
+  object 420
 .lit4 junk
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 .lcomm x,1;.lcomm y,4,2
   exit 0
-  object 800
+  object 452
 .lcomm x,1;.lcomm y,1,16
   exit 0
-  object 800
+  object 452
 .lcomm x,1;.lcomm y,4,1
   exit 0
-  object 800
+  object 452
 .lcomm x,1;.lcomm y,100,32
   exit 0
-  object 860
+  object 512
 .lcomm x,1;.lcomm y,4,3
   msg p.s(3) : Error : Alignment boundary (3) must be a power of 2
   exit 3

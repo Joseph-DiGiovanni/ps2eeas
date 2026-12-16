@@ -1,21 +1,21 @@
 qmtc2 x,$vf1;1:
   exit 0
-  object 740
+  object 436
 qmfc2 x,$vf1;1:
   exit 0
-  object 740
+  object 436
 ctc2 x,$vi1;1:
   exit 0
-  object 740
+  object 436
 cfc2 x,$vi1;1:
   exit 0
-  object 740
+  object 436
 qmtc2.i x,$vf1;1:
   exit 0
-  object 740
+  object 436
 qmfc2.ni x,$vf1;1:
   exit 0
-  object 740
+  object 436
 mtc1 x,$f0;1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -30,7 +30,7 @@ addu $2,x,$4;1:
   exit 3
 addu $2,$3,x;1:
   exit 0
-  object 812
+  object 508
 lw x,0($3);1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -39,22 +39,22 @@ lw $2,0(x);1:
   exit 3
 qmtc2 5,$vf1;1:
   exit 0
-  object 704
+  object 420
 qmfc2 5,$vf1;1:
   exit 0
-  object 704
+  object 420
 ctc2 5,$vi1;1:
   exit 0
-  object 704
+  object 420
 cfc2 5,$vi1;1:
   exit 0
-  object 704
+  object 420
 qmtc2.i 5,$vf1;1:
   exit 0
-  object 704
+  object 420
 qmfc2.ni 5,$vf1;1:
   exit 0
-  object 704
+  object 420
 mtc1 5,$f0;1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -69,7 +69,7 @@ addu $2,5,$4;1:
   exit 3
 addu $2,$3,5;1:
   exit 0
-  object 704
+  object 420
 lw 5,0($3);1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -78,22 +78,22 @@ lw $2,0(5);1:
   exit 3
 qmtc2 $f1,$vf1;1:
   exit 0
-  object 704
+  object 420
 qmfc2 $f1,$vf1;1:
   exit 0
-  object 704
+  object 420
 ctc2 $f1,$vi1;1:
   exit 0
-  object 704
+  object 420
 cfc2 $f1,$vi1;1:
   exit 0
-  object 704
+  object 420
 qmtc2.i $f1,$vf1;1:
   exit 0
-  object 704
+  object 420
 qmfc2.ni $f1,$vf1;1:
   exit 0
-  object 704
+  object 420
 mtc1 $f1,$f0;1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -117,22 +117,22 @@ lw $2,0($f1);1:
   exit 3
 qmtc2 $f31,$vf1;1:
   exit 0
-  object 704
+  object 420
 qmfc2 $f31,$vf1;1:
   exit 0
-  object 704
+  object 420
 ctc2 $f31,$vi1;1:
   exit 0
-  object 704
+  object 420
 cfc2 $f31,$vi1;1:
   exit 0
-  object 704
+  object 420
 qmtc2.i $f31,$vf1;1:
   exit 0
-  object 704
+  object 420
 qmfc2.ni $f31,$vf1;1:
   exit 0
-  object 704
+  object 420
 mtc1 $f31,$f0;1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -156,22 +156,22 @@ lw $2,0($f31);1:
   exit 3
 qmtc2 $vf1,$vf1;1:
   exit 0
-  object 748
+  object 440
 qmfc2 $vf1,$vf1;1:
   exit 0
-  object 748
+  object 440
 ctc2 $vf1,$vi1;1:
   exit 0
-  object 748
+  object 440
 cfc2 $vf1,$vi1;1:
   exit 0
-  object 748
+  object 440
 qmtc2.i $vf1,$vf1;1:
   exit 0
-  object 748
+  object 440
 qmfc2.ni $vf1,$vf1;1:
   exit 0
-  object 748
+  object 440
 mtc1 $vf1,$f0;1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -186,7 +186,7 @@ addu $2,$vf1,$4;1:
   exit 3
 addu $2,$3,$vf1;1:
   exit 0
-  object 820
+  object 512
 lw $vf1,0($3);1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -195,22 +195,22 @@ lw $2,0($vf1);1:
   exit 3
 qmtc2 $vi1,$vf1;1:
   exit 0
-  object 748
+  object 440
 qmfc2 $vi1,$vf1;1:
   exit 0
-  object 748
+  object 440
 ctc2 $vi1,$vi1;1:
   exit 0
-  object 748
+  object 440
 cfc2 $vi1,$vi1;1:
   exit 0
-  object 748
+  object 440
 qmtc2.i $vi1,$vf1;1:
   exit 0
-  object 748
+  object 440
 qmfc2.ni $vi1,$vf1;1:
   exit 0
-  object 748
+  object 440
 mtc1 $vi1,$f0;1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -225,7 +225,7 @@ addu $2,$vi1,$4;1:
   exit 3
 addu $2,$3,$vi1;1:
   exit 0
-  object 820
+  object 512
 lw $vi1,0($3);1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -234,22 +234,22 @@ lw $2,0($vi1);1:
   exit 3
 qmtc2 1f,$vf1;1:
   exit 0
-  object 704
+  object 420
 qmfc2 1f,$vf1;1:
   exit 0
-  object 704
+  object 420
 ctc2 1f,$vi1;1:
   exit 0
-  object 704
+  object 420
 cfc2 1f,$vi1;1:
   exit 0
-  object 704
+  object 420
 qmtc2.i 1f,$vf1;1:
   exit 0
-  object 704
+  object 420
 qmfc2.ni 1f,$vf1;1:
   exit 0
-  object 704
+  object 420
 mtc1 1f,$f0;1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -264,7 +264,7 @@ addu $2,1f,$4;1:
   exit 3
 addu $2,$3,1f;1:
   exit 0
-  object 776
+  object 492
 lw 1f,0($3);1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -273,22 +273,22 @@ lw $2,0(1f);1:
   exit 3
 qmtc2 $fcc0,$vf1;1:
   exit 0
-  object 748
+  object 440
 qmfc2 $fcc0,$vf1;1:
   exit 0
-  object 748
+  object 440
 ctc2 $fcc0,$vi1;1:
   exit 0
-  object 748
+  object 440
 cfc2 $fcc0,$vi1;1:
   exit 0
-  object 748
+  object 440
 qmtc2.i $fcc0,$vf1;1:
   exit 0
-  object 748
+  object 440
 qmfc2.ni $fcc0,$vf1;1:
   exit 0
-  object 748
+  object 440
 mtc1 $fcc0,$f0;1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -303,7 +303,7 @@ addu $2,$fcc0,$4;1:
   exit 3
 addu $2,$3,$fcc0;1:
   exit 0
-  object 820
+  object 512
 lw $fcc0,0($3);1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -312,22 +312,22 @@ lw $2,0($fcc0);1:
   exit 3
 qmtc2 x+4,$vf1;1:
   exit 0
-  object 740
+  object 436
 qmfc2 x+4,$vf1;1:
   exit 0
-  object 740
+  object 436
 ctc2 x+4,$vi1;1:
   exit 0
-  object 740
+  object 436
 cfc2 x+4,$vi1;1:
   exit 0
-  object 740
+  object 436
 qmtc2.i x+4,$vf1;1:
   exit 0
-  object 740
+  object 436
 qmfc2.ni x+4,$vf1;1:
   exit 0
-  object 740
+  object 436
 mtc1 x+4,$f0;1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -342,7 +342,7 @@ addu $2,x+4,$4;1:
   exit 3
 addu $2,$3,x+4;1:
   exit 0
-  object 812
+  object 508
 lw x+4,0($3);1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -351,22 +351,22 @@ lw $2,0(x+4);1:
   exit 3
 qmtc2 -1,$vf1;1:
   exit 0
-  object 704
+  object 420
 qmfc2 -1,$vf1;1:
   exit 0
-  object 704
+  object 420
 ctc2 -1,$vi1;1:
   exit 0
-  object 704
+  object 420
 cfc2 -1,$vi1;1:
   exit 0
-  object 704
+  object 420
 qmtc2.i -1,$vf1;1:
   exit 0
-  object 704
+  object 420
 qmfc2.ni -1,$vf1;1:
   exit 0
-  object 704
+  object 420
 mtc1 -1,$f0;1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -381,7 +381,7 @@ addu $2,-1,$4;1:
   exit 3
 addu $2,$3,-1;1:
   exit 0
-  object 704
+  object 420
 lw -1,0($3);1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -390,22 +390,22 @@ lw $2,0(-1);1:
   exit 3
 qmtc2 $f32,$vf1;1:
   exit 0
-  object 748
+  object 440
 qmfc2 $f32,$vf1;1:
   exit 0
-  object 748
+  object 440
 ctc2 $f32,$vi1;1:
   exit 0
-  object 748
+  object 440
 cfc2 $f32,$vi1;1:
   exit 0
-  object 748
+  object 440
 qmtc2.i $f32,$vf1;1:
   exit 0
-  object 748
+  object 440
 qmfc2.ni $f32,$vf1;1:
   exit 0
-  object 748
+  object 440
 mtc1 $f32,$f0;1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -420,7 +420,7 @@ addu $2,$f32,$4;1:
   exit 3
 addu $2,$3,$f32;1:
   exit 0
-  object 820
+  object 512
 lw $f32,0($3);1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -429,22 +429,22 @@ lw $2,0($f32);1:
   exit 3
 qmtc2 ACC,$vf1;1:
   exit 0
-  object 744
+  object 440
 qmfc2 ACC,$vf1;1:
   exit 0
-  object 744
+  object 440
 ctc2 ACC,$vi1;1:
   exit 0
-  object 744
+  object 440
 cfc2 ACC,$vi1;1:
   exit 0
-  object 744
+  object 440
 qmtc2.i ACC,$vf1;1:
   exit 0
-  object 744
+  object 440
 qmfc2.ni ACC,$vf1;1:
   exit 0
-  object 744
+  object 440
 mtc1 ACC,$f0;1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -459,7 +459,7 @@ addu $2,ACC,$4;1:
   exit 3
 addu $2,$3,ACC;1:
   exit 0
-  object 816
+  object 512
 lw ACC,0($3);1:
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -468,40 +468,40 @@ lw $2,0(ACC);1:
   exit 3
 qmtc2 $fp,$vf1;1:
   exit 0
-  object 704
+  object 420
 qmfc2 $fp,$vf1;1:
   exit 0
-  object 704
+  object 420
 ctc2 $fp,$vi1;1:
   exit 0
-  object 704
+  object 420
 cfc2 $fp,$vi1;1:
   exit 0
-  object 704
+  object 420
 qmtc2.i $fp,$vf1;1:
   exit 0
-  object 704
+  object 420
 qmfc2.ni $fp,$vf1;1:
   exit 0
-  object 704
+  object 420
 mtc1 $fp,$f0;1:
   exit 0
-  object 704
+  object 420
 ctc1 $fp,$31;1:
   exit 0
-  object 704
+  object 420
 addu $fp,$3,$4;1:
   exit 0
-  object 704
+  object 420
 addu $2,$fp,$4;1:
   exit 0
-  object 704
+  object 420
 addu $2,$3,$fp;1:
   exit 0
-  object 704
+  object 420
 lw $fp,0($3);1:
   exit 0
-  object 704
+  object 420
 lw $2,0($fp);1:
   exit 0
-  object 704
+  object 420

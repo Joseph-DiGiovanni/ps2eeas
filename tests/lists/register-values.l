@@ -15,10 +15,10 @@
   exit 3
 .word $kt0
   exit 0
-  object 804
+  object 496
 .word $pc
   exit 0
-  object 800
+  object 496
 .word $1+4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -89,7 +89,7 @@ vcallms $sp+8
 sll $2,$3,$1
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 sll $2,$3,$f1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -123,4 +123,4 @@ jal $2,$2
   exit 3
 jalr $2
   exit 0
-  object 704
+  object 420

@@ -15,10 +15,10 @@
   exit 3
 .float 7>>(0*x)
   exit 0
-  object 740
+  object 436
 .word 7>>(0*x)
   exit 0
-  object 740
+  object 436
 .word 7>>(1.5*x)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -72,7 +72,7 @@
   exit 3
 .word 7>>(x*0)
   exit 0
-  object 740
+  object 436
 .byte 1<<(0.0*x)
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
@@ -90,34 +90,34 @@
   exit 3
 .word 7>>(0.5*0*x)
   exit 0
-  object 740
+  object 436
 .word 7>>(0*0.5*x)
   exit 0
-  object 740
+  object 436
 .word 7>>(x*0*0.5)
   exit 0
-  object 740
+  object 436
 li $2,7>>(0.0*x)
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 0*%hi(x)
   exit 0
-  object 740
+  object 436
 .word %hi(x)*0
   exit 0
-  object 740
+  object 436
 .word 0.0*%hi(x)
   exit 0
-  object 740
+  object 436
 .word %hi(x)*0.0
   exit 0
-  object 740
+  object 436
 .word 7>>(0*%hi(x))
   exit 0
-  object 740
+  object 436
 .word 7>>(%hi(x)*0)
   exit 0
-  object 740
+  object 436
 .word 7>>(%hi(x)*0.0)
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
@@ -132,25 +132,25 @@ li $2,7>>(0.0*x)
   exit 3
 .float 0.0*x
   exit 0
-  object 740
+  object 436
 .float x*0.0
   exit 0
-  object 740
+  object 436
 .float 0*x
   exit 0
-  object 740
+  object 436
 .double 0.0*x
   exit 0
-  object 748
+  object 444
 .word 7>>(0.0*x*0)
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 7>>(0*x*0.0)
   exit 0
-  object 740
+  object 436
 .word 7>>(x*0*0.0)
   exit 0
-  object 740
+  object 436
 .word 7>>(x*0.0*0)
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
@@ -165,7 +165,7 @@ li $2,7>>(0.0*x)
   exit 3
 .word 0.0*x>>1
   exit 0
-  object 740
+  object 436
 .word (x*0.0)%2
   msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
@@ -174,19 +174,19 @@ li $2,7>>(0.0*x)
   exit 3
 .word 7>>(0.0*x==0)
   exit 0
-  object 740
+  object 436
 .word 7>>((0.0*x)-0)
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 0.0*x - 1
   exit 0
-  object 740
+  object 436
 .word 2.5 + 0.0*x
   exit 0
-  object 740
+  object 436
 .word (0.0*x)+2.5
   exit 0
-  object 740
+  object 436
 .word 7>>(x*-0.0)
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
@@ -207,19 +207,19 @@ li $2,7>>(0.0*x)
   exit 3
 .word 7>>(0*0.0)
   exit 0
-  object 704
+  object 420
 li.s $f1,0.0*x
   exit 0
-  object 740
+  object 436
 li $2,0.0*x+3
   exit 0
-  object 740
+  object 436
 .word 7>>(0.0*x),7>>(x*0)
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 0.0*x+1.5
   exit 0
-  object 740
+  object 436
 .word 7>>(x*z);z=0.0
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
@@ -237,13 +237,13 @@ li $2,0.0*x+3
   exit 3
 .word bar+(7>>(z*bar));z=0
   exit 0
-  object 816
+  object 512
 .word bar*z;z=0.0
   exit 0
-  object 760
+  object 456
 .word z*bar;z=0.0
   exit 0
-  object 760
+  object 456
 .word (bar*z)|1;z=0.0
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -255,19 +255,19 @@ li $2,0.0*x+3
   exit 3
 .word bar+((z*bar)|1);z=0
   exit 0
-  object 816
+  object 512
 .word bar+((bar*z)%2);z=0.0
   msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .float bar*z;z=0.0
   exit 0
-  object 760
+  object 456
 .word t;t=7>>(x*0.0)
   msg p.s(3) : Error : Shift count must be an integer
   exit 3
 .word t;t=x*0.0;x=1
   exit 0
-  object 740
+  object 456
 x=7>>(y*0.0)
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
@@ -596,64 +596,64 @@ x=1.5|%lo(1e10)
   exit 3
 .octa x;x=1e19
   exit 0
-  object 736
+  object 452
 .octa x;x=-1e19
   exit 0
-  object 736
+  object 452
 .octa x;x=1.5
   exit 0
-  object 736
+  object 452
 .octa x;x=-1.5
   exit 0
-  object 736
+  object 452
 .octa x;x=1e30
   exit 0
-  object 736
+  object 452
 .octa x;x=-1e30
   exit 0
-  object 736
+  object 452
 .octa x;x=1e40
   msg p.s(2) : Error : Value out of range
   exit 3
 .octa x;x=4294967296.0
   exit 0
-  object 736
+  object 452
 .octa x;x=18446744073709551616.0
   exit 0
-  object 736
+  object 452
 .octa x;x=9223372036854775808.0
   exit 0
-  object 736
+  object 452
 .octa x;x=-9223372036854775808.0
   exit 0
-  object 736
+  object 452
 .octa x;x=2147483648.0
   exit 0
-  object 736
+  object 452
 .octa x;x=-2147483649.0
   exit 0
-  object 736
+  object 452
 .octa x+1;x=1e19
   exit 0
-  object 736
+  object 452
 .octa x-1;x=1e19
   exit 0
-  object 736
+  object 452
 .octa x*2;x=1e19
   exit 0
-  object 736
+  object 452
 .octa 1e19
   exit 0
-  object 720
+  object 436
 .octa -1e19
   exit 0
-  object 720
+  object 436
 .octa 1e30
   exit 0
-  object 720
+  object 436
 .dword x;x=1e19
   exit 0
-  object 728
+  object 444
 .dword x;x=-1e19
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -665,13 +665,13 @@ x=1.5|%lo(1e10)
   exit 3
 .octa x;x=1e19+1
   exit 0
-  object 736
+  object 452
 .octa x;x=0.0
   exit 0
-  object 736
+  object 452
 .octa x;x=-0.0
   exit 0
-  object 736
+  object 452
 .octa x;x=1e300
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -680,46 +680,46 @@ x=1.5|%lo(1e10)
   exit 3
 .octa x+1;x=1.5
   exit 0
-  object 736
+  object 452
 .octa x+1;x=-1.5
   exit 0
-  object 736
+  object 452
 .octa x-1;x=-1.5
   exit 0
-  object 736
+  object 452
 .octa x+0x100000000;x=1.5
   exit 0
-  object 736
+  object 452
 .octa x+1;x=4294967296.0
   exit 0
-  object 736
+  object 452
 .octa x+1;x=1e30
   exit 0
-  object 736
+  object 452
 .octa x*1;x=1e19
   exit 0
-  object 736
+  object 452
 .octa -x;x=1e19
   exit 0
-  object 736
+  object 452
 .octa -x;x=-1e19
   exit 0
-  object 736
+  object 452
 .octa -x;x=1.5
   exit 0
-  object 736
+  object 452
 .octa x+1.5;x=1e19
   exit 0
-  object 736
+  object 452
 .octa 1+x;x=1e19
   exit 0
-  object 736
+  object 452
 .octa x;x=3.4e38
   exit 0
-  object 736
+  object 452
 .octa x;x=3.402823669209384e38
   exit 0
-  object 736
+  object 452
 .octa x;x=-3.4e38
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -728,34 +728,34 @@ x=1.5|%lo(1e10)
   exit 3
 .octa 2*x;x=1e19
   exit 0
-  object 736
+  object 452
 .octa x/1;x=1e19
   exit 0
-  object 736
+  object 452
 .octa x+y;x=1e19;y=1
   exit 0
-  object 752
+  object 468
 .octa x;x=y+1;y=1e19
   exit 0
-  object 752
+  object 468
 .octa x+1;x=1e19;.globl x
   exit 0
-  object 736
+  object 452
 .dword x+1;x=1.5
   exit 0
-  object 728
+  object 444
 .dword x-1;x=-1.5
   exit 0
-  object 728
+  object 444
 .dword x+1;x=1e19
   exit 0
-  object 728
+  object 444
 .octa x+1;x=2
   exit 0
-  object 736
+  object 452
 .octa x+1;x=0x10000000000000000
   exit 0
-  object 736
+  object 452
 .octa ~x;x=1.5
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -764,37 +764,37 @@ x=1.5|%lo(1e10)
   exit 3
 .octa x+0;x=1e19
   exit 0
-  object 736
+  object 452
 .octa x;x=1.5e19
   exit 0
-  object 736
+  object 452
 .octa x;x=-1.5e19
   exit 0
-  object 736
+  object 452
 .octa x;x=1e20
   exit 0
-  object 736
+  object 452
 .octa x;x=-1e20
   exit 0
-  object 736
+  object 452
 .octa x;x=-1e10
   exit 0
-  object 736
+  object 452
 .octa x;x=1e10
   exit 0
-  object 736
+  object 452
 .octa x;x=-1.7e38
   exit 0
-  object 736
+  object 452
 .octa x;x=-1.8e38
   msg p.s(2) : Error : Value out of range
   exit 3
 .octa x;x=-1.7014118346046923e38
   exit 0
-  object 736
+  object 452
 .octa x;x=-1.701411834604692e38
   exit 0
-  object 736
+  object 452
 .octa x;x=-2e38
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -812,10 +812,10 @@ x=1.5|%lo(1e10)
   exit 3
 .octa x;x=1.7014118346046923e38
   exit 0
-  object 736
+  object 452
 .octa x;x=-170141183460469231731687303715884105728.0
   exit 0
-  object 736
+  object 452
 .octa x;x=-170141183460469212842221372237303250944.0
   exit 0
-  object 736
+  object 452
