@@ -51,7 +51,7 @@ L: nop;M: nop;.stabs "w",36,0,0,L+M
   exit 3
 .ent g;g: nop;.end g;$Ls: .stabs "",36,0,0,$Ls-g
   exit 0
-  object 860
+  object 820
 L: nop;.stabs "w",36,0,0,L*2
   msg p.s(4) : Error : Could not calculate value for stab record
   exit 3
@@ -63,7 +63,7 @@ L: nop;.stabs "w",36,0,0,L*2
   exit 3
 .stabs "s",100,0,0,$L;$L: nop
   exit 0
-  object 736
+  object 700
 .stabs "s",128,0,0,$L;$L: nop
   msg p.s(3) : Error : Constant integer expression required
   exit 3

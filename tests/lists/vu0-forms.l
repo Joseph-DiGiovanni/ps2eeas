@@ -27,7 +27,7 @@ vrxor.x Q,$vf1x
   exit 3
 vmtir.x $vi1,$vf1x
   exit 0
-  object 704
+  object 420
 vmtir.x $3,$vf1x
   msg p.s(2) : Error : Illegal register usage
   exit 3
@@ -63,22 +63,22 @@ vmtir.y $vi1,$vf1x
   exit 3
 vmtir.y $vi1,$vf1y
   exit 0
-  object 704
+  object 420
 vmtir.xyzw $vi1,$vf1
   msg p.s(2) : Error : Only one field may be specified
   exit 3
 vmtir.w $vi1,$vf1w
   exit 0
-  object 704
+  object 420
 vmtir.X $vi1,$vf1x
   exit 0
-  object 704
+  object 420
 vmtir.xx $vi1,$vf1x
   exit 0
-  object 704
+  object 420
 vmtir. $vi1,$vf1x
   exit 0
-  object 704
+  object 420
 vnop.x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -117,7 +117,7 @@ vopmsub.xyz $vf2x$vi15,R,$vf31w
   exit 3
 vopmsub.xyz $vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vopmsub.q $vf1,$vf2,$vf3
   msg p.s(2) : Error : Illegal field specified
   exit 3
@@ -162,7 +162,7 @@ vftoi12 $vf3xyz($vi3),$vf1
   exit 3
 vftoi12 $vf3xyz,$vf1xyz
   exit 0
-  object 704
+  object 420
 vftoi12 $vf3xyz,$vf1xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -207,7 +207,7 @@ vsubaq.q 4Q,$vf2x,$vf5xyzw,$zero
   exit 3
 vmtir.x $vi1,$vf1
   exit 0
-  object 704
+  object 420
 vmtir.xy $vi1,$vf1xy
   msg p.s(2) : Error : Only one field may be specified
   exit 3
@@ -216,7 +216,7 @@ vmtir.xy $vi1,$vf1
   exit 3
 vmtir.x $vi1,$vf1xx
   exit 0
-  object 704
+  object 420
 vmtir.x $vi1,$vf1xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -228,10 +228,10 @@ vmtir.yx $vi1,$vf1xy
   exit 3
 vmtir.y $vi1,$vf1Y
   exit 0
-  object 704
+  object 420
 vmtir.Y $vi1,$vf1y
   exit 0
-  object 704
+  object 420
 vmtir.q $vi1,$vf1
   msg p.s(2) : Error : Illegal field specified
   exit 3
@@ -240,10 +240,10 @@ vmtir.xq $vi1,$vf1x
   exit 3
 vmtir.y $vi1,$vf1
   exit 0
-  object 704
+  object 420
 vmtir.w $vi1,$vf1
   exit 0
-  object 704
+  object 420
 vmtir.x $vi1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -285,7 +285,7 @@ vdiv.x Q,$vf1,$vf2
   exit 3
 vftoi12 $vf3xyz,$vf1zyx
   exit 0
-  object 704
+  object 420
 vftoi12 $vf3xyz,$vf1xyzw
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -294,19 +294,19 @@ vftoi12 $vf3xyz,$vf1x
   exit 3
 vftoi12 $vf3,$vf1xyzw
   exit 0
-  object 704
+  object 420
 vftoi12 $vf3,$vf1xyz
   exit 0
-  object 704
+  object 420
 vftoi12 $vf3xyz,$vf1
   exit 0
-  object 704
+  object 420
 vftoi12.xyz $vf3,$vf1xyz
   exit 0
-  object 704
+  object 420
 vftoi12.xyz $vf3xyz,$vf1xyz
   exit 0
-  object 704
+  object 420
 vftoi12.xyz $vf3x,$vf1xyz
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -315,19 +315,19 @@ vftoi12.xyz $vf3,$vf1x
   exit 3
 vftoi0 $vf3xyz,$vf1xyz
   exit 0
-  object 704
+  object 420
 vitof0 $vf3xyz,$vf1xyz
   exit 0
-  object 704
+  object 420
 vabs $vf3xyz,$vf1xyz
   exit 0
-  object 704
+  object 420
 vmove $vf3xyz,$vf1xyz
   exit 0
-  object 704
+  object 420
 vmr32 $vf3xyz,$vf1xyz
   exit 0
-  object 704
+  object 420
 vabs $vf3xyz,$vf1xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -336,13 +336,13 @@ vabs $vf3xyz,$vf1 x
   exit 3
 vabs.xyz $vf3,$vf1xyz
   exit 0
-  object 704
+  object 420
 vadd $vf3xyz,$vf1,$vf2
   exit 0
-  object 704
+  object 420
 vadd $vf3xyz,$vf1xyz,$vf2xyz
   exit 0
-  object 704
+  object 420
 vadd $vf3xyz,$vf1,$vf2 x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -420,22 +420,22 @@ vmtir $vi1(x),$vf2x
   exit 3
 .word 0*foo
   exit 0
-  object 744
+  object 440
 .word foo*0
   exit 0
-  object 744
+  object 440
 .word 0.0*foo
   exit 0
-  object 744
+  object 440
 .word foo*0.0
   exit 0
-  object 744
+  object 440
 .word 1.5*x;x=2
   exit 0
-  object 720
+  object 436
 .word x*1.5;x=2
   exit 0
-  object 720
+  object 436
 .word 1.5*foo
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -447,13 +447,13 @@ vmtir $vi1(x),$vf2x
   exit 3
 .word 1.0*foo
   exit 0
-  object 800
+  object 496
 .word 0.0+foo
   exit 0
-  object 800
+  object 496
 .word 0.0*foo+1
   exit 0
-  object 744
+  object 440
 .word 0.0/foo
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -465,34 +465,34 @@ vmtir $vi1(x),$vf2x
   exit 3
 .word 2.5*x;x=3
   exit 0
-  object 720
+  object 436
 .word 2.5*x;x=1.5
   exit 0
-  object 720
+  object 436
 .word 1.5*x+1;x=2
   exit 0
-  object 720
+  object 436
 .word 1.5*(x+1);x=2
   exit 0
-  object 720
+  object 436
 .word (1.5*x);x=2
   exit 0
-  object 720
+  object 436
 .word 3/x*1.5;x=2
   exit 0
-  object 720
+  object 436
 .word x*x*1.5;x=2
   exit 0
-  object 720
+  object 436
 .word 1.5*x*x;x=2
   exit 0
-  object 720
+  object 436
 .word 1.5*x;x=-2
   exit 0
-  object 720
+  object 436
 .byte 0.0*~foo
   exit 0
-  object 744
+  object 440
 .word 1.5*x;x=y;y=2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -501,13 +501,13 @@ vmadd.z $vf1x,$vf0,Qx
   exit 3
 vsubax ACCxy,$vf5Yz,$vf3x
   exit 0
-  object 704
+  object 420
 vmulai ACC,$vf5X,i
   exit 0
-  object 704
+  object 420
 vabs. $vf1xyz,$vf0xyz
   exit 0
-  object 704
+  object 420
 vmul $vf0X,$vf1x,$vf5w
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -519,22 +519,22 @@ vmaddai.yzw ACC,$vf1y,I
   exit 3
 vaddax. ACC,$vf1xx,$vf1x
   exit 0
-  object 704
+  object 420
 vrxor R,$vf1W
   exit 0
-  object 704
+  object 420
 vmaddaz ACCx,$vf31z,$vf3xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vmfir $vf0x,$vi1
   exit 0
-  object 704
+  object 420
 vmulaq ACCy,$vf1xy,q
   exit 0
-  object 704
+  object 420
 vadday ACCz,$vf31x,$vf1y
   exit 0
-  object 704
+  object 420
 vmsuba ACCw,$vf1,Qx
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -546,7 +546,7 @@ vftoi0.q $vf1X,$vf31
   exit 3
 vaddax.z ACCw,$vf31,$vf3
   exit 0
-  object 704
+  object 420
 vaddaw.xyz ACCYz,$vf2x,$vf1x
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -570,7 +570,7 @@ vmadd.xyzw $vf1yzw,$vf0,Q
   exit 3
 vmsuba.w ACCX,$vf5,q
   exit 0
-  object 704
+  object 420
 vmsuba.y ACCxy,$vf0xyz,i
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -579,7 +579,7 @@ vmsubw.x $vf2,$vf1xx
   exit 3
 vitof15 $vf1x,$vf31X
   exit 0
-  object 704
+  object 420
 vmaxy $vf5w,$vf0xw,$vf3w
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -597,7 +597,7 @@ vmaddax.xy ACC,$vf1x,$vf3
   exit 3
 vcallmsr $vi27
   exit 0
-  object 704
+  object 420
 vsub.x $vf2,$vf1z,I
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -642,7 +642,7 @@ vsubaz.xyz ACCz,$vf2xx,$vf1y
   exit 3
 vftoi15 $vf2Yz
   exit 0
-  object 704
+  object 420
 vmsubax ACCyzw,$vf31w,$vf1xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -660,7 +660,7 @@ vmaddaw ACCy,$vf2X,$vf3xy
   exit 3
 vwaitq
   exit 0
-  object 704
+  object 420
 vsubi $vf0xyz,$vf2w,i
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -672,34 +672,34 @@ vmadd $vf2xx,$vf0y,I
   exit 3
 vmuli $vf2,$vf0xx,i
   exit 0
-  object 704
+  object 420
 vminix.x $vf31,$vf31,$vf1y
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vitof12 $vf0z,$vf5z
   exit 0
-  object 704
+  object 420
 vsubaz ACCz,$vf0xy,$vf1
   exit 0
-  object 704
+  object 420
 vmadda ACCw,$vf0xx,Qx
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 vitof15.w $vf5w
   exit 0
-  object 704
+  object 420
 vmaddi $vf2xyzw,i
   exit 0
-  object 704
+  object 420
 vmaddaz.q ACCxx,$vf3y
   msg p.s(2) : Error : Illegal field specified
   exit 3
 vmaddz $vf1xyzw,$vf5
   exit 0
-  object 704
+  object 420
 vmini. $vf5,$vf31X,$vf31
   exit 0
-  object 704
+  object 420
 vlqd.w $vf31xy,(--$vi2)
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -735,7 +735,7 @@ vadd.yzw $vf31X,$vf2xw,q
   exit 3
 vftoi15 $vf0,$vf31z
   exit 0
-  object 704
+  object 420
 vadd.xyz $vf2xyzw,$vf31xyzw,$vf5xyz
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -768,7 +768,7 @@ vaddai.q $vf5X,Ix
   exit 3
 viand $vi1,$vi1,$vi0
   exit 0
-  object 704
+  object 420
 vaddi $vf31xyz,$vf0x,Ix
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -792,22 +792,22 @@ vsubaz.xyz ACCYz,$vf1z,$vf1w
   exit 3
 viand $vi0,$vi2,$vi0
   exit 0
-  object 704
+  object 420
 vcallms. 262144
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 vftoi4 $vf2,$vf5y
   exit 0
-  object 704
+  object 420
 vmadda.xy ACCxw,$vf5,Q
   exit 0
-  object 704
+  object 420
 vmulw $vf31,$vf2x,$vf3xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vmaddw $vf1w,$vf1w
   exit 0
-  object 704
+  object 420
 vsub.xy $vf5xy,$vf0z,$vf2X
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -822,7 +822,7 @@ vadd.z $vf0w,$vf31xy,Ix
   exit 3
 vaddaw ACC,$vf0xy,$vf3
   exit 0
-  object 704
+  object 420
 vmaddy.xyz $vf5,$vf1xy,$vf1x
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -837,13 +837,13 @@ vlqd.y $vf5w,(--$vi2)x
   exit 3
 vsubai ACCxw,$vf31xw,i
   exit 0
-  object 704
+  object 420
 vaddq.xyz $vf31y,$vf31xw,q
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vmaxw $vf0w,$vf31,$vf3w
   exit 0
-  object 704
+  object 420
 vmul.xyzw $vf31x,$vf2z,$vf5Yz
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -861,13 +861,13 @@ vmaddw.xw $vf1yzw,$vf31xw,$vf3xy
   exit 3
 vabs $vf31,$vf0xx
   exit 0
-  object 704
+  object 420
 vmsubaq. $vf2xy,Qx
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 vitof12 $vf0
   exit 0
-  object 704
+  object 420
 vmaddq.xyzw $vf2xw,$vf31z,Qx
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -882,13 +882,13 @@ viadd $vi2,$vi1,-17
   exit 3
 vsqrt q,$vf2y
   exit 0
-  object 704
+  object 420
 vmsuby. $vf5xw,$vf1yzw,$vf1
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vadda. ACC,$vf0X
   exit 0
-  object 704
+  object 420
 vnop.yzw
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -897,16 +897,16 @@ vmsubi.xyz $vf2w,$vf0,Ix
   exit 3
 vmulaw ACCyzw,$vf5Yz,$vf3w
   exit 0
-  object 704
+  object 420
 vmax $vf5,$vf5xw,I
   exit 0
-  object 704
+  object 420
 vmr32.xyz $vf5w,$vf2x
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vmulx $vf2w,$vf31,$vf3
   exit 0
-  object 704
+  object 420
 vmaddaw ACCxw,$vf31xy,$vf3z
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -918,13 +918,13 @@ vmulz.q $vf31z,$vf5x,$vf3y
   exit 3
 vlqi $vf2x,($vi2++)
   exit 0
-  object 704
+  object 420
 vmsubz $vf5w,$vf0w
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 viaddi $vi2,15
   exit 0
-  object 704
+  object 420
 vsqrt.xy $vf1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -966,13 +966,13 @@ vmuly.q $vf1yzw,$vf0y,$vf3x
   exit 3
 vmulq $vf1,$vf2xx,q
   exit 0
-  object 704
+  object 420
 vdiv Qx,$vf2xy,$vf1y
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 vsubi $vf2xyzw,i
   exit 0
-  object 704
+  object 420
 vsqd. $vf1yzw,(--$vi2)
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1005,7 +1005,7 @@ vmaxx $vf5w,$vf31xyz
   exit 3
 vftoi15 $vf0z
   exit 0
-  object 704
+  object 420
 vmaddq $vf31y,$vf0Yz,Qx
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1017,7 +1017,7 @@ vadd $vf0xyz,$vf31Yz,I
   exit 3
 viadd $vi1,$vi0,$vi2
   exit 0
-  object 704
+  object 420
 vcallmsr $vi26
   msg p.s(2) : Error : Operand must be VI27
   exit 3
@@ -1029,7 +1029,7 @@ vmaxi.w $vf31X,$vf5,I
   exit 3
 viadd $vi2,$vi15
   exit 0
-  object 704
+  object 420
 vmsub. $vf5xw,$vf0xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1041,7 +1041,7 @@ vmsub $vf31xw,$vf31,$vf2xyzw
   exit 3
 vmuly $vf31,$vf5x,$vf1y
   exit 0
-  object 704
+  object 420
 viaddi.w $vi2,$vi1,-17
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1056,10 +1056,10 @@ vadda.xyzw ACCxy,$vf5X
   exit 3
 vlqi $vf5,($vi2++)xyz
   exit 0
-  object 704
+  object 420
 vsub $vf2,$vf2xw,$vf1
   exit 0
-  object 704
+  object 420
 vadda ACCw,$vf5xw,$vf0xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1074,7 +1074,7 @@ vmulz.yzw $vf31z,$vf2,$vf3x
   exit 3
 vitof12.yzw $vf5yzw
   exit 0
-  object 704
+  object 420
 vmulw $vf5y,$vf31Yz
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1086,16 +1086,16 @@ vminii $vf5xyz,$vf0y,Ix
   exit 3
 vmadda ACCxyz,$vf1xw,I
   exit 0
-  object 704
+  object 420
 vlqi $vf5,($vi2++)x
   exit 0
-  object 704
+  object 420
 vlqd $vf31Yz,(--$vi1)x
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 vmax $vf0,$vf0y,I
   exit 0
-  object 704
+  object 420
 vlqi ($vi1++)
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1113,13 +1113,13 @@ vsubaw ACCxyz,$vf0Yz,$vf3y
   exit 3
 vftoi4 $vf1w,$vf2
   exit 0
-  object 704
+  object 420
 vmula ACCxw,$vf0,Ix
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 vftoi15 $vf0w,$vf2
   exit 0
-  object 704
+  object 420
 vmtir.z $vf1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1131,7 +1131,7 @@ vmaddz.xy $vf2xx,$vf31xyzw,$vf3
   exit 3
 vmsubaz ACCX,$vf5xy,$vf3
   exit 0
-  object 704
+  object 420
 vmula $vf5xyzw,i
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1146,19 +1146,19 @@ vmsubaz.xw ACCxw,$vf1xy
   exit 3
 vsqi $vf0x,($vi2++)
   exit 0
-  object 704
+  object 420
 vadda.xy ACCz,$vf2,i
   exit 0
-  object 704
+  object 420
 vsubai ACCw,$vf2
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 vmfir.xy $vf2,$vi0
   exit 0
-  object 704
+  object 420
 vitof4 $vf1,$vf1w
   exit 0
-  object 704
+  object 420
 vopmula.z ACCy,$vf5x,$vf1yzw
   msg p.s(2) : Error : Destination fields must be xyz
   exit 3
@@ -1173,28 +1173,28 @@ vmsubaz ACCxy,$vf1,$vf1y
   exit 3
 vftoi15 $vf5y
   exit 0
-  object 704
+  object 420
 vmsubaq.yzw ACCxyz,$vf5,Q
   exit 0
-  object 704
+  object 420
 vmuli $vf0,$vf1xy,i
   exit 0
-  object 704
+  object 420
 vmsubax.xy ACCxw,$vf2yzw,$vf1z
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vadda ACCxy,$vf0,Q
   exit 0
-  object 704
+  object 420
 viswr $vi15,($vi1)x
   msg p.s(2) : Error : Only one field may be specified
   exit 3
 vmsubax ACCX,$vf1,$vf3
   exit 0
-  object 704
+  object 420
 vdiv q,$vf2y,$vf2z
   exit 0
-  object 704
+  object 420
 vmr32 $vf0w,$vf2y
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1224,13 +1224,13 @@ viswr $vi2,($vi2)y
   exit 3
 vmaxi $vf0X,$vf1,I
   exit 0
-  object 704
+  object 420
 vminii.xy $vf31z,$vf1,Ix
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 visub $vi0,$vi0,$vi15
   exit 0
-  object 704
+  object 420
 vsubq. $vf0w,$vf5w,Qx
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1245,16 +1245,16 @@ vsubaw.xy ACCxy,$vf0xx,$vf3y
   exit 3
 vftoi0 $vf5
   exit 0
-  object 704
+  object 420
 vadday ACCx,$vf31xy,$vf3
   exit 0
-  object 704
+  object 420
 vmaddax.xyz ACC,$vf31Yz,$vf1y
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vaddw $vf1X,$vf0,$vf3
   exit 0
-  object 704
+  object 420
 vmadday.y ACCw,$vf1,$vf3w
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1263,13 +1263,13 @@ vdiv Qx,$vf2xy,$vf1w
   exit 3
 vcallms x
   exit 0
-  object 796
+  object 492
 vmaddw.xw $vf31z,$vf2xw,$vf3z
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vftoi4 $vf2,$vf2Yz
   exit 0
-  object 704
+  object 420
 vmulw.z $vf2x,$vf2,$vf1x
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1284,7 +1284,7 @@ vmaddq $vf0w,$vf1xyz,Qx
   exit 3
 vmsubax. ACCxyz,$vf5xyzw,$vf3x
   exit 0
-  object 704
+  object 420
 vaddaq.xyzw ACC,$vf0w,q
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1293,13 +1293,13 @@ vadda ACCy,$vf5xyz,Ix
   exit 3
 vmula ACCyzw,$vf5,$vf31xyz
   exit 0
-  object 704
+  object 420
 vmsubaw ACCyzw,$vf1yzw,$vf3xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vmaxz $vf2,$vf2
   exit 0
-  object 704
+  object 420
 vmaxx.xyz $vf5yzw,$vf0xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1323,13 +1323,13 @@ vcallmsr.w $vi27
   exit 3
 vsuba. ACCy,$vf0xyz,$vf1
   exit 0
-  object 704
+  object 420
 vmulaz ACCxw,$vf0,$vf3z
   exit 0
-  object 704
+  object 420
 vaddaw ACCy,$vf5,$vf3
   exit 0
-  object 704
+  object 420
 vopmula ACCxy,$vf1,$vf31xx
   msg p.s(2) : Error : Destination fields must be xyz
   exit 3
@@ -1344,7 +1344,7 @@ vmul $vf0xx,$vf31X,$vf5xy
   exit 3
 vadd $vf1xyzw,$vf0xyzw,$vf0
   exit 0
-  object 704
+  object 420
 vmulaw.q ACCz,$vf1x
   msg p.s(2) : Error : Illegal field specified
   exit 3
@@ -1356,13 +1356,13 @@ vmsubz.xy $vf0Yz,$vf2w,$vf1w
   exit 3
 vsub $vf2xx,$vf2x,i
   exit 0
-  object 704
+  object 420
 vmulw $vf5X,$vf1xw,$vf1x
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vdiv Q,$vf1W,$vf2z
   exit 0
-  object 704
+  object 420
 vmsubz $vf0w,$vf1z,$vf1w
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1374,7 +1374,7 @@ vlqd.xw $vf5z,(--$vi2)xyz
   exit 3
 vaddi $vf0xx,$vf0X,I
   exit 0
-  object 704
+  object 420
 vaddi.y $vf5w,$vf0xw,Ix
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1383,13 +1383,13 @@ vcallmsr.yzw $vi26
   exit 3
 vftoi15 $vf0xyzw,$vf1
   exit 0
-  object 704
+  object 420
 vmsub $vf31xw,$vf0w,Q
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vmsub $vf5z,$vf2z
   exit 0
-  object 704
+  object 420
 vmadd.yzw $vf0xw,$vf31yzw
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1398,7 +1398,7 @@ vsubax ACC,$vf2xy,$vf1z
   exit 3
 vsubax ACCxy,$vf2Yz,$vf3x
   exit 0
-  object 704
+  object 420
 vsuba ACCX,$vf31X,Ix
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1407,7 +1407,7 @@ viadd. $vi1,$vi1,$vi1
   exit 3
 vmfir.x $vf5,$vi15
   exit 0
-  object 704
+  object 420
 vcallms.xw 262144
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -1428,7 +1428,7 @@ vadd $vf5X,$vf5xw,Qx
   exit 3
 vmaddi $vf5,$vf31xy,i
   exit 0
-  object 704
+  object 420
 vmadd $vf1xyzw,$vf0z,Q
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1449,7 +1449,7 @@ vmove $vf5xw,$vf31yzw
   exit 3
 vftoi12 $vf5x,$vf31
   exit 0
-  object 704
+  object 420
 vopmula.xyzw ACCxyzw,$vf5,$vf1
   msg p.s(2) : Error : Destination fields must be xyz
   exit 3
@@ -1464,7 +1464,7 @@ vminiy.xw $vf0y,$vf0z,$vf1
   exit 3
 vftoi4 $vf2xy
   exit 0
-  object 704
+  object 420
 vmsubaw.xw ACC,$vf2x,$vf3xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1479,7 +1479,7 @@ vsqd $vf1yzw,(--$vi1)xyz
   exit 3
 vsqi.y $vf31y,($vi2++)
   exit 0
-  object 704
+  object 420
 vmaddz.w $vf2xx,$vf3y
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1515,7 +1515,7 @@ vaddx $vf31xyzw,$vf0xyz,$vf1
   exit 3
 vmuli $vf2,i
   exit 0
-  object 704
+  object 420
 vmuly.q $vf0,$vf2,$vf1y
   msg p.s(2) : Error : Illegal field specified
   exit 3
@@ -1530,16 +1530,16 @@ vsqrt Qx,$vf2x
   exit 3
 vmsubaq ACC,$vf2xw,q
   exit 0
-  object 704
+  object 420
 vmsubi $vf5x,i
   exit 0
-  object 704
+  object 420
 vaddz $vf5X,$vf5w,$vf1
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vmadda ACCYz,$vf2xx,$vf5
   exit 0
-  object 704
+  object 420
 vmaddy.xw $vf5Yz,$vf2,$vf1z
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1554,7 +1554,7 @@ vaddx.xyz $vf0yzw,$vf1
   exit 3
 vftoi12.yzw $vf0yzw,$vf31yzw
   exit 0
-  object 704
+  object 420
 vsubaw.xyzw ACCyzw,$vf3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1575,7 +1575,7 @@ vsub.xy $vf0,$vf31xx
   exit 3
 vftoi12 $vf1X,$vf5x
   exit 0
-  object 704
+  object 420
 vopmsub.xy $vf2xy,$vf2,$vf31
   msg p.s(2) : Error : Destination fields must be xyz
   exit 3
@@ -1587,7 +1587,7 @@ vsuba $vf2x,$vf2xyz
   exit 3
 vmr32 $vf31y,$vf2
   exit 0
-  object 704
+  object 420
 vmsub $vf2,$vf0xw,$vf2Yz
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1596,7 +1596,7 @@ vmula.xyz ACCz,$vf0yzw,Q
   exit 3
 visub $vi2,$vi15,$vi2
   exit 0
-  object 704
+  object 420
 vmaxx.z $vf0xw,$vf31y,$vf1x
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1605,13 +1605,13 @@ vlqd $vf31Yz,(--$vi1)xyz
   exit 3
 vsubaz ACCyzw,$vf5xw,$vf3z
   exit 0
-  object 704
+  object 420
 vminix $vf1,$vf0xyz,$vf1xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vadd $vf0,$vf31y,q
   exit 0
-  object 704
+  object 420
 vmsub.xyzw $vf0z,$vf2x,q
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1623,13 +1623,13 @@ vmaddax ACCYz,$vf5x,$vf1xy
   exit 3
 vitof4.xy $vf2
   exit 0
-  object 704
+  object 420
 vrinit.x r,$vf2xx
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 vmsub $vf1,I
   exit 0
-  object 704
+  object 420
 vmsubaw ACCxyzw,$vf1z,$vf3z
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -1638,7 +1638,7 @@ vadd $vf1,$vf31Yz,$vf1x
   exit 3
 vadda ACCx,$vf0w,i
   exit 0
-  object 704
+  object 420
 vadd. $vf2xy,$vf31xw,Ix
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1647,19 +1647,19 @@ vmaddaw.xw ACCxyz,$vf31w,$vf1w
   exit 3
 vmr32 $vf2
   exit 0
-  object 704
+  object 420
 vmaddaw.xy ACCYz,$vf31xyzw,$vf3
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vopmula ACC,$vf2,$vf0
   exit 0
-  object 704
+  object 420
 vftoi12.y $vf2X,$vf2xy
   msg p.s(2) : Error : Field specifiers must match
   exit 3
 vitof0 $vf1yzw,$vf0yzw
   exit 0
-  object 704
+  object 420
 vmaxw.w $vf2Yz,$vf31x,$vf1z
   msg p.s(2) : Error : Field specifiers must match
   exit 3

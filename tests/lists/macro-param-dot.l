@@ -4,16 +4,16 @@
   exit 3
 .macro m x;\x.word 1;.endm;m 
   exit 0
-  object 704
+  object 420
 .macro m x;.word \x.1;.endm;m 2
   exit 0
-  object 704
+  object 420
 .macro m x;.word \x.;.endm;m 2
   exit 0
-  object 704
+  object 420
 .macro m x;.word \x.\x;.endm;m 2
   exit 0
-  object 704
+  object 420
 .macro m x;.word \x..y;.endm;y=1;m 2
   msg p.s(3) : Error : Unexpected text at end of line
   msg   in macro called from p.s(6)
@@ -36,16 +36,16 @@
   exit 3
 .macro m x,y;.word \x.\y;.endm;m 1,2
   exit 0
-  object 704
+  object 420
 .irp x,1,2;.word \x.0;.endr
   exit 0
-  object 708
+  object 424
 .rept 1;.word 1;.endr
   exit 0
-  object 704
+  object 420
 .macro m x;.ascii "\x.\x";.endm;m a
   exit 0
-  object 704
+  object 420
 .macro m x;.word \x.y;.endm;m
   exit 0
-  object 796
+  object 492

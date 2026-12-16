@@ -36,10 +36,10 @@ y=%hi(c);.word y
   exit 3
 .word a+c+1;a=79
   exit 0
-  object 816
+  object 512
 y=a+c+1;.word y;a=79
   exit 0
-  object 832
+  object 528
 y=-(a+c+1);.word y;a=79
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
@@ -156,7 +156,7 @@ lab:;y=%lo(a+c+1);jal y;a=79;b=3;q=lab
   exit 3
 lab:;y=%hi(a+(b+1));sw $2,%lo(y)($3);a=79;b=3;q=lab
   exit 0
-  object 864
+  object 512
 lab:;y=%hi(c+a+b);.space y;a=79;b=3;q=lab
   msg p.s(4) : Error : Constant integer expression required
   exit 3
@@ -166,7 +166,7 @@ lab:;y=1*%hi(a+c+1);.byte y;a=79;b=3;q=lab
 lab:;y=%hi(a+(b+1));addiu $2,$3,y;a=79;b=3;q=lab
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 864
+  object 512
 lab:;y=%hi(a+q+1);.fill 2,4,y;a=79;b=3;q=lab
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
@@ -188,7 +188,7 @@ lab:;y=%hi(a+c);.octa y;a=79;b=3;q=lab
 lab:;y=%hi(a+(b+1));la $2,y;.word y;a=79;b=3;q=lab
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 872
+  object 520
 lab:;y=1*%hi(a+c+1);z=y;la $2,z;a=79;b=3;q=lab
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
@@ -198,7 +198,7 @@ lab:;y=%hi(a+c);.fill 2,4,y;a=79;b=3;q=lab
 lab:;y=%hi(a+(b+1));andi $2,$2,y;a=79;b=3;q=lab
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 864
+  object 512
 lab:;y=%hi(a+c);.half %hi(y);a=79;b=3;q=lab
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
@@ -216,7 +216,7 @@ lab:;y=%lo(a+c+1);.set nomacro;lw $2,y;a=79;b=3;q=lab
   exit 3
 lab:;y=%lo(a+c+1);sltu $2,$3,y;a=79;b=3;q=lab
   exit 0
-  object 952
+  object 584
 lab:;y=%hi(a+c+1);lui $2,%hi(y);a=79;b=3;q=lab
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
@@ -259,7 +259,7 @@ lab:;y=%hi(a+c);lwc1 $f2,y;a=79;b=3;q=lab
 lab:;y=%hi(a+(b+1));.set nomacro;addiu $2,$3,y;a=79;b=3;q=lab
   msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 864
+  object 512
 lab:;y=%hi(z);sw $2,y($3);a=79;b=3;q=lab
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
@@ -346,13 +346,13 @@ lab:;y=%hi(a+c+1);addiu $2,$3,y;a=79;b=3;q=lab
   exit 3
 lab:;y=%hi(a+(b+1));subu $2,$3,y;a=79;b=3;q=lab
   exit 0
-  object 864
+  object 512
 lab:;y=%hi(a+(b+1));lui $2,%lo(y);a=79;b=3;q=lab
   exit 0
-  object 864
+  object 512
 lab:;y=%hi(a+(b+1));.half %hi(y);a=79;b=3;q=lab
   exit 0
-  object 864
+  object 512
 lab:;y=%hi(a+c+1);sw $2,y($3);a=79;b=3;q=lab
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
@@ -367,7 +367,7 @@ lab:;y=%hi(a+q+1);.byte y;a=79;b=3;q=lab
   exit 3
 lab:;y=%lo(a+c+1);addiu $2,$3,y;a=79;b=3;q=lab
   exit 0
-  object 952
+  object 584
 lab:;y=%hi(z);.set nomacro;addiu $2,$3,y;a=79;b=3;q=lab
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
@@ -385,7 +385,7 @@ lab:;y=%hi(a+c+1);sltu $2,$3,y;a=79;b=3;q=lab
   exit 3
 lab:;y=%hi(a+(b+1));.word %lo(y);a=79;b=3;q=lab
   exit 0
-  object 864
+  object 512
 lab:;y=%lo(a+c+1);dli $2,y;a=79;b=3;q=lab
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
@@ -395,7 +395,7 @@ lab:;y=%hi(c+a+b);.byte y;a=79;b=3;q=lab
 lab:;y=%hi(a+(b+1));.word y;la $2,y;a=79;b=3;q=lab
   msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 872
+  object 520
 lab:;y=%hi(a+q+1);addiu $2,$3,y;a=79;b=3;q=lab
   msg p.s(4) : Error : Could not pair all HI relocs with LOs
   exit 3

@@ -1,44 +1,44 @@
 abs $2,$3
   exit 0
-  object 712
+  object 428
 abs $2,$2
   exit 0
-  object 712
+  object 428
 abs $2
   exit 0
-  object 712
+  object 428
 abs $1,$3
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 712
+  object 428
 abs $2,$1
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 712
+  object 428
 abs $0,$3
   exit 0
-  object 712
+  object 428
 dabs $2,$3
   exit 0
-  object 712
+  object 428
 abs $2,$3,$4
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 .set reorder;abs $2,$3
   exit 0
-  object 712
+  object 428
 .set reorder;abs $2,$2
   exit 0
-  object 712
+  object 428
 .set reorder;abs $2
   exit 0
-  object 712
+  object 428
 .set reorder;dabs $2,$3
   exit 0
-  object 712
+  object 428
 .set noat;abs $2,$3
   exit 0
-  object 712
+  object 428
 .set nomacro;abs $2,$3
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
@@ -47,10 +47,10 @@ b 1f;abs $2,$3;1:
   exit 3
 .set reorder;lw $3,0($4);abs $2,$3
   exit 0
-  object 716
+  object 432
 abs.s $f1,$f2
   exit 0
-  object 704
+  object 420
 li.s $f1,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -111,7 +111,7 @@ li.s $f1,($f2)+1
   exit 3
 li.s $f1,(1.5)
   exit 0
-  object 708
+  object 424
 li.s $f1,$f2($3)
   msg p.s(2) : Error : Illegal index register specified
   exit 3
@@ -132,4 +132,4 @@ li.s $f1,( $f2 )
   exit 3
 .ifndef done;done=1;.include "p.s";.endif;.word 3
   exit 0
-  object 728
+  object 444

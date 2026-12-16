@@ -117,7 +117,7 @@ lw $4,4($5);.set mips1;l:div $2,$3;.fail .-l
   exit 3
 li.d $2,0x12345
   exit 0
-  object 716
+  object 432
 .set mips1;l:li.d $2,1.0;.fail .-l
   msg p.s(2) : Error : Unexpected text at end of line
   msg p.s(4) : Error : .fail 8

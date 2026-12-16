@@ -106,7 +106,7 @@ x=1+;.ifdef x;.word 1;.endif
   exit 3
 x=1 junk;.word x
   exit 0
-  object 720
+  object 436
 x=(1;.word x
   msg p.s(2) : Error : Missing / misplaced ')' in expression
   exit 3
@@ -273,7 +273,7 @@ x=y;x=1+;y=2;x:
   exit 3
 x=x;x:
   exit 0
-  object 684
+  object 368
 .set x,1;x=1+;x:
   msg p.s(2) : Error : Unrecognised option in .set directive
   msg p.s(3) : Error : Unexpected end of line in expression
@@ -290,19 +290,19 @@ x=1+;.ent x;x:
   exit 3
 .lcomm bar,0;.comm bar,16,8
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,16
   exit 0
-  object 756
+  object 436
 .lcomm bar,4;.comm bar,16,8
   exit 0
-  object 756
+  object 436
 .lcomm bar,4;.comm bar,16
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,0
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.lcomm bar,4
   msg p.s(3) : Error : Label bar multiply defined
   exit 3
@@ -320,22 +320,22 @@ x=1+;.ent x;x:
   exit 3
 .comm bar,4;.comm bar,8
   exit 0
-  object 676
+  object 372
 .comm bar,8;.comm bar,4
   exit 0
-  object 676
+  object 372
 .comm bar,4,8;.comm bar,4,16
   exit 0
-  object 676
+  object 372
 .comm bar,0;.comm bar,4
   exit 0
-  object 676
+  object 372
 .lcomm bar,0;.comm bar,16,8;la $2,bar
   exit 0
-  object 880
+  object 560
 .lcomm bar,0;.comm bar,16,8;.word bar
   exit 0
-  object 880
+  object 560
 .lcomm bar,0;.comm bar,16,8 junk
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -359,73 +359,73 @@ x=1+;.ent x;x:
   exit 3
 .lcomm bar,0;bar=4
   exit 0
-  object 720
+  object 436
 .lcomm bar,0;.globl bar
   exit 0
-  object 740
+  object 436
 .lcomm bar,0;.extern bar,4
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.extern bar
   exit 0
-  object 756
+  object 436
 .extern bar,4;.comm bar,8
   exit 0
-  object 676
+  object 372
 .extern bar,4;.lcomm bar,8
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,16,8;.lcomm bar,0
   msg p.s(4) : Error : Label bar multiply defined
   exit 3
 .lcomm bar,0;.comm bar,16,3
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,16,0
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,-1
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,x
   msg p.s(3) : Error : Constant integer expression required
   exit 3
 .lcomm bar,0,8;.comm bar,16,8
   exit 0
-  object 756
+  object 436
 .data;.lcomm bar,0;.comm bar,16,8
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.word 1;.comm bar,16,8
   exit 0
-  object 820
+  object 500
 .lcomm bar,0;.lcomm x,4;.comm bar,16,8
   exit 0
-  object 804
+  object 452
 bar:;.comm bar,16,8
   exit 0
-  object 692
+  object 372
 .word 0;bar:;.comm bar,16,8
   exit 0
-  object 760
+  object 440
 .lcomm bar,0;.comm bar,16,8;.comm bar,4
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,16,8;.comm bar,32
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,16,8;bar:
   msg p.s(4) : Error : Label bar multiply defined
   exit 3
 .lcomm bar,0;.size bar,4;.comm bar,16
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.weak bar;.comm bar,16
   exit 0
-  object 740
+  object 436
 bar=4;.comm bar,16,8
   exit 0
-  object 656
+  object 372
 bar=4;.comm bar,16,8 junk
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -437,25 +437,25 @@ bar=4;.comm bar,16,
   exit 3
 .lcomm bar,0;.comm bar,16,-1
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,16,1/0
   msg p.s(3) : Error : Division by zero
   exit 3
 .lcomm bar,0;.comm bar,16,"bss"
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,16,"data"
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,16,"x"
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,16,8 ,
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
 .lcomm bar,0;.comm bar,16,  8
   exit 0
-  object 756
+  object 436
 .lcomm bar,0;.comm bar,16,8+
   msg p.s(3) : Error : Unexpected end of line in expression
   exit 3
@@ -464,16 +464,16 @@ bar=4;.comm bar,16,
   exit 3
 .comm bar,16,3
   exit 0
-  object 676
+  object 372
 .comm bar,16,-1
   exit 0
-  object 676
+  object 372
 .comm bar,16,x
   msg p.s(2) : Error : Constant integer expression required
   exit 3
 .comm bar,16,"bss"
   exit 0
-  object 676
+  object 372
 .comm bar,16,8 junk
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -494,10 +494,10 @@ bar:;.comm bar,16,(1
   exit 3
 .comm bar,16,0x100000000
   exit 0
-  object 676
+  object 372
 .comm bar,16,0x123456789
   exit 0
-  object 676
+  object 372
 .comm bar,16,"bss" junk
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -506,7 +506,7 @@ bar:;.comm bar,16,(1
   exit 3
 .comm bar,16,"abcde"
   exit 0
-  object 676
+  object 372
 .comm bar,16,'abcdefghi'
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -524,7 +524,7 @@ bar:;.comm bar,16,(1
   exit 3
 .comm bar,16,8;.comm bar,16,"x"
   exit 0
-  object 676
+  object 372
 .comm bar,16,;.word 1
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -536,13 +536,13 @@ bar:;.comm bar,16,(1
   exit 3
 .comm bar,-1,8
   exit 0
-  object 676
+  object 372
 .comm bar,16,-0x80000000
   exit 0
-  object 676
+  object 372
 .weak bar;.comm bar,16,"y"
   exit 0
-  object 676
+  object 372
 .comm bar,16,y;y=4
   msg p.s(2) : Error : Constant integer expression required
   exit 3

@@ -1,2310 +1,2310 @@
 .text;ulw $5,-9223372036854775808;fwd:
   exit 0
-  object 772
+  object 452
 .text;ulw $5,-32768;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $5,-9223372036854775808;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulw $5,-32768;fwd:
   exit 0
-  object 764
+  object 444
 .text;ulw $5,-9223372036854775808($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;ulw $5,-32768($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;ulw $5,32765($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ulw $5,-9223372036854775808($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulw $5,-32768($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $5,32765($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;ulw $5,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;ulw $5,ext+4;fwd:
   exit 0
-  object 876
+  object 536
 .text;ulw $5,ext-4;fwd:
   exit 0
-  object 876
+  object 536
 .text;ulw $5,ext+0x7fff;fwd:
   exit 0
-  object 876
+  object 536
 .text;ulw $5,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .text;ulw $5,ext+0x12345;fwd:
   exit 0
-  object 876
+  object 536
 .extern es,4;.text;ulw $5,es;fwd:
   exit 0
-  object 860
+  object 520
 .extern es,4;.text;ulw $5,es+4;fwd:
   exit 0
-  object 872
+  object 532
 .extern eb,16;.text;ulw $5,eb;fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;ulw $5,cs;fwd:
   exit 0
-  object 860
+  object 520
 .comm cs,4;.text;ulw $5,cs+4;fwd:
   exit 0
-  object 872
+  object 532
 .comm cb,16;.text;ulw $5,cb;fwd:
   exit 0
-  object 872
+  object 532
 .lcomm ls,4;.text;ulw $5,ls;fwd:
   exit 0
-  object 936
+  object 584
 .lcomm lb,16;.text;ulw $5,lb;fwd:
   exit 0
-  object 948
+  object 596
 .data;.word 0;ld:	.word 0;.text;ulw $5,ld;fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;ulw $5,ld+0x12345;fwd:
   exit 0
-  object 956
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;ulw $5,lsd;fwd:
   exit 0
-  object 952
+  object 596
 .sdata;.word 0;lsd:	.word 0;.text;ulw $5,lsd+4;fwd:
   exit 0
-  object 964
+  object 608
 .text;ulw $5,fwd;fwd:
   exit 0
-  object 836
+  object 516
 absq = 0x12345;.text;ulw $5,absq;fwd:
   exit 0
-  object 792
+  object 472
 abss = 0x10;.text;ulw $5,abss;fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;ulw $5,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;ulw $5,ext+4;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;ulw $5,ext-4;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;ulw $5,ext+0x7fff;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;ulw $5,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;ulw $5,ext+0x12345;fwd:
   exit 0
-  object 876
+  object 536
 .extern es,4;.text;.set noreorder;ulw $5,es;fwd:
   exit 0
-  object 860
+  object 520
 .extern es,4;.text;.set noreorder;ulw $5,es+4;fwd:
   exit 0
-  object 872
+  object 532
 .extern eb,16;.text;.set noreorder;ulw $5,eb;fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;.set noreorder;ulw $5,cs;fwd:
   exit 0
-  object 860
+  object 520
 .comm cs,4;.text;.set noreorder;ulw $5,cs+4;fwd:
   exit 0
-  object 872
+  object 532
 .comm cb,16;.text;.set noreorder;ulw $5,cb;fwd:
   exit 0
-  object 872
+  object 532
 .lcomm ls,4;.text;.set noreorder;ulw $5,ls;fwd:
   exit 0
-  object 936
+  object 584
 .lcomm lb,16;.text;.set noreorder;ulw $5,lb;fwd:
   exit 0
-  object 948
+  object 596
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulw $5,ld;fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulw $5,ld+0x12345;fwd:
   exit 0
-  object 956
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulw $5,lsd;fwd:
   exit 0
-  object 952
+  object 596
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulw $5,lsd+4;fwd:
   exit 0
-  object 964
+  object 608
 .text;.set noreorder;ulw $5,fwd;fwd:
   exit 0
-  object 836
+  object 516
 absq = 0x12345;.text;.set noreorder;ulw $5,absq;fwd:
   exit 0
-  object 792
+  object 472
 abss = 0x10;.text;.set noreorder;ulw $5,abss;fwd:
   exit 0
-  object 784
+  object 464
 .text;ulw $5,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;ulw $5,ext+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;ulw $5,ext-4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;ulw $5,ext+0x7fff($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;ulw $5,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;ulw $5,ext+0x12345($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern es,4;.text;ulw $5,es($6);fwd:
   exit 0
-  object 864
+  object 524
 .extern es,4;.text;ulw $5,es+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .extern eb,16;.text;ulw $5,eb($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;ulw $5,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .comm cs,4;.text;ulw $5,cs+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cb,16;.text;ulw $5,cb($6);fwd:
   exit 0
-  object 876
+  object 536
 .lcomm ls,4;.text;ulw $5,ls($6);fwd:
   exit 0
-  object 940
+  object 588
 .lcomm lb,16;.text;ulw $5,lb($6);fwd:
   exit 0
-  object 952
+  object 600
 .data;.word 0;ld:	.word 0;.text;ulw $5,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;ulw $5,ld+0x12345($6);fwd:
   exit 0
-  object 960
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;ulw $5,lsd($6);fwd:
   exit 0
-  object 956
+  object 600
 .sdata;.word 0;lsd:	.word 0;.text;ulw $5,lsd+4($6);fwd:
   exit 0
-  object 968
+  object 612
 .text;ulw $5,fwd($6);fwd:
   exit 0
-  object 840
+  object 520
 absq = 0x12345;.text;ulw $5,absq($6);fwd:
   exit 0
-  object 796
+  object 476
 abss = 0x10;.text;ulw $5,abss($6);fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;ulw $5,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;ulw $5,ext+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;ulw $5,ext-4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;ulw $5,ext+0x7fff($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;ulw $5,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;ulw $5,ext+0x12345($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern es,4;.text;.set noreorder;ulw $5,es($6);fwd:
   exit 0
-  object 864
+  object 524
 .extern es,4;.text;.set noreorder;ulw $5,es+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .extern eb,16;.text;.set noreorder;ulw $5,eb($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;ulw $5,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .comm cs,4;.text;.set noreorder;ulw $5,cs+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cb,16;.text;.set noreorder;ulw $5,cb($6);fwd:
   exit 0
-  object 876
+  object 536
 .lcomm ls,4;.text;.set noreorder;ulw $5,ls($6);fwd:
   exit 0
-  object 940
+  object 588
 .lcomm lb,16;.text;.set noreorder;ulw $5,lb($6);fwd:
   exit 0
-  object 952
+  object 600
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulw $5,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulw $5,ld+0x12345($6);fwd:
   exit 0
-  object 960
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulw $5,lsd($6);fwd:
   exit 0
-  object 956
+  object 600
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulw $5,lsd+4($6);fwd:
   exit 0
-  object 968
+  object 612
 .text;.set noreorder;ulw $5,fwd($6);fwd:
   exit 0
-  object 840
+  object 520
 absq = 0x12345;.text;.set noreorder;ulw $5,absq($6);fwd:
   exit 0
-  object 796
+  object 476
 abss = 0x10;.text;.set noreorder;ulw $5,abss($6);fwd:
   exit 0
-  object 784
+  object 464
 .text;ulw $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;usw $5,-9223372036854775808;fwd:
   exit 0
-  object 772
+  object 452
 .text;usw $5,-32768;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $5,-9223372036854775808;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;usw $5,-32768;fwd:
   exit 0
-  object 764
+  object 444
 .text;usw $5,-9223372036854775808($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;usw $5,-32768($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;usw $5,32765($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;usw $5,-9223372036854775808($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;usw $5,-32768($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $5,32765($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;usw $5,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;usw $5,ext+4;fwd:
   exit 0
-  object 876
+  object 536
 .text;usw $5,ext-4;fwd:
   exit 0
-  object 876
+  object 536
 .text;usw $5,ext+0x7fff;fwd:
   exit 0
-  object 876
+  object 536
 .text;usw $5,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .text;usw $5,ext+0x12345;fwd:
   exit 0
-  object 876
+  object 536
 .extern es,4;.text;usw $5,es;fwd:
   exit 0
-  object 860
+  object 520
 .extern es,4;.text;usw $5,es+4;fwd:
   exit 0
-  object 872
+  object 532
 .extern eb,16;.text;usw $5,eb;fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;usw $5,cs;fwd:
   exit 0
-  object 860
+  object 520
 .comm cs,4;.text;usw $5,cs+4;fwd:
   exit 0
-  object 872
+  object 532
 .comm cb,16;.text;usw $5,cb;fwd:
   exit 0
-  object 872
+  object 532
 .lcomm ls,4;.text;usw $5,ls;fwd:
   exit 0
-  object 936
+  object 584
 .lcomm lb,16;.text;usw $5,lb;fwd:
   exit 0
-  object 948
+  object 596
 .data;.word 0;ld:	.word 0;.text;usw $5,ld;fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;usw $5,ld+0x12345;fwd:
   exit 0
-  object 956
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;usw $5,lsd;fwd:
   exit 0
-  object 952
+  object 596
 .sdata;.word 0;lsd:	.word 0;.text;usw $5,lsd+4;fwd:
   exit 0
-  object 964
+  object 608
 .text;usw $5,fwd;fwd:
   exit 0
-  object 836
+  object 516
 absq = 0x12345;.text;usw $5,absq;fwd:
   exit 0
-  object 792
+  object 472
 abss = 0x10;.text;usw $5,abss;fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;usw $5,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usw $5,ext+4;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usw $5,ext-4;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usw $5,ext+0x7fff;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usw $5,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usw $5,ext+0x12345;fwd:
   exit 0
-  object 876
+  object 536
 .extern es,4;.text;.set noreorder;usw $5,es;fwd:
   exit 0
-  object 860
+  object 520
 .extern es,4;.text;.set noreorder;usw $5,es+4;fwd:
   exit 0
-  object 872
+  object 532
 .extern eb,16;.text;.set noreorder;usw $5,eb;fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;.set noreorder;usw $5,cs;fwd:
   exit 0
-  object 860
+  object 520
 .comm cs,4;.text;.set noreorder;usw $5,cs+4;fwd:
   exit 0
-  object 872
+  object 532
 .comm cb,16;.text;.set noreorder;usw $5,cb;fwd:
   exit 0
-  object 872
+  object 532
 .lcomm ls,4;.text;.set noreorder;usw $5,ls;fwd:
   exit 0
-  object 936
+  object 584
 .lcomm lb,16;.text;.set noreorder;usw $5,lb;fwd:
   exit 0
-  object 948
+  object 596
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usw $5,ld;fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usw $5,ld+0x12345;fwd:
   exit 0
-  object 956
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;usw $5,lsd;fwd:
   exit 0
-  object 952
+  object 596
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;usw $5,lsd+4;fwd:
   exit 0
-  object 964
+  object 608
 .text;.set noreorder;usw $5,fwd;fwd:
   exit 0
-  object 836
+  object 516
 absq = 0x12345;.text;.set noreorder;usw $5,absq;fwd:
   exit 0
-  object 792
+  object 472
 abss = 0x10;.text;.set noreorder;usw $5,abss;fwd:
   exit 0
-  object 784
+  object 464
 .text;usw $5,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;usw $5,ext+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;usw $5,ext-4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;usw $5,ext+0x7fff($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;usw $5,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;usw $5,ext+0x12345($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern es,4;.text;usw $5,es($6);fwd:
   exit 0
-  object 864
+  object 524
 .extern es,4;.text;usw $5,es+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .extern eb,16;.text;usw $5,eb($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;usw $5,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .comm cs,4;.text;usw $5,cs+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cb,16;.text;usw $5,cb($6);fwd:
   exit 0
-  object 876
+  object 536
 .lcomm ls,4;.text;usw $5,ls($6);fwd:
   exit 0
-  object 940
+  object 588
 .lcomm lb,16;.text;usw $5,lb($6);fwd:
   exit 0
-  object 952
+  object 600
 .data;.word 0;ld:	.word 0;.text;usw $5,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;usw $5,ld+0x12345($6);fwd:
   exit 0
-  object 960
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;usw $5,lsd($6);fwd:
   exit 0
-  object 956
+  object 600
 .sdata;.word 0;lsd:	.word 0;.text;usw $5,lsd+4($6);fwd:
   exit 0
-  object 968
+  object 612
 .text;usw $5,fwd($6);fwd:
   exit 0
-  object 840
+  object 520
 absq = 0x12345;.text;usw $5,absq($6);fwd:
   exit 0
-  object 796
+  object 476
 abss = 0x10;.text;usw $5,abss($6);fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;usw $5,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usw $5,ext+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usw $5,ext-4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usw $5,ext+0x7fff($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usw $5,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usw $5,ext+0x12345($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern es,4;.text;.set noreorder;usw $5,es($6);fwd:
   exit 0
-  object 864
+  object 524
 .extern es,4;.text;.set noreorder;usw $5,es+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .extern eb,16;.text;.set noreorder;usw $5,eb($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;usw $5,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .comm cs,4;.text;.set noreorder;usw $5,cs+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cb,16;.text;.set noreorder;usw $5,cb($6);fwd:
   exit 0
-  object 876
+  object 536
 .lcomm ls,4;.text;.set noreorder;usw $5,ls($6);fwd:
   exit 0
-  object 940
+  object 588
 .lcomm lb,16;.text;.set noreorder;usw $5,lb($6);fwd:
   exit 0
-  object 952
+  object 600
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usw $5,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usw $5,ld+0x12345($6);fwd:
   exit 0
-  object 960
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;usw $5,lsd($6);fwd:
   exit 0
-  object 956
+  object 600
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;usw $5,lsd+4($6);fwd:
   exit 0
-  object 968
+  object 612
 .text;.set noreorder;usw $5,fwd($6);fwd:
   exit 0
-  object 840
+  object 520
 absq = 0x12345;.text;.set noreorder;usw $5,absq($6);fwd:
   exit 0
-  object 796
+  object 476
 abss = 0x10;.text;.set noreorder;usw $5,abss($6);fwd:
   exit 0
-  object 784
+  object 464
 .text;usw $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;ulh $5,-9223372036854775808;fwd:
   exit 0
-  object 784
+  object 464
 .text;ulh $5,-32768;fwd:
   exit 0
-  object 772
+  object 452
 .text;ulh $5,32767;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulh $5,-9223372036854775808;fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;ulh $5,-32768;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $5,32767;fwd:
   exit 0
-  object 776
+  object 456
 .text;ulh $5,-9223372036854775808($6);fwd:
   exit 0
-  object 780
+  object 460
 .text;ulh $5,-32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $5,-9223372036854775808($6);fwd:
   exit 0
-  object 780
+  object 460
 .text;.set noreorder;ulh $5,-32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulh $5,ext;fwd:
   exit 0
-  object 888
+  object 548
 .text;ulh $5,ext+4;fwd:
   exit 0
-  object 888
+  object 548
 .text;ulh $5,ext-4;fwd:
   exit 0
-  object 888
+  object 548
 .text;ulh $5,ext+0x7fff;fwd:
   exit 0
-  object 888
+  object 548
 .text;ulh $5,ext+0x8000;fwd:
   exit 0
-  object 888
+  object 548
 .text;ulh $5,ext+0x12345;fwd:
   exit 0
-  object 888
+  object 548
 .extern es,4;.text;ulh $5,es;fwd:
   exit 0
-  object 872
+  object 532
 .extern es,4;.text;ulh $5,es+4;fwd:
   exit 0
-  object 884
+  object 544
 .extern eb,16;.text;ulh $5,eb;fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulh $5,cs;fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;ulh $5,cs+4;fwd:
   exit 0
-  object 884
+  object 544
 .comm cb,16;.text;ulh $5,cb;fwd:
   exit 0
-  object 884
+  object 544
 .lcomm ls,4;.text;ulh $5,ls;fwd:
   exit 0
-  object 948
+  object 596
 .lcomm lb,16;.text;ulh $5,lb;fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;ulh $5,ld;fwd:
   exit 0
-  object 968
+  object 616
 .data;.word 0;ld:	.word 0;.text;ulh $5,ld+0x12345;fwd:
   exit 0
-  object 968
+  object 616
 .sdata;.word 0;lsd:	.word 0;.text;ulh $5,lsd;fwd:
   exit 0
-  object 964
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;ulh $5,lsd+4;fwd:
   exit 0
-  object 976
+  object 620
 .text;ulh $5,fwd;fwd:
   exit 0
-  object 848
+  object 528
 absq = 0x12345;.text;ulh $5,absq;fwd:
   exit 0
-  object 804
+  object 484
 abss = 0x10;.text;ulh $5,abss;fwd:
   exit 0
-  object 792
+  object 472
 .text;.set noreorder;ulh $5,ext;fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulh $5,ext+4;fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulh $5,ext-4;fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulh $5,ext+0x7fff;fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulh $5,ext+0x8000;fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulh $5,ext+0x12345;fwd:
   exit 0
-  object 888
+  object 548
 .extern es,4;.text;.set noreorder;ulh $5,es;fwd:
   exit 0
-  object 872
+  object 532
 .extern es,4;.text;.set noreorder;ulh $5,es+4;fwd:
   exit 0
-  object 884
+  object 544
 .extern eb,16;.text;.set noreorder;ulh $5,eb;fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulh $5,cs;fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;.set noreorder;ulh $5,cs+4;fwd:
   exit 0
-  object 884
+  object 544
 .comm cb,16;.text;.set noreorder;ulh $5,cb;fwd:
   exit 0
-  object 884
+  object 544
 .lcomm ls,4;.text;.set noreorder;ulh $5,ls;fwd:
   exit 0
-  object 948
+  object 596
 .lcomm lb,16;.text;.set noreorder;ulh $5,lb;fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulh $5,ld;fwd:
   exit 0
-  object 968
+  object 616
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulh $5,ld+0x12345;fwd:
   exit 0
-  object 968
+  object 616
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulh $5,lsd;fwd:
   exit 0
-  object 964
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulh $5,lsd+4;fwd:
   exit 0
-  object 976
+  object 620
 .text;.set noreorder;ulh $5,fwd;fwd:
   exit 0
-  object 848
+  object 528
 absq = 0x12345;.text;.set noreorder;ulh $5,absq;fwd:
   exit 0
-  object 804
+  object 484
 abss = 0x10;.text;.set noreorder;ulh $5,abss;fwd:
   exit 0
-  object 792
+  object 472
 .text;ulh $5,ext($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulh $5,ext+4($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulh $5,ext-4($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulh $5,ext+0x7fff($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulh $5,ext+0x8000($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulh $5,ext+0x12345($6);fwd:
   exit 0
-  object 884
+  object 544
 .extern es,4;.text;ulh $5,es($6);fwd:
   exit 0
-  object 868
+  object 528
 .extern es,4;.text;ulh $5,es+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern eb,16;.text;ulh $5,eb($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;ulh $5,cs($6);fwd:
   exit 0
-  object 868
+  object 528
 .comm cs,4;.text;ulh $5,cs+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cb,16;.text;ulh $5,cb($6);fwd:
   exit 0
-  object 880
+  object 540
 .lcomm ls,4;.text;ulh $5,ls($6);fwd:
   exit 0
-  object 944
+  object 592
 .lcomm lb,16;.text;ulh $5,lb($6);fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;ulh $5,ld($6);fwd:
   exit 0
-  object 964
+  object 612
 .data;.word 0;ld:	.word 0;.text;ulh $5,ld+0x12345($6);fwd:
   exit 0
-  object 964
+  object 612
 .sdata;.word 0;lsd:	.word 0;.text;ulh $5,lsd($6);fwd:
   exit 0
-  object 960
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;ulh $5,lsd+4($6);fwd:
   exit 0
-  object 972
+  object 616
 .text;ulh $5,fwd($6);fwd:
   exit 0
-  object 844
+  object 524
 absq = 0x12345;.text;ulh $5,absq($6);fwd:
   exit 0
-  object 800
+  object 480
 abss = 0x10;.text;ulh $5,abss($6);fwd:
   exit 0
-  object 792
+  object 472
 .text;.set noreorder;ulh $5,ext($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulh $5,ext+4($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulh $5,ext-4($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulh $5,ext+0x7fff($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulh $5,ext+0x8000($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulh $5,ext+0x12345($6);fwd:
   exit 0
-  object 884
+  object 544
 .extern es,4;.text;.set noreorder;ulh $5,es($6);fwd:
   exit 0
-  object 868
+  object 528
 .extern es,4;.text;.set noreorder;ulh $5,es+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern eb,16;.text;.set noreorder;ulh $5,eb($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;ulh $5,cs($6);fwd:
   exit 0
-  object 868
+  object 528
 .comm cs,4;.text;.set noreorder;ulh $5,cs+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cb,16;.text;.set noreorder;ulh $5,cb($6);fwd:
   exit 0
-  object 880
+  object 540
 .lcomm ls,4;.text;.set noreorder;ulh $5,ls($6);fwd:
   exit 0
-  object 944
+  object 592
 .lcomm lb,16;.text;.set noreorder;ulh $5,lb($6);fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulh $5,ld($6);fwd:
   exit 0
-  object 964
+  object 612
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulh $5,ld+0x12345($6);fwd:
   exit 0
-  object 964
+  object 612
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulh $5,lsd($6);fwd:
   exit 0
-  object 960
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulh $5,lsd+4($6);fwd:
   exit 0
-  object 972
+  object 616
 .text;.set noreorder;ulh $5,fwd($6);fwd:
   exit 0
-  object 844
+  object 524
 absq = 0x12345;.text;.set noreorder;ulh $5,absq($6);fwd:
   exit 0
-  object 800
+  object 480
 abss = 0x10;.text;.set noreorder;ulh $5,abss($6);fwd:
   exit 0
-  object 792
+  object 472
 .text;ulh $5,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $5,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulhu $5,-9223372036854775808;fwd:
   exit 0
-  object 784
+  object 464
 .text;ulhu $5,-32768;fwd:
   exit 0
-  object 772
+  object 452
 .text;ulhu $5,32767;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulhu $5,-9223372036854775808;fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;ulhu $5,-32768;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $5,32767;fwd:
   exit 0
-  object 776
+  object 456
 .text;ulhu $5,-9223372036854775808($6);fwd:
   exit 0
-  object 780
+  object 460
 .text;ulhu $5,-32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $5,-9223372036854775808($6);fwd:
   exit 0
-  object 780
+  object 460
 .text;.set noreorder;ulhu $5,-32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulhu $5,ext;fwd:
   exit 0
-  object 888
+  object 548
 .text;ulhu $5,ext+4;fwd:
   exit 0
-  object 888
+  object 548
 .text;ulhu $5,ext-4;fwd:
   exit 0
-  object 888
+  object 548
 .text;ulhu $5,ext+0x7fff;fwd:
   exit 0
-  object 888
+  object 548
 .text;ulhu $5,ext+0x8000;fwd:
   exit 0
-  object 888
+  object 548
 .text;ulhu $5,ext+0x12345;fwd:
   exit 0
-  object 888
+  object 548
 .extern es,4;.text;ulhu $5,es;fwd:
   exit 0
-  object 872
+  object 532
 .extern es,4;.text;ulhu $5,es+4;fwd:
   exit 0
-  object 884
+  object 544
 .extern eb,16;.text;ulhu $5,eb;fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulhu $5,cs;fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;ulhu $5,cs+4;fwd:
   exit 0
-  object 884
+  object 544
 .comm cb,16;.text;ulhu $5,cb;fwd:
   exit 0
-  object 884
+  object 544
 .lcomm ls,4;.text;ulhu $5,ls;fwd:
   exit 0
-  object 948
+  object 596
 .lcomm lb,16;.text;ulhu $5,lb;fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;ulhu $5,ld;fwd:
   exit 0
-  object 968
+  object 616
 .data;.word 0;ld:	.word 0;.text;ulhu $5,ld+0x12345;fwd:
   exit 0
-  object 968
+  object 616
 .sdata;.word 0;lsd:	.word 0;.text;ulhu $5,lsd;fwd:
   exit 0
-  object 964
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;ulhu $5,lsd+4;fwd:
   exit 0
-  object 976
+  object 620
 .text;ulhu $5,fwd;fwd:
   exit 0
-  object 848
+  object 528
 absq = 0x12345;.text;ulhu $5,absq;fwd:
   exit 0
-  object 804
+  object 484
 abss = 0x10;.text;ulhu $5,abss;fwd:
   exit 0
-  object 792
+  object 472
 .text;.set noreorder;ulhu $5,ext;fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulhu $5,ext+4;fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulhu $5,ext-4;fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulhu $5,ext+0x7fff;fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulhu $5,ext+0x8000;fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulhu $5,ext+0x12345;fwd:
   exit 0
-  object 888
+  object 548
 .extern es,4;.text;.set noreorder;ulhu $5,es;fwd:
   exit 0
-  object 872
+  object 532
 .extern es,4;.text;.set noreorder;ulhu $5,es+4;fwd:
   exit 0
-  object 884
+  object 544
 .extern eb,16;.text;.set noreorder;ulhu $5,eb;fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulhu $5,cs;fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;.set noreorder;ulhu $5,cs+4;fwd:
   exit 0
-  object 884
+  object 544
 .comm cb,16;.text;.set noreorder;ulhu $5,cb;fwd:
   exit 0
-  object 884
+  object 544
 .lcomm ls,4;.text;.set noreorder;ulhu $5,ls;fwd:
   exit 0
-  object 948
+  object 596
 .lcomm lb,16;.text;.set noreorder;ulhu $5,lb;fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulhu $5,ld;fwd:
   exit 0
-  object 968
+  object 616
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulhu $5,ld+0x12345;fwd:
   exit 0
-  object 968
+  object 616
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulhu $5,lsd;fwd:
   exit 0
-  object 964
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulhu $5,lsd+4;fwd:
   exit 0
-  object 976
+  object 620
 .text;.set noreorder;ulhu $5,fwd;fwd:
   exit 0
-  object 848
+  object 528
 absq = 0x12345;.text;.set noreorder;ulhu $5,absq;fwd:
   exit 0
-  object 804
+  object 484
 abss = 0x10;.text;.set noreorder;ulhu $5,abss;fwd:
   exit 0
-  object 792
+  object 472
 .text;ulhu $5,ext($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulhu $5,ext+4($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulhu $5,ext-4($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulhu $5,ext+0x7fff($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulhu $5,ext+0x8000($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulhu $5,ext+0x12345($6);fwd:
   exit 0
-  object 884
+  object 544
 .extern es,4;.text;ulhu $5,es($6);fwd:
   exit 0
-  object 868
+  object 528
 .extern es,4;.text;ulhu $5,es+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern eb,16;.text;ulhu $5,eb($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;ulhu $5,cs($6);fwd:
   exit 0
-  object 868
+  object 528
 .comm cs,4;.text;ulhu $5,cs+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cb,16;.text;ulhu $5,cb($6);fwd:
   exit 0
-  object 880
+  object 540
 .lcomm ls,4;.text;ulhu $5,ls($6);fwd:
   exit 0
-  object 944
+  object 592
 .lcomm lb,16;.text;ulhu $5,lb($6);fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;ulhu $5,ld($6);fwd:
   exit 0
-  object 964
+  object 612
 .data;.word 0;ld:	.word 0;.text;ulhu $5,ld+0x12345($6);fwd:
   exit 0
-  object 964
+  object 612
 .sdata;.word 0;lsd:	.word 0;.text;ulhu $5,lsd($6);fwd:
   exit 0
-  object 960
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;ulhu $5,lsd+4($6);fwd:
   exit 0
-  object 972
+  object 616
 .text;ulhu $5,fwd($6);fwd:
   exit 0
-  object 844
+  object 524
 absq = 0x12345;.text;ulhu $5,absq($6);fwd:
   exit 0
-  object 800
+  object 480
 abss = 0x10;.text;ulhu $5,abss($6);fwd:
   exit 0
-  object 792
+  object 472
 .text;.set noreorder;ulhu $5,ext($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulhu $5,ext+4($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulhu $5,ext-4($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulhu $5,ext+0x7fff($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulhu $5,ext+0x8000($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulhu $5,ext+0x12345($6);fwd:
   exit 0
-  object 884
+  object 544
 .extern es,4;.text;.set noreorder;ulhu $5,es($6);fwd:
   exit 0
-  object 868
+  object 528
 .extern es,4;.text;.set noreorder;ulhu $5,es+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern eb,16;.text;.set noreorder;ulhu $5,eb($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;ulhu $5,cs($6);fwd:
   exit 0
-  object 868
+  object 528
 .comm cs,4;.text;.set noreorder;ulhu $5,cs+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cb,16;.text;.set noreorder;ulhu $5,cb($6);fwd:
   exit 0
-  object 880
+  object 540
 .lcomm ls,4;.text;.set noreorder;ulhu $5,ls($6);fwd:
   exit 0
-  object 944
+  object 592
 .lcomm lb,16;.text;.set noreorder;ulhu $5,lb($6);fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulhu $5,ld($6);fwd:
   exit 0
-  object 964
+  object 612
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulhu $5,ld+0x12345($6);fwd:
   exit 0
-  object 964
+  object 612
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulhu $5,lsd($6);fwd:
   exit 0
-  object 960
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulhu $5,lsd+4($6);fwd:
   exit 0
-  object 972
+  object 616
 .text;.set noreorder;ulhu $5,fwd($6);fwd:
   exit 0
-  object 844
+  object 524
 absq = 0x12345;.text;.set noreorder;ulhu $5,absq($6);fwd:
   exit 0
-  object 800
+  object 480
 abss = 0x10;.text;.set noreorder;ulhu $5,abss($6);fwd:
   exit 0
-  object 792
+  object 472
 .text;ulhu $5,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $5,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;ush $5,-9223372036854775808;fwd:
   exit 0
-  object 788
+  object 468
 .text;ush $5,-32768;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $5,-9223372036854775808;fwd:
   exit 0
-  object 788
+  object 468
 .text;.set noreorder;ush $5,-32768;fwd:
   exit 0
-  object 768
+  object 448
 .text;ush $5,-9223372036854775808($6);fwd:
   exit 0
-  object 792
+  object 472
 .text;ush $5,-32768($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;ush $5,32767($6);fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;ush $5,-9223372036854775808($6);fwd:
   exit 0
-  object 792
+  object 472
 .text;.set noreorder;ush $5,-32768($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $5,32767($6);fwd:
   exit 0
-  object 784
+  object 464
 .text;ush $5,ext;fwd:
   exit 0
-  object 892
+  object 552
 .text;ush $5,ext+4;fwd:
   exit 0
-  object 892
+  object 552
 .text;ush $5,ext-4;fwd:
   exit 0
-  object 892
+  object 552
 .text;ush $5,ext+0x7fff;fwd:
   exit 0
-  object 892
+  object 552
 .text;ush $5,ext+0x8000;fwd:
   exit 0
-  object 892
+  object 552
 .text;ush $5,ext+0x12345;fwd:
   exit 0
-  object 892
+  object 552
 .extern es,4;.text;ush $5,es;fwd:
   exit 0
-  object 876
+  object 536
 .extern es,4;.text;ush $5,es+4;fwd:
   exit 0
-  object 888
+  object 548
 .extern eb,16;.text;ush $5,eb;fwd:
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;ush $5,cs;fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;ush $5,cs+4;fwd:
   exit 0
-  object 888
+  object 548
 .comm cb,16;.text;ush $5,cb;fwd:
   exit 0
-  object 888
+  object 548
 .lcomm ls,4;.text;ush $5,ls;fwd:
   exit 0
-  object 952
+  object 600
 .lcomm lb,16;.text;ush $5,lb;fwd:
   exit 0
-  object 964
+  object 612
 .data;.word 0;ld:	.word 0;.text;ush $5,ld;fwd:
   exit 0
-  object 972
+  object 620
 .data;.word 0;ld:	.word 0;.text;ush $5,ld+0x12345;fwd:
   exit 0
-  object 972
+  object 620
 .sdata;.word 0;lsd:	.word 0;.text;ush $5,lsd;fwd:
   exit 0
-  object 968
+  object 612
 .sdata;.word 0;lsd:	.word 0;.text;ush $5,lsd+4;fwd:
   exit 0
-  object 980
+  object 624
 .text;ush $5,fwd;fwd:
   exit 0
-  object 852
+  object 532
 absq = 0x12345;.text;ush $5,absq;fwd:
   exit 0
-  object 808
+  object 488
 abss = 0x10;.text;ush $5,abss;fwd:
   exit 0
-  object 788
+  object 468
 .text;.set noreorder;ush $5,ext;fwd:
   exit 0
-  object 892
+  object 552
 .text;.set noreorder;ush $5,ext+4;fwd:
   exit 0
-  object 892
+  object 552
 .text;.set noreorder;ush $5,ext-4;fwd:
   exit 0
-  object 892
+  object 552
 .text;.set noreorder;ush $5,ext+0x7fff;fwd:
   exit 0
-  object 892
+  object 552
 .text;.set noreorder;ush $5,ext+0x8000;fwd:
   exit 0
-  object 892
+  object 552
 .text;.set noreorder;ush $5,ext+0x12345;fwd:
   exit 0
-  object 892
+  object 552
 .extern es,4;.text;.set noreorder;ush $5,es;fwd:
   exit 0
-  object 876
+  object 536
 .extern es,4;.text;.set noreorder;ush $5,es+4;fwd:
   exit 0
-  object 888
+  object 548
 .extern eb,16;.text;.set noreorder;ush $5,eb;fwd:
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;.set noreorder;ush $5,cs;fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;ush $5,cs+4;fwd:
   exit 0
-  object 888
+  object 548
 .comm cb,16;.text;.set noreorder;ush $5,cb;fwd:
   exit 0
-  object 888
+  object 548
 .lcomm ls,4;.text;.set noreorder;ush $5,ls;fwd:
   exit 0
-  object 952
+  object 600
 .lcomm lb,16;.text;.set noreorder;ush $5,lb;fwd:
   exit 0
-  object 964
+  object 612
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ush $5,ld;fwd:
   exit 0
-  object 972
+  object 620
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ush $5,ld+0x12345;fwd:
   exit 0
-  object 972
+  object 620
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ush $5,lsd;fwd:
   exit 0
-  object 968
+  object 612
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ush $5,lsd+4;fwd:
   exit 0
-  object 980
+  object 624
 .text;.set noreorder;ush $5,fwd;fwd:
   exit 0
-  object 852
+  object 532
 absq = 0x12345;.text;.set noreorder;ush $5,absq;fwd:
   exit 0
-  object 808
+  object 488
 abss = 0x10;.text;.set noreorder;ush $5,abss;fwd:
   exit 0
-  object 788
+  object 468
 .text;ush $5,ext($6);fwd:
   exit 0
-  object 896
+  object 556
 .text;ush $5,ext+4($6);fwd:
   exit 0
-  object 896
+  object 556
 .text;ush $5,ext-4($6);fwd:
   exit 0
-  object 896
+  object 556
 .text;ush $5,ext+0x7fff($6);fwd:
   exit 0
-  object 896
+  object 556
 .text;ush $5,ext+0x8000($6);fwd:
   exit 0
-  object 896
+  object 556
 .text;ush $5,ext+0x12345($6);fwd:
   exit 0
-  object 896
+  object 556
 .extern es,4;.text;ush $5,es($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern es,4;.text;ush $5,es+4($6);fwd:
   exit 0
-  object 892
+  object 552
 .extern eb,16;.text;ush $5,eb($6);fwd:
   exit 0
-  object 892
+  object 552
 .comm cs,4;.text;ush $5,cs($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;ush $5,cs+4($6);fwd:
   exit 0
-  object 892
+  object 552
 .comm cb,16;.text;ush $5,cb($6);fwd:
   exit 0
-  object 892
+  object 552
 .lcomm ls,4;.text;ush $5,ls($6);fwd:
   exit 0
-  object 956
+  object 604
 .lcomm lb,16;.text;ush $5,lb($6);fwd:
   exit 0
-  object 968
+  object 616
 .data;.word 0;ld:	.word 0;.text;ush $5,ld($6);fwd:
   exit 0
-  object 976
+  object 624
 .data;.word 0;ld:	.word 0;.text;ush $5,ld+0x12345($6);fwd:
   exit 0
-  object 976
+  object 624
 .sdata;.word 0;lsd:	.word 0;.text;ush $5,lsd($6);fwd:
   exit 0
-  object 972
+  object 616
 .sdata;.word 0;lsd:	.word 0;.text;ush $5,lsd+4($6);fwd:
   exit 0
-  object 984
+  object 628
 .text;ush $5,fwd($6);fwd:
   exit 0
-  object 856
+  object 536
 absq = 0x12345;.text;ush $5,absq($6);fwd:
   exit 0
-  object 812
+  object 492
 abss = 0x10;.text;ush $5,abss($6);fwd:
   exit 0
-  object 788
+  object 468
 .text;.set noreorder;ush $5,ext($6);fwd:
   exit 0
-  object 896
+  object 556
 .text;.set noreorder;ush $5,ext+4($6);fwd:
   exit 0
-  object 896
+  object 556
 .text;.set noreorder;ush $5,ext-4($6);fwd:
   exit 0
-  object 896
+  object 556
 .text;.set noreorder;ush $5,ext+0x7fff($6);fwd:
   exit 0
-  object 896
+  object 556
 .text;.set noreorder;ush $5,ext+0x8000($6);fwd:
   exit 0
-  object 896
+  object 556
 .text;.set noreorder;ush $5,ext+0x12345($6);fwd:
   exit 0
-  object 896
+  object 556
 .extern es,4;.text;.set noreorder;ush $5,es($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern es,4;.text;.set noreorder;ush $5,es+4($6);fwd:
   exit 0
-  object 892
+  object 552
 .extern eb,16;.text;.set noreorder;ush $5,eb($6);fwd:
   exit 0
-  object 892
+  object 552
 .comm cs,4;.text;.set noreorder;ush $5,cs($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;ush $5,cs+4($6);fwd:
   exit 0
-  object 892
+  object 552
 .comm cb,16;.text;.set noreorder;ush $5,cb($6);fwd:
   exit 0
-  object 892
+  object 552
 .lcomm ls,4;.text;.set noreorder;ush $5,ls($6);fwd:
   exit 0
-  object 956
+  object 604
 .lcomm lb,16;.text;.set noreorder;ush $5,lb($6);fwd:
   exit 0
-  object 968
+  object 616
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ush $5,ld($6);fwd:
   exit 0
-  object 976
+  object 624
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ush $5,ld+0x12345($6);fwd:
   exit 0
-  object 976
+  object 624
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ush $5,lsd($6);fwd:
   exit 0
-  object 972
+  object 616
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ush $5,lsd+4($6);fwd:
   exit 0
-  object 984
+  object 628
 .text;.set noreorder;ush $5,fwd($6);fwd:
   exit 0
-  object 856
+  object 536
 absq = 0x12345;.text;.set noreorder;ush $5,absq($6);fwd:
   exit 0
-  object 812
+  object 492
 abss = 0x10;.text;.set noreorder;ush $5,abss($6);fwd:
   exit 0
-  object 788
+  object 468
 .text;ush $5,($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $5,($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;uld $5,-9223372036854775808;fwd:
   exit 0
-  object 772
+  object 452
 .text;uld $5,-32768;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $5,-9223372036854775808;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;uld $5,-32768;fwd:
   exit 0
-  object 764
+  object 444
 .text;uld $5,-9223372036854775808($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;uld $5,-32768($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;uld $5,32761($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;uld $5,-9223372036854775808($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;uld $5,-32768($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $5,32761($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;uld $5,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;uld $5,ext+4;fwd:
   exit 0
-  object 876
+  object 536
 .text;uld $5,ext-4;fwd:
   exit 0
-  object 876
+  object 536
 .text;uld $5,ext+0x7fff;fwd:
   exit 0
-  object 876
+  object 536
 .text;uld $5,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .text;uld $5,ext+0x12345;fwd:
   exit 0
-  object 876
+  object 536
 .extern es,4;.text;uld $5,es;fwd:
   exit 0
-  object 860
+  object 520
 .extern es,4;.text;uld $5,es+4;fwd:
   exit 0
-  object 872
+  object 532
 .extern eb,16;.text;uld $5,eb;fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;uld $5,cs;fwd:
   exit 0
-  object 860
+  object 520
 .comm cs,4;.text;uld $5,cs+4;fwd:
   exit 0
-  object 872
+  object 532
 .comm cb,16;.text;uld $5,cb;fwd:
   exit 0
-  object 872
+  object 532
 .lcomm ls,4;.text;uld $5,ls;fwd:
   exit 0
-  object 936
+  object 584
 .lcomm lb,16;.text;uld $5,lb;fwd:
   exit 0
-  object 948
+  object 596
 .data;.word 0;ld:	.word 0;.text;uld $5,ld;fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;uld $5,ld+0x12345;fwd:
   exit 0
-  object 956
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;uld $5,lsd;fwd:
   exit 0
-  object 952
+  object 596
 .sdata;.word 0;lsd:	.word 0;.text;uld $5,lsd+4;fwd:
   exit 0
-  object 964
+  object 608
 .text;uld $5,fwd;fwd:
   exit 0
-  object 836
+  object 516
 absq = 0x12345;.text;uld $5,absq;fwd:
   exit 0
-  object 792
+  object 472
 abss = 0x10;.text;uld $5,abss;fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;uld $5,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;uld $5,ext+4;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;uld $5,ext-4;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;uld $5,ext+0x7fff;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;uld $5,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;uld $5,ext+0x12345;fwd:
   exit 0
-  object 876
+  object 536
 .extern es,4;.text;.set noreorder;uld $5,es;fwd:
   exit 0
-  object 860
+  object 520
 .extern es,4;.text;.set noreorder;uld $5,es+4;fwd:
   exit 0
-  object 872
+  object 532
 .extern eb,16;.text;.set noreorder;uld $5,eb;fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;.set noreorder;uld $5,cs;fwd:
   exit 0
-  object 860
+  object 520
 .comm cs,4;.text;.set noreorder;uld $5,cs+4;fwd:
   exit 0
-  object 872
+  object 532
 .comm cb,16;.text;.set noreorder;uld $5,cb;fwd:
   exit 0
-  object 872
+  object 532
 .lcomm ls,4;.text;.set noreorder;uld $5,ls;fwd:
   exit 0
-  object 936
+  object 584
 .lcomm lb,16;.text;.set noreorder;uld $5,lb;fwd:
   exit 0
-  object 948
+  object 596
 .data;.word 0;ld:	.word 0;.text;.set noreorder;uld $5,ld;fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;.set noreorder;uld $5,ld+0x12345;fwd:
   exit 0
-  object 956
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;uld $5,lsd;fwd:
   exit 0
-  object 952
+  object 596
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;uld $5,lsd+4;fwd:
   exit 0
-  object 964
+  object 608
 .text;.set noreorder;uld $5,fwd;fwd:
   exit 0
-  object 836
+  object 516
 absq = 0x12345;.text;.set noreorder;uld $5,absq;fwd:
   exit 0
-  object 792
+  object 472
 abss = 0x10;.text;.set noreorder;uld $5,abss;fwd:
   exit 0
-  object 784
+  object 464
 .text;uld $5,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;uld $5,ext+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;uld $5,ext-4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;uld $5,ext+0x7fff($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;uld $5,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;uld $5,ext+0x12345($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern es,4;.text;uld $5,es($6);fwd:
   exit 0
-  object 864
+  object 524
 .extern es,4;.text;uld $5,es+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .extern eb,16;.text;uld $5,eb($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;uld $5,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .comm cs,4;.text;uld $5,cs+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cb,16;.text;uld $5,cb($6);fwd:
   exit 0
-  object 876
+  object 536
 .lcomm ls,4;.text;uld $5,ls($6);fwd:
   exit 0
-  object 940
+  object 588
 .lcomm lb,16;.text;uld $5,lb($6);fwd:
   exit 0
-  object 952
+  object 600
 .data;.word 0;ld:	.word 0;.text;uld $5,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;uld $5,ld+0x12345($6);fwd:
   exit 0
-  object 960
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;uld $5,lsd($6);fwd:
   exit 0
-  object 956
+  object 600
 .sdata;.word 0;lsd:	.word 0;.text;uld $5,lsd+4($6);fwd:
   exit 0
-  object 968
+  object 612
 .text;uld $5,fwd($6);fwd:
   exit 0
-  object 840
+  object 520
 absq = 0x12345;.text;uld $5,absq($6);fwd:
   exit 0
-  object 796
+  object 476
 abss = 0x10;.text;uld $5,abss($6);fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;uld $5,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;uld $5,ext+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;uld $5,ext-4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;uld $5,ext+0x7fff($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;uld $5,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;uld $5,ext+0x12345($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern es,4;.text;.set noreorder;uld $5,es($6);fwd:
   exit 0
-  object 864
+  object 524
 .extern es,4;.text;.set noreorder;uld $5,es+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .extern eb,16;.text;.set noreorder;uld $5,eb($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;uld $5,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .comm cs,4;.text;.set noreorder;uld $5,cs+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cb,16;.text;.set noreorder;uld $5,cb($6);fwd:
   exit 0
-  object 876
+  object 536
 .lcomm ls,4;.text;.set noreorder;uld $5,ls($6);fwd:
   exit 0
-  object 940
+  object 588
 .lcomm lb,16;.text;.set noreorder;uld $5,lb($6);fwd:
   exit 0
-  object 952
+  object 600
 .data;.word 0;ld:	.word 0;.text;.set noreorder;uld $5,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;.set noreorder;uld $5,ld+0x12345($6);fwd:
   exit 0
-  object 960
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;uld $5,lsd($6);fwd:
   exit 0
-  object 956
+  object 600
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;uld $5,lsd+4($6);fwd:
   exit 0
-  object 968
+  object 612
 .text;.set noreorder;uld $5,fwd($6);fwd:
   exit 0
-  object 840
+  object 520
 absq = 0x12345;.text;.set noreorder;uld $5,absq($6);fwd:
   exit 0
-  object 796
+  object 476
 abss = 0x10;.text;.set noreorder;uld $5,abss($6);fwd:
   exit 0
-  object 784
+  object 464
 .text;uld $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;usd $5,-9223372036854775808;fwd:
   exit 0
-  object 772
+  object 452
 .text;usd $5,-32768;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $5,-9223372036854775808;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;usd $5,-32768;fwd:
   exit 0
-  object 764
+  object 444
 .text;usd $5,-9223372036854775808($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;usd $5,-32768($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;usd $5,32761($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;usd $5,-9223372036854775808($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;usd $5,-32768($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $5,32761($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;usd $5,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;usd $5,ext+4;fwd:
   exit 0
-  object 876
+  object 536
 .text;usd $5,ext-4;fwd:
   exit 0
-  object 876
+  object 536
 .text;usd $5,ext+0x7fff;fwd:
   exit 0
-  object 876
+  object 536
 .text;usd $5,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .text;usd $5,ext+0x12345;fwd:
   exit 0
-  object 876
+  object 536
 .extern es,4;.text;usd $5,es;fwd:
   exit 0
-  object 860
+  object 520
 .extern es,4;.text;usd $5,es+4;fwd:
   exit 0
-  object 872
+  object 532
 .extern eb,16;.text;usd $5,eb;fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;usd $5,cs;fwd:
   exit 0
-  object 860
+  object 520
 .comm cs,4;.text;usd $5,cs+4;fwd:
   exit 0
-  object 872
+  object 532
 .comm cb,16;.text;usd $5,cb;fwd:
   exit 0
-  object 872
+  object 532
 .lcomm ls,4;.text;usd $5,ls;fwd:
   exit 0
-  object 936
+  object 584
 .lcomm lb,16;.text;usd $5,lb;fwd:
   exit 0
-  object 948
+  object 596
 .data;.word 0;ld:	.word 0;.text;usd $5,ld;fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;usd $5,ld+0x12345;fwd:
   exit 0
-  object 956
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;usd $5,lsd;fwd:
   exit 0
-  object 952
+  object 596
 .sdata;.word 0;lsd:	.word 0;.text;usd $5,lsd+4;fwd:
   exit 0
-  object 964
+  object 608
 .text;usd $5,fwd;fwd:
   exit 0
-  object 836
+  object 516
 absq = 0x12345;.text;usd $5,absq;fwd:
   exit 0
-  object 792
+  object 472
 abss = 0x10;.text;usd $5,abss;fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;usd $5,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usd $5,ext+4;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usd $5,ext-4;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usd $5,ext+0x7fff;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usd $5,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usd $5,ext+0x12345;fwd:
   exit 0
-  object 876
+  object 536
 .extern es,4;.text;.set noreorder;usd $5,es;fwd:
   exit 0
-  object 860
+  object 520
 .extern es,4;.text;.set noreorder;usd $5,es+4;fwd:
   exit 0
-  object 872
+  object 532
 .extern eb,16;.text;.set noreorder;usd $5,eb;fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;.set noreorder;usd $5,cs;fwd:
   exit 0
-  object 860
+  object 520
 .comm cs,4;.text;.set noreorder;usd $5,cs+4;fwd:
   exit 0
-  object 872
+  object 532
 .comm cb,16;.text;.set noreorder;usd $5,cb;fwd:
   exit 0
-  object 872
+  object 532
 .lcomm ls,4;.text;.set noreorder;usd $5,ls;fwd:
   exit 0
-  object 936
+  object 584
 .lcomm lb,16;.text;.set noreorder;usd $5,lb;fwd:
   exit 0
-  object 948
+  object 596
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usd $5,ld;fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usd $5,ld+0x12345;fwd:
   exit 0
-  object 956
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;usd $5,lsd;fwd:
   exit 0
-  object 952
+  object 596
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;usd $5,lsd+4;fwd:
   exit 0
-  object 964
+  object 608
 .text;.set noreorder;usd $5,fwd;fwd:
   exit 0
-  object 836
+  object 516
 absq = 0x12345;.text;.set noreorder;usd $5,absq;fwd:
   exit 0
-  object 792
+  object 472
 abss = 0x10;.text;.set noreorder;usd $5,abss;fwd:
   exit 0
-  object 784
+  object 464
 .text;usd $5,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;usd $5,ext+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;usd $5,ext-4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;usd $5,ext+0x7fff($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;usd $5,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;usd $5,ext+0x12345($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern es,4;.text;usd $5,es($6);fwd:
   exit 0
-  object 864
+  object 524
 .extern es,4;.text;usd $5,es+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .extern eb,16;.text;usd $5,eb($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;usd $5,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .comm cs,4;.text;usd $5,cs+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cb,16;.text;usd $5,cb($6);fwd:
   exit 0
-  object 876
+  object 536
 .lcomm ls,4;.text;usd $5,ls($6);fwd:
   exit 0
-  object 940
+  object 588
 .lcomm lb,16;.text;usd $5,lb($6);fwd:
   exit 0
-  object 952
+  object 600
 .data;.word 0;ld:	.word 0;.text;usd $5,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;usd $5,ld+0x12345($6);fwd:
   exit 0
-  object 960
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;usd $5,lsd($6);fwd:
   exit 0
-  object 956
+  object 600
 .sdata;.word 0;lsd:	.word 0;.text;usd $5,lsd+4($6);fwd:
   exit 0
-  object 968
+  object 612
 .text;usd $5,fwd($6);fwd:
   exit 0
-  object 840
+  object 520
 absq = 0x12345;.text;usd $5,absq($6);fwd:
   exit 0
-  object 796
+  object 476
 abss = 0x10;.text;usd $5,abss($6);fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;usd $5,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usd $5,ext+4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usd $5,ext-4($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usd $5,ext+0x7fff($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usd $5,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usd $5,ext+0x12345($6);fwd:
   exit 0
-  object 880
+  object 540
 .extern es,4;.text;.set noreorder;usd $5,es($6);fwd:
   exit 0
-  object 864
+  object 524
 .extern es,4;.text;.set noreorder;usd $5,es+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .extern eb,16;.text;.set noreorder;usd $5,eb($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;usd $5,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .comm cs,4;.text;.set noreorder;usd $5,cs+4($6);fwd:
   exit 0
-  object 876
+  object 536
 .comm cb,16;.text;.set noreorder;usd $5,cb($6);fwd:
   exit 0
-  object 876
+  object 536
 .lcomm ls,4;.text;.set noreorder;usd $5,ls($6);fwd:
   exit 0
-  object 940
+  object 588
 .lcomm lb,16;.text;.set noreorder;usd $5,lb($6);fwd:
   exit 0
-  object 952
+  object 600
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usd $5,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usd $5,ld+0x12345($6);fwd:
   exit 0
-  object 960
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;usd $5,lsd($6);fwd:
   exit 0
-  object 956
+  object 600
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;usd $5,lsd+4($6);fwd:
   exit 0
-  object 968
+  object 612
 .text;.set noreorder;usd $5,fwd($6);fwd:
   exit 0
-  object 840
+  object 520
 absq = 0x12345;.text;.set noreorder;usd $5,absq($6);fwd:
   exit 0
-  object 796
+  object 476
 abss = 0x10;.text;.set noreorder;usd $5,abss($6);fwd:
   exit 0
-  object 784
+  object 464
 .text;usd $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;ulwu $5,-9223372036854775808;fwd:
   exit 0
-  object 780
+  object 460
 .text;ulwu $5,-32768;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $5,-9223372036854775808;fwd:
   exit 0
-  object 780
+  object 460
 .text;.set noreorder;ulwu $5,-32768;fwd:
   exit 0
-  object 772
+  object 452
 .text;ulwu $5,-9223372036854775808($6);fwd:
   exit 0
-  object 784
+  object 464
 .text;ulwu $5,-32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulwu $5,32765($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulwu $5,-9223372036854775808($6);fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;ulwu $5,-32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $5,32765($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;ulwu $5,ext;fwd:
   exit 0
-  object 884
+  object 544
 .text;ulwu $5,ext+4;fwd:
   exit 0
-  object 884
+  object 544
 .text;ulwu $5,ext-4;fwd:
   exit 0
-  object 884
+  object 544
 .text;ulwu $5,ext+0x7fff;fwd:
   exit 0
-  object 884
+  object 544
 .text;ulwu $5,ext+0x8000;fwd:
   exit 0
-  object 884
+  object 544
 .text;ulwu $5,ext+0x12345;fwd:
   exit 0
-  object 884
+  object 544
 .extern es,4;.text;ulwu $5,es;fwd:
   exit 0
-  object 868
+  object 528
 .extern es,4;.text;ulwu $5,es+4;fwd:
   exit 0
-  object 880
+  object 540
 .extern eb,16;.text;ulwu $5,eb;fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;ulwu $5,cs;fwd:
   exit 0
-  object 868
+  object 528
 .comm cs,4;.text;ulwu $5,cs+4;fwd:
   exit 0
-  object 880
+  object 540
 .comm cb,16;.text;ulwu $5,cb;fwd:
   exit 0
-  object 880
+  object 540
 .lcomm ls,4;.text;ulwu $5,ls;fwd:
   exit 0
-  object 944
+  object 592
 .lcomm lb,16;.text;ulwu $5,lb;fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;ulwu $5,ld;fwd:
   exit 0
-  object 964
+  object 612
 .data;.word 0;ld:	.word 0;.text;ulwu $5,ld+0x12345;fwd:
   exit 0
-  object 964
+  object 612
 .sdata;.word 0;lsd:	.word 0;.text;ulwu $5,lsd;fwd:
   exit 0
-  object 960
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;ulwu $5,lsd+4;fwd:
   exit 0
-  object 972
+  object 616
 .text;ulwu $5,fwd;fwd:
   exit 0
-  object 844
+  object 524
 absq = 0x12345;.text;ulwu $5,absq;fwd:
   exit 0
-  object 800
+  object 480
 abss = 0x10;.text;ulwu $5,abss;fwd:
   exit 0
-  object 792
+  object 472
 .text;.set noreorder;ulwu $5,ext;fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulwu $5,ext+4;fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulwu $5,ext-4;fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulwu $5,ext+0x7fff;fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulwu $5,ext+0x8000;fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulwu $5,ext+0x12345;fwd:
   exit 0
-  object 884
+  object 544
 .extern es,4;.text;.set noreorder;ulwu $5,es;fwd:
   exit 0
-  object 868
+  object 528
 .extern es,4;.text;.set noreorder;ulwu $5,es+4;fwd:
   exit 0
-  object 880
+  object 540
 .extern eb,16;.text;.set noreorder;ulwu $5,eb;fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;ulwu $5,cs;fwd:
   exit 0
-  object 868
+  object 528
 .comm cs,4;.text;.set noreorder;ulwu $5,cs+4;fwd:
   exit 0
-  object 880
+  object 540
 .comm cb,16;.text;.set noreorder;ulwu $5,cb;fwd:
   exit 0
-  object 880
+  object 540
 .lcomm ls,4;.text;.set noreorder;ulwu $5,ls;fwd:
   exit 0
-  object 944
+  object 592
 .lcomm lb,16;.text;.set noreorder;ulwu $5,lb;fwd:
   exit 0
-  object 956
+  object 604
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulwu $5,ld;fwd:
   exit 0
-  object 964
+  object 612
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulwu $5,ld+0x12345;fwd:
   exit 0
-  object 964
+  object 612
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulwu $5,lsd;fwd:
   exit 0
-  object 960
+  object 604
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulwu $5,lsd+4;fwd:
   exit 0
-  object 972
+  object 616
 .text;.set noreorder;ulwu $5,fwd;fwd:
   exit 0
-  object 844
+  object 524
 absq = 0x12345;.text;.set noreorder;ulwu $5,absq;fwd:
   exit 0
-  object 800
+  object 480
 abss = 0x10;.text;.set noreorder;ulwu $5,abss;fwd:
   exit 0
-  object 792
+  object 472
 .text;ulwu $5,ext($6);fwd:
   exit 0
-  object 888
+  object 548
 .text;ulwu $5,ext+4($6);fwd:
   exit 0
-  object 888
+  object 548
 .text;ulwu $5,ext-4($6);fwd:
   exit 0
-  object 888
+  object 548
 .text;ulwu $5,ext+0x7fff($6);fwd:
   exit 0
-  object 888
+  object 548
 .text;ulwu $5,ext+0x8000($6);fwd:
   exit 0
-  object 888
+  object 548
 .text;ulwu $5,ext+0x12345($6);fwd:
   exit 0
-  object 888
+  object 548
 .extern es,4;.text;ulwu $5,es($6);fwd:
   exit 0
-  object 872
+  object 532
 .extern es,4;.text;ulwu $5,es+4($6);fwd:
   exit 0
-  object 884
+  object 544
 .extern eb,16;.text;ulwu $5,eb($6);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulwu $5,cs($6);fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;ulwu $5,cs+4($6);fwd:
   exit 0
-  object 884
+  object 544
 .comm cb,16;.text;ulwu $5,cb($6);fwd:
   exit 0
-  object 884
+  object 544
 .lcomm ls,4;.text;ulwu $5,ls($6);fwd:
   exit 0
-  object 948
+  object 596
 .lcomm lb,16;.text;ulwu $5,lb($6);fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;ulwu $5,ld($6);fwd:
   exit 0
-  object 968
+  object 616
 .data;.word 0;ld:	.word 0;.text;ulwu $5,ld+0x12345($6);fwd:
   exit 0
-  object 968
+  object 616
 .sdata;.word 0;lsd:	.word 0;.text;ulwu $5,lsd($6);fwd:
   exit 0
-  object 964
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;ulwu $5,lsd+4($6);fwd:
   exit 0
-  object 976
+  object 620
 .text;ulwu $5,fwd($6);fwd:
   exit 0
-  object 848
+  object 528
 absq = 0x12345;.text;ulwu $5,absq($6);fwd:
   exit 0
-  object 804
+  object 484
 abss = 0x10;.text;ulwu $5,abss($6);fwd:
   exit 0
-  object 792
+  object 472
 .text;.set noreorder;ulwu $5,ext($6);fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulwu $5,ext+4($6);fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulwu $5,ext-4($6);fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulwu $5,ext+0x7fff($6);fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulwu $5,ext+0x8000($6);fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulwu $5,ext+0x12345($6);fwd:
   exit 0
-  object 888
+  object 548
 .extern es,4;.text;.set noreorder;ulwu $5,es($6);fwd:
   exit 0
-  object 872
+  object 532
 .extern es,4;.text;.set noreorder;ulwu $5,es+4($6);fwd:
   exit 0
-  object 884
+  object 544
 .extern eb,16;.text;.set noreorder;ulwu $5,eb($6);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulwu $5,cs($6);fwd:
   exit 0
-  object 872
+  object 532
 .comm cs,4;.text;.set noreorder;ulwu $5,cs+4($6);fwd:
   exit 0
-  object 884
+  object 544
 .comm cb,16;.text;.set noreorder;ulwu $5,cb($6);fwd:
   exit 0
-  object 884
+  object 544
 .lcomm ls,4;.text;.set noreorder;ulwu $5,ls($6);fwd:
   exit 0
-  object 948
+  object 596
 .lcomm lb,16;.text;.set noreorder;ulwu $5,lb($6);fwd:
   exit 0
-  object 960
+  object 608
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulwu $5,ld($6);fwd:
   exit 0
-  object 968
+  object 616
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulwu $5,ld+0x12345($6);fwd:
   exit 0
-  object 968
+  object 616
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulwu $5,lsd($6);fwd:
   exit 0
-  object 964
+  object 608
 .sdata;.word 0;lsd:	.word 0;.text;.set noreorder;ulwu $5,lsd+4($6);fwd:
   exit 0
-  object 976
+  object 620
 .text;.set noreorder;ulwu $5,fwd($6);fwd:
   exit 0
-  object 848
+  object 528
 absq = 0x12345;.text;.set noreorder;ulwu $5,absq($6);fwd:
   exit 0
-  object 804
+  object 484
 abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 0
-  object 792
+  object 472
 .text;ulwu $5,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $5,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulw $5,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $5,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2313,25 +2313,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulw $5,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;ulw $5,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulw $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;ulw $0,32768;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ulw $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $0,32768;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;ulw $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $0,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2340,29 +2340,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulw $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;ulw $0,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulw $1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;ulw $1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ulw $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;ulw $1,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $1,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2371,13 +2371,13 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulw $1,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;ulw $1,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;.set noat;ulw $5,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $5,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2386,25 +2386,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulw $5,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;ulw $5,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulw $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;ulw $5,32768($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulw $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $5,32768($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulw $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $5,32768($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2413,25 +2413,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulw $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;ulw $5,32768($5);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulw $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;ulw $0,32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulw $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $0,32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulw $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $0,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2440,25 +2440,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulw $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;ulw $0,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulw $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;ulw $5,32768($0);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ulw $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $5,32768($0);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;ulw $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $5,32768($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2467,29 +2467,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulw $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;ulw $5,32768($0);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulw $1,3($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;ulw $1,32768($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulw $1,3($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $1,32768($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulw $1,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $1,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2498,29 +2498,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulw $1,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;ulw $1,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulw $5,3($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;ulw $5,32768($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulw $5,3($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $5,32768($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulw $5,3($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $5,32768($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2529,7 +2529,7 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulw $5,3($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;ulw $5,32768($1);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
@@ -2571,28 +2571,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulw $0,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;ulw $0,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;ulw $0,cs;fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;ulw $0,ld;fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noreorder;ulw $0,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;ulw $0,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;ulw $0,cs;fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulw $0,ld;fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noat;ulw $0,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2632,35 +2632,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulw $1,ext;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .text;ulw $1,ext+0x8000;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;ulw $1,cs;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;ulw $1,ld;fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 956
+  object 604
 .text;.set noreorder;ulw $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;ulw $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;ulw $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulw $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 956
+  object 604
 .text;.set noat;ulw $1,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2735,28 +2735,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulw $5,ext($5);fwd:
   exit 0
-  object 880
+  object 540
 .text;ulw $5,ext+0x8000($5);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;ulw $5,cs($5);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;ulw $5,ld($5);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;ulw $5,ext($5);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;ulw $5,ext+0x8000($5);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;ulw $5,cs($5);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulw $5,ld($5);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noat;ulw $5,ext($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2795,28 +2795,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulw $0,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;ulw $0,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;ulw $0,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;ulw $0,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;ulw $0,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;ulw $0,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;ulw $0,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulw $0,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noat;ulw $0,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2855,28 +2855,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulw $5,ext($0);fwd:
   exit 0
-  object 876
+  object 536
 .text;ulw $5,ext+0x8000($0);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;ulw $5,cs($0);fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;ulw $5,ld($0);fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noreorder;ulw $5,ext($0);fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;ulw $5,ext+0x8000($0);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;ulw $5,cs($0);fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulw $5,ld($0);fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noat;ulw $5,ext($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2916,35 +2916,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulw $1,ext($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;ulw $1,ext+0x8000($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;ulw $1,cs($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;ulw $1,ld($6);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;ulw $1,ext($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;ulw $1,ext+0x8000($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;ulw $1,cs($6);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulw $1,ld($6);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noat;ulw $1,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -2984,35 +2984,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulw $5,ext($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;ulw $5,ext+0x8000($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;ulw $5,cs($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;ulw $5,ld($1);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;ulw $5,ext($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;ulw $5,ext+0x8000($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;ulw $5,cs($1);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulw $5,ld($1);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noat;ulw $5,ext($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3051,95 +3051,95 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noat;ulw $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;ulw $5,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;ulw $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;ulw $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;ulw $5,($5);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;ulw $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;ulw $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;ulw $0,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;ulw $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;ulw $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;ulw $5,($0);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;ulw $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;ulw $1,($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $1,($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $1,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;ulw $1,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;ulw $1,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;ulw $5,($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;ulw $5,($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulw $5,($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;ulw $5,($1);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;ulw $5,($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $5,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $5,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3148,25 +3148,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usw $5,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usw $5,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usw $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;usw $0,32768;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;usw $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $0,32768;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;usw $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $0,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3175,29 +3175,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usw $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usw $0,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usw $1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;usw $1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;usw $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;usw $1,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $1,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3206,13 +3206,13 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usw $1,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usw $1,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;.set noat;usw $5,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $5,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3221,25 +3221,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usw $5,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usw $5,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usw $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;usw $5,32768($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;usw $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $5,32768($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;usw $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $5,32768($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3248,25 +3248,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usw $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usw $5,32768($5);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usw $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;usw $0,32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;usw $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $0,32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;usw $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $0,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3275,25 +3275,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usw $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usw $0,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usw $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;usw $5,32768($0);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;usw $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $5,32768($0);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;usw $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $5,32768($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3302,29 +3302,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usw $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usw $5,32768($0);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usw $1,3($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;usw $1,32768($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;usw $1,3($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $1,32768($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;usw $1,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $1,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3333,29 +3333,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usw $1,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usw $1,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usw $5,3($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;usw $5,32768($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;usw $5,3($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $5,32768($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;usw $5,3($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $5,32768($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3364,7 +3364,7 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usw $5,3($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usw $5,32768($1);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
@@ -3406,28 +3406,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;usw $0,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;usw $0,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;usw $0,cs;fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;usw $0,ld;fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noreorder;usw $0,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usw $0,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;usw $0,cs;fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usw $0,ld;fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noat;usw $0,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3467,35 +3467,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;usw $1,ext;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .text;usw $1,ext+0x8000;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;usw $1,cs;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;usw $1,ld;fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 956
+  object 604
 .text;.set noreorder;usw $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usw $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;usw $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usw $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 956
+  object 604
 .text;.set noat;usw $1,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3570,28 +3570,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;usw $5,ext($5);fwd:
   exit 0
-  object 880
+  object 540
 .text;usw $5,ext+0x8000($5);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;usw $5,cs($5);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;usw $5,ld($5);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;usw $5,ext($5);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usw $5,ext+0x8000($5);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;usw $5,cs($5);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usw $5,ld($5);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noat;usw $5,ext($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3630,28 +3630,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;usw $0,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;usw $0,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;usw $0,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;usw $0,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;usw $0,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usw $0,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;usw $0,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usw $0,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noat;usw $0,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3690,28 +3690,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;usw $5,ext($0);fwd:
   exit 0
-  object 876
+  object 536
 .text;usw $5,ext+0x8000($0);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;usw $5,cs($0);fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;usw $5,ld($0);fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noreorder;usw $5,ext($0);fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usw $5,ext+0x8000($0);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;usw $5,cs($0);fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usw $5,ld($0);fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noat;usw $5,ext($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3751,35 +3751,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;usw $1,ext($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;usw $1,ext+0x8000($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;usw $1,cs($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;usw $1,ld($6);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;usw $1,ext($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usw $1,ext+0x8000($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;usw $1,cs($6);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usw $1,ld($6);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noat;usw $1,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3819,35 +3819,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;usw $5,ext($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;usw $5,ext+0x8000($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;usw $5,cs($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;usw $5,ld($1);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;usw $5,ext($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usw $5,ext+0x8000($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;usw $5,cs($1);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usw $5,ld($1);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noat;usw $5,ext($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3886,92 +3886,92 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noat;usw $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;usw $5,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;usw $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;usw $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;usw $5,($5);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;usw $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;usw $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;usw $0,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;usw $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;usw $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;usw $5,($0);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;usw $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;usw $1,($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $1,($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $1,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;usw $1,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;usw $1,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;usw $5,($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usw $5,($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;usw $5,($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;usw $5,($1);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;usw $5,($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulh $5,3;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -3983,16 +3983,16 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulh $0,3;fwd:
   exit 0
-  object 772
+  object 452
 .text;ulh $0,32768;fwd:
   exit 0
-  object 780
+  object 460
 .text;.set noreorder;ulh $0,3;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $0,32768;fwd:
   exit 0
-  object 780
+  object 460
 .text;.set noat;ulh $0,3;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4005,19 +4005,19 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulh $1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;ulh $1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 780
+  object 460
 .text;.set noreorder;ulh $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 780
+  object 460
 .text;.set noat;ulh $1,3;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4039,16 +4039,16 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulh $5,3($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulh $5,32768($5);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulh $5,3($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $5,32768($5);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulh $5,3($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4060,16 +4060,16 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulh $0,3($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulh $0,32768($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulh $0,3($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $0,32768($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulh $0,3($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4081,16 +4081,16 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulh $5,3($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulh $5,32768($0);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulh $5,3($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $5,32768($0);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulh $5,3($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4103,19 +4103,19 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulh $1,3($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;ulh $1,32768($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulh $1,3($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $1,32768($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulh $1,3($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4129,19 +4129,19 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulh $5,3($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;ulh $5,32768($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulh $5,3($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $5,32768($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulh $5,3($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4190,28 +4190,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulh $0,ext;fwd:
   exit 0
-  object 888
+  object 548
 .text;ulh $0,ext+0x8000;fwd:
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;ulh $0,cs;fwd:
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;ulh $0,ld;fwd:
   exit 0
-  object 968
+  object 616
 .text;.set noreorder;ulh $0,ext;fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulh $0,ext+0x8000;fwd:
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;.set noreorder;ulh $0,cs;fwd:
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulh $0,ld;fwd:
   exit 0
-  object 968
+  object 616
 .text;.set noat;ulh $0,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4251,35 +4251,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulh $1,ext;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .text;ulh $1,ext+0x8000;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;ulh $1,cs;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;ulh $1,ld;fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 968
+  object 616
 .text;.set noreorder;ulh $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulh $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;.set noreorder;ulh $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulh $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 968
+  object 616
 .text;.set noat;ulh $1,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4358,28 +4358,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulh $5,ext($5);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulh $5,ext+0x8000($5);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulh $5,cs($5);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulh $5,ld($5);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulh $5,ext($5);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulh $5,ext+0x8000($5);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulh $5,cs($5);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulh $5,ld($5);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulh $5,ext($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4418,28 +4418,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulh $0,ext($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulh $0,ext+0x8000($6);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulh $0,cs($6);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulh $0,ld($6);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulh $0,ext($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulh $0,ext+0x8000($6);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulh $0,cs($6);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulh $0,ld($6);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulh $0,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4478,28 +4478,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulh $5,ext($0);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulh $5,ext+0x8000($0);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulh $5,cs($0);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulh $5,ld($0);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulh $5,ext($0);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulh $5,ext+0x8000($0);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulh $5,cs($0);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulh $5,ld($0);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulh $5,ext($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4539,35 +4539,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulh $1,ext($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .text;ulh $1,ext+0x8000($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulh $1,cs($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulh $1,ld($6);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulh $1,ext($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulh $1,ext+0x8000($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulh $1,cs($6);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulh $1,ld($6);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulh $1,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4611,35 +4611,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulh $5,ext($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .text;ulh $5,ext+0x8000($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulh $5,cs($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulh $5,ld($1);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulh $5,ext($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulh $5,ext+0x8000($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulh $5,cs($1);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulh $5,ld($1);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulh $5,ext($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4691,10 +4691,10 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulh $5,($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $5,($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulh $5,($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4706,10 +4706,10 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulh $0,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $0,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulh $0,($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4721,10 +4721,10 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulh $5,($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $5,($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulh $5,($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4737,11 +4737,11 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulh $1,($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $1,($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulh $1,($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4755,11 +4755,11 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulh $5,($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulh $5,($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulh $5,($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4781,16 +4781,16 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulhu $0,3;fwd:
   exit 0
-  object 772
+  object 452
 .text;ulhu $0,32768;fwd:
   exit 0
-  object 780
+  object 460
 .text;.set noreorder;ulhu $0,3;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $0,32768;fwd:
   exit 0
-  object 780
+  object 460
 .text;.set noat;ulhu $0,3;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4803,19 +4803,19 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulhu $1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;ulhu $1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 780
+  object 460
 .text;.set noreorder;ulhu $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 780
+  object 460
 .text;.set noat;ulhu $1,3;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4837,16 +4837,16 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulhu $5,3($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulhu $5,32768($5);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulhu $5,3($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $5,32768($5);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulhu $5,3($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4858,16 +4858,16 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulhu $0,3($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulhu $0,32768($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulhu $0,3($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $0,32768($6);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulhu $0,3($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4879,16 +4879,16 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulhu $5,3($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulhu $5,32768($0);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulhu $5,3($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $5,32768($0);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulhu $5,3($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4901,19 +4901,19 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulhu $1,3($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;ulhu $1,32768($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulhu $1,3($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $1,32768($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulhu $1,3($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4927,19 +4927,19 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulhu $5,3($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;ulhu $5,32768($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulhu $5,3($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $5,32768($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulhu $5,3($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -4988,28 +4988,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulhu $0,ext;fwd:
   exit 0
-  object 888
+  object 548
 .text;ulhu $0,ext+0x8000;fwd:
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;ulhu $0,cs;fwd:
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;ulhu $0,ld;fwd:
   exit 0
-  object 968
+  object 616
 .text;.set noreorder;ulhu $0,ext;fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulhu $0,ext+0x8000;fwd:
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;.set noreorder;ulhu $0,cs;fwd:
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulhu $0,ld;fwd:
   exit 0
-  object 968
+  object 616
 .text;.set noat;ulhu $0,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5049,35 +5049,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulhu $1,ext;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .text;ulhu $1,ext+0x8000;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;ulhu $1,cs;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;ulhu $1,ld;fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 968
+  object 616
 .text;.set noreorder;ulhu $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulhu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;.set noreorder;ulhu $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulhu $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 968
+  object 616
 .text;.set noat;ulhu $1,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5156,28 +5156,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulhu $5,ext($5);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulhu $5,ext+0x8000($5);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulhu $5,cs($5);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulhu $5,ld($5);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulhu $5,ext($5);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulhu $5,ext+0x8000($5);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulhu $5,cs($5);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulhu $5,ld($5);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulhu $5,ext($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5216,28 +5216,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulhu $0,ext($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulhu $0,ext+0x8000($6);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulhu $0,cs($6);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulhu $0,ld($6);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulhu $0,ext($6);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulhu $0,ext+0x8000($6);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulhu $0,cs($6);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulhu $0,ld($6);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulhu $0,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5276,28 +5276,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulhu $5,ext($0);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulhu $5,ext+0x8000($0);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulhu $5,cs($0);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulhu $5,ld($0);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulhu $5,ext($0);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulhu $5,ext+0x8000($0);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulhu $5,cs($0);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulhu $5,ld($0);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulhu $5,ext($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5337,35 +5337,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulhu $1,ext($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .text;ulhu $1,ext+0x8000($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulhu $1,cs($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulhu $1,ld($6);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulhu $1,ext($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulhu $1,ext+0x8000($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulhu $1,cs($6);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulhu $1,ld($6);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulhu $1,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5409,35 +5409,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulhu $5,ext($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .text;ulhu $5,ext+0x8000($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulhu $5,cs($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulhu $5,ld($1);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulhu $5,ext($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulhu $5,ext+0x8000($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulhu $5,cs($1);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulhu $5,ld($1);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulhu $5,ext($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5489,10 +5489,10 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulhu $5,($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $5,($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulhu $5,($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5504,10 +5504,10 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulhu $0,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $0,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulhu $0,($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5519,10 +5519,10 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulhu $5,($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $5,($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulhu $5,($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5535,11 +5535,11 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulhu $1,($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $1,($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulhu $1,($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5553,11 +5553,11 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulhu $5,($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulhu $5,($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulhu $5,($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5579,16 +5579,16 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ush $0,3;fwd:
   exit 0
-  object 768
+  object 448
 .text;ush $0,32768;fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;ush $0,3;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $0,32768;fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noat;ush $0,3;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5601,19 +5601,19 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ush $1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;ush $1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;ush $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 784
+  object 464
 .text;.set noat;ush $1,3;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5634,16 +5634,16 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ush $5,3($5);fwd:
   exit 0
-  object 768
+  object 448
 .text;ush $5,32768($5);fwd:
   exit 0
-  object 788
+  object 468
 .text;.set noreorder;ush $5,3($5);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $5,32768($5);fwd:
   exit 0
-  object 788
+  object 468
 .text;.set noat;ush $5,3($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5655,16 +5655,16 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ush $0,3($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;ush $0,32768($6);fwd:
   exit 0
-  object 788
+  object 468
 .text;.set noreorder;ush $0,3($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $0,32768($6);fwd:
   exit 0
-  object 788
+  object 468
 .text;.set noat;ush $0,3($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5676,16 +5676,16 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ush $5,3($0);fwd:
   exit 0
-  object 768
+  object 448
 .text;ush $5,32768($0);fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noreorder;ush $5,3($0);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $5,32768($0);fwd:
   exit 0
-  object 784
+  object 464
 .text;.set noat;ush $5,3($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5698,19 +5698,19 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ush $1,3($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;ush $1,32768($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 788
+  object 468
 .text;.set noreorder;ush $1,3($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $1,32768($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 788
+  object 468
 .text;.set noat;ush $1,3($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5723,19 +5723,19 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ush $5,3($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;ush $5,32768($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 788
+  object 468
 .text;.set noreorder;ush $5,3($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $5,32768($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 788
+  object 468
 .text;.set noat;ush $5,3($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5783,28 +5783,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ush $0,ext;fwd:
   exit 0
-  object 892
+  object 552
 .text;ush $0,ext+0x8000;fwd:
   exit 0
-  object 892
+  object 552
 .comm cs,4;.text;ush $0,cs;fwd:
   exit 0
-  object 876
+  object 536
 .data;.word 0;ld:	.word 0;.text;ush $0,ld;fwd:
   exit 0
-  object 972
+  object 620
 .text;.set noreorder;ush $0,ext;fwd:
   exit 0
-  object 892
+  object 552
 .text;.set noreorder;ush $0,ext+0x8000;fwd:
   exit 0
-  object 892
+  object 552
 .comm cs,4;.text;.set noreorder;ush $0,cs;fwd:
   exit 0
-  object 876
+  object 536
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ush $0,ld;fwd:
   exit 0
-  object 972
+  object 620
 .text;.set noat;ush $0,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5844,35 +5844,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ush $1,ext;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 892
+  object 552
 .text;ush $1,ext+0x8000;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 892
+  object 552
 .comm cs,4;.text;ush $1,cs;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .data;.word 0;ld:	.word 0;.text;ush $1,ld;fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 972
+  object 620
 .text;.set noreorder;ush $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 892
+  object 552
 .text;.set noreorder;ush $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 892
+  object 552
 .comm cs,4;.text;.set noreorder;ush $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ush $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 972
+  object 620
 .text;.set noat;ush $1,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -5947,28 +5947,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ush $5,ext($5);fwd:
   exit 0
-  object 896
+  object 556
 .text;ush $5,ext+0x8000($5);fwd:
   exit 0
-  object 896
+  object 556
 .comm cs,4;.text;ush $5,cs($5);fwd:
   exit 0
-  object 880
+  object 540
 .data;.word 0;ld:	.word 0;.text;ush $5,ld($5);fwd:
   exit 0
-  object 976
+  object 624
 .text;.set noreorder;ush $5,ext($5);fwd:
   exit 0
-  object 896
+  object 556
 .text;.set noreorder;ush $5,ext+0x8000($5);fwd:
   exit 0
-  object 896
+  object 556
 .comm cs,4;.text;.set noreorder;ush $5,cs($5);fwd:
   exit 0
-  object 880
+  object 540
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ush $5,ld($5);fwd:
   exit 0
-  object 976
+  object 624
 .text;.set noat;ush $5,ext($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6007,28 +6007,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ush $0,ext($6);fwd:
   exit 0
-  object 896
+  object 556
 .text;ush $0,ext+0x8000($6);fwd:
   exit 0
-  object 896
+  object 556
 .comm cs,4;.text;ush $0,cs($6);fwd:
   exit 0
-  object 880
+  object 540
 .data;.word 0;ld:	.word 0;.text;ush $0,ld($6);fwd:
   exit 0
-  object 976
+  object 624
 .text;.set noreorder;ush $0,ext($6);fwd:
   exit 0
-  object 896
+  object 556
 .text;.set noreorder;ush $0,ext+0x8000($6);fwd:
   exit 0
-  object 896
+  object 556
 .comm cs,4;.text;.set noreorder;ush $0,cs($6);fwd:
   exit 0
-  object 880
+  object 540
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ush $0,ld($6);fwd:
   exit 0
-  object 976
+  object 624
 .text;.set noat;ush $0,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6067,28 +6067,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ush $5,ext($0);fwd:
   exit 0
-  object 892
+  object 552
 .text;ush $5,ext+0x8000($0);fwd:
   exit 0
-  object 892
+  object 552
 .comm cs,4;.text;ush $5,cs($0);fwd:
   exit 0
-  object 876
+  object 536
 .data;.word 0;ld:	.word 0;.text;ush $5,ld($0);fwd:
   exit 0
-  object 972
+  object 620
 .text;.set noreorder;ush $5,ext($0);fwd:
   exit 0
-  object 892
+  object 552
 .text;.set noreorder;ush $5,ext+0x8000($0);fwd:
   exit 0
-  object 892
+  object 552
 .comm cs,4;.text;.set noreorder;ush $5,cs($0);fwd:
   exit 0
-  object 876
+  object 536
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ush $5,ld($0);fwd:
   exit 0
-  object 972
+  object 620
 .text;.set noat;ush $5,ext($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6128,35 +6128,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ush $1,ext($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 896
+  object 556
 .text;ush $1,ext+0x8000($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 896
+  object 556
 .comm cs,4;.text;ush $1,cs($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .data;.word 0;ld:	.word 0;.text;ush $1,ld($6);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 976
+  object 624
 .text;.set noreorder;ush $1,ext($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 896
+  object 556
 .text;.set noreorder;ush $1,ext+0x8000($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 896
+  object 556
 .comm cs,4;.text;.set noreorder;ush $1,cs($6);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ush $1,ld($6);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 976
+  object 624
 .text;.set noat;ush $1,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6196,35 +6196,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ush $5,ext($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 896
+  object 556
 .text;ush $5,ext+0x8000($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 896
+  object 556
 .comm cs,4;.text;ush $5,cs($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .data;.word 0;ld:	.word 0;.text;ush $5,ld($1);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 976
+  object 624
 .text;.set noreorder;ush $5,ext($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 896
+  object 556
 .text;.set noreorder;ush $5,ext+0x8000($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 896
+  object 556
 .comm cs,4;.text;.set noreorder;ush $5,cs($1);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ush $5,ld($1);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 976
+  object 624
 .text;.set noat;ush $5,ext($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6272,10 +6272,10 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ush $5,($5);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $5,($5);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;ush $5,($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6287,10 +6287,10 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ush $0,($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $0,($6);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;ush $0,($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6302,10 +6302,10 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ush $5,($0);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $5,($0);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;ush $5,($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6318,11 +6318,11 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ush $1,($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $1,($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;ush $1,($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6335,11 +6335,11 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ush $5,($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;ush $5,($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;ush $5,($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6351,7 +6351,7 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noat;uld $5,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $5,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6360,25 +6360,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;uld $5,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;uld $5,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;uld $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;uld $0,32768;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;uld $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $0,32768;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;uld $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $0,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6387,29 +6387,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;uld $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;uld $0,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;uld $1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;uld $1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;uld $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;uld $1,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $1,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6418,13 +6418,13 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;uld $1,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;uld $1,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;.set noat;uld $5,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $5,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6433,25 +6433,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;uld $5,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;uld $5,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;uld $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;uld $5,32768($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;uld $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $5,32768($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;uld $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $5,32768($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6460,25 +6460,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;uld $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;uld $5,32768($5);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;uld $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;uld $0,32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;uld $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $0,32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;uld $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $0,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6487,25 +6487,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;uld $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;uld $0,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;uld $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;uld $5,32768($0);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;uld $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $5,32768($0);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;uld $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $5,32768($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6514,29 +6514,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;uld $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;uld $5,32768($0);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;uld $1,3($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;uld $1,32768($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;uld $1,3($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $1,32768($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;uld $1,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $1,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6545,29 +6545,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;uld $1,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;uld $1,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;uld $5,3($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;uld $5,32768($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;uld $5,3($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $5,32768($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;uld $5,3($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $5,32768($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6576,7 +6576,7 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;uld $5,3($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;uld $5,32768($1);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
@@ -6618,28 +6618,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;uld $0,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;uld $0,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;uld $0,cs;fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;uld $0,ld;fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noreorder;uld $0,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;uld $0,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;uld $0,cs;fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;.set noreorder;uld $0,ld;fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noat;uld $0,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6679,35 +6679,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;uld $1,ext;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .text;uld $1,ext+0x8000;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;uld $1,cs;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;uld $1,ld;fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 956
+  object 604
 .text;.set noreorder;uld $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;uld $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;uld $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;.set noreorder;uld $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 956
+  object 604
 .text;.set noat;uld $1,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6782,28 +6782,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;uld $5,ext($5);fwd:
   exit 0
-  object 880
+  object 540
 .text;uld $5,ext+0x8000($5);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;uld $5,cs($5);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;uld $5,ld($5);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;uld $5,ext($5);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;uld $5,ext+0x8000($5);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;uld $5,cs($5);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;uld $5,ld($5);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noat;uld $5,ext($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6842,28 +6842,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;uld $0,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;uld $0,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;uld $0,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;uld $0,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;uld $0,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;uld $0,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;uld $0,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;uld $0,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noat;uld $0,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6902,28 +6902,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;uld $5,ext($0);fwd:
   exit 0
-  object 876
+  object 536
 .text;uld $5,ext+0x8000($0);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;uld $5,cs($0);fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;uld $5,ld($0);fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noreorder;uld $5,ext($0);fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;uld $5,ext+0x8000($0);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;uld $5,cs($0);fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;.set noreorder;uld $5,ld($0);fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noat;uld $5,ext($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -6963,35 +6963,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;uld $1,ext($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;uld $1,ext+0x8000($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;uld $1,cs($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;uld $1,ld($6);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;uld $1,ext($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;uld $1,ext+0x8000($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;uld $1,cs($6);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;uld $1,ld($6);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noat;uld $1,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7031,35 +7031,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;uld $5,ext($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;uld $5,ext+0x8000($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;uld $5,cs($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;uld $5,ld($1);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;uld $5,ext($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;uld $5,ext+0x8000($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;uld $5,cs($1);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;uld $5,ld($1);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noat;uld $5,ext($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7098,95 +7098,95 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noat;uld $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;uld $5,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;uld $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;uld $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;uld $5,($5);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;uld $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;uld $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;uld $0,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;uld $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;uld $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;uld $5,($0);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;uld $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;uld $1,($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $1,($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $1,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;uld $1,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;uld $1,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;uld $5,($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;uld $5,($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;uld $5,($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;uld $5,($1);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;uld $5,($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $5,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $5,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7195,25 +7195,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usd $5,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usd $5,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usd $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;usd $0,32768;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;usd $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $0,32768;fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;usd $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $0,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7222,29 +7222,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usd $0,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usd $0,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usd $1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;usd $1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;usd $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 768
+  object 448
 .text;.set noat;usd $1,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $1,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7253,13 +7253,13 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usd $1,3;fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usd $1,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;.set noat;usd $5,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $5,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7268,25 +7268,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usd $5,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usd $5,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usd $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;usd $5,32768($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;usd $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $5,32768($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;usd $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $5,32768($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7295,25 +7295,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usd $5,3($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usd $5,32768($5);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usd $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;usd $0,32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;usd $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $0,32768($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;usd $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $0,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7322,25 +7322,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usd $0,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usd $0,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usd $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;usd $5,32768($0);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noreorder;usd $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $5,32768($0);fwd:
   exit 0
-  object 768
+  object 448
 .text;.set noat;usd $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $5,32768($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7349,29 +7349,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usd $5,3($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usd $5,32768($0);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usd $1,3($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;usd $1,32768($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;usd $1,3($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $1,32768($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;usd $1,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $1,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7380,29 +7380,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usd $1,3($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usd $1,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;usd $5,3($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;usd $5,32768($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;usd $5,3($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $5,32768($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;usd $5,3($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $5,32768($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7411,7 +7411,7 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;usd $5,3($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;.set noat;usd $5,32768($1);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
@@ -7453,28 +7453,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;usd $0,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;usd $0,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;usd $0,cs;fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;usd $0,ld;fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noreorder;usd $0,ext;fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usd $0,ext+0x8000;fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;usd $0,cs;fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usd $0,ld;fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noat;usd $0,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7514,35 +7514,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;usd $1,ext;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .text;usd $1,ext+0x8000;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;usd $1,cs;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;usd $1,ld;fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 956
+  object 604
 .text;.set noreorder;usd $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usd $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;usd $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usd $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 956
+  object 604
 .text;.set noat;usd $1,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7617,28 +7617,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;usd $5,ext($5);fwd:
   exit 0
-  object 880
+  object 540
 .text;usd $5,ext+0x8000($5);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;usd $5,cs($5);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;usd $5,ld($5);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;usd $5,ext($5);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usd $5,ext+0x8000($5);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;usd $5,cs($5);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usd $5,ld($5);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noat;usd $5,ext($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7677,28 +7677,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;usd $0,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;usd $0,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;usd $0,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;usd $0,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;usd $0,ext($6);fwd:
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usd $0,ext+0x8000($6);fwd:
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;usd $0,cs($6);fwd:
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usd $0,ld($6);fwd:
   exit 0
-  object 960
+  object 608
 .text;.set noat;usd $0,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7737,28 +7737,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;usd $5,ext($0);fwd:
   exit 0
-  object 876
+  object 536
 .text;usd $5,ext+0x8000($0);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;usd $5,cs($0);fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;usd $5,ld($0);fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noreorder;usd $5,ext($0);fwd:
   exit 0
-  object 876
+  object 536
 .text;.set noreorder;usd $5,ext+0x8000($0);fwd:
   exit 0
-  object 876
+  object 536
 .comm cs,4;.text;.set noreorder;usd $5,cs($0);fwd:
   exit 0
-  object 860
+  object 520
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usd $5,ld($0);fwd:
   exit 0
-  object 956
+  object 604
 .text;.set noat;usd $5,ext($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7798,35 +7798,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;usd $1,ext($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;usd $1,ext+0x8000($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;usd $1,cs($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;usd $1,ld($6);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;usd $1,ext($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usd $1,ext+0x8000($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;usd $1,cs($6);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usd $1,ld($6);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noat;usd $1,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7866,35 +7866,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;usd $5,ext($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;usd $5,ext+0x8000($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;usd $5,cs($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;usd $5,ld($1);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noreorder;usd $5,ext($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .text;.set noreorder;usd $5,ext+0x8000($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 880
+  object 540
 .comm cs,4;.text;.set noreorder;usd $5,cs($1);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 864
+  object 524
 .data;.word 0;ld:	.word 0;.text;.set noreorder;usd $5,ld($1);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 960
+  object 608
 .text;.set noat;usd $5,ext($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -7933,95 +7933,95 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noat;usd $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;usd $5,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;usd $5,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;usd $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;usd $5,($5);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;usd $5,($5);fwd:
   exit 0
-  object 764
+  object 444
 .text;usd $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;usd $0,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;usd $0,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;usd $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;usd $5,($0);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;usd $5,($0);fwd:
   exit 0
-  object 764
+  object 444
 .text;usd $1,($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $1,($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $1,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;usd $1,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;usd $1,($6);fwd:
   exit 0
-  object 764
+  object 444
 .text;usd $5,($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noreorder;usd $5,($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 764
+  object 444
 .text;.set noat;usd $5,($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set nomacro;usd $5,($1);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;usd $5,($1);fwd:
   exit 0
-  object 764
+  object 444
 .text;.set noat;ulwu $5,3;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $5,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8030,25 +8030,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulwu $5,3;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;.set noat;ulwu $5,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulwu $0,3;fwd:
   exit 0
-  object 772
+  object 452
 .text;ulwu $0,32768;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulwu $0,3;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $0,32768;fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulwu $0,3;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $0,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8057,29 +8057,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulwu $0,3;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;.set noat;ulwu $0,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulwu $1,3;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;ulwu $1,32768;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulwu $1,3;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $1,32768;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulwu $1,3;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $1,32768;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8088,13 +8088,13 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulwu $1,3;fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;.set noat;ulwu $1,32768;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;.set noat;ulwu $5,3($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $5,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8103,25 +8103,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulwu $5,3($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;.set noat;ulwu $5,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulwu $5,3($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulwu $5,32768($5);fwd:
   exit 0
-  object 780
+  object 460
 .text;.set noreorder;ulwu $5,3($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $5,32768($5);fwd:
   exit 0
-  object 780
+  object 460
 .text;.set noat;ulwu $5,3($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $5,32768($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8130,25 +8130,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulwu $5,3($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;.set noat;ulwu $5,32768($5);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulwu $0,3($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulwu $0,32768($6);fwd:
   exit 0
-  object 780
+  object 460
 .text;.set noreorder;ulwu $0,3($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $0,32768($6);fwd:
   exit 0
-  object 780
+  object 460
 .text;.set noat;ulwu $0,3($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $0,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8157,25 +8157,25 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulwu $0,3($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;.set noat;ulwu $0,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulwu $5,3($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulwu $5,32768($0);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noreorder;ulwu $5,3($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $5,32768($0);fwd:
   exit 0
-  object 776
+  object 456
 .text;.set noat;ulwu $5,3($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $5,32768($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8184,29 +8184,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulwu $5,3($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;.set noat;ulwu $5,32768($0);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulwu $1,3($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;ulwu $1,32768($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 780
+  object 460
 .text;.set noreorder;ulwu $1,3($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $1,32768($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 780
+  object 460
 .text;.set noat;ulwu $1,3($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $1,32768($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8215,29 +8215,29 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulwu $1,3($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;.set noat;ulwu $1,32768($6);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
 .text;ulwu $5,3($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;ulwu $5,32768($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 780
+  object 460
 .text;.set noreorder;ulwu $5,3($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $5,32768($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 780
+  object 460
 .text;.set noat;ulwu $5,3($1);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $5,32768($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8246,7 +8246,7 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noreorder;.set noat;ulwu $5,3($1);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;.set noat;ulwu $5,32768($1);fwd:
   msg p.s(5) : Error : Assembler does not have AT register available
   exit 3
@@ -8288,28 +8288,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulwu $0,ext;fwd:
   exit 0
-  object 884
+  object 544
 .text;ulwu $0,ext+0x8000;fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulwu $0,cs;fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulwu $0,ld;fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulwu $0,ext;fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulwu $0,ext+0x8000;fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulwu $0,cs;fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulwu $0,ld;fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulwu $0,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8349,35 +8349,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulwu $1,ext;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .text;ulwu $1,ext+0x8000;fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulwu $1,cs;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulwu $1,ld;fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulwu $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulwu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulwu $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulwu $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulwu $1,ext;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8452,28 +8452,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulwu $5,ext($5);fwd:
   exit 0
-  object 888
+  object 548
 .text;ulwu $5,ext+0x8000($5);fwd:
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;ulwu $5,cs($5);fwd:
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;ulwu $5,ld($5);fwd:
   exit 0
-  object 968
+  object 616
 .text;.set noreorder;ulwu $5,ext($5);fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulwu $5,ext+0x8000($5);fwd:
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;.set noreorder;ulwu $5,cs($5);fwd:
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulwu $5,ld($5);fwd:
   exit 0
-  object 968
+  object 616
 .text;.set noat;ulwu $5,ext($5);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8512,28 +8512,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulwu $0,ext($6);fwd:
   exit 0
-  object 888
+  object 548
 .text;ulwu $0,ext+0x8000($6);fwd:
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;ulwu $0,cs($6);fwd:
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;ulwu $0,ld($6);fwd:
   exit 0
-  object 968
+  object 616
 .text;.set noreorder;ulwu $0,ext($6);fwd:
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulwu $0,ext+0x8000($6);fwd:
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;.set noreorder;ulwu $0,cs($6);fwd:
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulwu $0,ld($6);fwd:
   exit 0
-  object 968
+  object 616
 .text;.set noat;ulwu $0,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8572,28 +8572,28 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;ulwu $5,ext($0);fwd:
   exit 0
-  object 884
+  object 544
 .text;ulwu $5,ext+0x8000($0);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;ulwu $5,cs($0);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;ulwu $5,ld($0);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noreorder;ulwu $5,ext($0);fwd:
   exit 0
-  object 884
+  object 544
 .text;.set noreorder;ulwu $5,ext+0x8000($0);fwd:
   exit 0
-  object 884
+  object 544
 .comm cs,4;.text;.set noreorder;ulwu $5,cs($0);fwd:
   exit 0
-  object 868
+  object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulwu $5,ld($0);fwd:
   exit 0
-  object 964
+  object 612
 .text;.set noat;ulwu $5,ext($0);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8633,35 +8633,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulwu $1,ext($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .text;ulwu $1,ext+0x8000($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;ulwu $1,cs($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;ulwu $1,ld($6);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 968
+  object 616
 .text;.set noreorder;ulwu $1,ext($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulwu $1,ext+0x8000($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;.set noreorder;ulwu $1,cs($6);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulwu $1,ld($6);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 968
+  object 616
 .text;.set noat;ulwu $1,ext($6);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8701,35 +8701,35 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
 .text;ulwu $5,ext($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .text;ulwu $5,ext+0x8000($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;ulwu $5,cs($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;ulwu $5,ld($1);fwd:
   msg p.s(6) : Warning : Use of AT register
   exit 0
-  object 968
+  object 616
 .text;.set noreorder;ulwu $5,ext($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .text;.set noreorder;ulwu $5,ext+0x8000($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 888
+  object 548
 .comm cs,4;.text;.set noreorder;ulwu $5,cs($1);fwd:
   msg p.s(5) : Warning : Use of AT register
   exit 0
-  object 872
+  object 532
 .data;.word 0;ld:	.word 0;.text;.set noreorder;ulwu $5,ld($1);fwd:
   msg p.s(7) : Warning : Use of AT register
   exit 0
-  object 968
+  object 616
 .text;.set noat;ulwu $5,ext($1);fwd:
   msg p.s(4) : Error : Assembler does not have AT register available
   exit 3
@@ -8768,89 +8768,89 @@ abss = 0x10;.text;.set noreorder;ulwu $5,abss($6);fwd:
   exit 3
 .text;.set noat;ulwu $5,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set nomacro;ulwu $5,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;ulwu $5,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulwu $5,($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $5,($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $5,($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set nomacro;ulwu $5,($5);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;ulwu $5,($5);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulwu $0,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $0,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $0,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set nomacro;ulwu $0,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;ulwu $0,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulwu $5,($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $5,($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $5,($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set nomacro;ulwu $5,($0);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;ulwu $5,($0);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulwu $1,($6);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $1,($6);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $1,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set nomacro;ulwu $1,($6);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;ulwu $1,($6);fwd:
   exit 0
-  object 772
+  object 452
 .text;ulwu $5,($1);fwd:
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noreorder;ulwu $5,($1);fwd:
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 772
+  object 452
 .text;.set noat;ulwu $5,($1);fwd:
   exit 0
-  object 772
+  object 452
 .text;.set nomacro;ulwu $5,($1);fwd:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
 .text;.set noreorder;.set noat;ulwu $5,($1);fwd:
   exit 0
-  object 772
+  object 452

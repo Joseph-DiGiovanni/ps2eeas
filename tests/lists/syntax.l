@@ -84,7 +84,7 @@ addiu $2,$3,:4
   exit 3
 .ascii "a","b"
   exit 0
-  object 704
+  object 420
 .ascii <65>
   msg p.s(2) : Error : Expecting string literal
   exit 3

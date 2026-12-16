@@ -8,7 +8,7 @@
   msg a
   msg a
   exit 0
-  object 636
+  object 352
 .rept 3/*;.print "a"*/;.print "b";.endr
   msg b
   msg a
@@ -23,10 +23,10 @@
   msg b
   msg b
   exit 0
-  object 636
+  object 352
 .rept 3/*;*/ .endr
   exit 0
-  object 636
+  object 352
 .irp x,1,2/*;.print "\x"*/;.print "b\x";.endr
   msg b1
   msg 2
@@ -37,7 +37,7 @@
   msg i
   msg i
   exit 0
-  object 636
+  object 352
 .macro m a/*;.print "z"*/;.print "q";.endm;m 1;m 2
   msg z
   msg q
@@ -51,20 +51,20 @@
 .rept 2/*;*/.print "u"/*;*/.endr
   msg u
   exit 0
-  object 636
+  object 352
 .rept 2 ;/*;.print "u"*/.endr
   exit 0
-  object 636
+  object 352
 .rept 2/*;*/.endr;.rept 2/*;.print "k" */ .endr;nop
   msg k
   msg p.s(5) : Error : Unexpected text at end of line
   exit 3
 .rept 0/*;.print "a"*/.endr
   exit 0
-  object 636
+  object 352
 x=3;.rept x;#7"";.endr;.print"\a"/*
   exit 0
-  object 644
+  object 364
 a;.rept 2;#7"v.s"; .endr/*; */.endr
   msg p.s(2) : Error : Unrecognised opcode "a"
   exit 3

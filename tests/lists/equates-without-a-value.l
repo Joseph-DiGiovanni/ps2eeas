@@ -12,10 +12,10 @@ w=z;z=y+0;.file 1"";.file 2;z=5;.file 3
   exit 3
 .word w;w=z;z=y+0;.file 2;z=5;.file 3
   exit 0
-  object 892
+  object 508
 .word w;w=z;z=y+0;.file 1"";z=5;.file 3
   exit 0
-  object 892
+  object 508
 .word w;w=z;z=y+0;.file 1"";.file 2;.file 3
   msg p.s(6) : Error : Failed to evaluate "z"
   msg p.s(7) : Error : Failed to evaluate "z"
@@ -177,10 +177,10 @@ x=y+4;y=w;.word y,x,w;.file 2;w=6;v=y+1;.file 3;.word x,y,v
   exit 3
 x=y+4;y=w;.file 2;y=6;.file 3;.word x,y,w
   exit 0
-  object 884
+  object 516
 x=y+4;y=w;.file 2;y=6;v=y+1;.file 3
   exit 0
-  object 772
+  object 404
 x=y+4;y=w;.file 2;w=6;v=y+1;.file 3;.word x,y,w,v
   msg p.s(7) : Error : Failed to evaluate "x"
   exit 3
@@ -226,76 +226,76 @@ y=q;q=z;.word 1-y,7,9;.file 1"";.file 2;addu $2,$2,y;z=10
   exit 3
 y=q;q=z;.word 7+y,7,9;.file 1"";.file 2;addu $2,$2,y;z=10
   exit 0
-  object 928
+  object 544
 y=q;q=z;.word y,7,9;.file 1"";.file 2;addu $2,$2,y;z=10
   exit 0
-  object 928
+  object 544
 y=q;q=z;.file 1"";.file 2;addu $2,$2,y;z=10
   exit 0
-  object 908
+  object 524
 y=q;q=z;.word 7,9;.file 1"";.file 2;addu $2,$2,y;z=10
   exit 0
-  object 916
+  object 532
 x=y;.half x;p=$3;y=p;.word-p;addu $2,$2,x;y=7
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;p=$3;y=p;addu $2,$2,x;y=7
   exit 0
-  object 844
+  object 540
 x=y;.half x;y=p;addu $2,$2,x;y=7
   exit 0
-  object 876
+  object 556
 x=y;.half x;p=$3;y=p;y=7
   exit 0
-  object 816
+  object 512
 x=y;.half x;p=$3;y=p;.word -p;y=7
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;p=$3;y=p;.word x;y=7
   exit 0
-  object 828
+  object 524
 x=y;.half x;p=$3;y=p;.word p;y=7
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;p=$3;y=p;addu $2,$2,x;y=7
   exit 0
-  object 844
+  object 540
 x=y;.half x;p=$3;y=p;.word x;y=7;.word x
   exit 0
-  object 840
+  object 536
 x=y;.half x;p=$3;y=p;addu $2,$2,x;y=7;.word x
   exit 0
-  object 856
+  object 552
 x=y;.half x;p=$3;y=p;addu $2,$2,x;y=7;addu $2,$2,x
   exit 0
-  object 872
+  object 568
 x=y;.half x;p=$3;y=p;lw $2,(x);y=7;addu $2,$2,x
   exit 0
-  object 868
+  object 564
 x=y;.half 1;p=$3;y=p;addu $2,$2,x;y=7;addu $2,$2,x
   exit 0
-  object 864
+  object 560
 x=y;p=$3;y=p;addu $2,$2,x;y=7;addu $2,$2,x
   exit 0
-  object 860
+  object 556
 x=y;p=$3;y=p;addu $2,$2,y;y=7;addu $2,$2,x
   exit 0
-  object 836
+  object 532
 x=y;.half x;p=$3;y=p;addu $2,$2,y;y=7;addu $2,$2,x
   exit 0
-  object 848
+  object 544
 x=y;.half x;p=$3;y=p;addu $2,$2,y;y=7
   exit 0
-  object 820
+  object 516
 x=y;.half x;p=$3;y=$3;addu $2,$2,x;y=7;addu $2,$2,x
   exit 0
-  object 872
+  object 568
 x=y;.half x;y=$3;addu $2,$2,x;y=7
   exit 0
-  object 844
+  object 540
 x=y;.half x;y=$3;.word x;y=7
   exit 0
-  object 828
+  object 524
 x=y;.half x;x=$3;.word x;x=7
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -337,10 +337,10 @@ y=q;q=z;.word 1.-y;.file 1;.file 2;.word y;z=10
   exit 3
 y=q;q=z;.word y-1.;.file 1;.file 2;.word y;z=10
   exit 0
-  object 904
+  object 520
 y=q;q=z;.word y+1.;.file 1;.file 2;.word y;z=10
   exit 0
-  object 904
+  object 520
 y=q;q=z;.word y*2.;.file 1;.file 2;.word y;z=10
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -362,28 +362,28 @@ y=q;q=z;.float y*0x1111111111111111111;.file 1;.file 2;.dword y;z=11
   exit 3
 x=a;a=y;.half x;y=$3;addu $2,$2,x;y=7
   exit 0
-  object 876
+  object 556
 x=a;.half x;a=y;y=$3;addu $2,$2,x;y=7
   exit 0
-  object 876
+  object 556
 x=a;.half x;a=y;y=$3;addu $2,$2,x;y=7;.half a,x
   exit 0
-  object 896
+  object 576
 x=a;.half x;a=y;y=$3;addu $2,$2,x;a=7
   exit 0
-  object 844
+  object 540
 x=a;.half a;a=y;y=$3;addu $2,$2,x;a=7
   exit 0
-  object 836
+  object 532
 x=a;.half a;a=y;y=$3;addu $2,$2,x;y=7
   exit 0
-  object 876
+  object 556
 x=a;.half a;a=y;y=$3;addu $2,$2,a;y=7;.half x
   exit 0
-  object 888
+  object 568
 x=a;.half a;a=y;y=$3;lw $2,(a);y=7;.half x
   exit 0
-  object 884
+  object 564
 x=a;.half a;a=y;y=$f3;add.s $f2,$f2,a;y=7;.half x
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -395,10 +395,10 @@ x=a;.half a;a=y;y=$3;mtc0 $2,a;y=7;.half x
   exit 3
 x=a;.half a;a=y;y=$3;.if 1;.endif;.ifdef a;.endif;y=7;.half x
   exit 0
-  object 856
+  object 536
 x=a;.half a;a=y;y=$3;.ifdef x;.endif;y=7;.half x
   exit 0
-  object 856
+  object 536
 x=a;.half a;a=y;y=$3;move $2,x;y=7;.half x
   msg p.s(6) : Error : Illegal addressing mode
   exit 3
@@ -524,7 +524,7 @@ ld:;x=y+4;z=x+1;.word z+3;.word 5,6;.file 1;.file 2
   exit 3
 ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5,6,ld;.file 1;.word 7,8;.file 2;.word 1,2,3;.file 3
   exit 0
-  object 1028
+  object 540
 .ent b;ld:;x=y+4;z=x+1;.word z+3;.word ld,ld,ld;.file 1;.word 7,8;.file 2;.file 3
   msg p.s(8) : Error : Failed to evaluate "x"
   msg p.s(10) : Error : Failed to evaluate "x"
@@ -631,7 +631,7 @@ ld:;x=y+4;x=1+x;.word 5,6;m1:;.file 1;.word 7,8;.file 2;y=5;.word 1,2;.file 3
   exit 3
 ld:;x=y+4;x=x+1;.word 5,6;.file 2;y=5;.word 1,2,3;.file 3
   exit 0
-  object 852
+  object 468
 ld:;x=y+4;x=1+x;.word 5,6;.file 1;.file 2;y=5;.word 1,2;.file 3
   msg p.s(7) : Error : Failed to evaluate "x"
   exit 3
@@ -661,7 +661,7 @@ ld:;x=y+4;.word x+1;.word 5,6,ld;.file 1;.word 7,8;.file 2;.file 3
   exit 3
 ld:;x=y+4;.word x+1;.word 5,6;.file 2;y=5;.word 1,2;.file 3
   exit 0
-  object 852
+  object 468
 .ent b;ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5;.file 1;.file 2;.file 3
   msg p.s(13) : Error : Missing .end directive at end of file
   exit 3
@@ -677,7 +677,7 @@ x=y+4;x=1+x;ld:;.word 5;.file 1;.word 7,8;.file 2;.word 1,2,3;.file 3
   exit 3
 ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5,6,ld;.file 1;.word 7,8;.file 2;y=ld;.word 1,2,3;.file 3
   exit 0
-  object 1048
+  object 540
 .ent b;ld:;x=y+4;x=1+x;.word ld,ld,ld;.file 1;.file 2;y=5;.word 1,2,3
   msg p.s(7) : Error : Failed to evaluate "x"
   msg p.s(8) : Error : Failed to evaluate "x"
@@ -721,7 +721,7 @@ ld:;x=y+4;.word x+1;.word 5,6;.file 1;.file 2;y=5;.word 1,2,3;.file 3
   exit 3
 ld:;x=y+4;x=1+x;.word 5,6;.file 2;y=5;.file 3
   exit 0
-  object 840
+  object 456
 x=y+4;x=1+x;ld:;.word 5,6;m1:;.file 2;y=ld;.word 1,2,3;.file 3
   msg p.s(10) : Error : Failed to evaluate "x"
   exit 3
@@ -758,7 +758,7 @@ z=1<<x;x=v|1.;.file 1;v=3;.file 2
   exit 3
 z=1<<x;x=v|1;.file 1;v=3;.file 2
   exit 0
-  object 732
+  object 384
 z=1<<(x+1);x=v|1.;v="";.file 1;.file 2
   msg p.s(6) : Error : Cannot perform bitwise operation on a floating point value
   exit 3

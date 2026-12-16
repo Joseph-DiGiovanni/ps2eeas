@@ -12,13 +12,13 @@
   exit 3
 .livereg 1,2
   exit 0
-  object 584
+  object 332
 .data;.ent f;f: .word 0;.end f
   exit 0
-  object 772
+  object 416
 .ent f;f: nop;.data;.end f
   exit 0
-  object 772
+  object 416
 .ent f;f: nop;.end f,3
   msg p.s(5) : Error : Unexpected text at end of line
   exit 3
@@ -33,7 +33,7 @@
   exit 3
 .ent f;f: nop;.frame $sp,16,$31;.frame $sp,32,$31;.end f
   exit 0
-  object 772
+  object 416
 .ent f;f: nop;.frame $40,16,$31;.end f
   msg p.s(5) : Error : Register required
   exit 3
@@ -48,10 +48,10 @@
   exit 3
 .ent  f;f: nop;.end  f
   exit 0
-  object 772
+  object 416
 .ent f ;f: nop;.end f 
   exit 0
-  object 772
+  object 416
 .ent f;f: nop
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3

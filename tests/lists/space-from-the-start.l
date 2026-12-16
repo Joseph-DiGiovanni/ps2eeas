@@ -3,29 +3,29 @@
   exit 3
 .bss;.word ls;.lcomm a,40,0
   exit 0
-  object 844
+  object 508
 .bss;nop;.lcomm a,40,0
   exit 0
-  object 748
+  object 432
 .bss;.word 0;.lcomm a,40,0;.word 0
   exit 0
-  object 748
+  object 432
 .bss;.word 0;.space 4;.word 0;.lcomm a,40,0
   exit 0
-  object 748
+  object 432
 .bss;.space 4;.word 0;.lcomm a,40,0
   exit 0
-  object 748
+  object 432
 .bss;.word 0;.rept 1100;.word 0;.endr;.lcomm a,40,0
   exit 0
-  object 748
+  object 432
 .bss;.word 5;.rept 1100;.word 0;.endr;.lcomm a,40,0
   msg p.s(7) : Error : Initialised data in bss section
   exit 3
   object 123
 .bss;.lcomm a,40,0;.lcomm b,40,0
   exit 0
-  object 800
+  object 452
 .bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "",36,0,0,u2
   msg p.s(11) : Error : Could not calculate value for stab record
   msg p.s(11) : Error : Initialised data in bss section

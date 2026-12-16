@@ -1,39 +1,39 @@
 .bss;.space 4;.word 0;.word x;.space 8,0;.word y;.align 4;.word y;.lcomm q,100;.word y
   exit 0
-  object 900
+  object 548
 .bss;.word x;.align 4;.word y
   exit 0
-  object 836
+  object 516
 .bss;.word x;.align 4;.word y;.align 4;.word 0,0;.word y
   exit 0
-  object 844
+  object 524
 .bss;.half 0;.word y
   exit 0
-  object 792
+  object 488
 .bss;.word x;.space 12,0;.word y;.lcomm x2,4
   exit 0
-  object 944
+  object 592
 .bss;.word x;.space 12,0;.word y;.space 4;.word x
   exit 0
-  object 844
+  object 524
 .bss;.word x;.space 12,0;.word y;.word 0,0,0,0;.word x
   exit 0
-  object 844
+  object 524
 .bss;.word x;.fill 3,4,0;.word y;.fill 65,4,0;.word x
   exit 0
-  object 844
+  object 524
 .bss;.word x;.space 300,0;.word y
   exit 0
-  object 836
+  object 516
 .bss;.word x;.space 256,0;.word y
   exit 0
-  object 836
+  object 516
 .bss;.word x;.space 200,0;.word y;.space 57,0;.word x
   exit 0
-  object 844
+  object 524
 .bss;.space 1;.lcomm d,9;.word x
   exit 0
-  object 840
+  object 508
  .bss; .word 1
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
@@ -44,7 +44,7 @@
   object 105
  .bss; .word $L2
   exit 0
-  object 796
+  object 492
  .bss; .word 1;.stabn 192,0,0,eq2
   msg p.s(4) : Error : Could not calculate value for stabn record
   msg p.s(4) : Error : Initialised data in bss section

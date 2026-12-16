@@ -419,16 +419,16 @@
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.space 8;div.s $f1,$f2,$f3
   exit 0
-  object 964
+  object 560
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.space 16;div.s $f1,$f2,$f3
   exit 0
-  object 972
+  object 568
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.space 20;div.s $f1,$f2,$f3
   exit 0
-  object 976
+  object 572
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.space 24;div.s $f1,$f2,$f3
   exit 0
-  object 980
+  object 576
 .lcomm x,-1,3;y=.;.word 1
   msg p.s(2) : Error : Alignment boundary (3) must be a power of 2
   exit 3
@@ -453,10 +453,10 @@
   exit 3
 .lcomm x,-4;.byte 1
   exit 0
-  object 812
+  object 496
 .lcomm x,0xffffffffff;.byte 1
   exit 0
-  object 812
+  object 496
 .lcomm x,4,-1;.byte 1
   msg p.s(2) : Error : Alignment boundary (-1) must be a power of 2
   exit 3

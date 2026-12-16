@@ -48,19 +48,19 @@ c .equ 5
   exit 3
 c .eq.s $f0,$f1
   exit 0
-  object 704
+  object 420
 cvt .equ 5
   msg p.s(2) : Error : Opcode not recognised
   exit 3
 s .s $f0,0($2)
   exit 0
-  object 704
+  object 420
 s .d $f0,0($2)
   exit 0
-  object 704
+  object 420
 l .s $f0,0($2)
   exit 0
-  object 704
+  object 420
 s	.equ 5
   msg p.s(2) : Error : Opcode not recognised
   exit 3
@@ -69,7 +69,7 @@ s .equ
   exit 3
 sync .l
   exit 0
-  object 704
+  object 420
 sync .equ 5
   msg p.s(2) : Error : Sync type not recognised
   exit 3
@@ -93,25 +93,25 @@ b .x
   exit 3
 abs .s $f0,$f1
   exit 0
-  object 704
+  object 420
 abs  .s $f0,$f1
   exit 0
-  object 704
+  object 420
 abs	.s $f0,$f1
   exit 0
-  object 704
+  object 420
 vadd .xyz $vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadd .xyz $vf1xyz,$vf2xyz,$vf3xyz
   exit 0
-  object 704
+  object 420
 mov .s $f0,$f1
   exit 0
-  object 704
+  object 420
 sync .p
   exit 0
-  object 704
+  object 420
 xx .x
   msg p.s(2) : Error : Unrecognised opcode "xx"
   exit 3
@@ -123,22 +123,22 @@ s ..s $f0,0($2)
   exit 3
 s .s.x $f0,0($2)
   exit 0
-  object 704
+  object 420
 f: add .s $f0,$f1,$f2
   exit 0
-  object 752
+  object 436
 ADD .S $f0,$f1,$f2
   exit 0
-  object 704
+  object 420
 trunc .w.s $f0,$f1
   msg p.s(2) : Error : Opcode not available for this processor
   exit 3
 vadd .xyzw $vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vaddx .x $vf1x,$vf2x,$vf3x
   exit 0
-  object 704
+  object 420
 .macro m;nop;.endm;m .x
   exit 0
-  object 704
+  object 420

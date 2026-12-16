@@ -135,10 +135,10 @@
   exit 3
 .macro q;x :.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .macro q;x :.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .macro q;x: .endm;.endm;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -187,7 +187,7 @@
   exit 3
 .macro q;'' :.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;'' :.endm;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -200,7 +200,7 @@
   exit 3
 .macro q;'' :.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;'' :.macro z;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -213,7 +213,7 @@
   exit 3
 .macro q;a b:.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;a b:.endm;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -225,7 +225,7 @@
   exit 3
 .macro q;a b:.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;a b:.macro z;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -237,7 +237,7 @@
   exit 3
 .macro q;a b: .endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;a b: .endm;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -249,7 +249,7 @@
   exit 3
 .macro q;a b: .macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;a b: .macro z;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -261,7 +261,7 @@
   exit 3
 .macro q;x:y:.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;x:y:.endm;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -273,7 +273,7 @@
   exit 3
 .macro q;x:y:.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;x:y:.macro z;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -499,7 +499,7 @@
   exit 3
 .macro q;::.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;::.endm;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -512,7 +512,7 @@
   exit 3
 .macro q;::.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;::.macro z;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -525,7 +525,7 @@
   exit 3
 .macro q;a::.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;a::.endm;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -537,7 +537,7 @@
   exit 3
 .macro q;a::.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;a::.macro z;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -549,7 +549,7 @@
   exit 3
 .macro q;'.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;'.endm;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -562,7 +562,7 @@
   exit 3
 .macro q;'.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;'.macro z;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -599,7 +599,7 @@
   exit 3
 .macro q;"a b":.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;"a b":.endm;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -612,7 +612,7 @@
   exit 3
 .macro q;"a b":.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;"a b":.macro z;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -625,7 +625,7 @@
   exit 3
 .macro q;'a b':.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;'a b':.endm;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -638,7 +638,7 @@
   exit 3
 .macro q;'a b':.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;'a b':.macro z;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -897,7 +897,7 @@
   exit 3
 .macro q;.x .endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;.x .endm;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -909,7 +909,7 @@
   exit 3
 .macro q;.x .macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;.x .macro z;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -921,7 +921,7 @@
   exit 3
 .macro q;x .endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;x .endm;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -933,7 +933,7 @@
   exit 3
 .macro q;x .macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;x .macro z;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -968,7 +968,7 @@
   exit 3
 .macro q;9.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;9.endm;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -981,7 +981,7 @@
   exit 3
 .macro q;9.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;9.macro z;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -994,13 +994,13 @@
   exit 3
 .macro q;a	:.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .macro q;a	:.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .macro q;a	.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;a	.endm;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -1012,7 +1012,7 @@
   exit 3
 .macro q;a	.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;a	.macro z;.endm;.endif;nop
   msg p.s(4) : Error : Not legal outside macro expansion
   exit 3
@@ -1076,7 +1076,7 @@
   exit 3
 .macro q;'a':'b':.endm;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;'a':'b':.endm;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion
@@ -1089,7 +1089,7 @@
   exit 3
 .macro q;'a':'b':.macro z;.endm;nop
   exit 0
-  object 704
+  object 420
 .if 0;'a':'b':.macro z;.endm;.endif;nop
   msg p.s(3) : Error : Syntax Error
   msg p.s(4) : Error : Not legal outside macro expansion

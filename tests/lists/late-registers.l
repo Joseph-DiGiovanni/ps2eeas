@@ -1,10 +1,10 @@
 t=$31*z;z=1
   exit 0
-  object 652
+  object 368
 t=$31*z;z=1;addu $1,$2,t
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 720
+  object 436
 t=$31*z;z=1;.word t
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -26,11 +26,11 @@ t=$31*z;z=y;y=1;.fail t
   exit 3
 t=$31/z;z=1
   exit 0
-  object 652
+  object 368
 t=$31/z;z=1;addu $1,$2,t
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 720
+  object 436
 t=$31/z;z=1;.word t
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -39,11 +39,11 @@ t=$31/z;z=1;.fail t
   exit 3
 t=z*$31;z=1
   exit 0
-  object 652
+  object 368
 t=z*$31;z=1;addu $1,$2,t
   msg p.s(4) : Warning : Use of AT register
   exit 0
-  object 720
+  object 436
 t=z*$31;z=1;.word t
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -78,11 +78,11 @@ t=$31+z;z=0;.fail t
   exit 3
 t=$31*1
   exit 0
-  object 636
+  object 352
 t=$31*1;addu $1,$2,t
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 t=$31*1;.word t
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -91,7 +91,7 @@ t=$31*1;.fail t
   exit 3
 t=$f3*z;z=1
   exit 0
-  object 652
+  object 368
 t=$f3*z;z=1;addu $1,$2,t
   msg p.s(4) : Warning : Use of AT register
   msg p.s(4) : Error : Illegal addressing mode

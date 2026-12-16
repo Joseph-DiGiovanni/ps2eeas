@@ -1,9 +1,9 @@
 .section a;.section "a b"
   exit 0
-  object 636
+  object 352
 .section a;.section "a
   exit 0
-  object 636
+  object 352
 .section "a b";.section a x
   msg p.s(2) : Error : Missing / illegal section name specified
   exit 3
@@ -36,7 +36,7 @@
   exit 3
 .macro m q;nop;.endm;.section q;nop
   exit 0
-  object 700
+  object 416
 .macro m q;q:;.word q;.endm;m 1
   msg p.s(3) : Error : Label q multiply defined
   msg   in macro called from p.s(6)
@@ -45,17 +45,17 @@
   exit 3
 .macro m q;q=1;.word q;.endm;m 1
   exit 0
-  object 720
+  object 436
 .macro m q;.comm q,4;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro m q;.lcomm q,4;.endm;m 1
   msg p.s(3) : Error : Label q multiply defined
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.extern q,4;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro m q;.ent q;.endm;m 1
   msg p.s(6) : Error : Missing .end directive at end of file
   exit 3
@@ -65,7 +65,7 @@
   exit 3
 .macro m q;.globl q;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro m q;n q;.endm;.macro n r;.section q;nop;.endm;m 1
   msg p.s(6) : Error : Illegal section name specified
   msg   in macro called from p.s(3)
@@ -81,7 +81,7 @@
   exit 3
 .irp q,1;.section r;nop;.endr
   exit 0
-  object 700
+  object 416
 .irpc q,1;.section q;nop;.endr
   msg p.s(3) : Error : Illegal section name specified
   exit 3
@@ -120,19 +120,19 @@
   exit 3
 .macro n r;.word \q;.endm;.macro m q;n 1;.endm;m 7
   exit 0
-  object 704
+  object 420
 .macro n r;.word \q;q=5;.word q;.endm;.macro m q;n 1;.word q;.endm;m 7
   exit 0
-  object 728
+  object 444
 .macro n q;.word \q;.endm;.macro m q;n 1;.word \q;.endm;m 7
   exit 0
-  object 708
+  object 424
 .macro n q;q=8;.word q;.endm;.macro m q;n 1;.word \q;.endm;m 7
   exit 0
-  object 724
+  object 440
 .macro n q;q=8;.word q;.endm;.macro m q;q=3;n 1;.word q;.endm;m 7
   exit 0
-  object 744
+  object 460
 .macro n;.word \q;.endm;.macro m q;n;.endm;m 7
   msg p.s(3) : Error : Unexpected end of line in expression
   msg   in macro called from p.s(6)
@@ -152,20 +152,20 @@
   exit 3
 .macro m q;.word \q;.endm;.irp q,1,2;m 7;.word \q;.endr
   exit 0
-  object 716
+  object 432
 .macro m;.word \q;.endm;.irp q,1,2;m 7;.word \q;.endr
   exit 0
-  object 716
+  object 432
 .macro z;nop;.endm;.macro m z;z;.endm;m 1
   msg p.s(6) : Error : Unrecognised opcode "z"
   msg   in macro called from p.s(8)
   exit 3
 .macro z;nop;.endm;.macro m z;.ifdef z;.word 1;.endif;.endm;m 1;z
   exit 0
-  object 708
+  object 424
 .macro z;nop;.endm;.macro m q;z;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro m z;.purgem z;.endm;m 1
   msg p.s(3) : Error : z is not a macro
   msg   in macro called from p.s(5)
@@ -184,16 +184,16 @@ q=$3;.macro m q;addu $2,$2,q;.endm;m 1;addu $2,$2,q
   exit 3
 .macro m q;.rept 2;.word \q;.endm;m 7
   exit 0
-  object 704
+  object 420
 .macro m q;.rept 2;.word \q;.endm;m 7;.word 5;.endr
   exit 0
-  object 716
+  object 432
 .macro m q;.if 1;.word \q;.endm;m 7;.word 5;q=5;.word q;.endif
   exit 0
-  object 728
+  object 444
 .macro m q;.rept 2;.word \q;.endr;.endm;m 7
   exit 0
-  object 708
+  object 424
 .macro m q;.rept 2;q=5;.word q,\q;.endr;.endm;m 7
   msg p.s(5) : Error : Syntax error in expression
   msg   in macro called from p.s(8)
@@ -206,7 +206,7 @@ q=$3;.macro m q;addu $2,$2,q;.endm;m 1;addu $2,$2,q
   exit 3
 .macro m q;.rept 2;.word \1;q=5;.word q;.endr;.endm;m 7
   exit 0
-  object 732
+  object 448
 .macro m q;.include "x";.endm;m 1
   msg p.s(3) : Error : Could not open file x
   msg   in macro called from p.s(5)
@@ -217,19 +217,19 @@ q=$3;.macro m q;addu $2,$2,q;.endm;m 1;addu $2,$2,q
   exit 3
 .macro m q;.word \q;.endm;.rept 2;m 7;.endr
   exit 0
-  object 708
+  object 424
 .macro m q;$l\q:;b $l\q;.endm;m 1;m 2
   exit 0
-  object 756
+  object 472
 .macro m reg,off;lw \reg,\off($sp);.endm;m $2,4;m $3,8
   exit 0
-  object 708
+  object 424
 .macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
-  object 820
+  object 516
 a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 0
-  object 744
+  object 460
 .macro m a;.globl a;a:;.endm;m x;.word a
   msg p.s(4) : Error : Label a multiply defined
   msg   in macro called from p.s(6)
@@ -268,7 +268,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m a;.comm \a,4;.endm;m a
   exit 0
-  object 636
+  object 352
 .macro m a;.section \a;.endm;m a
   msg p.s(3) : Error : Illegal section name specified
   msg   in macro called from p.s(5)
@@ -279,20 +279,20 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m a;.type \a,@function;.size \a,4;.weak \a;.endm;m a
   exit 0
-  object 636
+  object 352
 .macro m a;x=\a;.word x;.endm;a=3;m a
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(7)
   exit 3
 .macro m a;.word \a;.endm;m b
   exit 0
-  object 796
+  object 492
 .macro m a;.ifdef \a;.word 1;.else;.word 2;.endif;.endm;m a
   exit 0
-  object 704
+  object 420
 .macro m a;.ifdef \a;.word 1;.else;.word 2;.endif;.endm;a=1;m a;m b
   exit 0
-  object 724
+  object 440
 .macro n b;.word \b;.endm;.macro m a;n \a;.endm;a=5;m a
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(6)
@@ -310,7 +310,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m a;.byte \a;.endm;a=5;m "a"
   exit 0
-  object 720
+  object 436
 .macro m x,y;add.s \x,\y,$f3;.endm;x=$f1;y=$f2;m x,y
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(7)
@@ -321,46 +321,46 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .irp q,12,345;.ent q;.end q;.endr
   exit 0
-  object 808
+  object 352
 .irpc q,;.ent q;.end q;.endr
   exit 0
-  object 720
+  object 352
 .irp q,;.ent q;.end q;.endr
   exit 0
-  object 720
+  object 352
 .irp q,12,345;.ent q;nop;.end q;.endr;.word 1
   exit 0
-  object 888
+  object 428
 .irp q,12;.endr;.ent q;nop;.end q;q=6
   exit 0
-  object 808
+  object 436
 .irp q,12;.endr;.ent q;q:nop;.end q
   msg p.s(5) : Error : Label q multiply defined
   exit 3
 .irp q,12;.endr;q=z;z=7;.ent q;nop;.end q
   exit 0
-  object 848
+  object 456
 .irp q,12;.endr;q=5;q=q+1;.word q;.globl q
   exit 0
-  object 720
+  object 436
 .irp q,12;q=5;.size q,3;.endr
   exit 0
-  object 652
+  object 368
 .irp q,12;.endr;q=5;.word .-q
   exit 0
-  object 776
+  object 492
 .irp q,12;.endr;.stabn 36,0,1,q
   msg p.s(4) : Error : Unsupported stabn type 24
   exit 3
 .irp q,12;.type q,@function;.endr;.ent q;.end q
   exit 0
-  object 720
+  object 352
 .macro m q;q=4;.ent q;nop;.end q;.endm;m 12
   exit 0
-  object 808
+  object 436
 .macro m q;.type q,@function;.ent q;nop;.end q;.endm;m 12;m 3
   exit 0
-  object 884
+  object 424
 .macro m q;.ent q;nop;.endm;m 12;.end q
   msg p.s(7) : Error : .end name does not match preceding .ent name
   msg p.s(8) : Error : Missing .end directive at end of file
@@ -371,77 +371,77 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;$q=1;.word $q;q=2;.globl q;.endm;m 12;.word $q
   exit 0
-  object 724
+  object 440
 .macro m q;.stabs "q",36,0,1,0;q=3;.stabn 68,0,1,q;.endm;m 1
   msg p.s(5) : Error : Name is not a label
   msg   in macro called from p.s(7)
   exit 3
 .macro m q;q=.;nop;.endm;m 1;m 2;m 3
   exit 0
-  object 860
+  object 480
 .macro m q;q=.;.globl q;nop;.endm;m 1;m 2;m 3;.word q
   exit 0
-  object 916
+  object 560
 .macro m q;q=.;.weak q;nop;.endm;m 1;m 2;.word q
   exit 0
-  object 876
+  object 536
 .macro m q;q=.;.word q;.size q,4;.type q,@object;.endm;m 1;m 2;.word q
   exit 0
-  object 920
+  object 552
 .macro m q;.file 1 "a.c";q=.;.word q;.endm;m 1;.file 2 "b.c";.word q
   exit 0
-  object 908
+  object 504
 .macro m p,q;zz=1;q=2;yy=3;.globl zz,yy;.endm;m 1
   msg p.s(6) : Error : Illegal name specified
   msg   in macro called from p.s(8)
   exit 3
 .macro m p,q;zz=1;.globl zz;q=2;.globl q;yy=3;.globl yy;p=5;.globl p;.endm;m 1;m 2
   exit 0
-  object 744
+  object 460
 .macro m p,q;.comm p,4;.comm q,8;q=.;.endm;m 1;m 2
   exit 0
-  object 736
+  object 388
 .macro m q;q=0;.rept 3;.word q;q=q+1;.endr;.endm;m 1;m 2
   exit 0
-  object 760
+  object 476
 .macro m q;q=0;.rept 3;.word q;q=q+1;.endr;.endm;m 1;m 2;.word q
   exit 0
-  object 856
+  object 552
 .macro m q;.rept 2;.word \1;q=5;.word q;.endm;m 7;.word 9,q;.endr
   exit 0
-  object 852
+  object 548
 .macro m q;.rept 2;.word q;q=5;.word q;.endm;m 7;q=6;.word 9,q;.endr
   msg p.s(4) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(8)
   exit 3
 .macro m q;.rept 2;.ifdef q;.word 1;.else;.word 2;.endif;.endm;m 7;.word 9;.endr
   exit 0
-  object 716
+  object 432
 .macro m a,a1;.word \a,\a1;.endm;m 1,2
   exit 0
-  object 708
+  object 424
 .macro m A;.word \A,a;.endm;m 1
   exit 0
-  object 800
+  object 496
 .macro m A;.word A;.endm;m 1
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.exitm;.endm;m 1;q:.word q
   exit 0
-  object 808
+  object 492
 .macro m q;.if 1;.exitm;.endif;.endm;m 1;q:.word q
   exit 0
-  object 808
+  object 492
 .macro m q;m2 \q,3;.endm;.macro m2 q,r;.word \q+\r;.endm;m 5
   exit 0
-  object 704
+  object 420
 .macro m $a;$a=1;.word $a;.endm;m 5;.word $a
   exit 0
-  object 800
+  object 496
 .macro m .a;.a=1;.word .a;.endm;m 5;.word .a
   exit 0
-  object 820
+  object 516
 .macro m at;.set noat;lb at,1($2);.endm;m 5
   msg p.s(4) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(6)
@@ -460,20 +460,20 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=1;.word q;.endm;m 1;.word q;q=9
   exit 0
-  object 744
+  object 460
 .macro m q;q=1;.word \q;.endm;m 1;.word q;q=9
   msg p.s(4) : Error : Syntax error in expression
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;q=5;q=q+1;.word q;.endm;m 1;.word q;q=9
   exit 0
-  object 744
+  object 460
 .macro m q;q=$3;addu $2,$2,q;.endm;m 1;.word q;q=9
   exit 0
-  object 724
+  object 440
 .macro m q;.equ q,1;.word q;.endm;m 1;.word q;q=9
   exit 0
-  object 744
+  object 460
 .macro m q;.equiv q,1;.word q;.endm;m 1;.word q;q=9
   msg p.s(3) : Error : Cannot redefine symbol q
   msg   in macro called from p.s(6)
@@ -482,44 +482,44 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=.;.word q;.endm;m 1;.word q;q=9
   exit 0
-  object 832
+  object 516
 .macro m q;.comm q,4;.endm;m 1;.word q;q=9
   exit 0
-  object 720
+  object 436
 .macro m q;.lcomm q,4;.endm;m 1;.word q;q=9
   msg p.s(3) : Error : Label q multiply defined
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.extern q,4;.endm;m 1;.word q;q=9
   exit 0
-  object 720
+  object 436
 .macro m q;.extern q;.endm;m 1;.word q;q=9
   exit 0
-  object 720
+  object 436
 .macro m q;.globl q;.endm;m 1;.word q;q=9
   exit 0
-  object 720
+  object 436
 .macro m q;.weak q;.endm;m 1;.word q;q=9
   exit 0
-  object 720
+  object 436
 .macro m q;.type q,@object;.endm;m 1;.word q;q=9
   exit 0
-  object 720
+  object 436
 .macro m q;.type q,@function;.endm;m 1;.word q;q=9
   exit 0
-  object 720
+  object 436
 .macro m q;.size q,8;.endm;m 1;.word q;q=9
   exit 0
-  object 720
+  object 436
 .macro m q;.ent q;.end q;.endm;m 1;.word q;q=9
   exit 0
-  object 804
+  object 436
 .macro m q;.ent q;nop;.end q;.endm;m 1;.word q;q=9
   exit 0
-  object 812
+  object 440
 .macro m q;.weakext q;.endm;m 1;.word q;q=9
   exit 0
-  object 720
+  object 436
 .macro m q;.weakext q,z;.endm;m 1;.word q;q=9
   msg p.s(3) : Error : Name q is already defined
   msg   in macro called from p.s(5)
@@ -586,13 +586,13 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;.macro z q;.word \q;.endm;z 5;.endm;m 1;.word q;q=9
   exit 0
-  object 724
+  object 440
 .macro m q;.ifdef q;.word 1;.else;.word 2;.endif;.endm;m 1;.word q;q=9
   exit 0
-  object 724
+  object 440
 .macro m q;.ifndef q;.word 1;.else;.word 2;.endif;.endm;m 1;.word q;q=9
   exit 0
-  object 724
+  object 440
 .macro m q;.if q;.word 1;.endif;.endm;m 1;.word q;q=9
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(7)
@@ -601,7 +601,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;.ifc q,q;.word 1;.endif;.endm;m 1;.word q;q=9
   exit 0
-  object 724
+  object 440
 .macro m q;q;.endm;m 1;.word q;q=9
   msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(5)
@@ -640,7 +640,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;.org q;.endm;m 1;.word q;q=9
   exit 0
-  object 720
+  object 436
 .macro m q;.def q;.endef;.endm;m 1;.word q;q=9
   msg p.s(3) : Error : Unrecognised opcode ".def"
   msg   in macro called from p.s(6)
@@ -674,17 +674,17 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
 .macro m q;.print "\q";.endm;m 1;.word q;q=9
   msg 1
   exit 0
-  object 720
+  object 436
 .macro m q;.cpload q;.endm;m 1;.word q;q=9
   msg p.s(3) : Error : .cpload not implemented
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.byte "q";.endm;m 1;.word q;q=9
   exit 0
-  object 724
+  object 440
 .macro m q;.ascii "q";.endm;m 1;.word q;q=9
   exit 0
-  object 724
+  object 440
 .macro m q;.float q;.endm;m 1;.word q;q=9
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(5)
@@ -711,24 +711,24 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=1;.globl q;.endm;m 1;.word q;q=9
   exit 0
-  object 740
+  object 456
 .macro m q;q=1;.comm q,8;.endm;m 1;.word q;q=9
   exit 0
-  object 740
+  object 456
 .macro m q;q=1;q:;.endm;m 1;.word q;q=9
   msg p.s(4) : Error : Label q multiply defined
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;q=1;.ent q;.end q;.endm;m 1;.word q;q=9
   exit 0
-  object 824
+  object 456
 .macro m q;q=1;.section q;.endm;m 1;.word q;q=9
   msg p.s(4) : Error : Illegal section name specified
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;q=1;.word undefd+q;.endm;m 1;.word q;q=9
   exit 0
-  object 844
+  object 536
 .macro m q;q=1;.irp q,7;.word \q;.endr;.word q;.endm;m 1;.word q;q=9
   msg p.s(4) : Error : Symbol q is already defined
   msg   in macro called from p.s(9)
@@ -739,7 +739,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=1;.extern q;.endm;m 1;.word q;q=9
   exit 0
-  object 740
+  object 456
 .macro m q;q=1;.macro q;nop;.endm;.endm;m 1;.word q;q=9
   msg p.s(4) : Error : Attempt to redefine q as a macro
   msg   in macro called from p.s(8)
@@ -762,10 +762,10 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=z;z=3;.word q;.endm;m 1;.word q;q=9
   exit 0
-  object 836
+  object 532
 .macro m q;q=z;.word q;.endm;m 1;.word q;q=9
   exit 0
-  object 852
+  object 532
 .macro m q;q:;nop;.endm;m 1;m 2
   msg p.s(3) : Error : Label q multiply defined
   msg   in macro called from p.s(6)
@@ -774,7 +774,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=1;.word q;.endm;m 1;m 2
   exit 0
-  object 744
+  object 460
 .macro m q;q=1;.word \q;.endm;m 1;m 2
   msg p.s(4) : Error : Syntax error in expression
   msg   in macro called from p.s(6)
@@ -783,13 +783,13 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=5;q=q+1;.word q;.endm;m 1;m 2
   exit 0
-  object 744
+  object 460
 .macro m q;q=$3;addu $2,$2,q;.endm;m 1;m 2
   exit 0
-  object 708
+  object 424
 .macro m q;.equ q,1;.word q;.endm;m 1;m 2
   exit 0
-  object 744
+  object 460
 .macro m q;.equiv q,1;.word q;.endm;m 1;m 2
   msg p.s(3) : Error : Cannot redefine symbol q
   msg   in macro called from p.s(6)
@@ -802,10 +802,10 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=.;.word q;.endm;m 1;m 2
   exit 0
-  object 872
+  object 524
 .macro m q;.comm q,4;.endm;m 1;m 2
   exit 0
-  object 636
+  object 352
 .macro m q;.lcomm q,4;.endm;m 1;m 2
   msg p.s(3) : Error : Label q multiply defined
   msg   in macro called from p.s(5)
@@ -814,34 +814,34 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;.extern q,4;.endm;m 1;m 2
   exit 0
-  object 636
+  object 352
 .macro m q;.extern q;.endm;m 1;m 2
   exit 0
-  object 636
+  object 352
 .macro m q;.globl q;.endm;m 1;m 2
   exit 0
-  object 636
+  object 352
 .macro m q;.weak q;.endm;m 1;m 2
   exit 0
-  object 636
+  object 352
 .macro m q;.type q,@object;.endm;m 1;m 2
   exit 0
-  object 636
+  object 352
 .macro m q;.type q,@function;.endm;m 1;m 2
   exit 0
-  object 636
+  object 352
 .macro m q;.size q,8;.endm;m 1;m 2
   exit 0
-  object 636
+  object 352
 .macro m q;.ent q;.end q;.endm;m 1;m 2
   exit 0
-  object 808
+  object 352
 .macro m q;.ent q;nop;.end q;.endm;m 1;m 2
   exit 0
-  object 884
+  object 424
 .macro m q;.weakext q;.endm;m 1;m 2
   exit 0
-  object 636
+  object 352
 .macro m q;.weakext q,z;.endm;m 1;m 2
   msg p.s(3) : Error : Name q is already defined
   msg   in macro called from p.s(5)
@@ -946,10 +946,10 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;.ifdef q;.word 1;.else;.word 2;.endif;.endm;m 1;m 2
   exit 0
-  object 708
+  object 424
 .macro m q;.ifndef q;.word 1;.else;.word 2;.endif;.endm;m 1;m 2
   exit 0
-  object 708
+  object 424
 .macro m q;.if q;.word 1;.endif;.endm;m 1;m 2
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(7)
@@ -962,7 +962,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;.ifc q,q;.word 1;.endif;.endm;m 1;m 2
   exit 0
-  object 708
+  object 424
 .macro m q;q;.endm;m 1;m 2
   msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(5)
@@ -1021,7 +1021,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;.org q;.endm;m 1;m 2
   exit 0
-  object 636
+  object 352
 .macro m q;.def q;.endef;.endm;m 1;m 2
   msg p.s(3) : Error : Unrecognised opcode ".def"
   msg   in macro called from p.s(6)
@@ -1070,17 +1070,17 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg 1
   msg 2
   exit 0
-  object 636
+  object 352
 .macro m q;.cpload q;.endm;m 1;m 2
   msg p.s(3) : Error : .cpload not implemented
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.byte "q";.endm;m 1;m 2
   exit 0
-  object 704
+  object 420
 .macro m q;.ascii "q";.endm;m 1;m 2
   exit 0
-  object 704
+  object 420
 .macro m q;.float q;.endm;m 1;m 2
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(5)
@@ -1119,10 +1119,10 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=1;.globl q;.endm;m 1;m 2
   exit 0
-  object 672
+  object 388
 .macro m q;q=1;.comm q,8;.endm;m 1;m 2
   exit 0
-  object 672
+  object 388
 .macro m q;q=1;q:;.endm;m 1;m 2
   msg p.s(4) : Error : Label q multiply defined
   msg   in macro called from p.s(6)
@@ -1131,7 +1131,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=1;.ent q;.end q;.endm;m 1;m 2
   exit 0
-  object 844
+  object 388
 .macro m q;q=1;.section q;.endm;m 1;m 2
   msg p.s(4) : Error : Illegal section name specified
   msg   in macro called from p.s(6)
@@ -1140,7 +1140,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=1;.word undefd+q;.endm;m 1;m 2
   exit 0
-  object 852
+  object 544
 .macro m q;q=1;.irp q,7;.word \q;.endr;.word q;.endm;m 1;m 2
   msg p.s(4) : Error : Symbol q is already defined
   msg   in macro called from p.s(9)
@@ -1157,7 +1157,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=1;.extern q;.endm;m 1;m 2
   exit 0
-  object 672
+  object 388
 .macro m q;q=1;.macro q;nop;.endm;.endm;m 1;m 2
   msg p.s(4) : Error : Attempt to redefine q as a macro
   msg   in macro called from p.s(8)
@@ -1190,71 +1190,71 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=z;z=3;.word q;.endm;m 1;m 2
   exit 0
-  object 836
+  object 532
 .macro m q;q=z;.word q;.endm;m 1;m 2
   exit 0
-  object 880
+  object 540
 .irp q,1;q:;nop;.endr
   msg p.s(3) : Error : Label q multiply defined
   exit 3
 .irp q,1;q=1;.word q;.endr
   exit 0
-  object 720
+  object 436
 .irp q,1;q=1;.word \q;.endr
   msg p.s(4) : Error : Syntax error in expression
   exit 3
 .irp q,1;q=5;q=q+1;.word q;.endr
   exit 0
-  object 720
+  object 436
 .irp q,1;q=$3;addu $2,$2,q;.endr
   exit 0
-  object 704
+  object 420
 .irp q,1;.equ q,1;.word q;.endr
   exit 0
-  object 720
+  object 436
 .irp q,1;.equiv q,1;.word q;.endr
   msg p.s(3) : Error : Cannot redefine symbol q
   msg p.s(4) : Error : Illegal use of string in expression
   exit 3
 .irp q,1;q=.;.word q;.endr
   exit 0
-  object 808
+  object 492
 .irp q,1;.comm q,4;.endr
   exit 0
-  object 636
+  object 352
 .irp q,1;.lcomm q,4;.endr
   msg p.s(3) : Error : Label q multiply defined
   exit 3
 .irp q,1;.extern q,4;.endr
   exit 0
-  object 636
+  object 352
 .irp q,1;.extern q;.endr
   exit 0
-  object 636
+  object 352
 .irp q,1;.globl q;.endr
   exit 0
-  object 636
+  object 352
 .irp q,1;.weak q;.endr
   exit 0
-  object 636
+  object 352
 .irp q,1;.type q,@object;.endr
   exit 0
-  object 636
+  object 352
 .irp q,1;.type q,@function;.endr
   exit 0
-  object 636
+  object 352
 .irp q,1;.size q,8;.endr
   exit 0
-  object 636
+  object 352
 .irp q,1;.ent q;.end q;.endr
   exit 0
-  object 720
+  object 352
 .irp q,1;.ent q;nop;.end q;.endr
   exit 0
-  object 792
+  object 420
 .irp q,1;.weakext q;.endr
   exit 0
-  object 636
+  object 352
 .irp q,1;.weakext q,z;.endr
   msg p.s(3) : Error : Name q is already defined
   exit 3
@@ -1287,10 +1287,10 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .irp q,1;.irp q,2;.word \q;.endr;.endr
   exit 0
-  object 704
+  object 420
 .irp q,1;.irp q,2;.word \q;.endr;.word \q;.endr
   exit 0
-  object 708
+  object 424
 .irp q,1;.macro q;nop;.endm;.endr
   msg p.s(3) : Error : Attempt to redefine q as a macro
   msg p.s(5) : Error : Not legal outside macro expansion
@@ -1305,20 +1305,20 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .irp q,1;.macro z q;.word \q;.endm;z 5;.endr
   exit 0
-  object 704
+  object 420
 .irp q,1;.ifdef q;.word 1;.else;.word 2;.endif;.endr
   exit 0
-  object 704
+  object 420
 .irp q,1;.ifndef q;.word 1;.else;.word 2;.endif;.endr
   exit 0
-  object 704
+  object 420
 .irp q,1;.if q;.word 1;.endif;.endr
   msg p.s(3) : Error : Illegal use of string in expression
   msg p.s(5) : Error : Unexpected .endif
   exit 3
 .irp q,1;.ifc q,q;.word 1;.endif;.endr
   exit 0
-  object 704
+  object 420
 .irp q,1;q;.endr
   msg p.s(3) : Error : Unrecognised opcode "q"
   exit 3
@@ -1347,7 +1347,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .irp q,1;.org q;.endr
   exit 0
-  object 636
+  object 352
 .irp q,1;.def q;.endef;.endr
   msg p.s(3) : Error : Unrecognised opcode ".def"
   msg p.s(4) : Error : Unrecognised opcode ".endef"
@@ -1373,16 +1373,16 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
 .irp q,1;.print "\q";.endr
   msg 1
   exit 0
-  object 636
+  object 352
 .irp q,1;.cpload q;.endr
   msg p.s(3) : Error : .cpload not implemented
   exit 3
 .irp q,1;.byte "q";.endr
   exit 0
-  object 704
+  object 420
 .irp q,1;.ascii "q";.endr
   exit 0
-  object 704
+  object 420
 .irp q,1;.float q;.endr
   msg p.s(3) : Error : Illegal use of string in expression
   exit 3
@@ -1403,22 +1403,22 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .irp q,1;q=1;.globl q;.endr
   exit 0
-  object 652
+  object 368
 .irp q,1;q=1;.comm q,8;.endr
   exit 0
-  object 652
+  object 368
 .irp q,1;q=1;q:;.endr
   msg p.s(4) : Error : Label q multiply defined
   exit 3
 .irp q,1;q=1;.ent q;.end q;.endr
   exit 0
-  object 736
+  object 368
 .irp q,1;q=1;.section q;.endr
   msg p.s(4) : Error : Illegal section name specified
   exit 3
 .irp q,1;q=1;.word undefd+q;.endr
   exit 0
-  object 824
+  object 516
 .irp q,1;q=1;.irp q,7;.word \q;.endr;.word q;.endr
   msg p.s(4) : Error : Symbol q is already defined
   msg p.s(5) : Error : Syntax error in expression
@@ -1426,7 +1426,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .irp q,1;q=1;.extern q;.endr
   exit 0
-  object 652
+  object 368
 .irp q,1;q=1;.macro q;nop;.endm;.endr
   msg p.s(4) : Error : Attempt to redefine q as a macro
   msg p.s(6) : Error : Not legal outside macro expansion
@@ -1445,10 +1445,10 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .irp q,1;q=z;z=3;.word q;.endr
   exit 0
-  object 816
+  object 512
 .irp q,1;q=z;.word q;.endr
   exit 0
-  object 832
+  object 512
 .macro m q;q:;nop;.endm;m 1
   msg p.s(3) : Error : Label q multiply defined
   msg   in macro called from p.s(6)
@@ -1459,13 +1459,13 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=5;q=q+1;.word q;.endm;m 1
   exit 0
-  object 720
+  object 436
 .macro m q;q=$3;addu $2,$2,q;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro m q;.equ q,1;.word q;.endm;m 1
   exit 0
-  object 720
+  object 436
 .macro m q;.equiv q,1;.word q;.endm;m 1
   msg p.s(3) : Error : Cannot redefine symbol q
   msg   in macro called from p.s(6)
@@ -1474,31 +1474,31 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=.;.word q;.endm;m 1
   exit 0
-  object 808
+  object 492
 .macro m q;.extern q;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro m q;.weak q;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro m q;.type q,@object;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro m q;.type q,@function;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro m q;.size q,8;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro m q;.ent q;.end q;.endm;m 1
   exit 0
-  object 720
+  object 352
 .macro m q;.ent q;nop;.end q;.endm;m 1
   exit 0
-  object 792
+  object 420
 .macro m q;.weakext q;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro m q;.weakext q,z;.endm;m 1
   msg p.s(3) : Error : Name q is already defined
   msg   in macro called from p.s(5)
@@ -1565,13 +1565,13 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;.macro z q;.word \q;.endm;z 5;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro m q;.ifdef q;.word 1;.else;.word 2;.endif;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro m q;.ifndef q;.word 1;.else;.word 2;.endif;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro m q;.if q;.word 1;.endif;.endm;m 1
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(7)
@@ -1580,7 +1580,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;.ifc q,q;.word 1;.endif;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro m q;q;.endm;m 1
   msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(5)
@@ -1619,7 +1619,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;.org q;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro m q;.def q;.endef;.endm;m 1
   msg p.s(3) : Error : Unrecognised opcode ".def"
   msg   in macro called from p.s(6)
@@ -1653,17 +1653,17 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
 .macro m q;.print "\q";.endm;m 1
   msg 1
   exit 0
-  object 636
+  object 352
 .macro m q;.cpload q;.endm;m 1
   msg p.s(3) : Error : .cpload not implemented
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.byte "q";.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro m q;.ascii "q";.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro m q;.float q;.endm;m 1
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(5)
@@ -1690,24 +1690,24 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=1;.globl q;.endm;m 1
   exit 0
-  object 652
+  object 368
 .macro m q;q=1;.comm q,8;.endm;m 1
   exit 0
-  object 652
+  object 368
 .macro m q;q=1;q:;.endm;m 1
   msg p.s(4) : Error : Label q multiply defined
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;q=1;.ent q;.end q;.endm;m 1
   exit 0
-  object 736
+  object 368
 .macro m q;q=1;.section q;.endm;m 1
   msg p.s(4) : Error : Illegal section name specified
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;q=1;.word undefd+q;.endm;m 1
   exit 0
-  object 824
+  object 516
 .macro m q;q=1;.irp q,7;.word \q;.endr;.word q;.endm;m 1
   msg p.s(4) : Error : Symbol q is already defined
   msg   in macro called from p.s(9)
@@ -1718,7 +1718,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=1;.extern q;.endm;m 1
   exit 0
-  object 652
+  object 368
 .macro m q;q=1;.macro q;nop;.endm;.endm;m 1
   msg p.s(4) : Error : Attempt to redefine q as a macro
   msg   in macro called from p.s(8)
@@ -1741,30 +1741,30 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=z;z=3;.word q;.endm;m 1
   exit 0
-  object 816
+  object 512
 .macro m q;q=z;.word q;.endm;m 1
   exit 0
-  object 832
+  object 512
 q:nop;.macro m q;q:;nop;.endm;m 1;.word q
   msg p.s(4) : Error : Label q multiply defined
   msg   in macro called from p.s(7)
   exit 3
 q:nop;.macro m q;q=1;.word q;.endm;m 1;.word q
   exit 0
-  object 836
+  object 520
 q:nop;.macro m q;q=1;.word \q;.endm;m 1;.word q
   msg p.s(5) : Error : Syntax error in expression
   msg   in macro called from p.s(7)
   exit 3
 q:nop;.macro m q;q=5;q=q+1;.word q;.endm;m 1;.word q
   exit 0
-  object 836
+  object 520
 q:nop;.macro m q;q=$3;addu $2,$2,q;.endm;m 1;.word q
   exit 0
-  object 816
+  object 500
 q:nop;.macro m q;.equ q,1;.word q;.endm;m 1;.word q
   exit 0
-  object 836
+  object 520
 q:nop;.macro m q;.equiv q,1;.word q;.endm;m 1;.word q
   msg p.s(4) : Error : Cannot redefine symbol q
   msg   in macro called from p.s(7)
@@ -1773,44 +1773,44 @@ q:nop;.macro m q;.equiv q,1;.word q;.endm;m 1;.word q
   exit 3
 q:nop;.macro m q;q=.;.word q;.endm;m 1;.word q
   exit 0
-  object 876
+  object 528
 q:nop;.macro m q;.comm q,4;.endm;m 1;.word q
   exit 0
-  object 812
+  object 496
 q:nop;.macro m q;.lcomm q,4;.endm;m 1;.word q
   msg p.s(4) : Error : Label q multiply defined
   msg   in macro called from p.s(6)
   exit 3
 q:nop;.macro m q;.extern q,4;.endm;m 1;.word q
   exit 0
-  object 812
+  object 496
 q:nop;.macro m q;.extern q;.endm;m 1;.word q
   exit 0
-  object 812
+  object 496
 q:nop;.macro m q;.globl q;.endm;m 1;.word q
   exit 0
-  object 812
+  object 496
 q:nop;.macro m q;.weak q;.endm;m 1;.word q
   exit 0
-  object 812
+  object 496
 q:nop;.macro m q;.type q,@object;.endm;m 1;.word q
   exit 0
-  object 812
+  object 496
 q:nop;.macro m q;.type q,@function;.endm;m 1;.word q
   exit 0
-  object 812
+  object 496
 q:nop;.macro m q;.size q,8;.endm;m 1;.word q
   exit 0
-  object 812
+  object 496
 q:nop;.macro m q;.ent q;.end q;.endm;m 1;.word q
   exit 0
-  object 900
+  object 496
 q:nop;.macro m q;.ent q;nop;.end q;.endm;m 1;.word q
   exit 0
-  object 908
+  object 500
 q:nop;.macro m q;.weakext q;.endm;m 1;.word q
   exit 0
-  object 812
+  object 496
 q:nop;.macro m q;.weakext q,z;.endm;m 1;.word q
   msg p.s(4) : Error : Name q is already defined
   msg   in macro called from p.s(6)
@@ -1877,13 +1877,13 @@ q:nop;.macro m q;.purgem q;.endm;m 1;.word q
   exit 3
 q:nop;.macro m q;.macro z q;.word \q;.endm;z 5;.endm;m 1;.word q
   exit 0
-  object 816
+  object 500
 q:nop;.macro m q;.ifdef q;.word 1;.else;.word 2;.endif;.endm;m 1;.word q
   exit 0
-  object 816
+  object 500
 q:nop;.macro m q;.ifndef q;.word 1;.else;.word 2;.endif;.endm;m 1;.word q
   exit 0
-  object 816
+  object 500
 q:nop;.macro m q;.if q;.word 1;.endif;.endm;m 1;.word q
   msg p.s(4) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(8)
@@ -1892,7 +1892,7 @@ q:nop;.macro m q;.if q;.word 1;.endif;.endm;m 1;.word q
   exit 3
 q:nop;.macro m q;.ifc q,q;.word 1;.endif;.endm;m 1;.word q
   exit 0
-  object 816
+  object 500
 q:nop;.macro m q;q;.endm;m 1;.word q
   msg p.s(4) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(6)
@@ -1931,7 +1931,7 @@ q:nop;.macro m q;.align q;.endm;m 1;.word q
   exit 3
 q:nop;.macro m q;.org q;.endm;m 1;.word q
   exit 0
-  object 812
+  object 496
 q:nop;.macro m q;.def q;.endef;.endm;m 1;.word q
   msg p.s(4) : Error : Unrecognised opcode ".def"
   msg   in macro called from p.s(7)
@@ -1965,17 +1965,17 @@ q:nop;.macro m q;.err q;.endm;m 1;.word q
 q:nop;.macro m q;.print "\q";.endm;m 1;.word q
   msg 1
   exit 0
-  object 812
+  object 496
 q:nop;.macro m q;.cpload q;.endm;m 1;.word q
   msg p.s(4) : Error : .cpload not implemented
   msg   in macro called from p.s(6)
   exit 3
 q:nop;.macro m q;.byte "q";.endm;m 1;.word q
   exit 0
-  object 816
+  object 500
 q:nop;.macro m q;.ascii "q";.endm;m 1;.word q
   exit 0
-  object 816
+  object 500
 q:nop;.macro m q;.float q;.endm;m 1;.word q
   msg p.s(4) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(6)
@@ -2002,24 +2002,24 @@ q:nop;.macro m q;.word \q;q=3;.word \q;.endm;m 1;.word q
   exit 3
 q:nop;.macro m q;q=1;.globl q;.endm;m 1;.word q
   exit 0
-  object 832
+  object 516
 q:nop;.macro m q;q=1;.comm q,8;.endm;m 1;.word q
   exit 0
-  object 832
+  object 516
 q:nop;.macro m q;q=1;q:;.endm;m 1;.word q
   msg p.s(5) : Error : Label q multiply defined
   msg   in macro called from p.s(7)
   exit 3
 q:nop;.macro m q;q=1;.ent q;.end q;.endm;m 1;.word q
   exit 0
-  object 920
+  object 516
 q:nop;.macro m q;q=1;.section q;.endm;m 1;.word q
   msg p.s(5) : Error : Illegal section name specified
   msg   in macro called from p.s(7)
   exit 3
 q:nop;.macro m q;q=1;.word undefd+q;.endm;m 1;.word q
   exit 0
-  object 888
+  object 548
 q:nop;.macro m q;q=1;.irp q,7;.word \q;.endr;.word q;.endm;m 1;.word q
   msg p.s(5) : Error : Symbol q is already defined
   msg   in macro called from p.s(10)
@@ -2030,7 +2030,7 @@ q:nop;.macro m q;q=1;.irp q,7;.word \q;.endr;.word q;.endm;m 1;.word q
   exit 3
 q:nop;.macro m q;q=1;.extern q;.endm;m 1;.word q
   exit 0
-  object 832
+  object 516
 q:nop;.macro m q;q=1;.macro q;nop;.endm;.endm;m 1;.word q
   msg p.s(5) : Error : Attempt to redefine q as a macro
   msg   in macro called from p.s(9)
@@ -2053,10 +2053,10 @@ q:nop;.macro m q;q=q+1;.endm;m 1;.word q
   exit 3
 q:nop;.macro m q;q=z;z=3;.word q;.endm;m 1;.word q
   exit 0
-  object 876
+  object 544
 q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 0
-  object 896
+  object 544
 .macro n r;q:;nop;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(3) : Error : Label q multiply defined
   msg   in macro called from p.s(7)
@@ -2064,7 +2064,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;q=1;.word q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 720
+  object 436
 .macro n r;q=1;.word \q;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(4) : Error : Syntax error in expression
   msg   in macro called from p.s(7)
@@ -2072,13 +2072,13 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;q=5;q=q+1;.word q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 720
+  object 436
 .macro n r;q=$3;addu $2,$2,q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro n r;.equ q,1;.word q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 720
+  object 436
 .macro n r;.equiv q,1;.word q;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(3) : Error : Cannot redefine symbol q
   msg   in macro called from p.s(7)
@@ -2089,10 +2089,10 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;q=.;.word q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 808
+  object 492
 .macro n r;.comm q,4;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro n r;.lcomm q,4;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(3) : Error : Label q multiply defined
   msg   in macro called from p.s(6)
@@ -2100,34 +2100,34 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;.extern q,4;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro n r;.extern q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro n r;.globl q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro n r;.weak q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro n r;.type q,@object;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro n r;.type q,@function;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro n r;.size q,8;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro n r;.ent q;.end q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 720
+  object 352
 .macro n r;.ent q;nop;.end q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 792
+  object 420
 .macro n r;.weakext q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro n r;.weakext q,z;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(3) : Error : Name q is already defined
   msg   in macro called from p.s(6)
@@ -2211,13 +2211,13 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;.macro z q;.word \q;.endm;z 5;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro n r;.ifdef q;.word 1;.else;.word 2;.endif;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro n r;.ifndef q;.word 1;.else;.word 2;.endif;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro n r;.if q;.word 1;.endif;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(8)
@@ -2228,7 +2228,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;.ifc q,q;.word 1;.endif;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro n r;q;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(3) : Error : Unrecognised opcode "q"
   msg   in macro called from p.s(6)
@@ -2277,7 +2277,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;.org q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 636
+  object 352
 .macro n r;.def q;.endef;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(3) : Error : Unrecognised opcode ".def"
   msg   in macro called from p.s(7)
@@ -2319,7 +2319,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
 .macro n r;.print "\q";.endm;.macro m q;n 1;.endm;m 1
   msg 1
   exit 0
-  object 636
+  object 352
 .macro n r;.cpload q;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(3) : Error : .cpload not implemented
   msg   in macro called from p.s(6)
@@ -2327,10 +2327,10 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;.byte "q";.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro n r;.ascii "q";.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 704
+  object 420
 .macro n r;.float q;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(3) : Error : Illegal use of macro parameter in expression
   msg   in macro called from p.s(6)
@@ -2363,10 +2363,10 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;q=1;.globl q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 652
+  object 368
 .macro n r;q=1;.comm q,8;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 652
+  object 368
 .macro n r;q=1;q:;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(4) : Error : Label q multiply defined
   msg   in macro called from p.s(7)
@@ -2374,7 +2374,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;q=1;.ent q;.end q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 736
+  object 368
 .macro n r;q=1;.section q;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(4) : Error : Illegal section name specified
   msg   in macro called from p.s(7)
@@ -2382,7 +2382,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;q=1;.word undefd+q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 824
+  object 516
 .macro n r;q=1;.irp q,7;.word \q;.endr;.word q;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(4) : Error : Symbol q is already defined
   msg   in macro called from p.s(10)
@@ -2396,7 +2396,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;q=1;.extern q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 652
+  object 368
 .macro n r;q=1;.macro q;nop;.endm;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(4) : Error : Attempt to redefine q as a macro
   msg   in macro called from p.s(9)
@@ -2424,7 +2424,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;q=z;z=3;.word q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 816
+  object 512
 .macro n r;q=z;.word q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 832
+  object 512

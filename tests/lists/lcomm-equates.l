@@ -1,18 +1,18 @@
 .lcomm x,4;.lcomm y,4;y=4
   exit 0
-  object 768
+  object 452
 .lcomm x,4;.lcomm y,4;y=4;.word y
   exit 0
-  object 832
+  object 516
 .lcomm x,4;.lcomm y,4;y=4;lw $2,y
   exit 0
-  object 832
+  object 516
 .lcomm x,8;.lcomm y,4;.lcomm z,2;z=7;y=1
   exit 0
-  object 784
+  object 468
 .lcomm x,4;.lcomm y,4;y=x
   exit 0
-  object 800
+  object 452
 .lcomm x,4;.lcomm y,4;y=x+0
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
@@ -21,151 +21,151 @@
   exit 3
 .lcomm x,4;.lcomm y,4;y=z;z=6
   exit 0
-  object 800
+  object 468
 .lcomm x,4;.lcomm y,4;.word y;y=4
   exit 0
-  object 832
+  object 516
 .comm x,4;.comm y,4;y=4
   exit 0
-  object 692
+  object 388
 .lcomm x,4;.lcomm y,4;y=1.5
   exit 0
-  object 768
+  object 452
 .lcomm x,4;.lcomm y,4;y=-1
   exit 0
-  object 768
+  object 452
 .lcomm x,4;x=y;y=5
   exit 0
-  object 756
+  object 452
 .lcomm x,4;x=y;y=5;.word x
   exit 0
-  object 880
+  object 576
 .lcomm x,4;x=y;y=5;lw $2,x
   exit 0
-  object 892
+  object 588
 .lcomm x,4;x=y
   exit 0
-  object 772
+  object 452
 .lcomm x,4;x=y;.word x
   exit 0
-  object 896
+  object 576
 .lcomm x,4;x=y;.globl y
   exit 0
-  object 772
+  object 452
 .lcomm x,4;x=y;.extern y
   exit 0
-  object 772
+  object 452
 .lcomm x,4;y=5;x=y
   exit 0
-  object 736
+  object 452
 .lcomm x,4;x=y+1;y=5
   exit 0
-  object 736
+  object 452
 .lcomm x,4;x=y*2;y=5
   exit 0
-  object 736
+  object 452
 .lcomm x,4;x=y;y:
   exit 0
-  object 784
+  object 452
 .lcomm x,4;x=y;.word 0;y:
   exit 0
-  object 848
+  object 516
 .lcomm x,4;x=y;.data;.word 0;y:
   exit 0
-  object 848
+  object 516
 .lcomm x,4;x=y;y=z;z=5
   exit 0
-  object 788
+  object 468
 .lcomm x,4;x=y;.lcomm y,8
   exit 0
-  object 784
+  object 452
 .lcomm x,4;.lcomm y,8;x=y
   exit 0
-  object 800
+  object 452
 .lcomm x,4;x=y;.comm y,8
   exit 0
-  object 772
+  object 452
 .lcomm x,4;x=y;y=.
   exit 0
-  object 784
+  object 452
 .lcomm x,4;x=y;y=$3
   exit 0
-  object 736
+  object 432
 .lcomm x,4;x=$3
   exit 0
-  object 700
+  object 416
 .lcomm x,4;x=y;y=1.5
   exit 0
-  object 756
+  object 452
 .lcomm x,4;x=.
   exit 0
-  object 748
+  object 432
 .lcomm x,4;x=.;.word x
   exit 0
-  object 872
+  object 556
 .lcomm x,4;.word 0;x=.
   exit 0
-  object 812
+  object 496
 .lcomm x,4;.word 0;x=.;.word x
   exit 0
-  object 876
+  object 560
 .lcomm x,4;x=.+4
   exit 0
-  object 748
+  object 432
 .lcomm x,4;.data;.word 0;x=.
   exit 0
-  object 812
+  object 496
 .lcomm x,4;.data;.word 0;x=.;.word x
   exit 0
-  object 876
+  object 560
 .lcomm x,4;x=.-4
   exit 0
-  object 748
+  object 432
 .lcomm x,4;.word 0;x=.-.
   exit 0
-  object 780
+  object 496
 .lcomm x,4;x=.;.globl x
   exit 0
-  object 736
+  object 432
 .lcomm x,4;.globl x;x=.
   exit 0
-  object 736
+  object 432
 .lcomm x,4;x=1.5
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x=1.5;.word x
   exit 0
-  object 780
+  object 496
 .lcomm x,4;x=1.5;.float x
   exit 0
-  object 780
+  object 496
 .lcomm x,4;x=-1.5
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x=1e3
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x='abcdefghi'
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x='abcdefghi';.word x
   exit 0
-  object 780
+  object 496
 .lcomm x,4;x='abcd'
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x='abcdefgh'
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x='abcdefghijklmnopq'
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x=0x123456789
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x=0x123456789abcdef01
   exit 0
-  object 716
+  object 432
 .lcomm x,4;x=%hi(y)
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
@@ -174,142 +174,142 @@
   exit 3
 .size x,4;x=y;y=5
   exit 0
-  object 692
+  object 388
 .type x,@object;x=y;y=5
   exit 0
-  object 692
+  object 388
 .weak x;x=y;y=5
   exit 0
-  object 692
+  object 388
 .globl x;x=y;y=5
   exit 0
-  object 692
+  object 388
 .size x,4;x=.
   exit 0
-  object 684
+  object 368
 .size x,4;x=1.5
   exit 0
-  object 652
+  object 368
 .size x,4;x='abcdefghi'
   exit 0
-  object 652
+  object 368
 .weak x;x=1.5
   exit 0
-  object 652
+  object 368
 .type x,@object;x=1.5
   exit 0
-  object 652
+  object 368
 x=1.5
   exit 0
-  object 652
+  object 368
 x='abcdefghi'
   exit 0
-  object 652
+  object 368
 x=1.5;.size x,4
   exit 0
-  object 652
+  object 368
 x=y;y=5;.size x,4
   exit 0
-  object 692
+  object 388
 x=y;.size x,4;y=5
   exit 0
-  object 692
+  object 388
 x=.;.size x,4
   exit 0
-  object 684
+  object 368
 .size x,4;.word 0;x=.
   exit 0
-  object 752
+  object 436
 .size y,4;.word 0;.word 0;y=4
   exit 0
-  object 724
+  object 440
 .word 0;y:;y=4
   exit 0
-  object 720
+  object 436
 .word 0;.size y,8;y:;.word 0
   exit 0
-  object 756
+  object 440
 .data;.word 0;.word 0;.size y,4;y=4
   exit 0
-  object 724
+  object 440
 .size y,4;.data;.word 0;y:;y=5
   exit 0
-  object 720
+  object 436
 .word 0;x:;x=3;.word x
   exit 0
-  object 724
+  object 440
 .word 0;x:;.word x;x=3
   exit 0
-  object 724
+  object 440
 .word 0;x:;x=3
   exit 0
-  object 720
+  object 436
 .globl x;.word 0;x:;x=3
   exit 0
-  object 720
+  object 436
 .data;.word 0;.word 0;x:;x=3;.word x
   exit 0
-  object 728
+  object 444
 .word 0;x=.;x=3;.word x
   exit 0
-  object 724
+  object 440
 .word 0;x=.;.word x;x=3
   exit 0
-  object 724
+  object 440
 .globl x;y=5;x=y
   exit 0
-  object 672
+  object 388
 .globl x;x=y;y=5;.word x
   exit 0
-  object 816
+  object 512
 .globl x;x=y;y:
   exit 0
-  object 720
+  object 388
 .globl x;x=y;.word 0;y:
   exit 0
-  object 788
+  object 456
 .globl x;x=y;.word 0;y:;.word x
   exit 0
-  object 848
+  object 516
 .globl x;.word 0;y:;x=y
   exit 0
-  object 788
+  object 456
 .globl x;.word 0;y:;x=y;.word x
   exit 0
-  object 848
+  object 516
 .globl x;x=y;.globl y;y:
   exit 0
-  object 708
+  object 388
 .globl x;x=y
   exit 0
-  object 708
+  object 388
 .globl x;x=y;.word x
   exit 0
-  object 832
+  object 512
 .globl x;x=y;.extern y
   exit 0
-  object 708
+  object 388
 .globl x;x=y;.globl y
   exit 0
-  object 708
+  object 388
 .globl x;x=y;.comm y,4
   exit 0
-  object 708
+  object 388
 .globl x;x=y;.lcomm y,4
   exit 0
-  object 784
+  object 452
 .globl x;x=y;.lcomm y,4;.word x
   exit 0
-  object 908
+  object 576
 .globl x;x=y;y=z;z=5
   exit 0
-  object 724
+  object 404
 .globl x;x=y;y=z;z:
   exit 0
-  object 756
+  object 404
 .globl x;x=y+1;y=5
   exit 0
-  object 672
+  object 388
 .globl x;x=y+1;y:
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
@@ -321,77 +321,77 @@ x=.;.size x,4
   exit 3
 .globl x;x=y;y=1.5
   exit 0
-  object 692
+  object 388
 .globl x;x=y;y='abcdefghi'
   exit 0
-  object 692
+  object 388
 .globl x;x=y;y=$3
   exit 0
-  object 672
+  object 368
 .globl x;x=y;y=x
   exit 0
-  object 708
+  object 388
 .globl x;x=x
   exit 0
-  object 672
+  object 368
 .weak x;x=y;y:
   exit 0
-  object 720
+  object 388
 .weak x;x=y
   exit 0
-  object 708
+  object 388
 .size x,4;x=y;y:
   exit 0
-  object 720
+  object 388
 .size x,4;x=y;.word 0;y:
   exit 0
-  object 788
+  object 456
 .size x,4;x=y;.size y,8;y:
   exit 0
-  object 720
+  object 388
 .type x,@object;x=y;y:
   exit 0
-  object 720
+  object 388
 .type x,@function;x=y;y=5
   exit 0
-  object 692
+  object 388
 .size x,4;x=y
   exit 0
-  object 708
+  object 388
 .lcomm x,4;x=y;.data;y:;.word 0
   exit 0
-  object 848
+  object 516
 .lcomm x,4;.lcomm y,8;x=y;.word x
   exit 0
-  object 924
+  object 576
 .lcomm x,4;.lcomm y,8;y=x
   exit 0
-  object 800
+  object 452
 .lcomm x,4;x=y;.size y,8;y:
   exit 0
-  object 784
+  object 452
 .lcomm x,4;.size y,8;y:;x=y
   exit 0
-  object 800
+  object 452
 .lcomm x,4;x=y;y=5;la $2,x
   exit 0
-  object 892
+  object 588
 .lcomm x,4;x=y;y=5;li $2,x
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;x=y;y=5;addiu $2,$3,x
   exit 0
-  object 896
+  object 592
 .lcomm x,4;x=y;y=5;lw $2,x+4
   exit 0
-  object 892
+  object 588
 .lcomm x,4;x=5;lw $2,x
   exit 0
-  object 780
+  object 496
 .lcomm x,4;x=5;la $2,x
   exit 0
-  object 780
+  object 496
 .lcomm x,4;la $2,x;x=3
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -400,39 +400,39 @@ x=.;.size x,4
   exit 3
 .lcomm x,4;.word x;x=3
   exit 0
-  object 780
+  object 496
 .lcomm x,4;lw $2,x;x=y;y=3
   exit 0
-  object 880
+  object 576
 .lcomm x,4;la $2,x;x=y;y=3
   exit 0
-  object 880
+  object 576
 .lcomm x,4;.word x;x=y;y=3
   exit 0
-  object 880
+  object 576
 .size x,4;la $2,x;x=3
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 724
+  object 440
 .globl x;la $2,x;x=3
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 724
+  object 440
 .globl x;lw $2,x;x=3
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 724
+  object 440
 la $2,x;x=3
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 724
+  object 440
 lw $2,x;x=3
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 724
+  object 440
 .word x;x=3
   exit 0
-  object 720
+  object 436
 .globl x;x=3;la $2,x
   exit 0
-  object 720
+  object 436

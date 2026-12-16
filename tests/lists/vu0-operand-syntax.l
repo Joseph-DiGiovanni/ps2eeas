@@ -1,12 +1,12 @@
 vadd.xyz $vf1xyz,$vf2zyx,$vf3XYZ
   exit 0
-  object 704
+  object 420
 vadd.xyz $vf1xyzz,$vf2xXyz,$vf3Xyz
   exit 0
-  object 704
+  object 420
 vadd.x $vf1xX,$vf2Xx,$vf3XX
   exit 0
-  object 704
+  object 420
 vadd.xyz $vf1xy,$vf2,$vf3
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -36,7 +36,7 @@ vadd.xyz $vf1,$vf2,$vf3	x
   exit 3
 vadd.xyz $vf1xyz ,$vf2 , $vf3
   exit 0
-  object 704
+  object 420
 vadd.xyz $vf1xy,$vf2,$vf3 q
   msg p.s(2) : Error : Field specifiers must match
   exit 3
@@ -45,10 +45,10 @@ vadd.xyz $vf1,$vf2xy,$vf3,$vf4
   exit 3
 vadd.xyz $vf1,$vf2,$vf3,
   exit 0
-  object 704
+  object 420
 vadd.xyz $vf1,$vf2,$vf3, 
   exit 0
-  object 704
+  object 420
 vadd.xyz $vf1,$vf2,$vf3,,
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -96,10 +96,10 @@ vadd.xyz $vf1+1,$vf2,$vf3
   exit 3
 vadd.xyz VF1Xyz,vF2xYz,Vf3xyZ
   exit 0
-  object 704
+  object 420
 vadd.xyz $vf31,$vf00,$vf031
   exit 0
-  object 704
+  object 420
 vadd.xyz vf32,$vf2,$vf3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -168,25 +168,25 @@ vrget.xyz $vf1,$1
   exit 3
 vadda.xyz ACC,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadda.xyz $acc,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadda.xyz Acc,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadda.xyz ACCxy,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadda.xyz ACCXYZ,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadda.xyz ACC xyz,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadda.xyz ACC  xyz,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadda.xyz ACC q,$vf2,$vf3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -222,13 +222,13 @@ vadda.xyz ACC,$vf2,$vf3 xyz
   exit 3
 vaddai.xyz ACCxy,$vf2,I
   exit 0
-  object 704
+  object 420
 vaddq.xyz $vf1,$vf2,q
   exit 0
-  object 704
+  object 420
 vaddq.xyz $vf1,$vf2,$Q
   exit 0
-  object 704
+  object 420
 vaddq.xyz $vf1,$vf2,QQ
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -246,7 +246,7 @@ vaddq.xyz $vf1,$vf2,$ Q
   exit 3
 vaddi.xyz $vf1,$vf2,i
   exit 0
-  object 704
+  object 420
 vaddi.xyz $vf1,$vf2,II
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -267,7 +267,7 @@ vadd.xyz $vf1,$vf2,Q+
   exit 3
 vrget.xyz $vf1,r
   exit 0
-  object 704
+  object 420
 vrget.xyz $vf1,Rx
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -297,19 +297,19 @@ vadd..xyz $vf1,$vf2,$vf3
   exit 3
 vadd.XYZ $vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadd.zyx $vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadd.xx $vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadd.xyzwx $vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vadd. $vf1,$vf2,$vf3
   exit 0
-  object 704
+  object 420
 vdiv.x Q,$vf1x,$vf2y
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -324,13 +324,13 @@ vnop.x
   exit 3
 viadd $$vi1,$$vi2,$$vi3
   exit 0
-  object 704
+  object 420
 vlqi $vf1,($$vi1++)
   msg p.s(2) : Error : Syntax error in expression
   exit 3
 vlqi $vf1,($vi1++)
   exit 0
-  object 704
+  object 420
 vlqd $vf1,(--$$vi1)
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -345,19 +345,19 @@ vilwr.x $$vi1,($$vi2)
   exit 3
 vilwr.x $$vi1,($vi2)
   exit 0
-  object 704
+  object 420
 vilwr.x $$vi1,($vi2)x
   exit 0
-  object 704
+  object 420
 vilwr.x $vi1,($$vi2)x
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 vadd $$VF1,$vf1,$vf2
   exit 0
-  object 704
+  object 420
 vadd $$vf01,$vf1,$vf2
   exit 0
-  object 704
+  object 420
 vadd $$vf32,$vf1,$vf2
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -381,7 +381,7 @@ vadda $$ACC,$vf1,$vf2
   exit 3
 vadda $ACC,$vf1,$vf2
   exit 0
-  object 704
+  object 420
 vadd $vf1,$vf1,$$Q
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -390,19 +390,19 @@ vadd $vf1,$vf1,$$I
   exit 3
 vadd $vf1,$vf1,$Q
   exit 0
-  object 704
+  object 420
 vrxor $$R,$vf1x
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 vcallms $$vi27
   exit 0
-  object 804
+  object 496
 vcallms $vi27
   exit 0
-  object 804
+  object 496
 vcallmsr $$vi27
   exit 0
-  object 704
+  object 420
 cfc2 $2,$$vi5
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -432,50 +432,50 @@ vadd ($vf1),$vf1,$vf2
   exit 3
 .word $$vf1
   exit 0
-  object 804
+  object 496
 $$vf1=3;.word $$vf1
   exit 0
-  object 704
+  object 420
 $$vf1=3;vadd $$vf1,$vf1,$vf2
   exit 0
-  object 704
+  object 420
 $$vf1=3;vadd $vf1,$vf1,$vf2
   exit 0
-  object 704
+  object 420
 $$vf1=$vf2;vadd $$vf1,$vf1,$vf2
   exit 0
-  object 788
+  object 460
 $vf1=$vf2;vadd $$vf1,$vf1,$vf2
   exit 0
-  object 788
+  object 460
 $vf1=3;vadd $vf1,$vf1,$vf2
   exit 0
-  object 704
+  object 420
 vf1=3;vadd vf1,$vf1,$vf2
   exit 0
-  object 724
+  object 440
 x=$vf2;vadd x,$vf1,$vf2
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 $$vf1: vadd $$vf1,$vf1,$vf2
   exit 0
-  object 704
+  object 420
 addu $2,$3,$$vf1
   exit 0
-  object 820
+  object 512
 li $2,$$vf1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,$$vf1
   exit 0
-  object 816
+  object 508
 vabs $$vf1.x,$vf1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 vaddx $$vf1,$vf1,$$vf1x
   exit 0
-  object 704
+  object 420
 vdiv $$vf1,$vf1x,$vf2x
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -693,8 +693,8 @@ bc2f vi2+)
 .extern y,9;.comm y,0x8
   msg p.s(3) : Warning : Symbol y previously assumed to be in section .bss
   exit 0
-  object 672
+  object 368
 .extern y,4;.comm y,0x80
   msg p.s(3) : Warning : Symbol y previously assumed to be in section .sbss
   exit 0
-  object 672
+  object 368

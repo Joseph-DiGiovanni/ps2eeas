@@ -122,7 +122,7 @@ cfc2 4($1),1,x
 cfc2 4($1),$vi1
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 cfc2 4($1),$at
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -297,10 +297,10 @@ cfc2 $at,$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 .set noat;cfc2 $at,$1
   exit 0
-  object 704
+  object 420
 cfc2 $at,4($1) y
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -565,7 +565,7 @@ ctc2 $1,$vf1x
   exit 3
 ctc2 $2,$1
   exit 0
-  object 704
+  object 420
 ctc2 $2,1+$1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -611,7 +611,7 @@ ctc2 $at,$2
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 ctc2 $at,($1)
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -701,11 +701,11 @@ qmfc2 ($1),$vf1x
 qmfc2 4($1),$vi1
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 qmfc2 4($1),$vf1
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 qmfc2 4($1),1+$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -734,7 +734,7 @@ qmfc2 $at,$2
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 qmfc2 $at,4($1)
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -744,17 +744,17 @@ qmfc2 $at,4($1)
 qmfc2 $at,$vf1
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 qmfc2 4($2),$vi1
   exit 0
-  object 704
+  object 420
 qmfc2 $vf1x,($1)
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 qmfc2 $vf1x,$vf1
   exit 0
-  object 748
+  object 440
 qmfc2 $vf1x,$at
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Illegal addressing mode
@@ -933,7 +933,7 @@ qmtc2 4($1),x y
 qmtc2 4($1),$vi1
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 qmtc2 4($1),1+$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -1082,7 +1082,7 @@ qmtc2 $vf1,$vi1,$1
   exit 3
 qmtc2 $vf1,$vf1
   exit 0
-  object 748
+  object 440
 .set noat;qmtc2 $vf1,$at
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -1115,7 +1115,7 @@ qmtc2 $at,$2,
   exit 3
 .set noat;qmtc2 $at,$2
   exit 0
-  object 704
+  object 420
 .set noat;qmtc2 $at,($1)
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -1243,7 +1243,7 @@ qmtc2 $f1 y,1
   exit 3
 qmtc2 $f1,$vi1
   exit 0
-  object 704
+  object 420
 qmtc2 $f1 y,$vf1
   msg p.s(2) : Error : Missing / misplaced comma
   exit 3
@@ -1362,7 +1362,7 @@ qmfc2.i $1,4($1)
   exit 3
 qmfc2.i $2,$vf1
   exit 0
-  object 704
+  object 420
 qmfc2.i ($1),$f1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -1376,7 +1376,7 @@ qmfc2.i 4($1),$2
 qmfc2.i 4($1),$vf1
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 qmfc2.i 4($1),
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -1391,7 +1391,7 @@ qmfc2.i 1,4($1)
   exit 3
 qmfc2.i 1,$vf1
   exit 0
-  object 704
+  object 420
 qmfc2.i 1,
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -1400,7 +1400,7 @@ qmfc2.i x,$2
   exit 3
 qmfc2.i x,$vf1
   exit 0
-  object 740
+  object 436
 qmfc2.i $vi1,$2
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1413,7 +1413,7 @@ qmfc2.i $vi1,1
   exit 3
 qmfc2.i $vi1,$vi1
   exit 0
-  object 748
+  object 440
 qmfc2.i $vi1,4($2)
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1429,7 +1429,7 @@ qmfc2.i $at,$vf1x
   exit 3
 qmfc2.i 1+$1,$vi1
   exit 0
-  object 704
+  object 420
 qmfc2.i 1+$1,1+$1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1439,7 +1439,7 @@ qmfc2.i 4($2),($1)
   exit 3
 qmfc2.i 4($2),$vf1
   exit 0
-  object 704
+  object 420
 qmfc2.i 4($2),$at
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Illegal addressing mode
@@ -1453,10 +1453,10 @@ qmfc2.i $f1,($1)
   exit 3
 qmfc2.i $f1,$vi1
   exit 0
-  object 704
+  object 420
 qmfc2.i $f1,$vf1
   exit 0
-  object 704
+  object 420
 qmfc2.i $f1,1+$1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1480,7 +1480,7 @@ cfc2.ni $1,1
 cfc2.ni $1,$vi1
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 cfc2.ni ($1),4($1)
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -1497,7 +1497,7 @@ cfc2.ni 1,x
   exit 3
 cfc2.ni 1,$vi1
   exit 0
-  object 704
+  object 420
 cfc2.ni 1,$vf1
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -1537,15 +1537,15 @@ lqc2 $1,4($1),$1
 lqc2 $1,x
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 808
+  object 504
 .set nomacro;lqc2 $1,x
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 796
+  object 492
 .set nomacro;lqc2 $1,0
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 lqc2 $1,
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Unexpected end of line in expression
@@ -1571,11 +1571,11 @@ lqc2 $2,4($1),$1
   exit 3
 .set nomacro;lqc2 $2,x
   exit 0
-  object 796
+  object 492
 .set nomacro;lqc2 $2,x($1)
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 796
+  object 492
 .set nomacro;lqc2 $2,4($1) y
   msg p.s(3) : Warning : Use of AT register
   msg p.s(3) : Error : Unexpected text at end of line
@@ -1626,10 +1626,10 @@ lqc2 0,x,$1
 lqc2 0,x($1)
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 812
+  object 508
 lqc2 0,0
   exit 0
-  object 704
+  object 420
 lqc2 0,0,$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Illegal addressing mode
@@ -1698,7 +1698,7 @@ lqc2 $vf1,x,$1
 .set nomacro;lqc2 $vf1,x($1)
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 796
+  object 492
 lqc2 $vf1,x($1),$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Unexpected text at end of line
@@ -1711,7 +1711,7 @@ lqc2 $vf1,x y
   exit 3
 lqc2 $vf1,$vi1
   exit 0
-  object 816
+  object 508
 lqc2 $at,$1,$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -1722,7 +1722,7 @@ lqc2 $at,$1,$1
   msg p.s(3) : Warning : Use of AT register
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 796
+  object 492
 lqc2 $at,0,$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -1736,7 +1736,7 @@ lqc2 $at,4($1) y,$1
 .set nomacro;lqc2 $at,$vi1
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 804
+  object 496
 lqc2 $vf1x,$1,$1
   msg p.s(2) : Error : Missing / misplaced comma
   exit 3
@@ -1859,11 +1859,11 @@ lqc2 1+$1,
   msg p.s(3) : Warning : Use of AT register
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 796
+  object 492
 sqc2 $1,$vf2
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 816
+  object 508
 sqc2 $1,$vf2,$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -1881,15 +1881,15 @@ sqc2 $1,$vf2,$1
 sqc2 $2,($1)
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 .set nomacro;sqc2 $2,($1)
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 .set nomacro;sqc2 $2,4($1)
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 sqc2 ($1),4($1)
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -1925,11 +1925,11 @@ sqc2 ($1),$vi1,$1
 .set nomacro;sqc2 0,($1)
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 sqc2 0,4($1)
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 sqc2 0,4($1),$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -1938,11 +1938,11 @@ sqc2 0,4($1),$1
 sqc2 0,x($1)
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 812
+  object 508
 .set nomacro;sqc2 0,x($1)
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 796
+  object 492
 sqc2 0,x($1),$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -1950,14 +1950,14 @@ sqc2 0,x($1),$1
   exit 3
 sqc2 0,$vf2
   exit 0
-  object 816
+  object 508
 sqc2 0,$vf2,$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 sqc2 0,0
   exit 0
-  object 704
+  object 420
 sqc2 0,,$1
   msg p.s(2) : Error : Syntax error in expression
   exit 3
@@ -1966,10 +1966,10 @@ sqc2 0,x y,$1
   exit 3
 sqc2 0,$vi1
   exit 0
-  object 816
+  object 508
 .set nomacro;sqc2 0,$vi1
   exit 0
-  object 804
+  object 496
 sqc2 x,$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Illegal addressing mode
@@ -2021,10 +2021,10 @@ sqc2 $vf1,($1),$1
   exit 3
 sqc2 $vf1,x
   exit 0
-  object 808
+  object 504
 .set nomacro;sqc2 $vf1,x
   exit 0
-  object 796
+  object 492
 sqc2 $vf1,x,$1
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -2040,11 +2040,11 @@ sqc2 $at,($1),$1
 sqc2 $at,x
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 808
+  object 504
 .set nomacro;sqc2 $at,$vf2
   msg p.s(3) : Warning : Use of AT register
   exit 0
-  object 804
+  object 496
 sqc2 $at,$vf2,$1
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -2126,7 +2126,7 @@ cfc2 $1,$3
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
   exit 0
-  object 704
+  object 420
 cfc2 ($1),$3
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Warning : Use of AT register
@@ -2139,7 +2139,7 @@ cfc2 4($1),$3
   exit 3
 cfc2 $2,$1
   exit 0
-  object 704
+  object 420
 cfc2 $2,($1)
   msg p.s(2) : Warning : Use of AT register
   msg p.s(2) : Error : Illegal addressing mode

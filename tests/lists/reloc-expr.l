@@ -136,13 +136,13 @@ li $2,y;y=1.5
   exit 3
 li $2,y;y=3
   exit 0
-  object 724
+  object 440
 li $2,y;y=0x12345
   exit 0
-  object 724
+  object 440
 li $2,y;y=0x18000
   exit 0
-  object 724
+  object 440
 li $2,y;y=-1
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -158,10 +158,10 @@ addiu $2,$3,y;y=1.5
 addiu $2,$3,y;y=3
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 728
+  object 444
 addiu $2,$3,y;y=0x12345
   exit 0
-  object 728
+  object 444
 lw $2,y($3);y=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -169,11 +169,11 @@ lw $2,y($3);y=1.5
   exit 3
 lw $2,y($3);y=0x18000
   exit 0
-  object 728
+  object 444
 lw $2,y;y=4
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 724
+  object 440
 la $2,y;y=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -181,10 +181,10 @@ la $2,y;y=1.5
   exit 3
 la $2,y;y=0x12345
   exit 0
-  object 724
+  object 440
 la $2,y;y=0x18000
   exit 0
-  object 724
+  object 440
 ori $2,$3,y;y=1.5
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -192,37 +192,37 @@ ori $2,$3,y;y=1.5
   exit 3
 ori $2,$3,y;y=0x10000
   exit 0
-  object 728
+  object 444
 lui $2,y;y=1.5
   exit 0
-  object 720
+  object 436
 lui $2,y;y=0x12345
   msg p.s(2) : Error : Value out of range
   exit 3
 .word y;y=1.5
   exit 0
-  object 720
+  object 436
 .half y;y=1.5
   exit 0
-  object 720
+  object 436
 .half y;y=70000
   msg p.s(2) : Error : Value out of range
   exit 3
 .byte y;y=1.5
   exit 0
-  object 720
+  object 436
 .byte y;y=300
   msg p.s(2) : Error : Value out of range
   exit 3
 .byte y;y=-1
   exit 0
-  object 720
+  object 436
 .dword y;y=1.5
   exit 0
-  object 728
+  object 444
 dli $2,y;y=1.5
   exit 0
-  object 848
+  object 564
 li.s $f2,y;y=1.5
   msg p.s(2) : Error : Operand must be a constant
   exit 3

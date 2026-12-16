@@ -1,19 +1,19 @@
 .print ""
   exit 0
-  object 636
+  object 352
 .print "a"
   msg a
   exit 0
-  object 636
+  object 352
 .print "a";.print ""
   msg a
   exit 0
-  object 636
+  object 352
 .print "";.print "a"
   msg 
   msg a
   exit 0
-  object 636
+  object 352
 .print "a";bad
   msg a
   msg p.s(3) : Error : Unrecognised opcode "bad"
@@ -25,19 +25,19 @@ bad;.print "a"
 .print "a";nop
   msg a
   exit 0
-  object 704
+  object 420
 .print " "
   msg  
   exit 0
-  object 636
+  object 352
 .print "a\n"
   msg a\n
   exit 0
-  object 636
+  object 352
 .print "%s"
   msg %s
   exit 0
-  object 636
+  object 352
 .print
   msg p.s(2) : Error : Expecting quoted string
   exit 3

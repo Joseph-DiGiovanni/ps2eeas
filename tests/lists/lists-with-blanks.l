@@ -33,18 +33,18 @@
   msg [y]
   msg [b]
   exit 0
-  object 636
+  object 352
 .irp y,"";.irp a,"b\y\y";.print "[\a]";.endr;.endr
   msg [
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .irp y,"";.irp a,"b,\y;.print "[\a]";.endr;.endr
   exit 0
-  object 636
+  object 352
 .irp y, ;.irpc a,b\y\y\y;.print "[\a]";.endr;.endr
   msg [b]
   exit 0
-  object 636
+  object 352
 .irp y,"";.irp a,b\y\y,c;.print "[\a]";.endr;.endr
   msg [b
   msg [c]
@@ -53,11 +53,11 @@
 .irp y, ;.irep a,,\y ;.print "[\a]";.endr;.endr
   msg []
   exit 0
-  object 636
+  object 352
 .irp y,' ';.irp a,\y\y\y;.print "[\a]";.endr;.endr
   msg [' '' '' ']
   exit 0
-  object 636
+  object 352
 .irp y,' ';.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
   msg [\a]
   msg p.s(3) : Error : Expected comma after name
@@ -74,7 +74,7 @@
   msg [z]
   msg [z]
   exit 0
-  object 636
+  object 352
 .irpc y,x z;.irp a,"b\y\y";.print "[\a]";.endr;.endr
   msg [
   msg [
@@ -91,7 +91,7 @@
   msg [b]
   msg [z]
   exit 0
-  object 636
+  object 352
 .irp y," ";.irep a,\y ;.print "[\a]";.endr;.endr
   msg [
   msg p.s(4) : Error : Unexpected text at end of line
@@ -99,7 +99,7 @@
 .irp y,' ';.irep a,b\y ;.print "[\a]";.endr;.endr
   msg [b' ']
   exit 0
-  object 636
+  object 352
 .irp y,"";.irp a,\y ;.print "[\a]";.endr;.endr
   msg [
   msg p.s(4) : Error : Unexpected text at end of line
@@ -110,20 +110,20 @@
   exit 3
 .irp y," ";.irp a,"b,\y;.print "[\a]";.endr;.endr
   exit 0
-  object 636
+  object 352
 .irp y, ;.irp a,\y ;.print "[\a]";.endr;.endr
   msg []
   exit 0
-  object 636
+  object 352
 .irp y,' ';.irp a,b\y\y,c;.print "[\a]";.endr;.endr
   msg [b' '' ']
   msg [c]
   exit 0
-  object 636
+  object 352
 .irp y, ;.irep a,b\y ;.print "[\a]";.endr;.endr
   msg [b]
   exit 0
-  object 636
+  object 352
 .irp y, ;.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg [
@@ -141,7 +141,7 @@
   msg []
   msg [z]
   exit 0
-  object 636
+  object 352
 .irp y,"";.irep a\y ;.print "[\a]";.endr;.endr
   msg [\a]
   msg p.s(3) : Error : Expected comma after name
@@ -161,21 +161,21 @@
 .irp y, ;.irep a,\y ;.print "[\a]";.endr;.endr
   msg []
   exit 0
-  object 636
+  object 352
 .irp y,' ';.irp a,\y ;.print "[\a]";.endr;.endr
   msg [' ']
   exit 0
-  object 636
+  object 352
 .irp y, ;.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg []
   exit 0
-  object 636
+  object 352
 .irp y,' ';.irep a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [' ']
   exit 0
-  object 636
+  object 352
 .irp y,"";.irep a, b, \y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
@@ -183,13 +183,13 @@
   exit 3
 .irp y,' ';.irp a,"b,\y;.print "[\a]";.endr;.endr
   exit 0
-  object 636
+  object 352
 .irpc y,x z;.irp a,\y\y\y;.print "[\a]";.endr;.endr
   msg [xxx]
   msg []
   msg [zzz]
   exit 0
-  object 636
+  object 352
 .irpc y,x z;.irep a, b, \y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [x]
@@ -198,7 +198,7 @@
   msg [b]
   msg [z]
   exit 0
-  object 636
+  object 352
 .irp y,"";.irp a,b,"c"\y\y,\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg [
@@ -223,7 +223,7 @@
   msg []
   msg []
   exit 0
-  object 636
+  object 352
 .irp y,"";.irpc a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [
   msg [
@@ -246,7 +246,7 @@
   msg []
   msg [z]
   exit 0
-  object 636
+  object 352
 .irpc y,x z;.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg [
@@ -292,7 +292,7 @@
   msg [ ]
   msg [']
   exit 0
-  object 636
+  object 352
 .irp y," ";.irp a,"b\y\y";.print "[\a]";.endr;.endr
   msg [
   msg p.s(4) : Error : Unexpected text at end of line
@@ -305,7 +305,7 @@
   msg [b]
   msg [' ']
   exit 0
-  object 636
+  object 352
 .irp y,' ';.irp a,"b\y\y";.print "[\a]";.endr;.endr
   msg [
   msg p.s(4) : Error : Unexpected text at end of line
@@ -323,7 +323,7 @@
   msg [bzz]
   msg [c]
   exit 0
-  object 636
+  object 352
 .irp y," ";.irep a,b\y ;.print "[\a]";.endr;.endr
   msg [b
   msg p.s(4) : Error : Unexpected text at end of line
@@ -341,7 +341,7 @@
   msg [z]
   msg [z]
   exit 0
-  object 636
+  object 352
 .irpc y,x z;.irp a,b,"c"\y\y,\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg [
@@ -360,7 +360,7 @@
   msg []
   msg [' ']
   exit 0
-  object 636
+  object 352
 .irp y," ";.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg [
@@ -388,13 +388,13 @@
   msg [z]
   msg [z]
   exit 0
-  object 636
+  object 352
 .irp y, ;.irep a,b,\y,c\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg []
   msg [c]
   exit 0
-  object 636
+  object 352
 .irp y,"";.irp a\y\y,b;.print "[\a]";.endr;.endr
   msg [\a]
   msg p.s(3) : Error : Expected comma after name
@@ -410,18 +410,18 @@
   msg []
   msg [zz]
   exit 0
-  object 636
+  object 352
 .irp y, ;.irp a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   exit 0
-  object 636
+  object 352
 .irpc y,x z;.irp a,"b,\y;.print "[\a]";.endr;.endr
   exit 0
-  object 636
+  object 352
 .irp y,' ';.irp a,\y\y;.print "[\a]";.endr;.endr
   msg [' '' ']
   exit 0
-  object 636
+  object 352
 .irp y," ";.irp a,\y\y\y;.print "[\a]";.endr;.endr
   msg [
   msg p.s(4) : Error : Unexpected text at end of line
@@ -429,7 +429,7 @@
 .irp y, ;.irp a,\y\y;.print "[\a]";.endr;.endr
   msg []
   exit 0
-  object 636
+  object 352
 .irp y,"";.irep a,\y ;.print "[\a]";.endr;.endr
   msg [
   msg p.s(4) : Error : Unexpected text at end of line
@@ -470,12 +470,12 @@
   msg [b]
   msg [bz]
   exit 0
-  object 636
+  object 352
 .irp y, ;.irp a,b\y\y,c;.print "[\a]";.endr;.endr
   msg [b]
   msg [c]
   exit 0
-  object 636
+  object 352
 .irp y," ";.irp a,\y\y;.print "[\a]";.endr;.endr
   msg [
   msg p.s(4) : Error : Unexpected text at end of line
@@ -483,7 +483,7 @@
 .irp y, ;.irp a\y\y,b;.print "[\a]";.endr;.endr
   msg [b]
   exit 0
-  object 636
+  object 352
 .irp y,' ';.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
   msg [
   msg p.s(4) : Error : Unexpected text at end of line
@@ -498,7 +498,7 @@
   msg [\yb]
   msg [z\ybzz]
   exit 0
-  object 636
+  object 352
 .irp y,"";.irp a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
@@ -516,7 +516,7 @@
 .irp y, ;.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [\yb]
   exit 0
-  object 636
+  object 352
 .irp y," ";.irpc a,b\y\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg [
@@ -538,7 +538,7 @@
 .irp y,' ';.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [' '\yb' '' ']
   exit 0
-  object 636
+  object 352
 .irpc y,x z;.irp a\y\y,b;.print "[\a]";.endr;.endr
   msg [\a]
   msg [\a]
@@ -574,11 +574,11 @@
   msg [b]
   msg []
   exit 0
-  object 636
+  object 352
 .irp y, ;.irep a\y ;.print "[\a]";.endr;.endr
   msg []
   exit 0
-  object 636
+  object 352
 .irp y,"";.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
   msg [\a]
   msg p.s(3) : Error : Expected comma after name
@@ -586,7 +586,7 @@
   exit 3
 .irp y, ;.irp a,"b,\y;.print "[\a]";.endr;.endr
   exit 0
-  object 636
+  object 352
 .irp y," ";.irep a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
@@ -601,7 +601,7 @@
   msg [' ']
   msg [' ']
   exit 0
-  object 636
+  object 352
 .irp y,"";.irep a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
@@ -612,7 +612,7 @@
   msg [' ']
   msg [c' ']
   exit 0
-  object 636
+  object 352
 .irp y, ;.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
   msg [
   msg p.s(4) : Error : Unexpected text at end of line
@@ -636,24 +636,24 @@
   msg [ ]
   msg [']
   exit 0
-  object 636
+  object 352
 .irp y, ;.irep a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   exit 0
-  object 636
+  object 352
 .irp y,' ';.irep a,\y ;.print "[\a]";.endr;.endr
   msg [' ']
   exit 0
-  object 636
+  object 352
 .irp y, ;.irp a,\y\y\y;.print "[\a]";.endr;.endr
   msg []
   exit 0
-  object 636
+  object 352
 .irp y,' ';.irp a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [' ']
   exit 0
-  object 636
+  object 352
 .irpc y,x z;.irep a,b,\y,c\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [x]
@@ -665,9 +665,9 @@
   msg [z]
   msg [cz]
   exit 0
-  object 636
+  object 352
 .irp y, ;.irep a,b,\y,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg []
   exit 0
-  object 636
+  object 352

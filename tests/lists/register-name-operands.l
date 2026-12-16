@@ -6,7 +6,7 @@ pmthi 2,$3,$4
   exit 3
 pmtlo $2
   exit 0
-  object 704
+  object 420
 pmtlo $2,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -72,7 +72,7 @@ vf1x=$3;qmfc2 $2,vf1x
   exit 3
 vf1x=$3;cfc2 $2,vf1x
   exit 0
-  object 704
+  object 420
 vf1q=$3;qmtc2 $2,vf1q
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -84,7 +84,7 @@ vf1x=$3;lqc2 vf1x,4($3)
   exit 3
 vi1x=$3;lqc2 vi1x,4($3)
   exit 0
-  object 704
+  object 420
 vi1x=$3;viadd vi1x,vi1,vi2
   msg p.s(3) : Error : Illegal register usage
   exit 3
@@ -99,10 +99,10 @@ $vf1x=$3;qmfc2 $2,$vf1x
   exit 3
 vi1x=$3;cfc2 vi1x,$2
   exit 0
-  object 704
+  object 420
 vi40=$3;cfc2 $2,vi40
   exit 0
-  object 704
+  object 420
 t=(x)+1;x=5;z=z+1;.file 1;.file 1;.word t
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
@@ -165,19 +165,19 @@ t=x+1;x=q;z=z+1;.file 1;.file 1;.word t
   exit 3
 pmthi $2,$3,$4
   exit 0
-  object 704
+  object 420
 pmthi $2,$3,$4,$5
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 pmthi $0,$3,$4
   exit 0
-  object 704
+  object 420
 pmthi 2,$3,$4
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 pmtlo $2
   exit 0
-  object 704
+  object 420
 pmtlo $2,$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -243,7 +243,7 @@ vf1x=$3;qmfc2 $2,vf1x
   exit 3
 vf1x=$3;cfc2 $2,vf1x
   exit 0
-  object 704
+  object 420
 vf1q=$3;qmtc2 $2,vf1q
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -255,7 +255,7 @@ vf1x=$3;lqc2 vf1x,4($3)
   exit 3
 vi1x=$3;lqc2 vi1x,4($3)
   exit 0
-  object 704
+  object 420
 vi1x=$3;viadd vi1x,vi1,vi2
   msg p.s(3) : Error : Illegal register usage
   exit 3
@@ -270,10 +270,10 @@ $vf1x=$3;qmfc2 $2,$vf1x
   exit 3
 vi1x=$3;cfc2 vi1x,$2
   exit 0
-  object 704
+  object 420
 vi40=$3;cfc2 $2,vi40
   exit 0
-  object 704
+  object 420
 t=(x)+1;x=5;z=z+1;.file 1;.file 1;.word t
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3

@@ -12,13 +12,13 @@
   exit 3
 .set nomacro;nop;j -0x20
   exit 0
-  object 712
+  object 428
 .set nomacro;nop;j 0x10000000000000000-0x20
   msg p.s(4) : Error : Value out of range
   exit 3
 .set nomacro;nop;j 0xffffffffffffffffffffffffffffffe0
   exit 0
-  object 712
+  object 428
 .set nomacro;nop;j 0xffffffffffffffeffffffffffffffff0
   msg p.s(4) : Error : Operand out of range
   exit 3
@@ -579,7 +579,7 @@ nop;j -0x100001
   exit 3
 nop;j -5
   exit 0
-  object 716
+  object 432
 .set noreorder;b x;j 0xffff
   msg p.s(4) : Error : Value out of range
   exit 3

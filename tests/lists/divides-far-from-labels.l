@@ -1,144 +1,144 @@
 .bss;.space 0;l:;.text;.space 0;div.s $f1,$f2,$f3
   exit 0
-  object 812
+  object 496
 .bss;.space 0;l:;.text;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 816
+  object 500
 .bss;.space 0;l:;.text;.space 8;div.s $f1,$f2,$f3
   exit 0
-  object 820
+  object 504
 .bss;.space 0;l:;.text;.space 12;div.s $f1,$f2,$f3
   exit 0
-  object 824
+  object 508
 .bss;.space 262136;l:;.text;.space 0;div.s $f1,$f2,$f3
   exit 0
-  object 812
+  object 496
 .bss;.space 262136;l:;.text;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 816
+  object 500
 .bss;.space 262136;l:;.text;.space 8;div.s $f1,$f2,$f3
   exit 0
-  object 820
+  object 504
 .bss;.space 262136;l:;.text;.space 12;div.s $f1,$f2,$f3
   exit 0
-  object 824
+  object 508
 .bss;.space 262140;l:;.text;.space 0;div.s $f1,$f2,$f3
   exit 0
-  object 812
+  object 496
 .bss;.space 262140;l:;.text;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 816
+  object 500
 .bss;.space 262140;l:;.text;.space 8;div.s $f1,$f2,$f3
   exit 0
-  object 820
+  object 504
 .bss;.space 262140;l:;.text;.space 12;div.s $f1,$f2,$f3
   exit 0
-  object 824
+  object 508
 .bss;.space 262144;l:;.text;.space 0;div.s $f1,$f2,$f3
   exit 0
-  object 812
+  object 496
 .bss;.space 262144;l:;.text;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 816
+  object 500
 .bss;.space 262144;l:;.text;.space 8;div.s $f1,$f2,$f3
   exit 0
-  object 820
+  object 504
 .bss;.space 262144;l:;.text;.space 12;div.s $f1,$f2,$f3
   exit 0
-  object 824
+  object 508
 .bss;.space 262146;l:;.text;.space 0;div.s $f1,$f2,$f3
   exit 0
-  object 812
+  object 496
 .bss;.space 262146;l:;.text;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 816
+  object 500
 .bss;.space 262146;l:;.text;.space 8;div.s $f1,$f2,$f3
   exit 0
-  object 820
+  object 504
 .bss;.space 262146;l:;.text;.space 12;div.s $f1,$f2,$f3
   exit 0
-  object 824
+  object 508
 .bss;.space 262148;l:;.text;.space 0;div.s $f1,$f2,$f3
   exit 0
-  object 812
+  object 496
 .bss;.space 262148;l:;.text;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 816
+  object 500
 .bss;.space 262148;l:;.text;.space 8;div.s $f1,$f2,$f3
   exit 0
-  object 820
+  object 504
 .bss;.space 262148;l:;.text;.space 12;div.s $f1,$f2,$f3
   exit 0
-  object 824
+  object 508
 .bss;.space 262152;l:;.text;.space 0;div.s $f1,$f2,$f3
   exit 0
-  object 812
+  object 496
 .bss;.space 262152;l:;.text;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 816
+  object 500
 .bss;.space 262152;l:;.text;.space 8;div.s $f1,$f2,$f3
   exit 0
-  object 820
+  object 504
 .bss;.space 262152;l:;.text;.space 12;div.s $f1,$f2,$f3
   exit 0
-  object 824
+  object 508
 .bss;.space 524288;l:;.text;.space 0;div.s $f1,$f2,$f3
   exit 0
-  object 812
+  object 496
 .bss;.space 524288;l:;.text;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 816
+  object 500
 .bss;.space 524288;l:;.text;.space 8;div.s $f1,$f2,$f3
   exit 0
-  object 820
+  object 504
 .bss;.space 524288;l:;.text;.space 12;div.s $f1,$f2,$f3
   exit 0
-  object 824
+  object 508
 .section x,"ax";.space 0;b 32;.text;.space 0;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .section x,"ax";.space 0;sync.p;.text;.space 0;div.s $f1,$f2,$f3
   exit 0
-  object 764
+  object 480
 .section x,"ax";.space 0;b 32;.text;.space 4;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .section x,"ax";.space 0;sync.p;.text;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 768
+  object 484
 .section x,"ax";.space 0;b 32;.text;.space 8;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .section x,"ax";.space 0;sync.p;.text;.space 8;div.s $f1,$f2,$f3
   exit 0
-  object 772
+  object 488
 .section x,"ax";.space 0;b 32;.text;.space 12;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .section x,"ax";.space 0;sync.p;.text;.space 12;div.s $f1,$f2,$f3
   exit 0
-  object 776
+  object 492
 .section x,"ax";.space 4;b 32;.text;.space 0;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .section x,"ax";.space 4;sync.p;.text;.space 0;div.s $f1,$f2,$f3
   exit 0
-  object 768
+  object 484
 .section x,"ax";.space 4;b 32;.text;.space 4;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .section x,"ax";.space 4;sync.p;.text;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 772
+  object 488
 .section x,"ax";.space 4;b 32;.text;.space 8;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .section x,"ax";.space 4;sync.p;.text;.space 8;div.s $f1,$f2,$f3
   exit 0
-  object 776
+  object 492
 .section x,"ax";.space 4;b 32;.text;.space 12;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .section x,"ax";.space 4;sync.p;.text;.space 12;div.s $f1,$f2,$f3
   exit 0
-  object 780
+  object 496

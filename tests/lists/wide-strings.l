@@ -33,10 +33,10 @@ li $2,'abcdefghi'&0xff
   exit 3
 x='abcdefghi';.word x
   exit 0
-  object 720
+  object 436
 x='abcdefghi';li $2,x-x
   exit 0
-  object 720
+  object 436
 lw $2,'abcdefghi'
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -87,10 +87,10 @@ beq $2,'abcdefghi',1f;1:
   exit 3
 li $2,0x0101010101010101
   exit 0
-  object 728
+  object 444
 li $2,0x6162636465666768
   exit 0
-  object 728
+  object 444
 li $2,'abcdefghi'-0x6162636465666768
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -207,31 +207,31 @@ li $2,!'abcdefghi'
   exit 3
 li $2,0x0163646566676869
   exit 0
-  object 728
+  object 444
 li $2,0x100000000
   exit 0
-  object 708
+  object 424
 li $2,0x166676869
   exit 0
-  object 720
+  object 436
 li $2,0x6162636465
   exit 0
-  object 720
+  object 436
 li $2,0x61626364656667
   exit 0
-  object 728
+  object 444
 li $2,0x6162636465666768>>8
   exit 0
-  object 728
+  object 444
 li $2,0xc2
   exit 0
-  object 704
+  object 420
 li $2,'bcdefghi'-0x6100000000000000
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 li $2,0x6263646566676869-0x6100000000000000
   exit 0
-  object 728
+  object 444
 li $2,'abcdefgh'-'abcdefgh'
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3

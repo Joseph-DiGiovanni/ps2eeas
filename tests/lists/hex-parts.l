@@ -1,6 +1,6 @@
 .octa 0x1_2_3_4
   exit 0
-  object 720
+  object 436
 .octa 0x1_2_3_4g
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -12,10 +12,10 @@
   exit 3
 .octa 0x1_2_3_4+1
   exit 0
-  object 720
+  object 436
 .octa 0x1_2_3_4 +1
   exit 0
-  object 720
+  object 436
 .octa 0x1_2_3_4h
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -36,7 +36,7 @@
   exit 3
 .octa 0x1_2_3_000000009
   exit 0
-  object 720
+  object 436
 .octa 0x1_2_123456789_4
   msg p.s(2) : Error : Error in hex constant
   exit 3
@@ -45,10 +45,10 @@
   exit 3
 .octa 0x1_000000002_3_4
   exit 0
-  object 720
+  object 436
 .octa 0x000000001_2_3_4
   exit 0
-  object 720
+  object 436
 .octa 0x123456789_2_3_4
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -57,61 +57,61 @@
   exit 3
 .octa 0xffffffff_2_3_4
   exit 0
-  object 720
+  object 436
 .octa 0x0_0_0_4
   exit 0
-  object 720
+  object 436
 .word 0x0_0_0_4
   exit 0
-  object 704
+  object 420
 .word 0x0_0_0_ffffffff
   exit 0
-  object 704
+  object 420
 .word 0x0_0_1_4
   msg p.s(2) : Error : Value out of range
   exit 3
 li $2,0x0_0_0_5
   exit 0
-  object 704
+  object 420
 li $2,0x0_0_0_12345678
   exit 0
-  object 708
+  object 424
 addiu $2,$3,0x0_0_0_5
   exit 0
-  object 704
+  object 420
 .word 0x0_0_0_4*0x7fffffff
   exit 0
-  object 704
+  object 420
 .octa 0x0_0_0_7fffffff+1
   exit 0
-  object 720
+  object 436
 .octa 0x0_0_1_0-1
   exit 0
-  object 720
+  object 436
 .octa 0xffffffff_ffffffff_ffffffff_ffffffff+0
   exit 0
-  object 720
+  object 436
 .word 0xffffffff_ffffffff_ffffffff_ffffffff
   exit 0
-  object 704
+  object 420
 .octa -0x0_0_0_1
   exit 0
-  object 720
+  object 436
 .octa 0X1_2_3_4
   exit 0
-  object 720
+  object 436
 .octa 0X1_2_3_4,0x5_6_7_8
   exit 0
-  object 736
+  object 452
 .byte 0x0_0_0_5
   exit 0
-  object 704
+  object 420
 .float 0x0_0_0_5
   exit 0
-  object 704
+  object 420
 .float 0x1_2_3_4
   exit 0
-  object 704
+  object 420
 .octa 0x1_2_3_4x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -126,46 +126,46 @@ addiu $2,$3,0x0_0_0_5
   exit 3
 .octa 0x1_2_a_b
   exit 0
-  object 720
+  object 436
 .octa 0xA_B_C_D
   exit 0
-  object 720
+  object 436
 .dword 0x0_0_5_6
   exit 0
-  object 712
+  object 428
 .if 0x0_0_0_1;.word 7;.endif
   exit 0
-  object 704
+  object 420
 .word (0x1_2_3
   msg p.s(2) : Error : Error in hex constant
   exit 3
 .word (0x0_0_0_4)
   exit 0
-  object 704
+  object 420
 .word 0x0_0_0_4)
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 .octa ~0x1_2_3_4
   exit 0
-  object 720
+  object 436
 .octa 0x1_2_3_4>>4
   exit 0
-  object 720
+  object 436
 .word 0x0_0_0_4==4
   exit 0
-  object 704
+  object 420
 .word 0x0_0_0_5<<31
   exit 0
-  object 704
+  object 420
 .word 5<<31
   exit 0
-  object 704
+  object 420
 .octa 0x0_0_0_5<<31
   exit 0
-  object 720
+  object 436
 .octa 5<<31
   exit 0
-  object 720
+  object 436
 .word 0x1_2
   msg p.s(2) : Error : Error in hex constant
   exit 3
@@ -216,7 +216,7 @@ addiu $2,$3,0x0_0_0_5
   exit 3
 .octa 0x1_12345678_12345678_12345678
   exit 0
-  object 720
+  object 436
 .octa 0x1_12345678_12345678_12345678_12345678
   msg p.s(2) : Error : Error in hex constant
   exit 3
@@ -276,13 +276,13 @@ dli $2,0x1_12345678
   exit 3
 .octa 0xffffffff_ffffffff_ffffffff_ffffffff
   exit 0
-  object 720
+  object 436
 .octa 0xffffffff_ffffffff_ffffffff_fffffff
   exit 0
-  object 720
+  object 436
 .octa 0xffff_ffff_ffff_ffff
   exit 0
-  object 720
+  object 436
 .octa 0x1_1234567_
   msg p.s(2) : Error : Error in hex constant
   exit 3
@@ -294,7 +294,7 @@ dli $2,0x1_12345678
   exit 3
 x=0x1_2_3_123456789;.octa x
   exit 0
-  object 736
+  object 452
 .octa 0x1_2_3_123456789,5
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -309,16 +309,16 @@ x=0x1_2_3_123456789;.octa x
   exit 3
 x=0x1_2_3_123456789+1;.octa x
   exit 0
-  object 736
+  object 452
 x=0x1_2_3_123456789ABCDEF;.octa x
   exit 0
-  object 736
+  object 452
 .octa (0x1_2_3_123456789)
   msg p.s(2) : Error : Missing / misplaced ')' in expression
   exit 3
 x=0x123456789_3;.octa x
   exit 0
-  object 736
+  object 452
 x=0x1_2_3_100000000;.octa x
   exit 0
-  object 736
+  object 452

@@ -15,7 +15,7 @@
   exit 3
 .macro sqrt x;.word 7;.endm;sqrt.s $f2,$f3
   exit 0
-  object 704
+  object 420
 .macro sqrt x;.word 7;.endm;sqrt.q 5
   msg p.s(5) : Error : Illegal format specified
   exit 3
@@ -189,10 +189,10 @@ a:;a: adda.s 5
   exit 3
 .macro bc1 x;.word 7;.endm;bc1 5
   exit 0
-  object 704
+  object 420
 .byte 1;.section bc1;.word 5;.text;bc1
   exit 0
-  object 768
+  object 484
 .macro add.s.x x;.word 7;.endm;add.s.x 5
   msg p.s(5) : Error : Illegal format specified
   exit 3
@@ -210,7 +210,7 @@ a:;a: adda.s 5
   exit 3
 .byte 1;.section sync;.word 5;.text;sync
   exit 0
-  object 772
+  object 488
 .macro sync.x x;.word 7;.endm;sync.x 5
   msg p.s(5) : Error : Sync type not recognised
   exit 3
@@ -243,13 +243,13 @@ a:;a: adda.s 5
   exit 3
 .macro vfoo x;.word 7;.endm;vfoo 5
   exit 0
-  object 704
+  object 420
 .byte 1;.section vfoo;.word 5;.text;vfoo
   exit 0
-  object 768
+  object 484
 .macro vfoo.x x;.word 7;.endm;vfoo.x 5
   exit 0
-  object 704
+  object 420
 .byte 1;.section vfoo.x;.word 5;.text;vfoo.x
   msg p.s(6) : Error : Unrecognised opcode "vfoo"
   exit 3

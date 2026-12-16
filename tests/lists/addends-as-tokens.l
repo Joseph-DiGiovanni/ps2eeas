@@ -3,10 +3,10 @@ a=b+1.;x=a+-1;li $2,a;.float y;b=2
   exit 3
 a=b+1.;x=a+-1;li $2,a;.word 0;b=2
   exit 0
-  object 764
+  object 480
 a=b+1.;x=a+-1;li $2,a;b=2
   exit 0
-  object 760
+  object 476
 a=b+1.;x=a-1;li $2,a;.float y;b=2
   msg p.s(4) : Error : Can only shift integer values
   msg p.s(4) : Error : Cannot perform bitwise operation on a floating point value
@@ -40,16 +40,16 @@ a=b+1.;x=a+-1;li $2,x;.float y;b=2
   exit 3
 a=b+1.;x=a+-1;li $2,a;.float 1;b=2
   exit 0
-  object 764
+  object 480
 a=b+1.;x=a+-1;li $2,a;.float y;.word y;b=2
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=b+1.;x=a+-1;li $2,a;.word y;b=2
   exit 0
-  object 860
+  object 556
 a=b+1.;x=a+-1;li $2,a;y:;b=2
   exit 0
-  object 812
+  object 496
 a=b+1.;li $2,a+-1;.float y;b=2
   msg p.s(3) : Error : Can only shift integer values
   msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
@@ -68,16 +68,16 @@ jal z-0;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
 jal z-0;y=x+1;sw $2,y+4($3);x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 848
+  object 544
 jal z-0;lw $2,z+(1);x=8
   exit 0
-  object 844
+  object 540
 jal z-0;nop;x=8
   exit 0
-  object 824
+  object 520
 jal z-0
   exit 0
-  object 800
+  object 496
 jal z-0;y=x+1;sw $2,y+4($3);lw $2,z+1;x=8
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -89,77 +89,77 @@ jal z;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   exit 3
 jal z-0;y=x+1;.word y+4;lw $2,z+(1);x=8
   exit 0
-  object 864
+  object 560
 jal z-4;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 jal z-0;y=x+1;lw $2,z+(1);x=8
   exit 0
-  object 860
+  object 556
 jal z-0;sw $2,y+4($3);lw $2,z+(1);x=8
   exit 0
-  object 904
+  object 584
 jal z-0;sw $2,4($3);lw $2,z+(1);x=8
   exit 0
-  object 848
+  object 544
 jal z-0;addiu $2,$3,y+4;lw $2,z+(1);x=8
   exit 0
-  object 904
+  object 584
 jal z-0;y=x+1;sw $2,y+4;lw $2,z+(1);x=8
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 jal z-0;y=x+1;sw $2,y+4;x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 844
+  object 540
 jal z-0;y=x+1;sw $2,y;lw $2,z+(1);x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 868
+  object 564
 jal z-0;y=x+1;sw $2,y($3);lw $2,z+(1);x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 872
+  object 568
 jal z-0;y=x+1;sw $2,y+4($3);lw $2,z;x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 872
+  object 568
 jal z-0;y=x+1;sw $2,y+4($3);.word z;x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 860
+  object 556
 jal z-0;y=x+1;sw $2,y+4($3);nop;x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 852
+  object 548
 jal z-0;y=x+1;sw $2,y+4($3);nop;.word z+4;x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 864
+  object 560
 jal z-0;y=x+1;sw $2,y+4($3);nop;.word x;x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 856
+  object 552
 jal z-0;y=x+1;sw $2,y+4($3);nop;.word x+4;x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 856
+  object 552
 jal z-0;y=x+1;sw $2,y+4($3);nop;.word 3+4;x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 856
+  object 552
 .word z-0;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word z-0;y=x+1;sw $2,y+4($3);.word 3;x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 848
+  object 544
 .word z-0;y=x+1;sw $2,y+4($3);x=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 844
+  object 540
 .word w-0;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -180,7 +180,7 @@ v=8+ofs;q=v+1;.dword ext+0x180000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=ofs*8;q=v+1;.word ext;.word ext+v;.word 0,0,0,0;ofs=8
   exit 0
-  object 884
+  object 580
 v=8+ofs;q=v+1;jal ext+1.5;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -204,13 +204,13 @@ v=8+ofs;q=v+1;.word ext-0x200000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 .word z-7.;.word 0,ext+5
   exit 0
-  object 852
+  object 528
 v=8+ofs;q=v+1;.byte 1;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 0
-  object 904
+  object 580
 v=ofs+8;.word ext;.word ext-v;ofs=8
   exit 0
-  object 848
+  object 544
 v=8+ofs;q=v+1;.half ext-0x10000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -220,7 +220,7 @@ v=8+ofs;q=v+1;.word 0x10+ofs,x,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,0,v;ofs=8;.globl x;x=ext;.word ext
   exit 0
-  object 912
+  object 588
 v=8+ofs;q=v+1;.word 0x10+ofs,x,v;q=v;ofs=8;x=ext
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
@@ -229,10 +229,10 @@ v=8+ofs;q=v+1;lw $2,%gp_rel(ext)($gp);.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;li $2,2.5;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 0
-  object 904
+  object 580
 v=ofs+8;.word ext;.word v+ext;ofs=8
   exit 0
-  object 848
+  object 544
 v=8+ofs;q=v+1;.sdata;sd:.word 4;.text;lw $2,sd;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -241,7 +241,7 @@ v=8+ofs;q=v+1;.dword ext+0x7fffffff00000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=ofs+2;.word v+1;.word 0x10+ofs,x,v;ofs=8;x=ext
   exit 0
-  object 912
+  object 588
 v=8+ofs;q=v+1;.dword ext-0x7fffffffffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -252,29 +252,29 @@ v=8+ofs;q=v+1;jal lab+1;lab:;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 .word z-7;.word 0,0,ext+5
   exit 0
-  object 856
+  object 532
 v=8+ofs;q=v+1;jal ext-1e20;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;.globl v;.word ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 0
-  object 888
+  object 564
 v=8+ofs;q=v+1;.word ext;.word ofs+1,0,v;ofs=8;.word 0,ext
   exit 0
-  object 892
+  object 588
 v=8+ofs;q=v+1;.word lab;lab:;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.comm cc,4;lw $2,cc;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   exit 0
-  object 872
+  object 568
 v=8+ofs;q=v+1;.half ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;.word v+1;.word x,0,0,v;ofs=8;x=ext
   exit 0
-  object 892
+  object 568
 v=8+ofs;q=v+1;.word x;.word 0x10+ofs,0,v;ofs=8;x=ext;.word ext
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -287,22 +287,22 @@ v=8+ofs;q=v+1;.word ext-1e20;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;.lit4;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   exit 0
-  object 776
+  object 492
 v=8+ofs;q=v+1;.word s;.word 0x10+ofs,0,v;ofs=8;s=5;x=ext
   exit 0
-  object 924
+  object 600
 v=8+ofs;q=v+1;.word s;.word 0x10+ofs,0,v;ofs=8;s=ofs+1;x=ext
   exit 0
-  object 868
+  object 544
 .word z-7;.word ext
   exit 0
-  object 848
+  object 524
 .word z-7;.word 0,0,ext
   exit 0
-  object 856
+  object 532
 v=8+ofs;q=v+1;.word 0x10+ofs,0,v;.data;.word ext;ofs=8;x=ext
   exit 0
-  object 1024
+  object 700
 .half z-0x12345;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -318,10 +318,10 @@ v=8+ofs;q=v+1;.word ofs+1,0,v;ofs=8;.word %lo(ext)
   exit 3
 y=w+3;q=y+5;.word 0x10+ofs,y;ofs=8;w=1;x=ext
   exit 0
-  object 916
+  object 592
 v=8+ofs;q=v+1;.word 4;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 0
-  object 904
+  object 580
 v=8+ofs;q=v+1;.word ext+0x7fffffff00000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   exit 3
@@ -346,7 +346,7 @@ v=8+ofs;q=v+1;.sdata;.word 4;sd:;.text;lw $2,sd;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,v,0,v;ofs=8;x=ext
   exit 0
-  object 904
+  object 580
 .word z-7;y=ext+3;.word 0,y+5;.word 9
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
@@ -360,19 +360,19 @@ v=8+ofs;q=v+1;.half ext-4294967296.;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;x=ext;.word 0x10+ofs,0,v;ofs=8;.word ext
   exit 0
-  object 912
+  object 588
 v=8+ofs;.word ext;.word 0,0,0,0,ext+v;ofs=8
   exit 0
-  object 864
+  object 560
 v=8+ofs;.word v+1;.word 0x10+ofs,v,x;ofs=8;x=ext
   exit 0
-  object 896
+  object 572
 y=w+3;q=5+y;.word ext;.word ext+ofs,0,y;ofs=8;w=1
   exit 0
-  object 892
+  object 588
 v=8+ofs;q=v+1;.word 0x10+ofs,v;.word 0,0,0,v+4;ofs=8;x=ext
   exit 0
-  object 856
+  object 532
 v=8+ofs;q=v+1;.dword ext+0x80000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -381,7 +381,7 @@ v=8+ofs;q=v+1;la $2, ext+0xffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 .word z-7;.word 0,ext
   exit 0
-  object 852
+  object 528
 v=8+ofs;q=v+1;la $2, ext-0xffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(4) : Error : Value out of range
@@ -389,7 +389,7 @@ v=8+ofs;q=v+1;la $2, ext-0xffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 y=w+3;q=5+y;.word ext;.word ext+3,0,y;.word 0,0,0,0;w=1
   exit 0
-  object 888
+  object 584
 v=8+ofs;q=v+1;.dword ext-0x10000000000000005;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -418,7 +418,7 @@ v=8+ofs;q=v+1;.word ext-0x10000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;li $2,2.5;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   exit 0
-  object 780
+  object 496
 v=8+ofs;q=v+1;lui $2,%hi(ext);addiu $2,$2,%lo(ext);.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -460,16 +460,16 @@ v=8+ofs;q=v+1;.word ext+0xffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 .word z-7;.word ext+5
   exit 0
-  object 848
+  object 524
 v=8+ofs;q=v+1;.weak ext;.word ext;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   exit 0
-  object 876
+  object 572
 addiu $2,$3,z-8;.word 0,ext+5
   exit 0
-  object 868
+  object 544
 v=8+ofs;q=v+1;.section foo;.word ext;.text;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 0
-  object 1020
+  object 696
 v=8+ofs;q=v+1;.half ext-0x1000000000000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -478,10 +478,10 @@ v=8+ofs;q=v+1;.half ext-0x1000000000000000000000000;.word 0x10+ofs,0,v;ofs=8;x=e
   exit 3
 v=ofs+8;.word ext;.word ext+v;ofs=8
   exit 0
-  object 848
+  object 544
 .word 7;y=w+3;q=5+y;.word ext+3,0,y;w=1
   exit 0
-  object 864
+  object 560
 v=8+ofs;q=v+1;.half ext-0x100000001;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -495,7 +495,7 @@ v=8+ofs;q=v+1;.dword ext+0x200000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=ofs*8;.word ext;.word ext+v;ofs=8
   exit 0
-  object 848
+  object 544
 v=8+ofs;q=v+1;.half ext+0x80000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -508,22 +508,22 @@ v=8+ofs;q=v+1;beq $2,$3,ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,v,v;ofs=8;x=ext
   exit 0
-  object 900
+  object 576
 lw $2,z-8($gp);.word 0,ext+5
   exit 0
-  object 868
+  object 544
 v=8+ofs;q=v+1;.word ext-ext2;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,0,v;.word 0,0,0,x;ofs=8;x=w;w:
   exit 0
-  object 924
+  object 592
 v=8+ofs;q=v+1;.word 0x10+ofs,0,v;.word ext;ofs=8;x=ext
   exit 0
-  object 912
+  object 588
 .word ext;y=w+3;q=5+y;.word ext+3,0,y;w=1
   exit 0
-  object 872
+  object 568
 v=8+ofs;q=v+1;.half ext+0x10000000000000005;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   exit 3
@@ -544,13 +544,13 @@ v=8+ofs;q=v+1;jal ext+0x7fffffff00000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,0,v;.word 0,0,0,ext;ofs=8;x=ext
   exit 0
-  object 916
+  object 592
 y=w+3;q=y+5;.word ext;.word 0x10+ofs,y;ofs=8;w=1;x=ext
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=w+3;q=y+5;.word ext;.word 16,ofs+16,y;ofs=8;w=1;x=ext
   exit 0
-  object 924
+  object 600
 v=8+ofs;q=v+1;.word .+(-0x100000001);lab:;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -569,13 +569,13 @@ v=8+ofs;q=v+1;jal ext-0x10000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;1:;.word 1b;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   exit 0
-  object 836
+  object 552
 v=8+ofs;q=v+1;.word ext+4;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,z-8;.word 0,ext+5
   exit 0
-  object 864
+  object 540
 v=ofs+8;.word 0,v+1;.word 0,0,x,x,v;ofs=8;x=ext
   msg p.s(4) : Error : Failed to evaluate "v"
   exit 3
@@ -612,7 +612,7 @@ v=8+ofs;q=v+1;la $2, ext-0x10000000000000005;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,ext,v;ofs=8
   exit 0
-  object 864
+  object 560
 v=8+ofs;q=v+1;.half ext-0x200000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -622,7 +622,7 @@ v=8+ofs;q=v+1;.data;.word 0;$d:;.text;.word $d;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 y=w+3;q=5+y;.word ext;.word ext+3,y;ofs=8;w=1
   exit 0
-  object 888
+  object 584
 v=8+ofs;q=v+1;jal ext-0x7fffffffffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -647,10 +647,10 @@ v=8+ofs;q=v+1;.word lab-4;lab:;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=ofs+8;.word v+1;.word ofs+0x10,x,v;ofs=8;x=ext
   exit 0
-  object 896
+  object 572
 .half z-7;.word 0,ext+5
   exit 0
-  object 852
+  object 528
 v=8+ofs;q=v+1;.quad ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -668,7 +668,7 @@ v=8+ofs;q=v+1;.dword ext-1e20;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;.word v;.word ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 0
-  object 892
+  object 568
 v=8+ofs;q=v+1;.word ext-0xffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -684,7 +684,7 @@ v=8+ofs;q=v+1;.word x;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;.word ext;.word 0,0,0,0,ext+v;q=1;ofs=8
   exit 0
-  object 884
+  object 580
 v=8+ofs;q=v+1;la $2, ext-1.5;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -716,13 +716,13 @@ v=8+ofs;q=1+v;.word ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;li $2,s;s=5;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 0
-  object 928
+  object 604
 v=8+ofs;q=v+1;.weak ext;.word ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=ofs+8;.word v+1;.word 0x10+ofs,x,v;ofs=8;x=ext
   exit 0
-  object 896
+  object 572
 v=8+ofs;q=v+1;la $2, ext-0x100000001;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(4) : Error : Value out of range
@@ -736,7 +736,7 @@ v=8+ofs;q=v+1;.word ext;.word 0x10+ofs,0,v;q=1;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,0,v;.word 0,0,0,x;ofs=8;x=w
   exit 0
-  object 912
+  object 592
 v=8+ofs;q=v+1;jal ext+4294967296.;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   exit 3
@@ -745,7 +745,7 @@ v=8+ofs;q=v+1;.half ext-1.5;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 v=8+ofs;q=v+1;vcallms 8;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   exit 0
-  object 780
+  object 496
 v=8+ofs;q=v+1;.word ext+0x100000001;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   exit 3
@@ -756,14 +756,14 @@ v=8+ofs;q=v+1;la $2, ext-0x7fffffffffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 3
 .extern s,4;lw $2,s-8;.word 0,ext+5
   exit 0
-  object 864
+  object 540
 v=8+ofs;q=v+1;la $2, ext+0x10000000000000005;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(4) : Error : Value out of range
   exit 3
 v=8+ofs;q=v+1;.word s;.word 0x10+ofs,0,v;s=ofs+1;ofs=8;.word ext
   exit 0
-  object 896
+  object 592
 v=8+ofs;q=v+1;jal ext-0x180000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg p.s(4) : Error : Value out of range
   msg p.s(5) : Error : Required relocation can't be represented in ELF format

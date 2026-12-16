@@ -3,7 +3,7 @@ mtc1 $2,$f3;add.s $f3,$f3,$f4
   exit 3
 .set noreorder;mtc1 $2,$f3;add.s $f3,$f3,$f4
   exit 0
-  object 708
+  object 424
 c.lt.s $f1,$f2;bc1t f;nop;f:
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
@@ -18,13 +18,13 @@ ctc1 $2,$31;bc1t f;f:
   exit 3
 f: div.s $f1,$f2,$f3
   exit 0
-  object 752
+  object 436
 .set noreorder;f: div.s $f1,$f2,$f3
   exit 0
-  object 752
+  object 436
 beq $2,$3,f;nop;f: div.s $f1,$f2,$f3
   exit 0
-  object 764
+  object 448
 f: nop;b f
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
@@ -33,37 +33,37 @@ f: nop;b f
   exit 3
 lw $2,r;addu $3,$2,$2
   exit 0
-  object 800
+  object 496
 mult $2,$3;mflo $4
   exit 0
-  object 708
+  object 424
 add.s $f3,$f3,$f40
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 li.s $2,1.0
   exit 0
-  object 704
+  object 420
 li.s $2,0.0
   exit 0
-  object 704
+  object 420
 li.s $f2,0.0
   exit 0
-  object 704
+  object 420
 li.d $2,1.0
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 l.d $f2,r
   exit 0
-  object 796
+  object 492
 s.d $f2,r
   exit 0
-  object 796
+  object 492
 ld $2,r($3)
   exit 0
-  object 796
+  object 492
 sd $2,r+8($3)
   exit 0
-  object 796
+  object 492
 lw $2,0x12345($0)
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -78,10 +78,10 @@ lui $2,0x12345
   exit 3
 lui $2,r
   exit 0
-  object 796
+  object 492
 lw $2,($3)
   exit 0
-  object 704
+  object 420
 la $2,r
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
@@ -96,19 +96,19 @@ mul $2,$3
   exit 3
 mult $2,$3,$4
   exit 0
-  object 704
+  object 420
 mul $2,$3,$4
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 jal r
   exit 0
-  object 800
+  object 496
 j r
   exit 0
-  object 800
+  object 496
 jal $2,$3
   exit 0
-  object 708
+  object 424
 b r
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -117,22 +117,22 @@ bal r
   exit 3
 beql $2,$3,f;f:
   exit 0
-  object 756
+  object 440
 bgezal $2,f;f:
   exit 0
-  object 756
+  object 440
 trunc.w.s $f2,$f3,$2
   msg p.s(3) : Error : Opcode not available for this processor
   exit 3
 cvt.w.s $f2,$f3
   exit 0
-  object 704
+  object 420
 sync
   exit 0
-  object 704
+  object 420
 sltu $2,$3,-5
   exit 0
-  object 704
+  object 420
 sltiu $2,$3,0x8000
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -147,13 +147,13 @@ ori $2,$3,-1
   exit 3
 xor $2,$3,0x8000
   exit 0
-  object 704
+  object 420
 nor $2,$3,5
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
 dadd $2,$3,5
   exit 0
-  object 704
+  object 420
 daddu $2,$3,0x12345
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -189,10 +189,10 @@ ror $2,$3,4
   exit 3
 .set nomacro;nop;j 0xfffffffffffffffffffffffffffffff0
   exit 0
-  object 712
+  object 428
 .set nomacro;nop;j 4
   exit 0
-  object 712
+  object 428
 .set nomacro;nop;j 0x100000004
   msg p.s(5) : Error : Value out of range
   exit 3

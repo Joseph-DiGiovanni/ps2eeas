@@ -18,6 +18,7 @@ struct symbol;
 /* Options of the command line. */
 struct options {
     int gp_size;            /* -G: largest object addressed off $gp */
+    int debug;              /* -g: write .mdebug */
     int keep_locals;        /* -L, --keep-locals */
     int sn;                 /* -sn */
 };

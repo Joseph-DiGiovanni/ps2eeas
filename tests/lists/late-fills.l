@@ -30,7 +30,7 @@
   exit 3
 .bss;.fill 0x41,,x;x=0
   exit 0
-  object 716
+  object 432
 .bss;.fill 0x41,1,x;x=0x100
   msg p.s(3) : Error : Non zero data in bss section
   exit 3
@@ -51,7 +51,7 @@
   exit 3
 .bss;.fill 0x41,1,x;x=0.
   exit 0
-  object 716
+  object 432
 .bss;.fill 0x41,1,x;x=ext
   msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
@@ -112,7 +112,7 @@ y=q+4;.byte y-4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;
   exit 3
 y=q+4;.fill 1,8,y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
   exit 0
-  object 892
+  object 588
 y=q+4;.word y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word ext-4
   msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
@@ -148,7 +148,7 @@ y=q+4;.fill 1,8,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);of
   exit 3
 y=q+4;.byte y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
   exit 0
-  object 888
+  object 584
 y=q+4;.fill 2,4,y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
   msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
@@ -160,7 +160,7 @@ y=q+4;.fill 1,8,y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);of
   exit 3
 y=q+4;.fill 2,4,4+y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
   exit 0
-  object 892
+  object 588
 y=q+4;.fill 2,4,y-4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
   msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
@@ -185,7 +185,7 @@ y=q+4;.byte y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;
   exit 3
 y=q+4;.fill 2,4,y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
   exit 0
-  object 892
+  object 588
 y=q+4;.word y-4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
   msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
@@ -200,7 +200,7 @@ y=q+4;.fill 2,1,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);of
   exit 3
 y=q+4;.fill 2,1,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
   exit 0
-  object 888
+  object 584
 y=q+4;.byte y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,ext
   msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
@@ -246,7 +246,7 @@ y=q+4;.fill 2,4,y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=
   exit 3
 y=q+4;.word y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
   exit 0
-  object 888
+  object 584
 y=q+4;.word y*1;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.float ext-4
   msg p.s(10) : Error : Failed to evaluate "y"
   exit 3
@@ -263,7 +263,7 @@ y=q+4;.word y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;
   exit 3
 y=q+4;.byte y;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
   exit 0
-  object 888
+  object 584
 y=q+4;.bss;.fill 2,4,y+4;.text;.word 0,0x12345+y;q=1+ofs;.word 0,q+5;.word 0,v+(4);ofs=8;.word 0,0,0
   msg p.s(4) : Error : Non zero data in bss section
   exit 3

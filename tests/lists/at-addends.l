@@ -84,7 +84,7 @@
   exit 3
 .set noat;seq $5,$6,%lo(sd+0x8000)
   exit 0
-  object 800
+  object 496
 .set noat;ddiv $5,$6,%lo(sd+0xffffffffffff8000)
   msg p.s(3) : Error : Opcode not available for this processor
   exit 3
@@ -114,16 +114,16 @@
   exit 3
 .set noat;addu $5,$6,%lo(sd+0x8000)
   exit 0
-  object 796
+  object 492
 .set noat;add $5,$6,%lo(sd+0x8000)
   exit 0
-  object 796
+  object 492
 .set noat;and $5,$6,%lo(sd+0x8000)
   exit 0
-  object 796
+  object 492
 .set noat;slt $5,$6,%lo(sd+0x8000)
   exit 0
-  object 796
+  object 492
 .set noat;sub $5,$6,%lo(sd+0x8000)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -150,13 +150,13 @@
   exit 3
 div $5,$6,%lo(0xffffffffffff8000)
   exit 0
-  object 712
+  object 428
 div $5,$6,%lo(0x8000)
   exit 0
-  object 712
+  object 428
 div $5,$6,%lo(.+0xffffffffffff8000)
   exit 0
-  object 712
+  object 428
 mult $5,$6,%lo(sd+0xffffffffffff8000)
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -165,7 +165,7 @@ seq $5,$6,%lo(sd+0xffffffffffff8000)
   exit 3
 seq $5,$6,%lo(sd+0x8000)
   exit 0
-  object 800
+  object 496
 ddiv $5,$6,%lo(sd+0xffffffffffff8000)
   msg p.s(2) : Error : Opcode not available for this processor
   exit 3
@@ -197,16 +197,16 @@ dsubu $5,$6,%lo(sd+0xffffffffffff8000)
   exit 3
 addu $5,$6,%lo(sd+0x8000)
   exit 0
-  object 796
+  object 492
 add $5,$6,%lo(sd+0x8000)
   exit 0
-  object 796
+  object 492
 and $5,$6,%lo(sd+0x8000)
   exit 0
-  object 796
+  object 492
 slt $5,$6,%lo(sd+0x8000)
   exit 0
-  object 796
+  object 492
 sub $5,$6,%lo(sd+0x8000)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -332,16 +332,16 @@ dsubu $5,$6,%lo(sd+0x8000)
   exit 3
 .set nomacro;addu $5,$6,%lo(sd+0x8000)
   exit 0
-  object 796
+  object 492
 .set nomacro;add $5,$6,%lo(sd+0x8000)
   exit 0
-  object 796
+  object 492
 .set nomacro;and $5,$6,%lo(sd+0x8000)
   exit 0
-  object 796
+  object 492
 .set nomacro;slt $5,$6,%lo(sd+0x8000)
   exit 0
-  object 796
+  object 492
 .set nomacro;sub $5,$6,%lo(sd+0x8000)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3

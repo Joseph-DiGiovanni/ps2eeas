@@ -84,7 +84,7 @@
   exit 3
 .irpc x,1 2;addu $2\x ,$3,$4;.endr
   exit 0
-  object 712
+  object 428
 .irpc x,1 2;lw $2,\x 4($3);.endr
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(3) : Error : Syntax error in expression
@@ -107,7 +107,7 @@
   exit 3
 .macro m a;.word \a;.endm;m  5
   exit 0
-  object 704
+  object 420
 .macro m a;.word  \a;.endm;m 5
   exit 0
-  object 704
+  object 420

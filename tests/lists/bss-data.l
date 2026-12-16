@@ -25,16 +25,16 @@
   object 139
 .data;.space 0
   exit 0
-  object 700
+  object 416
 .bss;.space 0
   exit 0
-  object 700
+  object 416
 .section .foo,"aw",@nobits;.word 0
   exit 0
-  object 700
+  object 416
 .section .foo,"aw",@nobits;.word x
   exit 0
-  object 792
+  object 488
 .data;.word 1;.bss;.word 1;.sdata;.word 2
   msg p.s(8) : Error : Initialised data in bss section
   exit 3
@@ -44,4 +44,4 @@ nop;.bss;.byte 1;.text;bogus
   exit 3
 .lcomm x,1;.lcomm y,4;.lcomm z,2
   exit 0
-  object 848
+  object 468

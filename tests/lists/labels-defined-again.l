@@ -15,7 +15,7 @@ b:.space 5;a:;b:;.half;.space 524292;.fail .-a
 .space 5;a:;.half 1;.space 524292;.fail .-a
   msg p.s(6) : Warning : .fail 524294
   exit 0
-  object 525048
+  object 524732
 .space 5;a:;.half;.fail .-a
   msg p.s(4) : Error : Unexpected end of line in expression
   msg p.s(5) : Error : .fail 0

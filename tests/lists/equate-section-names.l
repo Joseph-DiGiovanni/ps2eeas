@@ -3,10 +3,10 @@
   exit 3
 .word .sdata-.sdata;.sdata=4
   exit 0
-  object 724
+  object 440
 .word .sdata*0;.sdata=4
   exit 0
-  object 724
+  object 440
 .word .sdata==.sdata;.sdata=4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -36,7 +36,7 @@ a=.sdata;.word a*2;.sdata=4
   exit 3
 .word foo+4;.section foo;.word 1;foo=5
   exit 0
-  object 788
+  object 504
 .stabs "",132,0,0,f+4;.section f
   exit 0
   object 668
@@ -171,7 +171,7 @@ small=5;.lcomm small,8;.if small;.err;.endif
   exit 3
 .extern small,5;.lcomm small,8
   exit 0
-  object 760
+  object 436
 small=4;.lcomm small,8;small:
   msg p.s(3) : Error : Label small multiply defined
   msg p.s(4) : Error : Label small multiply defined
@@ -205,10 +205,10 @@ small=5;small:;.if small;.err;.endif
   exit 3
 .if 0;99999999999: nop;.endif;.word 99999999999b;.word 1215752191b
   exit 0
-  object 832
+  object 516
 .if 0;4294967295: nop;.endif;.word 4294967295b
   exit 0
-  object 804
+  object 496
 2147483648: nop;.if 0;2147483648: nop;.endif;.word 2147483648b
   exit 0
-  object 828
+  object 512

@@ -1,20 +1,20 @@
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;.set nomacro;subu $2,$3,ofs;ofs=8
   exit 0
-  object 916
+  object 580
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.dword ofs;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.fill 2,4,ofs;ofs=8
   exit 0
-  object 852
+  object 552
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.set nomacro;addiu $2,$3,ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   exit 0
-  object 968
+  object 616
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word %lo(ofs);sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 924
+  object 604
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;addiu $2,$3,ofs;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -27,20 +27,20 @@ y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;sltu $2,$3,ofs;.align 4;.text;ofs
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;l.s $f2,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 916
+  object 596
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;l.s $f2,ofs;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 920
+  object 584
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sltu $2,$3,ofs;ulw $2,ofs($3);sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 960
+  object 624
 y=3+ofs;.word 0,0,y+0x10;.word 0,0,0,0;.word 3,x;l:;m:;ofs=8
   exit 0
-  object 968
+  object 600
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;sltu $2,$3,ofs;.text;.align 4;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -49,61 +49,61 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sltu $2,$3,ofs;li $2,ofs;sltu $2,$3,ofs;ofs=8;
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 948
+  object 612
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ofs*2;ofs=8
   exit 0
-  object 848
+  object 548
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;b l;ofs=8;.word 0,ext
   exit 0
-  object 980
+  object 628
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;ulw $2,ofs($3);ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(7) : Error : Failed to evaluate "v"
   exit 3
 l:;v=ofs+8;q=1+v;.word 0x10+ofs,v;ofs=8;.word 0,ext
   exit 0
-  object 924
+  object 588
 u=ofs*2;l:;v=ofs+8;q=1+v;.word ofs+0x10,v;ofs=8;.file 1 "a.c";.word 0,0,0;.file 2 "b.c"
   exit 0
-  object 896
+  object 508
 u=ofs*2;l:;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;li $2,ofs;ofs=8;.word 1,2;.file 1 "a.c";.word 3
   exit 0
-  object 884
+  object 584
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.stabs "",36,0,3,ofs;ofs=8
   exit 0
   object 928
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;la $2,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 932
+  object 596
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.fill 2,4,u;u=9;ofs=8;.word 0,ext
   exit 0
-  object 988
+  object 636
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;lui $2,%hi(ext);addiu $2,$2,%lo(ext);ofs=8
   msg p.s(7) : Error : Failed to evaluate "y"
   exit 3
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.byte ofs;ofs=8
   exit 0
-  object 816
+  object 500
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;u=ofs*2;l:;sltu $2,$3,ofs;ofs=8;.word 1,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 992
+  object 640
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.sdata;.word ofs;.text;ofs=8
   exit 0
-  object 880
+  object 564
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;m:;ofs=8;nop
   exit 0
-  object 964
+  object 596
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;cache 7,ofs($2);ofs=8;.word 0,ext
   msg p.s(7) : Error : Operand must be a constant
   exit 3
 u=ofs*2;l:;v=ofs+8;q=1+v;.word 0x10+ofs,v;.file 1 "a.c";ofs=8;.word 0,ext
   exit 0
-  object 892
+  object 588
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ext;la $2,l;ofs=8
   exit 0
-  object 980
+  object 628
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.byte ext;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -111,7 +111,7 @@ y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.byte ext;sltu $2,$3,ofs
   exit 3
 v=ofs+8;q=1+v;.word 0x10+ofs,v;l:;ofs=8;.file 1 "a.c"
   exit 0
-  object 760
+  object 476
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.byte ext;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
@@ -119,43 +119,43 @@ v=ofs+8;q=1+v;.word 0x10+ofs,v;l:;ofs=8;.file 1 "a.c"
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.set noat;la $2,ofs;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 904
+  object 572
 v=ofs+8;q=1+v;.word ofs+0x10,v;u=ofs*2;l:;sltu $2,$3,ofs;ofs=8;.word ext;.file 1 "a.c"
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 892
+  object 588
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word l+4;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 932
+  object 612
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;bne $2,ofs,l;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 940
+  object 620
 l:;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;addiu $2,$3,%lo(ofs);ofs=8;.file 1 "a.c"
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;addiu $2,$3,%lo(ofs);.file 1 "a.c";ofs=8;.word 0,ext
   exit 0
-  object 868
+  object 564
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;.word $3;ofs=8
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;.word l-l;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 944
+  object 608
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ext;bne $2,ofs,l;ofs=8
   exit 0
-  object 972
+  object 620
 l:;v=ofs+8;q=1+v;.word ofs+0x10,v;sltu $2,$3,ofs;ofs=8;.file 1 "a.c"
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 772
+  object 488
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sltu $2,$3,ofs;ofs=8;.word ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 924
+  object 588
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:addu $2,$3,$4;ofs=8;.word 1
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -165,49 +165,49 @@ y=3+ofs;.word 0,0,y+0x10;.word x+-4;m:sltu $2,$3,ofs;l:;ofs=8;.word $3
   exit 3
 v=ofs+8;q=1+v;.word 0x10+ofs,v;l:;li $2,ofs;.file 1 "a.c";ofs=8;.word 0,ext
   exit 0
-  object 872
+  object 568
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.half ofs*0x12345;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Error : Value out of range
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 3
 u=ofs*2;l:;v=ofs+8;q=1+v;.word 0x10+ofs,v;.file 1 "a.c";ofs=8;.word ext
   exit 0
-  object 888
+  object 584
 u=ofs*2;l:;v=ofs+8;q=1+v;.word ofs+0x10,v;addiu $2,$3,%lo(ofs);ofs=8;.file 1 "a.c"
   exit 0
-  object 784
+  object 500
 v=ofs+8;q=1+v;.word ofs+0x10,v;u=ofs*2;l:;addiu $2,$3,%lo(ofs);ofs=8;.file 1 "a.c"
   exit 0
-  object 784
+  object 500
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;andi $2,$2,ofs*0x12345678;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 920
+  object 588
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;addiu $2,$2,%lo(ofs);ofs=8;.word 0,ext
   exit 0
-  object 964
+  object 612
 l:;v=ofs+8;q=1+v;.word 0x10+ofs,v;addiu $2,$3,%lo(ofs);ofs=8;.word 1,2;.file 1 "a.c";.word 3
   exit 0
-  object 776
+  object 492
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.space 4;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 932
+  object 596
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;sw $2,ofs($3);sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(9) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 944
+  object 624
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;andi $2,$2,ofs*0x12345678;ofs=8
   exit 0
-  object 924
+  object 588
 l:;v=ofs+8;q=1+v;.word 0x10+ofs,v;li $2,ofs;ofs=8;.file 1 "a.c"
   exit 0
-  object 768
+  object 484
 l:;v=ofs+8;q=1+v;.word 0x10+ofs,v;addiu $2,$3,%lo(ofs);ofs=8;.file 1 "a.c"
   exit 0
-  object 764
+  object 480
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;cache 7,ofs($2);sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Error : Operand must be a constant
   exit 3
@@ -215,10 +215,10 @@ y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.data;.word ext;.text;sl
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(10) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 1108
+  object 756
 y=3+ofs;.word 0,0,y+0x10;.word x+4;l:;m:;ofs=8;.word 1,2
   exit 0
-  object 956
+  object 588
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;andi $2,$2,ofs;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -229,34 +229,34 @@ y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ext;addiu $2,$3,ofs;ofs=8
   exit 3
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;li $2,ofs;.file 1 "a.c";ofs=8;.word ext
   exit 0
-  object 868
+  object 564
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;la $2,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 968
+  object 616
 l:;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;sltu $2,$3,ofs;ofs=8;.word ext;.file 1 "a.c"
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.fill 2,4,ofs;ofs=8
   exit 0
-  object 904
+  object 572
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;li.s $f2,2.5;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 992
+  object 640
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.data;.fill 2,4,ofs;.text;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 980
+  object 648
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;.dword ofs;ofs=8
   exit 0
-  object 924
+  object 588
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;lui $2,%hi(ext);addiu $2,$2,%lo(ext);sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 952
+  object 616
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;u=ofs*2;l:sltu $2,$3,ofs;v=ofs;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -264,29 +264,29 @@ y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;u=ofs*2;l:sltu $2,$3,ofs;v=ofs;ofs=8
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;.fill 2,4,ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 948
+  object 612
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;.word ofs;.text;ofs=8;.word 0,ext
   exit 0
-  object 976
+  object 656
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.half ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 976
+  object 624
 l:;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;sltu $2,$3,ofs;ofs=8;.word 1,2;.file 1 "a.c";.word 3
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 868
+  object 568
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;vcallms 8;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 912
+  object 580
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.byte ext;ofs=8
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;sltu $2,$3,ofs;.text;.data;.fill 2,4,ofs;.text;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 980
+  object 648
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.stabs "",36,0,3,l;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -294,7 +294,7 @@ y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.stabs "",36,0,3,l;sltu 
   exit 3
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word .;ofs=8;.word 0,ext
   exit 0
-  object 936
+  object 600
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.set nomacro;lw $2,ofs;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(9) : Error : Required relocation can't be represented in ELF format
@@ -302,14 +302,14 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word .;ofs=8;.word 0,ext
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;lui $2,%lo(ofs);ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 912
+  object 580
 v=ofs+8;q=1+v;.word 0x10+ofs,v;l:;.file 1 "a.c";ofs=8;.word ext
   exit 0
-  object 868
+  object 564
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sltu $2,$3,ofs;.word l-l;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 828
+  object 512
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sltu $2,$3,ofs;sw $2,ofs($3);ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
@@ -317,43 +317,43 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sltu $2,$3,ofs;sw $2,ofs($3);ofs=8
   exit 3
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.octa ofs*0x11111111111111111111;ofs=8;.word 0,ext
   exit 0
-  object 956
+  object 636
 v=ofs+8;q=1+v;.word ofs+0x10,v;u=ofs*2;l:;li $2,ofs;ofs=8;.word 1,2;.file 1 "a.c";.word 3
   exit 0
-  object 800
+  object 516
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;ofs=8;.file 1 "a.c"
   exit 0
-  object 852
+  object 552
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.dword ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 996
+  object 644
 y=3+ofs;.word 0,0,y+0x10;.word x+4;l:;ofs=8;nop
   exit 0
-  object 896
+  object 564
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.dword ofs;ofs=8
   exit 0
-  object 864
+  object 564
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;ori $2,$3,ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 984
+  object 632
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;.half ofs;.text;sltu $2,$3,ofs;ofs=8
   msg p.s(9) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ext;la $2,ofs+0x12345;ofs=8
   exit 0
-  object 956
+  object 604
 y=3+ofs;.word 0,0,y+0x10;.word x+4;l:;ofs=8
   exit 0
-  object 892
+  object 560
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;dli $2,ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 1012
+  object 676
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;addiu $2,$2,%lo(ofs);ofs=8
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -362,11 +362,11 @@ y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ext;.set nomacro;lw $2,ofs;ofs=8
   exit 3
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ofs*2;ofs=8
   exit 0
-  object 900
+  object 568
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;vcallms 8;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 976
+  object 624
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.stabs "",36,0,3,l;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
@@ -377,51 +377,51 @@ y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;.align 4;.data;sltu $2,$3,ofs;ofs
   exit 3
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;ofs=8
   exit 0
-  object 860
+  object 556
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.space 4;ofs=8;.word 0,ext
   exit 0
-  object 928
+  object 592
 l:;m:;v=ofs+8;q=1+v;.word ofs+0x10,v;ofs=8;.word 0,0,ext
   msg p.s(8) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+8;q=1+v;.word ofs+0x10,v;u=ofs*2;l:;li $2,ofs;ofs=8;.file 1 "a.c";.word 0,0,0;.file 2 "b.c"
   exit 0
-  object 904
+  object 516
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;.set nomacro;lw $2,ofs;ofs=8
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=ofs+8;q=1+v;.word 0x10+ofs,v;l:;sltu $2,$3,ofs;ofs=8;.file 1 "a.c";.word 0,0,0;.file 2 "b.c"
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 888
+  object 500
 l:;v=ofs+8;q=1+v;.word ofs+0x10,v;ofs=8;.file 1 "a.c"
   exit 0
-  object 760
+  object 476
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;la $2,ofs+0x12345;ofs=8
   exit 0
-  object 852
+  object 552
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.fill 2,4,u;u=9;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(9) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 1012
+  object 660
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;sltu $2,$3,ofs;.data;.fill 2,4,ofs;.text;.text;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 980
+  object 648
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sltu $2,$3,ofs;.float ofs;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 828
+  object 512
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;la $2,ofs;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 904
+  object 572
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sltu $2,$3,ofs;break;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 944
+  object 608
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word $3;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -432,72 +432,72 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;l:;pref 0,ofs($2);ofs=8;.word 0,ext
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.octa ofs*0x11111111111111111111;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 972
+  object 652
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sltu $2,$3,ofs;.float ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 944
+  object 608
 u=ofs*2;l:;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;addiu $2,$3,%lo(ofs);ofs=8;.word ext
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word %lo(ofs);ofs=8
   exit 0
-  object 816
+  object 500
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.half ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 924
+  object 604
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;li.d $f2,2.7;ofs=8
   exit 0
-  object 928
+  object 628
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;.word ofs;.text;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(9) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 1040
+  object 688
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.word ofs*2;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 988
+  object 636
 y=3+ofs;.word 0,0,y+0x10;.word 0,0,0,0;.word 3,x;ofs=8;.word
   msg p.s(7) : Error : Unexpected end of line in expression
   exit 3
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ext;break;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 988
+  object 636
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;u=ofs*2;l:;.file 1 "a.c";ofs=8;.word ext
   exit 0
-  object 916
+  object 596
 v=ofs+8;q=1+v;.word 0x10+ofs,v;l:;li $2,ofs;.file 1 "a.c";ofs=8;.word ext
   exit 0
-  object 868
+  object 564
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.float ofs;ofs=8
   exit 0
-  object 908
+  object 576
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;break;ofs=8;.word 0,ext
   exit 0
-  object 928
+  object 592
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;lw $2,ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 948
+  object 612
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;andi $2,$2,ofs*0x12345678;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 976
+  object 624
 l:;v=ofs+8;q=1+v;.word ofs+0x10,v;li $2,ofs;ofs=8;.word 1,ext
   exit 0
-  object 924
+  object 588
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.dword ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 988
+  object 636
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word .;ofs=8;.word 0,ext
   exit 0
-  object 972
+  object 620
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.octa ofs;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -505,42 +505,42 @@ y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word .;ofs=8;.word 0,ext
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.dword ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 940
+  object 604
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;u=ofs*2;l:;.file 1 "a.c";ofs=8;.word 0,ext
   exit 0
-  object 928
+  object 608
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;lui $2,%hi(ofs);ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 964
+  object 612
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word .;ofs=8;.word 0,ext
   exit 0
-  object 920
+  object 600
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;lui $2,%lo(ofs);ofs=8;.word 0,ext
   exit 0
-  object 964
+  object 612
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.stabs "",36,0,3,l;ofs=8;.word 0,ext
   msg p.s(8) : Error : Failed to evaluate "y"
   exit 3
 u=ofs*2;l:;v=ofs+8;q=1+v;.word ofs+0x10,v;li $2,ofs;.file 1 "a.c";ofs=8;.word 0,ext
   exit 0
-  object 892
+  object 588
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;l.s $f2,ofs;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 852
+  object 552
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;addiu $2,$3,%lo(ofs);ofs=8;.word 1,ext
   exit 0
-  object 964
+  object 612
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;.half ofs*0x12345;ofs=8
   msg p.s(7) : Error : Value out of range
   exit 3
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;li $2,ofs;ofs=8;.word 1,ext
   exit 0
-  object 924
+  object 588
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;vcallms 8;ofs=8;.word 0,ext
   exit 0
-  object 912
+  object 592
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.byte ext;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -548,56 +548,56 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;l:;li $2,ofs;ofs=8;.word 1,ext
   exit 3
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs*0x12345;ofs=8;.word 0,ext
   exit 0
-  object 964
+  object 612
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word $3;ofs=8;.word 0,ext
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=ofs+8;q=1+v;.word ofs+0x10,v;u=ofs*2;l:;sltu $2,$3,ofs;.file 1 "a.c";ofs=8;.word ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 892
+  object 588
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;vcallms 8;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 860
+  object 560
 v=ofs+8;q=1+v;.word 0x10+ofs,v;ofs=8;x=ext
   exit 0
-  object 896
+  object 572
 l:;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;li $2,ofs;ofs=8;.word ext;.file 1 "a.c"
   exit 0
-  object 904
+  object 584
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;jal l;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 956
+  object 620
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sne $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 932
+  object 596
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ext;sw $2,ofs($3);ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 960
+  object 608
 y=3+ofs;.word 0,0,y+0x10;.word 0,0,0,0;.word 3,x;l:;m:;ofs=8;.word 1,2
   exit 0
-  object 976
+  object 608
 v=ofs+8;q=1+v;.word 0x10+ofs,v;u=ofs*2;l:;li $2,ofs;ofs=8;.word ext;.file 1 "a.c"
   exit 0
-  object 888
+  object 584
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;.set noat;la $2,ofs;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(9) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 864
+  object 564
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;l.s $f2,ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 936
+  object 600
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;dli $2,ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 1060
+  object 708
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;.section foo,"a";.word ofs;.text;.data;sltu $2,$3,ofs;ofs=8
   msg p.s(11) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(3) : Error : Required relocation can't be represented in ELF format

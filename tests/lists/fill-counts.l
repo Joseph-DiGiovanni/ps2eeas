@@ -1,27 +1,27 @@
 .fill 0x10000001,16,1
   exit 0
-  object 716
+  object 432
 .fill 0x10000002,16,0x12
   exit 0
-  object 732
+  object 448
 .fill 0x20000001,8,3
   exit 0
-  object 708
+  object 424
 .fill 0x40000001,4,5
   exit 0
-  object 704
+  object 420
 .fill 0x80000001,2,5
   msg p.s(2) : Error : Out of memory
   exit 3
 .fill 0x10000000,16,0;.word 1
   exit 0
-  object 704
+  object 420
 .bss;.fill 0x8000000,16,0
   exit 0
-  object 700
+  object 416
 .bss;.fill 0x7ffffff,16,0
   exit 0
-  object 700
+  object 416
 .bss;.fill 0x7ffffff,16,1
   msg p.s(3) : Error : Non zero data in bss section
   exit 3
@@ -30,53 +30,53 @@
   exit 3
 .bss;.space 0x80000000
   exit 0
-  object 700
+  object 416
 .bss;.fill 0x10000001,16,0
   exit 0
-  object 700
+  object 416
 .bss;.fill 2,16,0
   exit 0
-  object 700
+  object 416
 .bss;.fill 2,4,0
   exit 0
-  object 700
+  object 416
 .bss;.fill 2,4,1
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
   object 105
 .fill 0,4,1
   exit 0
-  object 636
+  object 352
 .fill 0
   exit 0
-  object 636
+  object 352
 .fill 0,16,0
   exit 0
-  object 636
+  object 352
 .data;.fill 0,1,0
   exit 0
-  object 636
+  object 352
 .data;.fill 0x20000000,8,1
   exit 0
-  object 700
+  object 416
 .fill -1,4,0
   msg p.s(2) : Error : Out of memory
   exit 3
 .sdata;.fill 0x10000000,16,0
   exit 0
-  object 700
+  object 416
 .bss;.fill 0,4,0
   exit 0
-  object 636
+  object 352
 .bss;.fill 0x10000000,16,0
   exit 0
-  object 700
+  object 416
 .section .foo;.fill 0,4,0
   exit 0
-  object 636
+  object 352
 .text;.fill 0,4,0;.data;.word 1
   exit 0
-  object 704
+  object 420
 .bss;.fill 1,16,1
   msg p.s(4) : Error : Initialised data in bss section
   exit 3

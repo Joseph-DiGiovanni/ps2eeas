@@ -1,6 +1,6 @@
 nop
   exit 0
-  object 704
+  object 420
 .word y+
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -16,10 +16,10 @@ nop
   object 128
 .data;.word x
   exit 0
-  object 796
+  object 492
 nop
   exit 0
-  object 704
+  object 420
 nop
   msg (COMMAND LINE) : Error : Multiple dependency files specified
   exit 3
@@ -28,7 +28,7 @@ nop
   exit 3
 nop
   exit 0
-  object 704
+  object 420
 .word y+
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -41,31 +41,31 @@ nop
   object 128
 nop
   exit 0
-  object 704
+  object 420
 nop
   exit 0
-  object 704
+  object 420
 nop;# 1 "a b.h"
   exit 0
-  object 708
+  object 420
 nop;# 1 "p.h"
   exit 0
-  object 704
+  object 420
 nop;# 1 "p.h";# 1 "q.h";# 5 "p.h"
   exit 0
-  object 704
+  object 420
 nop;# 1 " "
   exit 0
-  object 696
+  object 416
 nop;# 1 " a"
   exit 0
-  object 696
+  object 416
 nop;# 1 "a";# 1 "a";# 1 "b c";# 1 "d"
   exit 0
-  object 696
+  object 416
 nop;# 1 ".";# 1 ""
   exit 0
-  object 696
+  object 416
 nop;# 1 "a/b c/d"
   exit 0
-  object 716
+  object 424

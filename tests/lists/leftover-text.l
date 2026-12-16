@@ -320,53 +320,53 @@ a3=z0+5; .word a3+16;y=q+3; sw $2,1e30; .word 1,2;z0=0; .fail a3
   exit 3
 lw $2,"  
   exit 0
-  object 704
+  object 420
 lw $2,"   
   exit 0
-  object 704
+  object 420
 lw $2,"a 
   exit 0
-  object 704
+  object 420
 lw $2,"a  
   exit 0
-  object 704
+  object 420
 addiu $2,$3,"  
   exit 0
-  object 704
+  object 420
 addiu $2,$3,"a  
   exit 0
-  object 704
+  object 420
 li $2,"a  
   exit 0
-  object 704
+  object 420
 li $2,"a   
   exit 0
-  object 708
+  object 424
 b "a  
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,"a  ($3)
   exit 0
-  object 708
+  object 424
 lw $2,"a  "
   exit 0
-  object 708
+  object 424
 sll $2,$3,"  
   msg p.s(3) : Error : Illegal operand value
   exit 3
 j "a  
   exit 0
-  object 708
+  object 424
 .word "a  
   exit 0
-  object 704
+  object 420
 lui $2,"a  
   exit 0
-  object 704
+  object 420
 .print "a"; .word '
   msg a
   exit 0
-  object 704
+  object 420
 .print "abc"; .word '
   msg abc
   msg p.s(3) : Error : Unexpected text at end of line
@@ -382,7 +382,7 @@ lui $2,"a
 .print "abcdefgh"; .word 'x
   msg abcdefgh
   exit 0
-  object 704
+  object 420
 .print "abcdefgh" x; .word 'x
   msg abcdefgh
   msg p.s(2) : Error : Unexpected text at end of line
@@ -405,7 +405,7 @@ lui $2,"a
 .print "a\ncdefg"; .word 'x
   msg a\ncdefg
   exit 0
-  object 704
+  object 420
 .print abcdefghi; .word 'x
   msg p.s(2) : Error : Expecting quoted string
   exit 3
@@ -416,7 +416,7 @@ lui $2,"a
   msg abcdefg
   msg xyz
   exit 0
-  object 704
+  object 420
 .error "abcdefg"; .word 'x
   msg p.s(2) : Error : Unrecognised opcode ".error"
   exit 3
@@ -425,29 +425,29 @@ lui $2,"a
   exit 3
 .section "abcdefg"; .word 'x
   exit 0
-  object 704
+  object 420
 .ascii "abcdefg"; .word 'x
   exit 0
-  object 712
+  object 428
 .stabs "abcdefg",36,0,1,2; .word 'x
   exit 0
   object 740
 .ident "abcdefg"; .word 'x
   exit 0
-  object 704
+  object 420
 .file 1 "abcdefg"; .word 'x
   exit 0
-  object 656
+  object 400
 .fail "abcdefg"; .word 'x
   msg p.s(2) : Warning : .fail 1684366951
   exit 0
-  object 704
+  object 420
 .ifeqs "a","abcdefg";.endif; .word 'x
   exit 0
-  object 704
+  object 420
 .ifc a,abcdefg;.endif; .word 'x
   exit 0
-  object 704
+  object 420
 .ascii "abcdefg"; .word '
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -467,10 +467,10 @@ lui $2,"a
   exit 3
 .ifc a,abcdefg; .word '
   exit 0
-  object 636
+  object 352
 .ifeqs "a","abcdefg"; .word '
   exit 0
-  object 636
+  object 352
 .include "abcdefg"; .word '
   msg p.s(2) : Error : Could not open file abcdefg
   exit 3

@@ -428,7 +428,7 @@ x=y;y=$3;addu 3,x;y=$f4;addu $2,$3,x
   exit 3
 x=y;y=$3;addu $3,x;y=$f4;addu $2,$3,x
   exit 0
-  object 840
+  object 536
 x=y;y=$3;addu x,3;y=$f4;addu $2,$3,x
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
@@ -461,7 +461,7 @@ x=y;y=$3;addu $2,$2,x x;y=$f4;addu $2,$3,x
   exit 3
 x=y;y=$3;.word x;y=$f4;addu $2,$3,x
   exit 0
-  object 824
+  object 520
 x=y;y=$3;bogus x;y=$f4;addu $2,$3,x
   msg p.s(4) : Error : Unrecognised opcode "bogus"
   exit 3
@@ -491,7 +491,7 @@ x=y;y=$3;lw *3,4(x);y=$f4;addu $2,$3,x
   exit 3
 x=y;y=$3;.ifdef x;.endif;y=$f4;addu $2,$3,x
   exit 0
-  object 812
+  object 508
 x=y;y=$3;.irp x,1;.endr;y=$f4;addu $2,$3,x
   msg p.s(7) : Error : Illegal use of string in expression
   exit 3
@@ -521,10 +521,10 @@ x=y;y=$3;mfc1 x,3;y=$f4;addu $2,$3,x
   exit 3
 x=y;y=$3;cfc2 x,$vi3;y=$f4;addu $2,$3,x
   exit 0
-  object 816
+  object 512
 x=y;y=$3;qmtc2 x,$vf3;y=$f4;addu $2,$3,x
   exit 0
-  object 816
+  object 512
 x=y;y=$3;blt x,3,q;y=$f4;addu $2,$3,x
   msg p.s(4) : Error : Illegal addressing mode
   exit 3

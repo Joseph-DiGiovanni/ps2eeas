@@ -18,7 +18,7 @@ b 1f;li $2,0x12345;1:nop
   exit 3
 b 1f;li $2,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;sge $2,$3,4;1:nop
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
@@ -27,16 +27,16 @@ b 1f;sge $2,$3,0x8000;1:nop
   exit 3
 b 1f;lw $2,x;1:nop
   exit 0
-  object 804
+  object 500
 b 1f;lw $2,0x12345;1:nop
   msg p.s(4) : Error : Value out of range
   exit 3
 b 1f;lw $2,x($3);1:nop
   exit 0
-  object 804
+  object 500
 b 1f;addiu $2,$3,x;1:nop
   exit 0
-  object 804
+  object 500
 b 1f;addiu $2,$3,0x12345;1:nop
   msg p.s(4) : Error : Value out of range
   exit 3
@@ -84,7 +84,7 @@ bge $3,$4,1f;nop;1:nop
   exit 3
 b 1f;l.s $f0,x;1:nop
   exit 0
-  object 804
+  object 500
 b 1f;ulw $2,4($3);1:nop
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
@@ -99,10 +99,10 @@ b 1f;li $2,x;1:nop
   exit 3
 b 1f;lw $2,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;lw $2,%lo(x)($3);1:nop
   exit 0
-  object 804
+  object 500
 b 1f;ror $2,$4,3;1:nop
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3

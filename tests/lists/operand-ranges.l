@@ -81,7 +81,7 @@ cache 0x7fffffffffffffff,0($3)
   exit 3
 rol $2,$3,0
   exit 0
-  object 712
+  object 428
 rol $2,$3,0x100000000
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -93,7 +93,7 @@ rol $2,$3,0x7fffffffffffffff
   exit 3
 ror $2,$3,0
   exit 0
-  object 712
+  object 428
 ror $2,$3,0x100000000
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -156,7 +156,7 @@ pref 0x7fffffffffffffff,0($3)
   exit 3
 vcallms -1
   exit 0
-  object 704
+  object 420
 viaddi $vi1,$vi2,0xffffffffffffffff
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -189,7 +189,7 @@ mtsah $2,-0x123456789abcdef0123
   exit 3
 vcallms -7
   exit 0
-  object 704
+  object 420
 viaddi $vi1,$vi2,0xfffffffffffffff0
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -219,7 +219,7 @@ mtsab $3,0x10000000000000000,1
   exit 3
 rol $2,$4,0
   exit 0
-  object 712
+  object 428
 x=0xfffffffffffffff0;viaddi $vi1,$vi2,0xfffffffffffffff0+0
   msg p.s(3) : Error : Value out of range
   exit 3
@@ -459,130 +459,130 @@ pref 1,0x10000000000000000($3),$3
   exit 3
 pref 1,0x10000000000000000($3)
   exit 0
-  object 704
+  object 420
 pref 1,0x100000000($3) x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 pref 1,0x100008000($3)
   exit 0
-  object 704
+  object 420
 pref 1,-0x80000001($3) x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 pref 1,0x123456789abcdef0123($3)
   exit 0
-  object 704
+  object 420
 pref 1,0x80008000($3)
   exit 0
-  object 704
+  object 420
 pref 1,0x10000ffff($3)
   exit 0
-  object 704
+  object 420
 pref 1,0xffffffffffff8000($3)
   exit 0
-  object 704
+  object 420
 pref 1,-0x80000001($3)
   exit 0
-  object 704
+  object 420
 pref 1,0x10000000000008000($3)
   exit 0
-  object 704
+  object 420
 pref 1,0x10000000000010000($3)
   exit 0
-  object 704
+  object 420
 pref 1,-0x80008000($3)
   exit 0
-  object 704
+  object 420
 pref 1,-0xffff8000($3)
   exit 0
-  object 704
+  object 420
 daddi $11,$31,0x80000000
   exit 0
-  object 708
+  object 424
 daddi $11,$31,0xffffffff
   exit 0
-  object 708
+  object 424
 daddi $11,$31,0x8000ffff
   exit 0
-  object 712
+  object 428
 daddi $11,$31,0x80000001
   exit 0
-  object 712
+  object 428
 daddi $11,$31,0xffff8000
   exit 0
-  object 708
+  object 424
 daddiu $11,$31,0x80000000
   exit 0
-  object 708
+  object 424
 daddiu $11,$31,0xffffffff
   exit 0
-  object 708
+  object 424
 daddiu $11,$31,0x8000ffff
   exit 0
-  object 712
+  object 428
 daddiu $11,$31,0x80000001
   exit 0
-  object 712
+  object 428
 daddiu $11,$31,0xffff8000
   exit 0
-  object 708
+  object 424
 dadd $11,$31,0x80000000
   exit 0
-  object 708
+  object 424
 dadd $11,$31,0xffffffff
   exit 0
-  object 708
+  object 424
 dadd $11,$31,0x8000ffff
   exit 0
-  object 712
+  object 428
 dadd $11,$31,0x80000001
   exit 0
-  object 712
+  object 428
 dadd $11,$31,0xffff8000
   exit 0
-  object 708
+  object 424
 daddu $11,$31,0x80000000
   exit 0
-  object 708
+  object 424
 daddu $11,$31,0xffffffff
   exit 0
-  object 708
+  object 424
 daddu $11,$31,0x8000ffff
   exit 0
-  object 712
+  object 428
 daddu $11,$31,0x80000001
   exit 0
-  object 712
+  object 428
 daddu $11,$31,0xffff8000
   exit 0
-  object 708
+  object 424
 dsub $11,$31,0x80000000
   exit 0
-  object 708
+  object 424
 dsub $11,$31,0xffffffff
   exit 0
-  object 708
+  object 424
 dsub $11,$31,0x8000ffff
   exit 0
-  object 712
+  object 428
 dsub $11,$31,0x80000001
   exit 0
-  object 712
+  object 428
 dsub $11,$31,0xffff8000
   exit 0
-  object 708
+  object 424
 dsubu $11,$31,0x80000000
   exit 0
-  object 708
+  object 424
 dsubu $11,$31,0xffffffff
   exit 0
-  object 708
+  object 424
 dsubu $11,$31,0x8000ffff
   exit 0
-  object 712
+  object 428
 dsubu $11,$31,0x80000001
   exit 0
-  object 712
+  object 428
 dsubu $11,$31,0xffff8000
   exit 0
-  object 708
+  object 424

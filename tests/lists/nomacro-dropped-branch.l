@@ -6,7 +6,7 @@ nop;blah: bc2f blah;nop;bc2fl blah;nop;bc2t blah;nop;bc2tl blah;nop
   exit 3
 blah: bc2f blah;nop;bc2fl blah;nop;bc2t blah;nop;bc2tl blah;nop
   exit 0
-  object 812
+  object 488
 nop;blah: bc2f blah;nop;nop;nop;nop;bc2fl blah;nop
   msg p.s(5) : Error : Macro expansion is disabled
   msg p.s(10) : Error : Macro expansion is disabled

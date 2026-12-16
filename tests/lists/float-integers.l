@@ -3,7 +3,7 @@
   exit 3
 .dword 1e19
   exit 0
-  object 712
+  object 428
 .dword 2e19
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -12,10 +12,10 @@
   exit 3
 .dword 1.8446744073709550e19
   exit 0
-  object 712
+  object 428
 .dword 9.3e18
   exit 0
-  object 712
+  object 428
 .dword -9.3e18
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -33,7 +33,7 @@
   exit 3
 .dword 9.2233720368547758e18
   exit 0
-  object 712
+  object 428
 .dword 1e10*1e10
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -156,55 +156,55 @@
   exit 3
 .octa 1e10 * 0x100000000
   exit 0
-  object 720
+  object 436
 .octa 1e19
   exit 0
-  object 720
+  object 436
 .octa 2e19
   exit 0
-  object 720
+  object 436
 .octa 1.8446744073709552e19
   exit 0
-  object 720
+  object 436
 .octa 1.8446744073709550e19
   exit 0
-  object 720
+  object 436
 .octa 9.3e18
   exit 0
-  object 720
+  object 436
 .octa -9.3e18
   exit 0
-  object 720
+  object 436
 .octa -1e19
   exit 0
-  object 720
+  object 436
 .octa -2e19
   exit 0
-  object 720
+  object 436
 .octa 1e30
   exit 0
-  object 720
+  object 436
 .octa -1e30
   exit 0
-  object 720
+  object 436
 .octa 9.2233720368547758e18
   exit 0
-  object 720
+  object 436
 .octa 1e10*1e10
   exit 0
-  object 720
+  object 436
 li $2,1e19
   exit 0
-  object 708
+  object 424
 addiu $2,$3,1e19
   exit 0
-  object 712
+  object 428
 x=1e19;.dword x
   exit 0
-  object 728
+  object 444
 .dword x;x=1e19
   exit 0
-  object 728
+  object 444
 li $2,2e19
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -231,22 +231,22 @@ x=-2e19;.dword x
   exit 3
 .octa -3.7
   exit 0
-  object 720
+  object 436
 .octa 3.7
   exit 0
-  object 720
+  object 436
 .octa -1.5e10
   exit 0
-  object 720
+  object 436
 .octa -9.2e18
   exit 0
-  object 720
+  object 436
 .octa 9.2e18
   exit 0
-  object 720
+  object 436
 .octa 1e38
   exit 0
-  object 720
+  object 436
 .octa 3.5e38
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -258,28 +258,28 @@ x=-2e19;.dword x
   exit 3
 .octa 0.0
   exit 0
-  object 720
+  object 436
 .octa -0.5
   exit 0
-  object 720
+  object 436
 x=1e19;.octa x
   exit 0
-  object 736
+  object 452
 .octa 1e19+1
   exit 0
-  object 720
+  object 436
 .octa 1e19*1
   exit 0
-  object 720
+  object 436
 .octa -(1e19)
   exit 0
-  object 720
+  object 436
 .octa 1e19-0x100000000
   exit 0
-  object 720
+  object 436
 .dword 1e19-1
   exit 0
-  object 712
+  object 428
 .word 5e9
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -288,7 +288,7 @@ x=1e19;.octa x
   exit 3
 .dword 1.5e19;.dword 9.3e18
   exit 0
-  object 720
+  object 436
 .ent x;.ent
   msg p.s(3) : Error : Missing .end directive for previous .ent
   msg p.s(4) : Error : Missing .end directive at end of file

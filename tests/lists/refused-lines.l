@@ -9,7 +9,7 @@
   exit 3
 .macro x;.ENDM
   exit 0
-  object 636
+  object 352
 .macro x;.Endm
   msg p.s(2) : Error : Unexpected end of file search for end of macro definition
   exit 3
@@ -24,7 +24,7 @@
   exit 3
 .macro x;.Endm 2;.endm
   exit 0
-  object 636
+  object 352
 .macro x;.endm2
   msg p.s(2) : Error : Unexpected end of file search for end of macro definition
   exit 3
@@ -59,7 +59,7 @@
   exit 3
 .if 0;.Endif;nop
   exit 0
-  object 704
+  object 420
 .if 0;.Endif 2;nop
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3
@@ -68,17 +68,17 @@
   exit 3
 .if 0;.Else;nop;.endif
   exit 0
-  object 704
+  object 420
 .if 0;.Else 2;nop;.Endif 5
   msg p.s(3) : Error : Unexpected text at end of line
   msg p.s(5) : Error : Unexpected text at end of line
   exit 3
 .if 0;.If 1;.Endif;.Endif;nop
   exit 0
-  object 704
+  object 420
 .rept 2;nop;.Endr
   exit 0
-  object 708
+  object 424
 .rept 2;nop;.Endr 5
   msg p.s(2) : Error : Unexpected text at end of line
   msg p.s(4) : Error : Unexpected text at end of line
@@ -88,7 +88,7 @@
   exit 3
 .rept 0;nop;.Endr;nop
   exit 0
-  object 704
+  object 420
 .ascii "\x";.ascii"\
   msg p.s(2) : Error : Missing hex digits in escape sequence in string
   msg p.s(4) : Warning : Unknown escape sequence in string
@@ -96,7 +96,7 @@
 .ascii "a";.ascii"\
   msg p.s(4) : Warning : Unknown escape sequence in string
   exit 0
-  object 704
+  object 420
 .ascii"\
   msg p.s(3) : Warning : Unknown escape sequence in string
   msg p.s(3) : Error : Unterminated string literal
@@ -108,11 +108,11 @@
 .ascii "abcdef";.ascii"\
   msg p.s(4) : Warning : Unknown escape sequence in string
   exit 0
-  object 712
+  object 428
 .ascii "abcdefghi";.ascii"\
   msg p.s(4) : Warning : Unknown escape sequence in string
   exit 0
-  object 720
+  object 436
 .ascii "\x";.ascii "\
   msg p.s(2) : Error : Missing hex digits in escape sequence in string
   msg p.s(4) : Warning : Unknown escape sequence in string
@@ -124,7 +124,7 @@
 .ascii "ab";.ascii "\
   msg p.s(4) : Warning : Unknown escape sequence in string
   exit 0
-  object 704
+  object 420
 .ascii "";.ascii "\
   msg p.s(4) : Warning : Unknown escape sequence in string
   msg p.s(4) : Error : Unterminated string literal
@@ -140,11 +140,11 @@
 .ascii "\n";.ascii"\
   msg p.s(4) : Warning : Unknown escape sequence in string
   exit 0
-  object 704
+  object 420
 .word "\n";.ascii"\
   msg p.s(4) : Warning : Unknown escape sequence in string
   exit 0
-  object 708
+  object 424
 .set nomacro;sw $5,%lo(s-0.);s=0xffff
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
@@ -216,7 +216,7 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   exit 3
 .macro x;.MACRO y;.endm;.endm;x;y 1
   exit 0
-  object 636
+  object 352
 .macro x;.Macro y;.endm;x;y 1
   msg p.s(3) : Error : Attempt to redefine y as a macro
   msg   in macro called from p.s(5)
@@ -226,19 +226,19 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   exit 3
 .macro x;.MACRO y;.ENDM;.ENDM;x;y 1
   exit 0
-  object 636
+  object 352
 .MACRO x;.ENDM;x
   exit 0
-  object 636
+  object 352
 .Macro x;.ENDM;x
   exit 0
-  object 636
+  object 352
 .macro x;.Exitm;.endm;x
   exit 0
-  object 636
+  object 352
 .macro x;.if 0;.Endm;.endif;.endm;x
   exit 0
-  object 636
+  object 352
 .macro x;.if 0;.endm;.endif;.endm;x
   msg p.s(5) : Error : Unexpected .endif
   msg p.s(6) : Error : Not legal outside macro expansion
@@ -281,28 +281,28 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   exit 3
 .if 0;.Rept 1;.Endr;.endif;nop
   exit 0
-  object 704
+  object 420
 .if 0;.Irp x,1;.Endr;.endif;nop
   exit 0
-  object 704
+  object 420
 .if 0;.If 1;.Endif;.endif;nop
   exit 0
-  object 704
+  object 420
 .If 0;.ElseIf 1;nop;.EndIf
   exit 0
-  object 636
+  object 352
 .if 1;.ElseIf 1;nop;.EndIf
   msg p.s(3) : Error : Unrecognised opcode ".elseif"
   exit 3
 .if 0;.eLSE;nop;.eNDIF
   exit 0
-  object 704
+  object 420
 .macro x;l:.Endm;.endm;x
   exit 0
-  object 684
+  object 368
 .macro x;l:.endm;x
   exit 0
-  object 684
+  object 368
 .macro x;l:.ENDM;x
   msg p.s(2) : Error : Unexpected end of file search for end of macro definition
   exit 3
@@ -312,19 +312,19 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   exit 3
 .macro x;.eNDM;.endm;x
   exit 0
-  object 636
+  object 352
 .macro x;.endM;.endm;x
   exit 0
-  object 636
+  object 352
 .macro x;.Endm.;.endm;x
   msg p.s(5) : Error : Unexpected text at end of line
   exit 3
 .macro x; .Endm ;.endm;x
   exit 0
-  object 636
+  object 352
 .macro x;.if 1;.Endm;.endif;.endm;x
   exit 0
-  object 636
+  object 352
 .Endm
   msg p.s(2) : Error : Not legal outside macro expansion
   exit 3
@@ -342,10 +342,10 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   exit 3
 .macro x;nop;.Exitm;nop;.endm;x
   exit 0
-  object 704
+  object 420
 .macro x;l:.macro y;.endm;.endm;x
   exit 0
-  object 684
+  object 368
 .macro x;l:.MACRO y;.endm;.endm;x
   msg p.s(5) : Error : Not legal outside macro expansion
   exit 3
@@ -354,19 +354,19 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   exit 3
 .macro x;l: .endm;x
   exit 0
-  object 684
+  object 368
 .macro x;l :.endm;x
   msg p.s(2) : Error : Unexpected end of file search for end of macro definition
   exit 3
 .macro x; l:.endm;x
   exit 0
-  object 684
+  object 368
 .macro x;1:.endm;x
   exit 0
-  object 636
+  object 352
 .macro x;$l:.endm;x
   exit 0
-  object 636
+  object 352
 .macro x;l:m:.endm;x
   msg p.s(2) : Error : Unexpected end of file search for end of macro definition
   exit 3
@@ -671,10 +671,10 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=5
   exit 0
-  object 812
+  object 404
 .file 1"";w=z;z=q; .file 1;z=text
   exit 0
-  object 828
+  object 404
 .file 1"";w=z; .file 1;z=t;q=x+4
   msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
@@ -710,38 +710,38 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=%lo(5)
   exit 0
-  object 812
+  object 404
 .file 1"";w=z;z=q; .file 1;q=%lo(x)
   msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;.word w
   exit 0
-  object 952
+  object 528
 .file 1"";w=z;z=q; .file 1;z=5;.word w
   exit 0
-  object 892
+  object 508
 .file 1"";w=z;z=q; .file 1;z=5;.word w;q=3
   exit 0
-  object 876
+  object 508
 .file 1"";w=z;z=q; .file 1;z=text;q=1;.word w
   exit 0
-  object 936
+  object 528
 .file 1"";w=z;z=q; .file 1;q=1;.word w
   exit 0
-  object 892
+  object 508
 .file 1"";w=z;z=q;v=w; .file 1;z=5;.word v;q=3
   exit 0
-  object 912
+  object 528
 .file 1"";w=z;z=q;v=w; .file 1;w=5;.word v;q=3
   exit 0
-  object 912
+  object 528
 .file 1"";w=z;z=q;v=w; .file 1;q=9;w=5;.word v;q=3
   exit 0
-  object 912
+  object 528
 .file 1"";z=q;w=z; .file 1;z=text;.word w;q=3
   exit 0
-  object 936
+  object 528
 .file 1"";z=q;w=z; .file 1;z=text;q=x+4
   msg p.s(8) : Error : Failed to evaluate "q"
   exit 3
@@ -752,52 +752,52 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;x=5;.word w
   exit 0
-  object 956
+  object 548
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;x=5
   exit 0
-  object 832
+  object 424
 .file 1"";w=z;z=q; .file 1;z=text;.globl w
   exit 0
-  object 828
+  object 404
 .file 1"";w=z;z=q; .file 1;z=text;.globl w;.globl q
   exit 0
-  object 828
+  object 404
 .file 1"";w=z;z=q; .file 1;z=text;q:;.globl w
   exit 0
-  object 828
+  object 404
 .file 1"";w=z;z=q; .file 1;z=text;q:;.word w
   exit 0
-  object 952
+  object 528
 .file 1"";w=z;z=q; .word w; .file 1;z=text;q:;.word w
   exit 0
-  object 964
+  object 540
 .file 1"";w=z;z=q; .file 1; .file 2;z=text;q:;.word w
   exit 0
-  object 1056
+  object 528
 .file 1"";w=z;z=q; .file 1;z=text; .file 2;.word w
   exit 0
-  object 1056
+  object 528
 .file 1"";w=z;z=q; .file 1;z=text; .file 2;q=5;.word w
   exit 0
-  object 1040
+  object 528
 .file 1"";w=z;z=q; .file 1;z=text;q=1;x=w;.word x
   exit 0
-  object 972
+  object 548
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;.word w;.weak w
   exit 0
-  object 972
+  object 528
 .file 1"";w=z;z=q; .file 1;z=5;.word w;.weak w
   exit 0
-  object 892
+  object 508
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=1;.word w;.weak w
   exit 0
-  object 956
+  object 528
 .file 1"";w=z;z=q; .file 1;q=1;.word w;.weak w
   exit 0
-  object 892
+  object 508
 .file 1"";z=q;w=z; .file 1;z=text;.data;text:.text;.word w;q=3
   exit 0
-  object 956
+  object 528
 .file 1"";z=q;w=z; .file 1;z=text;.data;text:.text;q=x+4
   msg p.s(10) : Error : Failed to evaluate "q"
   exit 3
@@ -808,91 +808,91 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;x=5;.word w;.weak w
   exit 0
-  object 976
+  object 548
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;x=5
   exit 0
-  object 852
+  object 424
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;.globl w
   exit 0
-  object 848
+  object 404
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;.globl w;.globl q
   exit 0
-  object 848
+  object 404
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q:;.globl w
   exit 0
-  object 848
+  object 404
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q:;.word w;.weak w
   exit 0
-  object 972
+  object 528
 .file 1"";w=z;z=q; .word w; .file 1;z=text;.data;text:.text;q:;.word w;.weak w
   exit 0
-  object 984
+  object 540
 .file 1"";w=z;z=q; .file 1; .file 2;z=text;.data;text:.text;q:;.word w;.weak w
   exit 0
-  object 1072
+  object 528
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text; .file 2;.word w;.weak w
   exit 0
-  object 1072
+  object 528
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text; .file 2;q=5;.word w;.weak w
   exit 0
-  object 1056
+  object 528
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=1;x=w;.word x
   exit 0
-  object 992
+  object 548
 .file 1"";w=z;z=q;v=w+4; .file 1;z=text;.word v;q=3
   msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 .file 1"";w=z;z=q;.word w+4; .file 1;z=5;q=3
   exit 0
-  object 876
+  object 508
 .file 1"";v=w+4;w=z;z=q; .file 1;z=5;.word v;q=3
   msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 .file 1"";v=w;w=z;z=q; .file 1;w=5;.word v;q=3
   exit 0
-  object 912
+  object 528
 .file 1"";v=w;w=z;z=q; .file 1;z=5;.word v;q=3
   exit 0
-  object 912
+  object 528
 .file 1"";v=w;w=z;z=q; .file 1;z=5;w=6;.word v;q=3
   exit 0
-  object 896
+  object 528
 .file 1"";w=z;z=q;z=r; .file 1;z=5;.word w;q=3;r=4
   exit 0
-  object 896
+  object 528
 .file 1"";w=z;z=q; .file 1;z=5;w=7;.word w;q=3;r=4
   exit 0
-  object 820
+  object 472
 .file 1"";w=z;z=.text; .file 1;z=5;.word w
   exit 0
-  object 876
+  object 492
 .file 1"";w=z;z=$3; .file 1;z=5;.word w
   exit 0
-  object 860
+  object 492
 .file 1"";w=z;z=$3; .file 1;z=5;addu $2,$2,w
   exit 0
-  object 876
+  object 508
 .file 1"";w=z;z=l;l:nop; .file 1;z=5;.word w
   exit 0
-  object 912
+  object 512
 .file 1"";w=z;z=l;l:nop; .file 1;l=5;.word w
   exit 0
-  object 912
+  object 512
 .file 1"";w=z;z=foo;.comm foo,4; .file 1;z=5;.word w
   exit 0
-  object 900
+  object 512
 .file 1"";w=z;z=foo;.globl foo; .file 1;z=5;.word w
   exit 0
-  object 900
+  object 512
 .file 1"";w=z;z=w; .file 1
   exit 0
-  object 752
+  object 368
 .file 1"";.word w;w=z; .file 1;z=5
   exit 0
-  object 860
+  object 492
 .file 1"";.word w;w=z;z=q; .file 1;z=5;q=6
   exit 0
-  object 876
+  object 508
 .file 1"";.word w;w=z;z=q+4; .file 1;z=5;q=6
   msg p.s(6) : Error : Failed to evaluate "z"
   exit 3
@@ -901,10 +901,10 @@ mtc0 $3,+$fp
   exit 3
 mtc0 $3,+$31
   exit 0
-  object 704
+  object 420
 mtc0 $3,+$3
   exit 0
-  object 704
+  object 420
 mtc0 $3,-$3
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -922,13 +922,13 @@ mfc0 $3,+$fp
   exit 3
 mtc0 +$fp,$3
   exit 0
-  object 704
+  object 420
 mtc1 $3,+$fp
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
 mtc1 $3,+$31
   exit 0
-  object 704
+  object 420
 mtc0 $3,+$a0
   msg p.s(2) : Error : Illegal addressing mode
   exit 3
@@ -968,10 +968,10 @@ mtc0 $3,+$fp x
   exit 3
 addu $2,$3,+$fp
   exit 0
-  object 704
+  object 420
 addu $2,$3,+$31
   exit 0
-  object 704
+  object 420
 mtc0 $3,+r;.equr r,$5
   msg p.s(2) : Error : Illegal addressing mode
   msg p.s(3) : Error : Unrecognised opcode ".equr"

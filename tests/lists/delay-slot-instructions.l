@@ -12,19 +12,19 @@ b 1f;dla $2,x;1:nop
   exit 3
 b 1f;li $2,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;li $2,0xffff;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;li $2,0x10000;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;li $2,0x12345;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;li $2,-1;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;li $2,-32769;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -36,13 +36,13 @@ b 1f;li $2,x;1:nop
   exit 3
 b 1f;dli $2,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;dli $2,0x123456789;1:nop
   exit 0
-  object 728
+  object 444
 b 1f;dli $2,-1;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;li.s $f0,1.5;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -51,28 +51,28 @@ b 1f;li.d $f0,1.5;1:nop
   exit 3
 b 1f;li.s $f0,0;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;li.d $f0,0;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;li.s $2,1.5;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;li.d $2,1.5;1:nop
   exit 0
-  object 716
+  object 432
 b 1f;addiu $2,$3,u;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;addiu $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;addiu $2,$3,0x12345;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;addu $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;addu $2,$3,0x12345;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -81,49 +81,49 @@ b 1f;addu $2,$3,x;1:nop
   exit 3
 b 1f;add $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;sub $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;subu $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;and $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;and $2,$3,0x12345;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;or $2,$3,0xffff;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;or $2,$3,0x10000;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;xor $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;nor $2,$3,4;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;slt $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;sltu $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;slti $2,$3,x;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;sltiu $2,$3,%lo(x);1:nop
   exit 0
-  object 804
+  object 500
 b 1f;lw $2,x;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;lw $2,4($3);1:nop
   exit 0
-  object 712
+  object 428
 b 1f;lw $2,0x12345($3);1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -132,19 +132,19 @@ b 1f;lw $2,x($3);1:nop
   exit 3
 b 1f;lw $2,%lo(x)($3);1:nop
   exit 0
-  object 804
+  object 500
 b 1f;lui $2,%hi(x);1:nop
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 b 1f;addiu $2,$2,%lo(x);1:nop
   exit 0
-  object 804
+  object 500
 b 1f;sw $2,x;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;sw $2,4($3);1:nop
   exit 0
-  object 712
+  object 428
 b 1f;ld $2,x;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -165,7 +165,7 @@ b 1f;s.s $f0,x;1:nop
   exit 3
 b 1f;lwc1 $f0,4($3);1:nop
   exit 0
-  object 712
+  object 428
 b 1f;ulw $2,4($3);1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -177,7 +177,7 @@ b 1f;lqc2 $vf1,x;1:nop
   exit 3
 b 1f;sqc2 $vf1,4($3);1:nop
   exit 0
-  object 712
+  object 428
 b 1f;mul $2,$3,$4;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -186,10 +186,10 @@ b 1f;mul $2,$3,4;1:nop
   exit 3
 b 1f;mult $2,$3;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;mult $2,$3,$4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;div $2,$3;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -204,7 +204,7 @@ b 1f;rem $2,$3,$4;1:nop
   exit 3
 b 1f;div $0,$3,$4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;rol $2,$3,4;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -216,13 +216,13 @@ b 1f;rol $2,$3,$4;1:nop
   exit 3
 b 1f;neg $2,$3;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;not $2,$3;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;move $2,$3;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;abs $2,$3;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -234,25 +234,25 @@ b 1f;sne $2,$3,4;1:nop
   exit 3
 b 1f;sge $2,$3,$4;1:nop
   exit 0
-  object 716
+  object 432
 b 1f;sgt $2,$3,$4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;sle $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;sltu $2,$3,$4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;tge $2,5;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;teq $2,0x12345;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;tlt $2,$3;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;beq $2,$x;1:nop
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -270,67 +270,67 @@ b 1f;bgt $2,4,1f;1:nop
   exit 3
 b 1f;mfc0 $2,$12;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;mtc1 $2,$f0;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;mov.s $f0,$f1;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;add.s $f0,$f1,$f2;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;cvt.s.w $f0,$f1;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;c.eq.s $f0,$f1;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;nop;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;ssnop;1:nop
   msg p.s(3) : Error : Unrecognised opcode "ssnop"
   exit 3
 b 1f;sll $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;sll $2,$3,$4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;dsll $2,$3,40;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;dsll32 $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;dsra $2,$3,33;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;dsrl $2,$3,$4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;srl $2,$3,33;1:nop
   msg p.s(3) : Error : Illegal operand value
   exit 3
 b 1f;vadd.xyz $vf1,$vf2,$vf3;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;vcallms 0;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;vcallms x;1:nop
   exit 0
-  object 804
+  object 500
 b 1f;qmfc2 $2,$vf1;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;ctc2 $2,$vi1;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;mtsab $2,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;mtsah $2,x;1:nop
   msg p.s(3) : Error : Operand must be a constant
   exit 3
@@ -345,16 +345,16 @@ b 1f;cache 1,x;1:nop
   exit 3
 b 1f;.word 0;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;.word x;1:nop
   exit 0
-  object 804
+  object 500
 b 1f;addu $2,$3,$4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;sltiu $2,$3,-1;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;andi $2,$3,-1;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -372,13 +372,13 @@ b 1f;addiu $2,$3,-32769;1:nop
   exit 3
 b 1f;daddu $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;daddiu $2,$3,0x12345;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 b 1f;dsub $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;dsubu $2,$3,0x12345;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -390,19 +390,19 @@ b 1f;ddiv $2,$3,$4;1:nop
   exit 3
 b 1f;mfhi $2;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;mflo1 $2;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;mult1 $2,$3,$4;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;madd $2,$3;1:nop
   exit 0
-  object 712
+  object 428
 b 1f;pmfhl.lw $2;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;la $2,x;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -417,19 +417,19 @@ jr $31;dla $2,x;1:nop
   exit 3
 jr $31;li $2,4;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;li $2,0xffff;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;li $2,0x10000;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;li $2,0x12345;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 jr $31;li $2,-1;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;li $2,-32769;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -441,13 +441,13 @@ jr $31;li $2,x;1:nop
   exit 3
 jr $31;dli $2,4;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;dli $2,0x123456789;1:nop
   exit 0
-  object 728
+  object 444
 jr $31;dli $2,-1;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;li.s $f0,1.5;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -456,28 +456,28 @@ jr $31;li.d $f0,1.5;1:nop
   exit 3
 jr $31;li.s $f0,0;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;li.d $f0,0;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;li.s $2,1.5;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;li.d $2,1.5;1:nop
   exit 0
-  object 716
+  object 432
 jr $31;addiu $2,$3,u;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 jr $31;addiu $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;addiu $2,$3,0x12345;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 jr $31;addu $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;addu $2,$3,0x12345;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -486,49 +486,49 @@ jr $31;addu $2,$3,x;1:nop
   exit 3
 jr $31;add $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;sub $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;subu $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;and $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;and $2,$3,0x12345;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 jr $31;or $2,$3,0xffff;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;or $2,$3,0x10000;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 jr $31;xor $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;nor $2,$3,4;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 jr $31;slt $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;sltu $2,$3,4;1:nop
   exit 0
-  object 712
+  object 428
 jr $31;slti $2,$3,x;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 jr $31;sltiu $2,$3,%lo(x);1:nop
   exit 0
-  object 804
+  object 500
 jr $31;lw $2,x;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 jr $31;lw $2,4($3);1:nop
   exit 0
-  object 712
+  object 428
 jr $31;lw $2,0x12345($3);1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -537,19 +537,19 @@ jr $31;lw $2,x($3);1:nop
   exit 3
 jr $31;lw $2,%lo(x)($3);1:nop
   exit 0
-  object 804
+  object 500
 jr $31;lui $2,%hi(x);1:nop
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 jr $31;addiu $2,$2,%lo(x);1:nop
   exit 0
-  object 804
+  object 500
 jr $31;sw $2,x;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
 jr $31;sw $2,4($3);1:nop
   exit 0
-  object 712
+  object 428
 jr $31;ld $2,x;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -570,7 +570,7 @@ jr $31;s.s $f0,x;1:nop
   exit 3
 jr $31;lwc1 $f0,4($3);1:nop
   exit 0
-  object 712
+  object 428
 jr $31;ulw $2,4($3);1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot
   exit 3
@@ -582,4 +582,4 @@ jr $31;lqc2 $vf1,x;1:nop
   exit 3
 jr $31;sqc2 $vf1,4($3);1:nop
   exit 0
-  object 712
+  object 428

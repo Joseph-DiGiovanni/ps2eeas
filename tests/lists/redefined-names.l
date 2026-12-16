@@ -1,6 +1,6 @@
 y=x;.irp x,a;nop;.endr
   exit 0
-  object 740
+  object 436
 y=x;.irp x,a;.word x;.endr
   msg p.s(4) : Error : Illegal use of string in expression
   exit 3
@@ -9,10 +9,10 @@ y=x;.irp x,5;.word x;.endr
   exit 3
 y=x;.irp x,a,b;.word 1;.endr
   exit 0
-  object 744
+  object 440
 y=x;.irp x,a,b;.word 1;.endr;.word y
   exit 0
-  object 804
+  object 500
 .word x;.irp x,a;nop;.endr
   msg p.s(2) : Error : Illegal use of string in expression
   exit 3
@@ -21,16 +21,16 @@ y=x+1;.irp x,a;nop;.endr
   exit 3
 y=x;.irpc x,a;nop;.endr
   exit 0
-  object 740
+  object 436
 y=x;.irpc x,ab;.word 1;.endr
   exit 0
-  object 744
+  object 440
 y=x;.rept 1;nop;.endr
   exit 0
-  object 776
+  object 456
 y=x;z=y;.irp x,a;nop;.endr
   exit 0
-  object 776
+  object 456
 .irp x,a;nop;.endr;y=x
   msg p.s(5) : Error : Illegal use of string in expression
   exit 3
@@ -42,10 +42,10 @@ y=x;z=y;.irp x,a;nop;.endr
   exit 3
 .irp x,a;y=\x;nop;.endr
   exit 0
-  object 776
+  object 456
 y=x;.irp x,a;nop;.endr;x=5
   exit 0
-  object 760
+  object 456
 x=5;y=x;.irp x,a;nop;.endr
   msg p.s(4) : Error : Symbol x is already defined
   msg p.s(6) : Error : Unexpected .endr
@@ -63,7 +63,7 @@ x=5;.irp x,a;nop;.endr;.word x
   exit 3
 .irp x,a;nop;.endr;x=5;.word x
   exit 0
-  object 724
+  object 440
 .irp x,a;nop;.endr;x:
   msg p.s(5) : Error : Label x multiply defined
   exit 3
@@ -73,40 +73,40 @@ x:;.irp x,a;nop;.endr
   exit 3
 .globl x;.irp x,a;nop;.endr
   exit 0
-  object 704
+  object 420
 .globl y;y=x;.irp x,a;nop;.endr
   exit 0
-  object 740
+  object 436
 y=x;.macro x a;nop;.endm;x 1
   exit 0
-  object 740
+  object 436
 y=a;.macro x a;nop;.endm;x 1
   exit 0
-  object 776
+  object 456
 y=a;.macro x a;nop;.endm
   exit 0
-  object 708
+  object 388
 .macro x a;nop;.endm;x 1;y=a
   exit 0
-  object 776
+  object 456
 y=x;.irp x,a;nop
   exit 0
-  object 740
+  object 436
 y=x;.irp x,;nop;.endr
   exit 0
-  object 740
+  object 436
 y=x;.irp x;nop;.endr
   exit 0
-  object 740
+  object 436
 y=x;.irp X,a;nop;.endr
   exit 0
-  object 776
+  object 456
 y=X;.irp x,a;nop;.endr
   exit 0
-  object 776
+  object 456
 y=x;.irp x,"a";nop;.endr
   exit 0
-  object 740
+  object 436
 y=x*2;.irp x,a;nop;.endr
   msg p.s(6) : Error : Illegal use of string in expression
   exit 3
@@ -121,10 +121,10 @@ y=w+x;.irp x,a;nop;.endr
   exit 3
 y=x;x=z;.irp x,a;nop;.endr
   exit 0
-  object 776
+  object 456
 .word y;y=x;.irp x,a;nop;.endr
   exit 0
-  object 800
+  object 496
 li $2,x;.irp x,a;nop;.endr
   msg p.s(2) : Error : Illegal use of string in expression
   msg p.s(2) : Error : Illegal use of string in expression
@@ -138,10 +138,10 @@ b x;.irp x,a;nop;.endr
   exit 3
 .type x,@function;.irp x,a;nop;.endr
   exit 0
-  object 704
+  object 420
 .size x,4;.irp x,a;nop;.endr
   exit 0
-  object 704
+  object 420
 .size f,x;f:;.irp x,a;nop;.endr
   msg p.s(2) : Error : Constant integer expression required
   exit 3
@@ -154,10 +154,10 @@ b x;.irp x,a;nop;.endr
   exit 3
 y=x;.if 0;.irp x,a;nop;.endr;.endif
   exit 0
-  object 708
+  object 388
 y=x;z=x;.irp x,a;nop;.endr
   exit 0
-  object 776
+  object 456
 y=x;z=w/0;.irp x,a;nop;.endr
   msg p.s(3) : Error : Division by zero
   exit 3
@@ -169,40 +169,40 @@ z=1/0+w;y=x;.irp x,a;nop;.endr
   exit 3
 y=x;.irp x,a;nop;.endr;.file 1 "a"
   exit 0
-  object 684
+  object 416
 y=x;.irp x,a;nop;.endr;.file 1 "a";.word y
   exit 0
-  object 744
+  object 476
 y=x;.irp x,a;nop;.endr;.file 1 "a";x=5
   exit 0
-  object 704
+  object 436
 y=x;.irp x,a;nop;.endr;.file 1 "a";.file 2 "b"
   exit 0
-  object 788
+  object 416
 y=x;.macro x;nop;.endm;.file 1 "a"
   exit 0
-  object 616
+  object 348
 y=x;.macro x;nop;.endm;.purgem x;.file 1 "a"
   exit 0
-  object 652
+  object 368
 y=x;.macro x;nop;.endm;.purgem x
   exit 0
-  object 708
+  object 388
 y=x;.macro x a;nop;.endm
   exit 0
-  object 672
+  object 368
 y=x;.macro x a;nop;.endm;.word y
   exit 0
-  object 796
+  object 492
 y=a;.macro x a;.word y;.endm;x 1
   exit 0
-  object 832
+  object 512
 y=a;.macro x a;.word y;.file 1 "z";.endm;x 1
   exit 0
-  object 776
+  object 492
 y=x;.rept 2;y=x;.endr;.irp x,a;nop;.endr
   exit 0
-  object 740
+  object 436
 .word 1/w;y=x;.irp x,a;nop;.endr
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -211,7 +211,7 @@ y=x;.irp x,a;nop;.endr;.byte 300;.word y+3
   exit 3
 y=x;.irp x,a;nop;.endr;.globl y
   exit 0
-  object 740
+  object 436
 y=x;.irp x,a;nop;.endr;.ent f;f:
   msg p.s(8) : Error : Missing .end directive at end of file
   exit 3
@@ -224,34 +224,34 @@ y=$2;.irp $2,a;nop;.endr
   exit 3
 y=x;.irp x,a;nop;.endr;y=5
   exit 0
-  object 720
+  object 436
 y=x;.irp x,a;nop;.endr;y=z
   exit 0
-  object 776
+  object 456
 y=x;y=5;.irp x,a;nop;.endr
   exit 0
-  object 720
+  object 436
 .equ y,x;.irp x,a;nop;.endr
   exit 0
-  object 740
+  object 436
 .equr y,x;.irp x,a;nop;.endr
   msg p.s(2) : Error : Unrecognised opcode ".equr"
   exit 3
 y=y;.irp x,a;nop;.endr
   exit 0
-  object 740
+  object 436
 y=x;x=y;.irp x,a;nop;.endr
   exit 0
-  object 740
+  object 436
 y=.text;.irp x,a;nop;.endr
   exit 0
-  object 752
+  object 436
 y=1b;.irp x,a;nop;.endr
   exit 0
-  object 784
+  object 460
 y=x;.irp x,a;nop;.endr;.section foo;.word 1,q
   exit 0
-  object 900
+  object 580
 .equ x,y;y=q&v
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
@@ -296,13 +296,13 @@ y=q&v;x=y
   exit 3
 .equ x,y+1;y=5
   exit 0
-  object 672
+  object 388
 .equ x,y;y=5;.word x
   exit 0
-  object 816
+  object 512
 .equ x,y;.word x;.word y
   exit 0
-  object 844
+  object 524
 .globl y;.equ x,y;y=q&v
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
@@ -314,10 +314,10 @@ y=q&v;x=y
   exit 3
 .equ x,y;.globl x;.globl y;.equ z,q;.globl z
   exit 0
-  object 780
+  object 424
 x=y;.globl x;.globl y;z=q;.globl z
   exit 0
-  object 780
+  object 424
 .equ x,q+
   msg p.s(2) : Error : Unexpected end of line in expression
   exit 3
@@ -329,24 +329,24 @@ x=y;.globl x;.globl y;z=q;.globl z
   exit 3
 .equ a,b;.equ c,d;.globl a;.globl b;.globl c;.globl d
   exit 0
-  object 780
+  object 424
 .equ x,1b
   exit 0
-  object 716
+  object 392
 .equ x,$2
   msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr.
   msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
   exit 0
-  object 636
+  object 352
 .equ x,x
   exit 0
-  object 672
+  object 368
 .equ x,x;y=x
   exit 0
-  object 708
+  object 388
 .equiv x,x
   exit 0
-  object 672
+  object 368
 .equiv x,x+1
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3

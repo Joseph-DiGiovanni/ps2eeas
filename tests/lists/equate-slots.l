@@ -51,7 +51,7 @@ z=b+0;q=z+3;w=c+16;$L1:;nop;b=51
   exit 3
 y=z+2;x=y+1;z=a-4;a=92;b:
   exit 0
-  object 756
+  object 440
 la $2,~(z+2);y=z+1;.word y+0;z=0x100000000;.float b+2;b=41
   msg p.s(2) : Error : Value out of range
   msg p.s(2) : Error : Value out of range
@@ -59,7 +59,7 @@ la $2,~(z+2);y=z+1;.word y+0;z=0x100000000;.float b+2;b=41
 la $2,~(z+2);y=z+1;.word y+0;z=0x100;.float b+2;b=41
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 768
+  object 484
 la $2,z+2;y=z+1;.word y+0;z=0x100000000;.float b+2;b=41
   msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : Value out of range
@@ -124,25 +124,25 @@ z=b+0;b=b-1;a=a+16;b=51
   exit 3
 z=b+0;b=b-1;b=51
   exit 0
-  object 672
+  object 388
 z=b+0;b=z+3-b;b=51
   exit 0
-  object 672
+  object 388
 z=b+0;b=z+3-b;b=51;.word z
   exit 0
-  object 740
+  object 456
 z=b+0;b=z+3-b;w=c+16;b=51
   msg p.s(6) : Error : Failed to evaluate "w"
   exit 3
 z=b+0;b=z+3-b;w=c+16;b=51;c=5
   exit 0
-  object 708
+  object 424
 z=b+0;b=z+3-b;c=5;w=c+16;b=51
   exit 0
-  object 708
+  object 424
 z=b+0;b=z+3-b;.word 7,8,9;b=51
   exit 0
-  object 748
+  object 464
 z=b+0;b=z-b;a=a+16;b=51
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
@@ -217,10 +217,10 @@ y=y;z=b+0;b=z+3-b;y:;w=c+16;b=51
   exit 3
 y=y;z=b+0;b=z+3-b;y:;b=51
   exit 0
-  object 720
+  object 404
 y=y;z=b+0;b=z+3-b;y:;b=51;.word z
   exit 0
-  object 788
+  object 472
 .globl y;z=b+0;b=z+3-b;y:;a=a+16;b=51
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
   exit 3
@@ -295,97 +295,97 @@ y=y;y:;a=a+16;z=a+1
   exit 3
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9
   exit 0
-  object 840
+  object 508
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=5
   exit 0
-  object 860
+  object 528
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 860
+  object 528
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;nop
   exit 0
-  object 844
+  object 512
 q=y;p=u;z=b+0;h=z+3;y:;u:;b=51;.byte 7,8,9;x=5
   exit 0
-  object 948
+  object 564
 q=y;p=u;z=b+0;h=z+3;y:;u:;b=51;.byte 7,8,9;nop
   exit 0
-  object 932
+  object 548
 q=y;p=u;o=v;z=b+0;h=z+3;y:;u:;v:;b=51;.byte 7,8,9;nop
   exit 0
-  object 1016
+  object 584
 .word y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9
   exit 0
-  object 868
+  object 552
 .word y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=5
   exit 0
-  object 884
+  object 568
 .word y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 884
+  object 568
 .word y;.word u;z=b+0;h=z+3;y:;u:;b=51;.byte 7,8,9;x=5
   exit 0
-  object 948
+  object 600
 .word y;.word u;z=b+0;h=z+3;y:;u:;b=51;.byte 7,8,9;nop
   exit 0
-  object 932
+  object 584
 .word y;.word u;.word v;z=b+0;h=z+3;y:;u:;v:;b=51;.byte 7,8,9;nop
   exit 0
-  object 996
+  object 616
 .word y,u,v;z=b+0;h=z+3;y:;u:;v:;b=51;.byte 7,8,9;nop
   exit 0
-  object 996
+  object 616
 .word y,y,y;z=b+0;h=z+3;y:;u:;v:;b=51;.byte 7,8,9;nop
   exit 0
-  object 996
+  object 616
 q=y;z=b+0;h=z+3;.data;y:;.text;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 860
+  object 528
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5;.globl y
   exit 0
-  object 848
+  object 528
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5;.weak y
   exit 0
-  object 848
+  object 528
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5;.type y,@function
   exit 0
-  object 848
+  object 528
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5;.type y,@object
   exit 0
-  object 860
+  object 528
 q=$L1;z=b+0;h=z+3;$L1:;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 812
+  object 508
 q=1f;z=b+0;h=z+3;1:;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 812
+  object 508
 q=.text;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 876
+  object 528
 q=y;z=b+0;h=z+3;y=4;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 832
+  object 528
 q=y;z=b+0;h=z+3;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 848
+  object 528
 y:;q=y;z=b+0;h=z+3;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 876
+  object 528
 y:;.word y;z=b+0;h=z+3;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 884
+  object 568
 q=y+1;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5
   msg p.s(9) : Error : Failed to evaluate "q"
   exit 3
 .word y+1;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 884
+  object 568
 .word y+1;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=5
   exit 0
-  object 884
+  object 568
 .word y+1;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;nop
   exit 0
-  object 872
+  object 556
 x=%hi(y+1.0);lw $2,x;y=1
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
@@ -421,4 +421,4 @@ x=%hi(y+1.0);addiu $2,$3,x;addiu $2,$3,x;y=1
 x=%hi(y*1.0);addiu $2,$3,%lo(x);addiu $2,$3,x;y=1
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 744
+  object 460

@@ -6,10 +6,10 @@ ll:tgei $3,foo;.fail .-ll;foo=5
   exit 3
 ll:tgei $3,foo
   exit 0
-  object 792
+  object 456
 nop;tgei $3,foo;nop
   exit 0
-  object 752
+  object 448
 ll:tgeiu $3,foo;.fail .-ll
   msg p.s(3) : Error : .fail 4
   exit 3

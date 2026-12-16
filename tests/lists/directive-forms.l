@@ -9,16 +9,16 @@
   exit 3
 .align 15
   exit 0
-  object 636
+  object 352
 .align 14
   exit 0
-  object 636
+  object 352
 .align 31
   msg p.s(2) : Error : Alignment boundary -2147483648 too large
   exit 3
 .align 32
   exit 0
-  object 636
+  object 352
 .align -1
   msg p.s(2) : Error : Alignment boundary -2147483648 too large
   exit 3
@@ -27,16 +27,16 @@
   exit 3
 .align 0x80000000
   exit 0
-  object 636
+  object 352
 .align 3,1
   exit 0
-  object 636
+  object 352
 .word *
   exit 0
-  object 760
+  object 476
 .word *+4
   exit 0
-  object 760
+  object 476
 .word 1+*2
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -49,7 +49,7 @@ li $2,*
   exit 3
 x=*
   exit 0
-  object 684
+  object 368
 .space 2,256
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -58,10 +58,10 @@ x=*
   exit 3
 .space 2,255
   exit 0
-  object 704
+  object 420
 .space 2,-128
   exit 0
-  object 704
+  object 420
 .space 2,x
   msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
@@ -70,13 +70,13 @@ x=*
   exit 3
 .byte 1/0xffffffff
   exit 0
-  object 704
+  object 420
 .byte 0xffffffff
   msg p.s(2) : Error : Value out of range
   exit 3
 .byte -1
   exit 0
-  object 704
+  object 420
 .byte 256
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -103,7 +103,7 @@ x=*
   exit 3
 remu $2,$3,4
   exit 0
-  object 712
+  object 428
 .set mips3
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -121,13 +121,13 @@ remu $2,$3,4
   exit 3
 .set push
   exit 0
-  object 636
+  object 352
 .set volatile
   exit 0
-  object 636
+  object 352
 .set nobopt
   exit 0
-  object 636
+  object 352
 .set bopt
   msg p.s(2) : Error : Branch optimisation not supportee
   exit 3
@@ -160,29 +160,29 @@ remu $2,$3,4
   exit 3
 .word .
   exit 0
-  object 760
+  object 476
 .word .+4
   exit 0
-  object 760
+  object 476
 li $2,.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=.
   exit 0
-  object 684
+  object 368
 .word 1+.2
   exit 0
-  object 796
+  object 492
 nop;.word *
   exit 0
-  object 764
+  object 480
 nop;.word .
   exit 0
-  object 764
+  object 480
 .word *-.
   exit 0
-  object 704
+  object 420
 .word **2
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -198,25 +198,25 @@ li $2,*+4
   exit 3
 lw $2,*
   exit 0
-  object 772
+  object 488
 b *
   exit 0
-  object 724
+  object 440
 b *+8
   exit 0
-  object 704
+  object 420
 .word (*)
   exit 0
-  object 760
+  object 476
 x=*+4;.word x
   exit 0
-  object 808
+  object 492
 .data;.word *;.word *
   exit 0
-  object 772
+  object 488
 .word 1;.word *
   exit 0
-  object 764
+  object 480
 .set mips3 x
   msg p.s(2) : Error : Unrecognised mips version
   exit 3
@@ -255,28 +255,28 @@ x=*+4;.word x
   exit 3
 .align 32;nop
   exit 0
-  object 704
+  object 420
 .align 33;nop
   exit 0
-  object 704
+  object 420
 .align 0x80000000;nop
   exit 0
-  object 704
+  object 420
 .align 64
   exit 0
-  object 636
+  object 352
 .align 35;nop
   exit 0
-  object 712
+  object 428
 .align -32;nop
   exit 0
-  object 704
+  object 420
 .align -31
   exit 0
-  object 636
+  object 352
 .align -17
   exit 0
-  object 636
+  object 352
 .align -16
   msg p.s(2) : Error : Alignment boundary 65536 too large
   exit 3
@@ -303,7 +303,7 @@ x=*+4;.word x
   exit 3
 .space 2,1.5
   exit 0
-  object 704
+  object 420
 .word 1.5>>1
   msg p.s(2) : Error : Can only shift integer values
   exit 3

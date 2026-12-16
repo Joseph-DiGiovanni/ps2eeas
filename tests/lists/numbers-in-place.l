@@ -1,144 +1,144 @@
 .sdata;.word 0;lsd:.word 0;.text;la $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1028
+  object 652
 .sdata;.word 0;lsd:.word 0;.text;la $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;.word 0;lsd:.word 0;.text;lw $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1028
+  object 652
 .sdata;.word 0;lsd:.word 0;.text;lw $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;.word 0;lsd:.word 0;.text;.set nomacro;lw $5,lsd+4;.set macro;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1028
+  object 652
 .sdata;.word 0;lsd:.word 0;.text;.set nomacro;lw $5,lsd+4;.set macro;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;.word 0;lsd:.word 0;.text;.set nomacro;lw $5,lsd-4;.set macro;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1028
+  object 652
 .sdata;.word 0;lsd:.word 0;.text;.set nomacro;lw $5,lsd-4;.set macro;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;.word 0;$lsd:.word 0;.text;la $5,$lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 972
+  object 632
 .sdata;.word 0;$lsd:.word 0;.text;la $5,$lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;.word 0;$lsd:.word 0;.text;lw $5,$lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 972
+  object 632
 .sdata;.word 0;$lsd:.word 0;.text;lw $5,$lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;.word 0;$lsd:.word 0;.text;.set nomacro;lw $5,$lsd+4;.set macro;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 972
+  object 632
 .sdata;.word 0;$lsd:.word 0;.text;.set nomacro;lw $5,$lsd+4;.set macro;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;.word 0;$lsd:.word 0;.text;.set nomacro;lw $5,$lsd-4;.set macro;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 972
+  object 632
 .sdata;.word 0;$lsd:.word 0;.text;.set nomacro;lw $5,$lsd-4;.set macro;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl lsd;.sdata;.word 0;lsd:.word 0;.text;la $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1012
+  object 652
 .globl lsd;.sdata;.word 0;lsd:.word 0;.text;la $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(9) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl lsd;.sdata;.word 0;lsd:.word 0;.text;lw $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1012
+  object 652
 .globl lsd;.sdata;.word 0;lsd:.word 0;.text;lw $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(9) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl lsd;.sdata;.word 0;lsd:.word 0;.text;.set nomacro;lw $5,lsd+4;.set macro;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1012
+  object 652
 .globl lsd;.sdata;.word 0;lsd:.word 0;.text;.set nomacro;lw $5,lsd+4;.set macro;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(11) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl lsd;.sdata;.word 0;lsd:.word 0;.text;.set nomacro;lw $5,lsd-4;.set macro;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1012
+  object 652
 .globl lsd;.sdata;.word 0;lsd:.word 0;.text;.set nomacro;lw $5,lsd-4;.set macro;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(11) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern lsd,4;.text;la $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .extern lsd,4;.text;la $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern lsd,4;.text;lw $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .extern lsd,4;.text;lw $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern lsd,4;.text;.set nomacro;lw $5,lsd+4;.set macro;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .extern lsd,4;.text;.set nomacro;lw $5,lsd+4;.set macro;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern lsd,4;.text;.set nomacro;lw $5,lsd-4;.set macro;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .extern lsd,4;.text;.set nomacro;lw $5,lsd-4;.set macro;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl lsd;.extern lsd,4;.lcomm bb,4;.text;la $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1052
+  object 660
 .globl lsd;.extern lsd,4;.lcomm bb,4;.text;la $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl lsd;.extern lsd,4;.lcomm bb,4;.text;lw $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1052
+  object 660
 .globl lsd;.extern lsd,4;.lcomm bb,4;.text;lw $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl lsd;.extern lsd,4;.lcomm bb,4;.text;.set nomacro;lw $5,lsd-4;.set macro;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1052
+  object 660
 .globl lsd;.extern lsd,4;.lcomm bb,4;.text;.set nomacro;lw $5,lsd-4;.set macro;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm lsd,4;.text;la $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .comm lsd,4;.text;la $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm lsd,4;.text;lw $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .comm lsd,4;.text;lw $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm lsd,4;.text;.set nomacro;lw $5,lsd-4;.set macro;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .comm lsd,4;.text;.set nomacro;lw $5,lsd-4;.set macro;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl lsd;.comm lsd,4;.lcomm bb,8;.text;la $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1052
+  object 660
 .globl lsd;.comm lsd,4;.lcomm bb,8;.text;la $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl lsd;.comm lsd,4;.lcomm bb,8;.text;lw $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1052
+  object 660
 .globl lsd;.comm lsd,4;.lcomm bb,8;.text;lw $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -147,34 +147,34 @@
   exit 3
 .weak lsd;.sdata;.word 0;lsd:.word 0;.type lsd,@object;.text;la $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1012
+  object 652
 .weak lsd;.sdata;.word 0;lsd:.word 0;.type lsd,@object;.text;la $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
 .weak lsd;.sdata;.word 0;lsd:.word 0;.type lsd,@object;.text;lw $5,lsd;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1012
+  object 652
 .weak lsd;.sdata;.word 0;lsd:.word 0;.type lsd,@object;.text;lw $5,lsd;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
 .weak lsd;.sdata;.word 0;lsd:.word 0;.type lsd,@object;.text;.set nomacro;lw $5,lsd-4;.set macro;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1012
+  object 652
 .weak lsd;.sdata;.word 0;lsd:.word 0;.type lsd,@object;.text;.set nomacro;lw $5,lsd-4;.set macro;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(12) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lit4;.word 5;.text;li.s $f2,1.5;.set noat;li.s $f2,1.5;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 980
+  object 640
 .text;.set noat;li.s $f2,1.5;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 968
+  object 628
 .text;.set noat;li.s $f2,1.5;li.s $f2,2.5;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 984
+  object 644
 .text;li.d $f2,1.23;li.d $f2,2.53;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 992
+  object 652
 .text;li.d $f2,1.23;li.d $f2,2.53;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -183,28 +183,28 @@
   exit 3
 .text;dli $2,x;dli $2,x;a=z+5;.word a+16;w=(q)*1;a=86;x=5
   exit 0
-  object 1008
+  object 668
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:la $2,$l+4;a=z+5;.word a+16;nop;a=86
   exit 0
-  object 968
+  object 636
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:vcallms $l;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1024
+  object 656
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.word $l-4;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1024
+  object 656
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.set nomacro;addiu $2,$3,$l-4;a=z+5;.word a+16;nop;a=86
   exit 0
-  object 956
+  object 624
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:la $2,$l+4;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.word $l;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1024
+  object 656
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.set nomacro;addiu $2,$3,$l-4;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1024
+  object 656
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.word $m;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -216,31 +216,31 @@
   exit 3
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:la $2,$l+4;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1036
+  object 668
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.set nomacro;addiu $2,$3,$l+4;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(11) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.half $l+4;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1024
+  object 656
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:addiu $2,$2,%lo($l+4);a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1024
+  object 656
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:jal $l+4;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.word l;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1024
+  object 656
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:jal $m-4;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1028
+  object 660
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.set nomacro;addiu $2,$3,$l+4;a=z+5;.word a+16;nop;a=86
   exit 0
-  object 956
+  object 624
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.word $l+4;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1024
+  object 656
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:vcallms $l;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -249,16 +249,16 @@
   exit 3
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:addiu $2,$2,%lo($l+4);a=z+5;.word a+16;nop;a=86
   exit 0
-  object 956
+  object 624
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.half $l+4;a=z+5;.word a+16;nop;a=86
   exit 0
-  object 956
+  object 624
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.word $m;a=z+5;.word a+16;nop;a=86
   exit 0
-  object 956
+  object 624
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.word l+4;a=z+5;.word a+16;nop;a=86
   exit 0
-  object 956
+  object 624
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.word l+4;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -267,49 +267,49 @@
   exit 3
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.word $l;a=z+5;.word a+16;nop;a=86
   exit 0
-  object 956
+  object 624
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:j $l;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1028
+  object 660
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:j $l;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:lw $2,%lo($l-4)($3);a=z+5;.word a+16;w=1*(q);a=86
   exit 0
-  object 1024
+  object 656
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:j $l;a=z+5;.word a+16;nop;a=86
   exit 0
-  object 960
+  object 628
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:jal $m-4;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.word .-4;a=z+5;.word a+16;nop;a=86
   exit 0
-  object 956
+  object 624
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:jal $l+4;a=z+5;.word a+16;nop;a=86
   exit 0
-  object 960
+  object 628
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.word .-4;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1024
+  object 656
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:jal $l+4;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1028
+  object 660
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:vcallms $l+8;a=z+5;.word a+16;w=1*(q);a=86
   msg p.s(10) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:lw $2,%lo($l-4)($3);a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 1024
+  object 656
 .data;.word 0,0;l:;$l:.word 0;.text;nop;$m:.word $l-4;a=z+5;.word a+16;nop;a=86
   exit 0
-  object 956
+  object 624
 .sdata;lsd:.word 0;ori $5,lsd;a=z+5;.half a+16;w=(q)*1;a=86;.macro m;.endm
   exit 0
-  object 968
+  object 592
 .sdata;lsd:.word 0;ori $5,lsd;a=z+5;.half a+16;w=(q)*1;a=86
   exit 0
-  object 968
+  object 592
 .sdata;lsd:.word 0;ori $5,lsd;a=z+5;.half a+16;w=(q)*1
   msg p.s(6) : Error : Failed to evaluate "a"
   exit 3
@@ -348,22 +348,22 @@ la $5,ext;a=z+5;.word a+16;w=(q)*1
   exit 3
 .word ext-0x1000000000000000000000001
   exit 0
-  object 800
+  object 496
 .word ext-0x100000000100000000100000001
   exit 0
-  object 800
+  object 496
 .word ext-0x1000000000000000000000001;a=z+5;.word a+16;nop;a=86
   exit 0
-  object 872
+  object 548
 .word ext-0x1000000000000000000000001;a=z+5;.word a+16;a=86
   exit 0
-  object 868
+  object 544
 .word ext-4;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .word ext-0x1000000000000000000000001;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .word ext-0x10000000000000001;a=z+5;.word a+16;w=(q)*1;a=86
   msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : Value out of range
@@ -393,48 +393,48 @@ a=z+5;.word a+16;.dword 0,0,-0x20000000000000003;a=86
   exit 3
 .octa -0x20000000000000003
   exit 0
-  object 720
+  object 436
 .word 86-0x20000000000000003
   msg p.s(2) : Error : Value out of range
   exit 3
 .word ext-0x2000000000000000000000001;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .word ext-0x100000000000000000000000;a=z+5;.word a+16;w=(q)*1;a=86
   msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : Value out of range
   exit 3
 .word ext-0x1000000000000000000000004;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .word ext-0x1000000000000000000000004;a=z+5;.octa a+16;w=(q)*1;a=86
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word ext-0x1000000000000000000000004;a=z+5;.dword a+16;w=(q)*1;a=86
   exit 0
-  object 948
+  object 588
 .word ext-0x1000000000000000000000004;a=z+5;.half a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .word ext-0x100000000;a=z+5;.word a+16;w=(q)*1;a=86
   msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : Value out of range
   exit 3
 .word ext+0x80000000000000000000000000000000;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .word ext+0xf0000000000000000000000000000000;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .word ext+0xfffffffffffffffffffffffffffffff0;a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
-  object 940
+  object 580
 .word ext+0xffffffff;a=z+5;.dword a+16;w=(q)*1;a=86
   exit 0
-  object 948
+  object 588
 .word ext+0x80000000;a=z+5;.dword a+16;w=(q)*1;a=86
   exit 0
-  object 948
+  object 588
 .word ext-0x80000001+0x100000000;a=z+5;.dword a+16;w=(q)*1;a=86
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -444,37 +444,37 @@ a=z+5;.word a+16;.dword 0,0,-0x20000000000000003;a=86
   exit 3
 .word ext+4294967295.0;a=z+5;.dword a+16;w=(q)*1;a=86
   exit 0
-  object 948
+  object 588
 .dword ext+0xffffffff;a=z+5;.dword a+16;w=(q)*1;a=86
   exit 0
-  object 948
+  object 588
 .dword ext+0xffffffff;a=z+5;a=a+16;.dword a/3;w=(q)*1;a=86
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word ext+0xffffffff;a=z+5;.dword a+16;w=(q)*1;a=86;z=1
   exit 0
-  object 920
+  object 580
 .word ext+0xffffffff;a=z+5;.dword a+16;w=(q)*1;a=1
   exit 0
-  object 948
+  object 588
 .word ext-0x1000000000000000000000004;a=z+5;.word a+16;w=1*(q);.word 0,7;a=1
   exit 0
-  object 948
+  object 588
 .word ext-0xffffffff;a=z+5;.dword a+16;w=1*(q);.word 0,7;a=1
   msg p.s(2) : Error : Value out of range
   exit 3
 la $2,ext-0x1000000000000000000000004;a=z+5;.word a+16;w=1*(q);.word 0,7;a=1
   exit 0
-  object 960
+  object 600
 la $2,ext-0x1000000000000000000000004;a=z+5;.word a+16;a=1
   exit 0
-  object 880
+  object 556
 la $2,ext-0x1000000000000000000009004;a=z+5;.word a+16;a=1
   exit 0
-  object 880
+  object 556
 la $2,ext+0xffffffff;a=z+5;.word a+16;w=1*(q);.word 0,7;a=1
   exit 0
-  object 960
+  object 600
 la $2,ext+0xffff9fff;a=z+5;.dword a+16;w=1*(q);.word 0,7;a=1
   exit 0
-  object 964
+  object 604

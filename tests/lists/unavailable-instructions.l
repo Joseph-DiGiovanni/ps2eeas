@@ -45,7 +45,7 @@ mfhc1 $2,$f2
   exit 3
 l.s $f2,r
   exit 0
-  object 808
+  object 504
 li $2,r
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -60,25 +60,25 @@ li $2,%hi(r)
   exit 3
 li $2,0xffff8000
   exit 0
-  object 704
+  object 420
 li $2,0x80000000
   exit 0
-  object 704
+  object 420
 li $2,-0x80000000
   exit 0
-  object 704
+  object 420
 li $2,0xffffffff
   exit 0
-  object 704
+  object 420
 li $2,0x100000000
   exit 0
-  object 708
+  object 424
 lui $2,-0x8000
   exit 0
-  object 704
+  object 420
 lui $2,-0x8001
   msg p.s(2) : Error : Value out of range
   exit 3
 lui $2,0xffff
   exit 0
-  object 704
+  object 420

@@ -9,19 +9,19 @@
   exit 3
 .=$3;addu $2,$4,.
   exit 0
-  object 776
+  object 492
 .=$3;addu $2,.
   exit 0
-  object 776
+  object 492
 .=$3;lw $2,4(.)
   msg p.s(3) : Error : Error in base register specification
   exit 3
 .=$3;lw $2,(.)
   exit 0
-  object 772
+  object 488
 .=$3;lw $2,.
   exit 0
-  object 772
+  object 488
 .=$3;lw .,4($2)
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -30,13 +30,13 @@
   exit 3
 .=$3;b .
   exit 0
-  object 728
+  object 444
 .=$3;b *
   exit 0
-  object 728
+  object 444
 .=$3;j .
   exit 0
-  object 764
+  object 480
 .=$3;jr .
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -53,16 +53,16 @@
   exit 3
 .=$3;x=.;addu $2,$4,x
   exit 0
-  object 824
+  object 508
 .=$3;x=.;addu $2,x,$4
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
 .=$3;x=.+4;.word x
   exit 0
-  object 808
+  object 492
 .=$3;x=*;addu $2,$4,x
   exit 0
-  object 824
+  object 508
 .=$3;x=.;li x,5
   msg p.s(4) : Error : Illegal addressing mode
   exit 3
@@ -98,28 +98,28 @@
   exit 3
 .=5;.word .
   exit 0
-  object 776
+  object 492
 .=x;.word .
   exit 0
-  object 832
+  object 512
 .=x;b .
   exit 0
-  object 800
+  object 480
 .=.+4;.word .
   exit 0
-  object 808
+  object 492
 .=$3;.=.+4;.word .
   exit 0
-  object 808
+  object 492
 .=$3;teq $2,.
   exit 0
-  object 704
+  object 420
 .=$3;teq .,$2
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
 .=$3;vcallms .
   exit 0
-  object 760
+  object 476
 .=$3;ctc2 $2,.
   msg p.s(3) : Error : Illegal addressing mode
   exit 3
@@ -131,20 +131,20 @@
   exit 3
 .=$3;la $2,.
   exit 0
-  object 772
+  object 488
 .=$3;.word .;.globl .
   exit 0
-  object 760
+  object 476
 .equ .,$3;b .
   msg p.s(2) : Warning : Setting . to a register is normally only supported by directive .equr.
   msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
   exit 0
-  object 728
+  object 444
 .equiv .,$3;b .
   msg p.s(2) : Warning : Setting . to a register is normally only supported by directive .equr.
   msg p.s(2) : Warning :     .equr is available when -sn is used on the command line.
   exit 0
-  object 728
+  object 444
 .set .,$3;b .
   msg p.s(2) : Error : Unrecognised option in .set directive
   exit 3
@@ -170,10 +170,10 @@
   exit 3
 .=$3;.word .-.
   exit 0
-  object 704
+  object 420
 .=$3;.word (.)
   exit 0
-  object 760
+  object 476
 .=$3;li $2,.
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format

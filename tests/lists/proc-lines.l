@@ -1504,8 +1504,9 @@ nop; .ent f1; .p2align 3; .bss; .space 4; .sdata; .ascii "\000\001x"
   exit 0
   object 900
 .bss;.space 4;$L1:;.space 4;.word $L1;.word y
-  exit 0
-  object 840
+  msg p.s(7) : Error : Initialised data in bss section
+  exit 3
+  object 123
 .bss;.space 4;lw $2,%gp_rel(x)($gp);j x;nop;lui $2,%hi(x);lw $2,%lo(x)($2)
   msg p.s(4) : Error : Error in binary constant
   exit 3

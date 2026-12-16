@@ -19,7 +19,7 @@
   exit 3
 .ascii "ab";.float "a\
   exit 0
-  object 708
+  object 424
 .word 12345678901234567890123456789;.li.s $f2,"a\
   msg p.s(2) : Error : Value out of range
   msg p.s(4) : Error : Unrecognised opcode ".li"
@@ -31,7 +31,7 @@
   exit 3
 .ascii "ab";.ident "\
   exit 0
-  object 704
+  object 420
 .err  "12345678901234'67890123";.section .d,"\
   msg p.s(2) : Error : .err directive
   msg p.s(4) : Error : Unrecognised section attribute \
@@ -39,7 +39,7 @@
 .ascii "abcdefghijklmnopqrstuvw";.file 1 "\
   msg p.s(4) : Warning : Unknown escape sequence in string
   exit 0
-  object 668
+  object 420
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";# 5 "a\
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
@@ -53,10 +53,10 @@
   exit 3
 .ascii "ab";.title "a\
   exit 0
-  object 704
+  object 420
 .ascii "abcdefghijklmnopqrstuvw";.ifc "a","a\
   exit 0
-  object 724
+  object 440
 .ascii "abcdefghijklmnopqrstuvw;.title "a\
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
@@ -94,7 +94,7 @@
   exit 3
 .ascii "ab";.rept "a\
   exit 0
-  object 704
+  object 420
 .ascii "abcdefghijklmnopqrstuvw;.include\
   msg p.s(4) : Warning : Unknown escape sequence in string
   msg p.s(4) : Error : Unterminated string literal
@@ -104,7 +104,7 @@
   exit 3
 .word 1,2,3,4,5,6,"7";.title "a\
   exit 0
-  object 728
+  object 444
 .ascii "abcdefghijklmnopqrstuvw;.irp a,"b\
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
@@ -117,13 +117,13 @@
   exit 3
 .ascii "abcdefghijklmnopqrstuvw;.ident "\
   exit 0
-  object 732
+  object 448
 .word 12345678901234567890123456789;.word "a\
   msg p.s(2) : Error : Value out of range
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.half "a\
   exit 0
-  object 728
+  object 444
 .ascii "abcdefghijklmnopqrstuvw;.print "a\
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
@@ -144,7 +144,7 @@
   exit 3
 .ascii "abcdefghijklmnopqrstuvw;.incbin"\
   exit 0
-  object 732
+  object 448
 .ascii "abcdefghijklmnopqrstuvw";.include"\
   msg p.s(4) : Warning : Unknown escape sequence in string
   msg p.s(4) : Error : Could not open file \
@@ -161,7 +161,7 @@
   exit 3
 .ascii "abcdefghijklmnopqrstuvw;.stabs "\
   exit 0
-  object 732
+  object 448
 .ascii "abcdefghijklmnopqrstuvw;.stabs "a\
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
@@ -182,7 +182,7 @@
   exit 3
 .ascii "ab";.irpc a,"b\
   exit 0
-  object 704
+  object 420
 .ascii "ab";.incbin "a\
   msg p.s(4) : Error : Unrecognised opcode ".incbin"
   exit 3
@@ -204,13 +204,13 @@
   exit 3
 .word 1,2,3,4,5,6,"7";.ifc "a","a\
   exit 0
-  object 728
+  object 444
 .ascii "abcdefghijklmnopqrstuvw";.word "\
   exit 0
-  object 728
+  object 444
 .word 1,2,3,4,5,6,"7";.if "a\
   exit 0
-  object 728
+  object 444
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.err "\
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
@@ -220,20 +220,20 @@
   exit 3
 .ascii "abcdefghijklmnopqrstuvw;.word "\
   exit 0
-  object 732
+  object 448
 .word 1,2,3,4,5,6,"7";.ascii "\
   msg p.s(4) : Warning : Unknown escape sequence in string
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.irpc a,b\
   exit 0
-  object 724
+  object 440
 .word 1,2,3,4,5,6,"7";.ent "a\
   msg p.s(4) : Error : Illegal name specified
   exit 3
 .word 1,2,3,4,5,6,"7";.ifeqs "a","a\
   exit 0
-  object 728
+  object 444
 .err  "12345678901234'67890123";.comm "a\
   msg p.s(2) : Error : .err directive
   msg p.s(4) : Error : Illegal name specified
@@ -261,16 +261,16 @@
   exit 3
 .ascii "ab";.if "a\
   exit 0
-  object 704
+  object 420
 .word 1,2,3,4,5,6,"7";.irpc a,"b\
   exit 0
-  object 728
+  object 444
 .word 1,2,3,4,5,6,"7";.align "a\
   msg p.s(4) : Error : Alignment boundary 268435456 too large
   exit 3
 .word 1,2,3,4,5,6,"7";.irp a,"b\
   exit 0
-  object 728
+  object 444
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.elseif "a\
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
@@ -312,7 +312,7 @@
 .ascii "abcdefghijklmnopqrstuvw";.ascii "\
   msg p.s(4) : Warning : Unknown escape sequence in string
   exit 0
-  object 748
+  object 464
 .err  "12345678901234'67890123";.macro m a="a\
   msg p.s(2) : Error : .err directive
   msg p.s(4) : Error : Unexpected end of file search for end of macro definition
@@ -391,7 +391,7 @@
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.ident "\
   exit 0
-  object 724
+  object 440
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.irpc a,"b\
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
@@ -403,17 +403,17 @@
   exit 3
 .word 1,2,3,4,5,6,"7";#1 "a\
   exit 0
-  object 728
+  object 444
 .ascii "ab";.title "\
   exit 0
-  object 704
+  object 420
 .err  "12345678901234'67890123";.sdata "a\
   msg p.s(2) : Error : .err directive
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
 .word 1,2,3,4,5,6,"7";.rept "a\
   exit 0
-  object 728
+  object 444
 .ascii "abcdefghijklmnopqrstuvw;.word "a\
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
@@ -434,10 +434,10 @@
   exit 3
 .word 1,2,3,4,5,6,"7";.irpc a,b\
   exit 0
-  object 728
+  object 444
 .word 1,2,3,4,5,6,"7";.half "a\
   exit 0
-  object 732
+  object 448
 .ascii "ab";.set "a\
   msg p.s(4) : Error : Unrecognised option in .set directive
   exit 3
@@ -448,7 +448,7 @@
 .ascii "abcdefghijklmnopqrstuvw";.string "a\
   msg p.s(4) : Warning : Unknown escape sequence in string
   exit 0
-  object 744
+  object 460
 .ascii "abcdefghijklmnopqrstuvw;.word '\
   msg p.s(4) : Warning : Unknown escape sequence in string
   msg p.s(4) : Error : Unterminated string literal
@@ -461,7 +461,7 @@
   exit 3
 .ascii "abcdefghijklmnopqrstuvw;.section .d,"\
   exit 0
-  object 736
+  object 452
 .ascii "abcdefghijklmnopqrstuvw";.if 1;.include"\
   msg p.s(5) : Warning : Unknown escape sequence in string
   msg p.s(5) : Error : Could not open file \
@@ -479,7 +479,7 @@
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.title "\
   exit 0
-  object 724
+  object 440
 .ascii "abcdefghijklmnopqrstuvw;.if "a\
   msg p.s(4) : Error : Unexpected text at end of line
   exit 3
@@ -500,7 +500,7 @@
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.ifeqs "a","a\
   exit 0
-  object 724
+  object 440
 .ascii "ab";.ifc 'a\
   msg p.s(4) : Error : First string not terminated
   exit 3
@@ -528,10 +528,10 @@
   exit 3
 .file 1\
   exit 0
-  object 580
+  object 332
 .word 1;.file 1\
   exit 0
-  object 648
+  object 400
 ("aa5()\")"\;.file 1\
   msg p.s(4) : Error : Syntax Error
   exit 3
@@ -540,28 +540,28 @@
   exit 3
 .ascii "abcdefghijkl";.file 1\
   exit 0
-  object 656
+  object 408
 .ascii "abcdefghijkl";.file 1 \
   exit 0
-  object 656
+  object 408
 .ascii "abcdefghijkl";.file 1 a\
   exit 0
-  object 656
+  object 408
 .ascii "abcdefghijkl";.file 1 ab\
   exit 0
-  object 656
+  object 408
 .ascii "abcdefghijkl";.file 1 abc\
   exit 0
-  object 660
+  object 408
 .ascii "abcdefghnjkl";.file 1 \;.word 1
   exit 0
-  object 664
+  object 408
 .ascii "abcdefghijkl";.file 1 a \
   exit 0
-  object 656
+  object 408
 .ascii "abcdefghijkl";.file 1 a\b\
   exit 0
-  object 656
+  object 408
 .ascii "abnxefghijkl";.file 1\
   exit 0
-  object 656
+  object 408

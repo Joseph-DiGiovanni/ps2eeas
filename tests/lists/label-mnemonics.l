@@ -39,13 +39,13 @@ f:;f: lq.xyz $2
   exit 3
 sqrt.s :
   exit 0
-  object 696
+  object 372
 sqrt.s :,$f1
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 sqrt.s$f0 :nop
   exit 0
-  object 776
+  object 444
 sqrt.s$f0 :bad
   msg p.s(2) : Error : Unrecognised opcode "bad"
   exit 3
@@ -54,16 +54,16 @@ add.s :$f0,$f1,$f2
   exit 3
 x.text :
   exit 0
-  object 696
+  object 372
 x.text : nop
   exit 0
-  object 764
+  object 440
 x.text :nop
   exit 0
-  object 764
+  object 440
 x.text : .word 0
   exit 0
-  object 764
+  object 440
 0x7fffffff0x7fffffff
   msg p.s(2) : Error : Syntax Error
   exit 3
@@ -120,16 +120,16 @@ x1=y+1;x2=x1+1;x3=x2*1;.word 5;nop nop
   exit 3
 sqrt.s :nop
   exit 0
-  object 764
+  object 440
 x.y.z : nop
   exit 0
-  object 764
+  object 440
 .x.y : nop
   exit 0
-  object 764
+  object 440
 .word.x : nop
   exit 0
-  object 772
+  object 444
 f:;f: 5ABC
   msg p.s(3) : Error : Label f multiply defined
   exit 3
@@ -180,7 +180,7 @@ f:;f: ADD x,X
   exit 3
 .irp x,5;f: ADD.s $f1,$f2,$f\x;.endr
   exit 0
-  object 752
+  object 436
 .macro foo a;nop;.endm;f:;f: FOO.s 5
   msg p.s(6) : Error : Label f multiply defined
   exit 3

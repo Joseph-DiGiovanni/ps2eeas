@@ -453,7 +453,7 @@ x:;.word x + +.
   exit 3
 x:;.word x - +.
   exit 0
-  object 752
+  object 436
 x:;.word x && +.
   msg p.s(3) : Error : Syntax error in expression
   exit 3
@@ -649,13 +649,13 @@ x:;.word x << (.)
   exit 3
 .data;a:;.text;b:;.word a*0+b
   exit 0
-  object 860
+  object 512
 .data;a:;.text;b:;lw $2,a*0+b
   exit 0
-  object 872
+  object 524
 .data;a:;.text;b:;j a*0+b
   exit 0
-  object 860
+  object 512
 .comm a,4;b:;.word a-b
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -808,13 +808,13 @@ x:;.word x << (.)
   exit 3
 .comm a,4;b:;.word a*0+b
   exit 0
-  object 844
+  object 512
 .comm a,4;b:;lw $2,a*0+b
   exit 0
-  object 856
+  object 524
 .comm a,4;b:;j a*0+b
   exit 0
-  object 844
+  object 512
 .comm a,4;.data;b:;.text;.word a-b
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -967,13 +967,13 @@ x:;.word x << (.)
   exit 3
 .comm a,4;.data;b:;.text;.word a*0+b
   exit 0
-  object 844
+  object 512
 .comm a,4;.data;b:;.text;lw $2,a*0+b
   exit 0
-  object 856
+  object 524
 .comm a,4;.data;b:;.text;j a*0+b
   exit 0
-  object 844
+  object 512
 .lcomm a,4;.data;b:;.text;.word a-b
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1126,13 +1126,13 @@ x:;.word x << (.)
   exit 3
 .lcomm a,4;.data;b:;.text;.word a*0+b
   exit 0
-  object 924
+  object 576
 .lcomm a,4;.data;b:;.text;lw $2,a*0+b
   exit 0
-  object 936
+  object 588
 .lcomm a,4;.data;b:;.text;j a*0+b
   exit 0
-  object 924
+  object 576
 .sdata;a:;.data;b:;.text;.word a-b
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1285,13 +1285,13 @@ x:;.word x << (.)
   exit 3
 .sdata;a:;.data;b:;.text;.word a*0+b
   exit 0
-  object 860
+  object 512
 .sdata;a:;.data;b:;.text;lw $2,a*0+b
   exit 0
-  object 872
+  object 524
 .sdata;a:;.data;b:;.text;j a*0+b
   exit 0
-  object 860
+  object 512
 .data;a:;.text;.half a-.
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1369,28 +1369,28 @@ b:;jal a-.
   exit 3
 b:;j b-.
   exit 0
-  object 752
+  object 436
 b:;j .-b
   exit 0
-  object 752
+  object 436
 b:;jal b-.
   exit 0
-  object 752
+  object 436
 b:;lui $2,b-.
   exit 0
-  object 752
+  object 436
 b:;.half b-.
   exit 0
-  object 752
+  object 436
 b:;.half b-a
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 b:;.word b-.+4
   exit 0
-  object 752
+  object 436
 b:;.half b-. ;.word 1
   exit 0
-  object 756
+  object 440
 b:;b a-.
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3

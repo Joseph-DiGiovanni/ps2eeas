@@ -4,70 +4,70 @@ y=ofs+0x500;dsubi $2,$3,y+4;.fill 1,,q+(0x500);dli $2,(3);x=1;ofs=x;ulh $2,y+(3)
 y=ofs+0x500;dsubi $2,$3,y+4;ofs=1;ulh $2,y+(3)($3)
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 764
+  object 480
 y=ofs+0x500;.word 0,y+4;ofs=1;ulh $2,y+(3)($3)
   exit 0
-  object 760
+  object 476
 y=ofs+0x500;.word 0,y+4;ofs=1;ulh $2,y+(3)
   exit 0
-  object 760
+  object 476
 y=ofs+0x500;.word 0,y+4;ofs=1;lh $2,y+(3)($3)
   exit 0
-  object 748
+  object 464
 y=ofs+0x500;.word 0,y+4;ofs=1;ulw $2,y+(3)($3)
   exit 0
-  object 752
+  object 468
 y=ofs+0x500;.word 0,y+4;ofs=1;ulh $2,(3)+y($3)
   exit 0
-  object 760
+  object 476
 y=ofs+0x500;.word 0,y+4;ofs=1;ulh $2,y+3
   exit 0
-  object 760
+  object 476
 y=ofs+0x500;.word y+4;ofs=1;ulh $2,y+3($3)
   exit 0
-  object 756
+  object 472
 y=ofs+0x500;.word 0,0,y+4;ofs=1;ulh $2,y+3($3)
   exit 0
-  object 764
+  object 480
 y=ofs+0x500;.word 0,0,0,y+4;ofs=1;ulh $2,y+3($3)
   exit 0
-  object 768
+  object 484
 y=ofs+0x500;.word 0,y+4;ofs=1;.word y;ulh $2,y+3($3)
   exit 0
-  object 764
+  object 480
 y=ofs+0x500;.word 0,y+4;ofs=1;ush $2,y+(3)($3)
   exit 0
-  object 756
+  object 472
 y=ofs+0x500;.word 0,y+4;ofs=1;ulhu $2,y+(3)($3)
   exit 0
-  object 760
+  object 476
 y=ofs+0x500;.word 0,y+4;ofs=1;addu $2,$3,y+(3)
   exit 0
-  object 748
+  object 464
 y=ofs+0x500;.word 0,y+4;ofs=1;la $2,y+(3)($3)
   exit 0
-  object 748
+  object 464
 y=ofs+0x500;.word 0,y+4;ofs=1;sltu $2,$3,y+(3)
   exit 0
-  object 748
+  object 464
 y=ofs+0x500;.word 0,y+4;ofs=1;tge $2,y+(3)
   exit 0
-  object 748
+  object 464
 y=ofs+0x500;.word 0,y+4;ofs=1;bge $2,y+(3),.+20
   exit 0
-  object 756
+  object 472
 y=ofs+0x500;.word 0,y+4;ofs=1;.word 0,y+(3)
   exit 0
-  object 752
+  object 468
 y=ofs+0x500;.word 0,y+4;ofs=1;break 0,y+(3)
   exit 0
-  object 748
+  object 464
 y=ofs+0x500;.word 0,y+4;ofs=1;break y+3,9
   msg p.s(5) : Error : Illegal operand value
   exit 3
 y=ofs+0x500;.word 0,y+4;ofs=1;.word 0,y
   exit 0
-  object 752
+  object 468
 y=ofs+0x500;.word 0,y+4;ofs=1;sll $2,$3,y+3
   msg p.s(5) : Error : Illegal operand value
   exit 3
@@ -217,7 +217,7 @@ dsll32 $2,40
   exit 3
 dsll32 $2,31
   exit 0
-  object 704
+  object 420
 dsll32 $2,64
   msg p.s(2) : Error : Illegal operand value
   exit 3
@@ -226,7 +226,7 @@ dsll32 $2,$3,70
   exit 3
 dsll $2,40
   exit 0
-  object 704
+  object 420
 sll $2,40
   msg p.s(2) : Error : Illegal operand value
   exit 3
@@ -313,10 +313,10 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;slei $2,$3,y+3
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;ball y+3
   exit 0
-  object 880
+  object 576
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;pref y+3,y+3($3)
   exit 0
-  object 876
+  object 572
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;ror $2,y+3
   msg p.s(7) : Error : Operand must be constant
   exit 3
@@ -326,23 +326,23 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;tgtu $2,$3,y+3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;add $2,y+3
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 884
+  object 580
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;viadd $vi1,$vi2,y+3
   msg p.s(7) : Error : Constant operand required
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;sd $2,y+3
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 880
+  object 576
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;l.s $f2,y+3($3)
   msg p.s(7) : Error : Illegal addressing mode
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;.word 0,y+3
   exit 0
-  object 880
+  object 576
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;tgeu $2,y+3
   exit 0
-  object 876
+  object 572
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;bgtl $2,y+3,y+3
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
@@ -350,20 +350,20 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;bgtl $2,y+3,y+3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;lqc2 $2,y+3
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 880
+  object 576
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;bc0f y+3
   exit 0
-  object 880
+  object 576
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;andi $2,y+3
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 884
+  object 580
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;bal y+3
   exit 0
-  object 880
+  object 576
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;tltu $2,y+3
   exit 0
-  object 876
+  object 572
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;addiu $2,$3,y+3
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
@@ -373,10 +373,10 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;or $2,$3,y+3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;ush $2,y+3
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 904
+  object 600
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;dli $2,y+3
   exit 0
-  object 956
+  object 652
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;.byte 0,y+3
   msg p.s(7) : Error : Value out of range
   exit 3
@@ -386,7 +386,7 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;sub $2,$3,y+3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;s.s $f2,y+3
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 880
+  object 576
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;swc3 $2,y+3($3)
   msg p.s(7) : Error : Opcode not available for this processor
   exit 3
@@ -408,7 +408,7 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;psrlw $2,y+3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;swl $2,y+3
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 880
+  object 576
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;tlti $2,y+3,y+3
   msg p.s(7) : Error : Illegal operand value
   exit 3
@@ -420,14 +420,14 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;cop3 y+3
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;tleu $2,y+3
   exit 0
-  object 876
+  object 572
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;.half y+3,y+3
   exit 0
-  object 876
+  object 572
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;lh $2,y+3
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 880
+  object 576
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;ble $2,y+3,y+3
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
@@ -446,7 +446,7 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;bgezal $2,y+4
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;bgeul $2,$3,y+4
   exit 0
-  object 884
+  object 580
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;mtsah $2,y+4
   msg p.s(6) : Error : Operand must be a constant
   exit 3
@@ -455,7 +455,7 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;bnez $2,y+4
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;.fill 2,4,y+4
   exit 0
-  object 880
+  object 576
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;ulh $2,y+4($3)
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -465,16 +465,16 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;li.d $f2,y+4
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;tgtiu $2,y+4,y+4
   exit 0
-  object 880
+  object 576
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;dla $2,y+4
   exit 0
-  object 1012
+  object 708
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;bc0tl y+4
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;tgei $2,y+4
   exit 0
-  object 876
+  object 572
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;ulwu $2,y+4($3)
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -487,19 +487,19 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;ror $2,$3,y+4
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;tlt $2,y+4,y+4
   exit 0
-  object 876
+  object 572
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;prefx hy+4,$3($3)
   msg p.s(6) : Error : Opcode not available for this processor
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;.half y+4,y+4
   exit 0
-  object 884
+  object 580
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sq $2,y+4
   exit 0
-  object 896
+  object 592
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sw $2,y+4
   exit 0
-  object 896
+  object 592
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sb $2,y+4($3)
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -507,17 +507,17 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sb $2,y+4($3)
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sltu $2,$3,y+4
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 884
+  object 580
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;la $2,y+4
   exit 0
-  object 896
+  object 592
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;ball y+4
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sge $2,$3,y+4
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 888
+  object 584
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;lqc2 $2,y+4($3)
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -527,10 +527,10 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;srl $2,y+4
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;bnel $2,$3,y+4
   exit 0
-  object 880
+  object 576
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;swr $2,y+4
   exit 0
-  object 896
+  object 592
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;cache y+4,y+4($3)
   msg p.s(6) : Error : Operand must be a constant
   exit 3
@@ -539,7 +539,7 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;b y+4
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;lui $2,y+4
   exit 0
-  object 884
+  object 580
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;break y+4
   msg p.s(6) : Error : Operand must be a constant
   exit 3
@@ -556,13 +556,13 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sqc2 $2,y+4($3)
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;ulw $2,y+4
   exit 0
-  object 904
+  object 600
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;cop1 y+4
   msg p.s(6) : Error : Operand must be a constant
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sd $2,y+4
   exit 0
-  object 896
+  object 592
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;psrlw $2,$3,y+4
   msg p.s(6) : Error : Operand must be a constant
   exit 3
@@ -571,7 +571,7 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;srl $2,$3,y+4
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;tgeu $2,y+4,y+4
   exit 0
-  object 876
+  object 572
 y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);ball y+8;bltul $2,$3,y
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
@@ -597,11 +597,11 @@ y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);nop;ofs=1
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 756
+  object 472
 y=ofs+3;lh $2,y+8($3);.word -ofs;ofs=1
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 752
+  object 468
 v=x+3;.fill 1,,v+(4);bltzl $2,v+(4);sw $2,3+v
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
@@ -639,7 +639,7 @@ v=x+3;.fill 1,,v+(4);sltu $2,$3,ext+0x10;.word v+4;x=1
   exit 3
 v=x+3;.fill 1,,v+(4);x=1
   exit 0
-  object 740
+  object 456
 y=ofs+3;v=x;q=y*1;l:;lh $2,y+8($3);.set nomacro;lui $2,%hi(-ofs);ball y+8;bltul $2,$3,y;lw $2,y+0x12345($3);bltz $2,y+8;tnei $2,y;x=0x30000;ofs=1.5;.set macro;.word 0,0,8
   msg p.s(10) : Error : Macro expansion is disabled
   msg p.s(12) : Error : Expression is self-referencing. In infinite loop.

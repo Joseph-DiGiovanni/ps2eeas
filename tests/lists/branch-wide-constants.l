@@ -15,7 +15,7 @@ sleu $2,$2,0x10000000000000000
   exit 3
 .set noreorder;.set noat;sleu $2,$3,0x100000000
   exit 0
-  object 716
+  object 432
 .set noreorder;.set noat;sleu $2,$3,-0x10000000000000000
   msg p.s(4) : Error : Value out of range
   exit 3
@@ -34,10 +34,10 @@ sleu $2,$2,0x10000000000000000
   exit 3
 .fill 2,0x800000004,1
   exit 0
-  object 708
+  object 424
 .fill 2,0x100000004,1
   exit 0
-  object 708
+  object 424
 .fill 2,-4,1
   msg p.s(2) : Error : Fill size -4 not supported
   exit 3
@@ -46,7 +46,7 @@ sleu $2,$2,0x10000000000000000
   exit 3
 .fill 0x100000002,4,1
   exit 0
-  object 708
+  object 424
 .set noreorder;bgtl $3, -0x80000000 ,0x8000000000000000
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -73,13 +73,13 @@ bgtl $3, -0x80000000 ,0x8000000000000000
   exit 3
 rem $2,$3, ((576460752303423488)*(340282366920938463463374607431768211389))*(-(68719476752))
   exit 0
-  object 716
+  object 432
 .octa ((576460752303423488)*(340282366920938463463374607431768211389))*(-(68719476752))
   exit 0
-  object 720
+  object 436
 .octa ((576460752303423488)*(340282366920938463463374607431768211389))
   exit 0
-  object 720
+  object 436
 blt $3,-0x8001,0x100000000
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -121,22 +121,22 @@ rem $2,$3,0-0x8000000000000000
   exit 3
 rem $2,$3,0x1000000000*-0x8000000
   exit 0
-  object 716
+  object 432
 rem $2,$3,(0x100000000*0x80000000)*-1
   exit 0
-  object 716
+  object 432
 div $2,$3,-0x8000000000000000
   msg p.s(2) : Error : Value out of range
   exit 3
 li $2,-0x8000000000000000
   exit 0
-  object 708
+  object 424
 dli $2,-0x8000000000000000
   exit 0
-  object 708
+  object 424
 rem $2,$3,(0x8000000000000000*3)*-1
   exit 0
-  object 712
+  object 428
 rem $2,$3,0x8000000000000000
   msg p.s(2) : Error : Value out of range
   exit 3
@@ -160,22 +160,22 @@ b 0x8000000000000000
   exit 3
 div $2,$3,0x1000000000*-0x8000000
   exit 0
-  object 716
+  object 432
 rem $2,$3,0x1000000000*-0x8000000-1
   exit 0
-  object 716
+  object 432
 rem $2,$3,0x1000000000*-0x8000000+1
   exit 0
-  object 720
+  object 436
 divu $2,$3,0x1000000000*-0x8000000
   exit 0
-  object 716
+  object 432
 mul $2,$3,0x1000000000*-0x8000000
   exit 0
-  object 716
+  object 432
 div $2,0x1000000000*-0x8000000
   exit 0
-  object 716
+  object 432
 beq $3,0x1000000000*-0x8000000,x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

@@ -84,7 +84,7 @@ x=x;addu $2,x,$4,
   exit 3
 x=x;addu $2,x
   exit 0
-  object 812
+  object 508
 .lit4;.set nomacro;li.s $f0,1
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
@@ -93,7 +93,7 @@ x=x;addu $2,x
   exit 3
 .lit4;li.s $f0,1
   exit 0
-  object 708
+  object 424
 .lit8;.set nomacro;li.d $f0,1
   msg p.s(4) : Error : Macro expansion is disabled
   exit 3
@@ -105,7 +105,7 @@ x=x;addu $2,x
   exit 3
 .set nomacro;.set noat;li.s $f0,1
   exit 0
-  object 828
+  object 544
 .set nomacro;li.s $f0,1
   msg p.s(3) : Error : Macro expansion is disabled
   exit 3
@@ -114,13 +114,13 @@ x=x;addu $2,x
   exit 3
 .lit4;.set noat;.set nomacro;li.s $f0,1
   exit 0
-  object 764
+  object 480
 .set noat;.set nomacro;.lit4;li.s $f0,1
   exit 0
-  object 764
+  object 480
 .set nomacro;.lit4;.set noat;li.s $f0,1.5
   exit 0
-  object 764
+  object 480
 .ent./*;;
   msg p.s(5) : Error : Missing .end directive at end of file
   exit 3
@@ -191,14 +191,14 @@ x=x;.stabn 36,0,0,x
   exit 3
 x=y+4;x=x+1;y=3;pref x,($3)
   exit 0
-  object 740
+  object 456
 x=y+4;x=x+1;y=3;sgt(0x8000000000000000*0x10000000000000000;pref x,($3)
   msg p.s(5) : Error : Missing / misplaced ')' in expression
   msg p.s(6) : Error : Value out of range
   exit 3
 x=y+4;x=x+1;y=3;.word 1,2,3;pref x,($3)
   exit 0
-  object 752
+  object 468
 x=y+4;x=x+1;y=3;.word(5*3;pref x,($3)
   msg p.s(5) : Error : Missing / misplaced ')' in expression
   exit 3
@@ -210,55 +210,55 @@ x=y+4;x=x+1;y=3;.octa 5,6,0x10000000000000000;pref x,($3)
   exit 3
 x=y+4;x=x+1;y=3;.octa 5,6,0x10000000000000000;.octa x
   exit 0
-  object 800
+  object 516
 x=y+4;x=x+1;y=3;.octa 5,6,0x10000000000000003;.octa x
   exit 0
-  object 800
+  object 516
 x=y+4;x=x+1;y=3;.octa 5,6,7;.octa x
   exit 0
-  object 800
+  object 516
 x=y+4;x=x+1;y=3;.octa 5*3,2;.octa x
   exit 0
-  object 784
+  object 500
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000),2;.octa x
   exit 0
-  object 784
+  object 500
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);.octa x
   exit 0
-  object 768
+  object 484
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x30000000000000000);.octa x
   exit 0
-  object 768
+  object 484
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x100000000000000000);.octa x
   exit 0
-  object 768
+  object 484
 x=y+4;x=x+1;y=3;.octa (5+0x10000000000000003);.octa x
   exit 0
-  object 768
+  object 484
 x=y+4;x=x+1;y=3;.octa (0x800000000000*2);.octa x
   exit 0
-  object 768
+  object 484
 x=y+4;x=x+1;y=3;sgt 0x80000000,2,0x1000000000;.octa x
   msg p.s(5) : Error : Illegal addressing mode
   exit 3
 x=y+4;x=x+1;y=3;lwu 0,($6);.octa x
   exit 0
-  object 768
+  object 484
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu 0,($6);.octa x
   exit 0
-  object 784
+  object 500
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu 0,($6);pref x,($3)
   exit 0
-  object 768
+  object 484
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu $2,($6);.octa x
   exit 0
-  object 784
+  object 500
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu $2,0($6);.octa x
   msg p.s(7) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);nop;.octa x
   exit 0
-  object 784
+  object 500
 .half u-;L1=foo<';.file 1"";.file 2"";u=y+z;.file 3
   msg p.s(2) : Error : Unexpected end of line in expression
   msg p.s(5) : Error : Failed to evaluate "L1"

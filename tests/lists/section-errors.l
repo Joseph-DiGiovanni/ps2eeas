@@ -27,10 +27,10 @@
   exit 3
 .section .foo;.section .foo x
   exit 0
-  object 636
+  object 352
 .section .foo;.section .foo@
   exit 0
-  object 636
+  object 352
 .section .foo,"z";.section .bar x
   msg p.s(2) : Error : Unrecognised section attribute z
   msg p.s(3) : Error : Unexpected text at end of line
@@ -52,7 +52,7 @@
   exit 3
 .section .foo,;.section .foo x
   exit 0
-  object 636
+  object 352
 .section .foo,"a"x;.section .foo,,x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -90,13 +90,13 @@
   exit 3
 .section .text,"z";.section .text x
   exit 0
-  object 636
+  object 352
 .section .foo,"a";.section .foo,"z";.section .foo x
   exit 0
-  object 636
+  object 352
 .section .foo;.section .foo,"z";.section .foo x
   exit 0
-  object 636
+  object 352
 .section .foo,"az";.section .foo x
   msg p.s(2) : Error : Unrecognised section attribute z
   exit 3
@@ -208,7 +208,7 @@
   exit 3
 .section a\
   exit 0
-  object 636
+  object 352
 .section a\"
   msg p.s(3) : Error : Unexpected text at end of line
   exit 3

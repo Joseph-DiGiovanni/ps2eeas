@@ -3,14 +3,14 @@
   exit 3
 absq=0Fx12345
   exit 0
-  object 656
+  object 372
 .word L;w=a+1;z=w+-1;sub $2,$3,z
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 a=((b+59)<0)+0xffffffff;.word y,((a+1)<<8)+x;a=b-0;.fill 2,,a&a;a=12;b=62
   exit 0
-  object 884
+  object 564
 .word(0x10000000_0
   msg p.s(2) : Error : Error in hex constant
   exit 3
@@ -201,31 +201,31 @@ la $2,b;b=0x100008333
   exit 3
 y=L+b;sd $2,y+8;y=a;b=3
   exit 0
-  object 900
+  object 560
 y=L+b;sd $2,y+8;b=3
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=L+b;sd $2,y+8;y=a;b=3;.word b
   exit 0
-  object 904
+  object 564
 y=L+b;sd $2,y;y=a;b=3
   exit 0
-  object 900
+  object 560
 y=L+b;.word y+8;y=a;b=3
   exit 0
-  object 888
+  object 548
 y=L+b;.word y;y=a;b=3
   exit 0
-  object 888
+  object 548
 y=L+b;lw $2,y;y=a;b=3
   exit 0
-  object 900
+  object 560
 y=L+b;lui $2,%hi(y);lw $2,%lo(y)($2);y=a;b=3
   exit 0
-  object 900
+  object 560
 y=L+b;lw $2,y+8;y=a;b=3;L:
   exit 0
-  object 912
+  object 560
 z=(w)+8;.float a,z+1;bne $2,z-8,1f
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
@@ -282,13 +282,13 @@ z=w+8;.word a,z+1;j z-8
   exit 3
 y=L+b;.word y+8;.word y+8;y=a;b=3
   exit 0
-  object 900
+  object 560
 y=L+b;.word y+8;.word y+4;.word y;y=a;b=3
   exit 0
-  object 912
+  object 572
 y=L+b;.word y+8;.word y+4;j y;y=a;b=8
   exit 0
-  object 916
+  object 576
 y=L-b;.word y+8;.word y+4;j y;y=a;b=8
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -307,7 +307,7 @@ y=a+4;.fill 3,4,y;.fill 3,4,y+4;.octa y+0x10000000000000001;a=4
   exit 3
 y=a+4;.fill 3,4,y;.fill 3,4,y+4;.octa y+1.5;a=4
   exit 0
-  object 784
+  object 500
 y=a+4;.fill 3,4,%lo(y);.fill 3,4,y+4;.octa y+1.5;a=4
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
@@ -361,7 +361,7 @@ y=a+4;.fill 3,4,%lo(y);.fill 3,4,y+4;.octa y+1.5;a=4
   exit 3
 .octa 0x1_12345678_12345678_12345678
   exit 0
-  object 720
+  object 436
 .octa 0x1_12345678_12345678_12345678_12345678
   msg p.s(2) : Error : Error in hex constant
   exit 3
@@ -421,13 +421,13 @@ dli $2,0x1_12345678
   exit 3
 .octa 0xffffffff_ffffffff_ffffffff_ffffffff
   exit 0
-  object 720
+  object 436
 .octa 0xffffffff_ffffffff_ffffffff_fffffff
   exit 0
-  object 720
+  object 436
 .octa 0xffff_ffff_ffff_ffff
   exit 0
-  object 720
+  object 436
 .octa 0x1_1234567_
   msg p.s(2) : Error : Error in hex constant
   exit 3
@@ -439,7 +439,7 @@ dli $2,0x1_12345678
   exit 3
 .octa 0x1_2_3_4
   exit 0
-  object 720
+  object 436
 .octa 0x1_2_3_4g
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -451,10 +451,10 @@ dli $2,0x1_12345678
   exit 3
 .octa 0x1_2_3_4+1
   exit 0
-  object 720
+  object 436
 .octa 0x1_2_3_4 +1
   exit 0
-  object 720
+  object 436
 .octa 0x1_2_3_4h
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -475,7 +475,7 @@ dli $2,0x1_12345678
   exit 3
 .octa 0x1_2_3_000000009
   exit 0
-  object 720
+  object 436
 .octa 0x1_2_123456789_4
   msg p.s(2) : Error : Error in hex constant
   exit 3
@@ -484,10 +484,10 @@ dli $2,0x1_12345678
   exit 3
 .octa 0x1_000000002_3_4
   exit 0
-  object 720
+  object 436
 .octa 0x000000001_2_3_4
   exit 0
-  object 720
+  object 436
 .octa 0x123456789_2_3_4
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -496,61 +496,61 @@ dli $2,0x1_12345678
   exit 3
 .octa 0xffffffff_2_3_4
   exit 0
-  object 720
+  object 436
 .octa 0x0_0_0_4
   exit 0
-  object 720
+  object 436
 .word 0x0_0_0_4
   exit 0
-  object 704
+  object 420
 .word 0x0_0_0_ffffffff
   exit 0
-  object 704
+  object 420
 .word 0x0_0_1_4
   msg p.s(2) : Error : Value out of range
   exit 3
 li $2,0x0_0_0_5
   exit 0
-  object 704
+  object 420
 li $2,0x0_0_0_12345678
   exit 0
-  object 708
+  object 424
 addiu $2,$3,0x0_0_0_5
   exit 0
-  object 704
+  object 420
 .word 0x0_0_0_4*0x7fffffff
   exit 0
-  object 704
+  object 420
 .octa 0x0_0_0_7fffffff+1
   exit 0
-  object 720
+  object 436
 .octa 0x0_0_1_0-1
   exit 0
-  object 720
+  object 436
 .octa 0xffffffff_ffffffff_ffffffff_ffffffff+0
   exit 0
-  object 720
+  object 436
 .word 0xffffffff_ffffffff_ffffffff_ffffffff
   exit 0
-  object 704
+  object 420
 .octa -0x0_0_0_1
   exit 0
-  object 720
+  object 436
 .octa 0X1_2_3_4
   exit 0
-  object 720
+  object 436
 .octa 0X1_2_3_4,0x5_6_7_8
   exit 0
-  object 736
+  object 452
 .byte 0x0_0_0_5
   exit 0
-  object 704
+  object 420
 .float 0x0_0_0_5
   exit 0
-  object 704
+  object 420
 .float 0x1_2_3_4
   exit 0
-  object 704
+  object 420
 .octa 0x1_2_3_4x
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -565,49 +565,49 @@ addiu $2,$3,0x0_0_0_5
   exit 3
 .octa 0x1_2_a_b
   exit 0
-  object 720
+  object 436
 .octa 0xA_B_C_D
   exit 0
-  object 720
+  object 436
 .dword 0x0_0_5_6
   exit 0
-  object 712
+  object 428
 .if 0x0_0_0_1;.word 7;.endif
   exit 0
-  object 704
+  object 420
 .word (0x1_2_3
   msg p.s(2) : Error : Error in hex constant
   exit 3
 .word (0x0_0_0_4)
   exit 0
-  object 704
+  object 420
 .word 0x0_0_0_4)
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
 .octa ~0x1_2_3_4
   exit 0
-  object 720
+  object 436
 .octa 0x1_2_3_4>>4
   exit 0
-  object 720
+  object 436
 .word 0x0_0_0_4==4
   exit 0
-  object 704
+  object 420
 .word 0x0_0_0_5<<31
   exit 0
-  object 704
+  object 420
 .word 5<<31
   exit 0
-  object 704
+  object 420
 .octa 0x0_0_0_5<<31
   exit 0
-  object 720
+  object 436
 .octa 5<<31
   exit 0
-  object 720
+  object 436
 x=0x1_2_3_123456789;.octa x
   exit 0
-  object 736
+  object 452
 .octa 0x1_2_3_123456789,5
   msg p.s(2) : Error : Unexpected text at end of line
   exit 3
@@ -622,16 +622,16 @@ x=0x1_2_3_123456789;.octa x
   exit 3
 x=0x1_2_3_123456789+1;.octa x
   exit 0
-  object 736
+  object 452
 x=0x1_2_3_123456789ABCDEF;.octa x
   exit 0
-  object 736
+  object 452
 .octa (0x1_2_3_123456789)
   msg p.s(2) : Error : Missing / misplaced ')' in expression
   exit 3
 x=0x123456789_3;.octa x
   exit 0
-  object 736
+  object 452
 x=0x1_2_3_100000000;.octa x
   exit 0
-  object 736
+  object 452
