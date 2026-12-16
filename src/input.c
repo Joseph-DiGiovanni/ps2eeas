@@ -889,8 +889,6 @@ static void make_statement(const char *raw, size_t n, int subst)
     const char *s = raw, *end = raw + n, *stop = raw;
     size_t len = 0;
     int in_dq = 0, line = 0;
-    if (no_statement)
-        return;
     if (raw == statement) {
         len = n;
     } else if (!subst || !memchr(raw, '\\', n)) {
@@ -1309,14 +1307,14 @@ char *input_next(void)
             return NULL;
         }
         update_chain();
+        if (no_statement)
+            continue;
         /* Nothing is replaced in a macro definition. */
         make_statement(raw, len, !in_definition());
         if (defining) {
             define_statement();
             continue;
         }
-        if (no_statement)
-            continue;
         if (skipping()) {
             skip_statement(statement);
             continue;

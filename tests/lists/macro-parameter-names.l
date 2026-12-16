@@ -673,6 +673,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;.print "\q";.endm;m 1;.word q;q=9
   msg 1
+  banner 0
   exit 0
   object 420
 .macro m q;.cpload q;.endm;m 1;.word q;q=9
@@ -1069,6 +1070,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
 .macro m q;.print "\q";.endm;m 1;m 2
   msg 1
   msg 2
+  banner 0
   exit 0
   object 352
 .macro m q;.cpload q;.endm;m 1;m 2
@@ -1372,6 +1374,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .irp q,1;.print "\q";.endr
   msg 1
+  banner 0
   exit 0
   object 352
 .irp q,1;.cpload q;.endr
@@ -1652,6 +1655,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;.print "\q";.endm;m 1
   msg 1
+  banner 0
   exit 0
   object 352
 .macro m q;.cpload q;.endm;m 1
@@ -1964,6 +1968,7 @@ q:nop;.macro m q;.err q;.endm;m 1;.word q
   exit 3
 q:nop;.macro m q;.print "\q";.endm;m 1;.word q
   msg 1
+  banner 0
   exit 0
   object 496
 q:nop;.macro m q;.cpload q;.endm;m 1;.word q
@@ -2318,6 +2323,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;.print "\q";.endm;.macro m q;n 1;.endm;m 1
   msg 1
+  banner 0
   exit 0
   object 352
 .macro n r;.cpload q;.endm;.macro m q;n 1;.endm;m 1

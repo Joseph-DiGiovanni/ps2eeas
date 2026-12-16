@@ -11,7 +11,8 @@ with "#" are not tests.
 
 NAME.l gives for each test the statement, the messages (the banner left
 out, the directory of the source file cut off), the number of banners
-if any were printed, the exit status and the size of the object if one
+when it is not the usual one (one before the first message, none
+without messages), the exit status and the size of the object if one
 was written;
 NAME.ob holds the objects one after the other.
 
@@ -113,7 +114,7 @@ def run_one(prog, opts, header, test, tmp):
                 banners += 1
                 continue
             block.append("  msg " + SRCPATH.sub("p.s(", m))
-    if banners:
+    if banners != (1 if len(block) > 1 else 0):
         block.append("  banner %d" % banners)
     block.append("  exit %d" % status)
     data = b""

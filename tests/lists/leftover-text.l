@@ -365,6 +365,7 @@ lui $2,"a
   object 420
 .print "a"; .word '
   msg a
+  banner 0
   exit 0
   object 420
 .print "abc"; .word '
@@ -381,6 +382,7 @@ lui $2,"a
   exit 3
 .print "abcdefgh"; .word 'x
   msg abcdefgh
+  banner 0
   exit 0
   object 420
 .print "abcdefgh" x; .word 'x
@@ -404,6 +406,7 @@ lui $2,"a
   exit 3
 .print "a\ncdefg"; .word 'x
   msg a\ncdefg
+  banner 0
   exit 0
   object 420
 .print abcdefghi; .word 'x
@@ -415,6 +418,7 @@ lui $2,"a
 .print "abcdefg"; .print "xyz"; .word 'x
   msg abcdefg
   msg xyz
+  banner 0
   exit 0
   object 420
 .error "abcdefg"; .word 'x

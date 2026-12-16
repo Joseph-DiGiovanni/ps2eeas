@@ -32,6 +32,7 @@
   msg [\]
   msg [y]
   msg [b]
+  banner 0
   exit 0
   object 352
 .irp y,"";.irp a,"b\y\y";.print "[\a]";.endr;.endr
@@ -43,6 +44,7 @@
   object 352
 .irp y, ;.irpc a,b\y\y\y;.print "[\a]";.endr;.endr
   msg [b]
+  banner 0
   exit 0
   object 352
 .irp y,"";.irp a,b\y\y,c;.print "[\a]";.endr;.endr
@@ -52,10 +54,12 @@
   exit 3
 .irp y, ;.irep a,,\y ;.print "[\a]";.endr;.endr
   msg []
+  banner 0
   exit 0
   object 352
 .irp y,' ';.irp a,\y\y\y;.print "[\a]";.endr;.endr
   msg [' '' '' ']
+  banner 0
   exit 0
   object 352
 .irp y,' ';.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
@@ -73,6 +77,7 @@
   msg [b]
   msg [z]
   msg [z]
+  banner 0
   exit 0
   object 352
 .irpc y,x z;.irp a,"b\y\y";.print "[\a]";.endr;.endr
@@ -90,6 +95,7 @@
   msg []
   msg [b]
   msg [z]
+  banner 0
   exit 0
   object 352
 .irp y," ";.irep a,\y ;.print "[\a]";.endr;.endr
@@ -98,6 +104,7 @@
   exit 3
 .irp y,' ';.irep a,b\y ;.print "[\a]";.endr;.endr
   msg [b' ']
+  banner 0
   exit 0
   object 352
 .irp y,"";.irp a,\y ;.print "[\a]";.endr;.endr
@@ -113,15 +120,18 @@
   object 352
 .irp y, ;.irp a,\y ;.print "[\a]";.endr;.endr
   msg []
+  banner 0
   exit 0
   object 352
 .irp y,' ';.irp a,b\y\y,c;.print "[\a]";.endr;.endr
   msg [b' '' ']
   msg [c]
+  banner 0
   exit 0
   object 352
 .irp y, ;.irep a,b\y ;.print "[\a]";.endr;.endr
   msg [b]
+  banner 0
   exit 0
   object 352
 .irp y, ;.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
@@ -140,6 +150,7 @@
   msg []
   msg []
   msg [z]
+  banner 0
   exit 0
   object 352
 .irp y,"";.irep a\y ;.print "[\a]";.endr;.endr
@@ -160,20 +171,24 @@
   exit 3
 .irp y, ;.irep a,\y ;.print "[\a]";.endr;.endr
   msg []
+  banner 0
   exit 0
   object 352
 .irp y,' ';.irp a,\y ;.print "[\a]";.endr;.endr
   msg [' ']
+  banner 0
   exit 0
   object 352
 .irp y, ;.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg []
+  banner 0
   exit 0
   object 352
 .irp y,' ';.irep a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [' ']
+  banner 0
   exit 0
   object 352
 .irp y,"";.irep a, b, \y ;.print "[\a]";.endr;.endr
@@ -188,6 +203,7 @@
   msg [xxx]
   msg []
   msg [zzz]
+  banner 0
   exit 0
   object 352
 .irpc y,x z;.irep a, b, \y ;.print "[\a]";.endr;.endr
@@ -197,6 +213,7 @@
   msg []
   msg [b]
   msg [z]
+  banner 0
   exit 0
   object 352
 .irp y,"";.irp a,b,"c"\y\y,\y\y;.print "[\a]";.endr;.endr
@@ -222,6 +239,7 @@
   msg [\a]
   msg []
   msg []
+  banner 0
   exit 0
   object 352
 .irp y,"";.irpc a,\y\yb\y\y;.print "[\a]";.endr;.endr
@@ -245,6 +263,7 @@
   msg [x]
   msg []
   msg [z]
+  banner 0
   exit 0
   object 352
 .irpc y,x z;.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
@@ -291,6 +310,7 @@
   msg [']
   msg [ ]
   msg [']
+  banner 0
   exit 0
   object 352
 .irp y," ";.irp a,"b\y\y";.print "[\a]";.endr;.endr
@@ -304,6 +324,7 @@
 .irp y,' ';.irep a, b, \y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [' ']
+  banner 0
   exit 0
   object 352
 .irp y,' ';.irp a,"b\y\y";.print "[\a]";.endr;.endr
@@ -322,6 +343,7 @@
   msg [c]
   msg [bzz]
   msg [c]
+  banner 0
   exit 0
   object 352
 .irp y," ";.irep a,b\y ;.print "[\a]";.endr;.endr
@@ -340,6 +362,7 @@
   msg [z]
   msg [z]
   msg [z]
+  banner 0
   exit 0
   object 352
 .irpc y,x z;.irp a,b,"c"\y\y,\y\y;.print "[\a]";.endr;.endr
@@ -359,6 +382,7 @@
 .irp y,' ';.irep a,,\y ;.print "[\a]";.endr;.endr
   msg []
   msg [' ']
+  banner 0
   exit 0
   object 352
 .irp y," ";.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
@@ -387,12 +411,14 @@
   msg [b]
   msg [z]
   msg [z]
+  banner 0
   exit 0
   object 352
 .irp y, ;.irep a,b,\y,c\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg []
   msg [c]
+  banner 0
   exit 0
   object 352
 .irp y,"";.irp a\y\y,b;.print "[\a]";.endr;.endr
@@ -409,10 +435,12 @@
   msg [xx]
   msg []
   msg [zz]
+  banner 0
   exit 0
   object 352
 .irp y, ;.irp a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
+  banner 0
   exit 0
   object 352
 .irpc y,x z;.irp a,"b,\y;.print "[\a]";.endr;.endr
@@ -420,6 +448,7 @@
   object 352
 .irp y,' ';.irp a,\y\y;.print "[\a]";.endr;.endr
   msg [' '' ']
+  banner 0
   exit 0
   object 352
 .irp y," ";.irp a,\y\y\y;.print "[\a]";.endr;.endr
@@ -428,6 +457,7 @@
   exit 3
 .irp y, ;.irp a,\y\y;.print "[\a]";.endr;.endr
   msg []
+  banner 0
   exit 0
   object 352
 .irp y,"";.irep a,\y ;.print "[\a]";.endr;.endr
@@ -469,11 +499,13 @@
   msg [bx]
   msg [b]
   msg [bz]
+  banner 0
   exit 0
   object 352
 .irp y, ;.irp a,b\y\y,c;.print "[\a]";.endr;.endr
   msg [b]
   msg [c]
+  banner 0
   exit 0
   object 352
 .irp y," ";.irp a,\y\y;.print "[\a]";.endr;.endr
@@ -482,6 +514,7 @@
   exit 3
 .irp y, ;.irp a\y\y,b;.print "[\a]";.endr;.endr
   msg [b]
+  banner 0
   exit 0
   object 352
 .irp y,' ';.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
@@ -497,6 +530,7 @@
   msg [x\ybxx]
   msg [\yb]
   msg [z\ybzz]
+  banner 0
   exit 0
   object 352
 .irp y,"";.irp a,b,\y ;.print "[\a]";.endr;.endr
@@ -515,6 +549,7 @@
   exit 3
 .irp y, ;.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [\yb]
+  banner 0
   exit 0
   object 352
 .irp y," ";.irpc a,b\y\y\y;.print "[\a]";.endr;.endr
@@ -537,6 +572,7 @@
   exit 3
 .irp y,' ';.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [' '\yb' '' ']
+  banner 0
   exit 0
   object 352
 .irpc y,x z;.irp a\y\y,b;.print "[\a]";.endr;.endr
@@ -573,10 +609,12 @@
 .irp y, ;.irep a, b, \y ;.print "[\a]";.endr;.endr
   msg [b]
   msg []
+  banner 0
   exit 0
   object 352
 .irp y, ;.irep a\y ;.print "[\a]";.endr;.endr
   msg []
+  banner 0
   exit 0
   object 352
 .irp y,"";.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
@@ -600,6 +638,7 @@
   msg [b]
   msg [' ']
   msg [' ']
+  banner 0
   exit 0
   object 352
 .irp y,"";.irep a,b,\y ;.print "[\a]";.endr;.endr
@@ -611,6 +650,7 @@
   msg [b]
   msg [' ']
   msg [c' ']
+  banner 0
   exit 0
   object 352
 .irp y, ;.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
@@ -635,23 +675,28 @@
   msg [']
   msg [ ]
   msg [']
+  banner 0
   exit 0
   object 352
 .irp y, ;.irep a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
+  banner 0
   exit 0
   object 352
 .irp y,' ';.irep a,\y ;.print "[\a]";.endr;.endr
   msg [' ']
+  banner 0
   exit 0
   object 352
 .irp y, ;.irp a,\y\y\y;.print "[\a]";.endr;.endr
   msg []
+  banner 0
   exit 0
   object 352
 .irp y,' ';.irp a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [' ']
+  banner 0
   exit 0
   object 352
 .irpc y,x z;.irep a,b,\y,c\y ;.print "[\a]";.endr;.endr
@@ -664,10 +709,12 @@
   msg [b]
   msg [z]
   msg [cz]
+  banner 0
   exit 0
   object 352
 .irp y, ;.irep a,b,\y,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg []
+  banner 0
   exit 0
   object 352

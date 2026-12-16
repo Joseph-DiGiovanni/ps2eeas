@@ -3,15 +3,18 @@
   object 352
 .print "a"
   msg a
+  banner 0
   exit 0
   object 352
 .print "a";.print ""
   msg a
+  banner 0
   exit 0
   object 352
 .print "";.print "a"
   msg 
   msg a
+  banner 0
   exit 0
   object 352
 .print "a";bad
@@ -24,18 +27,22 @@ bad;.print "a"
   exit 3
 .print "a";nop
   msg a
+  banner 0
   exit 0
   object 420
 .print " "
   msg  
+  banner 0
   exit 0
   object 352
 .print "a\n"
   msg a\n
+  banner 0
   exit 0
   object 352
 .print "%s"
   msg %s
+  banner 0
   exit 0
   object 352
 .print

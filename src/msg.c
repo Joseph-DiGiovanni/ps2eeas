@@ -20,17 +20,21 @@ const char *msg_newline = "\n";
 const char *msg_newline = "\r\n";
 #endif
 
+static const char *prog_path = "";
 static FILE *out_stream;
 static int warnings_off;
+static int banner_done;
 static int nerrors;
+
 
 static struct srcpos cur_pos;
 static const char *cur_quote;
 static const struct srcpos *cur_chain;
 static int cur_nchain;
 
-void msg_init(void)
+void msg_init(const char *program_path)
 {
+    prog_path = program_path;
     out_stream = stderr;
     /* A message is printed in pieces and flushed when it is complete;
        with a buffer it reaches the standard error in one write. */
@@ -47,10 +51,24 @@ void msg_disable_warnings(void)
     warnings_off = 1;
 }
 
+static void print_banner(FILE *f)
+{
+    fprintf(f, "ps2eeas version  %s @ \"%s\"%s", VERSION, prog_path, msg_newline);
+}
+
 void msg_banner_stdout(void)
 {
-    printf("ps2eeas version  %s%s", VERSION, msg_newline);
+    print_banner(stdout);
     fflush(stdout);
+}
+
+/* Print the banner before the first message. */
+static void banner_once(void)
+{
+    if (!banner_done) {
+        banner_done = 1;
+        print_banner(out_stream);
+    }
 }
 
 void msg_set_pos(const char *file, unsigned long line)
@@ -99,6 +117,7 @@ static void vreport(struct srcpos pos, const char *quote, int calls, const char 
                     const char *fmt, va_list ap)
 {
     int i;
+    banner_once();
     if (pos.file) {
         put_name(pos.file);
         fprintf(out_stream, "(%ld) : %s : ", (long)(int32_t)pos.line, kind);

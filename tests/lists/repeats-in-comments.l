@@ -7,6 +7,7 @@
   msg b
   msg a
   msg a
+  banner 0
   exit 0
   object 352
 .rept 3/*;.print "a"*/;.print "b";.endr
@@ -22,6 +23,7 @@
   msg b
   msg b
   msg b
+  banner 0
   exit 0
   object 352
 .rept 3/*;*/ .endr
@@ -36,6 +38,7 @@
 .rept 2/*;.rept 2/*;*/.print "i";.endr;.endr
   msg i
   msg i
+  banner 0
   exit 0
   object 352
 .macro m a/*;.print "z"*/;.print "q";.endm;m 1;m 2
@@ -50,6 +53,7 @@
   exit 3
 .rept 2/*;*/.print "u"/*;*/.endr
   msg u
+  banner 0
   exit 0
   object 352
 .rept 2 ;/*;.print "u"*/.endr
