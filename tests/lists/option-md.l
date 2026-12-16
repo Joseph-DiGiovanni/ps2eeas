@@ -56,16 +56,16 @@ nop;# 1 "p.h";# 1 "q.h";# 5 "p.h"
   object 420
 nop;# 1 " "
   exit 0
-  object 416
+  object 420
 nop;# 1 " a"
   exit 0
-  object 416
+  object 420
 nop;# 1 "a";# 1 "a";# 1 "b c";# 1 "d"
   exit 0
-  object 416
+  object 420
 nop;# 1 ".";# 1 ""
   exit 0
-  object 416
+  object 420
 nop;# 1 "a/b c/d"
   exit 0
-  object 424
+  object 420

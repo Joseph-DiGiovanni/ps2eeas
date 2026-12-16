@@ -27,6 +27,7 @@
 struct file {
     char *path;
     char *name;
+    const char *listed;     /* as the lists of calls name it */
     char *data;             /* its text, which a NUL ends */
     const char *end;        /* the end of the file it was read from */
     struct file *next;      /* the file of .include read before it */
@@ -221,6 +222,7 @@ static struct file *new_file(const char *path, const char *name, char *data, con
     struct file *f = xcalloc(1, sizeof *f);
     f->path = xstrdup(path);
     f->name = xstrdup(name);
+    f->listed = f->path;
     f->data = data;
     f->end = end;
     return f;
@@ -234,7 +236,7 @@ void input_start(const char *path, const char *name, char *data, size_t len)
 {
     struct frame *f = push_frame();
     f->file = new_file(path, name, data, data + len);
-    source_name = f->file->name;
+    source_name = f->file->listed = f->file->name;
 }
 
 const char *input_name(void)
@@ -287,8 +289,12 @@ static void read_marker(struct frame *f)
     p++;
     f->pos = (size_t)(p + strcspn(p, "\r\n") - f->file->data);
     f->next = n - 1;
-    if (strcmp(name, f->file->name) != 0)
-        f->file = new_file(name, name, f->file->data, f->file->end);
+    if (strcmp(name, f->file->name) != 0 || f->file->listed != f->file->name) {
+        char *full = text_full_path(name);
+        f->file = new_file(full, name, f->file->data, f->file->end);
+        f->file->listed = f->file->name;
+        free(full);
+    }
     source_name = f->file->name;
 }
 
@@ -1509,7 +1515,11 @@ int input_macro_call(const char *name, size_t len, const char *args)
     e = xcalloc(1, sizeof *e);
     e->mac = s->macro;
     e->number = expansions++;
+    /* A call in the input file is listed under the file's name as the
+       command line or a line marker gave it, one in an included file under
+       its path. */
     e->call = msg_pos();
+    e->call.file = top()->file->listed;
     if (!read_args(e, (const char *)buf_str(&b))) {
         buf_free(&b);
         free(e);
@@ -1558,7 +1568,7 @@ static void d_include(const char *p)
     static struct file *included;
     struct file *old;
     const char *s = skip(p), *e;
-    char *name, *data, *full, *found;
+    char *name, *data, *path, *full, *found;
     size_t len;
     struct frame *f;
     if (*s != '"') {
@@ -1588,7 +1598,10 @@ static void d_include(const char *p)
         msg_error("Could not open file %s", name);
         msg_exit();
     }
-    full = text_full_path(found);
+    /* Messages name it by the full path of its full path. */
+    path = text_full_path(found);
+    full = text_full_path(path);
+    free(path);
     free(found);
     for (old = included; old && strcmp(old->path, full) != 0; old = old->next)
         ;

@@ -458,7 +458,7 @@ static int read_command_line(void)
 
 int main(int argc, char **argv)
 {
-    char *data;
+    char *data, *full;
     size_t len;
     int i, ok;
 
@@ -486,8 +486,8 @@ int main(int argc, char **argv)
         msg_cmdline_error("Could not open file %s", input);
         msg_exit();
     }
-    /* Messages name the source as the command line does. */
-    input_start(input, input, data, len);
+    full = text_full_path(input);
+    input_start(full, input, data, len);
     for (i = 0; i < ndefsyms; i++)
         asm_defsym(defsyms[i].name, defsyms[i].len, defsyms[i].value);
     if (opt.sn)
@@ -511,7 +511,7 @@ int main(int argc, char **argv)
         msg_exit();
     sect_finish();
     /* Data in a NOBITS section stops the object where it was found. */
-    if (!elf_write(input_name(), mdebug_wanted(), asm_partial ? asm_written : -1,
+    if (!elf_write(input, mdebug_wanted(), asm_partial ? asm_written : -1,
                    asm_partial ? asm_stop : -1)) {
         msg_error_alone("Error writing output file. Disk full?");
         msg_exit();
