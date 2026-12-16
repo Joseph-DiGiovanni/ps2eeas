@@ -800,7 +800,7 @@ enum word {
     W_ELSE, W_ELSEC, W_ENDIF, W_ENDC,
     W_REPT, W_REP, W_IRP, W_IREP, W_IRPC, W_IREPC, W_ENDR,
     W_MACRO, W_ENDM, W_EXITM, W_MEXIT, W_PURGEM,
-    W_INCLUDE, W_PRINT, W_ERR, W_ABORT, W_FAIL
+    W_INCLUDE, W_INCBIN, W_PRINT, W_ERR, W_ABORT, W_FAIL
 };
 
 static const char *const words[] = {
@@ -809,7 +809,7 @@ static const char *const words[] = {
     ".else", ".elsec", ".endif", ".endc",
     ".rept", ".rep", ".irp", ".irep", ".irpc", ".irepc", ".endr",
     ".macro", ".endm", ".exitm", ".mexit", ".purgem",
-    ".include", ".print", ".err", ".abort", ".fail"
+    ".include", ".incbin", ".print", ".err", ".abort", ".fail"
 };
 
 /* Which of them the word of N bytes at W names, in any case. */
@@ -1567,9 +1567,9 @@ void input_add_dir(const char *dir)
     dirs[ndirs++] = xstrdup(dir);
 }
 
-/* Read the file NAME: from the current directory, else from the
-   directories of -I in their order.  *PATH gets the name it was read
-   by. */
+/* Read the file NAME, its length in *LEN: from the current directory, else
+   from the directories of -I in their order.  *PATH gets the name it was
+   read by. */
 static char *read_include(const char *name, size_t *len, char **path)
 {
     char *data = text_read_file(name, len);
@@ -1586,18 +1586,17 @@ static char *read_include(const char *name, size_t *len, char **path)
     return data;
 }
 
-/* .include "NAME": the text of a file read before is the same. */
-static void d_include(const char *p)
+/* The file "NAME" of .include and .incbin at P: its bytes, their number in
+   *LEN, its full path in *FULL and *END past the closing quote; NULL after an
+   error.  The assembly cannot go on without the file: it ends there with the
+   status of errors. */
+static char *read_named_file(const char *p, size_t *len, char **full, const char **end)
 {
-    static struct file *included;
-    struct file *old;
     const char *s = skip(p), *e;
-    char *name, *data, *path, *full, *found;
-    size_t len;
-    struct frame *f;
+    char *name, *data, *found;
     if (*s != '"') {
         msg_error("Include file name must be a quoted string");
-        return;
+        return NULL;
     }
     /* The escapes of a string are read, but not put in the name. */
     for (e = s + 1; *e && *e != '"';) {
@@ -1607,26 +1606,57 @@ static void d_include(const char *p)
             msg_warning("Unknown escape sequence in string");
         } else if (text_escape(&e) < 0) {
             msg_error("Missing hex digits in escape sequence in string");
-            return;
+            return NULL;
         }
     }
     if (*e != '"') {
         msg_error("Missing closing quote");
-        return;
+        return NULL;
     }
     name = xstrndup(s + 1, (size_t)(e - s - 1));
-    data = read_include(name, &len, &found);
+    data = read_include(name, len, &found);
     if (!data) {
-        /* The assembly cannot go on without the file: it ends with the
-           status of errors. */
         msg_error("Could not open file %s", name);
         msg_exit();
     }
+    free(name);
+    *full = text_full_path(found);
+    free(found);
+    *end = e + 1;
+    return data;
+}
+
+/* .incbin "NAME": the bytes of the file as data. */
+static void d_incbin(const char *p)
+{
+    const char *e;
+    char *full, *data;
+    size_t len;
+    data = read_named_file(p, &len, &full, &e);
+    if (!data)
+        return;
+    free(full);
+    if (dir_check_end(e))
+        sect_emit_bytes(sect_cur(), data, (uint32_t)len);
+    free(data);
+}
+
+/* .include "NAME": the text of a file read before is the same. */
+static void d_include(const char *p)
+{
+    static struct file *included;
+    struct file *old;
+    const char *e;
+    char *name, *data, *path, *full;
+    size_t len;
+    struct frame *f;
+    data = read_named_file(p, &len, &path, &e);
+    if (!data)
+        return;
     /* Messages name it by the full path of its full path. */
-    path = text_full_path(found);
     full = text_full_path(path);
     free(path);
-    free(found);
+    name = xstrndup(skip(p) + 1, (size_t)(e - skip(p) - 2));
     for (old = included; old && strcmp(old->path, full) != 0; old = old->next)
         ;
     f = push_frame();
@@ -1642,7 +1672,7 @@ static void d_include(const char *p)
     free(name);
     msg_set_pos(f->file->path, 1);
     update_chain();
-    dir_check_end(e + 1);
+    dir_check_end(e);
 }
 
 /* .print "TEXT": print the text as written, up to the next quote (a
@@ -1741,6 +1771,9 @@ int input_directive(const char *name, size_t len, const char *args)
         break;
     case W_INCLUDE:
         d_include(args);
+        break;
+    case W_INCBIN:
+        d_incbin(args);
         break;
     case W_PRINT:
         d_print(args);

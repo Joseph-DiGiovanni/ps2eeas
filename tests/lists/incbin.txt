@@ -1,0 +1,32 @@
+# .incbin "NAME" puts the bytes of the file, as they are, in the
+# section; the file is found as .include finds one.
+.data;.incbin "p.s"
+.data;.byte 1;.incbin "p.s";.byte 2
+.data;.incbin "p.s";.incbin "p.s"
+.data;.incbin "p.s";.align 2;.word 1
+.data;.space 2;.incbin "p.s"
+.text;.incbin "p.s";nop
+.set noreorder;b x;.incbin "p.s";x:
+.sdata;.incbin "p.s"
+.data;f:.incbin "p.s";.word f
+.comm c,4;.incbin "p.s"
+.bss;.incbin "p.s"
+.data;.incbin "p.s",2
+.data;.incbin "p.s",2,3
+.data;.incbin "p.s" x
+.data;.incbin "p.s" ;.byte 1
+.data;.incbin p.s
+.data;.incbin 'p.s'
+.data;.incbin "p.s
+.data;.incbin
+.data;.incbin "nosuch.bin"
+.data;.incbin "nosuch.bin" x
+.data;.incbin "nosuch.bin";.word y+
+.data;.incbin "p\x2es"
+.if 0;.incbin "nosuch";.endif
+.macro m;.incbin "p.s";.endm;.data;m
+.data;.INCBIN "p.s"
+## opt: -I .
+.data;.incbin "p.s"
+## opt: -MD p.d
+.data;.incbin "nosuch.bin"
