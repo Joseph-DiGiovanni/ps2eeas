@@ -26,7 +26,7 @@ seq $2,$3,%lo(x)
   exit 0
   object 496
 seq $2,$3,%hi(x)
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs, "seq $2,$3,%hi(x)"
   exit 3
 sne $2,$3,%lo(x)
   exit 0
@@ -88,28 +88,28 @@ beq $2,%lo(x),1f;nop;1:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgt $2,%lo(x),1f;nop;1:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "1:"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "1:"
   exit 3
 blt $2,%hi(x),1f;nop;1:
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs, "1:"
   exit 3
 seq $2,$3,y;y=4
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "y=4"
   exit 0
   object 432
 seq $2,$3,y;y=0x12345
   exit 0
   object 432
 bgt $2,y,1f;nop;1:;y=4
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "y=4"
   exit 0
   object 436
 seq $2,$3,x+4
   exit 0
   object 512
 seq $2,x
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "seq $2,x"
   exit 3
 bgt $2,x+4,1f;nop;1:
   exit 0
@@ -118,10 +118,10 @@ bgt $2,x+4,1f;nop;1:
   exit 0
   object 512
 .set noat;bgt $2,x,1f;nop;1:
-  msg p.s(3) : Error : Assembler does not have AT register available
+  msg p.s(3) : Error : Assembler does not have AT register available, "bgt $2,x,1f"
   exit 3
 .set nomacro;seq $2,$3,x
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "seq $2,$3,x"
   exit 3
 seq $2,$2,x
   exit 0
@@ -139,25 +139,25 @@ slt $2,$2,x
   exit 0
   object 508
 .set noat;seq $2,$2,x
-  msg p.s(3) : Error : Assembler does not have AT register available
+  msg p.s(3) : Error : Assembler does not have AT register available, "seq $2,$2,x"
   exit 3
 seq $2,$3,%lo(x)+1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "seq $2,$3,%lo(x)+1"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "seq $2,$3,%lo(x)+1"
   exit 3
 sle $2,$3,%lo(x)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "sle $2,$3,%lo(x)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "sle $2,$3,%lo(x)"
   exit 3
 sleu $2,$3,%lo(x)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "sleu $2,$3,%lo(x)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "sleu $2,$3,%lo(x)"
   exit 3
 sgeu $2,$3,%lo(x)
   exit 0
   object 496
 sne $2,$3,%hi(x)
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs, "sne $2,$3,%hi(x)"
   exit 3
 seq $2,$3,0x12345
   exit 0
@@ -166,10 +166,10 @@ sle $2,$3,0x12345
   exit 0
   object 428
 seq $2,$3,'abcdefghi'
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, "seq $2,$3,'abcdefghi'"
   exit 3
 dseq $2,$3,x
-  msg p.s(2) : Error : Unrecognised opcode "dseq"
+  msg p.s(2) : Error : Unrecognised opcode "dseq", "dseq $2,$3,x"
   exit 3
 sgt $2,$3,4
   exit 0
@@ -977,8 +977,8 @@ seq $2,$0,x
   exit 0
   object 512
 slt $2,$3,%lo(x)+1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "slt $2,$3,%lo(x)+1"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "slt $2,$3,%lo(x)+1"
   exit 3
 sge $2,$0,4
   exit 0
@@ -1185,130 +1185,130 @@ bleul $0,$3,1f;nop;1:
   exit 0
   object 428
 seq $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "seq $2,4"
   exit 3
 seq $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "seq $2,$3"
   exit 3
 sne $2,x
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sne $2,x"
   exit 3
 sne $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sne $2,4"
   exit 3
 sge $2,x
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sge $2,x"
   exit 3
 sge $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sge $2,4"
   exit 3
 sle $2,x
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sle $2,x"
   exit 3
 sle $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sle $2,4"
   exit 3
 slt $2,x
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "slt $2,x"
   exit 3
 slt $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "slt $2,4"
   exit 3
 sgt $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sgt $2,4"
   exit 3
 sltu $2,x
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sltu $2,x"
   exit 3
 seq $2,%lo(x)
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "seq $2,%lo(x)"
   exit 3
 sge $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sge $2,0x12345"
   exit 3
 seq $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "seq $2,0x12345"
   exit 3
 sne $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sne $2,$3"
   exit 3
 sne $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sne $2,0x12345"
   exit 3
 sge $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sge $2,$3"
   exit 3
 sgeu $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sgeu $2,$3"
   exit 3
 sgeu $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sgeu $2,4"
   exit 3
 sgeu $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sgeu $2,0x12345"
   exit 3
 sgt $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sgt $2,$3"
   exit 3
 sgt $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sgt $2,0x12345"
   exit 3
 sgtu $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sgtu $2,$3"
   exit 3
 sgtu $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sgtu $2,4"
   exit 3
 sgtu $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sgtu $2,0x12345"
   exit 3
 sle $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sle $2,$3"
   exit 3
 sle $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sle $2,0x12345"
   exit 3
 sleu $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sleu $2,$3"
   exit 3
 sleu $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sleu $2,4"
   exit 3
 sleu $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sleu $2,0x12345"
   exit 3
 slt $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "slt $2,$3"
   exit 3
 slt $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "slt $2,0x12345"
   exit 3
 sltu $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sltu $2,$3"
   exit 3
 sltu $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sltu $2,4"
   exit 3
 sltu $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sltu $2,0x12345"
   exit 3
 slti $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "slti $2,$3"
   exit 3
 slti $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "slti $2,4"
   exit 3
 slti $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "slti $2,0x12345"
   exit 3
 sltiu $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sltiu $2,$3"
   exit 3
 sltiu $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sltiu $2,4"
   exit 3
 sltiu $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sltiu $2,0x12345"
   exit 3
 and $2,$3
   exit 0
@@ -1377,10 +1377,10 @@ sllv $2,$3
   exit 0
   object 420
 sllv $2,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sllv $2,4"
   exit 3
 sllv $2,0x12345
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sllv $2,0x12345"
   exit 3
 sll $2,$3
   exit 0
@@ -1389,7 +1389,7 @@ sll $2,4
   exit 0
   object 420
 sll $2,0x12345
-  msg p.s(2) : Error : Illegal operand value
+  msg p.s(2) : Error : Illegal operand value, "sll $2,0x12345"
   exit 3
 rol $2,$3
   exit 0
@@ -1398,7 +1398,7 @@ rol $2,4
   exit 0
   object 428
 rol $2,0x12345
-  msg p.s(2) : Error : Illegal operand value
+  msg p.s(2) : Error : Illegal operand value, "rol $2,0x12345"
   exit 3
 mul $2,$3
   exit 0
@@ -1434,22 +1434,22 @@ dsrav $2,$3
   exit 0
   object 420
 sllv $2,$3,4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "sllv $2,$3,4"
   exit 3
 movn $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "movn $2,$3"
   exit 3
 movz $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "movz $2,$3"
   exit 3
 mult $2,$3
   exit 0
   object 420
 dmult $2,$3
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "dmult $2,$3"
   exit 3
 mfhi $2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "mfhi $2,$3"
   exit 3
 srl $2,4
   exit 0

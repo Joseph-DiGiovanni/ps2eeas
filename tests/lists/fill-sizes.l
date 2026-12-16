@@ -14,61 +14,61 @@
   exit 0
   object 432
 .fill 2,3,0x123456
-  msg p.s(2) : Error : Fill size 3 not supported
+  msg p.s(2) : Error : Fill size 3 not supported, ".fill 2,3,0x123456"
   exit 3
 .fill 2,9,1
-  msg p.s(2) : Error : Fill size 9 not supported
+  msg p.s(2) : Error : Fill size 9 not supported, ".fill 2,9,1"
   exit 3
 .fill 0,1,1
   exit 0
   object 352
 .fill 2,-1,1
-  msg p.s(2) : Error : Fill size -1 not supported
+  msg p.s(2) : Error : Fill size -1 not supported, ".fill 2,-1,1"
   exit 3
 .fill 2,1,300
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".fill 2,1,300"
   exit 3
 .fill 2,1,-1
   exit 0
   object 420
 .fill 2,1,-129
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".fill 2,1,-129"
   exit 3
 .fill 2,2,70000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".fill 2,2,70000"
   exit 3
 .fill 1,1,1;.word 0
   exit 0
   object 424
 .fill x,1,1;x=3
-  msg p.s(2) : Error : Constant integer expression required
+  msg p.s(2) : Error : Constant integer expression required, ".fill x,1,1"
   exit 3
 .fill 2,x,1;x=3
-  msg p.s(2) : Error : Constant integer expression required
+  msg p.s(2) : Error : Constant integer expression required, ".fill 2,x,1"
   exit 3
 .fill 2,1,x;x=3
   exit 0
   object 420
 .fill 2,1,u
-  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
+  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format, ".fill 2,1,u"
   exit 3
 .space 2,u
-  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
+  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format, ".space 2,u"
   exit 3
 .space 2,x;x=3
   exit 0
   object 420
 .space 2,x;x=300
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "x=300"
   exit 3
 .fill 2,1,1.5
   exit 0
   object 420
 .fill 1.5,1,1
-  msg p.s(2) : Error : Constant integer expression required
+  msg p.s(2) : Error : Constant integer expression required, ".fill 1.5,1,1"
   exit 3
 .fill 2,1,'a'
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".fill 2,1,'a'"
   exit 3
 .fill 2,1,x;x=3.5
   exit 0
@@ -98,7 +98,7 @@
   exit 0
   object 448
 .fill 2,16,'abcdefghijklmnop'
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".fill 2,16,'abcdefghijklmnop'"
   exit 3
 .fill 2,16,0x123456789abcdef0
   exit 0
@@ -107,7 +107,7 @@
   exit 0
   object 480
 .fill -1,16,1
-  msg p.s(2) : Error : Out of memory
+  msg p.s(2) : Error : Out of memory, ".fill -1,16,1"
   exit 3
 .fill 5,16,7;.word 1
   exit 0
@@ -119,8 +119,8 @@
   exit 0
   object 452
 .fill 2,16,1/0
-  msg p.s(2) : Error : Division by zero
+  msg p.s(2) : Error : Division by zero, ".fill 2,16,1/0"
   exit 3
 .fill 2,16,1 x
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".fill 2,16,1 x"
   exit 3

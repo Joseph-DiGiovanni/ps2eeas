@@ -29,7 +29,7 @@ ulh $2,0x7ffe($3)
   exit 0
   object 432
 ulh $1,8($3)
-  msg p.s(2) : Warning : Use of AT register
+  msg p.s(2) : Warning : Use of AT register, "ulh $1,8($3)"
   exit 0
   object 432
 ulh $2,8($2)
@@ -87,10 +87,10 @@ mulou $2,$3
   exit 0
   object 440
 dmulo $2,$3,$4
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "dmulo $2,$3,$4"
   exit 3
 dmulou $2,$3,$4
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "dmulou $2,$3,$4"
   exit 3
 .set reorder;mulo $2,$3,$4
   exit 0
@@ -99,7 +99,7 @@ dmulou $2,$3,$4
   exit 0
   object 440
 mulo $1,$3,$4
-  msg p.s(2) : Warning : Use of AT register
+  msg p.s(2) : Warning : Use of AT register, "mulo $1,$3,$4"
   exit 0
   object 448
 mulou $2,$2,$2
@@ -127,7 +127,7 @@ dla $2,x
   exit 0
   object 620
 dli $2,4($3)
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "dli $2,4($3)"
   exit 3
 ulh $5,8($7)
   exit 0
@@ -223,7 +223,7 @@ mulou $5,$6,$7
   exit 0
   object 440
 mulo $5,$6,$1
-  msg p.s(2) : Warning : Use of AT register
+  msg p.s(2) : Warning : Use of AT register, "mulo $5,$6,$1"
   exit 0
   object 448
 la $5,x($7)
@@ -233,7 +233,7 @@ la $5,0x12345($7)
   exit 0
   object 428
 la $1,x($7)
-  msg p.s(2) : Warning : Use of AT register
+  msg p.s(2) : Warning : Use of AT register, "la $1,x($7)"
   exit 0
   object 508
 la $5,x($5)
@@ -561,14 +561,14 @@ ulh $7,8($7)
   exit 0
   object 432
 ulh $1,x($7)
-  msg p.s(2) : Warning : Use of AT register
+  msg p.s(2) : Warning : Use of AT register, "ulh $1,x($7)"
   exit 0
   object 520
 ush $1,x($7)
-  msg p.s(2) : Warning : Use of AT register
+  msg p.s(2) : Warning : Use of AT register, "ush $1,x($7)"
   exit 0
   object 532
 ulw $5,x($1)
-  msg p.s(2) : Warning : Use of AT register
+  msg p.s(2) : Warning : Use of AT register, "ulw $5,x($1)"
   exit 0
   object 516

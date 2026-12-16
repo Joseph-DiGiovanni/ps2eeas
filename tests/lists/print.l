@@ -16,11 +16,11 @@
   object 352
 .print "a";bad
   msg a
-  msg p.s(3) : Error : Unrecognised opcode "bad"
+  msg p.s(3) : Error : Unrecognised opcode "bad", "bad"
   exit 3
 bad;.print "a"
   msg a
-  msg p.s(2) : Error : Unrecognised opcode "bad"
+  msg p.s(2) : Error : Unrecognised opcode "bad", "bad"
   exit 3
 .print "a";nop
   msg a
@@ -39,14 +39,14 @@ bad;.print "a"
   exit 0
   object 352
 .print
-  msg p.s(2) : Error : Expecting quoted string
+  msg p.s(2) : Error : Expecting quoted string, ".print"
   exit 3
 .print a
-  msg p.s(2) : Error : Expecting quoted string
+  msg p.s(2) : Error : Expecting quoted string, ".print a"
   exit 3
 .print "a"x
   msg a
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".print "a"
   exit 3
 .print "a";.word -foo
   msg a

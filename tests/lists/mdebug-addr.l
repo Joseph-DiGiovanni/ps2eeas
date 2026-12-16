@@ -50,10 +50,10 @@ L: nop;M: nop;.stabs "w",100,0,0,M-L;.stabs "w",38,0,0,M-L;.stabs "w",40,0,0,M-L
   exit 0
   object 732
 .comm c,4;.stabs "w",40,0,0,c
-  msg p.s(4) : Error : Could not calculate value for stab record
+  msg p.s(4) : Error : Could not calculate value for stab record, ".stabs "w",40,0,0,c"
   exit 3
 .comm c,400;.stabs "w",40,0,0,c
-  msg p.s(4) : Error : Could not calculate value for stab record
+  msg p.s(4) : Error : Could not calculate value for stab record, ".stabs "w",40,0,0,c"
   exit 3
 .globl e;.data;e: .word 0;.stabs "e",38,0,0,e
   exit 0
@@ -62,13 +62,13 @@ L: nop;M: nop;.stabs "w",100,0,0,M-L;.stabs "w",38,0,0,M-L;.stabs "w",40,0,0,M-L
   exit 0
   object 720
 .extern e,4;.stabs "e",38,0,0,e
-  msg p.s(4) : Error : Could not calculate value for stab record
+  msg p.s(4) : Error : Could not calculate value for stab record, ".stabs "e",38,0,0,e"
   exit 3
 X = 5;.stabs "e",38,0,0,X
   exit 0
   object 616
 X = L;L: nop;.stabs "e",38,0,0,X
-  msg p.s(5) : Error : Could not calculate value for stab record
+  msg p.s(5) : Error : Could not calculate value for stab record, ".stabs "e",38,0,0,X"
   exit 3
 .stabs "e",38,0,0,L;.set noreorder;L: nop
   exit 0

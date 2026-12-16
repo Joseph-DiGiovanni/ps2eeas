@@ -5,7 +5,7 @@
   exit 0
   object 420
 .ent f;f:;nop;nop
-  msg p.s(6) : Error : Missing .end directive at end of file
+  msg p.s(6) : Error : Missing .end directive at end of file, "nop"
   exit 3
 f:;.ent f;nop;nop;.end f
   exit 0
@@ -20,8 +20,8 @@ f:;.ent f;nop;nop;.end f
   exit 0
   object 452
 .ent f;f:;nop;nop;.end
-  msg p.s(6) : Error : Illegal name specified
-  msg p.s(7) : Error : Missing .end directive at end of file
+  msg p.s(6) : Error : Illegal name specified, ".end"
+  msg p.s(7) : Error : Missing .end directive at end of file, ".end"
   exit 3
 .data;.type x,@object;.size x,4;x:;.word 1
   exit 0
@@ -51,10 +51,10 @@ f:;.ent f;nop;nop;.end f
   exit 0
   object 416
 .data;.type x,object;.size x,4;x:;.word 1
-  msg p.s(3) : Error : Unrecognised type
+  msg p.s(3) : Error : Unrecognised type, ".type x,object"
   exit 3
 .data;.type x,#object;.size x,4;x:;.word 1
-  msg p.s(3) : Error : Unrecognised type
+  msg p.s(3) : Error : Unrecognised type, ".type x,"
   exit 3
 .data;.type x,@object;.size x,4*2;x:;.word 1
   exit 0
@@ -63,5 +63,5 @@ f:;.ent f;nop;nop;.end f
   exit 0
   object 436
 .data;.type x,@notype;x:;.word 1
-  msg p.s(3) : Error : Unrecognised type
+  msg p.s(3) : Error : Unrecognised type, ".type x,@notype"
   exit 3

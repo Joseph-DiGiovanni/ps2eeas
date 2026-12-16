@@ -27,6 +27,9 @@ void dir_check_assumed(const struct symbol *sym, const char *section);
 int dir_run(const char *name, size_t len, const char *args);
 /* Is NAME a directive? */
 int dir_exists(const char *name, size_t len);
+/* The end of the unit after the NAME (LEN characters) of .dc, .dcb or .ds
+   (".dc.w"), or NULL if there is none. */
+const char *dir_unit_end(const char *name, size_t len);
 /* Switch to the section NAME (LEN characters), written in lower case,
    with the text ARGS after it.  Returns 0 if there is none. */
 int dir_run_section(const char *name, size_t len, const char *args);

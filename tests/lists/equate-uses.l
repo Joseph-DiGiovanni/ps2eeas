@@ -47,15 +47,15 @@ x=y;y=a;a:;.word x;y=5;.word x
   exit 0
   object 524
 x=y;y=1.5;.float x;y=2.5;.float x
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".float x"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format, ".float x"
   exit 3
 x=y;y=5;.space x;y=6;.word x
-  msg p.s(4) : Error : Constant integer expression required
+  msg p.s(4) : Error : Constant integer expression required, ".space x"
   exit 3
 x=y;y=5;.if x;.endif;y=6;.word x
-  msg p.s(4) : Error : Constant integer expression required
-  msg p.s(5) : Error : Unexpected .endif
+  msg p.s(4) : Error : Constant integer expression required, ".if x"
+  msg p.s(5) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;y=5;lw $2,x($3);y=6;.word x
   exit 0

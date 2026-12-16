@@ -101,10 +101,10 @@ mtc1 $2,$f2;s.d $f2,8
   exit 0
   object 428
 mtc1 $2,$f2;sdc1 $f2,8($2)
-  msg p.s(3) : Error : Opcode not available for this processor
+  msg p.s(3) : Error : Opcode not available for this processor, "sdc1 $f2,8($2)"
   exit 3
 mtc1 $2,$f2;sdc1 $f2,($2)
-  msg p.s(3) : Error : Opcode not available for this processor
+  msg p.s(3) : Error : Opcode not available for this processor, "sdc1 $f2,($2)"
   exit 3
 mtc1 $2,$f2;s.s $f2,($2)
   exit 0
@@ -125,13 +125,13 @@ mtc1 $2,$f2;swc1 $f2,x
   exit 0
   object 508
 mtc1 $2,$f2;swc1 $2,8($2)
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Illegal addressing mode, "swc1 $2,8($2)"
   exit 3
 mtc1 $2,$f2;swc1 $2,($2)
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Illegal addressing mode, "swc1 $2,($2)"
   exit 3
 mtc1 $2,$f2;s.s $2,8($2)
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Illegal addressing mode, "s.s"
   exit 3
 mtc1 $2,$f2;mfc1 $2,$2
   exit 0
@@ -146,7 +146,7 @@ mtc1 $2,$2;mfc1 $2,$f2
   exit 0
   object 424
 mtc1 $2,$2;swc1 $2,8($2)
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Illegal addressing mode, "swc1 $2,8($2)"
   exit 3
 mtc1 $2,$2;swc1 $f2,8($2)
   exit 0
@@ -155,10 +155,10 @@ mtc1 $2,$2;swc1 $f2,($2)
   exit 0
   object 424
 mtc1 $2,$2;swc1 $2,($2)
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Illegal addressing mode, "swc1 $2,($2)"
   exit 3
 mtc1 $2,$f4;swc1 $6,8($4)
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Illegal addressing mode, "swc1 $6,8($4)"
   exit 3
 mtc1 $2,$f4;swc1 $f6,8($4)
   exit 0
@@ -218,19 +218,19 @@ mtc1 $4,$f2;cfc1 $2,$f2
   exit 0
   object 424
 mtc1 $4,$f2;ctc1 $f2,$31
-  msg p.s(3) : Error : Illegal addressing mode
+  msg p.s(3) : Error : Illegal addressing mode, "ctc1 $f2,$31"
   exit 3
 mtc1 $4,$2;dmfc1 $5,$2
-  msg p.s(3) : Error : Opcode not available for this processor
+  msg p.s(3) : Error : Opcode not available for this processor, "dmfc1 $5,$2"
   exit 3
 mtc1 $4,$f2;dmfc1 $5,$f2
-  msg p.s(3) : Error : Opcode not available for this processor
+  msg p.s(3) : Error : Opcode not available for this processor, "dmfc1 $5,$f2"
   exit 3
 dmtc1 $4,$f2;mfc1 $5,$f2
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "dmtc1 $4,$f2"
   exit 3
 dmtc1 $4,$f2;add.s $f1,$f2,$f2
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "dmtc1 $4,$f2"
   exit 3
 li.s $f2,1.5;mfc1 $5,$f2
   exit 0
@@ -278,7 +278,7 @@ ctc1 $2,$f31;bc1f 1b
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 ctc1 $2,$ra;bc1f 1b
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "ctc1 $2,$ra"
   exit 3
 ctc1 $2,$15;bc1f 1b
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -350,10 +350,10 @@ beq $2,$3,1b;vcallmsr
   exit 0
   object 440
 1:;nop;nop;nop;mtc1 $2,$f2;sdc1 $f2,8($2)
-  msg p.s(7) : Error : Opcode not available for this processor
+  msg p.s(7) : Error : Opcode not available for this processor, "sdc1 $f2,8($2)"
   exit 3
 1:;nop;nop;nop;mtc1 $2,$f2;sdc1 $f2,($2)
-  msg p.s(7) : Error : Opcode not available for this processor
+  msg p.s(7) : Error : Opcode not available for this processor, "sdc1 $f2,($2)"
   exit 3
 1:;nop;nop;nop;mtc1 $2,$f2;s.s $f2,($2)
   exit 0
@@ -374,13 +374,13 @@ beq $2,$3,1b;vcallmsr
   exit 0
   object 520
 1:;nop;nop;nop;mtc1 $2,$f2;swc1 $2,8($2)
-  msg p.s(7) : Error : Illegal addressing mode
+  msg p.s(7) : Error : Illegal addressing mode, "swc1 $2,8($2)"
   exit 3
 1:;nop;nop;nop;mtc1 $2,$f2;swc1 $2,($2)
-  msg p.s(7) : Error : Illegal addressing mode
+  msg p.s(7) : Error : Illegal addressing mode, "swc1 $2,($2)"
   exit 3
 1:;nop;nop;nop;mtc1 $2,$f2;s.s $2,8($2)
-  msg p.s(7) : Error : Illegal addressing mode
+  msg p.s(7) : Error : Illegal addressing mode, "s.s"
   exit 3
 1:;nop;nop;nop;mtc1 $2,$f2;mfc1 $2,$2
   exit 0
@@ -395,7 +395,7 @@ beq $2,$3,1b;vcallmsr
   exit 0
   object 436
 1:;nop;nop;nop;mtc1 $2,$2;swc1 $2,8($2)
-  msg p.s(7) : Error : Illegal addressing mode
+  msg p.s(7) : Error : Illegal addressing mode, "swc1 $2,8($2)"
   exit 3
 1:;nop;nop;nop;mtc1 $2,$2;swc1 $f2,8($2)
   exit 0
@@ -404,10 +404,10 @@ beq $2,$3,1b;vcallmsr
   exit 0
   object 436
 1:;nop;nop;nop;mtc1 $2,$2;swc1 $2,($2)
-  msg p.s(7) : Error : Illegal addressing mode
+  msg p.s(7) : Error : Illegal addressing mode, "swc1 $2,($2)"
   exit 3
 1:;nop;nop;nop;mtc1 $2,$f4;swc1 $6,8($4)
-  msg p.s(7) : Error : Illegal addressing mode
+  msg p.s(7) : Error : Illegal addressing mode, "swc1 $6,8($4)"
   exit 3
 1:;nop;nop;nop;mtc1 $2,$f4;swc1 $f6,8($4)
   exit 0
@@ -467,19 +467,19 @@ beq $2,$3,1b;vcallmsr
   exit 0
   object 436
 1:;nop;nop;nop;mtc1 $4,$f2;ctc1 $f2,$31
-  msg p.s(7) : Error : Illegal addressing mode
+  msg p.s(7) : Error : Illegal addressing mode, "ctc1 $f2,$31"
   exit 3
 1:;nop;nop;nop;mtc1 $4,$2;dmfc1 $5,$2
-  msg p.s(7) : Error : Opcode not available for this processor
+  msg p.s(7) : Error : Opcode not available for this processor, "dmfc1 $5,$2"
   exit 3
 1:;nop;nop;nop;mtc1 $4,$f2;dmfc1 $5,$f2
-  msg p.s(7) : Error : Opcode not available for this processor
+  msg p.s(7) : Error : Opcode not available for this processor, "dmfc1 $5,$f2"
   exit 3
 1:;nop;nop;nop;dmtc1 $4,$f2;mfc1 $5,$f2
-  msg p.s(6) : Error : Opcode not available for this processor
+  msg p.s(6) : Error : Opcode not available for this processor, "dmtc1 $4,$f2"
   exit 3
 1:;nop;nop;nop;dmtc1 $4,$f2;add.s $f1,$f2,$f2
-  msg p.s(6) : Error : Opcode not available for this processor
+  msg p.s(6) : Error : Opcode not available for this processor, "dmtc1 $4,$f2"
   exit 3
 1:;nop;nop;nop;li.s $f2,1.5;mfc1 $5,$f2
   exit 0
@@ -527,7 +527,7 @@ beq $2,$3,1b;vcallmsr
   exit 0
   object 448
 1:;nop;nop;nop;ctc1 $2,$ra;bc1f 1b
-  msg p.s(6) : Error : Illegal addressing mode
+  msg p.s(6) : Error : Illegal addressing mode, "ctc1 $2,$ra"
   exit 3
 1:;nop;nop;nop;ctc1 $2,$15;bc1f 1b
   exit 0

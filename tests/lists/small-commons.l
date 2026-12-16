@@ -114,10 +114,10 @@ bgeu $4,3,L1;.word q-w
   exit 0
   object 628
 .comm s,4;.globl s;lw $2,%gp_rel(s)($gp);.sbss;.word 0
-  msg p.s(4) : Error : Error in binary constant
+  msg p.s(4) : Error : Error in binary constant, "lw $2,%gp_rel(s)($gp)"
   exit 3
 .comm s,4;.globl s;addiu $2,$gp,%gp_rel(s);.sbss;.word 0
-  msg p.s(4) : Error : Error in binary constant
+  msg p.s(4) : Error : Error in binary constant, "addiu $2,$gp,%gp_rel(s)"
   exit 3
 .comm s,4;.globl s;la $2,s;.sbss;.word 0
   exit 0

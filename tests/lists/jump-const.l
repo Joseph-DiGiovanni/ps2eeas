@@ -20,10 +20,10 @@ j 8
   exit 0
   object 424
 j 1.5
-  msg p.s(2) : Error : Operand out of range
+  msg p.s(2) : Error : Operand out of range, "j 1.5"
   exit 3
 j 4.0
-  msg p.s(2) : Error : Operand out of range
+  msg p.s(2) : Error : Operand out of range, "j 4.0"
   exit 3
 j "a"
   exit 0
@@ -74,7 +74,7 @@ j 0x7fff
   exit 0
   object 424
 j 0x8000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "j 0x8000"
   exit 3
 j -0x7ffc
   exit 0
@@ -83,19 +83,19 @@ j -0x8000
   exit 0
   object 424
 j -0x8004
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "j -0x8004"
   exit 3
 j 0x10000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "j 0x10000000"
   exit 3
 j 0xfffffff
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "j 0xfffffff"
   exit 3
 j 0x7fffffc
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "j 0x7fffffc"
   exit 3
 j 0x100000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "j 0x100000000"
   exit 3
 jal 1
   exit 0
@@ -104,10 +104,10 @@ jal -4
   exit 0
   object 432
 jal 1.5
-  msg p.s(2) : Error : Operand out of range
+  msg p.s(2) : Error : Operand out of range, "jal 1.5"
   exit 3
 jal 0x10000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "jal 0x10000000"
   exit 3
 nop;j -4
   exit 0
@@ -137,31 +137,31 @@ j r+4
   exit 0
   object 496
 j r+1
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "j r+1"
   exit 3
 j r+2
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "j r+2"
   exit 3
 j r-4
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "j r-4"
   exit 3
 j r-8
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "j r-8"
   exit 3
 j r+0x8000
   exit 0
   object 496
 f:;j f+1
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, "j f+1"
   exit 3
 f:;j f+4
   exit 0
   object 496
 j f+1;f:
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "f:"
   exit 3
 .data;r:;.text;j r+1
-  msg p.s(5) : Error : Value out of range
+  msg p.s(5) : Error : Value out of range, "j r+1"
   exit 3
 y=4;j y
   exit 0
@@ -173,13 +173,13 @@ j y;y=r
   exit 0
   object 516
 j y;y=r+1
-  msg p.s(2) : Error : Failed to evaluate "y"
+  msg p.s(2) : Error : Failed to evaluate "y", "y=r+1"
   exit 3
 j y;y=1.5
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 j .+1
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "j .+1"
   exit 3
 j .
   exit 0
@@ -191,7 +191,7 @@ j %hi(r)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 jal r+1
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "jal r+1"
   exit 3
 beq $2,$3,1.5
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

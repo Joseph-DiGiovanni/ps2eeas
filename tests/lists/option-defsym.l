@@ -164,10 +164,10 @@ nop
   exit 0
   object 420
  x:;.word x
-  msg p.s(2) : Error : Label x multiply defined
+  msg p.s(2) : Error : Label x multiply defined, " x:"
   exit 3
 .data;x:.word x
-  msg p.s(3) : Error : Label x multiply defined
+  msg p.s(3) : Error : Label x multiply defined, "x:.word x"
   exit 3
 .comm x,4
   exit 0
@@ -191,7 +191,7 @@ li $2,x
   exit 0
   object 352
 .equiv x,6
-  msg p.s(2) : Error : Cannot redefine symbol x
+  msg p.s(2) : Error : Cannot redefine symbol x, ".equiv x,6"
   exit 3
 .weak x
   exit 0
@@ -203,7 +203,7 @@ li $2,x
   exit 0
   object 368
 .set x,6
-  msg p.s(2) : Error : Unrecognised option in .set directive
+  msg p.s(2) : Error : Unrecognised option in .set directive, ".set x,6"
   exit 3
 lw $2,x($3)
   exit 0
@@ -215,7 +215,7 @@ lw $2,x($3)
   exit 0
   object 704
 .file 1 "a.c";.loc 1 2;.word x
-  msg p.s(3) : Error : Unrecognised opcode ".loc"
+  msg p.s(3) : Error : Unrecognised opcode ".loc", ".loc 1 2"
   exit 3
 .word x
   exit 0

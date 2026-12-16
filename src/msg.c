@@ -25,6 +25,7 @@ static int warnings_off;
 static int nerrors;
 
 static struct srcpos cur_pos;
+static const char *cur_quote;
 static const struct srcpos *cur_chain;
 static int cur_nchain;
 
@@ -58,6 +59,16 @@ void msg_set_pos(const char *file, unsigned long line)
     cur_pos.line = line;
 }
 
+void msg_set_quote(const char *text)
+{
+    cur_quote = text;
+}
+
+void msg_drop_quote(void)
+{
+    cur_quote = NULL;
+}
+
 void msg_set_chain(const struct srcpos *calls, int n)
 {
     cur_chain = calls;
@@ -79,7 +90,12 @@ static void put_name(const char *s)
             putc(*s, out_stream);
 }
 
-static void vreport(struct srcpos pos, int calls, const char *kind,
+const char *msg_quote(void)
+{
+    return cur_quote;
+}
+
+static void vreport(struct srcpos pos, const char *quote, int calls, const char *kind,
                     const char *fmt, va_list ap)
 {
     int i;
@@ -90,6 +106,8 @@ static void vreport(struct srcpos pos, int calls, const char *kind,
         fprintf(out_stream, "(COMMAND LINE) : %s : ", kind);
     }
     vfprintf(out_stream, fmt, ap);
+    if (quote)
+        fprintf(out_stream, ", \"%s\"", quote);
     fputs(msg_newline, out_stream);
     /* A message at the current statement names the macro calls it
        comes from. */
@@ -110,7 +128,7 @@ void msg_error(const char *fmt, ...)
     if (msg_before_error)
         msg_before_error();
     va_start(ap, fmt);
-    vreport(cur_pos, 1, "Error", fmt, ap);
+    vreport(cur_pos, cur_quote, 1, "Error", fmt, ap);
     va_end(ap);
     nerrors++;
 }
@@ -121,15 +139,15 @@ void msg_warning(const char *fmt, ...)
     if (warnings_off)
         return;
     va_start(ap, fmt);
-    vreport(cur_pos, 1, "Warning", fmt, ap);
+    vreport(cur_pos, cur_quote, 1, "Warning", fmt, ap);
     va_end(ap);
 }
 
-void msg_error_alone(const char *fmt, ...)
+void msg_error_late(const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
-    vreport(cur_pos, 1, "Error", fmt, ap);
+    vreport(cur_pos, cur_quote, 1, "Error", fmt, ap);
     va_end(ap);
     nerrors++;
 }
@@ -139,27 +157,27 @@ void msg_cmdline_error(const char *fmt, ...)
     struct srcpos none = {NULL, 0};
     va_list ap;
     va_start(ap, fmt);
-    vreport(none, 0, "Error", fmt, ap);
+    vreport(none, NULL, 0, "Error", fmt, ap);
     va_end(ap);
     nerrors++;
 }
 
-void msg_error_at(struct srcpos pos, const char *fmt, ...)
+void msg_error_at(struct srcpos pos, const char *quote, const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
-    vreport(pos, 0, "Error", fmt, ap);
+    vreport(pos, quote, 0, "Error", fmt, ap);
     va_end(ap);
     nerrors++;
 }
 
-void msg_warning_at(struct srcpos pos, const char *fmt, ...)
+void msg_warning_at(struct srcpos pos, const char *quote, const char *fmt, ...)
 {
     va_list ap;
     if (warnings_off)
         return;
     va_start(ap, fmt);
-    vreport(pos, 0, "Warning", fmt, ap);
+    vreport(pos, quote, 0, "Warning", fmt, ap);
     va_end(ap);
 }
 
@@ -185,7 +203,7 @@ void msg_exit(void)
 
 void msg_out_of_memory(void)
 {
-    msg_error_alone("Out of memory");
+    msg_error_late("Out of memory");
     msg_exit();
 }
 

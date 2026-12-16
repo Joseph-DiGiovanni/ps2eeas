@@ -92,10 +92,10 @@ li.s $2,0x1000001000000000000000001
   exit 0
   object 424
 .word 528143108957798399+0.0
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".word 528143108957798399+0.0"
   exit 3
 .word 9007199254740993*1.0>>4
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word 9007199254740993*1.0>>4"
   exit 3
 .float 0x1000001
   exit 0

@@ -11,11 +11,11 @@
   exit 0
   object 572
 .size x,4;la $2,x;x=3
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
   exit 0
   object 440
 .size x,4;lw $2,x;x=3
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
   exit 0
   object 440
 .size x,4;la $2,x;x=y;y=3
@@ -94,7 +94,7 @@ x=y;la $2,x;y=5
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;la $2,x+4;x=3
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
   exit 0
   object 500
 .lcomm x,4;lw $2,x;x=3
@@ -104,18 +104,18 @@ x=y;la $2,x;y=5
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;lw $2,x($3);x=3
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
   exit 0
   object 504
 .lcomm x,4;lui $2,%hi(x);x=3
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
   exit 0
   object 496
 .lcomm x,4;addiu $2,$3,%lo(x);x=3
   exit 0
   object 496
 .lcomm x,4;addiu $2,$gp,%gp_rel(x);x=3
-  msg p.s(3) : Error : Error in binary constant
+  msg p.s(3) : Error : Error in binary constant, "addiu $2,$gp,%gp_rel(x)"
   exit 3
 .lcomm x,4;.word x;x=3
   exit 0
@@ -145,14 +145,14 @@ x=y;la $2,x;y=5
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,40;la $2,x;x=3
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
   exit 0
   object 500
 x=y;la $2,x;y=50000
   exit 0
   object 504
 lui $2,%hi(x);x=3
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
   exit 0
   object 420
 lui $2,%hi(x);x=0x12345
@@ -168,16 +168,16 @@ lui $2,%hi(x);x=0x12345
   exit 0
   object 496
 .lcomm x,4;lui $2,%hi(x)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "lui $2,%hi(x)"
   exit 3
 lui $2,%hi(x);.lcomm x,4
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs, ".lcomm x,4"
   exit 3
 lui $2,%hi(x)
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs, "lui $2,%hi(x)"
   exit 3
 lui $2,%hi(x);x:
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs, "x:"
   exit 3
 .extern x,4;la $2,x;x=3
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -186,15 +186,15 @@ lui $2,%hi(x);x:
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern x,4;la $2,x;x:
-  msg p.s(4) : Warning : Symbol x previously assumed to be in section .sbss
+  msg p.s(4) : Warning : Symbol x previously assumed to be in section .sbss, "x:"
   exit 0
   object 492
 .extern x,4;la $2,x;.data;x:;.word 0
-  msg p.s(5) : Warning : Symbol x previously assumed to be in section .sbss
+  msg p.s(5) : Warning : Symbol x previously assumed to be in section .sbss, "x:"
   exit 0
   object 560
 .extern x,4;la $2,x;.sdata;x:;.word 0
-  msg p.s(5) : Warning : Symbol x previously assumed to be in section .sbss
+  msg p.s(5) : Warning : Symbol x previously assumed to be in section .sbss, "x:"
   exit 0
   object 560
 .extern x,4;la $2,x;.lcomm x,4
@@ -232,7 +232,7 @@ lui $2,%hi(x);x:
   exit 0
   object 496
 .lcomm x,4;x=y*2;la $2,x;y=5
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "y=5"
   exit 0
   object 500
 .lcomm x,4;x=y-z;y=5;z=1
@@ -251,15 +251,15 @@ lui $2,%hi(x);x=0x18000
   exit 0
   object 420
 lui $2,%hi(x);x=-1
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=-1"
   exit 0
   object 420
 lui $2,%hi(x);x=1.5
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=1.5"
+  msg p.s(2) : Error : Cannot perform operation on a floating point value, "x=1.5"
   exit 3
 lui $2,%hi(x);x=y;y=0x12345
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs, "y=0x12345"
   exit 3
 lui $2,%hi(x+4);x=0x12345
   exit 0
@@ -268,7 +268,7 @@ lui $2,%hi(x);lui $3,%hi(x);x=0x12345
   exit 0
   object 424
 lui $2,%hi(x);lui $3,%hi(y);x=0x12345
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "x=0x12345"
   exit 3
 lui $2,%hi(x);addiu $2,$2,%lo(y);x=0x12345
   exit 0

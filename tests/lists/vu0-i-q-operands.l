@@ -62,25 +62,25 @@ vmax.xyzw vf3,vf1,I
   exit 0
   object 420
 vmax.xyzw vf3,vf1,Q
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "vmax.xyzw"
   exit 3
 vmaxi.xyzw vf3,vf1,I
   exit 0
   object 420
 vmaxq.xyzw vf3,vf1,Q
-  msg p.s(2) : Error : Unrecognised opcode "vmaxq"
+  msg p.s(2) : Error : Unrecognised opcode "vmaxq", "vmaxq.xyzw vf3,vf1,Q"
   exit 3
 vmini.xyzw vf3,vf1,I
   exit 0
   object 420
 vmini.xyzw vf3,vf1,Q
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "vmini.xyzw"
   exit 3
 vminii.xyzw vf3,vf1,I
   exit 0
   object 420
 vminiq.xyzw vf3,vf1,Q
-  msg p.s(2) : Error : Unrecognised opcode "vminiq"
+  msg p.s(2) : Error : Unrecognised opcode "vminiq", "vminiq.xyzw vf3,vf1,Q"
   exit 3
 vadda.xyzw ACC,vf1,I
   exit 0

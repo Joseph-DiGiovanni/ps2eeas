@@ -1,44 +1,44 @@
 lwc1 $vf1,4($3)
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "lwc1 $vf1,4($3)"
   exit 3
 add.s $f0,$vf1,$f2
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "add.s"
   exit 3
 mtc1 $2,$vf1
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "mtc1 $2,$vf1"
   exit 3
 mov.s $vf1,$f2
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "mov.s"
   exit 3
 c.eq.s $vi1,$f2
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "c.eq.s"
   exit 3
 swc1 $vi1,0($3)
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "swc1 $vi1,0($3)"
   exit 3
 add.s $vf0,$f1,$f2
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "add.s"
   exit 3
 mfc1 $2,$VF1
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "mfc1 $2,$VF1"
   exit 3
 lwc1 $vf31,0($3)
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "lwc1 $vf31,0($3)"
   exit 3
 addu $f1,$2,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "addu $f1,$2,$3"
   exit 3
 addu $2,$f1,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "addu $2,$f1,$3"
   exit 3
 lw $f1,0($3)
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "lw $f1,0($3)"
   exit 3
 jr $f1
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "jr $f1"
   exit 3
 mult $f31,$3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "mult $f31,$3"
   exit 3
 .size x,8;x=3
   exit 0

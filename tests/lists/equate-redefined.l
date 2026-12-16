@@ -5,7 +5,7 @@ x=y+4; .word x;x=3;y=7
   exit 0
   object 420
 x=y+4; .word x;x=z+3
-  msg p.s(3) : Error : Failed to evaluate "x"
+  msg p.s(3) : Error : Failed to evaluate "x", "x=z+3"
   exit 3
 x=y+4;y=a; .word x;x=3
   exit 0
@@ -71,77 +71,77 @@ x=y*4; .word -x;y=1
   exit 0
   object 428
 .word bar+(z%0
-  msg p.s(2) : Error : Remainder by zero
+  msg p.s(2) : Error : Remainder by zero, ".word bar+(z%0"
   exit 3
 .word %hi(x*0.0
-  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Error : Cannot perform operation on a floating point value, ".word %hi(x*0.0"
   exit 3
 .word (z/0
-  msg p.s(2) : Error : Division by zero
+  msg p.s(2) : Error : Division by zero, ".word (z/0"
   exit 3
 .word (z/0) x
-  msg p.s(2) : Error : Division by zero
+  msg p.s(2) : Error : Division by zero, ".word (z/0) x"
   exit 3
 .word z/0+(
-  msg p.s(2) : Error : Division by zero
+  msg p.s(2) : Error : Division by zero, ".word z/0+("
   exit 3
 .word 1+(z/0),(
-  msg p.s(2) : Error : Division by zero
+  msg p.s(2) : Error : Division by zero, ".word 1+(z/0),("
   exit 3
 .word (z*0.0+
-  msg p.s(2) : Error : Unexpected end of line in expression
+  msg p.s(2) : Error : Unexpected end of line in expression, ".word (z*0.0+"
   exit 3
 .word (-(z*0.0)
-  msg p.s(2) : Error : Missing / misplaced ')' in expression
+  msg p.s(2) : Error : Missing / misplaced ')' in expression, ".word (-(z*0.0)"
   exit 3
 .word (z>0.5
-  msg p.s(2) : Error : Missing / misplaced ')' in expression
+  msg p.s(2) : Error : Missing / misplaced ')' in expression, ".word (z>0.5"
   exit 3
 .word (z*z
-  msg p.s(2) : Error : Missing / misplaced ')' in expression
+  msg p.s(2) : Error : Missing / misplaced ')' in expression, ".word (z*z"
   exit 3
 .word (z*z)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (5/0
-  msg p.s(2) : Error : Division by zero
+  msg p.s(2) : Error : Division by zero, ".word (5/0"
   exit 3
 .word z<<(
-  msg p.s(2) : Error : Unexpected end of line in expression
+  msg p.s(2) : Error : Unexpected end of line in expression, ".word z<<("
   exit 3
 z=z+1;.word (z
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".word (z"
   exit 3
 z=z+1;.word z+
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".word z+"
   exit 3
 z=z+1;.word (z+1
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".word (z+1"
   exit 3
 z=z+1;.word (z+1)+
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".word (z+1)+"
   exit 3
 z=z+1;.word -z+
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".word -z+"
   exit 3
 x=y+4;.word %lo(%hi(x)
-  msg p.s(3) : Error : Missing / misplaced ')' in expression
+  msg p.s(3) : Error : Missing / misplaced ')' in expression, ".word %lo(%hi(x)"
   exit 3
 .macro m;.endm fwd:
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".endm fwd:"
   exit 3
 .macro m;.endm fwd;nop
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".endm fwd"
   exit 3
 .macro m;.endm x y;bad
-  msg p.s(3) : Error : Unexpected text at end of line
-  msg p.s(4) : Error : Unrecognised opcode "bad"
+  msg p.s(3) : Error : Unexpected text at end of line, ".endm x y"
+  msg p.s(4) : Error : Unrecognised opcode "bad", "bad"
   exit 3
 x=y;y=a==4;.word x;y=5
   exit 0
   object 512
 x=y;y=a==4;.word x
-  msg p.s(4) : Error : Failed to evaluate "y"
+  msg p.s(4) : Error : Failed to evaluate "y", ".word x"
   exit 3
 x=y;y=a*4;.word x;y=5
   exit 0
@@ -159,49 +159,49 @@ x:;x=y;.word x
   exit 0
   object 512
 x=y;y=x+1;.word x
-  msg p.s(4) : Error : Failed to evaluate "y"
+  msg p.s(4) : Error : Failed to evaluate "y", ".word x"
   exit 3
 x=y;y=5;.word x;y=a+6
-  msg p.s(4) : Error : Failed to evaluate "y"
+  msg p.s(4) : Error : Failed to evaluate "y", "y=a+6"
   exit 3
 x=y;.word x;y=a+6;.word x;y=6;.word x
   exit 0
   object 536
 x=y;y=a+6;u=x+1;y=6;.word u
-  msg p.s(6) : Error : Failed to evaluate "u"
+  msg p.s(6) : Error : Failed to evaluate "u", ".word u"
   exit 3
 x=y;z=x;y=a+6;u=z+1;y=6;.word u
-  msg p.s(7) : Error : Failed to evaluate "u"
+  msg p.s(7) : Error : Failed to evaluate "u", ".word u"
   exit 3
  .set noreorder; b 1f; bge $2,0x123456789012345678,1f;1: nop
-  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot, " bge $2,0x123456789012345678,1f"
   exit 3
  bge $2,0x123456789012345678,1f;1: nop
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, " bge $2,0x123456789012345678,1f"
   exit 3
  .set noreorder; b 1f; ble $2,'abcdefghi',1f;1: nop
-  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot, " ble $2,'abcdefghi',1f"
   exit 3
  .set noreorder; b 1f; bge $2,'abcdefghi',1f;1: nop
-  msg p.s(4) : Error : Macro expansion not allowed in a delay slot
+  msg p.s(4) : Error : Macro expansion not allowed in a delay slot, " bge $2,'abcdefghi',1f"
   exit 3
  .set noreorder; b 1f; beq $2,'abcdefghi',1f;1: nop
-  msg p.s(4) : Error : Illegal addressing mode
+  msg p.s(4) : Error : Illegal addressing mode, " beq $2,'abcdefghi',1f"
   exit 3
  bge $2,'abcdefghi',1f;1: nop
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, " bge $2,'abcdefghi',1f"
   exit 3
  .set noreorder; .set nomacro; b 1f; bge $2,'abcdefghi',1f;1: nop
-  msg p.s(5) : Error : Macro expansion is disabled
+  msg p.s(5) : Error : Macro expansion is disabled, " bge $2,'abcdefghi',1f"
   exit 3
  .set nomacro; bge $2,'abcdefghi',1f;1: nop
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, " bge $2,'abcdefghi',1f"
   exit 3
 t=%hi(x); addiu $2,$3,t;t=5;x=0x18000
   exit 0
   object 420
  li. $f1,1
-  msg p.s(2) : Error : Unrecognised opcode
+  msg p.s(2) : Error : Unrecognised opcode, " li."
   exit 3
 x=3; .weakext x
   exit 0

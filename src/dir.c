@@ -739,6 +739,14 @@ static void d_fill(const char *p)
     dir_check_end(p);
 }
 
+/* The end of the unit at P. */
+static const char *unit_end(const char *p)
+{
+    while (*p && !is_blank((unsigned char)*p))
+        p++;
+    return p;
+}
+
 /* The unit .dc, .dcb and .ds name at the start of their operand text
    *P, which goes past it: .B, .W (the default), .L, .S (single), .D
    or, for .dc only, .X (double).  The text is checked by dc_size. */
@@ -746,9 +754,12 @@ static const char *dc_unit(const char **p)
 {
     const char *unit = *p;
     if (*unit == '.') {
-        while (**p && !is_blank((unsigned char)**p))
+        *p = unit_end(unit);
+        /* The statement ends with it. */
+        if (**p) {
             (*p)++;
-        skip_blanks(p);
+            input_end_statement(*p - 1);
+        }
     }
     return unit;
 }
@@ -1329,6 +1340,12 @@ int dir_run_section(const char *name, size_t len, const char *args)
 int dir_exists(const char *name, size_t len)
 {
     return find(name, len) != NULL;
+}
+
+const char *dir_unit_end(const char *name, size_t len)
+{
+    const struct directive *d = name[len] == '.' ? find(name, len) : NULL;
+    return d && (d->fn == d_dc || d->fn == d_dcb || d->fn == d_ds) ? unit_end(name + len) : NULL;
 }
 
 int dir_run(const char *name, size_t len, const char *args)

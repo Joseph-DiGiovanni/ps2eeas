@@ -1,5 +1,6 @@
 # A suffix may stand apart from a mnemonic that takes one: blanks then a
-# word starting with "." join it ("add .s", "s .equstr").
+# word starting with "." join it ("add .s", "s .equstr"); messages quote
+# the statement up to that word.
 s .equstr "abc"
 s .equstr abc
 s .equ 5

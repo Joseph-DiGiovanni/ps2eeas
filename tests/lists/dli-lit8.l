@@ -14,7 +14,7 @@ dli $2,r+4
   exit 0
   object 420
 .set nomacro;dli $2,0x12345
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "dli $2,0x12345"
   exit 3
 .set nomacro;dli $2,%hi(r)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -29,7 +29,7 @@ dli $2,r+4
   exit 0
   object 652
 .set nomacro;dla $2,r
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "dla $2,r"
   exit 3
 dla $2,r
   exit 0

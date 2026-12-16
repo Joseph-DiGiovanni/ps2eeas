@@ -14,10 +14,10 @@
   exit 0
   object 424
 .rept 2;.word 1;.endm
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .rept 2;.word 1;.endif
-  msg p.s(4) : Error : Unexpected .endif
+  msg p.s(4) : Error : Unexpected .endif, ".endif"
   exit 3
 .rept 2;.word 1
   exit 0
@@ -26,34 +26,34 @@
   exit 0
   object 352
 .rept 2 x;.word 1;.endr
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".rept 2 x"
   exit 3
 .rept 2,3;.word 1;.endr
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".rept 2,3"
   exit 3
 .rept x;.word 1;.endr
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .endr
+  msg p.s(2) : Error : Constant integer expression required, ".rept x"
+  msg p.s(4) : Error : Unexpected .endr, ".endr"
   exit 3
 .rept 1.5;.word 1;.endr
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .endr
+  msg p.s(2) : Error : Constant integer expression required, ".rept 1.5"
+  msg p.s(4) : Error : Unexpected .endr, ".endr"
   exit 3
 .rept 'a'/32;.word 1;.endr
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".rept 'a'/32"
   exit 3
 .rept y;.word 1;.endr;y=2
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .endr
+  msg p.s(2) : Error : Constant integer expression required, ".rept y"
+  msg p.s(4) : Error : Unexpected .endr, ".endr"
   exit 3
 y=2;.rept y;.word 1;.endr
   exit 0
   object 424
 .endr
-  msg p.s(2) : Error : Unexpected .endr
+  msg p.s(2) : Error : Unexpected .endr, ".endr"
   exit 3
 .endr x
-  msg p.s(2) : Error : Unexpected .endr
+  msg p.s(2) : Error : Unexpected .endr, ".endr x"
   exit 3
 .rept 2;.rept 2;.word 1;.endr;.endr
   exit 0
@@ -62,7 +62,7 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 424
 .rept 2;x:;.endr
-  msg p.s(3) : Error : Label x multiply defined
+  msg p.s(3) : Error : Label x multiply defined, "x:"
   exit 3
 .rept 2;1:;.endr;.word 1b
   exit 0
@@ -77,32 +77,32 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 424
 .rept 2;.endif;.endr
-  msg p.s(3) : Error : Unexpected .endif
-  msg p.s(3) : Error : Unexpected .endif
+  msg p.s(3) : Error : Unexpected .endif, ".endif"
+  msg p.s(3) : Error : Unexpected .endif, ".endif"
   exit 3
 .rept 2;.else;.endr
-  msg p.s(3) : Error : Unexpected .else
-  msg p.s(3) : Error : Unexpected .else
+  msg p.s(3) : Error : Unexpected .else, ".else"
+  msg p.s(3) : Error : Unexpected .else, ".else"
   exit 3
 .rept 2;.exitm;.word 1;.endr
-  msg p.s(3) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Not legal outside macro expansion
+  msg p.s(3) : Error : Not legal outside macro expansion, ".exitm"
+  msg p.s(3) : Error : Not legal outside macro expansion, ".exitm"
   exit 3
 .rept 2;.mexit;.word 1;.endr
-  msg p.s(3) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Not legal outside macro expansion
+  msg p.s(3) : Error : Not legal outside macro expansion, ".mexit"
+  msg p.s(3) : Error : Not legal outside macro expansion, ".mexit"
   exit 3
 .rept 2;"x";.endr
-  msg p.s(3) : Error : Syntax Error
-  msg p.s(3) : Error : Syntax Error
+  msg p.s(3) : Error : Syntax Error, ""x""
+  msg p.s(3) : Error : Syntax Error, ""x""
   exit 3
 .rept 2;.word \1;.endr
-  msg p.s(3) : Error : Syntax error in expression
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \1"
+  msg p.s(3) : Error : Syntax error in expression, ".word \1"
   exit 3
 .rept 2;.macro m;.endm;.endr
-  msg p.s(3) : Error : Attempt to redefine m as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(3) : Error : Attempt to redefine m as a macro, ".macro m"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .rept 2;.macro m;.endr;.endm
   exit 0
@@ -111,12 +111,12 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 352
 .rept 2;.bogus;.endr
-  msg p.s(3) : Error : Unrecognised opcode ".bogus"
-  msg p.s(3) : Error : Unrecognised opcode ".bogus"
+  msg p.s(3) : Error : Unrecognised opcode ".bogus", ".bogus"
+  msg p.s(3) : Error : Unrecognised opcode ".bogus", ".bogus"
   exit 3
 .rept 2;nop x;.endr
-  msg p.s(3) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, "nop x"
+  msg p.s(3) : Error : Unexpected text at end of line, "nop x"
   exit 3
 .rept 0x100000002;.word 1;.endr
   exit 0
@@ -134,11 +134,11 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 420
 .rept 2;.endr;.endr
-  msg p.s(4) : Error : Unexpected .endr
+  msg p.s(4) : Error : Unexpected .endr, ".endr"
   exit 3
 .rept 2;.end;.endr
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(3) : Error : Illegal name specified
+  msg p.s(3) : Error : Illegal name specified, ".end"
+  msg p.s(3) : Error : Illegal name specified, ".end"
   exit 3
 .rept 2;.word 1 # .endr;.endr
   exit 0
@@ -147,61 +147,61 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 428
 .rept 2;.endrx;.endr
-  msg p.s(3) : Error : Unrecognised opcode ".endrx"
-  msg p.s(3) : Error : Unrecognised opcode ".endrx"
+  msg p.s(3) : Error : Unrecognised opcode ".endrx", ".endrx"
+  msg p.s(3) : Error : Unrecognised opcode ".endrx", ".endrx"
   exit 3
 .rept 2;.endr2;.word 1
-  msg p.s(3) : Error : Unrecognised opcode ".endr2"
+  msg p.s(3) : Error : Unrecognised opcode ".endr2", ".endr2"
   exit 3
 .rept 2;.endrep;.word 1
-  msg p.s(3) : Error : Unrecognised opcode ".endrep"
+  msg p.s(3) : Error : Unrecognised opcode ".endrep", ".endrep"
   exit 3
 .irp x,1,2;.word x;.endr
-  msg p.s(3) : Error : Illegal use of string in expression
-  msg p.s(3) : Error : Illegal use of string in expression
+  msg p.s(3) : Error : Illegal use of string in expression, ".word x"
+  msg p.s(3) : Error : Illegal use of string in expression, ".word x"
   exit 3
 .irp x,1,2;.word \x;.endr
   exit 0
   object 424
 .irp x;.word \x;.endr
-  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(3) : Error : Unexpected end of line in expression, ".word"
   exit 3
 .irp x,;.word \x;.endr
-  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(3) : Error : Unexpected end of line in expression, ".word"
   exit 3
 .irp x 1,2;.word \x;.endr
-  msg p.s(2) : Error : Expected comma after name
-  msg p.s(3) : Error : Syntax error in expression
-  msg p.s(4) : Error : Unexpected .endr
+  msg p.s(2) : Error : Expected comma after name, ".irp x 1,2"
+  msg p.s(3) : Error : Syntax error in expression, ".word \x"
+  msg p.s(4) : Error : Unexpected .endr, ".endr"
   exit 3
 .irp x,1 2;.word \x;.endr
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".word 1 2"
   exit 3
 .irp x,(1,2);.word \x;.endr
-  msg p.s(3) : Error : Missing / misplaced ')' in expression
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Missing / misplaced ')' in expression, ".word (1"
+  msg p.s(3) : Error : Unexpected text at end of line, ".word 2)"
   exit 3
 .irp x,<1,2>;.word \x;.endr
-  msg p.s(3) : Error : Syntax error in expression
-  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word <1"
+  msg p.s(3) : Error : Unexpected end of line in expression, ".word 2>"
   exit 3
 .irp x,"1,2";.word \x;.endr
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".word 2""
   exit 3
 .irp x,1,,2;.word \x+0;.endr
   exit 0
   object 428
 .irp 1,2;.word 1;.endr
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .endr
+  msg p.s(2) : Error : Illegal name specified, ".irp 1,2"
+  msg p.s(4) : Error : Unexpected .endr, ".endr"
   exit 3
 .irp $3,1;.word 1;.endr
-  msg p.s(2) : Error : Symbol $3 is already defined
-  msg p.s(4) : Error : Unexpected .endr
+  msg p.s(2) : Error : Symbol $3 is already defined, ".irp $3,1"
+  msg p.s(4) : Error : Unexpected .endr, ".endr"
   exit 3
 .irp x,1,2;.word \y;.endr
-  msg p.s(3) : Error : Syntax error in expression
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \y"
+  msg p.s(3) : Error : Syntax error in expression, ".word \y"
   exit 3
 .irp x,1,2;.word \x\x;.endr
   exit 0
@@ -222,7 +222,7 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 424
 .irpc x,1,2;.word \x;.endr
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word ,"
   exit 3
 .irpc x,"12";.word \x;.endr
   exit 0
@@ -237,19 +237,19 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 432
 .irp x,1,2;.word \x;.endm
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .irp xy,1;.word \xy;.endr
   exit 0
   object 420
 .irp xy,1;.word \x;.endr
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \x"
   exit 3
 .irp X,1;.word \x;.endr
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \x"
   exit 3
 .irp x,1;.word \X;.endr
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \X"
   exit 3
 .irp x,1;.ascii "\x";.endr
   exit 0
@@ -258,26 +258,26 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 420
 .irp x,1;.word \x\();.endr
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".word 1\()"
   exit 3
 .irp x,1;.word \(x);.endr
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \(x)"
   exit 3
 .irp x,1;.word \@;.endr
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \@"
   exit 3
 .rept 2;.word \@;.endr
-  msg p.s(3) : Error : Syntax error in expression
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \@"
+  msg p.s(3) : Error : Syntax error in expression, ".word \@"
   exit 3
 .irp x,1;.word \0;.endr
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \0"
   exit 3
 .irp x,1;.word \1;.endr
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \1"
   exit 3
 .irp x,1;.word \\x;.endr
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \1"
   exit 3
 .macro m;.word 1;.endm;m;m
   exit 0
@@ -292,7 +292,7 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 420
 .macro m a;.word a;.endm;m 3
-  msg p.s(3) : Error : Illegal use of macro parameter in expression
+  msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a"
   msg   in macro called from p.s(5)
   exit 3
 .macro m a,b;.word \a,\b;.endm;m 3,4
@@ -305,7 +305,7 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 424
 .macro m a,b;.word \a,\b;.endm;m 3
-  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(3) : Error : Unexpected end of line in expression, ".word 3,"
   msg   in macro called from p.s(5)
   exit 3
 .macro m a,b;.word \a+0,\b+0;.endm;m 3
@@ -330,7 +330,7 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 420
 .macro m;.word \0;.endm;m 3
-  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(3) : Error : Unexpected end of line in expression, ".word"
   msg   in macro called from p.s(5)
   exit 3
 .macro m;.word \@;.endm;m;m
@@ -343,7 +343,7 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 496
 .macro m;.word \narg;.endm;m 3,4
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \narg"
   msg   in macro called from p.s(5)
   exit 3
 .macro m a;.exitm;.word 1;.endm;m 1
@@ -353,38 +353,38 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 352
 .macro m a;.word 2;.exitm x;.word 1;.endm;m 1
-  msg p.s(7) : Error : Unexpected text at end of line
+  msg p.s(7) : Error : Unexpected text at end of line, ".exitm x"
   exit 3
 .macro m;.endm;.macro m;.endm
-  msg p.s(4) : Error : Attempt to redefine m as a macro
-  msg p.s(5) : Error : Not legal outside macro expansion
+  msg p.s(4) : Error : Attempt to redefine m as a macro, ".macro m"
+  msg p.s(5) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro m;.endm;.purgem m;.macro m;.endm
   exit 0
   object 352
 .macro m;.endm;.purgem m;m
-  msg p.s(5) : Error : Unrecognised opcode "m"
+  msg p.s(5) : Error : Unrecognised opcode "m", "m"
   exit 3
 .macro m;.endm;.purgem m;.purgem m
-  msg p.s(5) : Error : m is not a macro
+  msg p.s(5) : Error : m is not a macro, ".purgem m"
   exit 3
 .purgem x
-  msg p.s(2) : Error : x is not a macro
+  msg p.s(2) : Error : x is not a macro, ".purgem x"
   exit 3
 .purgem 1
-  msg p.s(2) : Error : Illegal name specified
+  msg p.s(2) : Error : Illegal name specified, ".purgem 1"
   exit 3
 .purgem m x
-  msg p.s(2) : Error : m is not a macro
+  msg p.s(2) : Error : m is not a macro, ".purgem m x"
   exit 3
 .macro m;.endm;.purgem m x
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line, ".purgem m x"
   exit 3
 .macro nop;.word 7;.endm;nop
   exit 0
   object 420
 .macro addu;.word 7;.endm;addu
-  msg p.s(5) : Error : Unexpected end of line in expression
+  msg p.s(5) : Error : Unexpected end of line in expression, "addu"
   exit 3
 .macro word;.word 7;.endm;word
   exit 0
@@ -405,8 +405,8 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 420
 .macro 1m;.endm
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(3) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Illegal name specified, ".macro 1m"
+  msg p.s(3) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro m$;.endm
   exit 0
@@ -418,16 +418,16 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 420
 .macro m;.endm x
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".endm x"
   exit 3
 .macro m;.endm;.endm
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .endm
-  msg p.s(2) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .endm x
-  msg p.s(2) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Not legal outside macro expansion, ".endm x"
   exit 3
 .macro m;.macro n;.word 2;.endm;.word 1;.endm;m;n
   exit 0
@@ -448,34 +448,34 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 420
 .macro m;.word 1;nop x;.endm;m;m
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line, "nop x"
   msg   in macro called from p.s(6)
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line, "nop x"
   msg   in macro called from p.s(7)
   exit 3
 .macro m;.word 1;.endm;m;nop x
-  msg p.s(6) : Error : Unexpected text at end of line
+  msg p.s(6) : Error : Unexpected text at end of line, "nop x"
   exit 3
 .macro m;.word \a;.endm;m
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \a"
   msg   in macro called from p.s(5)
   exit 3
 .macro m a;.word \a;.endm;m "1,2"
   exit 0
   object 420
 .macro m a;.word \a;.endm;m <1,2>
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word <1"
   msg   in macro called from p.s(5)
   exit 3
 .macro m a;.word \a;.endm;m (1,2)
-  msg p.s(3) : Error : Missing / misplaced ')' in expression
+  msg p.s(3) : Error : Missing / misplaced ')' in expression, ".word (1"
   msg   in macro called from p.s(5)
   exit 3
 .macro m a;.ascii "\a";.endm;m xyz
   exit 0
   object 420
 .macro m a;.ascii "\a";.endm;m "xyz"
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ascii ""xyz"""
   msg   in macro called from p.s(5)
   exit 3
 .macro m a;.word \a;.endm;m  5
@@ -485,12 +485,12 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 420
 .macro m a,b;.word \a;.word \b;.endm;m ,6
-  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(3) : Error : Unexpected end of line in expression, ".word"
   msg   in macro called from p.s(6)
   exit 3
 .macro m a,a;.endm
-  msg p.s(2) : Error : Parameter name a repeated
-  msg p.s(3) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Parameter name a repeated, ".macro m a,a"
+  msg p.s(3) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro m a,;.endm
   exit 0
@@ -505,20 +505,20 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 420
 .macro m a:req;.word \a;.endm;m
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(3) : Error : Syntax error in expression
-  msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(5) : Error : Unrecognised opcode "m"
+  msg p.s(2) : Error : Illegal name specified, ".macro m a:req"
+  msg p.s(3) : Error : Syntax error in expression, ".word \a"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
+  msg p.s(5) : Error : Unrecognised opcode "m", "m"
   exit 3
 .macro m a:vararg;.word \a;.endm;m 1,2
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(3) : Error : Syntax error in expression
-  msg p.s(4) : Error : Not legal outside macro expansion
-  msg p.s(5) : Error : Unrecognised opcode "m"
+  msg p.s(2) : Error : Illegal name specified, ".macro m a:vararg"
+  msg p.s(3) : Error : Syntax error in expression, ".word \a"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
+  msg p.s(5) : Error : Unrecognised opcode "m", "m 1,2"
   exit 3
 .macro m 1;.endm
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(3) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Illegal name specified, ".macro m 1"
+  msg p.s(3) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro m a;x\a:;.endm;m 1;.word x1
   exit 0
@@ -527,25 +527,25 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 420
 .macro m a;.word \ab;.endm;m 2
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \ab"
   msg   in macro called from p.s(5)
   exit 3
 .macro m ab;.word \a;.endm;m 2
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \a"
   msg   in macro called from p.s(5)
   exit 3
 .macro m a;.word \A;.endm;m 2
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \A"
   msg   in macro called from p.s(5)
   exit 3
 .macro m;.word 1
-  msg p.s(2) : Error : Unexpected end of file search for end of macro definition
+  msg p.s(2) : Error : Unexpected end of file search for end of macro definition, ".word 1"
   exit 3
 .macro m
-  msg p.s(2) : Error : Unexpected end of file search for end of macro definition
+  msg p.s(2) : Error : Unexpected end of file search for end of macro definition, ".macro m"
   exit 3
 .macro
-  msg p.s(2) : Error : Illegal name specified
+  msg p.s(2) : Error : Illegal name specified, ".macro"
   exit 3
 .macro m;"x";.endm
   exit 0
@@ -569,15 +569,15 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 424
 .macro m a;.ifb \a;.word 1;.endif;.endm;m
-  msg p.s(3) : Error : Unrecognised opcode ".ifb"
+  msg p.s(3) : Error : Unrecognised opcode ".ifb", ".ifb"
   msg   in macro called from p.s(7)
-  msg p.s(5) : Error : Unexpected .endif
+  msg p.s(5) : Error : Unexpected .endif, ".endif"
   msg   in macro called from p.s(7)
   exit 3
 .macro m a;.ifnb \a;.word 1;.endif;.endm;m 1
-  msg p.s(3) : Error : Unrecognised opcode ".ifnb"
+  msg p.s(3) : Error : Unrecognised opcode ".ifnb", ".ifnb 1"
   msg   in macro called from p.s(7)
-  msg p.s(5) : Error : Unexpected .endif
+  msg p.s(5) : Error : Unexpected .endif, ".endif"
   msg   in macro called from p.s(7)
   exit 3
 .macro m;.word 1;.endm;x: m
@@ -587,42 +587,42 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 436
 .macro m;x:;.endm;m;m
-  msg p.s(3) : Error : Label x multiply defined
+  msg p.s(3) : Error : Label x multiply defined, "x:"
   msg   in macro called from p.s(6)
   exit 3
 .macro m;1:;.word 1b;.endm;m;m
   exit 0
   object 488
 .irp x,1;.endr;.word x
-  msg p.s(4) : Error : Illegal use of string in expression
+  msg p.s(4) : Error : Illegal use of string in expression, ".word x"
   exit 3
 .irp x,1;.endr;.irp x,2;.word \x;.endr
   exit 0
   object 420
 x:;.irp x,1;.word \x;.endr
-  msg p.s(3) : Error : Symbol x is already defined
-  msg p.s(4) : Error : Syntax error in expression
-  msg p.s(5) : Error : Unexpected .endr
+  msg p.s(3) : Error : Symbol x is already defined, ".irp x,1"
+  msg p.s(4) : Error : Syntax error in expression, ".word \x"
+  msg p.s(5) : Error : Unexpected .endr, ".endr"
   exit 3
 x=3;.irp x,1;.word \x;.endr
-  msg p.s(3) : Error : Symbol x is already defined
-  msg p.s(4) : Error : Syntax error in expression
-  msg p.s(5) : Error : Unexpected .endr
+  msg p.s(3) : Error : Symbol x is already defined, ".irp x,1"
+  msg p.s(4) : Error : Syntax error in expression, ".word \x"
+  msg p.s(5) : Error : Unexpected .endr, ".endr"
   exit 3
 .irp x,1;.endr;x:
-  msg p.s(4) : Error : Label x multiply defined
+  msg p.s(4) : Error : Label x multiply defined, "x:"
   exit 3
 .irp x,1;.endr;x=3;.word x
   exit 0
   object 420
 .irp x,1;.word x+1;.endr
-  msg p.s(3) : Error : Illegal use of string in expression
+  msg p.s(3) : Error : Illegal use of string in expression, ".word x+1"
   exit 3
 .irp x,1;nop;.endr;.globl x
   exit 0
   object 420
 .irpc x,1;.endr;.word x
-  msg p.s(4) : Error : Illegal use of string in expression
+  msg p.s(4) : Error : Illegal use of string in expression, ".word x"
   exit 3
 .irp x,1;.word \x;.endr;.irp x,1;.word \x;.endr
   exit 0
@@ -643,7 +643,7 @@ x=3;.irp x,1;.word \x;.endr
   exit 0
   object 420
 .macro m,a;.word \a;.endm;m 1
-  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(3) : Error : Unexpected end of line in expression, ".word"
   msg   in macro called from p.s(5)
   exit 3
 .macro m a b,c;.word \a,\b,\c;.endm;m 1,2,3
@@ -677,7 +677,7 @@ x=3;.irp x,1;.word \x;.endr
   exit 0
   object 420
 .macro m a;.word \a;.endm;m \a
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word \a"
   msg   in macro called from p.s(5)
   exit 3
 .macro m;.word \9;.endm;m 1,2,3,4,5,6,7,8,9
@@ -702,26 +702,26 @@ x=3;.irp x,1;.word \x;.endr
   exit 0
   object 420
 .macro m a;.word \a;.endm;m;m 1;m
-  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(3) : Error : Unexpected end of line in expression, ".word"
   msg   in macro called from p.s(5)
-  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(3) : Error : Unexpected end of line in expression, ".word"
   msg   in macro called from p.s(7)
   exit 3
 .macro m;.word 1;.endm;M;m;mM
-  msg p.s(7) : Error : Unrecognised opcode "mm"
+  msg p.s(7) : Error : Unrecognised opcode "mm", "mm"
   exit 3
 .macro m;.word 1;.endm;.m
-  msg p.s(5) : Error : Unrecognised opcode ".m"
+  msg p.s(5) : Error : Unrecognised opcode ".m", ".m"
   exit 3
 .macro .m;.word 1;.endm;.m
   exit 0
   object 420
 .macro .m;.word 1;.endm;m
-  msg p.s(5) : Error : Unrecognised opcode "m"
+  msg p.s(5) : Error : Unrecognised opcode "m", "m"
   exit 3
 .macro .text;.word 1;.endm;.text
-  msg p.s(2) : Error : Attempt to redefine .text as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Attempt to redefine .text as a macro, ".macro .text"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro m.x;.word 1;.endm;m.x
   exit 0
@@ -736,36 +736,36 @@ x=3;.irp x,1;.word \x;.endr
   exit 0
   object 492
 .macro lw;.word 1;.endm;lw
-  msg p.s(5) : Error : Unexpected end of line in expression
+  msg p.s(5) : Error : Unexpected end of line in expression, "lw"
   exit 3
 .macro li;.word 1;.endm;li
-  msg p.s(5) : Error : Unexpected end of line in expression
+  msg p.s(5) : Error : Unexpected end of line in expression, "li"
   exit 3
 .macro b;.word 1;.endm;b
-  msg p.s(5) : Error : Unexpected end of line in expression
+  msg p.s(5) : Error : Unexpected end of line in expression, "b"
   exit 3
 .macro vadd;.word 1;.endm;vadd
-  msg p.s(5) : Error : Illegal addressing mode
+  msg p.s(5) : Error : Illegal addressing mode, "vadd"
   exit 3
 .macro foo;.word 1;.endm;foo:
-  msg p.s(5) : Error : Label foo multiply defined
+  msg p.s(5) : Error : Label foo multiply defined, "foo:"
   exit 3
 .macro m;.word 1;.endm;x: m;.word x
   exit 0
   object 496
 .macro m;.endm;.macro M;.endm
-  msg p.s(4) : Error : Attempt to redefine m as a macro
-  msg p.s(5) : Error : Not legal outside macro expansion
+  msg p.s(4) : Error : Attempt to redefine m as a macro, ".macro m"
+  msg p.s(5) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro m;.endm;.purgem M;m
-  msg p.s(4) : Error : M is not a macro
+  msg p.s(4) : Error : M is not a macro, ".purgem M"
   exit 3
 .macro m;.endm;.purgem m,n
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line, ".purgem m,n"
   exit 3
 .macro m;.endm;.macro n;.endm;.purgem m,n;m
-  msg p.s(6) : Error : Unexpected text at end of line
-  msg p.s(7) : Error : Unrecognised opcode "m"
+  msg p.s(6) : Error : Unexpected text at end of line, ".purgem m,n"
+  msg p.s(7) : Error : Unrecognised opcode "m", "m"
   exit 3
 .macro m a;.word \a;.endm;.rept 2;m 1;.endr
   exit 0
@@ -789,31 +789,31 @@ x=3;.irp x,1;.word \x;.endr
   exit 0
   object 420
 .rept 2;.exitm;.endr
-  msg p.s(3) : Error : Not legal outside macro expansion
-  msg p.s(3) : Error : Not legal outside macro expansion
+  msg p.s(3) : Error : Not legal outside macro expansion, ".exitm"
+  msg p.s(3) : Error : Not legal outside macro expansion, ".exitm"
   exit 3
 .word 1;.macro m
-  msg p.s(3) : Error : Unexpected end of file search for end of macro definition
+  msg p.s(3) : Error : Unexpected end of file search for end of macro definition, ".macro m"
   exit 3
 .macro m;nop x;.endm;m;.rept 2;m;.endr
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, "nop x"
   msg   in macro called from p.s(5)
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, "nop x"
   msg   in macro called from p.s(7)
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, "nop x"
   msg   in macro called from p.s(7)
   exit 3
 .macro m;.rept 2;nop x;.endr;.endm;m
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line, "nop x"
   msg   in macro called from p.s(7)
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line, "nop x"
   msg   in macro called from p.s(7)
   exit 3
 .macro m;nop x;.endm;.macro n;.rept 2;m;.endr;.endm;n
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, "nop x"
   msg   in macro called from p.s(7)
   msg   in macro called from p.s(10)
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, "nop x"
   msg   in macro called from p.s(7)
   msg   in macro called from p.s(10)
   exit 3
@@ -824,17 +824,17 @@ x=3;.irp x,1;.word \x;.endr
   exit 0
   object 428
 .macro m;.fail 600;.endm;m
-  msg p.s(3) : Warning : .fail 600
+  msg p.s(3) : Warning : .fail 600, ".fail 600"
   msg   in macro called from p.s(5)
   exit 0
   object 352
 .macro m;.err;.endm;m
-  msg p.s(3) : Error : .err directive
+  msg p.s(3) : Error : .err directive, ".err"
   msg   in macro called from p.s(5)
   exit 3
 .macro m;.endm;.rept 2;.endm;.endr
-  msg p.s(5) : Error : Not legal outside macro expansion
-  msg p.s(5) : Error : Not legal outside macro expansion
+  msg p.s(5) : Error : Not legal outside macro expansion, ".endm"
+  msg p.s(5) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro .byte;.word 7;.endm
   exit 0
@@ -864,16 +864,16 @@ x=3;.irp x,1;.word \x;.endr
   exit 0
   object 352
 .macro .data;.word 7;.endm
-  msg p.s(2) : Error : Attempt to redefine .data as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Attempt to redefine .data as a macro, ".macro .data"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro .text;.word 7;.endm
-  msg p.s(2) : Error : Attempt to redefine .text as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Attempt to redefine .text as a macro, ".macro .text"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro .bss;.word 7;.endm
-  msg p.s(2) : Error : Attempt to redefine .bss as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Attempt to redefine .bss as a macro, ".macro .bss"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro .globl;.word 7;.endm
   exit 0
@@ -918,12 +918,12 @@ x=3;.irp x,1;.word \x;.endr
   exit 0
   object 352
 .macro .rdata;.word 7;.endm
-  msg p.s(2) : Error : Attempt to redefine .rdata as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Attempt to redefine .rdata as a macro, ".macro .rdata"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro .sdata;.word 7;.endm
-  msg p.s(2) : Error : Attempt to redefine .sdata as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Attempt to redefine .sdata as a macro, ".macro .sdata"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro .comm;.word 7;.endm
   exit 0
@@ -980,12 +980,12 @@ x=3;.irp x,1;.word \x;.endr
   exit 0
   object 352
 .macro .sbss;.word 7;.endm
-  msg p.s(2) : Error : Attempt to redefine .sbss as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Attempt to redefine .sbss as a macro, ".macro .sbss"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro .lit4;.word 7;.endm
-  msg p.s(2) : Error : Attempt to redefine .lit4 as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Attempt to redefine .lit4 as a macro, ".macro .lit4"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro .err;.word 7;.endm
   exit 0
@@ -1033,45 +1033,45 @@ x=3;.irp x,1;.word \x;.endr
   exit 0
   object 352
 x:;.macro x;.endm
-  msg p.s(3) : Error : Attempt to redefine x as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(3) : Error : Attempt to redefine x as a macro, ".macro x"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 x=1;.macro x;.endm
-  msg p.s(3) : Error : Attempt to redefine x as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(3) : Error : Attempt to redefine x as a macro, ".macro x"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .globl x;.macro x;.endm
   exit 0
   object 352
 .extern x;.macro x;.endm
-  msg p.s(3) : Error : Attempt to redefine x as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(3) : Error : Attempt to redefine x as a macro, ".macro x"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .comm x,4;.macro x;.endm
-  msg p.s(3) : Error : Attempt to redefine x as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(3) : Error : Attempt to redefine x as a macro, ".macro x"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .irp x,1;.endr;.macro x;.endm
-  msg p.s(4) : Error : Attempt to redefine x as a macro
-  msg p.s(5) : Error : Not legal outside macro expansion
+  msg p.s(4) : Error : Attempt to redefine x as a macro, ".macro x"
+  msg p.s(5) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro .rodata;.endm
-  msg p.s(2) : Error : Attempt to redefine .rodata as a macro
-  msg p.s(3) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Attempt to redefine .rodata as a macro, ".macro .rodata"
+  msg p.s(3) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro .lit8;.endm
-  msg p.s(2) : Error : Attempt to redefine .lit8 as a macro
-  msg p.s(3) : Error : Not legal outside macro expansion
+  msg p.s(2) : Error : Attempt to redefine .lit8 as a macro, ".macro .lit8"
+  msg p.s(3) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro .comment;.endm
   exit 0
   object 352
 .section .foo;.macro .foo;.endm
-  msg p.s(3) : Error : Attempt to redefine .foo as a macro
-  msg p.s(4) : Error : Not legal outside macro expansion
+  msg p.s(3) : Error : Attempt to redefine .foo as a macro, ".macro .foo"
+  msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .macro .foo;.endm;.section .foo
-  msg p.s(4) : Error : Illegal section name specified
+  msg p.s(4) : Error : Illegal section name specified, ".section .foo"
   exit 3
 .macro x;.endm;x=1
   exit 0
@@ -1080,11 +1080,11 @@ x=1;.macro x;.endm
   exit 0
   object 352
 .macro x;.endm;.word x
-  msg p.s(4) : Error : Illegal use of macro in expression
+  msg p.s(4) : Error : Illegal use of macro in expression, ".word x"
   exit 3
 .macro x;.endm;.irp x,1;.endr
-  msg p.s(4) : Error : Symbol x is already defined
-  msg p.s(5) : Error : Unexpected .endr
+  msg p.s(4) : Error : Symbol x is already defined, ".irp x,1"
+  msg p.s(5) : Error : Unexpected .endr, ".endr"
   exit 3
 .macro x;.endm;.equ x,1
   exit 0
@@ -1099,7 +1099,7 @@ x=1;.macro x;.endm
   exit 0
   object 368
 .macro X;.endm;x:
-  msg p.s(4) : Error : Label x multiply defined
+  msg p.s(4) : Error : Label x multiply defined, "x:"
   exit 3
 .macro $x;.endm;$x
   exit 0

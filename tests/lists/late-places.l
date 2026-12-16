@@ -17,7 +17,7 @@
   exit 0
   object 632
 .file 1"a.c";y=l+4;l:nop
-  msg p.s(5) : Error : Failed to evaluate "y"
+  msg p.s(5) : Error : Failed to evaluate "y", "l:nop"
   exit 3
 .file 1"a.c";y=l;l:nop
   exit 0
@@ -29,7 +29,7 @@
   exit 0
   object 736
 .file 1"a.c";y=q+l;l:nop;q=1
-  msg p.s(6) : Error : Failed to evaluate "y"
+  msg p.s(6) : Error : Failed to evaluate "y", "q=1"
   exit 3
 .file 1;y=q+.;q=1
   exit 0
@@ -53,8 +53,8 @@ y=q+.;q=1;.word y
   exit 0
   object 808
 y=q+l;l:nop;q=1
-  msg p.s(5) : Error : Failed to evaluate "y"
+  msg p.s(5) : Error : Failed to evaluate "y", "q=1"
   exit 3
 y=q-4+l;l:nop;q=4
-  msg p.s(5) : Error : Failed to evaluate "y"
+  msg p.s(5) : Error : Failed to evaluate "y", "q=4"
   exit 3

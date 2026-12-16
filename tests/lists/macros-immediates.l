@@ -59,10 +59,10 @@ sub $2,$3,0x8001
   exit 0
   object 424
 .set noat;addu $2,$2,0x12345
-  msg p.s(3) : Error : Assembler does not have AT register available
+  msg p.s(3) : Error : Assembler does not have AT register available, "addu $2,$2,0x12345"
   exit 3
 .set noat;addiu $2,$2,0x12345
-  msg p.s(3) : Error : Assembler does not have AT register available
+  msg p.s(3) : Error : Assembler does not have AT register available, "addiu $2,$2,0x12345"
   exit 3
 .set noat;addiu $2,$3,0x12345
   exit 0
@@ -89,10 +89,10 @@ addiu $2,$3,%lo(r)
   exit 0
   object 492
 addiu $2,$3,%hi(r)
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs, "addiu $2,$3,%hi(r)"
   exit 3
 lui $2,%hi(r)
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs, "lui $2,%hi(r)"
   exit 3
 ori $2,$3,%lo(r)
   exit 0

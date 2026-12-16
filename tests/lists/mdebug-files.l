@@ -47,33 +47,33 @@ a: nop;.file 2 "y.c";.globl a;.globl b;.file 3 "z.c";b: nop
   exit 0
   object 864
 .ent 0;nop;.end 0
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Illegal name specified
+  msg p.s(3) : Error : Illegal name specified, ".ent 0"
+  msg p.s(5) : Error : Illegal name specified, ".end 0"
   exit 3
 .ent f,3;f: nop;.end f
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ent f,3"
   exit 3
 .ent f;.data;f: .word 0;.text;.end f
   exit 0
   object 772
 .ent f;f: nop;.end g
-  msg p.s(5) : Error : .end name does not match preceding .ent name
-  msg p.s(6) : Error : Missing .end directive at end of file
+  msg p.s(5) : Error : .end name does not match preceding .ent name, ".end g"
+  msg p.s(6) : Error : Missing .end directive at end of file, ".end g"
   exit 3
 .ent f;f: nop;.end
-  msg p.s(5) : Error : Illegal name specified
-  msg p.s(6) : Error : Missing .end directive at end of file
+  msg p.s(5) : Error : Illegal name specified, ".end"
+  msg p.s(6) : Error : Missing .end directive at end of file, ".end"
   exit 3
 .ent f;f: nop;.frame $sp,16,$31,5;.end f
-  msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(5) : Error : Unexpected text at end of line, ".frame $sp,16,$31,5"
   exit 3
 .ent f;f: nop;.frame $fp,16;.end f
-  msg p.s(5) : Error : Missing / misplaced comma
+  msg p.s(5) : Error : Missing / misplaced comma, ".frame $fp,16"
   exit 3
 .ent f;f: nop;.mask 1;.end f
-  msg p.s(5) : Error : Missing / misplaced comma
+  msg p.s(5) : Error : Missing / misplaced comma, ".mask 1"
   exit 3
 .frame $sp,16,$31;.mask 1,2
-  msg p.s(3) : Error : .frame without no corresponding .ent directive
-  msg p.s(4) : Error : .mask without no corresponding .ent directive
+  msg p.s(3) : Error : .frame without no corresponding .ent directive, ".frame $sp,16,$31"
+  msg p.s(4) : Error : .mask without no corresponding .ent directive, ".mask 1,2"
   exit 3

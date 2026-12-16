@@ -11,54 +11,54 @@
   exit 0
   object 424
 .if x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".if x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .if 1+1;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .if 1,2;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".if 1,2"
   exit 3
 .if 1 x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".if 1 x"
   exit 3
 .if (1;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Missing / misplaced ')' in expression
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Missing / misplaced ')' in expression, ".if (1"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .if 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".if 'a'"
   exit 3
 .if 1.5;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".if 1.5"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .if $3;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".if $3"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .if .;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".if ."
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .if . - .;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .if y-x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".if y-x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .if z;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".if z"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .if 1;.word 1;.endif
   exit 0
@@ -79,54 +79,54 @@
   exit 0
   object 424
 .ifeq x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifeq x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifeq 1+1;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .ifeq 1,2;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifeq 1,2"
   exit 3
 .ifeq 1 x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifeq 1 x"
   exit 3
 .ifeq (1;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Missing / misplaced ')' in expression
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Missing / misplaced ')' in expression, ".ifeq (1"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifeq 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifeq 'a'"
   exit 3
 .ifeq 1.5;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifeq 1.5"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifeq $3;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifeq $3"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifeq .;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifeq ."
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifeq . - .;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .ifeq y-x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifeq y-x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifeq z;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifeq z"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifeq 1;.word 1;.endif
   exit 0
@@ -147,54 +147,54 @@
   exit 0
   object 424
 .ifne x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifne x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifne 1+1;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .ifne 1,2;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifne 1,2"
   exit 3
 .ifne 1 x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifne 1 x"
   exit 3
 .ifne (1;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Missing / misplaced ')' in expression
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Missing / misplaced ')' in expression, ".ifne (1"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifne 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifne 'a'"
   exit 3
 .ifne 1.5;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifne 1.5"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifne $3;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifne $3"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifne .;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifne ."
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifne . - .;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .ifne y-x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifne y-x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifne z;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifne z"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifne 1;.word 1;.endif
   exit 0
@@ -215,54 +215,54 @@
   exit 0
   object 424
 .iflt x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".iflt x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .iflt 1+1;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .iflt 1,2;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".iflt 1,2"
   exit 3
 .iflt 1 x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".iflt 1 x"
   exit 3
 .iflt (1;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Missing / misplaced ')' in expression
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Missing / misplaced ')' in expression, ".iflt (1"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .iflt 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".iflt 'a'"
   exit 3
 .iflt 1.5;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".iflt 1.5"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .iflt $3;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".iflt $3"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .iflt .;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".iflt ."
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .iflt . - .;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .iflt y-x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".iflt y-x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .iflt z;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".iflt z"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .iflt 1;.word 1;.endif
   exit 0
@@ -283,54 +283,54 @@
   exit 0
   object 424
 .ifle x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifle x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifle 1+1;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .ifle 1,2;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifle 1,2"
   exit 3
 .ifle 1 x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifle 1 x"
   exit 3
 .ifle (1;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Missing / misplaced ')' in expression
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Missing / misplaced ')' in expression, ".ifle (1"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifle 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifle 'a'"
   exit 3
 .ifle 1.5;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifle 1.5"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifle $3;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifle $3"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifle .;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifle ."
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifle . - .;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .ifle y-x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifle y-x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifle z;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifle z"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifle 1;.word 1;.endif
   exit 0
@@ -351,54 +351,54 @@
   exit 0
   object 424
 .ifgt x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifgt x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifgt 1+1;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .ifgt 1,2;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifgt 1,2"
   exit 3
 .ifgt 1 x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifgt 1 x"
   exit 3
 .ifgt (1;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Missing / misplaced ')' in expression
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Missing / misplaced ')' in expression, ".ifgt (1"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifgt 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifgt 'a'"
   exit 3
 .ifgt 1.5;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifgt 1.5"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifgt $3;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifgt $3"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifgt .;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifgt ."
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifgt . - .;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .ifgt y-x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifgt y-x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifgt z;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifgt z"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifgt 1;.word 1;.endif
   exit 0
@@ -419,54 +419,54 @@
   exit 0
   object 424
 .ifge x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifge x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifge 1+1;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .ifge 1,2;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifge 1,2"
   exit 3
 .ifge 1 x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifge 1 x"
   exit 3
 .ifge (1;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Missing / misplaced ')' in expression
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Missing / misplaced ')' in expression, ".ifge (1"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifge 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifge 'a'"
   exit 3
 .ifge 1.5;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifge 1.5"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifge $3;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifge $3"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifge .;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifge ."
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifge . - .;.word 1;.else;.word 2;.endif;.word 3
   exit 0
   object 424
 .ifge y-x;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifge y-x"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifge z;.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".ifge z"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifge 1;.word 1;.endif
   exit 0
@@ -556,175 +556,175 @@ x=y;.ifdef $3;.word 1;.else;.word 2;.endif
   exit 0
   object 456
 .ifdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifdef 1"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 x=1;.ifdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x:;.ifdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .globl x;.ifdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .extern x;.ifdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,4;.ifdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .lcomm x,4;.ifdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .word x;.ifdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;.ifdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifdef x,y"
   exit 3
 x=1;.ifdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x,y"
   exit 3
 x:;.ifdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x,y"
   exit 3
 .globl x;.ifdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x,y"
   exit 3
 .extern x;.ifdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x,y"
   exit 3
 .comm x,4;.ifdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x,y"
   exit 3
 .lcomm x,4;.ifdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x,y"
   exit 3
 .word x;.ifdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x,y"
   exit 3
 x=y;.ifdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x,y"
   exit 3
 .ifdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifdef x y"
   exit 3
 x=1;.ifdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x y"
   exit 3
 x:;.ifdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x y"
   exit 3
 .globl x;.ifdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x y"
   exit 3
 .extern x;.ifdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x y"
   exit 3
 .comm x,4;.ifdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x y"
   exit 3
 .lcomm x,4;.ifdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x y"
   exit 3
 .word x;.ifdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x y"
   exit 3
 x=y;.ifdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x y"
   exit 3
 .ifdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifdef x+1"
   exit 3
 x=1;.ifdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x+1"
   exit 3
 x:;.ifdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x+1"
   exit 3
 .globl x;.ifdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x+1"
   exit 3
 .extern x;.ifdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x+1"
   exit 3
 .comm x,4;.ifdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x+1"
   exit 3
 .lcomm x,4;.ifdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x+1"
   exit 3
 .word x;.ifdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x+1"
   exit 3
 x=y;.ifdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifdef x+1"
   exit 3
 .ifdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifdef (x)"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 x=1;.ifdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x:;.ifdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .globl x;.ifdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .extern x;.ifdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,4;.ifdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .lcomm x,4;.ifdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .word x;.ifdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;.ifdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifdef .;.word 1;.else;.word 2;.endif
   exit 0
@@ -754,94 +754,94 @@ x=y;.ifdef .;.word 1;.else;.word 2;.endif
   exit 0
   object 456
 .ifdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifdef 1f"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 x=1;.ifdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x:;.ifdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .globl x;.ifdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .extern x;.ifdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,4;.ifdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .lcomm x,4;.ifdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .word x;.ifdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;.ifdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifdef "x""
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 x=1;.ifdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x:;.ifdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .globl x;.ifdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .extern x;.ifdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,4;.ifdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .lcomm x,4;.ifdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .word x;.ifdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;.ifdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifdef z;.word 1;.else;.word 2;.endif
   exit 0
@@ -1006,175 +1006,175 @@ x=y;.ifndef $3;.word 1;.else;.word 2;.endif
   exit 0
   object 456
 .ifndef 1;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifndef 1"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 x=1;.ifndef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x:;.ifndef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .globl x;.ifndef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .extern x;.ifndef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,4;.ifndef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .lcomm x,4;.ifndef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .word x;.ifndef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;.ifndef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifndef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifndef x,y"
   exit 3
 x=1;.ifndef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x,y"
   exit 3
 x:;.ifndef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x,y"
   exit 3
 .globl x;.ifndef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x,y"
   exit 3
 .extern x;.ifndef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x,y"
   exit 3
 .comm x,4;.ifndef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x,y"
   exit 3
 .lcomm x,4;.ifndef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x,y"
   exit 3
 .word x;.ifndef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x,y"
   exit 3
 x=y;.ifndef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x,y"
   exit 3
 .ifndef x y;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifndef x y"
   exit 3
 x=1;.ifndef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x y"
   exit 3
 x:;.ifndef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x y"
   exit 3
 .globl x;.ifndef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x y"
   exit 3
 .extern x;.ifndef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x y"
   exit 3
 .comm x,4;.ifndef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x y"
   exit 3
 .lcomm x,4;.ifndef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x y"
   exit 3
 .word x;.ifndef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x y"
   exit 3
 x=y;.ifndef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x y"
   exit 3
 .ifndef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifndef x+1"
   exit 3
 x=1;.ifndef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x+1"
   exit 3
 x:;.ifndef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x+1"
   exit 3
 .globl x;.ifndef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x+1"
   exit 3
 .extern x;.ifndef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x+1"
   exit 3
 .comm x,4;.ifndef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x+1"
   exit 3
 .lcomm x,4;.ifndef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x+1"
   exit 3
 .word x;.ifndef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x+1"
   exit 3
 x=y;.ifndef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifndef x+1"
   exit 3
 .ifndef (x);.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifndef (x)"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 x=1;.ifndef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x:;.ifndef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .globl x;.ifndef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .extern x;.ifndef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,4;.ifndef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .lcomm x,4;.ifndef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .word x;.ifndef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;.ifndef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifndef .;.word 1;.else;.word 2;.endif
   exit 0
@@ -1204,94 +1204,94 @@ x=y;.ifndef .;.word 1;.else;.word 2;.endif
   exit 0
   object 456
 .ifndef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifndef 1f"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 x=1;.ifndef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x:;.ifndef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .globl x;.ifndef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .extern x;.ifndef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,4;.ifndef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .lcomm x,4;.ifndef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .word x;.ifndef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;.ifndef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifndef "x";.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifndef "x""
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 x=1;.ifndef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x:;.ifndef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .globl x;.ifndef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .extern x;.ifndef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,4;.ifndef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .lcomm x,4;.ifndef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .word x;.ifndef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;.ifndef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifndef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifndef z;.word 1;.else;.word 2;.endif
   exit 0
@@ -1456,175 +1456,175 @@ x=y;.ifnotdef $3;.word 1;.else;.word 2;.endif
   exit 0
   object 456
 .ifnotdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifnotdef 1"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 x=1;.ifnotdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x:;.ifnotdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .globl x;.ifnotdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .extern x;.ifnotdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,4;.ifnotdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .lcomm x,4;.ifnotdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .word x;.ifnotdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;.ifnotdef 1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifnotdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifnotdef x,y"
   exit 3
 x=1;.ifnotdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x,y"
   exit 3
 x:;.ifnotdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x,y"
   exit 3
 .globl x;.ifnotdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x,y"
   exit 3
 .extern x;.ifnotdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x,y"
   exit 3
 .comm x,4;.ifnotdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x,y"
   exit 3
 .lcomm x,4;.ifnotdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x,y"
   exit 3
 .word x;.ifnotdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x,y"
   exit 3
 x=y;.ifnotdef x,y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x,y"
   exit 3
 .ifnotdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifnotdef x y"
   exit 3
 x=1;.ifnotdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x y"
   exit 3
 x:;.ifnotdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x y"
   exit 3
 .globl x;.ifnotdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x y"
   exit 3
 .extern x;.ifnotdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x y"
   exit 3
 .comm x,4;.ifnotdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x y"
   exit 3
 .lcomm x,4;.ifnotdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x y"
   exit 3
 .word x;.ifnotdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x y"
   exit 3
 x=y;.ifnotdef x y;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x y"
   exit 3
 .ifnotdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".ifnotdef x+1"
   exit 3
 x=1;.ifnotdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x+1"
   exit 3
 x:;.ifnotdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x+1"
   exit 3
 .globl x;.ifnotdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x+1"
   exit 3
 .extern x;.ifnotdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x+1"
   exit 3
 .comm x,4;.ifnotdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x+1"
   exit 3
 .lcomm x,4;.ifnotdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x+1"
   exit 3
 .word x;.ifnotdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x+1"
   exit 3
 x=y;.ifnotdef x+1;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifnotdef x+1"
   exit 3
 .ifnotdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifnotdef (x)"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 x=1;.ifnotdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x:;.ifnotdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .globl x;.ifnotdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .extern x;.ifnotdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,4;.ifnotdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .lcomm x,4;.ifnotdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .word x;.ifnotdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;.ifnotdef (x);.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef (x)"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifnotdef .;.word 1;.else;.word 2;.endif
   exit 0
@@ -1654,94 +1654,94 @@ x=y;.ifnotdef .;.word 1;.else;.word 2;.endif
   exit 0
   object 456
 .ifnotdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifnotdef 1f"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 x=1;.ifnotdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x:;.ifnotdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .globl x;.ifnotdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .extern x;.ifnotdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,4;.ifnotdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .lcomm x,4;.ifnotdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .word x;.ifnotdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;.ifnotdef 1f;.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef 1f"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifnotdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifnotdef "x""
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 x=1;.ifnotdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x:;.ifnotdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .globl x;.ifnotdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .extern x;.ifnotdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,4;.ifnotdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .lcomm x,4;.ifnotdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .word x;.ifnotdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 x=y;.ifnotdef "x";.word 1;.else;.word 2;.endif
-  msg p.s(3) : Error : Illegal name specified
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Illegal name specified, ".ifnotdef "x""
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifnotdef z;.word 1;.else;.word 2;.endif
   exit 0
@@ -1846,14 +1846,14 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
 .ifc a;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Second string missing
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Second string missing, ".ifc a"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifc "a";.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Second string missing
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Second string missing, ".ifc "a""
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifc "a",a;.word 1;.else;.word 2;.endif
   exit 0
@@ -1886,10 +1886,10 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
 .ifc a;b;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Second string missing
-  msg p.s(3) : Error : Unexpected end of line in expression
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(2) : Error : Second string missing, ".ifc a"
+  msg p.s(3) : Error : Unexpected end of line in expression, "b"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifnc a,a;.word 1;.else;.word 2;.endif
   exit 0
@@ -1913,14 +1913,14 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
 .ifnc a;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Second string missing
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Second string missing, ".ifnc a"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifnc "a";.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Second string missing
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Second string missing, ".ifnc "a""
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifnc "a",a;.word 1;.else;.word 2;.endif
   exit 0
@@ -1953,10 +1953,10 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
 .ifnc a;b;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Second string missing
-  msg p.s(3) : Error : Unexpected end of line in expression
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(2) : Error : Second string missing, ".ifnc a"
+  msg p.s(3) : Error : Unexpected end of line in expression, "b"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifeqs a,a;.word 1;.else;.word 2;.endif
   exit 0
@@ -1980,14 +1980,14 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
 .ifeqs a;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Second string missing
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Second string missing, ".ifeqs a"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifeqs "a";.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Second string missing
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Second string missing, ".ifeqs "a""
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifeqs "a",a;.word 1;.else;.word 2;.endif
   exit 0
@@ -2020,10 +2020,10 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
 .ifeqs a;b;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Second string missing
-  msg p.s(3) : Error : Unexpected end of line in expression
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(2) : Error : Second string missing, ".ifeqs a"
+  msg p.s(3) : Error : Unexpected end of line in expression, "b"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifnes a,a;.word 1;.else;.word 2;.endif
   exit 0
@@ -2047,14 +2047,14 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
 .ifnes a;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Second string missing
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Second string missing, ".ifnes a"
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifnes "a";.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Second string missing
-  msg p.s(4) : Error : Unexpected .else
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(2) : Error : Second string missing, ".ifnes "a""
+  msg p.s(4) : Error : Unexpected .else, ".else"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifnes "a",a;.word 1;.else;.word 2;.endif
   exit 0
@@ -2087,10 +2087,10 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
 .ifnes a;b;.word 1;.else;.word 2;.endif
-  msg p.s(2) : Error : Second string missing
-  msg p.s(3) : Error : Unexpected end of line in expression
-  msg p.s(5) : Error : Unexpected .else
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(2) : Error : Second string missing, ".ifnes a"
+  msg p.s(3) : Error : Unexpected end of line in expression, "b"
+  msg p.s(5) : Error : Unexpected .else, ".else"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .if 1;.if 0;.word 1;.else;.word 2;.endif;.endif
   exit 0
@@ -2111,28 +2111,28 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 352
 .if 0;.endif x
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".endif x"
   exit 3
 .if 1;.endif x
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".endif x"
   exit 3
 .if 1;.else x;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".else x"
   exit 3
 .if 0;.else x;.word 1;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".else x"
   exit 3
 .if 0;.elseif 1;.word 1;.endif
   exit 0
   object 352
 .if 1;.elseif 1;.word 1;.endif
-  msg p.s(3) : Error : Unrecognised opcode ".elseif"
+  msg p.s(3) : Error : Unrecognised opcode ".elseif", ".elseif 1"
   exit 3
 .elseif 1
-  msg p.s(2) : Error : Unrecognised opcode ".elseif"
+  msg p.s(2) : Error : Unrecognised opcode ".elseif", ".elseif 1"
   exit 3
 .elseif
-  msg p.s(2) : Error : Unrecognised opcode ".elseif"
+  msg p.s(2) : Error : Unrecognised opcode ".elseif", ".elseif"
   exit 3
 .if 0;.bogus;.endif
   exit 0
@@ -2141,7 +2141,7 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 352
 .if 0;.macro;.endif
-  msg p.s(3) : Error : Unexpected end of file search for end of macro definition
+  msg p.s(3) : Error : Unexpected end of file search for end of macro definition, ".endif"
   exit 3
 .if 0;.if x;.endif;.endif
   exit 0
@@ -2168,7 +2168,7 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
 .if 1;.end;.endif
-  msg p.s(3) : Error : Illegal name specified
+  msg p.s(3) : Error : Illegal name specified, ".end"
   exit 3
 .if 0
   exit 0
@@ -2177,18 +2177,18 @@ x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
 .endif
-  msg p.s(2) : Error : Unexpected .endif
+  msg p.s(2) : Error : Unexpected .endif, ".endif"
   exit 3
 .if 0;.word 1;.endif;.endif
-  msg p.s(5) : Error : Unexpected .endif
+  msg p.s(5) : Error : Unexpected .endif, ".endif"
   exit 3
 .endif;.endif
-  msg p.s(2) : Error : Unexpected .endif
-  msg p.s(3) : Error : Unexpected .endif
+  msg p.s(2) : Error : Unexpected .endif, ".endif"
+  msg p.s(3) : Error : Unexpected .endif, ".endif"
   exit 3
 .else;.endif
-  msg p.s(2) : Error : Unexpected .else
-  msg p.s(3) : Error : Unexpected .endif
+  msg p.s(2) : Error : Unexpected .else, ".else"
+  msg p.s(3) : Error : Unexpected .endif, ".endif"
   exit 3
 .if 1;.word 1;.else;.word 2
   exit 0
@@ -2203,16 +2203,16 @@ x=0;.if x;.word 1;.endif
   exit 0
   object 352
 .if y;.word 1;.endif;y=1
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(4) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".if y"
+  msg p.s(4) : Error : Unexpected .endif, ".endif"
   exit 3
 .if y-x;.endif;x:;y:
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(3) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".if y-x"
+  msg p.s(3) : Error : Unexpected .endif, ".endif"
   exit 3
 .if L2-L1;.endif;L1:;L2:
-  msg p.s(2) : Error : Constant integer expression required
-  msg p.s(3) : Error : Unexpected .endif
+  msg p.s(2) : Error : Constant integer expression required, ".if L2-L1"
+  msg p.s(3) : Error : Unexpected .endif, ".endif"
   exit 3
 L1:;nop;L2:;.if L2-L1;.word 1;.endif
   exit 0
@@ -2230,31 +2230,31 @@ L1:;nop;L2:;.if L2-L1;.word 1;.endif
   exit 0
   object 420
 .if1;.endif
-  msg p.s(2) : Error : Unrecognised opcode ".if1"
-  msg p.s(3) : Error : Unexpected .endif
+  msg p.s(2) : Error : Unrecognised opcode ".if1", ".if1"
+  msg p.s(3) : Error : Unexpected .endif, ".endif"
   exit 3
 .if 1,;.endif
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".if 1,"
   exit 3
 .if 'ab';.word 1;.endif
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".if 'ab'"
   exit 3
 .if 0x100000000;.word 1;.endif
   exit 0
   object 352
 .if 1/0;.word 1;.endif
-  msg p.s(2) : Error : Division by zero
-  msg p.s(4) : Error : Unexpected .endif
+  msg p.s(2) : Error : Division by zero, ".if 1/0"
+  msg p.s(4) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifdef;.endif
-  msg p.s(2) : Error : Illegal name specified
-  msg p.s(3) : Error : Unexpected .endif
+  msg p.s(2) : Error : Illegal name specified, ".ifdef"
+  msg p.s(3) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifc a,a;.endif
   exit 0
   object 352
 .if 0;.else;.endif x
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line, ".endif x"
   exit 3
 .if 0;.else;.word 1;.else;.word 2;.endif
   exit 0
@@ -2269,34 +2269,34 @@ L1:;nop;L2:;.if L2-L1;.word 1;.endif
   exit 0
   object 420
 .if 0;.macro m;.word 5;.endm;.endif;m
-  msg p.s(7) : Error : Unrecognised opcode "m"
+  msg p.s(7) : Error : Unrecognised opcode "m", "m"
   exit 3
 .if 0;.macro m;.word 5;.endm;.endif
   exit 0
   object 352
 .if 0;.endm;.endif
-  msg p.s(3) : Error : Not legal outside macro expansion
+  msg p.s(3) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .if 0;.rept 2;.word 1;.endr;.endif
   exit 0
   object 352
 .if 0;.rept 2;.word 1;.endif;.endr
-  msg p.s(5) : Error : Expecting .endr to match directive at p.s(3) but found .endif
+  msg p.s(5) : Error : Expecting .endr to match directive at p.s(3) but found .endif, ".endif"
   exit 3
 .if 0;.endr;.endif
-  msg p.s(3) : Error : Expecting .else or .endif to match directive at p.s(2) but found .endr
+  msg p.s(3) : Error : Expecting .else or .endif to match directive at p.s(2) but found .endr, ".endr"
   exit 3
 .if 0;.irp x,1;.word x;.endr;.endif
   exit 0
   object 352
 .if 0;.irpc x,1;.endif
-  msg p.s(4) : Error : Expecting .endr to match directive at p.s(3) but found .endif
+  msg p.s(4) : Error : Expecting .endr to match directive at p.s(3) but found .endif, ".endif"
   exit 3
 .if 0;.exitm;.endif
-  msg p.s(3) : Error : Not legal outside macro expansion
+  msg p.s(3) : Error : Not legal outside macro expansion, ".exitm"
   exit 3
 .if 0;.mexit;.endif
-  msg p.s(3) : Error : Not legal outside macro expansion
+  msg p.s(3) : Error : Not legal outside macro expansion, ".mexit"
   exit 3
 .if 0;.ifdef;.endif
   exit 0
@@ -2323,18 +2323,18 @@ L1:;nop;L2:;.if L2-L1;.word 1;.endif
   exit 0
   object 352
 .if 0;.endif x;.word 1
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".endif x"
   exit 3
 .if 1;.else x;.word 1;.endif
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".else x"
   exit 3
 .if 1;.if;.word 1;.endif;.word 2;.endif
-  msg p.s(3) : Error : Unexpected end of line in expression
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Unexpected end of line in expression, ".if"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .if 1;.if 1.5;.word 1;.endif;.word 2;.endif
-  msg p.s(3) : Error : Constant integer expression required
-  msg p.s(7) : Error : Unexpected .endif
+  msg p.s(3) : Error : Constant integer expression required, ".if 1.5"
+  msg p.s(7) : Error : Unexpected .endif, ".endif"
   exit 3
 .if 0;.purgem m;.endif
   exit 0
@@ -2406,10 +2406,10 @@ L1:;nop;L2:;.if L2-L1;.word 1;.endif
   exit 0
   object 352
 .if 0;.endc x;.word 1
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".endc x"
   exit 3
 .if 1;.endc x;.word 1
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".endc x"
   exit 3
 .if 0;.ELSE;.word 1;.ENDIF
   exit 0
@@ -2433,7 +2433,7 @@ x:;.if 0;y:;.endif;.word y
   exit 0
   object 512
 .if 0;"x";.endif
-  msg p.s(3) : Error : Syntax Error
+  msg p.s(3) : Error : Syntax Error, ""x""
   exit 3
 .if 0;nop;.endif;nop
   exit 0
@@ -2448,7 +2448,7 @@ x:;.if 0;y:;.endif;.word y
   exit 0
   object 352
 .if 0;x=$3;.endif;addu $2,x,$3
-  msg p.s(5) : Error : Illegal addressing mode
+  msg p.s(5) : Error : Illegal addressing mode, "addu $2,x,$3"
   exit 3
 .if 0;.globl x;.endif;x:
   exit 0
@@ -2466,8 +2466,8 @@ x:;.if 0;y:;.endif;.word y
   exit 0
   object 420
 .if 0;.word 'a;.endif';.word 1;.endif;.word 2
-  msg p.s(4) : Error : Unexpected text at end of line
-  msg p.s(6) : Error : Unexpected .endif
+  msg p.s(4) : Error : Unexpected text at end of line, ".endif'"
+  msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .if 0;.word 1 # .endif;.endif
   exit 0
@@ -2500,17 +2500,17 @@ x: .if 1;.word 1;.endif;.word x
   exit 0
   object 352
 .if 0;.irp;.endif
-  msg p.s(4) : Error : Expecting .endr to match directive at p.s(3) but found .endif
+  msg p.s(4) : Error : Expecting .endr to match directive at p.s(3) but found .endif, ".endif"
   exit 3
 .if 0;.rept;.endif
-  msg p.s(4) : Error : Expecting .endr to match directive at p.s(3) but found .endif
+  msg p.s(4) : Error : Expecting .endr to match directive at p.s(3) but found .endif, ".endif"
   exit 3
 .if 0;.rept x;.endif
-  msg p.s(4) : Error : Expecting .endr to match directive at p.s(3) but found .endif
+  msg p.s(4) : Error : Expecting .endr to match directive at p.s(3) but found .endif, ".endif"
   exit 3
 .if 0;.macro;.endif;.word 1
-  msg p.s(3) : Error : Unexpected end of file search for end of macro definition
+  msg p.s(3) : Error : Unexpected end of file search for end of macro definition, ".word 1"
   exit 3
 .if 0;.macro m;.endif
-  msg p.s(3) : Error : Unexpected end of file search for end of macro definition
+  msg p.s(3) : Error : Unexpected end of file search for end of macro definition, ".endif"
   exit 3

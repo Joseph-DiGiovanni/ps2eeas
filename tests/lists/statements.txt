@@ -1,4 +1,5 @@
-# Statements on a line and lines joined: the line a message gives.
+# Statements on a line and lines joined: the statement a message quotes,
+# and the line it gives.
 ## header: \t.set noreorder\nj 1f\;1:
 nop
 ## header: \t.set noreorder\nnop\;nop

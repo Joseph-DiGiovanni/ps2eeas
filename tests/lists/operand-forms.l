@@ -128,79 +128,79 @@ bge $2,$0,0x100
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 c.lt.s $fcc0,$3,$f29
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "c.lt.s"
   exit 3
 c.lt.s $fcc0,$f3,$f29
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "c.lt.s"
   exit 3
 c.lt.s $fcc1,$f17,$f32
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "c.lt.s"
   exit 3
 c.lt.s $fcc7,$f19,$f9
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "c.lt.s"
   exit 3
 c.le.s $fcc1,$f8,x
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "c.le.s"
   exit 3
 c.olt.s 1,$f11,$f32
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "c.olt.s"
   exit 3
 c.olt.s 1,$f11,$f2
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "c.olt.s"
   exit 3
 c.eq.s $fcc1,$fcc1,$f1
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "c.eq.s"
   exit 3
 c.lt.s $fcc0,$f3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "c.lt.s"
   exit 3
 c.lt.s $fcc8,$f3,$f4
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "c.lt.s"
   exit 3
 c.lt.s $fcc0,$f3,$f4 x
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "c.lt.s"
   exit 3
 c.lt.s $fcc0,$f03,$f4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "c.lt.s"
   exit 3
 c.lt.s $fcc0, $f3,$f4
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "c.lt.s"
   exit 3
 c.lt.s $fcc0,$f3,$f4,
-  msg p.s(2) : Error : Unexpected end of line in expression
+  msg p.s(2) : Error : Unexpected end of line in expression, "c.lt.s"
   exit 3
 c.lt.s $fcc0,$f3,$fp
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "c.lt.s"
   exit 3
 c.lt.s x,$f3,$f4
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "c.lt.s"
   exit 3
 c.lt.s 1,$f3x,$f4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "c.lt.s"
   exit 3
 c.ngl.s $fcc0,$f3,$f30
-  msg p.s(2) : Error : Illegal condition code
+  msg p.s(2) : Error : Illegal condition code, "c.ngl.s"
   exit 3
 c.lt.s $fcc0,,$f4
-  msg p.s(2) : Error : Syntax error in expression
+  msg p.s(2) : Error : Syntax error in expression, "c.lt.s"
   exit 3
 c.f.s $fcc2,$f0,$f31
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "c.f.s"
   exit 3
 c.lt.s $fcc0,$vf1,$f4
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "c.lt.s"
   exit 3
 lb $t9,($f3)
-  msg p.s(2) : Error : Illegal base register specified
+  msg p.s(2) : Error : Illegal base register specified, "lb $t9,($f3)"
   exit 3
 lw $2,4($f3)
-  msg p.s(2) : Error : Illegal base register specified
+  msg p.s(2) : Error : Illegal base register specified, "lw $2,4($f3)"
   exit 3
 lw $2,($vf1)
   exit 0
   object 508
 lw $2,4($vi1)
-  msg p.s(2) : Error : Error in base register specification
+  msg p.s(2) : Error : Error in base register specification, "lw $2,4($vi1)"
   exit 3
 lw $2,($x)
   exit 0
@@ -209,77 +209,77 @@ lw $2,(x)
   exit 0
   object 504
 lqc2 $vf1,($f1)
-  msg p.s(2) : Error : Illegal base register specified
+  msg p.s(2) : Error : Illegal base register specified, "lqc2 $vf1,($f1)"
   exit 3
 lwc1 $f2,($f3)
-  msg p.s(2) : Error : Illegal base register specified
+  msg p.s(2) : Error : Illegal base register specified, "lwc1 $f2,($f3)"
   exit 3
 sw $2,($f31)
-  msg p.s(2) : Error : Illegal base register specified
+  msg p.s(2) : Error : Illegal base register specified, "sw $2,($f31)"
   exit 3
 sw $2,($f32)
   exit 0
   object 508
 lw $2,($f3)+4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $2,($f3)+4"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $2,($f3)+4"
   exit 3
 lw $2,( $f3 )
-  msg p.s(2) : Error : Illegal base register specified
+  msg p.s(2) : Error : Illegal base register specified, "lw $2,( $f3 )"
   exit 3
 lw $2,($f03)
   exit 0
   object 508
 ld $2,($f0)
-  msg p.s(2) : Error : Illegal base register specified
+  msg p.s(2) : Error : Illegal base register specified, "ld $2,($f0)"
   exit 3
 cache 1,($f3)
-  msg p.s(2) : Error : Illegal base register specified
+  msg p.s(2) : Error : Illegal base register specified, "cache 1,($f3)"
   exit 3
 pref 1,($f3)
-  msg p.s(2) : Error : Illegal base register specified
+  msg p.s(2) : Error : Illegal base register specified, "pref 1,($f3)"
   exit 3
 lw $2,($f3)($3)
-  msg p.s(2) : Error : Illegal base register specified
+  msg p.s(2) : Error : Illegal base register specified, "lw $2,($f3)($3)"
   exit 3
 .half bar
   exit 0
   object 496
 .half 0x10000+bar
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".half 0x10000+bar"
   exit 3
 .byte 0x100+bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte 0x100+bar"
   exit 3
 .byte bar*2
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte bar*2"
   exit 3
 .word 0x100000000+bar
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".word 0x100000000+bar"
   exit 3
 .byte -foo
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte -foo"
   exit 3
 .half 1f+0x12345;1:
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "1:"
   exit 3
 .byte bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte bar"
   exit 3
 .byte 0x100
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".byte 0x100"
   exit 3
 .half bar+0x8000
   exit 0
   object 496
 .half bar-0x8001
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".half bar-0x8001"
   exit 3
 .word %hi(x)+0x10000
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word %hi(x)+0x10000"
   exit 3
 .half x;x=0x10000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "x=0x10000"
   exit 3
 .half x
   exit 0

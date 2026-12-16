@@ -1,11 +1,11 @@
 .data;.space -1,5
-  msg p.s(3) : Error : Out of memory
+  msg p.s(3) : Error : Out of memory, ".space -1,5"
   exit 3
 .data;.space -2,0
-  msg p.s(3) : Error : Out of memory
+  msg p.s(3) : Error : Out of memory, ".space -2,0"
   exit 3
 .data;.space 0x80000000,5
-  msg p.s(3) : Error : Out of memory
+  msg p.s(3) : Error : Out of memory, ".space 0x80000000,5"
   exit 3
 .bss;.space -1
   exit 0
@@ -29,17 +29,17 @@ xor $2,$3,r
   exit 0
   object 508
 .data;.space -1
-  msg p.s(3) : Error : Error writing output file. Disk full?
+  msg p.s(3) : Error : Error writing output file. Disk full?, ".space -1"
   exit 3
 .space -1
-  msg p.s(2) : Error : Error writing output file. Disk full?
+  msg p.s(2) : Error : Error writing output file. Disk full?, ".space -1"
   exit 3
 .sdata;.space -1
-  msg p.s(3) : Error : Error writing output file. Disk full?
+  msg p.s(3) : Error : Error writing output file. Disk full?, ".space -1"
   exit 3
 .data;.space 0x80000000;.word 1
-  msg p.s(3) : Error : Error writing output file. Disk full?
+  msg p.s(3) : Error : Error writing output file. Disk full?, ".word 1"
   exit 3
 nop;.data;.space -2;.text;nop
-  msg p.s(4) : Error : Error writing output file. Disk full?
+  msg p.s(4) : Error : Error writing output file. Disk full?, "nop"
   exit 3

@@ -35,13 +35,13 @@ nop;L: .ent f;.align 3;f: nop;.end f
   exit 0
   object 452
 nop;L: .frame $sp,0,$31;.align 3;nop
-  msg p.s(4) : Error : .frame without no corresponding .ent directive
+  msg p.s(4) : Error : .frame without no corresponding .ent directive, "L: .frame $sp,0,$31"
   exit 3
 nop;L: .livereg 1,2;.align 3;nop
   exit 0
   object 428
 nop;L: X = 4;.align 3;nop
-  msg p.s(4) : Error : Unrecognised opcode "x"
+  msg p.s(4) : Error : Unrecognised opcode "x", "L: x = 4"
   exit 3
 .ent f;f: nop;j $31;.end f;$L: .stabs "",36,0,0,$L-f;.align 3;nop
   exit 0
@@ -71,7 +71,7 @@ f: nop;b f;L: .align 3;nop
   exit 0
   object 436
 .byte 1;.align 1<<100;.word 1;.octa 1
-  msg p.s(4) : Error : Alignment boundary 65536 too large
+  msg p.s(4) : Error : Alignment boundary 65536 too large, ".align 1<<100"
   exit 3
 .byte 1;.align 1<<64;.word 1;.octa 1
   exit 0
@@ -107,10 +107,10 @@ f: nop;b f;L: .align 3;nop
   exit 0
   object 404
 .byte 1;.align 0.5;.word 1
-  msg p.s(4) : Error : Constant integer expression required
+  msg p.s(4) : Error : Constant integer expression required, ".align 0.5"
   exit 3
 .byte 1;.align 0.0;.word 1
-  msg p.s(4) : Error : Constant integer expression required
+  msg p.s(4) : Error : Constant integer expression required, ".align 0.0"
   exit 3
 .byte 1;.align 0x80000000000000000000000000000000;.word 1
   exit 0
@@ -125,22 +125,22 @@ f: nop;b f;L: .align 3;nop
   exit 0
   object 404
 .byte 1;.balign 0x10000000000000000;.word 1
-  msg p.s(4) : Error : Out of memory
+  msg p.s(4) : Error : Out of memory, ".balign 0x10000000000000000"
   exit 3
 .byte 1;.balign 0x100000000;.word 1
-  msg p.s(4) : Error : Out of memory
+  msg p.s(4) : Error : Out of memory, ".balign 0x100000000"
   exit 3
 .byte 1;.balign 0;.word 1
-  msg p.s(4) : Error : Out of memory
+  msg p.s(4) : Error : Out of memory, ".balign 0"
   exit 3
 .byte 1;.balign 0x10000000000000004;.word 1
   exit 0
   object 404
 .byte 1;.even 5;.word 1
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line, ".even 5"
   exit 3
 .half 0x10000;.byte 1
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".half 0x10000"
   exit 3
 .byte 1;.org 0x100000000000000000000000005;.byte 1
   exit 0

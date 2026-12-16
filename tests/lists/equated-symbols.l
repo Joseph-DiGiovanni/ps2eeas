@@ -17,10 +17,10 @@ _f:;nop;f=_f;.word f
   exit 0
   object 516
 _f:;nop;f=_f+4;.word f
-  msg p.s(5) : Error : Failed to evaluate "f"
+  msg p.s(5) : Error : Failed to evaluate "f", ".word f"
   exit 3
 _f:;nop;f=_f+4
-  msg p.s(5) : Error : Failed to evaluate "f"
+  msg p.s(5) : Error : Failed to evaluate "f", "f=_f+4"
   exit 3
 f=_f;jal f
   exit 0
@@ -44,7 +44,7 @@ _f:;nop;f=_f;g=f;jal g
   exit 0
   object 536
 _f:;nop;.set f,_f;jal f
-  msg p.s(4) : Error : Unrecognised option in .set directive
+  msg p.s(4) : Error : Unrecognised option in .set directive, ".set f,_f"
   exit 3
 _f:;nop;.equ f,_f;jal f
   exit 0

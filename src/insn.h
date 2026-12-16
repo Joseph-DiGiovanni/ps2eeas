@@ -15,6 +15,10 @@
 
 struct opcode;
 
+/* Where the suffix of the instruction at P ends ("add.s", "vadd .xyz"),
+   which is read with its mnemonic, or the end of the statement if it is
+   one that takes none. */
+const char *insn_suffix_end(const char *p);
 /* Assemble the instruction MNEMONIC (LEN characters) with the operand
    text ARGS at the current place of the current section. */
 void insn_assemble(const char *mnemonic, size_t len, const char *args);

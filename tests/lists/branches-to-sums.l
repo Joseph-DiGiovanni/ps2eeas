@@ -1,124 +1,124 @@
 y=ofs+3;lh $2,y+8($3);bltul $2,$3,y
-  msg p.s(4) : Error : Failed to evaluate "y"
+  msg p.s(4) : Error : Failed to evaluate "y", "bltul $2,$3,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);bltu $2,$3,y
-  msg p.s(4) : Error : Failed to evaluate "y"
+  msg p.s(4) : Error : Failed to evaluate "y", "bltu $2,$3,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);bnel $2,$3,y
-  msg p.s(4) : Error : Failed to evaluate "y"
+  msg p.s(4) : Error : Failed to evaluate "y", "bnel $2,$3,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);.word 0,0,y+8;bltul $2,$3,y
-  msg p.s(5) : Error : Failed to evaluate "y"
+  msg p.s(5) : Error : Failed to evaluate "y", "bltul $2,$3,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;bltul $2,$3,y
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "bltul $2,$3,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y;bltul $2,$3,y
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "b y"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "bltul $2,$3,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;bnel $2,$3,y
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "bnel $2,$3,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;bnel $2,$3,y+8
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "bnel $2,$3,y+8"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;bne $2,$3,y
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "bne $2,$3,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;bltu $2,$3,y
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "bltu $2,$3,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;b y
-  msg p.s(5) : Error : Failed to evaluate "y"
+  msg p.s(5) : Error : Failed to evaluate "y", "b y"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;.word 0,0,y
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;.word 0,y
-  msg p.s(5) : Error : Failed to evaluate "y"
+  msg p.s(5) : Error : Failed to evaluate "y", ".word 0,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;.word 0,0,0,y
-  msg p.s(5) : Error : Failed to evaluate "y"
+  msg p.s(5) : Error : Failed to evaluate "y", ".word 0,0,0,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;.word 0,0,1;.word y
-  msg p.s(6) : Error : Failed to evaluate "y"
+  msg p.s(6) : Error : Failed to evaluate "y", ".word y"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;bnel $2,$3,m;.word y
-  msg p.s(6) : Error : Failed to evaluate "y"
+  msg p.s(6) : Error : Failed to evaluate "y", ".word y"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;bnel $2,$3,m;.word y;ofs=1
-  msg p.s(6) : Error : Failed to evaluate "y"
+  msg p.s(6) : Error : Failed to evaluate "y", "ofs=1"
   exit 3
 y=ofs+3;lh $2,y+8($3);b y+8;ofs=1
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=1"
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);b y+8;.word 0,0,1;ofs=1
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=1"
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=1"
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);b y+8;.word 0,0,1;.word y;ofs=1
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=1"
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=1"
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);b y+8;.word 0,0,y
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);b y+8;.word 0,0,y;ofs=1
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);.word 0,0,0,w;b y+8;.word 0,0,y;ofs=1;w=5
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);.word 0,0,0,w;b y+8;.word y;ofs=1;w=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "w=5"
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;lh $2,y+8($3);.word 0,0,0,w;.word 0,0,y;ofs=1;w=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "w=5"
   exit 0
   object 456
 y=ofs+3;lh $2,y+8($3);.word 0,0,0,w;.word y+8;.word 0,0,7;.word y;ofs=1;w=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "w=5"
   exit 0
   object 464
 y=ofs+3;lh $2,y+8($3);.word 0,0,0,w;.word y+8;.word 0,0,7;.word 0,y;ofs=1;w=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "w=5"
   exit 0
   object 468
 y=ofs+3;lh $2,y+8($3);.word 0,0,0,w;.word y+8;.word 0,y;ofs=1;w=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "w=5"
   exit 0
   object 456
 y=ofs+3;lh $2,y+8($3);.word 0,0,0,w;.word y+8;.word 0,0,0,9,y;ofs=1;w=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "w=5"
   exit 0
   object 468
 y=ofs+3;lh $2,y+8($3);.word 0,0,0,w;.word 8+y;.word 0,0,7;.word 0,y;ofs=1;w=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "w=5"
   exit 0
   object 468
 y=3+ofs;lh $2,y+8($3);.word 0,0,0,w;.word y+8;.word 0,0,7;.word 0,y;ofs=1;w=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "w=5"
   exit 0
   object 468
 y=3+ofs;lh $2,y+8($3);.word 0,0,0,w;.word 8+y;.word 0,0,7;.word 0,y;ofs=1;w=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "w=5"
   exit 0
   object 468
 y=ofs+3;lh $2,y+8($3);.word 0,0,0,w;.word y-8;.word 0,0,7;.word 0,y;ofs=1;w=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "w=5"
   exit 0
   object 468
 y=ofs+3;lh $2,y+8($3);.word 0,0,.+4;.word y+8;.word 0,0,7;.word 0,y;ofs=1;w=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "w=5"
   exit 0
   object 520
 y=ofs+3;lh $2,y+8($3);.word 0,0,-w;.word y+8;.word 0,0,7;.word 0,y;ofs=1;w=5
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "w=5"
   exit 0
   object 464
 y=ofs+w;.word y+8;.word 0,0,7;.word 0,y;ofs=1;w=5
@@ -161,46 +161,46 @@ y=ofs+1;.word 0,0,y+4;.word 0,0,q+0xffc;x=1;ofs=x;nop;nop;j y+3
   exit 0
   object 528
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x3ffc;x=1;ofs=x;j y+3
-  msg p.s(7) : Error : Value out of range
+  msg p.s(7) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x3ffc;x=1;ofs=x;nop;nop;j y+3
-  msg p.s(9) : Error : Value out of range
+  msg p.s(9) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x7ffc;x=1;ofs=x;j y+3
-  msg p.s(7) : Error : Value out of range
+  msg p.s(7) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x7ffc;x=1;ofs=x;nop;nop;j y+3
-  msg p.s(9) : Error : Value out of range
+  msg p.s(9) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x7fffc;x=1;ofs=x;j y+3
-  msg p.s(7) : Error : Value out of range
+  msg p.s(7) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x7fffc;x=1;ofs=x;nop;nop;j y+3
-  msg p.s(9) : Error : Value out of range
+  msg p.s(9) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x3fffffc;x=1;ofs=x;j y+3
-  msg p.s(7) : Error : Value out of range
+  msg p.s(7) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x3fffffc;x=1;ofs=x;nop;nop;j y+3
-  msg p.s(9) : Error : Value out of range
+  msg p.s(9) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x7fffffc;x=1;ofs=x;j y+3
-  msg p.s(7) : Error : Value out of range
+  msg p.s(7) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x7fffffc;x=1;ofs=x;nop;nop;j y+3
-  msg p.s(9) : Error : Value out of range
+  msg p.s(9) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x40000000;x=1;ofs=x;j y+3
-  msg p.s(7) : Error : Value out of range
+  msg p.s(7) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x40000000;x=1;ofs=x;nop;nop;j y+3
-  msg p.s(9) : Error : Value out of range
+  msg p.s(9) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x100000000;x=1;ofs=x;j y+3
-  msg p.s(7) : Error : Value out of range
+  msg p.s(7) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x100000000;x=1;ofs=x;nop;nop;j y+3
-  msg p.s(9) : Error : Value out of range
+  msg p.s(9) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x5;x=1;ofs=x;j y+3
   exit 0
@@ -233,22 +233,22 @@ y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x4004;x=1;ofs=x;nop;nop;j y+3
   exit 0
   object 528
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x10000;x=1;ofs=x;j y+3
-  msg p.s(7) : Error : Value out of range
+  msg p.s(7) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x10000;x=1;ofs=x;nop;nop;j y+3
-  msg p.s(9) : Error : Value out of range
+  msg p.s(9) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0.5;x=1;ofs=x;j y+3
-  msg p.s(7) : Error : Operand out of range
+  msg p.s(7) : Error : Operand out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+0.5;x=1;ofs=x;nop;nop;j y+3
-  msg p.s(9) : Error : Operand out of range
+  msg p.s(9) : Error : Operand out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+1e9;x=1;ofs=x;j y+3
-  msg p.s(7) : Error : Value out of range
+  msg p.s(7) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+1e9;x=1;ofs=x;nop;nop;j y+3
-  msg p.s(9) : Error : Value out of range
+  msg p.s(9) : Error : Value out of range, "j y+3"
   exit 3
 y=ofs+3;.word 0,0,0,0,0,1+y;.word 0,0,0,0,0,ext;ofs=4;bgt $2,y+4,l
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -281,11 +281,11 @@ y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;bgt $2,y+4,y+0x10
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;bge $2,y+4,y+0x10
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "bge $2,y+4,y+0x10"
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;bgt $2,y+4,l
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "bgt $2,y+4,l"
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;beq $2,y+4,l
@@ -295,15 +295,15 @@ y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;beq $2,y+4,y+0x10
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;blt $2,y+4,y+0x10
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "blt $2,y+4,y+0x10"
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;bgt $2,y+4,y
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "bgt $2,y+4,y"
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;bgt $2,y+4,7
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "bgt $2,y+4,7"
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;bleu $2,y+0x12345,l*1;nop;l:
@@ -313,7 +313,7 @@ y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;beq $2,y+0x12345,l*1
   exit 0
   object 576
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;bltu $2,y+0x7000000000,l*1;nop;l:
-  msg p.s(6) : Error : Value out of range
+  msg p.s(6) : Error : Value out of range, "l:"
   exit 3
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;bgtu $2,y+3,l*1;nop;l:
   exit 0
@@ -325,14 +325,14 @@ y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;bgt $2,y+0x700000000
   exit 0
   object 572
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;bgeu $2,y+3,l*1;nop;l:
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "l:"
   exit 0
   object 580
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;blt $2,y+0x12345,l*1;nop;l:
   exit 0
   object 580
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;blt $2,y+0x7000000000,l*1;nop;l:
-  msg p.s(6) : Error : Value out of range
+  msg p.s(6) : Error : Value out of range, "l:"
   exit 3
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;blel $2,y+3,l*1;nop;l:
   exit 0
@@ -347,7 +347,7 @@ y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;ble $2,y+0x12345,l*1
   exit 0
   object 572
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;bgeu $2,y+0x7000000000,l*1;nop;l:
-  msg p.s(6) : Error : Value out of range
+  msg p.s(6) : Error : Value out of range, "l:"
   exit 3
 y=ofs+3;.word 0,0,0,0,0,0x500+y;.word 0,0,0,0,0,ext+3;ofs=4;bgt $2,y+0x12345,l*1;nop;l:
   exit 0

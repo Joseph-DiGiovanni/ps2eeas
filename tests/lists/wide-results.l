@@ -35,13 +35,13 @@ rem $2,$3,~(0xffffffff00000000)
   exit 0
   object 428
 div $2,$3,0xffffffffffffffff-0x10000000000000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "div $2,$3,0xffffffffffffffff-0x10000000000000000"
   exit 3
 div $2,$3,-0x10000000000000001
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "div $2,$3,-0x10000000000000001"
   exit 3
 div $2,$3,-0x100000000000000000001
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "div $2,$3,-0x100000000000000000001"
   exit 3
 .word (1/0x10000000000000000);lw $2,%lo(((0x10000000000000000/1))*(0x400000000000000000000000000000))($3)
   exit 0
@@ -83,7 +83,7 @@ break ((((0x10000000000000000/-1))/((0x10000000000000000/-1)))*((0x8000010)/(429
   exit 0
   object 532
 break 0x1fffffffffffffffffffffff/1;.octa (0x10000000000000000/1)*0x400000000000000000000000000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "break 0x1fffffffffffffffffffffff/1"
   exit 3
 break 0==0x1fffffffffffffffffffffff;.octa (0x10000000000000000/1)*0x400000000000000000000000000000
   exit 0
@@ -122,10 +122,10 @@ lw $2,0x1000000000*-0x8000000
   exit 0
   object 424
 lw $2,0x1000000000*-0x8000000($3)
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "lw $2,0x1000000000*-0x8000000($3)"
   exit 3
 sw $2,0x1000000000*-0x8000000($3)
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "sw $2,0x1000000000*-0x8000000($3)"
   exit 3
 addu $2,$3,0x1000000000*-0x8000000
   exit 0
@@ -161,16 +161,16 @@ daddiu $2,$3,0x1000000000*-0x8000000
   exit 0
   object 428
 .word 0x1000000000*-0x8000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".word 0x1000000000*-0x8000000"
   exit 3
 .half 0x1000000000*-0x8000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".half 0x1000000000*-0x8000000"
   exit 3
 .dword 0x1000000000*-0x8000000
   exit 0
   object 428
 .byte 0x1000000000*-0x8000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".byte 0x1000000000*-0x8000000"
   exit 3
 seq $2,$3,0x1000000000*-0x8000000
   exit 0
@@ -626,10 +626,10 @@ lw $2,0x1000000000*-0x8000000+1
   exit 0
   object 424
 lw $2,0x1000000000*-0x8000000+1($3)
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "lw $2,0x1000000000*-0x8000000+1($3)"
   exit 3
 sw $2,0x1000000000*-0x8000000+1($3)
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "sw $2,0x1000000000*-0x8000000+1($3)"
   exit 3
 addu $2,$3,0x1000000000*-0x8000000+1
   exit 0
@@ -665,16 +665,16 @@ daddiu $2,$3,0x1000000000*-0x8000000+1
   exit 0
   object 432
 .word 0x1000000000*-0x8000000+1
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".word 0x1000000000*-0x8000000+1"
   exit 3
 .half 0x1000000000*-0x8000000+1
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".half 0x1000000000*-0x8000000+1"
   exit 3
 .dword 0x1000000000*-0x8000000+1
   exit 0
   object 428
 .byte 0x1000000000*-0x8000000+1
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".byte 0x1000000000*-0x8000000+1"
   exit 3
 seq $2,$3,0x1000000000*-0x8000000+1
   exit 0
@@ -695,13 +695,13 @@ bgt $2,0x1000000000*-0x8000000-1,x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,0x1000000000*-0x8000000-1
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "lw $2,0x1000000000*-0x8000000-1"
   exit 3
 lw $2,0x1000000000*-0x8000000-1($3)
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "lw $2,0x1000000000*-0x8000000-1($3)"
   exit 3
 sw $2,0x1000000000*-0x8000000-1($3)
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, "sw $2,0x1000000000*-0x8000000-1($3)"
   exit 3
 addu $2,$3,0x1000000000*-0x8000000-1
   exit 0
@@ -737,16 +737,16 @@ daddiu $2,$3,0x1000000000*-0x8000000-1
   exit 0
   object 428
 .word 0x1000000000*-0x8000000-1
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".word 0x1000000000*-0x8000000-1"
   exit 3
 .half 0x1000000000*-0x8000000-1
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".half 0x1000000000*-0x8000000-1"
   exit 3
 .dword 0x1000000000*-0x8000000-1
   exit 0
   object 428
 .byte 0x1000000000*-0x8000000-1
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".byte 0x1000000000*-0x8000000-1"
   exit 3
 seq $2,$3,0x1000000000*-0x8000000-1
   exit 0

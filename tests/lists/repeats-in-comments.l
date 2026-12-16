@@ -1,7 +1,7 @@
 /;.rept 2/*;.print"a"*/.endr
   msg a
-  msg p.s(2) : Error : Syntax Error
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Syntax Error, "/"
+  msg p.s(4) : Error : Unexpected text at end of line, ".print"a"
   exit 3
 .rept 3/*;.print "a";*/.print "b";.endr
   msg b
@@ -15,8 +15,8 @@
   msg b
   msg a
   msg b
-  msg p.s(3) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".print "a"
+  msg p.s(3) : Error : Unexpected text at end of line, ".print "a"
   exit 3
 .rept 3/* x */;.print "b";.endr
   msg b
@@ -31,7 +31,7 @@
   msg b1
   msg 2
   msg b2
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".print "2"
   exit 3
 .rept 2/*;.rept 2/*;*/.print "i";.endr;.endr
   msg i
@@ -43,9 +43,9 @@
   msg q
   msg z
   msg q
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".print "z"
   msg   in macro called from p.s(6)
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".print "z"
   msg   in macro called from p.s(7)
   exit 3
 .rept 2/*;*/.print "u"/*;*/.endr
@@ -57,7 +57,7 @@
   object 352
 .rept 2/*;*/.endr;.rept 2/*;.print "k" */ .endr;nop
   msg k
-  msg p.s(5) : Error : Unexpected text at end of line
+  msg p.s(5) : Error : Unexpected text at end of line, ".print "k"
   exit 3
 .rept 0/*;.print "a"*/.endr
   exit 0
@@ -66,5 +66,5 @@ x=3;.rept x;#7"";.endr;.print"\a"/*
   exit 0
   object 352
 a;.rept 2;#7"v.s"; .endr/*; */.endr
-  msg p.s(2) : Error : Unrecognised opcode "a"
+  msg p.s(2) : Error : Unrecognised opcode "a", "a"
   exit 3

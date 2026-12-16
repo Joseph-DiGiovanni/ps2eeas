@@ -56,7 +56,7 @@ $L1=.
   exit 0
   object 828
 1:;$L1:; lab:;.stabn 192,0,0,1;.file 3 "a.c";2:
-  msg p.s(5) : Error : Illegal name specified
+  msg p.s(5) : Error : Illegal name specified, ".stabn 192,0,0,1"
   exit 3
  .ent f1;eq1=.;.file 1 "dir/c.h"; .end f1
   exit 0
@@ -68,8 +68,8 @@ eq1=.;.file 1 "dir/c.h"
   exit 0
   object 748
  .file 1 "a.c";l:;eq1=l;eq2=l+4;.file 1 "dir/c.h"
-  msg p.s(6) : Error : Failed to evaluate "eq2"
+  msg p.s(6) : Error : Failed to evaluate "eq2", ".file 1 "dir/c.h""
   exit 3
 .stabs "a",128,0,0,1;l:;eq1=l;eq2=l+4;.file 1 "dir/c.h"
-  msg p.s(6) : Error : Failed to evaluate "eq2"
+  msg p.s(6) : Error : Failed to evaluate "eq2", ".file 1 "dir/c.h""
   exit 3
