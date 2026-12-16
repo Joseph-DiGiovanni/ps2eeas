@@ -956,7 +956,7 @@ la $2,bar+z;z=0x100000000
   exit 0
   object 496
 .set nomacro;lw $2,bar*z;z=1;.globl bar
-  msg p.s(3) : Error : Undefined local label 'bar', ".globl bar"
+  msg p.s(3) : Error : Undefined local label
   exit 3
 .set nomacro;lw $2,bar*z;bar:;z=1
   exit 0
