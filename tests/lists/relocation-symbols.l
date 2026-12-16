@@ -80,7 +80,7 @@ f:;.word f+4;.word 0
   exit 0
   object 440
 .half ext;.byte ext
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".byte ext"
   exit 3
 .dword ext
   exit 0
@@ -107,7 +107,7 @@ lui $2,%hi(ext);lui $3,%hi(ext2);addiu $3,$3,%lo(ext2);addiu $2,$2,%lo(ext)
   exit 0
   object 552
 lw $2,%gp_rel(ext)($gp)
-  msg p.s(2) : Error : Error in binary constant
+  msg p.s(2) : Error : Error in binary constant, "lw $2,%gp_rel(ext)($gp)"
   exit 3
 lw $2,ext($gp)
   exit 0

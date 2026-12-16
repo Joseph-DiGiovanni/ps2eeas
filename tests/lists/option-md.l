@@ -2,16 +2,16 @@ nop
   exit 0
   object 420
 .word y+
-  msg p.s(2) : Error : Unexpected end of line in expression
+  msg p.s(2) : Error : Unexpected end of line in expression, ".word y+"
   exit 3
 .word 1;.end;.word 2
-  msg p.s(3) : Error : Illegal name specified
+  msg p.s(3) : Error : Illegal name specified, ".end"
   exit 3
 .set noreorder;b zz;nop
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1;.bss;.word 2
-  msg p.s(5) : Error : Initialised data in bss section
+  msg p.s(5) : Error : Initialised data in bss section, ".word 2"
   exit 3
   object 128
 .data;.word x
@@ -30,13 +30,13 @@ nop
   exit 0
   object 420
 .word y+
-  msg p.s(2) : Error : Unexpected end of line in expression
+  msg p.s(2) : Error : Unexpected end of line in expression, ".word y+"
   exit 3
 .set noreorder;b zz;nop
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1;.bss;.word 2
-  msg p.s(5) : Error : Initialised data in bss section
+  msg p.s(5) : Error : Initialised data in bss section, ".word 2"
   exit 3
   object 128
 nop

@@ -23,16 +23,16 @@
   exit 0
   object 500
 .dword y+0xffffffffffffffff8000000000000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".dword y+0xffffffffffffffff8000000000000000"
   exit 3
 .dword y+0xffffffffffffffff80000000ffffffff
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".dword y+0xffffffffffffffff80000000ffffffff"
   exit 3
 .dword y+0xffffffffffffffffffffffff00000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".dword y+0xffffffffffffffffffffffff00000000"
   exit 3
 .dword y+0xffffffffffffffffffffffff7fffffff
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".dword y+0xffffffffffffffffffffffff7fffffff"
   exit 3
 .dword y+0xffffffffffffffffffffffff80000000
   exit 0
@@ -41,7 +41,7 @@
   exit 0
   object 500
 .dword y+0xffffffffffffffff8000000080000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".dword y+0xffffffffffffffff8000000080000000"
   exit 3
 .dword y+0xffffffffffffffff7fffffff80000000
   exit 0
@@ -368,28 +368,28 @@
   exit 0
   object 492
 .half y+0xffffffffffffffff0000000080000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".half y+0xffffffffffffffff0000000080000000"
   exit 3
 lw $2,y+0xffffffffffffffff0000000000000005
   exit 0
   object 504
 x=0x10000000000000005;.dword y-x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y-x"
   exit 3
 x=0x10000000000000005;.word y-x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".word y-x"
   exit 3
 x=0x10000000000000005;.dword y+x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y+x"
   exit 3
 x=0x10000000000000005;.octa -x
   exit 0
   object 436
 x=0xffffffffffffffff0000000000000005;.dword y-x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y-x"
   exit 3
 x=0xffffffffffffffff0000000000000005;.word y-x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".word y-x"
   exit 3
 x=0xffffffffffffffff0000000000000005;.dword y+x
   exit 0
@@ -398,25 +398,25 @@ x=0xffffffffffffffff0000000000000005;.octa -x
   exit 0
   object 436
 x=0x7fffffff00000005;.dword y-x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y-x"
   exit 3
 x=0x7fffffff00000005;.word y-x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".word y-x"
   exit 3
 x=0x7fffffff00000005;.dword y+x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y+x"
   exit 3
 x=0x7fffffff00000005;.octa -x
   exit 0
   object 436
 x=0xffffffff80000005;.dword y-x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y-x"
   exit 3
 x=0xffffffff80000005;.word y-x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".word y-x"
   exit 3
 x=0xffffffff80000005;.dword y+x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y+x"
   exit 3
 x=0xffffffff80000005;.octa -x
   exit 0
@@ -446,13 +446,13 @@ x=0x80000000000000000000000000000000;.octa -x
   exit 0
   object 436
 x=0xfffffffffffffffb;.dword y-x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y-x"
   exit 3
 x=0xfffffffffffffffb;.word y-x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".word y-x"
   exit 3
 x=0xfffffffffffffffb;.dword y+x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y+x"
   exit 3
 x=0xfffffffffffffffb;.octa -x
   exit 0
@@ -464,7 +464,7 @@ x=0x1000000020000000300000004;.word y-x
   exit 0
   object 492
 x=0x1000000020000000300000004;.dword y+x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y+x"
   exit 3
 x=0x1000000020000000300000004;.octa -x
   exit 0
@@ -476,32 +476,32 @@ x=0x1ffffffffffffffffffffff04;.word y-x
   exit 0
   object 492
 x=0x1ffffffffffffffffffffff04;.dword y+x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y+x"
   exit 3
 x=0x1ffffffffffffffffffffff04;.octa -x
   exit 0
   object 436
 x=0xfffffffffffffffeffffff04;.dword y-x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y-x"
   exit 3
 x=0xfffffffffffffffeffffff04;.word y-x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".word y-x"
   exit 3
 x=0xfffffffffffffffeffffff04;.dword y+x
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, ".dword y+x"
   exit 3
 x=0xfffffffffffffffeffffff04;.octa -x
   exit 0
   object 436
  \; .if 1;nop;.endif
-  msg p.s(3) : Error : Syntax Error
-  msg p.s(5) : Error : Unexpected .endif
+  msg p.s(3) : Error : Syntax Error, "  .if 1"
+  msg p.s(5) : Error : Unexpected .endif, ".endif"
   exit 3
  \;.if 1;nop;.endif
   exit 0
   object 420
  \; nop
-  msg p.s(3) : Error : Syntax Error
+  msg p.s(3) : Error : Syntax Error, "  nop"
   exit 3
  \;nop
   exit 0
@@ -510,19 +510,19 @@ x=0xfffffffffffffffeffffff04;.octa -x
   exit 0
   object 420
  nop \;x
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, " nop x"
   exit 3
  \; \;nop
-  msg p.s(4) : Error : Syntax Error
+  msg p.s(4) : Error : Syntax Error, "  nop"
   exit 3
  \; \; nop
-  msg p.s(4) : Error : Syntax Error
+  msg p.s(4) : Error : Syntax Error, "   nop"
   exit 3
 \; nop
   exit 0
   object 420
   \; nop
-  msg p.s(3) : Error : Syntax Error
+  msg p.s(3) : Error : Syntax Error, "  nop"
   exit 3
 \;\; nop
   exit 0
@@ -534,31 +534,31 @@ x=0xfffffffffffffffeffffff04;.octa -x
   exit 0
   object 352
  \; .word 1
-  msg p.s(3) : Error : Syntax Error
+  msg p.s(3) : Error : Syntax Error, "  .word 1"
   exit 3
  \; x=1
-  msg p.s(3) : Error : Syntax Error
+  msg p.s(3) : Error : Syntax Error, "  x=1"
   exit 3
  \; x:
-  msg p.s(3) : Error : Syntax Error
+  msg p.s(3) : Error : Syntax Error, "  x:"
   exit 3
  \; foo
-  msg p.s(3) : Error : Syntax Error
+  msg p.s(3) : Error : Syntax Error, "  foo"
   exit 3
 nop;a: \; nop
-  msg p.s(4) : Error : Unexpected text at end of line
+  msg p.s(4) : Error : Unexpected text at end of line, "a:  nop"
   exit 3
 li \; $2,1
   exit 0
   object 420
 li $2, \; 1
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, "li $2,  1"
   exit 3
 .word 1, \; 2
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word 1,  2"
   exit 3
 .word 1 + \; 2
-  msg p.s(3) : Error : Syntax error in expression
+  msg p.s(3) : Error : Syntax error in expression, ".word 1 +  2"
   exit 3
   nop
   exit 0
@@ -567,22 +567,22 @@ li $2, \; 1
   exit 0
   object 420
  \; /**/ nop
-  msg p.s(3) : Error : Syntax Error
+  msg p.s(3) : Error : Syntax Error, "  nop"
   exit 3
 a: \; .word 1
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, "a:  .word 1"
   exit 3
 .if 1 \; ;.endif
   exit 0
   object 352
  \; .if 0;nop;.endif
-  msg p.s(3) : Error : Syntax Error
-  msg p.s(5) : Error : Unexpected .endif
+  msg p.s(3) : Error : Syntax Error, "  .if 0"
+  msg p.s(5) : Error : Unexpected .endif, ".endif"
   exit 3
 .if 0; \; foo;.endif
-  msg p.s(4) : Error : Syntax Error
+  msg p.s(4) : Error : Syntax Error, "  foo"
   exit 3
 .macro m; \; nop;.endm;m
-  msg p.s(4) : Error : Syntax Error
+  msg p.s(4) : Error : Syntax Error, "  nop"
   msg   in macro called from p.s(6)
   exit 3

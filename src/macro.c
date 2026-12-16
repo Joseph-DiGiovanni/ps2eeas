@@ -145,10 +145,11 @@ static void fixup_insn(uint32_t w, int rtype, const struct value *v)
         emit_word_fixup(w, rtype, v);
 }
 
-/* An instruction whose field takes an address with no relocation. */
-static void late_error_insn(uint32_t w)
+/* An instruction whose field takes an address with no relocation: see
+   asm_late_unrepresentable for DROP_QUOTE. */
+static void late_error_insn(uint32_t w, int drop_quote)
 {
-    asm_late_error("Required relocation can't be represented in ELF format");
+    asm_late_unrepresentable(drop_quote);
     word(w);
 }
 
@@ -1150,7 +1151,7 @@ static void memory(uint32_t op, int gpr_load, struct item *it)
             fixup_insn(op | rs_(a.base) | rt_(rt), R_MIPS_16, &a.v);
         else if (a.v.reloc) {
             /* No relocation off $gp stands for a half of one. */
-            late_error_insn(op | rs_(GP) | rt_(rt));
+            late_error_insn(op | rs_(GP) | rt_(rt), 1);
         } else
             fixup_insn(op | rs_(GP) | rt_(rt), R_MIPS_GPREL16, &a.v);
         return;
@@ -1183,6 +1184,7 @@ static void offset_insn(uint32_t word, const struct value *v, uint32_t add)
         lo = *v;
         lo.i = i128_add(lo.i, i128_from_u64(add));
         lo.f += add;
+        lo.sum = add != 0;
     }
     fixup_insn(word, R_MIPS_LO16, &lo);
 }

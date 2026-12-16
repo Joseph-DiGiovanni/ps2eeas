@@ -119,14 +119,19 @@ struct fixup {
     int settled;            /* V is the value at the end */
     uint32_t count;         /* FIX_FILL: how many values */
     int hole;               /* FIX_FILL, FIX_SPACE: the area of the section */
+    int drop_quote;         /* FIX_ERROR: it leaves the quote out (see
+                               asm_late_unrepresentable) */
 };
 /* A fixup of the field at OFFSET of S for the value V (V_SYM, V_SECT
    or V_LATE).  The field is left 0 until the fixup is settled. */
 void asm_add_fixup(struct section *s, uint32_t offset, int size, int rtype,
                    const struct value *v);
-/* An error of the current statement that is reported, without a
-   quote, in the second pass in the order of the fixups. */
+/* An error of the current statement that is reported in the second
+   pass in the order of the fixups, quoting the statement read last. */
 void asm_late_error(const char *text);
+/* The same for a relocation the object cannot hold; with DROP_QUOTE
+   it and every later message quote nothing. */
+void asm_late_unrepresentable(int drop_quote);
 /* The number of fixups, and dropping those made since. */
 int asm_fixup_mark(void);
 void asm_fixup_release(int mark);

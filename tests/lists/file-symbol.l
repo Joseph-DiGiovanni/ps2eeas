@@ -5,7 +5,7 @@ nop
   exit 0
   object 400
 .file "y.c";nop
-  msg p.s(2) : Error : Decimal number expected
+  msg p.s(2) : Error : Decimal number expected, ".file "y.c""
   exit 3
 .text;nop;.file 1 "x.c"
   exit 0
@@ -131,16 +131,16 @@ x=5;.globl x
   exit 0
   object 368
 .set x,5;.word x
-  msg p.s(2) : Error : Unrecognised option in .set directive
+  msg p.s(2) : Error : Unrecognised option in .set directive, ".set x,5"
   exit 3
 x=y;.word x
   exit 0
   object 512
 x=y+4;.word x
-  msg p.s(3) : Error : Failed to evaluate "x"
+  msg p.s(3) : Error : Failed to evaluate "x", ".word x"
   exit 3
 x:;y=x+4;.word y
-  msg p.s(4) : Error : Failed to evaluate "y"
+  msg p.s(4) : Error : Failed to evaluate "y", ".word y"
   exit 3
 .align 4;nop
   exit 0

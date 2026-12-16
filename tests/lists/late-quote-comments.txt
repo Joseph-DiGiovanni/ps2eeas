@@ -1,0 +1,13 @@
+# The messages of the second pass quote the statement read last: empty
+# statements are none, blanks and comments quote nothing.
+.sbss;.word 1;# c
+.sbss;.word 1;;;
+.sbss;.word 1;*star
+.sbss;.word 1;lab:
+.sbss;.word 1;  # c
+.word x+y*2;# c
+.word x+y*2;;
+.word x*y;# c
+.sbss;.word 1 # c
+.sbss;.word 1;nop
+.sbss;.word 1;.set noreorder;;

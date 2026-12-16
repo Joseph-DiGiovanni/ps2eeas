@@ -50,7 +50,7 @@ $L1:;.word $L1;$L2:
   exit 0
   object 456
 .data;$L1:;.text;la $2,$L1+4
-  msg p.s(5) : Error : Relocation against the empty section .data
+  msg p.s(5) : Error : Relocation against the empty section .data, "la $2,$L1+4"
   exit 3
 .globl x;x:;.word x;.text
   exit 0

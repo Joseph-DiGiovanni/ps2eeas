@@ -23,19 +23,19 @@
   exit 0
   object 448
 .comm f2,16,16; .ent f2;nop
-  msg p.s(5) : Error : Missing .end directive at end of file
+  msg p.s(5) : Error : Missing .end directive at end of file, "nop"
   exit 3
 .comm f2,16,16; .ent f2;nop;.end f2
   exit 0
   object 436
 nop;.comm f2,16,16; .ent f2
-  msg p.s(5) : Error : Missing .end directive at end of file
+  msg p.s(5) : Error : Missing .end directive at end of file, " .ent f2"
   exit 3
 nop;.extern f2,16; .ent f2
-  msg p.s(5) : Error : Missing .end directive at end of file
+  msg p.s(5) : Error : Missing .end directive at end of file, " .ent f2"
   exit 3
 nop;.type f2,@function;.size f2,12;.ent f2;nop
-  msg p.s(7) : Error : Missing .end directive at end of file
+  msg p.s(7) : Error : Missing .end directive at end of file, "nop"
   exit 3
 1: nop;.if 0;1: nop;.endif;2: b 1b
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -87,10 +87,10 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   exit 0
   object 460
 .half 9;f1:;g1: x=1;nop
-  msg p.s(4) : Error : Unrecognised opcode "x"
+  msg p.s(4) : Error : Unrecognised opcode "x", "g1: x=1"
   exit 3
 .half 9;f1:;g1: x=1;h1: nop
-  msg p.s(4) : Error : Unrecognised opcode "x"
+  msg p.s(4) : Error : Unrecognised opcode "x", "g1: x=1"
   exit 3
 .half 9;f1:;g1: .set noat;nop
   exit 0
@@ -237,10 +237,10 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   exit 0
   object 464
 .if 0;1: 1: nop;1 : nop;1:nop;1:nop;.endif;.word 1b
-  msg p.s(4) : Error : Syntax Error
+  msg p.s(4) : Error : Syntax Error, "1 : nop"
   exit 3
 .if 0;1 : nop;.endif;.word 1b
-  msg p.s(3) : Error : Syntax Error
+  msg p.s(3) : Error : Syntax Error, "1 : nop"
   exit 3
 .if 0;1001: nop; 01: nop;.endif;.word 1b;.word 1001b
   exit 0

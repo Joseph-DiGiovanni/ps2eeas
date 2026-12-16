@@ -86,7 +86,7 @@ ctc1 $2,$31;.set noreorder;bc1f 1f;nop;1:
   exit 0
   object 424
 dmtc1 $2,$f0;add.s $f1,$f0,$f0
-  msg p.s(2) : Error : Opcode not available for this processor
+  msg p.s(2) : Error : Opcode not available for this processor, "dmtc1 $2,$f0"
   exit 3
 mtc1 $2,$f0;madd.s $f1,$f0,$f2
   exit 0
@@ -119,7 +119,7 @@ mult1 $2,$3;mflo1 $4
   exit 0
   object 424
 pmthi $2;pmfhi $3
-  msg p.s(2) : Error : Illegal addressing mode
+  msg p.s(2) : Error : Illegal addressing mode, "pmthi $2"
   exit 3
 lw $2,0($3);jr $2
   exit 0

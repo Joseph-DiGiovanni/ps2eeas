@@ -14,7 +14,7 @@
   exit 0
   object 500
 .set nomacro;.lit4;li.s $f0,1
-  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(4) : Error : Macro expansion is disabled, "li.s"
   exit 3
 .lit4;li.s $f0,1
   exit 0

@@ -2169,6 +2169,30 @@ int insn_exists(const char *mnemonic, size_t len)
     return (dot && opcode_find(name, (size_t)(dot - name), &count)) || opcode_family(name);
 }
 
+const char *insn_suffix_end(const char *p)
+{
+    size_t len = word_length(p);
+    const char *dot = memchr(p, '.', len), *base;
+    const struct opcode *op;
+    int count;
+    if (dot) {
+        len = (size_t)(dot - p);
+    } else {
+        dot = p + len;
+        if (is_blank((unsigned char)*dot))
+            dot++;
+        if (*dot != '.')
+            return p + strlen(p);
+    }
+    base = lower_word(p, len);
+    op = opcode_find(base, len, &count);
+    if (!len || (!opcode_family(base) && !(op && takes_suffix(op))))
+        return p + strlen(p);
+    while (*dot && !is_blank((unsigned char)*dot))
+        dot++;
+    return dot;
+}
+
 /* A suffix may stand apart from a mnemonic that takes one ("add .s",
    "vadd .xyz", "s .s"): blanks then a word starting with '.' join it,
    into JOINED.  The end of the word is kept in *END. */
@@ -2235,7 +2259,7 @@ void insn_assemble(const char *mnemonic, size_t len, const char *args)
     in_slot = slot_open;
     if (strncmp(name, "li.", 3) == 0 && mnemonic[3] != name[3]) {
         /* The format of li is written in lower case only. */
-        msg_error("Unrecognised opcode");
+        bad_suffix(end, "Unrecognised opcode");
         return;
     }
     op = opcode_find(name, len, &count);

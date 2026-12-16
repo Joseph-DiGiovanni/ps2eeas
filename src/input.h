@@ -45,6 +45,9 @@ char *input_next(void);
 /* End the current statement at P, in it: what follows, which has been
    read or is read on its own, is no part of it any more. */
 void input_end_statement(const char *p);
+/* Put the word at P in the current statement, up to a '.' after its first
+   character, in lower case, as messages quote it. */
+void input_lower_word(const char *p);
 
 /* Run NAME (LEN characters) if it is a directive of the input:
    conditionals, repeats, macros and .include.  Returns 0 if it is not

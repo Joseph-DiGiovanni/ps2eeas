@@ -501,7 +501,7 @@ int main(int argc, char **argv)
     if (msg_errors() || !asm_settle())
         msg_exit();
     if (!elf_open(output)) {
-        msg_error_alone("Could not open output file %s", output);
+        msg_error_late("Could not open output file %s", output);
         msg_exit();
     }
     /* An equate of an earlier file leaves what is written so far. */
@@ -513,7 +513,7 @@ int main(int argc, char **argv)
     /* Data in a NOBITS section stops the object where it was found. */
     if (!elf_write(input, mdebug_wanted(), asm_partial ? asm_written : -1,
                    asm_partial ? asm_stop : -1)) {
-        msg_error_alone("Error writing output file. Disk full?");
+        msg_error_late("Error writing output file. Disk full?");
         msg_exit();
     }
     return asm_partial ? EXIT_ERROR : 0;

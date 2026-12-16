@@ -11,19 +11,19 @@ li $2,0x8000
   exit 0
   object 420
 la $2,4
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "la $2,4"
   exit 3
 la $2,0x12345
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "la $2,0x12345"
   exit 3
 la $2,4($3)
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "la $2,4($3)"
   exit 3
 lw $2,4
   exit 0
   object 420
 lw $2,0x12345
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, "lw $2,0x12345"
   exit 3
 lw $2,r+4
   exit 0
@@ -86,28 +86,28 @@ sb $2,r
   exit 0
   object 492
 ulw $2,0($3)
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "ulw $2,0($3)"
   exit 3
 ulw $2,r
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "ulw $2,r"
   exit 3
 div $3,$4
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "div $3,$4"
   exit 3
 divu $3,$4
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "divu $3,$4"
   exit 3
 div $0,$3,$4
   exit 0
   object 420
 rem $2,$3,$4
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "rem $2,$3,$4"
   exit 3
 addu $2,$3,5
   exit 0
   object 420
 addu $2,$3,0x12345
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, "addu $2,$3,0x12345"
   exit 3
 subu $2,$3,5
   exit 0
@@ -116,19 +116,19 @@ and $2,$3,5
   exit 0
   object 420
 and $2,$3,0x12345
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, "and $2,$3,0x12345"
   exit 3
 beq $2,5,f;f:
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "beq $2,5,f"
   exit 3
 beq $2,$0,f;f:
   exit 0
   object 440
 bgt $2,$3,f;f:
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "bgt $2,$3,f"
   exit 3
 blt $2,$0,f;f:
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "blt $2,$0,f"
   exit 3
 beqz $2,f;f:
   exit 0
@@ -149,28 +149,28 @@ move $2,$3
   exit 0
   object 420
 abs $2,$3
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "abs $2,$3"
   exit 3
 mfc0 $2,$3
   exit 0
   object 420
 sll $2,$3,40
-  msg p.s(3) : Error : Illegal operand value
+  msg p.s(3) : Error : Illegal operand value, "sll $2,$3,40"
   exit 3
 dsll $2,$3,40
   exit 0
   object 420
 seq $2,$3,$4
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "seq $2,$3,$4"
   exit 3
 sne $2,$3,$4
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "sne $2,$3,$4"
   exit 3
 slt $2,$3,5
   exit 0
   object 420
 sltu $2,$3,0x12345
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, "sltu $2,$3,0x12345"
   exit 3
 jal f;f:
   exit 0
@@ -185,13 +185,13 @@ jalr $3
   exit 0
   object 424
 dli $2,0x123456789
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "dli $2,0x123456789"
   exit 3
 li.s $f2,1.0
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "li.s"
   exit 3
 li.d $f2,1.0
-  msg p.s(3) : Error : Macro expansion is disabled
+  msg p.s(3) : Error : Macro expansion is disabled, "li.d"
   exit 3
 l.s $f2,r
   exit 0
@@ -203,19 +203,19 @@ lw $2,%lo(r)($3)
   exit 0
   object 492
 lui $2,%hi(r)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "lui $2,%hi(r)"
   exit 3
 lw $2,%gp_rel(r)($28)
-  msg p.s(3) : Error : Error in binary constant
+  msg p.s(3) : Error : Error in binary constant, "lw $2,%gp_rel(r)($28)"
   exit 3
 mtc1 $2,$f3;add.s $f3,$f3,$f4
-  msg p.s(4) : Error : Macro expansion is disabled
+  msg p.s(4) : Error : Macro expansion is disabled, "add.s"
   exit 3
 ld $2,0($3)
   exit 0
   object 420
 sd $2,0x12345($3)
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, "sd $2,0x12345($3)"
   exit 3
 nop
   exit 0
@@ -236,5 +236,5 @@ lw $2,0x7fff($3)
   exit 0
   object 420
 lw $2,0x8000($3)
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : Error : Value out of range, "lw $2,0x8000($3)"
   exit 3

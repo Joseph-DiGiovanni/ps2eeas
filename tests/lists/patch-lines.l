@@ -1,479 +1,479 @@
 bar = z + %lo(.)
-  msg p.s(3) : Error : Failed to evaluate "bar"
+  msg p.s(3) : Error : Failed to evaluate "bar", "bar = z + %lo(.)"
   exit 3
 nop;bar = z + %lo(.)
-  msg p.s(4) : Error : Failed to evaluate "bar"
+  msg p.s(4) : Error : Failed to evaluate "bar", "bar = z + %lo(.)"
   exit 3
 bgezl $15,0x100;bar = z + %lo(.)
-  msg p.s(2) : Error : Failed to evaluate "bar"
+  msg p.s(2) : Error : Failed to evaluate "bar", "bar = z + %lo(.)"
   exit 3
 beq $2,$3,0x100;bar = z + %lo(.)
-  msg p.s(2) : Error : Failed to evaluate "bar"
+  msg p.s(2) : Error : Failed to evaluate "bar", "bar = z + %lo(.)"
   exit 3
 b 0x100;bar = z + %lo(.)
-  msg p.s(2) : Error : Failed to evaluate "bar"
+  msg p.s(2) : Error : Failed to evaluate "bar", "bar = z + %lo(.)"
   exit 3
 b 0x100;nop;bar = z + %lo(.)
-  msg p.s(2) : Error : Failed to evaluate "bar"
+  msg p.s(2) : Error : Failed to evaluate "bar", "bar = z + %lo(.)"
   exit 3
 bar = z + %lo(.);nop
-  msg p.s(4) : Error : Failed to evaluate "bar"
+  msg p.s(4) : Error : Failed to evaluate "bar", "nop"
   exit 3
 bar = z + %lo(.);b 0x100
-  msg p.s(3) : Error : Failed to evaluate "bar"
+  msg p.s(3) : Error : Failed to evaluate "bar", "b 0x100"
   exit 3
 bar = z + %lo(.);b 0x100;nop
-  msg p.s(3) : Error : Failed to evaluate "bar"
+  msg p.s(3) : Error : Failed to evaluate "bar", "nop"
   exit 3
 x=y>='\n';blezl $25,0x100;.set noat
-  msg p.s(3) : Error : Failed to evaluate "x"
+  msg p.s(3) : Error : Failed to evaluate "x", ".set noat"
   exit 3
 x=y>='\n';blezl $25,0x100
-  msg p.s(3) : Error : Failed to evaluate "x"
+  msg p.s(3) : Error : Failed to evaluate "x", "blezl $25,0x100"
   exit 3
 x=y>='\n';blezl $25,0x100;nop
-  msg p.s(3) : Error : Failed to evaluate "x"
+  msg p.s(3) : Error : Failed to evaluate "x", "nop"
   exit 3
 x=y>='\n';nop;nop
-  msg p.s(5) : Error : Failed to evaluate "x"
+  msg p.s(5) : Error : Failed to evaluate "x", "nop"
   exit 3
 x=y>='\n';b 0x100;nop;nop
-  msg p.s(3) : Error : Failed to evaluate "x"
+  msg p.s(3) : Error : Failed to evaluate "x", "nop"
   exit 3
 x=y>='\n';nop;b 0x100;nop
-  msg p.s(4) : Error : Failed to evaluate "x"
+  msg p.s(4) : Error : Failed to evaluate "x", "nop"
   exit 3
 x=y>='\n';b x;nop
-  msg p.s(3) : Error : Failed to evaluate "x"
+  msg p.s(3) : Error : Failed to evaluate "x", "nop"
   exit 3
 x=y>='\n';b y;nop
-  msg p.s(3) : Error : Failed to evaluate "x"
+  msg p.s(3) : Error : Failed to evaluate "x", "nop"
   exit 3
 x=y>='\n';j 0x100;nop
-  msg p.s(5) : Error : Failed to evaluate "x"
+  msg p.s(5) : Error : Failed to evaluate "x", "nop"
   exit 3
 x=y>='\n';beq $2,$3,0x100
-  msg p.s(3) : Error : Failed to evaluate "x"
+  msg p.s(3) : Error : Failed to evaluate "x", "beq $2,$3,0x100"
   exit 3
 x=y>='\n';b 0x104
-  msg p.s(3) : Error : Failed to evaluate "x"
+  msg p.s(3) : Error : Failed to evaluate "x", "b 0x104"
   exit 3
 x=y>='\n';.word 1;b 0x100;.word 2
-  msg p.s(4) : Error : Failed to evaluate "x"
+  msg p.s(4) : Error : Failed to evaluate "x", ".word 2"
   exit 3
 .dword 7 << .+33 - foo;L1 = foo<<!'ab';.ascii "x","y"
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", ".ascii "x","y""
   exit 3
 L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 L1 = foo<<!'ab';nop
-  msg p.s(4) : Error : Failed to evaluate "L1"
+  msg p.s(4) : Error : Failed to evaluate "L1", "nop"
   exit 3
 .word 1;L1 = foo<<!'ab'
-  msg p.s(4) : Error : Failed to evaluate "L1"
+  msg p.s(4) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .dword 1;L1 = foo<<!'ab'
-  msg p.s(4) : Error : Failed to evaluate "L1"
+  msg p.s(4) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .dword 7 << .+33 - foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .dword 7 << foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .dword 7 - foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .word 7 - foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .word foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .word foo;L1 = foo<<!'ab';nop
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "nop"
   exit 3
 .dword 7 << . - foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .dword . - foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .dword 1 << foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .dword 7 << .;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .dword .+33 - foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .word 7 << .+33 - foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .word .+33 - foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .word .-foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .word foo-.;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .word 7<<(.-foo);L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .word 7<<.;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .word .;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .word .+1;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .half .-foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .byte .-foo;L1 = foo<<!'ab'
-  msg p.s(2) : Error : Failed to evaluate "L1"
+  msg p.s(2) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .dword 7 << .+33 - foo
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b:;.word .-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(10) : Error : Failed to evaluate "L1"
+  msg p.s(10) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half .-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(10) : Error : Failed to evaluate "L1"
+  msg p.s(10) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword .-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(10) : Error : Failed to evaluate "L1"
+  msg p.s(10) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word .-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half .-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword .-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word .-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half .-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword .-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word .-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half .-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword .-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word .-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half .-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword .-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word b-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(10) : Error : Failed to evaluate "L1"
+  msg p.s(10) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half b-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(10) : Error : Failed to evaluate "L1"
+  msg p.s(10) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword b-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(10) : Error : Failed to evaluate "L1"
+  msg p.s(10) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word b-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half b-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword b-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word b-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half b-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword b-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word b-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half b-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword b-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word b-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half b-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword b-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word a-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half a-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword a-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word a-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half a-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword a-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word a-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half a-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword a-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word a-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half a-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword a-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word a-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half a-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword a-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word u-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half u-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword u-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word u-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half u-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword u-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word u-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half u-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword u-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word u-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half u-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword u-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word u-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half u-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword u-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word k-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half k-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword k-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word k-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half k-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword k-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word k-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half k-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword k-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word k-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half k-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword k-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word k-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half k-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword k-d;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word d-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half d-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword d-.;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word d-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half d-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword d-b;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word d-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half d-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword d-a;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word d-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half d-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword d-u;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.word d-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.half d-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 b:;.dword d-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
-  msg p.s(3) : Error : Failed to evaluate "L1"
+  msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .byte L1 >> 'ab'*-0x8000,63 > 31*1f;x:;.equ x,!y;L1 = 1e10*'a' ^ 32 & 0x100000000
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".byte L1 >> 'ab'*-0x8000,63 > 31*1f"
   exit 3
 .byte L1 >> 2;L1 = 1e10*'a' ^ 32 & 0x100000000
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1e10*'a' ^ 32 & 0x100000000"
   exit 3
 .byte L1 >> 2;L1 = 1e10*'a' ^ 32
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1e10*'a' ^ 32"
   exit 3
 .byte L1 >> 2;L1 = 1e10
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1e10"
   exit 3
 .byte L1 >> 2;L1 = 1.5
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1.5"
   exit 3
 .byte L1 >> 2;L1 = 1e10 & 1
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1 = 1e10 & 1"
   exit 3
 .byte L1;L1 = 1e10 & 1
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1 = 1e10 & 1"
   exit 3
 .word L1;L1 = 1e10 ^ 32
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1 = 1e10 ^ 32"
   exit 3
 .word L1;L1 = 1.5 ^ 32
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1 = 1.5 ^ 32"
   exit 3
 .word L1;L1 = 1.5 & 1
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1 = 1.5 & 1"
   exit 3
 .word L1;L1 = 1.5 | 1
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1 = 1.5 | 1"
   exit 3
 .word L1;L1 = 1.5 << 1
-  msg p.s(3) : Error : Can only shift integer values
+  msg p.s(3) : Error : Can only shift integer values, "L1 = 1.5 << 1"
   exit 3
 .word L1;L1 = 1.5 % 1
-  msg p.s(3) : Error : Can't use remainder operator with floating point operands
+  msg p.s(3) : Error : Can't use remainder operator with floating point operands, "L1 = 1.5 % 1"
   exit 3
 .word L1 >> 2;L1 = 1.5 & 1
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1 = 1.5 & 1"
   exit 3
 .byte L1 >> 2;x:;.equ x,!y;L1 = 1.5
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1.5"
   exit 3
 .byte L1 >> 2;.equ x,!y;L1 = 1.5
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1.5"
   exit 3
 .byte L1;x:;.equ x,!y;L1 = 1.5
-  msg p.s(2) : Error : Failed to evaluate "x"
+  msg p.s(2) : Error : Failed to evaluate "x", "L1 = 1.5"
   exit 3
 .word 1;x:;.equ x,!y
-  msg p.s(5) : Error : Failed to evaluate "x"
+  msg p.s(5) : Error : Failed to evaluate "x", ".equ x,!y"
   exit 3
 x:;.equ x,!y
-  msg p.s(4) : Error : Failed to evaluate "x"
+  msg p.s(4) : Error : Failed to evaluate "x", ".equ x,!y"
   exit 3
 x=!y
-  msg p.s(3) : Error : Failed to evaluate "x"
+  msg p.s(3) : Error : Failed to evaluate "x", "x=!y"
   exit 3
 .word L1;L1=1.5&1;x=!y
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1=1.5&1"
   exit 3
 .word L1 >> 2;L1 = 1.5*0
   exit 0
@@ -488,28 +488,28 @@ x=!y
   exit 0
   object 420
 .word L1 >> 2;L1 = 1.5*0.0
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1.5*0.0"
   exit 3
 .word (1.5*0.0) >> 2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word (1.5*0.0) >> 2"
   exit 3
 .word L1 >> 2;L1 = 0.0*1.5
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 0.0*1.5"
   exit 3
 .word (0.0*1.5) >> 2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word (0.0*1.5) >> 2"
   exit 3
 .word L1 >> 2;L1 = 0.0*3
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 0.0*3"
   exit 3
 .word (0.0*3) >> 2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word (0.0*3) >> 2"
   exit 3
 .word L1 >> 2;L1 = 3*0.0
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 3*0.0"
   exit 3
 .word (3*0.0) >> 2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word (3*0.0) >> 2"
   exit 3
 .word L1 >> 2;L1 = 1.5*(1-1)
   exit 0
@@ -542,16 +542,16 @@ x=!y
   exit 0
   object 420
 .word L1 >> 2;L1 = 0.0*0.0
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 0.0*0.0"
   exit 3
 .word (0.0*0.0) >> 2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word (0.0*0.0) >> 2"
   exit 3
 .word L1 >> 2;L1 = 0.0*0
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 0.0*0"
   exit 3
 .word (0.0*0) >> 2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word (0.0*0) >> 2"
   exit 3
 .word L1 >> 2;L1 = 0*0.0
   exit 0
@@ -566,22 +566,22 @@ x=!y
   exit 0
   object 420
 .word L1 >> 2;L1 = 1.5/1
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1.5/1"
   exit 3
 .word (1.5/1) >> 2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word (1.5/1) >> 2"
   exit 3
 .word L1 >> 2;L1 = 1.5*1
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1.5*1"
   exit 3
 .word (1.5*1) >> 2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word (1.5*1) >> 2"
   exit 3
 .word L1 >> 2;L1 = 1*1.5
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1*1.5"
   exit 3
 .word (1*1.5) >> 2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word (1*1.5) >> 2"
   exit 3
 .word L1 >> 2;L1 = 1.0*3
   exit 0
@@ -602,31 +602,31 @@ x=!y
   exit 0
   object 420
 .word L1 >> 2;L1 = 1.5-1.5
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1.5-1.5"
   exit 3
 .word (1.5-1.5) >> 2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word (1.5-1.5) >> 2"
   exit 3
 .word L1 >> 2;L1 = 0.0
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 0.0"
   exit 3
 .word (0.0) >> 2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word (0.0) >> 2"
   exit 3
 .word L1 >> 2;L1 = 1.5*0x10000000000000000
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1.5*0x10000000000000000"
   exit 3
 .word (1.5*0x10000000000000000) >> 2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word (1.5*0x10000000000000000) >> 2"
   exit 3
 .dword 1e10*'a' ^ 32 & 0x100000000
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".dword 1e10*'a' ^ 32 & 0x100000000"
   exit 3
 .dword 1e10*'a' ^ 32
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".dword 1e10*'a' ^ 32"
   exit 3
 .dword 1e10*'a'
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".dword 1e10*'a'"
   exit 3
 .dword L1;L1 = 1e10*'a' ^ 32 & 0x100000000
   exit 0
@@ -638,10 +638,10 @@ x=!y
   exit 0
   object 428
 .dword L1;L1 = 1.5 & 0x100000000
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1 = 1.5 & 0x100000000"
   exit 3
 .dword L1;L1 = 2 * 1.5 & 0x100000000
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1 = 2 * 1.5 & 0x100000000"
   exit 3
 .dword L1;L1 = 1e10*97 & 0x100000000
   exit 0
@@ -653,7 +653,7 @@ x=!y
   exit 0
   object 428
 .dword L1;L1 = 1e10 ^ 32 & 0x100000000
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1 = 1e10 ^ 32 & 0x100000000"
   exit 3
 .dword L1;L1 = 1e10*2 ^ 32
   exit 0
@@ -665,16 +665,16 @@ x=!y
   exit 0
   object 428
 .dword L1;L1 = 3*1.5 & 1
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1 = 3*1.5 & 1"
   exit 3
 .word L1;L1 = 3*1.5 & 1
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "L1 = 3*1.5 & 1"
   exit 3
 .dword 3*1.5 & 1
-  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, ".dword 3*1.5 & 1"
   exit 3
 .dword 3*1.5 ^ 1
-  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, ".dword 3*1.5 ^ 1"
   exit 3
 .dword 1.5*3 & 1
   exit 0
@@ -692,16 +692,16 @@ L1 = 1e10*2 & 1;.word L1 >> 2
   exit 0
   object 420
 .word L1 >> 2;L1 = 1e10*2 | 0
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1e10*2 | 0"
   exit 3
 .word L1 >> 2;L1 = 1e10*2 ^ 0
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1e10*2 ^ 0"
   exit 3
 .word L1 >> 2;L1 = 1e10*2 + 0
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1e10*2 + 0"
   exit 3
 .word L1 >> 2;L1 = 1e10*2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1e10*2"
   exit 3
 .word L1 << 2;L1 = 1e10*2 & 1
   exit 0
@@ -722,11 +722,11 @@ L1 = 1e10*2 & 1;.word L1 >> 2
   exit 0
   object 420
 .word L1 >> 2;L1 = 1.5*3 & 1
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = 1.5*3 & 1"
   exit 3
 .word L1 >> 2;L1 = 1e10*2 < 1
   exit 0
   object 420
 .word L1 >> 2;L1 = (1e10*2) / 3
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, "L1 = (1e10*2) / 3"
   exit 3

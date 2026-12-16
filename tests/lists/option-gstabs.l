@@ -5,13 +5,13 @@ nop
   exit 0
   object 560
 .file 1 "a.c";.loc 1 3;nop
-  msg p.s(3) : Error : Unrecognised opcode ".loc"
+  msg p.s(3) : Error : Unrecognised opcode ".loc", ".loc 1 3"
   exit 3
 nop
   exit 0
   object 704
 .file 1 "a.c";.loc 1 3;nop
-  msg p.s(3) : Error : Unrecognised opcode ".loc"
+  msg p.s(3) : Error : Unrecognised opcode ".loc", ".loc 1 3"
   exit 3
 nop
   exit 0

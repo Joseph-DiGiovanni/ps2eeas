@@ -45,6 +45,7 @@ struct frame {
     size_t *breaks;         /* where in BUF each later line starts */
     int nbreaks, capbreaks;
     size_t rest;            /* offset in BUF of the next statement, or NONE */
+    int empty;              /* the line in BUF is empty in the file */
     struct expansion *exp;  /* the expansion read from here, or NULL */
 };
 
@@ -116,9 +117,14 @@ static struct srcpos def_pos;
 /* The current statement, with the CAP bytes there are for it.  Each is
    written over the ones before, and past its NUL the end of a longer
    one is still there, which a single quote that ends a statement reads
-   on in.  What was never written is NUL, at least two bytes of it. */
+   on in.  What was never written is NUL, at least two bytes of it.
+   Messages quote it as it is by then (input_end_statement,
+   input_lower_word). */
 static char *statement;
 static size_t statement_cap;
+/* The statement read is none: an empty line, or nothing between a ';'
+   and another or the end of the line.  The one before stays. */
+static int no_statement;
 static struct srcpos *chain;
 static int capchain;
 
@@ -316,6 +322,7 @@ static int read_line(struct frame *f)
     int in_dq = 0;
     if (!file->data[f->pos])
         return 0;
+    f->empty = (char_kind[(unsigned char)file->data[f->pos]] & CHAR_NEWLINE) != 0;
     if (!in_comment && file->data[f->pos] == '#')
         read_marker(f);
     b.p = (unsigned char *)f->buf;
@@ -420,6 +427,7 @@ static const char *split_statement(struct frame *f, size_t *len)
         }
     }
     *len = (size_t)(p - s);
+    no_statement = *len == 0 && (f->rest != 0 || *p == ';' || f->empty);
     f->line = f->first;
     for (i = 0; i < f->nbreaks && f->breaks[i] <= (size_t)(p - f->buf); i++)
         f->line++;
@@ -441,6 +449,7 @@ static const char *read_plain_line(struct frame *f, size_t *len)
     int in_dq = 0;
     if (!*s || in_comment || *s == '*')
         return NULL;
+    no_statement = (char_kind[*s] & CHAR_NEWLINE) != 0;
     statement_room(256);
     o = statement;
     end = statement + statement_cap - 2;
@@ -601,6 +610,8 @@ static void make_statement(const char *raw, size_t n, int subst)
     const char *s = raw, *end = raw + n, *stop = raw;
     size_t len = 0;
     int in_dq = 0, line = 0;
+    if (no_statement)
+        return;
     if (raw == statement) {
         len = n;
     } else if (!subst || !memchr(raw, '\\', n)) {
@@ -631,11 +642,20 @@ static void make_statement(const char *raw, size_t n, int subst)
         len--;
     statement_room(len);
     statement[len] = 0;
+    msg_set_quote(len ? statement : NULL);
 }
 
 void input_end_statement(const char *p)
 {
     statement[p - statement] = 0;
+}
+
+void input_lower_word(const char *p)
+{
+    char *w = statement + (p - statement);
+    do
+        *w = (char)lower((unsigned char)*w);
+    while (is_name_char((unsigned char)*++w) && *w != '.');
 }
 
 /* Blocks. */
@@ -908,6 +928,7 @@ static void skip_statement(const char *s)
     /* "NAME = EXPR" sets a symbol whatever the name. */
     if (w == p && *skip(w + len) == '=')
         return;
+    input_lower_word(w);
     k = word_of(w, n);
     if (is_if_word(k)) {
         push_cond(0);
@@ -940,7 +961,9 @@ static void skip_statement(const char *s)
         push_block(B_MACRO);
     } else if (k == W_EXITM || k == W_MEXIT || k == W_ENDM) {
         end_expansion(skip(w + n));
-    } else if (!calling(w, len) && !insn_exists(w, len)) {
+    } else if (insn_exists(w, len)) {
+        input_end_statement(insn_suffix_end(w));
+    } else if (!calling(w, len)) {
         input_macro_call(w, len, w + len);
     }
 }
@@ -976,7 +999,7 @@ char *input_next(void)
             int i;
             if (defining) {
                 def_pos.file = msg_pos().file;
-                msg_error_at(def_pos, "Unexpected end of file search for end of macro definition");
+                msg_error_at(def_pos, msg_quote(), "Unexpected end of file search for end of macro definition");
                 defining = 0;
                 macro_open = 1;
             }
@@ -986,7 +1009,7 @@ char *input_next(void)
                     struct srcpos p;
                     p.file = msg_pos().file;
                     p.line = blocks[i]->line;
-                    msg_error_at(p, "Unexpected end of file search for end of macro definition");
+                    msg_error_at(p, msg_quote(), "Unexpected end of file search for end of macro definition");
                     macro_open = 1;
                     break;
                 }
@@ -1001,6 +1024,8 @@ char *input_next(void)
             continue;
         }
         make_statement(raw, len, 1);
+        if (no_statement)
+            continue;
         if (skipping()) {
             skip_statement(statement);
             continue;
@@ -1337,6 +1362,7 @@ static void d_macro(const char *p)
     key = macro_key(name, name_length(p));
     n = strlen(key);
     p += n;     /* a dotted suffix is the first parameter */
+    input_lower_word(name);
     s = sym_find(key);
     if ((s && (s->kind != SYM_UNDEF || s->extern_seen)) ||
         sym_register(key, strlen(key), &reg) != REG_NONE) {
@@ -1505,7 +1531,7 @@ int input_macro_call(const char *name, size_t len, const char *args)
     if (nframes >= MAX_NESTING) {
         /* A macro that calls itself without end; the calls are not
            listed. */
-        msg_error_at(msg_pos(), "Macros nested too deeply");
+        msg_error_at(msg_pos(), msg_quote(), "Macros nested too deeply");
         msg_exit();
     }
     /* What follows the macro's name in the mnemonic is part of the
@@ -1622,7 +1648,7 @@ static void d_include(const char *p)
 }
 
 /* .print "TEXT": print the text as written, up to the next quote (a
-   backslash is a character like any other). */
+   backslash is a character like any other), where the statement ends. */
 static void d_print(const char *p)
 {
     const char *s = skip(p), *e;
@@ -1639,6 +1665,7 @@ static void d_print(const char *p)
     t = xstrndup(s + 1, (size_t)(e - s - 1));
     msg_print(t);
     free(t);
+    input_end_statement(e);
     if (*skip(e + 1))
         msg_error("Unexpected text at end of line");
 }

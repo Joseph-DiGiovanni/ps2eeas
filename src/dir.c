@@ -736,7 +736,11 @@ static const char *dc_unit(const char **p)
     if (*unit == '.') {
         while (**p && !is_blank((unsigned char)**p))
             (*p)++;
-        skip_blanks(p);
+        /* The statement ends with it. */
+        if (**p) {
+            (*p)++;
+            input_end_statement(*p - 1);
+        }
     }
     return unit;
 }

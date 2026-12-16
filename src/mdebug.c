@@ -503,7 +503,7 @@ void mdebug_end_input(void)
         fdr_cur();
     fdr_close(0);
     if (open_proc >= 0 && !input_macro_open())
-        msg_error_at(msg_pos(), "Missing .end directive at end of file");
+        msg_error_at(msg_pos(), msg_quote(), "Missing .end directive at end of file");
 }
 
 /* Stabs. */
@@ -790,10 +790,10 @@ void mdebug_finish(void)
         }
     }
     /* Only the last stab without a value is reported, a bracket if there
-       is no other. */
+       is no other, at its line but quoting the statement read last. */
     if (bad) {
         msg_set_pos(bad->pos.file, bad->pos.line);
-        msg_error_alone("%s", bad_why);
+        msg_error_late("%s", bad_why);
     }
 }
 

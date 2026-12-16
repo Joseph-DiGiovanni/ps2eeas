@@ -1,11 +1,11 @@
 .local foo
-  msg p.s(2) : Error : Unrecognised opcode ".local"
+  msg p.s(2) : Error : Unrecognised opcode ".local", ".local foo"
   exit 3
 .local
-  msg p.s(2) : Error : Unrecognised opcode ".local"
+  msg p.s(2) : Error : Unrecognised opcode ".local", ".local"
   exit 3
 .align 16
-  msg p.s(2) : Error : Alignment boundary 65536 too large
+  msg p.s(2) : Error : Alignment boundary 65536 too large, ".align 16"
   exit 3
 .align 15
   exit 0
@@ -14,16 +14,16 @@
   exit 0
   object 352
 .align 31
-  msg p.s(2) : Error : Alignment boundary -2147483648 too large
+  msg p.s(2) : Error : Alignment boundary -2147483648 too large, ".align 31"
   exit 3
 .align 32
   exit 0
   object 352
 .align -1
-  msg p.s(2) : Error : Alignment boundary -2147483648 too large
+  msg p.s(2) : Error : Alignment boundary -2147483648 too large, ".align -1"
   exit 3
 .align -2
-  msg p.s(2) : Error : Alignment boundary 1073741824 too large
+  msg p.s(2) : Error : Alignment boundary 1073741824 too large, ".align -2"
   exit 3
 .align 0x80000000
   exit 0
@@ -38,10 +38,10 @@
   exit 0
   object 476
 .word 1+*2
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".word 1+*2"
   exit 3
 .word 1*
-  msg p.s(2) : Error : Unexpected end of line in expression
+  msg p.s(2) : Error : Unexpected end of line in expression, ".word 1*"
   exit 3
 li $2,*
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -51,10 +51,10 @@ x=*
   exit 0
   object 368
 .space 2,256
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".space 2,256"
   exit 3
 .space 2,-129
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".space 2,-129"
   exit 3
 .space 2,255
   exit 0
@@ -63,61 +63,61 @@ x=*
   exit 0
   object 420
 .space 2,x
-  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
+  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format, ".space 2,x"
   exit 3
 .space 2,0x100000000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".space 2,0x100000000"
   exit 3
 .byte 1/0xffffffff
   exit 0
   object 420
 .byte 0xffffffff
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".byte 0xffffffff"
   exit 3
 .byte -1
   exit 0
   object 420
 .byte 256
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".byte 256"
   exit 3
 .byte 0x12345678-7
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".byte 0x12345678-7"
   exit 3
 .byte 1000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".byte 1000"
   exit 3
 .byte -129
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".byte -129"
   exit 3
 .half 0x10000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".half 0x10000"
   exit 3
 .half -0x8001
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".half -0x8001"
   exit 3
 .half 0xffff8000
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".half 0xffff8000"
   exit 3
 .byte 0xffffff80
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".byte 0xffffff80"
   exit 3
 remu $2,$3,4
   exit 0
   object 428
 .set mips3
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".set mips3"
   exit 3
 .set mips4
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".set mips4"
   exit 3
 .set mips1
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".set mips1"
   exit 3
 .set mips2
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".set mips2"
   exit 3
 .set mips5
-  msg p.s(2) : Error : Unrecognised mips version
+  msg p.s(2) : Error : Unrecognised mips version, ".set mips5"
   exit 3
 .set push
   exit 0
@@ -129,34 +129,34 @@ remu $2,$3,4
   exit 0
   object 352
 .set bopt
-  msg p.s(2) : Error : Branch optimisation not supportee
+  msg p.s(2) : Error : Branch optimisation not supportee, ".set bopt"
   exit 3
 .set foo
-  msg p.s(2) : Error : Unrecognised option in .set directive
+  msg p.s(2) : Error : Unrecognised option in .set directive, ".set foo"
   exit 3
 .gpword 1000
-  msg p.s(2) : Error : .gpword not implemented
+  msg p.s(2) : Error : .gpword not implemented, ".gpword 1000"
   exit 3
 .gpword x
-  msg p.s(2) : Error : .gpword not implemented
+  msg p.s(2) : Error : .gpword not implemented, ".gpword x"
   exit 3
 .gpword
-  msg p.s(2) : Error : .gpword not implemented
+  msg p.s(2) : Error : .gpword not implemented, ".gpword"
   exit 3
 .word 1.5<<2
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word 1.5<<2"
   exit 3
 .word 5%1.5
-  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands, ".word 5%1.5"
   exit 3
 .word 1.5%2
-  msg p.s(2) : Error : Can't use remainder operator with floating point operands
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands, ".word 1.5%2"
   exit 3
 .word 1.5&1
-  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, ".word 1.5&1"
   exit 3
 .word ~1.5
-  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, ".word ~1.5"
   exit 3
 .word .
   exit 0
@@ -190,7 +190,7 @@ nop;.word .
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word * *
-  msg p.s(2) : Error : Unexpected end of line in expression
+  msg p.s(2) : Error : Unexpected end of line in expression, ".word * *"
   exit 3
 li $2,*+4
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -218,40 +218,40 @@ x=*+4;.word x
   exit 0
   object 480
 .set mips3 x
-  msg p.s(2) : Error : Unrecognised mips version
+  msg p.s(2) : Error : Unrecognised mips version, ".set mips3 x"
   exit 3
 .set mips3,x
-  msg p.s(2) : Error : Unrecognised mips version
+  msg p.s(2) : Error : Unrecognised mips version, ".set mips3,x"
   exit 3
 .set mips6
-  msg p.s(2) : Error : Unrecognised mips version
+  msg p.s(2) : Error : Unrecognised mips version, ".set mips6"
   exit 3
 .set mips0
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".set mips0"
   exit 3
 .set mips
-  msg p.s(2) : Error : Unrecognised mips version
+  msg p.s(2) : Error : Unrecognised mips version, ".set mips"
   exit 3
 .set mipsx
-  msg p.s(2) : Error : Unrecognised mips version
+  msg p.s(2) : Error : Unrecognised mips version, ".set mipsx"
   exit 3
 .set bopt x
-  msg p.s(2) : Error : Unrecognised option in .set directive
+  msg p.s(2) : Error : Unrecognised option in .set directive, ".set bopt x"
   exit 3
 .set nobopt x
-  msg p.s(2) : Error : Unrecognised option in .set directive
+  msg p.s(2) : Error : Unrecognised option in .set directive, ".set nobopt x"
   exit 3
 .set mips16
-  msg p.s(2) : Error : Unrecognised mips version
+  msg p.s(2) : Error : Unrecognised mips version, ".set mips16"
   exit 3
 .set nomips16
-  msg p.s(2) : Error : Unrecognised option in .set directive
+  msg p.s(2) : Error : Unrecognised option in .set directive, ".set nomips16"
   exit 3
 .set mips3;nop
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Error : Unexpected text at end of line, ".set mips3"
   exit 3
 .align 31;nop
-  msg p.s(2) : Error : Alignment boundary -2147483648 too large
+  msg p.s(2) : Error : Alignment boundary -2147483648 too large, ".align 31"
   exit 3
 .align 32;nop
   exit 0
@@ -278,41 +278,41 @@ x=*+4;.word x
   exit 0
   object 352
 .align -16
-  msg p.s(2) : Error : Alignment boundary 65536 too large
+  msg p.s(2) : Error : Alignment boundary 65536 too large, ".align -16"
   exit 3
 .align 16;nop
-  msg p.s(2) : Error : Alignment boundary 65536 too large
+  msg p.s(2) : Error : Alignment boundary 65536 too large, ".align 16"
   exit 3
 .align x
-  msg p.s(2) : Error : Constant integer expression required
+  msg p.s(2) : Error : Constant integer expression required, ".align x"
   exit 3
 .align x;x=4
-  msg p.s(2) : Error : Constant integer expression required
+  msg p.s(2) : Error : Constant integer expression required, ".align x"
   exit 3
 .space 3,256
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".space 3,256"
   exit 3
 .space 1,256
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".space 1,256"
   exit 3
 .space 0,256
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".space 0,256"
   exit 3
 .fill 2,1,256
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range, ".fill 2,1,256"
   exit 3
 .space 2,1.5
   exit 0
   object 420
 .word 1.5>>1
-  msg p.s(2) : Error : Can only shift integer values
+  msg p.s(2) : Error : Can only shift integer values, ".word 1.5>>1"
   exit 3
 .local x,y
-  msg p.s(2) : Error : Unrecognised opcode ".local"
+  msg p.s(2) : Error : Unrecognised opcode ".local", ".local x,y"
   exit 3
 .local 1
-  msg p.s(2) : Error : Unrecognised opcode ".local"
+  msg p.s(2) : Error : Unrecognised opcode ".local", ".local 1"
   exit 3
 .word 1;.local x;.word 2
-  msg p.s(3) : Error : Unrecognised opcode ".local"
+  msg p.s(3) : Error : Unrecognised opcode ".local", ".local x"
   exit 3

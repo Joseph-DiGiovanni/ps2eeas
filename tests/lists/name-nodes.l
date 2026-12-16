@@ -1,8 +1,8 @@
 a=b;.byte a=1.;.weak a;.ifdef x;.endif;b=99
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b=99"
   exit 3
 a=b;.byte a;.weak a;b=99
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b=99"
   exit 3
 a=b;.weak a;b=99
   exit 0
@@ -53,10 +53,10 @@ a=b;.weak a;.word a;b=1.5
   exit 0
   object 492
 a=b;.byte a=1.;.weak a;b=99
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b=99"
   exit 3
 a=b;.byte 1.=a;.weak a;b=99
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b=99"
   exit 3
 a=b;.word a=1;.weak a;b=99
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -74,13 +74,13 @@ a=b;.word 1.;.weak a;b=99
   exit 0
   object 436
 .if 0+;.word y-x
-  msg p.s(2) : Error : Unexpected end of line in expression
+  msg p.s(2) : Error : Unexpected end of line in expression, ".if 0+"
   exit 3
 .dword y-x;.if 0+
-  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(3) : Error : Unexpected end of line in expression, ".if 0+"
   exit 3
 .word y-x;.byte 0+
-  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(3) : Error : Unexpected end of line in expression, ".byte 0+"
   exit 3
 .word y-x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -92,26 +92,26 @@ a=b;.word 1.;.weak a;b=99
   exit 0
   object 500
 .octa 'abc\;.if 0+
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".octa 'abc.if 0+"
   exit 3
 .word '4\;.if 000000+
-  msg p.s(3) : Error : Unexpected text at end of line
+  msg p.s(3) : Error : Unexpected text at end of line, ".word '4.if 000000+"
   exit 3
 .word '4\
   exit 0
   object 420
 blezl $1,fwd sgtiu $5,:,$7;.if 0000+
-  msg p.s(2) : Warning : Use of AT register
-  msg p.s(2) : Error : Unexpected text at end of line
-  msg p.s(3) : Error : Unexpected end of line in expression
+  msg p.s(2) : Warning : Use of AT register, "blezl $1,fwd sgtiu $5,:,$7"
+  msg p.s(2) : Error : Unexpected text at end of line, "blezl $1,fwd sgtiu $5,:,$7"
+  msg p.s(3) : Error : Unexpected end of line in expression, ".if 0000+"
   exit 3
 blezl $1,fwd sgtiu $5,:,$7
-  msg p.s(2) : Warning : Use of AT register
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Warning : Use of AT register, "blezl $1,fwd sgtiu $5,:,$7"
+  msg p.s(2) : Error : Unexpected text at end of line, "blezl $1,fwd sgtiu $5,:,$7"
   exit 3
 blezl $1,fwd x $5,:,$7
-  msg p.s(2) : Warning : Use of AT register
-  msg p.s(2) : Error : Unexpected text at end of line
+  msg p.s(2) : Warning : Use of AT register, "blezl $1,fwd x $5,:,$7"
+  msg p.s(2) : Error : Unexpected text at end of line, "blezl $1,fwd x $5,:,$7"
   exit 3
 a=b;.word a+1.5;.weak a;.globl b;b=99
   exit 0
@@ -135,7 +135,7 @@ a=b;c=a;.word c+1.5;.word a;.weak a;.globl c;b=99
   exit 0
   object 524
 a=b;.word a+1.5;.half b;.byte a;.weak a;.globl b;b=99
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format, "b=99"
   exit 3
 a=b;.word a+1.5,a+1;.weak a;b=99
   exit 0
