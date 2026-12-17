@@ -55,7 +55,7 @@ nop;.stabn 68,0,3,0
   exit 3
 x.1: nop;$y: nop;.stabs "x.1",128,0,0,0
   exit 0
-  object 760
+  object 744
 .stabs "q",128,0,0,99999;.stabs "r",128,0,0,-1;.stabs "zz",128,0,0,0x12345678
   exit 0
   object 644

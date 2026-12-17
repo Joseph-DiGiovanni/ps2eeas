@@ -71,7 +71,7 @@ u=ofs*2;l:;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;li $2,ofs;ofs=8;.word 1,2;.file
   object 528
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.stabs "",36,0,3,ofs;ofs=8
   exit 0
-  object 892
+  object 880
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;la $2,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, ".word 0,ext"
   exit 0
@@ -370,7 +370,7 @@ y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;vcallms 8;sltu $2,$3,ofs;ofs=8;.word 0,
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.stabs "",36,0,3,l;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, ".word 0,ext"
   exit 0
-  object 904
+  object 892
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;.align 4;.data;sltu $2,$3,ofs;ofs=8
   msg p.s(9) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
   msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ofs=8"

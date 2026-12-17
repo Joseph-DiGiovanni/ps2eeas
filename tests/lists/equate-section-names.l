@@ -15,13 +15,13 @@
   object 672
 .stabn 192,0,0,.sdata;.sdata=.+4;nop
   exit 0
-  object 804
+  object 784
 nop;.sdata=.;.stabn 192,0,0,.sdata;.sdata=5
   exit 0
   object 740
 .stabn 192,0,0,a;a=.sdata;nop
   exit 0
-  object 784
+  object 772
 .stabs "s",36,0,0,.sdata;.sdata=5
   exit 0
   object 668

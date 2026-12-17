@@ -78,10 +78,10 @@
   exit 3
 .stabs "s",40,0,0,a-b;a: nop;b:
   exit 0
-  object 836
+  object 808
 a: nop;b:;.stabs "s",40,0,0,b-a
   exit 0
-  object 836
+  object 808
 .stabs "s",40,0,0,a+4;nop;a:
   msg p.s(2) : Error : Could not calculate value for stab record, "a:"
   exit 3
@@ -177,7 +177,7 @@ a=1e20;.stabs "s",36,0,0,a+1
   exit 3
 .stabs "s",36,0,0,(a);nop;a:
   exit 0
-  object 784
+  object 772
 nop;a:;.stabs "s",36,0,0,(a);.stabs "s",36,0,0,a*1;.stabs "s",36,0,0,-(-a)
   msg p.s(6) : Error : Could not calculate value for stab record, ".stabs "s",36,0,0,-(-a)"
   exit 3
@@ -219,13 +219,13 @@ a=1.5;.stabn 192,0,0,a
   exit 3
 .stabs "s",36,0,0,a;.sdata;.word 1;a:
   exit 0
-  object 784
+  object 772
 .stabs "s",36,0,0,a;.section foo;.word 1;a:
   exit 0
-  object 780
+  object 768
 .section foo;.word 1;a:;.stabs "s",36,0,0,a;.stabs "s",36,0,0,.;.stabs "",36,0,0,.
   exit 0
-  object 808
+  object 796
 .stabs "s",36,0,0,big;big=0x100000000;five=5;und2=3;zero=0;nop
   msg p.s(2) : Error : Value out of range, "nop"
   exit 3

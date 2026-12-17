@@ -1367,10 +1367,10 @@ nop;.ent f;.align 3;nop;nop;nop;.align 4;nop;.end f
   object 832
 nop;.ent f;x:;nop;.end f
   exit 0
-  object 884
+  object 868
 .byte 1;.ent f;x:;nop;.end f
   exit 0
-  object 880
+  object 864
 .data;.byte 1;.text;.ent f;nop;.data;.word 4;.word 5;.word 6;.end f
   exit 0
   object 908
@@ -1502,7 +1502,7 @@ nop; .ent f1; .p2align 3; .bss; .space 4; .sdata; .ascii "\000\001x"
   object 1004
 .bss;.space 4;.word 0;.word x;.space 8,0;.word y;.align 4;.word y;.lcomm q,100;.word y
   exit 0
-  object 900
+  object 888
 .bss;.space 4;$L1:;.space 4;.word $L1;.word y
   msg p.s(7) : Error : Initialised data in bss section, ".word y"
   exit 3

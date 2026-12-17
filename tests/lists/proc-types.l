@@ -24,7 +24,7 @@
   object 736
 .lcomm g1,3;.type g1,@object;.type g2,@object
   exit 0
-  object 788
+  object 776
  .ent f1; .end f1; .ent f3;.file 2 "a.c"; .end f3
   exit 0
   object 936

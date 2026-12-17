@@ -24,7 +24,7 @@
   object 740
 .type x,@Object;x: nop
   exit 0
-  object 752
+  object 740
 .type x,%function;x: nop
   msg p.s(2) : Error : Unrecognised type, ".type x,%function"
   exit 3

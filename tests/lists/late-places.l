@@ -1,6 +1,6 @@
 .ent f;f:nop;y=q+.;.end f;q=1
   exit 0
-  object 880
+  object 864
 .file 1"";y=.+1
   exit 0
   object 628
@@ -36,22 +36,22 @@
   object 628
 y=.+4
   exit 0
-  object 684
+  object 672
 y=.;q=1
   exit 0
-  object 684
+  object 672
 y=l;l:nop
   exit 0
-  object 788
+  object 776
 y=q+.;q=1
   exit 0
-  object 684
+  object 672
 y=q+.;q=1;.globl y
   exit 0
   object 672
 y=q+.;q=1;.word y
   exit 0
-  object 808
+  object 796
 y=q+l;l:nop;q=1
   msg p.s(5) : Error : Failed to evaluate "y", "q=1"
   exit 3
