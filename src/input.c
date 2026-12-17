@@ -1442,23 +1442,25 @@ static int named_param(const struct macro *m, const char *a, const char **value)
     return -1;
 }
 
-/* The end of the argument at S: the first comma, or blank as well
-   unless COMMAS_ONLY.  Quotes keep neither together: `m "a,b"` gives
-   two arguments, `"a` and `b"`. */
-static const char *arg_end(const char *s, int commas_only)
+/* The end of the argument at S: past the closing quote of one that starts
+   with a double quote, else the first comma.  Returns NULL after an
+   error. */
+static const char *arg_end(const char *s)
 {
-    while (*s && *s != ',' && (commas_only || *s != ' '))
-        s++;
-    return s;
+    if (*s != '"')
+        return s + strcspn(s, ",");
+    s = strchr(s + 1, '"');
+    if (s)
+        return s + 1;
+    msg_error("No matching quote");
+    return NULL;
 }
 
-/* The arguments of a call.  Given by position, they are separated by
-   commas or by blanks, blanks before a comma going with it.  Once a
+/* The arguments of a call, separated by commas, blanks at their ends
+   dropped; one in double quotes ends with them, comma or not.  Once a
    parameter is named anywhere (NAME=VALUE), every argument must name
-   one, and only commas separate them; an empty one leaves its
-   default.  A blank more than the one that may go with a comma starts
-   an argument, which is empty, and no parameter's name.  Returns 0
-   after an error. */
+   one, the arguments being parted at every comma, quoted or not; an
+   empty one leaves its default.  Returns 0 after an error. */
 static int read_args(struct expansion *e, const char *text)
 {
     struct macro *m = e->mac;
@@ -1470,14 +1472,17 @@ static int read_args(struct expansion *e, const char *text)
             named = 1;
             break;
         }
-        q = arg_end(q, 0);
+        if (!(q = arg_end(q)))
+            return 0;
+        q = skip(q);
         if (*q == ',')
             q++;
     }
     values = xcalloc((size_t)nvalues + 1, sizeof *values);
     while (*s) {
         size_t len;
-        q = arg_end(s, named);
+        /* Named arguments are parted at every comma, in a string too. */
+        q = named ? s + strcspn(s, ",") : arg_end(s);
         len = (size_t)(q - s);
         while (len > 0 && s[len - 1] == ' ')
             len--;

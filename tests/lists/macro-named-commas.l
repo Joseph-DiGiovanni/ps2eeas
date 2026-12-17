@@ -9,7 +9,7 @@
   msg p.s(5) : Error : If any parameters are named then all must be, "m a="x,y""
   exit 3
 .macro m a,b;.ascii "\a\b";.endm;m "x,y","z"
-  msg p.s(3) : Error : Unexpected text at end of line, ".ascii ""xy"""
+  msg p.s(3) : Error : Unexpected text at end of line, ".ascii ""x,y""z"""
   msg   in macro called from p.s(5)
   exit 3
 .macro m a,b;.ascii "\a\b";.endm;m b="z",a="x,y"
@@ -31,7 +31,8 @@
   msg p.s(5) : Error : If any parameters are named then all must be, "m a="x,y",b="1,2",c=3"
   exit 3
 .macro m a,b;.ascii "\a";.endm;m "x,b=2"
-  msg p.s(5) : Error : If any parameters are named then all must be, "m "x,b=2""
+  msg p.s(3) : Error : Unexpected text at end of line, ".ascii ""x,b=2"""
+  msg   in macro called from p.s(5)
   exit 3
 .macro m a,b;.ascii "\a";.endm;m "x",b="2,3"
   msg p.s(5) : Error : If any parameters are named then all must be, "m "x",b="2,3""

@@ -2,8 +2,9 @@
   exit 0
   object 420
 .macro m.x b;.word \b;.endm;m.x 3
-  exit 0
-  object 420
+  msg p.s(3) : Error : Unexpected end of line in expression, ".word"
+  msg   in macro called from p.s(5)
+  exit 3
 .macro m.x,b;.word \b;.endm;m 3,4
   exit 0
   object 420

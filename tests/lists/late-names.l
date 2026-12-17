@@ -31,8 +31,7 @@ sqc2 vf5f31($5),$0
   msg p.s(2) : Error : Missing / misplaced comma, "sqc2 vf5f31($5),$0"
   exit 3
 .macro m;foo\2;.endm;m"	.
-  msg p.s(3) : Error : Unrecognised opcode "foo", "foo"
-  msg   in macro called from p.s(6)
+  msg p.s(6) : Error : No matching quote, "m"	."
   exit 3
 y=L+1;z=y+4;j b*y
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "j b*y"
