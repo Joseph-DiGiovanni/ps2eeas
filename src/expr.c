@@ -1901,13 +1901,6 @@ static int settled(const struct symbol *s, enum equates when)
     return (fdr == now) == (when != EQUATES_REST);
 }
 
-/* Is S a label of the input's own, neither global nor a function? */
-static int is_local_label(const struct symbol *s)
-{
-    return s->kind == SYM_LABEL && !s->section && !s->local_label && !s->global &&
-           !s->weak && s->type != STT_FUNC;
-}
-
 int expr_check_equates(enum equates when)
 {
     /* The symbol at which the last .file stopped after an error: the ones
@@ -1928,17 +1921,7 @@ int expr_check_equates(enum equates when)
     }
     left = NULL;
     for (s = first; s; s = s->next) {
-        if (!settled(s, when))
-            continue;
-        /* The address of a label is worked out in the next token of the
-           last statement: one that used all its tokens is "Expression too
-           complex". */
-        if (is_local_label(s)) {
-            if (!expr_symbol(s))
-                return 0;
-            expr_statement();
-        }
-        if (s->kind != SYM_EQU)
+        if (!settled(s, when) || s->kind != SYM_EQU)
             continue;
         if (!s->tree) {
             /* The object holds the number as it is now. */
