@@ -832,7 +832,7 @@ static int lines_start(const struct proc *pr)
 }
 
 /* The most bytes of line numbers there is room for. */
-#define MAX_LINE_BYTES 0x1b53ff
+#define MAX_LINE_BYTES 0x20000000
 
 /* As many bytes as put_lines writes for each procedure.  The lines go by the
    places the statements start at, whatever section that is in: a place
@@ -862,7 +862,10 @@ void mdebug_check_lines(void)
 }
 
 /* Line numbers of procedure PR from its entry START on into OUT.  An entry covers up to 16
-   instructions; one of less than an instruction has the count -1. */
+   instructions; one of less than an instruction has the count -1.  The
+   lines go by the places the statements start at, whatever section that
+   is in: a place before the one of the statement before is as far on as
+   unsigned numbers go, which takes 64 MB of entries. */
 static void put_lines(struct buf *out, const struct proc *pr, int start)
 {
     unsigned long prev = pr->lines[0].line;

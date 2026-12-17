@@ -87,8 +87,8 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 504
 .ent f;nop;.data;.data;.data;.data;.end f
-  msg p.s(9) : Error : Out of memory, ".end f"
-  exit 3
+  exit 0
+  object 436
 .ent f;nop;.end f;.file 1 "a";.ent g;nop;.end g
   exit 0
   object 440

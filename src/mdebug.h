@@ -57,8 +57,9 @@ void mdebug_end_input(void);
 void mdebug_late_line(void);
 /* Second pass: settle the stab values that needed the whole input. */
 void mdebug_finish(void);
-/* Second pass, after that: stop if the line numbers of a procedure, whose
-   places go backwards from one section to another, cannot be written. */
+/* Second pass, after that: stop if the line numbers of the procedures,
+   whose places may go backwards from one section to another, take more
+   room than there is, with or without a .mdebug to write. */
 void mdebug_check_lines(void);
 /* Does the object get a .mdebug? */
 int mdebug_wanted(void);
