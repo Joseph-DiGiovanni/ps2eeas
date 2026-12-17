@@ -2157,7 +2157,8 @@ static int settled(const struct symbol *s, enum equates when)
 /* Is S a label of the input's own, neither global nor a function? */
 static int is_own_label(const struct symbol *s)
 {
-    return s->kind == SYM_LABEL && !s->section && !s->global && !s->weak && s->type != STT_FUNC;
+    return s->kind == SYM_LABEL && !s->section && !s->local_label && !s->global &&
+           !s->weak && s->type != STT_FUNC;
 }
 
 int expr_check_equates(enum equates when)
@@ -2182,11 +2183,10 @@ int expr_check_equates(enum equates when)
     for (s = first; s; s = s->next) {
         if (!settled(s, when))
             continue;
-        /* The address of a label is worked out in the next token of the
-           last statement: one that used all its tokens is "Expression too
-           complex".  Those that start with a '$' are left out without a
-           .file. */
-        if (is_own_label(s) && (st.file_seen || !s->local_label)) {
+        /* After a .file the address of a label is worked out in the next
+           token of the last statement: one that used all its tokens is
+           "Expression too complex". */
+        if (st.file_seen && is_own_label(s)) {
             if (tokens >= EXPR_MAX_TOKENS) {
                 late_error("Expression too complex");
                 return 0;

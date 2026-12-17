@@ -439,13 +439,13 @@ y:bad;x=y+4;x=x+1;z=z+1;.file 1;b=x;c=b+
   msg p.s(8) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 .file 1;$y:;x=w+4;x=x+1;z=q&1.5;q=1;.file 3
-  msg p.s(8) : Error : Failed to evaluate "x", ".file 3"
+  msg p.s(8) : Error : Cannot perform bitwise operation on a floating point value, ".file 3"
   exit 3
 .file 1;.globl y;y:;x=w+4;x=x+1;z=q&1.5;q=1;.file 3
   msg p.s(9) : Error : Cannot perform bitwise operation on a floating point value, ".file 3"
   exit 3
 .file 1;1:;x=w+4;x=x+1;z=q&1.5;q=1;.file 3
-  msg p.s(8) : Error : Failed to evaluate "x", ".file 3"
+  msg p.s(8) : Error : Cannot perform bitwise operation on a floating point value, ".file 3"
   exit 3
 .file 1;.type y,@function;y:;x=w+4;x=x+1;z=z+1;.file 3
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 3"
@@ -463,7 +463,7 @@ y:bad;x=y+4;x=x+1;z=z+1;.file 1;b=x;c=b+
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 3"
   exit 3
 y:;x=w+4;x=x+1;z=q&1.5;q=1
-  msg p.s(7) : Error : Failed to evaluate "x", "q=1"
+  msg p.s(7) : Error : Cannot perform bitwise operation on a floating point value, "q=1"
   exit 3
 $y:;x=w+4;x=x+1;z=q&1.5;q=1
   msg p.s(7) : Error : Cannot perform bitwise operation on a floating point value, "q=1"
@@ -490,8 +490,8 @@ x=w+4;y:;x=x+1;z=q&1.5;q=1
   msg p.s(7) : Error : Cannot perform bitwise operation on a floating point value, "q=1"
   exit 3
 y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  msg p.s(8) : Error : Failed to evaluate "x", "w=2"
-  exit 3
+  exit 0
+  object 368
 $y:;x=w+4;x=x+1;z=q+1;q=1;w=2
   exit 0
   object 352
@@ -508,11 +508,11 @@ y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.word x
   msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 .file 1;$y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
-  exit 3
+  exit 0
+  object 400
 .file 1;1:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
-  exit 3
+  exit 0
+  object 400
 .file 1;@y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   msg p.s(3) : Error : Syntax Error, "@y:"
   exit 3
@@ -630,17 +630,17 @@ y:;.file 1;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   msg p.s(9) : Error : Failed to evaluate "x", ".file 1+(1+1)+q"
   exit 3
 .file 1 "a";$y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  msg p.s(9) : Error : Failed to evaluate "x", "w=2"
-  exit 3
+  exit 0
+  object 332
 .file 1 "";$y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  msg p.s(9) : Error : Failed to evaluate "x", "w=2"
-  exit 3
+  exit 0
+  object 332
 .file 1;$y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  msg p.s(9) : Error : Failed to evaluate "x", "w=2"
-  exit 3
+  exit 0
+  object 332
 .file 1;1:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  msg p.s(9) : Error : Failed to evaluate "x", "w=2"
-  exit 3
+  exit 0
+  object 332
 .file 1;y:;x=w+4;x=x+1;z=q+1;q=1;w=2
   msg p.s(9) : Error : Failed to evaluate "x", "w=2"
   exit 3
@@ -651,8 +651,8 @@ y:;.file 1;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   exit 0
   object 332
 $y:;.file 2;x=w+4;x=x+1;z=q+1;q=1;w=2
-  msg p.s(9) : Error : Failed to evaluate "x", "w=2"
-  exit 3
+  exit 0
+  object 332
 $y:;.stabn 1,2,3,4;x=w+4;x=x+1;z=q+1;q=1;w=2
   msg p.s(3) : Error : Unsupported stabn type 1, ".stabn 1,2,3,4"
   exit 3
@@ -666,8 +666,8 @@ $y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.ent f;f:;.end f
   exit 0
   object 368
 $y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 1
-  msg p.s(9) : Error : Failed to evaluate "x", ".file 1"
-  exit 3
+  exit 0
+  object 332
 x=q+0x8000;.file 2"";$l=x+1;z=(%hi(x)-w;.file 3;v=%hi(x)-$l
   msg p.s(5) : Error : Missing / misplaced ')' in expression, "z=(%hi(x)-w"
   msg p.s(6) : Error : Failed to evaluate "x", ".file 3"
@@ -731,23 +731,23 @@ q:;x=q+0x8000;.file 2"";l=x+1;.file 3;v=x-l
   msg p.s(6) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 .ent f;f:;.end f;y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  msg p.s(11) : Error : Failed to evaluate "x", "w=2"
-  exit 3
+  exit 0
+  object 388
 y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.ent f;f:;.end f
-  msg p.s(11) : Error : Failed to evaluate "x", ".end f"
-  exit 3
+  exit 0
+  object 388
 .ent f;f:;.end f;.file 1;$y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  msg p.s(12) : Error : Failed to evaluate "x", "w=2"
-  exit 3
+  exit 0
+  object 348
 .ent f;f:;.end f;y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 1;.word x
   msg p.s(11) : Error : Failed to evaluate "x", ".file 1"
   exit 3
 .ent f;f:;.end f;$y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 1;.word x
-  msg p.s(11) : Error : Failed to evaluate "x", ".file 1"
-  exit 3
+  exit 0
+  object 416
 .ent f;f:;.end f;1:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 1;.word x
-  msg p.s(11) : Error : Failed to evaluate "x", ".file 1"
-  exit 3
+  exit 0
+  object 416
 .ent f;f:;.end f;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 1;.word x
   exit 0
   object 416

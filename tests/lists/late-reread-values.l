@@ -11,7 +11,7 @@ v=x+3;.dword v+4;.word ext+0,v;x=1;l:.word ext
   exit 0
   object 548
 l:;v=ofs+8;q=v+1;.word 5-ofs,v;lw $2,l;ofs=8
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
   exit 3
 v=ofs+8;l:;q=1+v;.word ofs+0x10,v;ofs=8;x=ext
   exit 0
@@ -41,7 +41,7 @@ nop;l:;nop;$m:;v=ofs+8;q=1+v;.word ofs+0x10,v;ofs=8;.word ext
   exit 0
   object 536
 l:;v=ofs+8;q=v+1;.word 5-ofs,v;.word 0,l;ofs=8
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5-ofs,v;.word 0,ext;ofs=8
   msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
@@ -59,7 +59,7 @@ v=ofs+8;q=v+1;.word ext-ext2,v;ofs=8
   msg p.s(4) : Error : Failed to evaluate "v", "ofs=8"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5-ofs,v;.word 0,m;ofs=8;m:
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Failed to evaluate "v", "m:"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5*ofs,v;.word 0,l;ofs=8
   msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
@@ -83,13 +83,13 @@ v=ofs+8;q=v+1;.word 5+ofs,v;.word 0,m;ofs=8;l:;m=$3
   msg p.s(5) : Error : Failed to evaluate "v", "m=$3"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5-ofs,v,0;lw $2,l;ofs=8
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5-ofs,v;lw $2,l+4;ofs=8
   exit 0
   object 512
 l:;v=ofs+8;q=v+1;.word 5-ofs,v+1;lw $2,l;ofs=8
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5-ofs;.half v;lw $2,l;ofs=8
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".half v"
@@ -514,7 +514,7 @@ q=x+4;.byte q;.word 0,0,0,q+3;.word 0,0,0,0,1.;x=1
   object 456
 q=ofs+ofs;y=0x11111111111111111111+ofs;addiu $2,$3,y+0x10;sw $2,x+-4;l:sltu $2,$3,q;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(6) : Error : Could not pair all HI relocs with LOs, "ofs=8"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
   exit 3
 y=0x11111111111111111111+ofs;addiu $2,$3,y+0x10;sw $2,x+-4;ofs=8
   msg p.s(4) : Error : Could not pair all HI relocs with LOs, "ofs=8"
@@ -572,7 +572,7 @@ q=ofs+ofs;y=0x11111111111111111111+ofs;addiu $2,$3,y+0x10;sw $2,x+-4;sltu $2,$3,
   exit 3
 q=ofs+ofs;y=3+ofs;addiu $2,$3,y+0x10;sw $2,x+-4;l:sltu $2,$3,q;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(6) : Error : Could not pair all HI relocs with LOs, "ofs=8"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
   exit 3
 q=ofs+ofs;y=3+ofs;addiu $2,$3,y+0x10;.word 0,0,0,x+4;l:sltu $2,$3,q;ofs=8
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
@@ -581,12 +581,12 @@ q=ofs+ofs;y=3+ofs;addiu $2,$3,y+0x10;.word 0,0,0,x+4;l:sltu $2,$3,q;ofs=8
   object 548
 q=ofs+ofs;y=3+ofs;addiu $2,$3,y+0x10;.word 0,x+-4;l:sltu $2,$3,q;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(6) : Error : Could not pair all HI relocs with LOs, "ofs=8"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
   exit 3
 q=ofs+ofs;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:sltu $2,$3,q;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  exit 0
-  object 548
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  exit 3
 q=ofs+ofs;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:.word 0,$3,q;ofs=8
   msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
