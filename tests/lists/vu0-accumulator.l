@@ -155,11 +155,11 @@ viswr.x vi3,(vi1)
   exit 0
   object 420
 vsqd.xyzw vf3,(--vi1)
-  msg p.s(2) : Error : Illegal addressing mode, "vsqd.xyzw"
-  exit 3
+  exit 0
+  object 420
 vlqd.xyzw vf3,(--vi1)
-  msg p.s(2) : Error : Illegal addressing mode, "vlqd.xyzw"
-  exit 3
+  exit 0
+  object 420
 vsqi.xyzw vf3,(vi1++)
   exit 0
   object 420

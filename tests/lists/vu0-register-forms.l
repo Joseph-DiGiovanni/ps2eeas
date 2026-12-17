@@ -101,8 +101,8 @@ vlqi.xyzw $vf1,($vi2++)
   exit 0
   object 420
 vlqd.xyzw vf1,(--vi2)
-  msg p.s(2) : Error : Illegal addressing mode, "vlqd.xyzw"
-  exit 3
+  exit 0
+  object 420
 qmtc2 $a1,$vf1
   exit 0
   object 420

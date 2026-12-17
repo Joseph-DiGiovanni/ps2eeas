@@ -299,11 +299,11 @@ vlqi.xyz $vf1x,($vi2++)
   msg p.s(2) : Error : Field specifiers must match, "vlqi.xyz"
   exit 3
 vlqd.xyz $vf1,(--$vi2)	x
-  msg p.s(2) : Error : Illegal addressing mode, "vlqd.xyz"
+  msg p.s(2) : Error : Field specifiers must match, "vlqd.xyz"
   exit 3
 vsqd.w $vf1w,(--$vi2)W
-  msg p.s(2) : Error : Illegal addressing mode, "vsqd.w"
-  exit 3
+  exit 0
+  object 420
 vmfir.xyz $vf1x,$vi2
   msg p.s(2) : Error : Field specifiers must match, "vmfir.xyz"
   exit 3

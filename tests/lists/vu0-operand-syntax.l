@@ -335,8 +335,8 @@ vlqd $vf1,(--$$vi1)
   msg p.s(2) : Error : Illegal addressing mode, "vlqd $vf1,(--$$vi1)"
   exit 3
 vlqd $vf1,(--$vi1)
-  msg p.s(2) : Error : Illegal addressing mode, "vlqd $vf1,(--$vi1)"
-  exit 3
+  exit 0
+  object 420
 vsqi $$vf1,($$vi1++)
   msg p.s(2) : Error : Syntax error in expression, "vsqi $$vf1,($$vi1++)"
   exit 3
