@@ -178,7 +178,7 @@ f:;f:li.s $f1,5
   msg p.s(3) : Error : Label f multiply defined, "f:li.s"
   exit 3
 x=a*2;a=x;.stabs"",36,0,0,a
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".stabs"",36,0,0,a"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".stabs""
   exit 3
 x=a*2;a=x;.stabn 36,0,0,a
   msg p.s(4) : Error : Unsupported stabn type 24, ".stabn 36,0,0,a"

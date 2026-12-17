@@ -44,7 +44,7 @@
   msg p.s(2) : Error : Illegal name specified, ".type 1,@function"
   exit 3
 .stabs "s" ,128,0,0,0
-  msg p.s(2) : Error : Missing / misplaced comma, ".stabs "s" ,128,0,0,0"
+  msg p.s(2) : Error : Missing / misplaced comma, ".stabs "s"
   exit 3
 .stabs "s",128 ,0,0,0
   exit 0

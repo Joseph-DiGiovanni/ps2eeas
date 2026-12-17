@@ -46,12 +46,12 @@
   exit 0
   object 492
  .bss; .word 1;.stabn 192,0,0,eq2
-  msg p.s(4) : Error : Could not calculate value for stabn record, ".stabn 192,0,0,eq2"
+  msg p.s(4) : Error : Could not calculate value for stabn record
   msg p.s(4) : Error : Initialised data in bss section, ".stabn 192,0,0,eq2"
   exit 3
   object 0
 .stabn 192,0,0,eq2; .bss; .word 1
-  msg p.s(2) : Error : Could not calculate value for stabn record, " .word 1"
+  msg p.s(2) : Error : Could not calculate value for stabn record
   msg p.s(2) : Error : Initialised data in bss section, " .word 1"
   exit 3
   object 0

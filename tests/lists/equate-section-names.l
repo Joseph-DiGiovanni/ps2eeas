@@ -44,16 +44,16 @@ a=.sdata;.word a*2;.sdata=4
   exit 0
   object 668
 .stabs "",132,0,0,f*2;.section f
-  msg p.s(2) : Error : Could not calculate value for stab record, ".section f"
+  msg p.s(2) : Error : Could not calculate value for stab record
   exit 3
 .section f;.stabs "",132,0,0,f+4;.stabs "",132,0,0,f*2
-  msg p.s(4) : Error : Could not calculate value for stab record, ".stabs "",132,0,0,f*2"
+  msg p.s(4) : Error : Could not calculate value for stab record
   exit 3
 .section f;.stabs "a",38,0,0,f+4;.stabs "a",38,0,0,.sdata+4
   exit 0
   object 680
 a: nop;.stabs "a",38,0,0,a+4
-  msg p.s(3) : Error : Could not calculate value for stab record, ".stabs "a",38,0,0,a+4"
+  msg p.s(3) : Error : Could not calculate value for stab record
   exit 3
 .stabs "a",38,0,0,f+4;.section f
   exit 0

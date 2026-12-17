@@ -509,6 +509,38 @@ void mdebug_end_input(void)
 
 /* Stabs. */
 
+/* Once its string is read, messages about a stab quote the statement
+   up to the string's closing quote, which they leave out, and of an
+   escape in it only the backslash.  A string without a closing quote
+   moves up by as much in the statement, whose end stays as it was. */
+static void quote_to_string(void)
+{
+    static struct buf cut;
+    const char *q = msg_quote(), *s, *from;
+    size_t dropped = 0;
+    if (!q || !(s = strchr(q, '"')))
+        return;
+    for (s++; *s && *s != '"'; s++)
+        if (*s == '\\' && s[1])
+            s++;
+    /* The quote may be the one cut before, which is cut shorter. */
+    from = q == (const char *)cut.p ? NULL : q;
+    if (from)
+        cut.len = 0;
+    else
+        cut.len = (size_t)(s - q);
+    for (; from && from < s; from++) {
+        buf_put(&cut, from, 1);
+        if (*from == '\\' && from + 1 < s) {
+            from++;
+            dropped++;
+        }
+    }
+    if (from && !*s)
+        buf_put(&cut, s - dropped, dropped);
+    msg_set_quote(buf_str(&cut));
+}
+
 /* The string of .stabs at *P.  A backslash stays in the string and the
    character after it is dropped.  The string is valid until the next
    call. */
@@ -529,6 +561,7 @@ static const char *stab_string(const char **p)
             s++;
     }
     if (*s != '"') {
+        quote_to_string();
         msg_error("Unterminated string");
         return NULL;
     }
@@ -583,6 +616,7 @@ void mdebug_stabs(const char *p)
     fdr_cur();
     if (!(str = stab_string(&p)))
         return;
+    quote_to_string();
     if (*p != ',') {
         msg_error("Missing / misplaced comma");
         return;
@@ -784,11 +818,9 @@ void mdebug_finish(void)
         }
     }
     /* Only the last stab without a value is reported, a bracket if there
-       is no other, at its line but quoting the statement read last. */
-    if (bad) {
-        msg_set_pos(bad->pos.file, bad->pos.line);
-        msg_error_late("%s", bad_why);
-    }
+       is no other. */
+    if (bad)
+        msg_error_at(bad->pos, NULL, "%s", bad_why);
 }
 
 /* Writing. */

@@ -1,14 +1,14 @@
 .stabs "a",36,0,0,u1;.stabs "b",36,0,0,u2
-  msg p.s(4) : Error : Could not calculate value for stab record, ".stabs "b",36,0,0,u2"
+  msg p.s(4) : Error : Could not calculate value for stab record
   exit 3
 L: nop;.stabs "a",36,0,0,L+4;.stabs "b",36,0,0,u2
-  msg p.s(5) : Error : Could not calculate value for stab record, ".stabs "b",36,0,0,u2"
+  msg p.s(5) : Error : Could not calculate value for stab record
   exit 3
 .stabs "b",36,0,0,u2;L: nop;.stabs "a",36,0,0,L+4
-  msg p.s(5) : Error : Could not calculate value for stab record, ".stabs "a",36,0,0,L+4"
+  msg p.s(5) : Error : Could not calculate value for stab record
   exit 3
 X = L;L: nop;.stabs "e",38,0,0,X;nop;nop
-  msg p.s(5) : Error : Could not calculate value for stab record, "nop"
+  msg p.s(5) : Error : Could not calculate value for stab record
   exit 3
 X = L;L: nop
   exit 0
