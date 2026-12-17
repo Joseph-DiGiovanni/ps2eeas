@@ -804,10 +804,8 @@ static void relocate_field(struct fixup *f)
     }
     if (f->rtype == R_MIPS_GPREL16 && v->form == F_SYM && i128_is_zero(n) &&
         sym->kind == SYM_UNDEF && sym->global && !sym->extern_seen) {
-        /* A global symbol addressed from $gp must be defined here; the
-           message names neither it nor the statement, nor do the later ones. */
-        msg_drop_quote();
-        msg_error_late("Undefined local label");
+        /* A global symbol addressed from $gp must be defined here. */
+        msg_error_late("Undefined local label '%s'", sym->name);
         return;
     }
     if (f->rtype == R_MIPS_GPREL16 && v->form == F_SYM && i128_is_zero(n) &&
