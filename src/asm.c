@@ -1024,6 +1024,7 @@ int asm_settle(void)
     for (i = 0; i < nfixups; i++) {
         struct fixup *f = &fixups[order[i]];
         set_line(f);
+        expr_statement();
         if (f->kind == FIX_FIELD)
             settle_value(f);
         else if (f->kind == FIX_FILL && evaluate(f) && f->v.kind == V_CONST &&
@@ -1163,12 +1164,13 @@ static void statement(char *s)
     char *end, after;
     size_t len;
     int ok, labelled = 0;
-    expr_statement();
     if (is_blank((unsigned char)*p))
         p++;
+    /* A blank statement leaves the token count of the one before. */
     if (!*p)
         return;
     mdebug_statement();
+    expr_statement();
     /* A label, whose colon a blank may part from a name that does not
        start with a digit: "foo :" and even ".word :" are labels. */
     word = p;
