@@ -106,8 +106,8 @@
   exit 0
   object 420
 .macro m a,b;.word \a;.endm;m "a
-  exit 0
-  object 420
+  msg p.s(6) : Error : No matching quote, "m "a"
+  exit 3
 .macro m a,b;.word \a;.endm;m a"b
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a"b"
   msg   in macro called from p.s(6)

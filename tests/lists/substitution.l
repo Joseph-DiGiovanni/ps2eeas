@@ -650,7 +650,7 @@
   msg   in macro called from p.s(5)
   exit 3
 .macro m y;.word  \y   junk;.endm;m a  b
-  msg p.s(3) : Error : Unexpected text at end of line, ".word a junk"
+  msg p.s(3) : Error : Unexpected text at end of line, ".word a b junk"
   msg   in macro called from p.s(5)
   exit 3
 .irp x,a  b;.word  \x   junk;.endr
@@ -690,7 +690,7 @@
   msg   in macro called from p.s(5)
   exit 3
 .macro m y;.word 1 junk\y;.endm;m " "
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 1 junk""
+  msg p.s(3) : Error : Unexpected text at end of line, ".word 1 junk" ""
   msg   in macro called from p.s(5)
   exit 3
 .macro m y;.word \y;.endm;m

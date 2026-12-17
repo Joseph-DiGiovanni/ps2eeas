@@ -73,7 +73,8 @@ struct macro {
 /* An expansion of a macro: its arguments, its number and its call. */
 struct expansion {
     struct macro *mac;
-    char **values;          /* one for each place */
+    char **values;          /* one for each place, */
+    size_t *lens;           /* with its length: it may hold a NUL */
     int nvalues;
     struct symbol **params; /* the names of its places */
     int saved;              /* a repeat may go back to it */
@@ -829,10 +830,21 @@ static const char *next_raw(size_t *len)
    object of its own, which no empty string constant shares. */
 static char NUL_VALUE[1];
 
+/* The argument of the expansion E at the place I, its length in *VN. */
+static const char *argument(const struct expansion *e, unsigned long i, size_t *vn)
+{
+    if (i >= (unsigned long)e->nvalues) {
+        *vn = 0;
+        return "";
+    }
+    *vn = e->lens[i];
+    return e->values[i];
+}
+
 /* The value \TEXT stands for (TEXT after the backslash, its length in
-   *N), or NULL.  A name there ends at a '.' ("\x.y" is \x then ".y") and
+   *N), or NULL; the length of the value in *VN.  A name there ends at a '.' ("\x.y" is \x then ".y") and
    at STOP, the end of its line. */
-static const char *lookup(const char *text, const char *stop, size_t *n)
+static const char *lookup(const char *text, const char *stop, size_t *n, size_t *vn)
 {
     struct expansion *e = cur_exp();
     const char *p = text;
@@ -841,7 +853,7 @@ static const char *lookup(const char *text, const char *stop, size_t *n)
     /* Under -sn '@' starts the names of a scope. */
     if (e && *p == '@' && !opt.sn) {
         static char num[24];
-        snprintf(num, sizeof num, "%lu", e->number);
+        *vn = (size_t)snprintf(num, sizeof num, "%lu", e->number);
         *n = 1;
         return num;
     }
@@ -850,7 +862,7 @@ static const char *lookup(const char *text, const char *stop, size_t *n)
         while (p < stop && *p >= '0' && *p <= '9')
             k = k * 10 + (unsigned long)(*p++ - '0');
         *n = (size_t)(p - text);
-        return k >= 1 && k <= (unsigned long)e->nvalues ? e->values[k - 1] : "";
+        return argument(e, k - 1, vn);
     }
     if (is_name_start((unsigned char)*p)) {
         struct symbol *s;
@@ -863,9 +875,11 @@ static const char *lookup(const char *text, const char *stop, size_t *n)
         /* A parameter of an outer macro stands for the argument at its
            place in the call of the innermost. */
         if (s && s->kind == SYM_PARAM)
-            return s->value < (uint32_t)e->nvalues ? e->values[s->value] : "";
-        if (s && s->kind == SYM_STRING)
+            return argument(e, s->value, vn);
+        if (s && s->kind == SYM_STRING) {
+            *vn = s->str ? strlen(s->str) : 1;
             return s->str ? s->str : NUL_VALUE;
+        }
     }
     return NULL;
 }
@@ -896,7 +910,7 @@ static void make_statement(const char *raw, size_t n, int subst)
     } else {
         while (s < end) {
             const char *v;
-            size_t k;
+            size_t k, vn;
             /* The end of the line that S is in, of those joined. */
             while (stop <= s)
                 stop = line < f->nbreaks ? f->buf + f->breaks[line++] : end;
@@ -907,8 +921,8 @@ static void make_statement(const char *raw, size_t n, int subst)
             } else if (in_dq && s + 1 < stop && (s[1] == '\\' || s[1] == '"')) {
                 len = statement_add(len, s, 2);
                 s += 2;
-            } else if ((v = lookup(s + 1, stop, &k)) != NULL) {
-                len = statement_add(len, v, v == NUL_VALUE ? 1 : strlen(v));
+            } else if ((v = lookup(s + 1, stop, &k, &vn)) != NULL) {
+                len = statement_add(len, v, vn);
                 s += 1 + k;
             } else {
                 len = statement_add(len, s++, 1);
@@ -1770,42 +1784,50 @@ static int named_param(const struct macro *m, const char *a, const char **value)
     return -1;
 }
 
-/* The end of the argument at S: the first comma, or blank as well
-   unless COMMAS_ONLY.  Quotes keep neither together: `m "a,b"` gives
-   two arguments, `"a` and `b"`. */
-static const char *arg_end(const char *s, int commas_only)
+/* The end of the argument at S: past the closing quote of one that starts
+   with a double quote, else the first comma.  A quote at the end of the text
+   takes the end itself and what the statements before left behind it, up to
+   another quote.  Returns NULL after an error. */
+static const char *arg_end(const char *s)
 {
-    while (*s && *s != ',' && (commas_only || *s != ' '))
-        s++;
-    return s;
+    if (*s != '"')
+        return s + strcspn(s, ",");
+    s = strchr(s + 1 + !s[1], '"');
+    if (s)
+        return s + 1;
+    msg_error("No matching quote");
+    return NULL;
 }
 
-/* The arguments of a call.  Given by position, they are separated by
-   commas or by blanks, blanks before a comma going with it.  Once a
+/* The arguments of a call, separated by commas, blanks at their ends
+   dropped; one in double quotes ends with them, comma or not.  Once a
    parameter is named anywhere (NAME=VALUE), every argument must name
-   one, and only commas separate them; one that is left out before a
-   comma leaves its default.  A blank more than the one that may go with a
-   comma starts an argument, which is empty, and no parameter's name.  Returns 0
-   after an error. */
+   one, the arguments being parted at every comma, quoted or not; an
+   empty one leaves its default.  Returns 0 after an error. */
 static int read_args(struct expansion *e, const char *text)
 {
     struct macro *m = e->mac;
     const char *s = skip(text), *q, *value;
     char **values;
+    size_t *lens;
     int nvalues = m->nparams, slot = 0, named = 0, i, k;
-    for (q = s; *q; q = skip(q)) {
+    for (q = s; *q;) {
         if (named_param(m, q, &value) >= 0) {
             named = 1;
             break;
         }
-        q = arg_end(q, 0);
+        if (!(q = arg_end(q)))
+            return 0;
+        q = skip(q);
         if (*q == ',')
-            q++;
+            q = skip(q + 1);
     }
     values = xcalloc((size_t)nvalues + 1, sizeof *values);
+    lens = xcalloc((size_t)nvalues + 1, sizeof *lens);
     while (*s) {
         size_t len;
-        q = arg_end(s, named);
+        /* Named arguments are parted at every comma, in a string too. */
+        q = named ? s + strcspn(s, ",") : arg_end(s);
         len = (size_t)(q - s);
         while (len > 0 && s[len - 1] == ' ')
             len--;
@@ -1817,20 +1839,24 @@ static int read_args(struct expansion *e, const char *text)
                     for (i = 0; i < nvalues; i++)
                         free(values[i]);
                     free(values);
+                    free(lens);
                     return 0;
                 }
                 free(values[k]);
                 /* Of an empty value one blank belongs to the '='. */
                 if (value > s + len)
                     len = (size_t)(value - s);
-                values[k] = xstrndup(value, (size_t)(s + len - value));
+                lens[k] = (size_t)(s + len - value);
+                values[k] = xstrndup(value, lens[k]);
             }
         } else {
             if (slot >= nvalues) {
                 values = xrealloc(values, ((size_t)slot + 2) * sizeof *values);
                 values[slot + 1] = NULL;
+                lens = xrealloc(lens, ((size_t)slot + 2) * sizeof *lens);
                 nvalues = slot + 1;
             }
+            lens[slot] = len;
             values[slot++] = *s == ',' ? NULL : xstrndup(s, len);
         }
         s = skip(s + len);
@@ -1838,9 +1864,12 @@ static int read_args(struct expansion *e, const char *text)
             s = skip(s + 1);
     }
     for (i = 0; i < nvalues; i++)
-        if (!values[i])
+        if (!values[i]) {
             values[i] = xstrdup(i < m->nparams ? m->defaults[i] : "");
+            lens[i] = strlen(values[i]);
+        }
     e->values = values;
+    e->lens = lens;
     e->nvalues = nvalues;
     return 1;
 }
@@ -1877,6 +1906,13 @@ int input_macro_call(const char *name, size_t len, const char *args)
        arguments. */
     buf_put(&b, name + kl, len - kl);
     buf_puts(&b, args);
+    /* A quote that ends them reads on in what is left behind (arg_end). */
+    if (b.len && b.p[b.len - 1] == '"') {
+        const char *left = args + strlen(args) + 1;
+        buf_putc(&b, 0);
+        buf_put(&b, left, (size_t)(statement + statement_cap - left));
+        buf_putc(&b, 0);
+    }
     e = xcalloc(1, sizeof *e);
     e->mac = s->macro;
     e->number = expansions++;

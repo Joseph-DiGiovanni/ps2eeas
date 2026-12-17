@@ -302,8 +302,9 @@ y=2;.rept y;.word 1;.endr
   exit 0
   object 424
 .macro m a,b;.word \a,\b;.endm;m 3 4
-  exit 0
-  object 424
+  msg p.s(3) : Error : Unexpected text at end of line, ".word 3 4,"
+  msg   in macro called from p.s(5)
+  exit 3
 .macro m a,b;.word \a,\b;.endm;m 3
   msg p.s(3) : Error : Unexpected end of line in expression, ".word 3,"
   msg   in macro called from p.s(5)
@@ -733,8 +734,9 @@ x=3;.irp x,1;.word \x;.endr
   exit 0
   object 420
 .macro m a;.word \a;.endm;m.q 7
-  exit 0
-  object 492
+  msg p.s(3) : Error : Unexpected text at end of line, ".word .q 7"
+  msg   in macro called from p.s(5)
+  exit 3
 .macro lw;.word 1;.endm;lw
   msg p.s(5) : Error : Unexpected end of line in expression, "lw"
   exit 3
