@@ -546,11 +546,11 @@ x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.,($6),7;.set nomacro;li $2,x
   msg p.s(6) : Error : Illegal addressing mode, "sdr.,($6),7"
   exit 3
 a=z+5;.half a+16;z=(z)*1;x=y;a=86;b:
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b:"
+  exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b:"
+  exit 3
 a=z+5;.half a+16;w=(q)*1;w=86;b:
   msg p.s(3) : Error : Failed to evaluate "a", "b:"
   exit 3
@@ -790,26 +790,26 @@ a=z+5;.half a+16;w=q*2;a=86;nop
   msg p.s(3) : Error : Failed to evaluate "w", "nop"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;nop
-  exit 0
-  object 552
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "nop"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b:;nop
   msg p.s(3) : Error : Failed to evaluate "w", "nop"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b: nop
-  exit 0
-  object 552
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b: nop"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b: nop
   msg p.s(3) : Error : Failed to evaluate "w", "b: nop"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.word 5
-  exit 0
-  object 552
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word 5"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b:;.word 5
   msg p.s(3) : Error : Failed to evaluate "w", ".word 5"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b: .word 5
-  exit 0
-  object 552
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b: .word 5"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b: .word 5
   msg p.s(3) : Error : Failed to evaluate "w", "b: .word 5"
   exit 3
@@ -820,8 +820,8 @@ a=z+5;.half a+16;w=q*2;a=86;1:
   msg p.s(3) : Error : Failed to evaluate "w", "1:"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;c:
-  exit 0
-  object 564
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "c:"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b:;c:
   msg p.s(3) : Error : Failed to evaluate "w", "c:"
   exit 3
@@ -856,14 +856,14 @@ a=z+5;.half a+16;w=q*2;a=86;#x
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;#x
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b:;#x
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b: #x
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b:"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b: #x
   msg p.s(3) : Error : Failed to evaluate "w", "b:"
   exit 3
@@ -886,38 +886,38 @@ a=z+5;.half a+16;w=q*2;a=86;lab
   msg p.s(6) : Error : Unrecognised opcode "lab", "lab"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b: 
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b:"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b: 
   msg p.s(3) : Error : Failed to evaluate "w", "b:"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86; b:
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, " b:"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86; b:
   msg p.s(3) : Error : Failed to evaluate "w", " b:"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.text
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".text"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b:;.text
   msg p.s(3) : Error : Failed to evaluate "w", ".text"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.align 2
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".align 2"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b:;.align 2
   msg p.s(3) : Error : Failed to evaluate "w", ".align 2"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.globl q
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".globl q"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b:;.globl q
   msg p.s(3) : Error : Failed to evaluate "w", ".globl q"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;d=5
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "d=5"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b:;d=5
   msg p.s(3) : Error : Failed to evaluate "w", "d=5"
   exit 3
@@ -976,20 +976,20 @@ a=z+5;.half a+16;w=q*2;a=86;.if 0;.endif
   msg p.s(3) : Error : Failed to evaluate "w", ".endif"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.if 0;.endif
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".endif"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b:;.if 0;.endif
   msg p.s(3) : Error : Failed to evaluate "w", ".endif"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.macro m;.endm
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".endm"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b:;.macro m;.endm
   msg p.s(3) : Error : Failed to evaluate "w", ".endm"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.macro m;b:;.endm;m
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".endm"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;.macro m;b:;.endm;m
   msg p.s(3) : Error : Failed to evaluate "w", ".endm"
   exit 3
@@ -1042,20 +1042,20 @@ a=z+5;.half a+16;w=q*2;a=86;.data
   msg p.s(3) : Error : Failed to evaluate "w", ".data"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.data;c:
-  exit 0
-  object 564
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "c:"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;b:;.data;c:
   msg p.s(3) : Error : Failed to evaluate "w", "c:"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.data;c:
-  exit 0
-  object 548
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "c:"
+  exit 3
 a=z+5;.half a+16;w=q*2;a=86;.data;c:
   msg p.s(3) : Error : Failed to evaluate "w", "c:"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;nop;c: .word 5
-  exit 0
-  object 556
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "c: .word 5"
+  exit 3
 .half .;b:;b 3
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3

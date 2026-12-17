@@ -1,5 +1,5 @@
 y=y;z=b+0;b=z+3-b;y:.byte(y);a=a+16;b=51
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(5) : Error : Failed to evaluate "z", "b=51"
   exit 3
 z=b+0;q=z+3;y:.byte(y);a=a+16;b=51
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "b=51"
@@ -159,7 +159,7 @@ y=y;z=b+0;b=z+3-b;a=a+16;b=51
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "b=51"
   exit 3
 y=y;z=b+0;b=z+3-b;y:;a=a+16;b=51
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(8) : Error : Failed to evaluate "z", "b=51"
   exit 3
 y=y;z=b+0;y:;a=a+16;b=51
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "b=51"
@@ -213,7 +213,7 @@ z=b+0;b=z+3-b;y:nop;a=a+16;b=51
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "b=51"
   exit 3
 y=y;z=b+0;b=z+3-b;y:;w=c+16;b=51
-  msg p.s(8) : Error : Failed to evaluate "w", "b=51"
+  msg p.s(8) : Error : Failed to evaluate "z", "b=51"
   exit 3
 y=y;z=b+0;b=z+3-b;y:;b=51
   exit 0
@@ -228,16 +228,16 @@ y=y;z=b+0;b=z+3-b;y:;b=51;.word z
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
   exit 3
 j y;z=b+0;b=z+3-b;y:;a=a+16;b=51
-  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(2) : Error : Failed to evaluate "z", "b=51"
   exit 3
 .word y;z=b+0;b=z+3-b;y:;a=a+16;b=51
-  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(2) : Error : Failed to evaluate "z", "b=51"
   exit 3
 q=y;z=b+0;b=z+3-b;y:;a=a+16;b=51
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(8) : Error : Failed to evaluate "z", "b=51"
   exit 3
 y=y;z=b+0;b=z+3;y:;a=a+16;b=51
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(8) : Error : Failed to evaluate "z", "b=51"
   exit 3
 y=y;z=b+0;b=z-b;y:;a=a+16;b=51
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
@@ -255,13 +255,13 @@ y=y;z=b+0;b=z+3-b;y:;q=9+a;b=51
   msg p.s(8) : Error : Failed to evaluate "z", "b=51"
   exit 3
 y=y;z=b+0;b=z+3-b;y:;a=a+16;b=51;q=1
-  msg p.s(9) : Error : Expression is self-referencing. In infinite loop., "q=1"
+  msg p.s(9) : Error : Failed to evaluate "z", "q=1"
   exit 3
 y=y;z=b+0;b=z+3-b;a=a+16;y:;b=51
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(8) : Error : Failed to evaluate "z", "b=51"
   exit 3
 y=y;z=b+0;b=z+3-b;a=a+16;b=51;y:
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "y:"
+  msg p.s(8) : Error : Failed to evaluate "z", "y:"
   exit 3
 y=y;b=z+3-b;y:;a=a+16;b=51
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "b=51"
@@ -300,8 +300,8 @@ q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=5
   exit 0
   object 456
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5
-  exit 0
-  object 456
+  msg p.s(9) : Error : Failed to evaluate "z", "x=~5"
+  exit 3
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;nop
   exit 0
   object 460
@@ -339,8 +339,8 @@ q=y;p=u;o=v;z=b+0;h=z+3;y:;u:;v:;b=51;.byte 7,8,9;nop
   exit 0
   object 560
 q=y;z=b+0;h=z+3;.data;y:;.text;b=51;.byte 7,8,9;x=~5
-  exit 0
-  object 456
+  msg p.s(11) : Error : Failed to evaluate "z", "x=~5"
+  exit 3
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5;.globl y
   exit 0
   object 456
@@ -360,8 +360,8 @@ q=1f;z=b+0;h=z+3;1:;b=51;.byte 7,8,9;x=~5
   exit 0
   object 436
 q=.text;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5
-  exit 0
-  object 456
+  msg p.s(9) : Error : Failed to evaluate "z", "x=~5"
+  exit 3
 q=y;z=b+0;h=z+3;y=4;b=51;.byte 7,8,9;x=~5
   exit 0
   object 436
@@ -369,8 +369,8 @@ q=y;z=b+0;h=z+3;b=51;.byte 7,8,9;x=~5
   exit 0
   object 456
 y:;q=y;z=b+0;h=z+3;b=51;.byte 7,8,9;x=~5
-  exit 0
-  object 456
+  msg p.s(9) : Error : Failed to evaluate "z", "x=~5"
+  exit 3
 y:;.word y;z=b+0;h=z+3;b=51;.byte 7,8,9;x=~5
   exit 0
   object 496

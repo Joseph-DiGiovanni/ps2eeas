@@ -160,7 +160,7 @@ y:bad;x=y+4;x=x+1;z=z+1;.file 1;.word 1+
   exit 3
 y:bad;x=y+4;x=x+1;z=z+1;.file 1;.file 2
   msg p.s(2) : Error : Unrecognised opcode "bad", "y:bad"
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2"
+  msg p.s(7) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 y:bad;x=y+4;x=x+1;.file 1;.file 2
   msg p.s(2) : Error : Unrecognised opcode "bad", "y:bad"
@@ -170,7 +170,7 @@ y:;x=y+4;x=x+1;.file 1;.file 2
   msg p.s(6) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 y:;x=y+4;x=x+1;z=z+1;.file 1;.file 2
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2"
+  msg p.s(7) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 y:;x=y+4;x=x+1;z=z+1;.file 1;.word x+
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x+"
@@ -245,10 +245,10 @@ y:bad;x=y+4;x=x+1;z=z+1;.file 1;b=x;c=b+
   msg p.s(8) : Error : Unexpected end of line in expression, "c=b+"
   exit 3
 .file 1;y:;x=y+4;x=x+1;z=z+1;.file 2
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2"
+  msg p.s(7) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 .file 1;y:;x=y+4;u=x+1;z=z+1;.file 2
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2"
+  msg p.s(7) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 .file 1;y:;x=y+4;z=z+1;.file 2
   msg p.s(6) : Error : Failed to evaluate "x", ".file 2"
@@ -258,7 +258,7 @@ y:bad;x=y+4;x=x+1;z=z+1;.file 1;b=x;c=b+
   msg p.s(7) : Error : Unexpected end of line in expression, ".word x+"
   exit 3
 .file 1;y:;x=y+4;x=x+1;z=z+1;.file 2;.word x+
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2"
+  msg p.s(7) : Error : Failed to evaluate "x", ".file 2"
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word x+"
   exit 3
 .file 1;y:;x=y+4;z=z+1;.file 2;.word x+
@@ -266,24 +266,24 @@ y:bad;x=y+4;x=x+1;z=z+1;.file 1;b=x;c=b+
   msg p.s(7) : Error : Unexpected end of line in expression, ".word x+"
   exit 3
 .file 1;y:;x=y+4;x=x+1;z=z+1;.file 2;.word z
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2"
+  msg p.s(7) : Error : Failed to evaluate "x", ".file 2"
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 .file 1;y:;x=y+4;x=x+1;z=z+1;.file 2;.word 5+
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2"
+  msg p.s(7) : Error : Failed to evaluate "x", ".file 2"
   msg p.s(8) : Error : Unexpected end of line in expression, ".word 5+"
   exit 3
 .file 1;y:;x=y+4;x=x+1;z=z+1;.file 2;.file 3
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2"
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 3"
+  msg p.s(7) : Error : Failed to evaluate "x", ".file 2"
+  msg p.s(8) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 .file 1;y:;x=y+4;x=x+1;z=z+1;.file 2;.file 3;.word x+
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2"
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 3"
+  msg p.s(7) : Error : Failed to evaluate "x", ".file 2"
+  msg p.s(8) : Error : Failed to evaluate "x", ".file 3"
   msg p.s(9) : Error : Expression is self-referencing. In infinite loop., ".word x+"
   exit 3
 .file 1;y:;x=y+4;x=x+1;z=u+1;u=z;.file 2
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 2"
+  msg p.s(8) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 .file 1;y:;x=y+4;x=x+1;z=u;u=z;.file 2
   msg p.s(8) : Error : Failed to evaluate "x", ".file 2"
@@ -421,13 +421,13 @@ y:bad;x=y+4;x=x+1;z=z+1;.file 1;b=x;c=b+
   msg p.s(9) : Error : Division by zero, ".file 3"
   exit 3
 .file 1;y:;x=y+4;y2:;x=x+1;z=z+1;.file 3
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 3"
+  msg p.s(8) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 .file 1;y:;x=w+4;x=x+1;z=z+1;.file 3
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 3"
+  msg p.s(7) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 .file 1;y:;x=w+4;x=x+1;z=q&q;q=1.5;.file 3
-  msg p.s(8) : Error : Cannot perform bitwise operation on a floating point value, ".file 3"
+  msg p.s(8) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 .file 1;x=w+4;x=x+1;z=q&q;q=1.5;.file 3
   msg p.s(7) : Error : Cannot perform bitwise operation on a floating point value, ".file 3"
@@ -436,16 +436,16 @@ y:bad;x=y+4;x=x+1;z=z+1;.file 1;b=x;c=b+
   msg p.s(6) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 .file 1;y:;x=w+4;x=x+1;z=q&1.5;q=1;.file 3
-  msg p.s(8) : Error : Cannot perform bitwise operation on a floating point value, ".file 3"
+  msg p.s(8) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 .file 1;$y:;x=w+4;x=x+1;z=q&1.5;q=1;.file 3
-  msg p.s(8) : Error : Cannot perform bitwise operation on a floating point value, ".file 3"
+  msg p.s(8) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 .file 1;.globl y;y:;x=w+4;x=x+1;z=q&1.5;q=1;.file 3
   msg p.s(9) : Error : Cannot perform bitwise operation on a floating point value, ".file 3"
   exit 3
 .file 1;1:;x=w+4;x=x+1;z=q&1.5;q=1;.file 3
-  msg p.s(8) : Error : Cannot perform bitwise operation on a floating point value, ".file 3"
+  msg p.s(8) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 .file 1;.type y,@function;y:;x=w+4;x=x+1;z=z+1;.file 3
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 3"
@@ -463,7 +463,7 @@ y:bad;x=y+4;x=x+1;z=z+1;.file 1;b=x;c=b+
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 3"
   exit 3
 y:;x=w+4;x=x+1;z=q&1.5;q=1
-  msg p.s(7) : Error : Cannot perform bitwise operation on a floating point value, "q=1"
+  msg p.s(7) : Error : Failed to evaluate "x", "q=1"
   exit 3
 $y:;x=w+4;x=x+1;z=q&1.5;q=1
   msg p.s(7) : Error : Cannot perform bitwise operation on a floating point value, "q=1"
@@ -490,8 +490,8 @@ x=w+4;y:;x=x+1;z=q&1.5;q=1
   msg p.s(7) : Error : Cannot perform bitwise operation on a floating point value, "q=1"
   exit 3
 y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  exit 0
-  object 368
+  msg p.s(8) : Error : Failed to evaluate "x", "w=2"
+  exit 3
 $y:;x=w+4;x=x+1;z=q+1;q=1;w=2
   exit 0
   object 352
@@ -505,14 +505,14 @@ y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.word x
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 .file 1;y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 416
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;$y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 400
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;1:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 400
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;@y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   msg p.s(3) : Error : Syntax Error, "@y:"
   exit 3
@@ -520,8 +520,8 @@ y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.word x
   exit 0
   object 416
 .file 1;.type y,@object;y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 416
+  msg p.s(10) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   exit 0
   object 400
@@ -529,11 +529,11 @@ y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.word x
   exit 0
   object 416
 .file 1;.data;y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 416
+  msg p.s(10) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;.lcomm y,4;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 476
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;.comm y,4;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   exit 0
   object 416
@@ -541,17 +541,17 @@ y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.word x
   exit 0
   object 416
 .file 1;y=.;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 416
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;y=5;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   exit 0
   object 400
 .file 1;y=.text;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 416
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;.byte 1;y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 420
+  msg p.s(10) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;y:;x=w+4;x=3+(x+(1));z=1+(q+(1+2));q=1;w=2;.file 2;.word x
   exit 0
   object 416
@@ -559,17 +559,18 @@ y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 1;.word x
   msg p.s(9) : Error : Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 y:;.file 1;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 416
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;y=.text;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.file 3;.word x
-  exit 0
-  object 416
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
+  msg p.s(10) : Error : Failed to evaluate "x", ".file 3"
+  exit 3
 .file 1;y=.data;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 416
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;.globl g;g:;y=g;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 436
+  msg p.s(11) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;.globl g;g:;y=g+4;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   msg p.s(11) : Error : Failed to evaluate "y", ".file 2"
   msg p.s(12) : Error : Expression is self-referencing. In infinite loop., ".word x"
@@ -579,8 +580,8 @@ y:;.file 1;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   msg p.s(12) : Error : Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 .file 1;.globl g;y=v;g:;v=.+4;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 452
+  msg p.s(12) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;.globl g;y=g;g:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   exit 0
   object 436
@@ -593,13 +594,14 @@ y:;.file 1;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   msg p.s(12) : Error : Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 .file 1;.globl g;g:;y=g;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.file 3;.word x
-  exit 0
-  object 436
+  msg p.s(11) : Error : Failed to evaluate "x", ".file 2"
+  msg p.s(12) : Error : Failed to evaluate "x", ".file 3"
+  exit 3
 .file 1;y:;x=w+4;x=x+1;z=q+1;z2=q+1;z3=q+1;q=1;w=2;.file 2;.word x
-  exit 0
-  object 416
+  msg p.s(11) : Error : Failed to evaluate "x", ".file 2"
+  exit 3
 .file 1;y:;y2:;x=w+4;x=x+1;x3=q;x3=x3+1;q=1;w=2;.file 2;.word x
-  msg p.s(11) : Error : Expression is self-referencing. In infinite loop., ".file 2"
+  msg p.s(11) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 .file 1;y:;y2:;x=w+4;x=x+1;x3=q+5;x3=x3+1;q=1;w=2;.file 2 "f.c";.word x
   exit 0
@@ -611,8 +613,8 @@ y:;.file 1;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   msg p.s(9) : Error : Decimal number expected, ".file "f.c""
   exit 3
 .file 1;y:;x=w+4;x=1+x;z=1+q;q=1;w=2;.file 1+1;.word x
-  exit 0
-  object 416
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 1+1"
+  exit 3
 .file 1;y:;x=w+4;x=1+x;z=1+q;q=1;w=2;.file (1+1);.word x
   msg p.s(9) : Error : Decimal number expected, ".file (1+1)"
   msg p.s(10) : Error : Expression is self-referencing. In infinite loop., ".word x"
@@ -622,26 +624,26 @@ y:;.file 1;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   msg p.s(10) : Error : Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 .file 1;y:;x=w+4;x=(x)+1;z=1+(q);q=1;w=2;.file 1+(1+1);.word x
-  exit 0
-  object 416
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 1+(1+1)"
+  exit 3
 .file 1;y:;x=w+4;x=(x)+1;z=1+(q);q=1;w=2;.file 1+(1+1)+q;.word x
-  exit 0
-  object 416
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 1+(1+1)+q"
+  exit 3
 .file 1 "a";$y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  exit 0
-  object 332
+  msg p.s(9) : Error : Failed to evaluate "x", "w=2"
+  exit 3
 .file 1 "";$y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  exit 0
-  object 332
+  msg p.s(9) : Error : Failed to evaluate "x", "w=2"
+  exit 3
 .file 1;$y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  exit 0
-  object 332
+  msg p.s(9) : Error : Failed to evaluate "x", "w=2"
+  exit 3
 .file 1;1:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  exit 0
-  object 332
+  msg p.s(9) : Error : Failed to evaluate "x", "w=2"
+  exit 3
 .file 1;y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  exit 0
-  object 348
+  msg p.s(9) : Error : Failed to evaluate "x", "w=2"
+  exit 3
 .file 1;.globl y;y:;x=w+4;x=x+1;z=q+1;q=1;w=2
   exit 0
   object 348
@@ -649,8 +651,8 @@ y:;.file 1;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   exit 0
   object 332
 $y:;.file 2;x=w+4;x=x+1;z=q+1;q=1;w=2
-  exit 0
-  object 332
+  msg p.s(9) : Error : Failed to evaluate "x", "w=2"
+  exit 3
 $y:;.stabn 1,2,3,4;x=w+4;x=x+1;z=q+1;q=1;w=2
   msg p.s(3) : Error : Unsupported stabn type 1, ".stabn 1,2,3,4"
   exit 3
@@ -664,8 +666,8 @@ $y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.ent f;f:;.end f
   exit 0
   object 368
 $y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 1
-  exit 0
-  object 332
+  msg p.s(9) : Error : Failed to evaluate "x", ".file 1"
+  exit 3
 x=q+0x8000;.file 2"";$l=x+1;z=(%hi(x)-w;.file 3;v=%hi(x)-$l
   msg p.s(5) : Error : Missing / misplaced ')' in expression, "z=(%hi(x)-w"
   msg p.s(6) : Error : Failed to evaluate "x", ".file 3"
@@ -729,23 +731,23 @@ q:;x=q+0x8000;.file 2"";l=x+1;.file 3;v=x-l
   msg p.s(6) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 .ent f;f:;.end f;y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  exit 0
-  object 388
+  msg p.s(11) : Error : Failed to evaluate "x", "w=2"
+  exit 3
 y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.ent f;f:;.end f
-  exit 0
-  object 388
+  msg p.s(11) : Error : Failed to evaluate "x", ".end f"
+  exit 3
 .ent f;f:;.end f;.file 1;$y:;x=w+4;x=x+1;z=q+1;q=1;w=2
-  exit 0
-  object 348
+  msg p.s(12) : Error : Failed to evaluate "x", "w=2"
+  exit 3
 .ent f;f:;.end f;y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 1;.word x
-  exit 0
-  object 436
+  msg p.s(11) : Error : Failed to evaluate "x", ".file 1"
+  exit 3
 .ent f;f:;.end f;$y:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 1;.word x
-  exit 0
-  object 416
+  msg p.s(11) : Error : Failed to evaluate "x", ".file 1"
+  exit 3
 .ent f;f:;.end f;1:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 1;.word x
-  exit 0
-  object 416
+  msg p.s(11) : Error : Failed to evaluate "x", ".file 1"
+  exit 3
 .ent f;f:;.end f;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 1;.word x
   exit 0
   object 416

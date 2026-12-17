@@ -18,12 +18,12 @@ y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.set nomacro;addiu $2,$3,ofs;sltu $2,$3
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;sltu $2,$3,ofs;addiu $2,$3,ofs;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
-  exit 3
+  exit 0
+  object 540
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;sltu $2,$3,ofs;.align 4;.text;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ofs=8"
-  exit 3
+  exit 0
+  object 628
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;l.s $f2,ofs;ofs=8;.word 0,ext
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, ".word 0,ext"
   exit 0
@@ -43,8 +43,8 @@ y=3+ofs;.word 0,0,y+0x10;.word 0,0,0,0;.word 3,x;l:;m:;ofs=8
   object 560
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;sltu $2,$3,ofs;.text;.align 4;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ofs=8"
-  exit 3
+  exit 0
+  object 624
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sltu $2,$3,ofs;li $2,ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, ".word 0,ext"
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, ".word 0,ext"
@@ -133,8 +133,8 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;u=ofs*2;l:;sltu $2,$3,ofs;ofs=8;.word ext;.file 1
   exit 0
   object 584
 l:;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;addiu $2,$3,%lo(ofs);ofs=8;.file 1 "a.c"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".file 1 "a.c""
-  exit 3
+  exit 0
+  object 520
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;addiu $2,$3,%lo(ofs);.file 1 "a.c";ofs=8;.word 0,ext
   exit 0
   object 508
@@ -221,12 +221,12 @@ y=3+ofs;.word 0,0,y+0x10;.word x+4;l:;m:;ofs=8;.word 1,2
   object 548
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;andi $2,$2,ofs;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ofs=8"
-  exit 3
+  exit 0
+  object 548
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ext;addiu $2,$3,ofs;ofs=8
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ofs=8"
-  exit 3
+  exit 0
+  object 580
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;li $2,ofs;.file 1 "a.c";ofs=8;.word ext
   exit 0
   object 508
@@ -259,8 +259,8 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;l:;lui $2,%hi(ext);addiu $2,$2,%lo(ext);sltu $2,$
   object 560
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;u=ofs*2;l:sltu $2,$3,ofs;v=ofs;ofs=8
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ofs=8"
-  exit 3
+  exit 0
+  object 564
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;.fill 2,4,ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, ".word 0,ext"
   exit 0
@@ -355,8 +355,8 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;l:;dli $2,ofs;sltu $2,$3,ofs;ofs=8;.word 0,ext
   exit 0
   object 620
 .file 1 "z.c";y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;addiu $2,$2,%lo(ofs);ofs=8
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
-  exit 3
+  exit 0
+  object 520
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ext;.set nomacro;lw $2,ofs;ofs=8
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -373,8 +373,8 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.stabs "",36,0,3,l;sltu $2,$3,ofs;ofs=8;.word 
   object 904
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.data;.align 4;.data;sltu $2,$3,ofs;ofs=8
   msg p.s(9) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ofs=8"
-  exit 3
+  exit 0
+  object 628
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;ofs=8
   exit 0
   object 516
