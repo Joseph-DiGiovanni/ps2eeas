@@ -26,7 +26,7 @@ lq $2,r($3)
   exit 0
   object 492
 .set nomacro;.globl r;sw $3,r
-  msg p.s(4) : Error : Undefined local label
+  msg p.s(4) : Error : Undefined local label 'r', "sw $3,r"
   exit 3
 .set nomacro;.globl r;sw $3,r+4
   exit 0
