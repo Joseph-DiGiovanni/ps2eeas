@@ -1,12 +1,12 @@
 .stabs "x",128,0,0,0;f: nop
   exit 0
-  object 784
+  object 772
 f: nop;.stabs "x",128,0,0,0;g: nop
   exit 0
-  object 840
+  object 812
 .ent f;f: nop;.end f;g: nop
   exit 0
-  object 884
+  object 868
 nop;.ent f;nop;.end f;f: nop
   exit 0
   object 836

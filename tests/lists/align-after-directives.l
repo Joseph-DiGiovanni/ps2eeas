@@ -45,7 +45,7 @@ nop;L: X = 4;.align 3;nop
   exit 3
 .ent f;f: nop;j $31;.end f;$L: .stabs "",36,0,0,$L-f;.align 3;nop
   exit 0
-  object 840
+  object 824
 .ent f;f: nop;j $31;.end f;L: .stabs "",36,0,0,L-f;.align 3;nop
   exit 0
   object 880

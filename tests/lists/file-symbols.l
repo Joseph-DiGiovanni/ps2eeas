@@ -70,7 +70,7 @@ b: nop;.file 1 "b.c";.ent b;.end b;.globl b;.file 2 "c.c"
   object 696
 .lcomm b,4;b=.
   exit 0
-  object 748
+  object 736
 .lcomm b,4;nop;.file 1 "c.c";.text;b=5
   exit 0
   object 728

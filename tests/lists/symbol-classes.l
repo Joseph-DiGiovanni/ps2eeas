@@ -213,118 +213,118 @@
   object 796
 .section .fini,"ax";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .init.x,"ax";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .init.x,"ax";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .ini,"ax";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .ini,"ax";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .datax,"aw";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .datax,"aw";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .sdatax,"aw";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .sdatax,"aw";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .bss.x,"aw",@nobits;.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .bss.x,"aw",@nobits;v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .bssx,"aw",@nobits;.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .bssx,"aw",@nobits;v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .sbss.y,"aw",@nobits;.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .sbss.y,"aw",@nobits;v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .rodata.x,"a";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .rodata.x,"a";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .rdata.x,"a";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .rdata.x,"a";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .lit8.x,"aw";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .lit8.x,"aw";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .textx,"aw";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .textx,"aw";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .textx,"ax";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .textx,"ax";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .gnu.linkonce.t.x,"ax";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .gnu.linkonce.t.x,"ax";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .gnu.linkonce.d.x,"aw";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .gnu.linkonce.d.x,"aw";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .vutext,"ax";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .vutext,"ax";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .plt,"ax";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .plt,"ax";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .bss,"ax";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .bss,"ax";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .xdata,"aw";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .xdata,"aw";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796
 .section .ctors,"aw";.globl v;v:; .text;.ent f1;f1:;.end f1
   exit 0
   object 796
 .section .ctors,"aw";v:; .text;.ent f1;f1:;.end f1
   exit 0
-  object 812
+  object 796

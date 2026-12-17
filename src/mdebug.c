@@ -106,9 +106,9 @@ struct proc {
 struct fdr {
     char *name;
     uint32_t adr;
+    int from_file;          /* made by .file, not for want of one */
     struct lsym *syms;
     int nsyms, capsyms;
-    int nbefore_labels;     /* symbols made before its close listed labels */
     struct proc *procs;
     int nprocs, capprocs;
     int *auxend;            /* the stEnd entry of each procedure ended here */
@@ -126,7 +126,7 @@ static int open_fdr;
 
 /* Building blocks. */
 
-static struct fdr *new_fdr(const char *name)
+static struct fdr *new_fdr(const char *name, int from_file)
 {
     struct fdr *f;
     struct section *s = cur_sect;
@@ -138,6 +138,7 @@ static struct fdr *new_fdr(const char *name)
     memset(f, 0, sizeof *f);
     f->name = xstrdup(name);
     f->adr = s ? sect_offset(s) : 0;
+    f->from_file = from_file;
     cur_fdr = nfdrs++;
     return f;
 }
@@ -147,7 +148,7 @@ static struct fdr *new_fdr(const char *name)
 static struct fdr *fdr_cur(void)
 {
     if (cur_fdr < 0)
-        new_fdr(input_name());
+        new_fdr(input_name(), 0);
     return &fdrs[cur_fdr];
 }
 
@@ -207,26 +208,24 @@ static void place_class(struct lsym *l, const struct section *s)
 }
 
 /* A file descriptor ends at the next .file or at the end of the input:
-   the labels named while it was current and defined by now join it,
-   compiler-local ones ($L...) included if .file made or ends it, unless
-   they are functions or global by then.  The first descriptor, made by
-   .file or for want of one, also takes the labels named before there was
-   any.  A descriptor ended by .file (AT_FILE) keeps its labels' places as
-   they are then, before an alignment that follows moves them or an equate
+   the labels named while it was current and defined by now join it, but
+   for compiler-local ones ($L...) and those that are functions or global
+   by then.  The first one also takes the labels named before it.  A
+   descriptor ended by .file (AT_FILE) keeps its labels' places as they
+   are then, before an alignment that follows moves them or an equate
    sets them. */
 static void fdr_close(int at_file)
 {
     struct fdr *f;
     struct symbol *s;
-    if (cur_fdr < 0)
+    if (cur_fdr < 0 || !(fdrs[cur_fdr].from_file || at_file))
         return;
     f = &fdrs[cur_fdr];
-    f->nbefore_labels = f->nsyms;
     for (s = symbols; s; s = s->next) {
         struct lsym *l;
         int fdr = s->fdr < 0 ? 0 : s->fdr;
         if (fdr != cur_fdr || s->kind != SYM_LABEL || s->section || s->global || s->weak
-            || s->type == STT_FUNC || (!st.file_seen && s->local_label))
+            || s->type == STT_FUNC || s->local_label)
             continue;
         l = new_lsym(f, s->name, NAME_OWN);
         l->owner = s;
@@ -284,7 +283,7 @@ void mdebug_file(const char *p)
             dir_check_end(p + 1);
         st.file_seen = 1;
         fdr_close(1);
-        new_fdr(buf_str(&name));
+        new_fdr(buf_str(&name), 1);
     }
     buf_free(&name);
 }
@@ -936,18 +935,13 @@ void mdebug_write(struct buf *out, uint32_t base, int file_sym)
         }
 
     /* With no .file at all, the file symbol is the one local symbol of
-       the object in the file descriptor, ahead of the labels. */
+       the object in the file descriptor. */
     for (i = 0; i < nfdrs; i++) {
         struct fdr *f = &fdrs[i];
         if (file_sym && i == nfdrs - 1) {
-            struct lsym l;
-            new_lsym(f, NULL, NAME_FILE);
-            l = f->syms[f->nsyms - 1];
-            l.st = ST_STATIC;
-            l.sc = SC_ABS;
-            memmove(&f->syms[f->nbefore_labels + 1], &f->syms[f->nbefore_labels],
-                    (size_t)(f->nsyms - 1 - f->nbefore_labels) * sizeof *f->syms);
-            f->syms[f->nbefore_labels] = l;
+            struct lsym *l = new_lsym(f, NULL, NAME_FILE);
+            l->st = ST_STATIC;
+            l->sc = SC_ABS;
         }
         f->isym_base = isym_base;
         isym_base += f->nsyms + 2;
