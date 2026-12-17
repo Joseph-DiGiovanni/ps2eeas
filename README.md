@@ -43,9 +43,9 @@ recorded ones byte for byte; the results of failing tests are left in
 
 ## Version
 
-This is version 1.8.19.316.  Messages name the file and line but do not
-quote the statement, short loops are not padded, and the banner is
-printed only when asked for (`--version`, `-v`).
+This is version 1.9.6.516.  Messages quote the statement, short loops
+are padded to six instructions, and the banner is printed before the
+first message of an assembly.
 
 ## Differences
 
@@ -56,10 +56,7 @@ what its memory held, ps2eeas does not follow it:
   crashes on strings of about 8190 characters and more, or reads past
   them.
 - A macro that calls itself without end is an error ("Macros nested
-  too deeply"); the original crashes.
-- Data in a section of zeros such as `.bss` is always an error message;
-  the original crashes where reserved space or another error is met
-  first.
+  too deeply"); the original never ends.
 - Where the original stops with "Assembler Internal Error", there is
   an ordinary error message, or none if the input is sound.
 - `.weakext NAME,OTHER` crashes the original, or not, as the
@@ -80,6 +77,9 @@ The two also differ in these cases:
 - The quotient of a 64-bit number with its top bit set, added to an
   undefined symbol, is out of range; the original takes it (`.word
   0xffffffffffff8000/0xffff+w`).
+- A branch on the floating point condition to its own delay slot
+  (`bc1f .+4`) right after the compare gets one `nop` before it and
+  offset -1; the original puts six there and gives the offset -6.
 - After `.set mips4`, itself an error, `bc1f` with a condition code and
   the conditional moves are reported as not available; the original
   checks their operands instead.
