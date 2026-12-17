@@ -41,6 +41,9 @@ int input_macro_open(void);
 /* The next statement to assemble, or NULL at the end of the input.  The
    message position and quote are set for it. */
 char *input_next(void);
+/* Put the LEN characters of TEXT, no more than were read of it, in place of
+   the start of the statement; what follows them stays. */
+void input_rewrite(const char *text, size_t len);
 
 /* End the current statement at P, in it: what follows, which has been
    read or is read on its own, is no part of it any more. */

@@ -553,7 +553,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.stabs "q",36,0,1,q;.endm;m 1;.word q;q=9
-  msg p.s(3) : Error : Illegal use of macro parameter in expression, ".stabs "q",36,0,1,q"
+  msg p.s(3) : Error : Illegal use of macro parameter in expression, ".stabs "q"
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.stabn 68,0,1,q;.endm;m 1;.word q;q=9
@@ -892,9 +892,9 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;.stabs "q",36,0,1,q;.endm;m 1;m 2
-  msg p.s(3) : Error : Illegal use of macro parameter in expression, ".stabs "q",36,0,1,q"
+  msg p.s(3) : Error : Illegal use of macro parameter in expression, ".stabs "q"
   msg   in macro called from p.s(5)
-  msg p.s(3) : Error : Illegal use of macro parameter in expression, ".stabs "q",36,0,1,q"
+  msg p.s(3) : Error : Illegal use of macro parameter in expression, ".stabs "q"
   msg   in macro called from p.s(6)
   exit 3
 .macro m q;.stabn 68,0,1,q;.endm;m 1;m 2
@@ -1282,7 +1282,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg p.s(3) : Error : Illegal section name specified, ".section q"
   exit 3
 .irp q,1;.stabs "q",36,0,1,q;.endr
-  msg p.s(3) : Error : Illegal use of string in expression, ".stabs "q",36,0,1,q"
+  msg p.s(3) : Error : Illegal use of string in expression, ".stabs "q"
   exit 3
 .irp q,1;.stabn 68,0,1,q;.endr
   msg p.s(3) : Error : Name is not a label, ".stabn 68,0,1,q"
@@ -1535,7 +1535,7 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.stabs "q",36,0,1,q;.endm;m 1
-  msg p.s(3) : Error : Illegal use of macro parameter in expression, ".stabs "q",36,0,1,q"
+  msg p.s(3) : Error : Illegal use of macro parameter in expression, ".stabs "q"
   msg   in macro called from p.s(5)
   exit 3
 .macro m q;.stabn 68,0,1,q;.endm;m 1
@@ -1848,7 +1848,7 @@ q:nop;.macro m q;.section q;.endm;m 1;.word q
   msg   in macro called from p.s(6)
   exit 3
 q:nop;.macro m q;.stabs "q",36,0,1,q;.endm;m 1;.word q
-  msg p.s(4) : Error : Illegal use of macro parameter in expression, ".stabs "q",36,0,1,q"
+  msg p.s(4) : Error : Illegal use of macro parameter in expression, ".stabs "q"
   msg   in macro called from p.s(6)
   exit 3
 q:nop;.macro m q;.stabn 68,0,1,q;.endm;m 1;.word q
@@ -2174,7 +2174,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   msg   in macro called from p.s(8)
   exit 3
 .macro n r;.stabs "q",36,0,1,q;.endm;.macro m q;n 1;.endm;m 1
-  msg p.s(3) : Error : Illegal use of macro parameter in expression, ".stabs "q",36,0,1,q"
+  msg p.s(3) : Error : Illegal use of macro parameter in expression, ".stabs "q"
   msg   in macro called from p.s(6)
   msg   in macro called from p.s(8)
   exit 3

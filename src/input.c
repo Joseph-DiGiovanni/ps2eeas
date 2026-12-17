@@ -1290,6 +1290,11 @@ int input_macro_open(void)
     return macro_open;
 }
 
+void input_rewrite(const char *text, size_t len)
+{
+    memcpy(statement, text, len + 1);
+}
+
 char *input_next(void)
 {
     const char *raw;

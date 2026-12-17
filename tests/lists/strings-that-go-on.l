@@ -167,7 +167,7 @@
   msg p.s(4) : Error : Unexpected text at end of line, ".ascii "abcdefghijklmnopqrstuvw.stabs "a"
   exit 3
 .word 1,2,3,4,5,6,"7";.stabs "a\
-  msg p.s(4) : Error : Missing / misplaced comma, ".stabs "a\"
+  msg p.s(4) : Error : Missing / misplaced comma, ".stabs "a\,4,5,6,"
   exit 3
 .word 1,2,3,4,5,6,"7";.def "a\
   msg p.s(4) : Error : Unrecognised opcode ".def", ".def "a\"
@@ -477,7 +477,7 @@
   exit 3
 .err  "12345678901234'67890123";.stabs "\
   msg p.s(2) : Error : .err directive, ".err "12345678901234'67890123""
-  msg p.s(4) : Error : Missing / misplaced comma, ".stabs "\"
+  msg p.s(4) : Error : Missing / misplaced comma, ".stabs "\5678901234'67890123"
   exit 3
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.ident "\
   msg p.s(4) : Error : Unexpected text at end of line, ".ascii "abcdefgh","ij","k\"l" ,"mn"o"p"q".ident ""

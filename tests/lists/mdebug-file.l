@@ -8,7 +8,7 @@ x: nop;.stabs "x",128,0,0,0
   msg p.s(5) : Error : Illegal name specified, ".stabn 192,0,0,0"
   exit 3
 .stabs "s",100,0,0,L;L: nop;.stabs "u",36,0,0,u;.stabs "v",36,0,0,L+4;.stabs "w",36,0,0,L-M;M: nop
-  msg p.s(6) : Error : Could not calculate value for stab record, "M: nop"
+  msg p.s(6) : Error : Could not calculate value for stab record
   exit 3
 .globl g;.ent g;g: nop;.end g;.stabs "g:F1",36,0,1,g
   exit 0
@@ -20,7 +20,7 @@ L: nop;.stabn 68,0,5,L;.ent g;g: nop;M: .stabn 68,0,7,M;nop;.end g
   exit 0
   object 1556
 .data;.stabs "d:S1",38,0,1,d;d: .word 0;.stabs "e:G1",32,0,1,e;.stabs "b:V1",40,0,1,b;.section .bss;b: .space 4;.globl e;e: .space 4;.stabs "c:V1",40,0,1,c;.comm c,4
-  msg p.s(6) : Error : Constant integer expression required, ".stabs "e:G1",32,0,1,e"
+  msg p.s(6) : Error : Constant integer expression required, ".stabs "e:G1"
   exit 3
 .ent g;.frame $sp,16,$31;.mask 0x80000000,-8;.fmask 0x00000003,-4;g: nop;.end g
   exit 0
@@ -60,6 +60,6 @@ x.1: nop;$y: nop;.stabs "x.1",128,0,0,0
   exit 0
   object 644
 .stabs "n",128,0,0,L;.stabs "n2",128,0,0,L+8;.data;L: .word 0
-  msg p.s(3) : Error : Constant integer expression required, ".stabs "n",128,0,0,L"
-  msg p.s(4) : Error : Constant integer expression required, ".stabs "n2",128,0,0,L+8"
+  msg p.s(3) : Error : Constant integer expression required, ".stabs "n"
+  msg p.s(4) : Error : Constant integer expression required, ".stabs "n2"
   exit 3

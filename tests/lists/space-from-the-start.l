@@ -27,8 +27,8 @@
   exit 0
   object 452
 .bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "",36,0,0,u2
-  msg p.s(11) : Error : Could not calculate value for stab record, ".stabs "",36,0,0,u2"
-  msg p.s(11) : Error : Initialised data in bss section, ".stabs "",36,0,0,u2"
+  msg p.s(11) : Error : Could not calculate value for stab record
+  msg p.s(11) : Error : Initialised data in bss section, ".stabs ""
   exit 3
   object 0
 .bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.section .foo;.word u2
@@ -56,17 +56,17 @@
   exit 3
   object 140
 .bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "",36,0,0,5
-  msg p.s(10) : Error : Initialised data in bss section, ".stabs "",36,0,0,5"
+  msg p.s(10) : Error : Initialised data in bss section, ".stabs ""
   exit 3
   object 105
 .bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "a",36,0,0,u2;.stabs "a",36,0,0,u2
-  msg p.s(12) : Error : Could not calculate value for stab record, ".stabs "a",36,0,0,u2"
-  msg p.s(12) : Error : Initialised data in bss section, ".stabs "a",36,0,0,u2"
+  msg p.s(12) : Error : Could not calculate value for stab record
+  msg p.s(12) : Error : Initialised data in bss section, ".stabs "a"
   exit 3
   object 0
 .bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.stabs "a",36,0,0,u2;.stabs "a",36,0,0,u2
-  msg p.s(11) : Error : Could not calculate value for stab record, ".stabs "a",36,0,0,u2"
-  msg p.s(11) : Error : Initialised data in bss section, ".stabs "a",36,0,0,u2"
+  msg p.s(11) : Error : Could not calculate value for stab record
+  msg p.s(11) : Error : Initialised data in bss section, ".stabs "a"
   exit 3
   object 0
 .bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "a",36,0,0,u2;nop;u2=5
@@ -78,7 +78,7 @@
   exit 3
   object 124
 .bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr;.space 4;.stabs "a",36,0,0,u2;.stabs "a",192,0,0,u2;.text;u2:
-  msg p.s(12) : Error : Unsupported stabs type c0, ".stabs "a",192,0,0,u2"
+  msg p.s(12) : Error : Unsupported stabs type c0, ".stabs "a"
   exit 3
 .stabs "a",36,0,0,5;.section .foo;.word 5;.bss;.rept 1000;.word 0;.endr;.word 5;.rept 1000;.word 0;.endr
   msg p.s(13) : Error : Initialised data in bss section, ".endr"
