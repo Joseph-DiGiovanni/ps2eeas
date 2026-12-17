@@ -167,7 +167,6 @@
   msg p.s(4) : Error : Unexpected text at end of line, ".ascii "abcdefghijklmnopqrstuvw.stabs "a"
   exit 3
 .word 1,2,3,4,5,6,"7";.stabs "a\
-  msg p.s(4) : Warning : Unknown escape sequence in string, ".stabs "a\"
   msg p.s(4) : Error : Missing / misplaced comma, ".stabs "a\"
   exit 3
 .word 1,2,3,4,5,6,"7";.def "a\
@@ -478,7 +477,6 @@
   exit 3
 .err  "12345678901234'67890123";.stabs "\
   msg p.s(2) : Error : .err directive, ".err "12345678901234'67890123""
-  msg p.s(4) : Warning : Unknown escape sequence in string, ".stabs "\"
   msg p.s(4) : Error : Missing / misplaced comma, ".stabs "\"
   exit 3
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.ident "\
@@ -520,7 +518,6 @@
   msg p.s(4) : Error : Unrecognised option in .set directive, ".set "a\"
   exit 3
 .ascii "ab";.stabs "a\
-  msg p.s(4) : Warning : Unknown escape sequence in string, ".stabs "a\"
   msg p.s(4) : Error : Unterminated string, ".stabs "a\"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw;.include "a/b\

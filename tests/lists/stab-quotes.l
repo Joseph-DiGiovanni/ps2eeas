@@ -1,17 +1,13 @@
 .stabs"\w"
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs"\w""
   msg p.s(2) : Error : Missing / misplaced comma, ".stabs"\w""
   exit 3
 .stabs"\w",1
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs"\w",1"
   msg p.s(2) : Error : Missing / misplaced comma, ".stabs"\w",1"
   exit 3
 .stabs"a\w"
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs"a\w""
   msg p.s(2) : Error : Missing / misplaced comma, ".stabs"a\w""
   exit 3
 .stabs"a\wb"
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs"a\wb""
   msg p.s(2) : Error : Missing / misplaced comma, ".stabs"a\wb""
   exit 3
 .stabs"a\nb"
@@ -30,25 +26,18 @@
   msg p.s(2) : Error : Missing / misplaced comma, ".stabs"a\x41b""
   exit 3
 .stabs"a\w"x
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs"a\w"x"
   msg p.s(2) : Error : Missing / misplaced comma, ".stabs"a\w"x"
   exit 3
 .stabs "a\w"
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs "a\w""
   msg p.s(2) : Error : Missing / misplaced comma, ".stabs "a\w""
   exit 3
 .stabs "a\w",128,0,0
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs "a\w",128,0,0"
   msg p.s(2) : Error : Missing / misplaced comma, ".stabs "a\w",128,0,0"
   exit 3
 .stabs "abc\w\w"
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs "abc\w\w""
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs "abc\w\w""
   msg p.s(2) : Error : Missing / misplaced comma, ".stabs "abc\w\w""
   exit 3
 .stabs "abc\w\w",x+
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs "abc\w\w",x+"
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs "abc\w\w",x+"
   msg p.s(2) : Error : Unexpected end of line in expression, ".stabs "abc\w\w",x+"
   exit 3
 .stabn "a\w"
@@ -59,18 +48,15 @@
   msg p.s(3) : Error : Unterminated string literal, ".ascii "a\w"
   exit 3
 .stabs "a;b\w"
-  msg p.s(3) : Warning : Unknown escape sequence in string, ".stabs "ab\w""
   msg p.s(3) : Error : Missing / misplaced comma, ".stabs "ab\w""
   exit 3
 .stabs "a\;b"
   msg p.s(3) : Error : Missing / misplaced comma, ".stabs "a\b""
   exit 3
 .stabs "a\w",
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs "a\w","
   msg p.s(2) : Error : Unexpected end of line in expression, ".stabs "a\w","
   exit 3
 .stabs "a\w",100
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs "a\w",100"
   msg p.s(2) : Error : Missing / misplaced comma, ".stabs "a\w",100"
   exit 3
 .stabs "\n"
@@ -83,8 +69,6 @@
   msg p.s(2) : Error : Missing / misplaced comma, ".stabs "\\""
   exit 3
 .stabs "\w\n\w"
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs "\w\n\w""
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabs "\w\n\w""
   msg p.s(2) : Error : Missing / misplaced comma, ".stabs "\w\n\w""
   exit 3
 .macro m a,b;.word \a;.endm;m a",

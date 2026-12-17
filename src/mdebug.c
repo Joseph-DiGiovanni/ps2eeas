@@ -508,11 +508,9 @@ void mdebug_end_input(void)
 
 /* Stabs. */
 
-/* The characters that the string of .stabs must be fewer than. */
-#define STAB_MAX 10000
-
-/* The string of .stabs at *P, its escape sequences those of any string
-   (a character 0 ends it).  The string is valid until the next call. */
+/* The string of .stabs at *P.  A backslash stays in the string and the
+   character after it is dropped.  The string is valid until the next
+   call. */
 static const char *stab_string(const char **p)
 {
     static struct buf b;
@@ -524,17 +522,10 @@ static const char *stab_string(const char **p)
         msg_error("String expected");
         return NULL;
     }
-    for (s++; *s && *s != '"';) {
-        int c = (unsigned char)*s++;
-        if (c == '\\' && (c = text_escape(&s)) < 0) {
-            msg_error("Missing hex digits in escape sequence in string");
-            return NULL;
-        }
-        buf_putc(&b, (char)c);
-        if (b.len == STAB_MAX) {
-            msg_error(".stabs string too long");
-            return NULL;
-        }
+    for (s++; *s && *s != '"'; s++) {
+        buf_putc(&b, *s);
+        if (*s == '\\')
+            s++;
     }
     if (*s != '"') {
         msg_error("Unterminated string");
