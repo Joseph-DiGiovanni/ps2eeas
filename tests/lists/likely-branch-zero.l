@@ -144,13 +144,13 @@ bleu $2,-0x8001,1f;nop;1:nop
   object 436
 bleul $2,$0,1f;nop;1:nop
   exit 0
-  object 432
+  object 428
 bleul $0,$2,1f;nop;1:nop
   exit 0
   object 432
 bleul $0,$0,1f;nop;1:nop
   exit 0
-  object 432
+  object 428
 bleul $2,$2,1f;nop;1:nop
   exit 0
   object 432

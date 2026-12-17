@@ -1018,6 +1018,12 @@ static const char *no_padding(int in_slot)
                                        : "Macro expansion is disabled";
 }
 
+void insn_nomacro_made(void)
+{
+    if (st.nomacro)
+        made_in_nomacro = 1;
+}
+
 /* Drop what a statement made in S from START and fixup MARK on. */
 static void drop(struct section *s, uint32_t start, int mark)
 {

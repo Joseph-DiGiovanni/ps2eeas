@@ -2736,10 +2736,10 @@
   exit 3
 .text;bleul $5,$0,fwd;fwd:
   exit 0
-  object 448
+  object 444
 .text;.set noreorder;bleul $5,$0,fwd;fwd:
   exit 0
-  object 444
+  object 440
 .text;.set noat;bleul $5,$0,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available, "bleul $5,$0,fwd"
   exit 3

@@ -89,6 +89,8 @@ void pad_short_loop(const struct value *target);
 void insn_flush_at_warnings(void);
 /* .set nomacro takes effect (it was off). */
 void insn_nomacro_on(void);
+/* An instruction is made under it. */
+void insn_nomacro_made(void);
 /* The register the overflow check of a two-operand div compares with
    -1: the last operand of the latest statement of three (see
    note_third_operand). */
