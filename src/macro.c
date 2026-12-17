@@ -1095,14 +1095,34 @@ static void branch(const char *name, struct item *it)
         ;
     if (it[1].kind == IT_GPR) {
         int a = it[0].reg, b = it[1].reg;
-        if (!expanding())
+        if (strcmp(name, "bleul") == 0 && b == 0) {
+            /* Unsigned, rs <= 0 is rs == 0. */
+            branch_to(OP_BEQL, a, 0, target);
             return;
-        at();
+        }
+        if (strcmp(name, "bleul") == 0 && (st.nomacro || st.noat)) {
+            static const char compiler[] = "2.96 Compiler error. Contact support@snsys.com";
+            insn_flush_at_warnings();
+            if (st.noat)
+                msg_warning("Assembler cannot use AT register. %s", compiler);
+            if (st.nomacro)
+                msg_warning("%s. %s", no_macro(0), compiler);
+            if (in_delay_slot) {
+                fail("Macro expansion not allowed in a delay slot");
+                return;
+            }
+        } else {
+            if (!expanding())
+                return;
+            at();
+        }
         if (cmp[i].swap) {
             a = it[1].reg;
             b = it[0].reg;
         }
         r_insn(cmp[i].is_unsigned ? F_SLTU : F_SLT, AT, a, b);
+        if (!failed)
+            insn_first_made();
     } else {
         struct value v = it[1].v;
         uint32_t slti = cmp[i].is_unsigned ? OP_SLTIU : OP_SLTI;

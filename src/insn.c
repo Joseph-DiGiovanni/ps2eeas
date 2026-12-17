@@ -1092,6 +1092,13 @@ static const char *no_padding(int in_slot)
                                        : "Macro expansion is disabled";
 }
 
+void insn_first_made(void)
+{
+    st.made_in_nomacro = st.nomacro;
+    drop_from = sect_offset(sect_cur());
+    hazard_keep();
+}
+
 /* Drop what a statement made in S from START and fixup MARK on. */
 static void drop(struct section *s, uint32_t start, int mark)
 {
@@ -1522,9 +1529,7 @@ static void slot_nops(uint32_t w)
     expr_number(i128_from_i64(n));
     expr_place(s, sect_offset(s));
     hazard_pad(s, n);
-    drop_from = sect_offset(s);
-    hazard_keep();
-    st.made_in_nomacro = st.nomacro;
+    insn_first_made();
 }
 
 static void encode(const struct opcode *op, struct item *it)

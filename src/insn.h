@@ -87,6 +87,9 @@ void pad_short_loop(const struct value *target, int pads);
 /* Print the "Use of AT register" warnings of the statement's operands,
    held until its first other message or its instruction. */
 void insn_flush_at_warnings(void);
+/* The first instruction of an expansion is made, and stays even if the
+   rest is refused. */
+void insn_first_made(void);
 /* The register the overflow check of a two-operand div compares with
    -1: the last operand of the latest statement of three (see
    note_third_operand), or -1 if that was none. */
