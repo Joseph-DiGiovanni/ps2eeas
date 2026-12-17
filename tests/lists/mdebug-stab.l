@@ -111,7 +111,7 @@ L: nop;.stabn 68,0,5,L+4
   exit 3
 .stabs "a\"b\\c\nd\x41\101",128,0,0,0
   exit 0
-  object 624
+  object 628
 .stabs "s",255,0,0,0
   msg p.s(3) : Error : Unsupported stabs type ff, ".stabs "s",255,0,0,0"
   exit 3

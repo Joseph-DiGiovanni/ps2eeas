@@ -509,8 +509,9 @@ void mdebug_end_input(void)
 
 /* Stabs. */
 
-/* The string of .stabs at *P, its escape sequences those of any string
-   (a character 0 ends it).  The string is valid until the next call. */
+/* The string of .stabs at *P.  A backslash stays in the string and the
+   character after it is dropped.  The string is valid until the next
+   call. */
 static const char *stab_string(const char **p)
 {
     static struct buf b;
@@ -522,18 +523,10 @@ static const char *stab_string(const char **p)
         msg_error("String expected");
         return NULL;
     }
-    for (s++; *s && *s != '"';) {
-        int c = (unsigned char)*s++;
-        if (c == '\\' && !*s) {
-            /* A backslash ending the line escapes nothing. */
-            msg_warning("Unknown escape sequence in string");
-            break;
-        }
-        if (c == '\\' && (c = text_escape(&s)) < 0) {
-            msg_error("Missing hex digits in escape sequence in string");
-            return NULL;
-        }
-        buf_putc(&b, (char)c);
+    for (s++; *s && *s != '"'; s++) {
+        buf_putc(&b, *s);
+        if (*s == '\\' && s[1])
+            s++;
     }
     if (*s != '"') {
         msg_error("Unterminated string");
