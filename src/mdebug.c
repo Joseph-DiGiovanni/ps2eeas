@@ -180,23 +180,24 @@ int mdebug_wanted(void)
     return opt.debug || stabs_seen;
 }
 
-/* The class of a symbol defined in S, by its section's name: only .text
-   is text. */
+/* The class of a symbol defined in S: by the part of the section's name
+   before a second dot, else text if the name starts with a dot and the
+   section is executable and not writable. */
 static int section_class(const struct section *s)
 {
-    if (strcmp(s->name, ".text") == 0)
-        return SC_TEXT;
-    if (strcmp(s->name, ".data") == 0)
-        return SC_DATA;
-    if (strcmp(s->name, ".bss") == 0)
-        return SC_BSS;
-    if (strcmp(s->name, ".sdata") == 0)
-        return SC_SDATA;
-    if (strcmp(s->name, ".sbss") == 0)
-        return SC_SBSS;
-    if (strcmp(s->name, ".rodata") == 0 || strcmp(s->name, ".rdata") == 0)
-        return SC_RDATA;
-    return SC_NIL;
+    static const struct { const char *name; int sc; } classes[] = {
+        {".text", SC_TEXT},   {".data", SC_DATA},     {".bss", SC_BSS},
+        {".sdata", SC_SDATA}, {".sbss", SC_SBSS},     {".rodata", SC_RDATA},
+        {".rdata", SC_RDATA},
+    };
+    size_t i, n;
+    for (i = 0; i < sizeof classes / sizeof *classes; i++) {
+        n = strlen(classes[i].name);
+        if (strncmp(s->name, classes[i].name, n) == 0 && (!s->name[n] || s->name[n] == '.'))
+            return classes[i].sc;
+    }
+    return s->name[0] == '.' && (s->flags & (SHF_EXECINSTR | SHF_WRITE)) == SHF_EXECINSTR
+           ? SC_TEXT : SC_NIL;
 }
 
 /* The class of L, at a place in section S: a text label, else a static
