@@ -162,8 +162,8 @@ $$vf1=$f31;vadd $$vf1(
   msg p.s(3) : Error : Illegal addressing mode, "vadd $$vf1("
   exit 3
 $$vf1=$f31;vlqd $$vf1,(--$vi1)
-  msg p.s(3) : Error : Illegal addressing mode, "vlqd $$vf1,(--$vi1)"
-  exit 3
+  exit 0
+  object 420
 $$vf1=$f31;vaddx $$vf1,$vf2,$vf3x
   exit 0
   object 420

@@ -203,11 +203,11 @@ vlqi.xyz $vf1,$vi2++
   msg p.s(2) : Error : Illegal addressing mode, "vlqi.xyz"
   exit 3
 vlqd.xyz $vf1,(--$vi2)
-  msg p.s(2) : Error : Illegal addressing mode, "vlqd.xyz"
-  exit 3
+  exit 0
+  object 420
 vlqd.xyz $vf1,( -- $vi2 )
-  msg p.s(2) : Error : Illegal addressing mode, "vlqd.xyz"
-  exit 3
+  exit 0
+  object 420
 vlqd.xyz $vf1,(- -$vi2)
   msg p.s(2) : Error : Illegal addressing mode, "vlqd.xyz"
   exit 3
@@ -242,8 +242,8 @@ vsqi.xyz $vf1,($vi2++)
   exit 0
   object 420
 vsqd.xyz $vf1,(--$vi2)
-  msg p.s(2) : Error : Illegal addressing mode, "vsqd.xyz"
-  exit 3
+  exit 0
+  object 420
 vcallms 8
   exit 0
   object 420

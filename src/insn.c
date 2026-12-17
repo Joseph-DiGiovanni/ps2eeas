@@ -298,13 +298,11 @@ static void read_item(const char *s, const char *e, struct item *it, int vu0_reg
     it->nletters = 0;
     it->bare = 0;
     it->named = REG_NONE;
-    /* A VU0 integer register in parentheses: ($viN) or ($viN++),
-       which xyzw letters may follow, a blank or not.  (--$viN) is an
-       expression, which the predecrement forms of vlqd and vsqd do
-       not take: they are always an illegal addressing mode. */
+    /* A VU0 integer register in parentheses: ($viN), ($viN++) or
+       (--$viN), which xyzw letters may follow, a blank or not. */
     if (vu0_reading && *s == '(') {
         const char *close = s + 1, *in, *q;
-        int depth = 1, inc, count, letters;
+        int depth = 1, inc, dec, count, letters;
         for (; close < e; close++)
             if (*close == '(')
                 depth++;
@@ -315,19 +313,24 @@ static void read_item(const char *s, const char *e, struct item *it, int vu0_reg
         in = s + 1;
         if (is_blank((unsigned char)*in))
             in++;
+        dec = in[0] == '-' && in[1] == '-';
+        if (dec)
+            in += 2;
+        if (dec && is_blank((unsigned char)*in))
+            in++;
         if ((n = vi_reg_at(in, &l)) < 0)
             return;
         q = in + l;
         if (is_blank((unsigned char)*q))
             q++;
-        inc = q[0] == '+' && q[1] == '+';
+        inc = !dec && q[0] == '+' && q[1] == '+';
         if (inc)
             q += 2;
         if (inc && is_blank((unsigned char)*q))
             q++;
         if (q != close)
             return;
-        it->kind = inc ? IT_VI_INC : IT_VI_PAREN;
+        it->kind = inc ? IT_VI_INC : dec ? IT_VI_DEC : IT_VI_PAREN;
         it->reg = n;
         /* Letters after it, the rest being left over. */
         q = close + 1;
@@ -822,8 +825,7 @@ static int fits(const struct opcode *op, int i, struct item *it)
     case TOK_VIS_INC: case TOK_VIT_INC:
         return it->kind == IT_VI_INC;
     case TOK_VIS_DEC: case TOK_VIT_DEC:
-        /* No operand is read as a predecrement (above). */
-        return 0;
+        return it->kind == IT_VI_DEC;
     case TOK_ACC:
         return it->kind == IT_WORD && it->reg == 'A';
     case TOK_I:

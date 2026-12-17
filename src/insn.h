@@ -43,6 +43,7 @@ enum item_kind {
     IT_OFFBASE,     /* EXPR(GPR) */
     IT_VI_PAREN,    /* ($viN) */
     IT_VI_INC,      /* ($viN++) */
+    IT_VI_DEC,      /* (--$viN) */
     IT_EXPR,        /* anything else: an expression */
     IT_BAD          /* a register with a base register: fits no form */
 };

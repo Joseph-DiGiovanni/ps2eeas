@@ -701,7 +701,7 @@ vmini. $vf5,$vf31X,$vf31
   exit 0
   object 420
 vlqd.w $vf31xy,(--$vi2)
-  msg p.s(2) : Error : Illegal addressing mode, "vlqd.w"
+  msg p.s(2) : Error : Field specifiers must match, "vlqd.w"
   exit 3
 vsubw.q $vf2X,$vf0z,$vf3
   msg p.s(2) : Error : Illegal field specified, "vsubw.q"
@@ -833,7 +833,7 @@ vaddx.xw $vf31,$vf5y
   msg p.s(2) : Error : Field specifiers must match, "vaddx.xw"
   exit 3
 vlqd.y $vf5w,(--$vi2)x
-  msg p.s(2) : Error : Illegal addressing mode, "vlqd.y"
+  msg p.s(2) : Error : Field specifiers must match, "vlqd.y"
   exit 3
 vsubai ACCxw,$vf31xw,i
   exit 0
@@ -974,8 +974,8 @@ vsubi $vf2xyzw,i
   exit 0
   object 420
 vsqd. $vf1yzw,(--$vi2)
-  msg p.s(2) : Error : Illegal addressing mode, "vsqd."
-  exit 3
+  exit 0
+  object 420
 vmaxz $vf1w,$vf2yzw,$vf3w
   msg p.s(2) : Error : Field specifiers must match, "vmaxz $vf1w,$vf2yzw,$vf3w"
   exit 3
@@ -1091,7 +1091,7 @@ vlqi $vf5,($vi2++)x
   exit 0
   object 420
 vlqd $vf31Yz,(--$vi1)x
-  msg p.s(2) : Error : Illegal addressing mode, "vlqd $vf31Yz,(--$vi1)x"
+  msg p.s(2) : Error : Field specifiers must match, "vlqd $vf31Yz,(--$vi1)x"
   exit 3
 vmax $vf0,$vf0y,I
   exit 0
@@ -1370,7 +1370,7 @@ vmulaq ACCX,$vf5x,Qx
   msg p.s(2) : Error : Illegal addressing mode, "vmulaq ACCX,$vf5x,Qx"
   exit 3
 vlqd.xw $vf5z,(--$vi2)xyz
-  msg p.s(2) : Error : Illegal addressing mode, "vlqd.xw"
+  msg p.s(2) : Error : Field specifiers must match, "vlqd.xw"
   exit 3
 vaddi $vf0xx,$vf0X,I
   exit 0
@@ -1475,7 +1475,7 @@ vabs.yzw $vf0,$vf5Yz
   msg p.s(2) : Error : Field specifiers must match, "vabs.yzw"
   exit 3
 vsqd $vf1yzw,(--$vi1)xyz
-  msg p.s(2) : Error : Illegal addressing mode, "vsqd $vf1yzw,(--$vi1)xyz"
+  msg p.s(2) : Error : Field specifiers must match, "vsqd $vf1yzw,(--$vi1)xyz"
   exit 3
 vsqi.y $vf31y,($vi2++)
   exit 0
@@ -1601,7 +1601,7 @@ vmaxx.z $vf0xw,$vf31y,$vf1x
   msg p.s(2) : Error : Field specifiers must match, "vmaxx.z"
   exit 3
 vlqd $vf31Yz,(--$vi1)xyz
-  msg p.s(2) : Error : Illegal addressing mode, "vlqd $vf31Yz,(--$vi1)xyz"
+  msg p.s(2) : Error : Field specifiers must match, "vlqd $vf31Yz,(--$vi1)xyz"
   exit 3
 vsubaz ACCyzw,$vf5xw,$vf3z
   exit 0
