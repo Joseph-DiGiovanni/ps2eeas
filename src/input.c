@@ -29,7 +29,7 @@
 /* The bytes there may be in all. */
 #define MEMORY_MAX 0x80000000u
 /* The most characters read as one statement (cut_statement). */
-#define STATEMENT_MAX 16384
+#define STATEMENT_MAX 32768
 
 /* A source file: as messages print it and as it was named. */
 struct file {
