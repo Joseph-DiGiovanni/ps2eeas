@@ -82,7 +82,8 @@ struct section {
     uint32_t align;
     int known;              /* rank among the usual sections, or -1 */
     int seq;                /* order first named */
-    int keep_empty;         /* given space or a fill, even of 0 bytes */
+    int keep_empty;         /* given space or a fill, even of 0 bytes,
+                               or kept by .section */
     struct buf data;        /* contents, but for the holes */
     uint32_t size;          /* size, holes included */
     struct hole *holes;

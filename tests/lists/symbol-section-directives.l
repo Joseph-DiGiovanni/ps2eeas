@@ -3475,28 +3475,28 @@ x=3;.weak x
   object 352
 .section .foo,"aw"
   exit 0
-  object 352
+  object 416
 .section .foo,"ax"
   exit 0
-  object 352
+  object 416
 .section .foo,"a"
   exit 0
-  object 352
+  object 416
 .section .foo,"w"
   exit 0
-  object 352
+  object 416
 .section .foo,""
   exit 0
-  object 352
+  object 416
 .section .foo,"z"
   msg p.s(2) : Error : Unrecognised section attribute z, ".section .foo,"z""
   exit 3
 .section .foo,"aw",@progbits
   exit 0
-  object 352
+  object 416
 .section .foo,"aw",@nobits
   exit 0
-  object 352
+  object 416
 .section .foo,aw
   msg p.s(2) : Error : Unexpected text at end of line, ".section .foo,aw"
   exit 3
@@ -3511,25 +3511,25 @@ x=3;.weak x
   object 352
 .section .text,"aw"
   exit 0
-  object 352
+  object 416
 .section .data
   exit 0
-  object 352
+  object 416
 .section .bss
   exit 0
-  object 352
+  object 416
 .section .bss,"aw"
   exit 0
-  object 352
+  object 416
 .section .rdata
   exit 0
-  object 352
+  object 416
 .section .sdata
   exit 0
-  object 352
+  object 416
 .section .sbss
   exit 0
-  object 352
+  object 416
 .section .foo;.word 1
   exit 0
   object 420
@@ -3924,37 +3924,37 @@ nop x;.abort;nop x
   object 424
 .section .foo,"aw";.section .foo,"ax"
   exit 0
-  object 352
+  object 416
 .section .foo,"AW"
   msg p.s(2) : Error : Unrecognised section attribute A, ".section .foo,"AW""
   exit 3
 .section .foo,"wa"
   exit 0
-  object 352
+  object 416
 .section .foo,"x"
   exit 0
-  object 352
+  object 416
 .section .foo,"axw"
   exit 0
-  object 352
+  object 416
 .section .foo,"aa"
   exit 0
-  object 352
+  object 416
 .section .foo,"a" x
   msg p.s(2) : Error : Unexpected text at end of line, ".section .foo,"a" x"
   exit 3
 .section .foo, "a"
   exit 0
-  object 352
+  object 416
 .section .foo ,"a"
   exit 0
-  object 352
+  object 416
 .section .foo,
   exit 0
   object 352
 .section .foo,"a",
   exit 0
-  object 352
+  object 416
 .section .foo,"a",@nobits;.word 1
   msg p.s(4) : Error : Initialised data in bss section, ".word 1"
   exit 3
@@ -4012,7 +4012,7 @@ nop x;.abort;nop x
   object 420
 .section .text,"ax"
   exit 0
-  object 352
+  object 416
 .section .bss,"aw";.word 1
   msg p.s(4) : Error : Initialised data in bss section, ".word 1"
   exit 3
@@ -4053,10 +4053,10 @@ nop x;.abort;nop x
   object 420
 .section .text x
   exit 0
-  object 352
+  object 416
 .section .text;.previous
   exit 0
-  object 352
+  object 416
 .data;.data;.previous;.word 1
   exit 0
   object 420
@@ -4091,7 +4091,7 @@ nop x;.abort;nop x
   object 420
 .section .data;.previous;.word 1
   exit 0
-  object 420
+  object 480
 .word 1<<1.5
   msg p.s(2) : Error : Shift count must be an integer, ".word 1<<1.5"
   exit 3

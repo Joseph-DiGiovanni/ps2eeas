@@ -89,9 +89,9 @@ static void d_rdata(const char *p)
 
 /* .section NAME[,["FLAGS"][,@progbits|@nobits]], NAME a name or a quoted
    name.  A section that exists already (the usual ones always do) is
-   switched to; the rest of the line is not read then.  A new one takes
-   its flags (a, w, x) and type from the operands.  Naming a section
-   does not put it in the object: one left empty is not written. */
+   switched to and kept in the object even if empty; the rest of the
+   line is not read then.  A new one takes its flags (a, w, x) and type
+   from the operands, and is kept if empty only when flags are given. */
 static void d_section(const char *p)
 {
     const char *start, *end;
@@ -121,6 +121,7 @@ static void d_section(const char *p)
     }
     if (sym->section) {
         s = sym->sect;
+        s->keep_empty = 1;
     } else {
         if (dir_read_comma(&p)) {
             skip_blanks(&p);
@@ -157,8 +158,10 @@ static void d_section(const char *p)
         }
         s = sect_get(name);
         dir_check_end(p);
-        if (flagged)
+        if (flagged) {
             s->flags = flags;
+            s->keep_empty = 1;
+        }
         s->type = type;
     }
     free(name);

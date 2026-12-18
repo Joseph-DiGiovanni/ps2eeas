@@ -46,7 +46,7 @@ x=foo+4;.section foo
   object 368
 x=foo;.section foo,"aw"
   exit 0
-  object 368
+  object 428
 x=foo;.data
   exit 0
   object 388
