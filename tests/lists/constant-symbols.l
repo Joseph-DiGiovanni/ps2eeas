@@ -9,10 +9,10 @@
   object 496
 .lcomm x,4;x=y
   exit 0
-  object 452
-.lcomm x,4;x=x
-  exit 0
   object 432
+.lcomm x,4;x=x
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "x=x"
+  exit 3
 .lcomm x,4;x=3;x=4
   exit 0
   object 432
@@ -57,7 +57,7 @@
   exit 3
 .comm x,4;x=y
   exit 0
-  object 388
+  object 368
 x=3;.lcomm x,4
   msg p.s(3) : Error : Label x multiply defined, ".lcomm x,4"
   exit 3
@@ -99,13 +99,13 @@ x:;.lcomm x,4
   object 432
 .lcomm x,4;y=x;x=3
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=3;y=x
   exit 0
   object 432
 .lcomm x,4;.lcomm y,4;x=y
   exit 0
-  object 452
+  object 432
 .bss;.lcomm x,4;x=3
   exit 0
   object 432

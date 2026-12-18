@@ -1,55 +1,48 @@
 .equ a1,t1;li $2,100|a1;.file 3 "";t1=7;.file 1 "";.equ a9,t9;t1=a9&t1;t9=1
-  msg p.s(3) : Error : Failed to evaluate "t1", "t9=1"
-  exit 3
-  object 52
+  exit 0
+  object 404
 .equ a1,t1;li $2,100|a1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 .equ a1,t1;li $2,100|a1;t1=7;.file 1 "";t1=t9&t1;t9=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 .equ a1,t1;li $2,100|a1;.file 3 "";t1=7;t1=t9&t1;t9=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 .equ a1,t1;li $2,100|a1;.file 3 "";t1=7;.file 1 "";t1=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 .equ a1,t1;li $2,100|a1;.file 3 "";t1=7;.file 1 "";t1=t9;t9=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 .equ a1,t1;li $2,100|a1;.file 3 "";t1=7;.file 1 "";t1=t9+1;t9=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 li $2,100|t1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1
   exit 0
   object 404
 .equ a1,t1;.word 100|a1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 400
 .equ a1,t1;.word a1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1
   exit 0
-  object 472
+  object 400
 .equ a1,t1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1;.word a1
   exit 0
-  object 472
+  object 400
 .equ a1,t1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;.word a1;t9=1
   exit 0
-  object 472
+  object 400
 .equ a1,t1;.file 3 "";t1=7;.file 1 "";t1=t9+1;t9=1;.word a1
   exit 0
-  object 472
+  object 400
 .equ a1,t1;.file 3 "";t1=7;.file 1 "";t1=1;.word a1
   exit 0
-  object 472
+  object 400
 .equ a1,t1;.file 3 "";t1=7;.file 1 "";.file 2 "";t1=t9&t1;t9=1;.word a1
   exit 0
-  object 472
+  object 400
 a1=t1+0;li $2,100|a1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1
   exit 0
   object 404
@@ -100,7 +93,7 @@ t=x;x=5;z=z+1;.file 1;.file 1;.word t
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=x;x=5;z=z+1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word t"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word t"
   exit 3
 t=x+1;x=5;z=z+1;.file 1;.file 1;.word x
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
@@ -152,7 +145,7 @@ y=a+1;.word y+1;a=5;w=foo+foo+9;.file 1 "";.file 2 "";u=y
   exit 3
 y=a+1;.word y+1;a=5;w=foo;.file 1 "";.file 2 "";u=y
   exit 0
-  object 436
+  object 420
 y=a+1;.word y+1;w=foo+9;.file 1 "";.file 2 "";u=y
   msg p.s(6) : Error : Failed to evaluate "y", ".file 2 """
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "u=y"
@@ -183,7 +176,7 @@ x=y;y=1;.word x;z=z+1;.file 1 "";.file 2 "";.word x
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
   exit 3
 x=y;y=1;w=x+1;.word w;z=z+1;.file 1 "";.file 2 "";.word w,x
-  msg p.s(8) : Error : Failed to evaluate "w", ".file 2 """
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
   exit 3
 .file 1 "";x=y+4;y=1;.word x;z=z+1;.file 2 "";.word x;.file 3 "";.word x
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
@@ -201,58 +194,61 @@ x=y+4;.word x+1,x;y=1;.file 1 "";y=2;.word x
   object 408
 x=y;.word x+1,x;y=1;.file 1 "";y=2;.word x
   exit 0
-  object 496
+  object 408
 x=y;w=x;.word w+1,x;y=1;.file 1 "";y=2;.word x,w
   exit 0
-  object 528
+  object 412
 x=y;w=x;.word w+1,x;y=1;.file 1 "";.file 2 "";y=2;.word x,w
   exit 0
-  object 528
+  object 412
 x=y;w=x+1;.word w+1,x;.file 1 "";y=1;.file 2 "";y=2;.word x,w
-  msg p.s(7) : Error : Failed to evaluate "w", ".file 2 """
-  exit 3
+  exit 0
+  object 412
 x=y;.word x-y;.file 1 "";y=1;.file 2 "";y=2;.word x-y
   exit 0
-  object 484
+  object 404
 x=y;addiu $2,$3,x;.file 1 "";y=1;.file 2 "";y=2
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "y=2"
   exit 0
-  object 488
+  object 408
 x=y;lw $2,x($3);.file 1 "";y=1;.file 2 "";y=2
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "y=2"
   exit 0
-  object 488
+  object 408
 x=y;.byte x;.half x;.dword x;.file 1 "";y=1;.file 2 "";y=2
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "y=2"
-  exit 3
-x=y;la $2,x;.file 1 "";y=1;.file 2 "";y=2
   exit 0
-  object 484
+  object 412
+x=y;la $2,x;.file 1 "";y=1;.file 2 "";y=2
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "y=2"
+  exit 0
+  object 404
 x=y;.word %lo(x);.file 1 "";y=1;.file 2 "";y=2
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 400
 x=y;b x;.file 1 "";y=1;.file 2 "";y=2
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.file 1 "";y=.;.file 2 "";nop
   exit 0
-  object 496
+  object 476
 x=y;.word x;.file 1 "";y=q;.file 2 "";y=2
   exit 0
-  object 492
+  object 416
 x=y;.word x;.file 1 "";y=q;.file 2 "";y=2;q=7
   exit 0
-  object 472
+  object 400
 x=y;.word x;.file 1 "";y=q+1;q=7;.file 2 "";y=2
   exit 0
-  object 472
+  object 400
 x=y;.word x;.file 1 "";y=1.5;.file 2 "";y=2
   exit 0
-  object 472
+  object 400
 x=y;.word x;.file 1 "";y=$3;.file 2 "";y=2
-  exit 0
-  object 472
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
 x=y;.word x;.globl x;.file 1 "";y=1;.file 2 "";y=2
   exit 0
-  object 472
+  object 416
 x=y;.word x;x=3;.file 1 "";y=1;.file 2 "";y=2
   exit 0
   object 400
@@ -275,69 +271,63 @@ x=y;.word 3;.file 1 "";y=$3;.file 2 "";z=z+1;.word z;.word x
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 x=y;w=x;.word w;.file 1 "";y=$3;.file 2 "";y=2;addu $2,$3,w
-  exit 0
-  object 520
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  exit 3
 x=y;addiu $2,$3,x;.file 1 "";y=$3;.file 2 "";y=2
-  exit 0
-  object 488
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
 x=y;.word x+1;.file 1 "";y=$3;.file 2 "";y=2
-  exit 0
-  object 472
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "y=2"
+  exit 3
 x=y;.word x;.file 1 "";y=$3;y=2;.file 2 ""
   exit 0
-  object 472
+  object 400
 .equ a1,t1;li $2,100|a1;.file 3 "";t1=7;.file 1 "";.equ a9,t9;t1=a9&t1;t9=1
-  msg p.s(3) : Error : Failed to evaluate "t1", "t9=1"
-  exit 3
-  object 52
+  exit 0
+  object 404
 .equ a1,t1;li $2,100|a1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 .equ a1,t1;li $2,100|a1;t1=7;.file 1 "";t1=t9&t1;t9=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 .equ a1,t1;li $2,100|a1;.file 3 "";t1=7;t1=t9&t1;t9=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 .equ a1,t1;li $2,100|a1;.file 3 "";t1=7;.file 1 "";t1=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 .equ a1,t1;li $2,100|a1;.file 3 "";t1=7;.file 1 "";t1=t9;t9=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 .equ a1,t1;li $2,100|a1;.file 3 "";t1=7;.file 1 "";t1=t9+1;t9=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 li $2,100|t1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1
   exit 0
   object 404
 .equ a1,t1;.word 100|a1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 400
 .equ a1,t1;.word a1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1
   exit 0
-  object 472
+  object 400
 .equ a1,t1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1;.word a1
   exit 0
-  object 472
+  object 400
 .equ a1,t1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;.word a1;t9=1
   exit 0
-  object 472
+  object 400
 .equ a1,t1;.file 3 "";t1=7;.file 1 "";t1=t9+1;t9=1;.word a1
   exit 0
-  object 472
+  object 400
 .equ a1,t1;.file 3 "";t1=7;.file 1 "";t1=1;.word a1
   exit 0
-  object 472
+  object 400
 .equ a1,t1;.file 3 "";t1=7;.file 1 "";.file 2 "";t1=t9&t1;t9=1;.word a1
   exit 0
-  object 472
+  object 400
 a1=t1+0;li $2,100|a1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1
   exit 0
   object 404
@@ -388,7 +378,7 @@ t=x;x=5;z=z+1;.file 1;.file 1;.word t
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=x;x=5;z=z+1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word t"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word t"
   exit 3
 t=x+1;x=5;z=z+1;.file 1;.file 1;.word x
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
@@ -440,7 +430,7 @@ y=a+1;.word y+1;a=5;w=foo+foo+9;.file 1 "";.file 2 "";u=y
   exit 3
 y=a+1;.word y+1;a=5;w=foo;.file 1 "";.file 2 "";u=y
   exit 0
-  object 436
+  object 420
 y=a+1;.word y+1;w=foo+9;.file 1 "";.file 2 "";u=y
   msg p.s(6) : Error : Failed to evaluate "y", ".file 2 """
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "u=y"
@@ -471,7 +461,7 @@ x=y;y=1;.word x;z=z+1;.file 1 "";.file 2 "";.word x
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
   exit 3
 x=y;y=1;w=x+1;.word w;z=z+1;.file 1 "";.file 2 "";.word w,x
-  msg p.s(8) : Error : Failed to evaluate "w", ".file 2 """
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
   exit 3
 .file 1 "";x=y+4;y=1;.word x;z=z+1;.file 2 "";.word x;.file 3 "";.word x
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
@@ -489,58 +479,61 @@ x=y+4;.word x+1,x;y=1;.file 1 "";y=2;.word x
   object 408
 x=y;.word x+1,x;y=1;.file 1 "";y=2;.word x
   exit 0
-  object 496
+  object 408
 x=y;w=x;.word w+1,x;y=1;.file 1 "";y=2;.word x,w
   exit 0
-  object 528
+  object 412
 x=y;w=x;.word w+1,x;y=1;.file 1 "";.file 2 "";y=2;.word x,w
   exit 0
-  object 528
+  object 412
 x=y;w=x+1;.word w+1,x;.file 1 "";y=1;.file 2 "";y=2;.word x,w
-  msg p.s(7) : Error : Failed to evaluate "w", ".file 2 """
-  exit 3
+  exit 0
+  object 412
 x=y;.word x-y;.file 1 "";y=1;.file 2 "";y=2;.word x-y
   exit 0
-  object 484
+  object 404
 x=y;addiu $2,$3,x;.file 1 "";y=1;.file 2 "";y=2
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "y=2"
   exit 0
-  object 488
+  object 408
 x=y;lw $2,x($3);.file 1 "";y=1;.file 2 "";y=2
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "y=2"
   exit 0
-  object 488
+  object 408
 x=y;.byte x;.half x;.dword x;.file 1 "";y=1;.file 2 "";y=2
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "y=2"
-  exit 3
-x=y;la $2,x;.file 1 "";y=1;.file 2 "";y=2
   exit 0
-  object 484
+  object 412
+x=y;la $2,x;.file 1 "";y=1;.file 2 "";y=2
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "y=2"
+  exit 0
+  object 404
 x=y;.word %lo(x);.file 1 "";y=1;.file 2 "";y=2
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 400
 x=y;b x;.file 1 "";y=1;.file 2 "";y=2
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.file 1 "";y=.;.file 2 "";nop
   exit 0
-  object 496
+  object 476
 x=y;.word x;.file 1 "";y=q;.file 2 "";y=2
   exit 0
-  object 492
+  object 416
 x=y;.word x;.file 1 "";y=q;.file 2 "";y=2;q=7
   exit 0
-  object 472
+  object 400
 x=y;.word x;.file 1 "";y=q+1;q=7;.file 2 "";y=2
   exit 0
-  object 472
+  object 400
 x=y;.word x;.file 1 "";y=1.5;.file 2 "";y=2
   exit 0
-  object 472
+  object 400
 x=y;.word x;.file 1 "";y=$3;.file 2 "";y=2
-  exit 0
-  object 472
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
 x=y;.word x;.globl x;.file 1 "";y=1;.file 2 "";y=2
   exit 0
-  object 472
+  object 416
 x=y;.word x;x=3;.file 1 "";y=1;.file 2 "";y=2
   exit 0
   object 400
@@ -563,18 +556,20 @@ x=y;.word 3;.file 1 "";y=$3;.file 2 "";z=z+1;.word z;.word x
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 x=y;w=x;.word w;.file 1 "";y=$3;.file 2 "";y=2;addu $2,$3,w
-  exit 0
-  object 520
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  exit 3
 x=y;addiu $2,$3,x;.file 1 "";y=$3;.file 2 "";y=2
-  exit 0
-  object 488
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
 x=y;.word x+1;.file 1 "";y=$3;.file 2 "";y=2
-  exit 0
-  object 472
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "y=2"
+  exit 3
 x=y;.word x;.file 1 "";y=$3;y=2;.file 2 ""
   exit 0
-  object 472
+  object 400
 x=y;y=$3;addu $2,$3,x;z=z+1;.word z;.file 1 "";.file 2 "";addu $2,$3,x
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word z"
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(9) : Error : Expression is self-referencing. In infinite loop., "addu $2,$3,x"
   exit 3

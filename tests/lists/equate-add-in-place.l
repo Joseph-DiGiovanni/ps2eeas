@@ -343,44 +343,44 @@ x1=y-1;x2=x1-1;x3=x2-1;.word x3;y=5
   exit 0
   object 420
 x1=y;x2=x1+1;.word x1,x2;y=5
-  msg p.s(4) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 424
 x1=y;x2=x1+1;x3=x1+1;.word x1,x2,x3;y=5
-  msg p.s(5) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 428
 x1=y;x2=x1+1;x3=x2+1;.word x1,x2;y=5
-  msg p.s(5) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 424
 x1=y;x2=x1+1;x3=x2+1;.word x1,x3;y=5
-  msg p.s(5) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 424
 x1=y;x2=x1+1;x3=x2+1;.word x1;.word x2;y=5
-  msg p.s(6) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 424
 x1=y;x2=x1+1;x3=x2+1;.word x1;y=5
-  msg p.s(5) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 420
 x1=y;x2=x1+1;x3=x2+1;.word x2,x3;y=5
-  msg p.s(5) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 424
 x1=y;x2=x1+1;x3=x2+1;.word x2;.word x1;y=5
-  msg p.s(6) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 424
 x1=y;x2=x1+1;x3=x2+1;.word x2;.word y;y=5
-  msg p.s(6) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 424
 x1=y;x2=x1+1;x3=x2+1;.word x2;y=5
-  msg p.s(5) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 420
 x1=y;x2=x1+1;x3=x2+1;.word x3;y=5
-  msg p.s(5) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 420
 x1=y;x2=x1+1;x3=x2+1;.word y;y=5
-  msg p.s(5) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 420
 x1=y;x2=x1+1;x3=x2+1;y=5
-  msg p.s(6) : Error : Failed to evaluate "x2", "y=5"
-  exit 3
+  exit 0
+  object 352
 x1=y|0;x2=x1|0;x3=x2|0;.word x3;y=5
   exit 0
   object 420
@@ -601,8 +601,8 @@ y=a+1.5;.float y+1;.float y;a=5
   exit 0
   object 424
 x=b+4;b=y;y=a+1;.word x;.word x;.word y;.word b;a=5
-  msg p.s(8) : Error : Failed to evaluate "x", "a=5"
-  exit 3
+  exit 0
+  object 432
 x=y+4;y=a+1;.word x;.word x;.word y;a=5;.word x;.word y
   exit 0
   object 436
@@ -912,22 +912,22 @@ x=b+4;z=c+3;c=c
   msg p.s(5) : Error : Failed to evaluate "x", "c=c"
   exit 3
 c=c
-  exit 0
-  object 368
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "c=c"
+  exit 3
 x=b+4;c=c
   msg p.s(4) : Error : Failed to evaluate "x", "c=c"
   exit 3
 z=c+3;c=c
-  msg p.s(4) : Error : Failed to evaluate "z", "c=c"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "c=c"
   exit 3
 z=c+3;c=c;.word z
-  msg p.s(4) : Error : Failed to evaluate "z", ".word z"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 c=c;.word 1
-  exit 0
-  object 436
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word 1"
+  exit 3
 b=a*2;a=y;a=b;b=a
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "b=a"
+  msg p.s(6) : Error : Failed to evaluate "a", "b=a"
   exit 3
 z=(x+16)+a;a=12
   msg p.s(4) : Error : Failed to evaluate "z", "a=12"
@@ -945,26 +945,26 @@ z=a+(x+16);a=12
   msg p.s(4) : Error : Failed to evaluate "z", "a=12"
   exit 3
 c=0=a;a=y;c=c;a=3
-  exit 0
-  object 368
+  msg p.s(6) : Error : Failed to evaluate "c", "a=3"
+  exit 3
 x=8+y;.word ((y)-8)<<1.0;y=a-a;y=x+4;a:
   msg p.s(3) : Error : Shift count must be an integer, "a:"
   exit 3
 x=b;y=(x+0)+1;.float 1+y;.float x+0x100000000;b=14
-  msg p.s(5) : Error : Failed to evaluate "y", "b=14"
-  exit 3
+  exit 0
+  object 424
 x=b;y=(x+0)+1;.word 1+y;.word y;b=14
-  msg p.s(5) : Error : Failed to evaluate "y", "b=14"
-  exit 3
+  exit 0
+  object 424
 x=b;y=x+1;.word y;b=14
-  msg p.s(4) : Error : Failed to evaluate "y", "b=14"
-  exit 3
+  exit 0
+  object 420
 x=b;y=x+1;.word y+1;.word y;b=14
-  msg p.s(5) : Error : Failed to evaluate "y", "b=14"
-  exit 3
+  exit 0
+  object 424
 x=b;y=x+0;.word y+1;.word y;b=14
-  msg p.s(5) : Error : Failed to evaluate "y", "b=14"
-  exit 3
+  exit 0
+  object 424
 .word x+1;.weak x;x=b+16;b=57
   exit 0
   object 436
@@ -1044,11 +1044,11 @@ z=(x-16)+2;.word z
   msg p.s(3) : Error : Failed to evaluate "z", ".word z"
   exit 3
 x=b;y=(x+0)+1;.word y;.word y+1;.word y;b=14
-  msg p.s(6) : Error : Failed to evaluate "y", "b=14"
-  exit 3
+  exit 0
+  object 428
 x=b;y=(x+4)+1;.word y;.word y+1;.word y;b=14
-  msg p.s(6) : Error : Failed to evaluate "y", "b=14"
-  exit 3
+  exit 0
+  object 428
 y=(b+4)+1;.word y;.word y+1;.word y;b=14
   exit 0
   object 428
@@ -1075,7 +1075,7 @@ a:;y=a+1;z=y+1;.word y;y=3;z=4
   object 492
 x=b;y=x+1;.word y;.word y+1;y=3;b=14
   exit 0
-  object 504
+  object 424
 x=b;y=x+1;.word y;x=5;.word y;b=14
   exit 0
   object 424
@@ -1083,11 +1083,11 @@ x=b;y=x+1;.word y;.word y+1;x=5;.word y;b=14
   exit 0
   object 428
 x=b;y=x+1;.word y;.word y+1;.word 1,2,9;b=14
-  msg p.s(5) : Error : Failed to evaluate "y", "b=14"
-  exit 3
+  exit 0
+  object 436
 a:;x=a;y=x+1;.word y;.word y+1;.word 1,2,9;y=3
   exit 0
-  object 536
+  object 516
 y=.+1;.word y;.word y+1;.word 1,2,9;y=3
   exit 0
   object 436
@@ -1137,23 +1137,25 @@ y=a+1;.word y+1;add $2,$3,4;.word y;a=5
   exit 0
   object 428
 y=b;.half 1.5*y;.globl x;x=x;y=b;a=z+-1;lw $2,z-1.5;b=y
-  msg p.s(8) : Error : Failed to evaluate "a", "b=y"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "b=y"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=y"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=y"
   exit 3
 y=b;.half 1.5*y;x=x;b=y
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "b=y"
   exit 3
 x=x;.half 1.5
-  exit 0
-  object 436
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".half 1.5"
+  exit 3
 x=x;b=y;y=b;.half 1.5
-  exit 0
-  object 472
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".half 1.5"
+  exit 3
 y=b;.word y;b=y
-  exit 0
-  object 512
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "b=y"
+  exit 3
 y=b;b=y;.word 1
-  exit 0
-  object 456
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word 1"
+  exit 3
 lw $2,1/1.5;x=x+0;y=(y+4)<<8;x=a;.fill 2,4,x*4;a=a;b=89
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "b=89"
   exit 3
@@ -1261,13 +1263,13 @@ z=y+4;.word z+3;.byte 1:3;.word z;y=5
   exit 3
 .half x-1.0;x=b;b=59
   exit 0
-  object 492
+  object 420
 .half x*8;x=b;b=59
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 420
 x=b;.half x*8;b=59
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 420
 y=a+20;.word y+0;.byte a&0xffffffff;a=26
   exit 0
   object 424
@@ -1297,8 +1299,8 @@ lw $2,y*1.5;y=b
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word y*1.5;y=b;b=74
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 420
 .word y*1.5;y=74
   exit 0
   object 420
@@ -1306,31 +1308,31 @@ lw $2,y*1.5;y=b
   exit 0
   object 420
 .word 1.5*y;y=b;b=74
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 420
 y=b;.word 1.5*y;b=74
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 420
 .word y-1.0;y=b;b=74
   exit 0
-  object 492
+  object 420
 .word y*2;y=b;b=74
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 420
 .word b*1.5;b=74
   exit 0
   object 420
 x=5+z;z=b;b=x*5;.byte 4*x
-  msg p.s(5) : Error : Failed to evaluate "x", ".byte 4*x"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".byte 4*x"
   exit 3
 x=5+z;z=b;b=x*5;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 x=5+z;z=b;b=x*5;.word 4*x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word 4*x"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word 4*x"
   exit 3
 x=5+z;z=b;b=x*5;.word x*4
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x*4"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word x*4"
   exit 3
 x=5+z;b=x*5;.word x*4
   msg p.s(4) : Error : Failed to evaluate "x", ".word x*4"
@@ -1339,13 +1341,13 @@ x=5+b;b=x*5;.word x*4
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word x*4"
   exit 3
 x=5+z;z=b;b=x;.word x*4
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x*4"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word x*4"
   exit 3
 x=y+1;y=z;z=x;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 x=y+1;y=z;z=x;.word (x
-  msg p.s(5) : Error : Missing / misplaced ')' in expression, ".word (x"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word (x"
   exit 3
 x=y+1;y=x;.word (x
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word (x"

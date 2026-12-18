@@ -80,11 +80,11 @@ x=x;addu,x,$4,
   msg p.s(3) : Error : Syntax error in expression, "addu,x,$4,"
   exit 3
 x=x;addu $2,x,$4,
-  msg p.s(3) : Error : Unexpected end of line in expression, "addu $2,x,$4,"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "addu $2,x,$4,"
   exit 3
 x=x;addu $2,x
-  exit 0
-  object 508
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "addu $2,x"
+  exit 3
 .lit4;.set nomacro;li.s $f0,1
   msg p.s(4) : Error : Macro expansion is disabled, "li.s"
   exit 3

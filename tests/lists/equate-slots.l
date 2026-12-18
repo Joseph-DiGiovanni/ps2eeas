@@ -1,5 +1,5 @@
 y=y;z=b+0;b=z+3-b;y:.byte(y);a=a+16;b=51
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(5) : Error : Label y multiply defined, "y:.byte(y)"
   exit 3
 z=b+0;q=z+3;y:.byte(y);a=a+16;b=51
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "b=51"
@@ -159,13 +159,13 @@ y=y;z=b+0;b=z+3-b;a=a+16;b=51
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "b=51"
   exit 3
 y=y;z=b+0;b=z+3-b;y:;a=a+16;b=51
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=b+0;y:;a=a+16;b=51
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(4) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=b+0;y:;nop;a=a+16;b=51
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(4) : Error : Label y multiply defined, "y:"
   exit 3
 z=b+0;y:;a=a+16;b=51
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "b=51"
@@ -213,14 +213,14 @@ z=b+0;b=z+3-b;y:nop;a=a+16;b=51
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "b=51"
   exit 3
 y=y;z=b+0;b=z+3-b;y:;w=c+16;b=51
-  msg p.s(8) : Error : Failed to evaluate "w", "b=51"
+  msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=b+0;b=z+3-b;y:;b=51
-  exit 0
-  object 368
+  msg p.s(5) : Error : Label y multiply defined, "y:"
+  exit 3
 y=y;z=b+0;b=z+3-b;y:;b=51;.word z
-  exit 0
-  object 436
+  msg p.s(5) : Error : Label y multiply defined, "y:"
+  exit 3
 .globl y;z=b+0;b=z+3-b;y:;a=a+16;b=51
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
   exit 3
@@ -237,43 +237,43 @@ q=y;z=b+0;b=z+3-b;y:;a=a+16;b=51
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
   exit 3
 y=y;z=b+0;b=z+3;y:;a=a+16;b=51
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=b+0;b=z-b;y:;a=a+16;b=51
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=b+0;b=b-1;y:;a=a+16;b=51
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=b+0;b=3-c;y:;a=a+16;b=51
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=b+0;b=z+3-b;y:;a=a+16
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "a=a+16"
+  msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=b+0;b=z+3-b;y:;q=9+a;b=51
-  msg p.s(8) : Error : Failed to evaluate "z", "b=51"
+  msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=b+0;b=z+3-b;y:;a=a+16;b=51;q=1
-  msg p.s(9) : Error : Expression is self-referencing. In infinite loop., "q=1"
+  msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=b+0;b=z+3-b;a=a+16;y:;b=51
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(6) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=b+0;b=z+3-b;a=a+16;b=51;y:
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "y:"
+  msg p.s(7) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;b=z+3-b;y:;a=a+16;b=51
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(4) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=b+0;b=z+3-b;q:;a=a+16;b=51
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
   exit 3
 z=b+0;b=z+3-b;q=q;q:;a=a+16;b=51
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b=51"
+  msg p.s(5) : Error : Label q multiply defined, "q:"
   exit 3
 z=b+0;b=z+3-b;a=a+16;b=51;q=q;q:
-  msg p.s(8) : Error : Failed to evaluate "z", "q:"
+  msg p.s(7) : Error : Label q multiply defined, "q:"
   exit 3
 a=a+16
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=a+16"
@@ -282,38 +282,40 @@ a=a+16;y:
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "y:"
   exit 3
 y=y;a=a+16;y:
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "y:"
+  msg p.s(4) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;z=a+1;a=a+16;y:
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "y:"
+  msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;a=a+16;z=a+1;y:
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "z=a+1"
+  msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 y=y;y:;a=a+16;z=a+1
+  msg p.s(3) : Error : Label y multiply defined, "y:"
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "z=a+1"
   exit 3
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9
   exit 0
-  object 456
+  object 436
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=5
   exit 0
-  object 456
+  object 436
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 456
+  object 436
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;nop
   exit 0
-  object 460
+  object 440
 q=y;p=u;z=b+0;h=z+3;y:;u:;b=51;.byte 7,8,9;x=5
   exit 0
-  object 492
+  object 456
 q=y;p=u;z=b+0;h=z+3;y:;u:;b=51;.byte 7,8,9;nop
   exit 0
-  object 496
+  object 460
 q=y;p=u;o=v;z=b+0;h=z+3;y:;u:;v:;b=51;.byte 7,8,9;nop
   exit 0
-  object 532
+  object 476
 .word y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9
   exit 0
   object 496
@@ -340,37 +342,37 @@ q=y;p=u;o=v;z=b+0;h=z+3;y:;u:;v:;b=51;.byte 7,8,9;nop
   object 560
 q=y;z=b+0;h=z+3;.data;y:;.text;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 456
+  object 436
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5;.globl y
   exit 0
-  object 456
+  object 436
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5;.weak y
   exit 0
-  object 456
+  object 436
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5;.type y,@function
   exit 0
-  object 456
+  object 436
 q=y;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5;.type y,@object
   exit 0
-  object 456
+  object 436
 q=$L1;z=b+0;h=z+3;$L1:;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 436
+  object 420
 q=1f;z=b+0;h=z+3;1:;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 436
+  object 420
 q=.text;z=b+0;h=z+3;y:;b=51;.byte 7,8,9;x=~5
   exit 0
   object 456
 q=y;z=b+0;h=z+3;y=4;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 436
+  object 420
 q=y;z=b+0;h=z+3;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 456
+  object 436
 y:;q=y;z=b+0;h=z+3;b=51;.byte 7,8,9;x=~5
   exit 0
-  object 456
+  object 436
 y:;.word y;z=b+0;h=z+3;b=51;.byte 7,8,9;x=~5
   exit 0
   object 496

@@ -146,38 +146,37 @@ $3=4;$03=4;$v1=4;x=$3;addu $2,x,$5
   msg p.s(6) : Error : Illegal addressing mode, "addu $2,x,$5"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;addu $2,y,$5
-  msg p.s(7) : Error : Illegal addressing mode, "addu $2,y,$5"
-  exit 3
+  exit 0
+  object 420
 $3=4;$03=4;$v1=4;x=$3;addu x,$4,$5
   msg p.s(6) : Error : Illegal addressing mode, "addu x,$4,$5"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;addu y,$4,$5
-  msg p.s(7) : Error : Illegal addressing mode, "addu y,$4,$5"
-  exit 3
+  exit 0
+  object 420
 $3=4;$03=4;$v1=4;x=$3;lw $2,0(x)
   msg p.s(6) : Error : Error in base register specification, "lw $2,0(x)"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;lw $2,0(y)
-  msg p.s(7) : Error : Error in base register specification, "lw $2,0(y)"
-  exit 3
+  exit 0
+  object 420
 $3=4;$03=4;$v1=4;x=$3;lw x,0($4)
   msg p.s(6) : Error : Illegal addressing mode, "lw x,0($4)"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;lw y,0($4)
-  msg p.s(7) : Error : Illegal addressing mode, "lw y,0($4)"
-  exit 3
+  exit 0
+  object 420
 $3=4;$03=4;$v1=4;x=$3;.word x
   exit 0
   object 420
 y=x;x=$3;$3=4;$03=4;$v1=4;.word y
-  exit 0
-  object 492
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  exit 3
 $3=4;$03=4;$v1=4;x=$3;li $2,x
   exit 0
   object 420
 y=x;x=$3;$3=4;$03=4;$v1=4;li $2,y
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Illegal addressing mode, "li $2,y"
   exit 3
 x=$3;$3=4;$03=4;$v1=4;jr x
   exit 0
@@ -186,8 +185,8 @@ $3=4;$03=4;$v1=4;x=$3;jr x
   msg p.s(6) : Error : Illegal addressing mode, "jr x"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;jr y
-  msg p.s(7) : Error : Illegal addressing mode, "jr y"
-  exit 3
+  exit 0
+  object 420
 x=$3;$3=4;$03=4;$v1=4;sll $2,x,2
   exit 0
   object 420
@@ -195,8 +194,8 @@ $3=4;$03=4;$v1=4;x=$3;sll $2,x,2
   msg p.s(6) : Error : Illegal addressing mode, "sll $2,x,2"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;sll $2,y,2
-  msg p.s(7) : Error : Illegal addressing mode, "sll $2,y,2"
-  exit 3
+  exit 0
+  object 420
 x=$3;$3=4;$03=4;$v1=4;mult x,$4
   exit 0
   object 420
@@ -204,8 +203,8 @@ $3=4;$03=4;$v1=4;x=$3;mult x,$4
   msg p.s(6) : Error : Illegal addressing mode, "mult x,$4"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;mult y,$4
-  msg p.s(7) : Error : Illegal addressing mode, "mult y,$4"
-  exit 3
+  exit 0
+  object 420
 x=$3;$3=4;$03=4;$v1=4;beq x,$4,.+8
   exit 0
   object 420
@@ -213,8 +212,8 @@ $3=4;$03=4;$v1=4;x=$3;beq x,$4,.+8
   msg p.s(6) : Error : Illegal addressing mode, "beq x,$4,.+8"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;beq y,$4,.+8
-  msg p.s(7) : Error : Illegal addressing mode, "beq y,$4,.+8"
-  exit 3
+  exit 0
+  object 420
 x=$3;$3=4;$03=4;$v1=4;addiu $2,x,4
   exit 0
   object 420
@@ -222,8 +221,8 @@ $3=4;$03=4;$v1=4;x=$3;addiu $2,x,4
   msg p.s(6) : Error : Illegal addressing mode, "addiu $2,x,4"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;addiu $2,y,4
-  msg p.s(7) : Error : Illegal addressing mode, "addiu $2,y,4"
-  exit 3
+  exit 0
+  object 420
 x=$3;$3=4;$03=4;$v1=4;move $2,x
   exit 0
   object 420
@@ -231,8 +230,8 @@ $3=4;$03=4;$v1=4;x=$3;move $2,x
   msg p.s(6) : Error : Illegal addressing mode, "move $2,x"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;move $2,y
-  msg p.s(7) : Error : Illegal addressing mode, "move $2,y"
-  exit 3
+  exit 0
+  object 420
 x=$3;$3=4;$03=4;$v1=4;sw x,4($5)
   exit 0
   object 420
@@ -240,8 +239,8 @@ $3=4;$03=4;$v1=4;x=$3;sw x,4($5)
   msg p.s(6) : Error : Illegal addressing mode, "sw x,4($5)"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;sw y,4($5)
-  msg p.s(7) : Error : Illegal addressing mode, "sw y,4($5)"
-  exit 3
+  exit 0
+  object 420
 x=$3;$3=4;$03=4;$v1=4;mtc0 x,$12
   exit 0
   object 420
@@ -249,8 +248,8 @@ $3=4;$03=4;$v1=4;x=$3;mtc0 x,$12
   msg p.s(6) : Error : Illegal addressing mode, "mtc0 x,$12"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;mtc0 y,$12
-  msg p.s(7) : Error : Illegal addressing mode, "mtc0 y,$12"
-  exit 3
+  exit 0
+  object 420
 x=$3;$3=4;$03=4;$v1=4;addiu $2,$4,x
   msg p.s(6) : Error : Illegal addressing mode, "addiu $2,$4,x"
   exit 3
@@ -258,8 +257,8 @@ $3=4;$03=4;$v1=4;x=$3;addiu $2,$4,x
   exit 0
   object 420
 y=x;x=$3;$3=4;$03=4;$v1=4;addiu $2,$4,y
-  exit 0
-  object 508
+  msg p.s(7) : Error : Illegal addressing mode, "addiu $2,$4,y"
+  exit 3
 x=$3;$3=4;$03=4;$v1=4;lw $2,x($4)
   msg p.s(6) : Error : Illegal addressing mode, "lw $2,x($4)"
   exit 3
@@ -267,8 +266,8 @@ $3=4;$03=4;$v1=4;x=$3;lw $2,x($4)
   exit 0
   object 420
 y=x;x=$3;$3=4;$03=4;$v1=4;lw $2,y($4)
-  exit 0
-  object 508
+  msg p.s(7) : Error : Illegal addressing mode, "lw $2,y($4)"
+  exit 3
 x=$3;$3=4;$03=4;$v1=4;teq x,$4
   exit 0
   object 420
@@ -276,8 +275,8 @@ $3=4;$03=4;$v1=4;x=$3;teq x,$4
   msg p.s(6) : Error : Illegal addressing mode, "teq x,$4"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;teq y,$4
-  msg p.s(7) : Error : Illegal addressing mode, "teq y,$4"
-  exit 3
+  exit 0
+  object 420
 x=$3;$3=4;$03=4;$v1=4;abs $2,x
   exit 0
   object 428
@@ -285,8 +284,8 @@ $3=4;$03=4;$v1=4;x=$3;abs $2,x
   msg p.s(6) : Error : Illegal addressing mode, "abs $2,x"
   exit 3
 y=x;x=$3;$3=4;$03=4;$v1=4;abs $2,y
-  msg p.s(7) : Error : Illegal addressing mode, "abs $2,y"
-  exit 3
+  exit 0
+  object 428
 x=$29;$29=4;$sp=4;addu $2,x,$5
   exit 0
   object 420
@@ -378,11 +377,11 @@ x=$vf3;$vf3=4;$vf03=4;vadd.xyz $vf1,$vf2,x
   msg p.s(5) : Error : Illegal addressing mode, "vadd.xyz"
   exit 3
 x=$vi3;$vi3=4;viadd $vi1,$vi2,x
-  msg p.s(4) : Error : Constant operand required, "viadd $vi1,$vi2,x"
-  exit 3
+  exit 0
+  object 420
 x=$vi3;$vi3=4;$vi03=4;viadd $vi1,$vi2,x
-  msg p.s(5) : Error : Constant operand required, "viadd $vi1,$vi2,x"
-  exit 3
+  exit 0
+  object 420
 x=$f3;$f3=4;lwc1 x,0($4)
   exit 0
   object 420
@@ -397,7 +396,7 @@ x=$3;$3=4;$03=4;$v1=4;.word x;x=5
   exit 3
 x=$3;$3=y;$03=y;$v1=y;y=4;addu $2,x,$5
   exit 0
-  object 476
+  object 420
 x=$3;$3=$4;$03=$4;$v1=$4;addu $2,x,$5
   exit 0
   object 420

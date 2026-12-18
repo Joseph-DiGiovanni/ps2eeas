@@ -204,7 +204,7 @@ y:bad;x=y-4;x=x-1;z=z+1;.file 1;.word x+
   exit 3
 y:bad;x=y;x=x+1;z=z+1;.file 1;.word x+
   msg p.s(2) : Error : Unrecognised opcode "bad", "y:bad"
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x+"
+  msg p.s(7) : Error : Unexpected end of line in expression, ".word x+"
   exit 3
 y:bad;x=y+4;x=x+1;x=x+1;z=z+1;.file 1;.word x+
   msg p.s(2) : Error : Unrecognised opcode "bad", "y:bad"
@@ -298,13 +298,13 @@ y:bad;x=y+4;x=x+1;z=z+1;.file 1;b=x;c=b+
   msg p.s(7) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 .file 1;y:;x=y;x=x+1;z=z+1;.file 2
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2"
+  msg p.s(7) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 .file 1;x=y+4;x=x+1;z=z+1;.file 2
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 2"
   exit 3
 .file 1;x=y;x=x+1;z=z+1;.file 2
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 2"
+  msg p.s(6) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 .file 1;x=1;x=x+1;z=z+1;.file 2
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 2"
@@ -569,8 +569,8 @@ y:;.file 1;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   msg p.s(9) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 .file 1;.globl g;g:;y=g;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
-  msg p.s(11) : Error : Failed to evaluate "x", ".file 2"
-  exit 3
+  exit 0
+  object 416
 .file 1;.globl g;g:;y=g+4;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   msg p.s(11) : Error : Failed to evaluate "y", ".file 2"
   msg p.s(12) : Error : Expression is self-referencing. In infinite loop., ".word x"
@@ -584,7 +584,7 @@ y:;.file 1;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   exit 3
 .file 1;.globl g;y=g;g:;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   exit 0
-  object 436
+  object 416
 .file 1;.globl g;y=g+v;g:;v=4;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   msg p.s(12) : Error : Failed to evaluate "y", ".file 2"
   msg p.s(13) : Error : Expression is self-referencing. In infinite loop., ".word x"
@@ -594,15 +594,14 @@ y:;.file 1;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.word x
   msg p.s(12) : Error : Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 .file 1;.globl g;g:;y=g;x=w+4;x=x+1;z=q+1;q=1;w=2;.file 2;.file 3;.word x
-  msg p.s(11) : Error : Failed to evaluate "x", ".file 2"
-  msg p.s(12) : Error : Failed to evaluate "x", ".file 3"
-  exit 3
+  exit 0
+  object 416
 .file 1;y:;x=w+4;x=x+1;z=q+1;z2=q+1;z3=q+1;q=1;w=2;.file 2;.word x
   msg p.s(11) : Error : Failed to evaluate "x", ".file 2"
   exit 3
 .file 1;y:;y2:;x=w+4;x=x+1;x3=q;x3=x3+1;q=1;w=2;.file 2;.word x
-  msg p.s(11) : Error : Failed to evaluate "x", ".file 2"
-  exit 3
+  exit 0
+  object 436
 .file 1;y:;y2:;x=w+4;x=x+1;x3=q+5;x3=x3+1;q=1;w=2;.file 2 "f.c";.word x
   exit 0
   object 436
@@ -827,41 +826,41 @@ y=w;w=5;v=y*x;.file 2;.file 3
   msg p.s(8) : Error : Failed to evaluate "v", ".file 2"
   exit 3
 .file 4;y=w;w=5;.file 2;.word y;.word y+x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, ".word y+x"
-  exit 3
+  exit 0
+  object 476
 .file 4;y=w;w=5;.file 2;v=y*x
   msg p.s(7) : Error : Failed to evaluate "v", "v=y*x"
   exit 3
 .file 4;y=w;w=5;.file 2;v=y*y;.file 3;.word v
-  msg p.s(7) : Error : Failed to evaluate "v", ".file 3"
-  exit 3
+  exit 0
+  object 400
 .file 4;y=w;w=5;.file 2;v=y+0;.file 3;.word v
-  msg p.s(7) : Error : Failed to evaluate "v", ".file 3"
-  exit 3
+  exit 0
+  object 400
 .file 4;y=w;w=5;.file 2;w=6;v=y+1;.file 3;.word v,y
-  msg p.s(8) : Error : Failed to evaluate "v", ".file 3"
-  exit 3
+  exit 0
+  object 404
 .file 4;y=w;w=5;.file 2;w=6;.file 3;.word y,w
   exit 0
-  object 476
+  object 404
 .file 4;y=w;w=5;w=6;.word y;.file 3;w=7;.word y,w
   exit 0
-  object 488
+  object 408
 .file 4;y=w;w=5;.globl y;.file 2;.word y
   exit 0
-  object 472
+  object 416
 .file 4;y=w;z=y;w=5;.file 2;.word y,z,w
   exit 0
-  object 508
+  object 408
 .file 4;y=w;w=1.5;.file 2;.float y;.word y
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, ".word y"
-  exit 3
+  exit 0
+  object 404
 .file 4;y=w;w=0x123456789;.file 2;.dword y
   exit 0
-  object 476
+  object 404
 .file 4;y=w;w=5;.file 2;y=y+1;.file 3;.word y
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word y"
-  exit 3
+  exit 0
+  object 400
 .file 4;y=w;w=5;.file 2;y=7;.word y
   exit 0
   object 400
@@ -869,27 +868,26 @@ y=w;w=5;v=y*x;.file 2;.file 3
   exit 0
   object 408
 .file 4;y=w;w=v;v=5;.file 2;li $2,y;.word w
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 404
 .file 4;y=w;w:;.file 2;.word y,y+4
   exit 0
-  object 504
+  object 484
 .file 4;y=w;w=.+4;.file 2;.word y,y+4
   exit 0
-  object 504
+  object 484
 .file 4;y=w;.file 2;w=5;.word y,y+4
   exit 0
-  object 484
+  object 404
 y=w;w=5;.file 2;.word y;.file 3;.word y
   exit 0
-  object 484
+  object 404
 y=w;w=5;.ent f;f:;.end f;.file 2;.word y;.file 3;.word y
   exit 0
-  object 504
+  object 420
 .file 1;.equ y,w;.equ w,5;.file 2;.word y;.file 3;.word y
   exit 0
-  object 484
+  object 404
 .file 4;y=w;w=5;.file 2;lw $2,y($3);addiu $2,$2,y
   exit 0
-  object 516
+  object 404

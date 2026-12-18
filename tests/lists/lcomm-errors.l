@@ -1,316 +1,421 @@
 .lcomm a,0;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 36;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 8;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 8;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 8;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 24;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 32;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 36;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 24;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 32;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 36;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 24;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 24;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 36;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 32;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 36;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,8"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,32"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 24;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,32"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,32"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,32"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,32"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 32;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,32"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 36;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,32"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,16;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,16;fwd:;.text;.set noreorder;.space 8;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 32;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 8;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 8;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 32;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 24;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,1"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 24;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,1"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,1"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,1"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,1"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 32;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,1"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 8;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,1"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 24;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 32;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,0"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,3,2"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,3,2"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 8;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,3,2"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,3,2"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,3,2"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,3,2"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,3,2"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,3,2"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,3,2"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 36;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,3,2"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 8;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 24;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 32;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,0,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 8;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,40000"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,40000"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,40000"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,40000"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 20;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,40000"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,40000"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 36;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,40000"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,3;fwd:;.text;.set noreorder;.space 0;b 1b;div.
@@ -334,81 +439,107 @@
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,9,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 8;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,9,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,9,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,9,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,9,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,9,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 24;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,9,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 36;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,9,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,9,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 32;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,9,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .;.set noreorder;beq $2,3,1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(9) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;beq $2,3,1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(9) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;beq $2,$3,1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(9) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;nop;beq $2,$3,1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;nop;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(9) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(8) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;nop;nop;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;nop;nop;nop;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(11) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;nop;nop;nop;nop;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(12) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;.space 16;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(9) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;.space 20;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(9) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;.space 24;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(9) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;beq $2,3,1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(9) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 4;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 8;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 16;b 1b;div.
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
   msg p.s(10) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;fwd:;.set noreorder;beq $2,3,1b;div.
@@ -418,17 +549,17 @@
   msg p.s(8) : Error : Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.space 8;div.s $f1,$f2,$f3
-  exit 0
-  object 560
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
+  exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.space 16;div.s $f1,$f2,$f3
-  exit 0
-  object 568
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
+  exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.space 20;div.s $f1,$f2,$f3
-  exit 0
-  object 572
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
+  exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.space 24;div.s $f1,$f2,$f3
-  exit 0
-  object 576
+  msg p.s(4) : Error : Label x multiply defined, ".lcomm x,4,16"
+  exit 3
 .lcomm x,-1,3;y=.;.word 1
   msg p.s(2) : Error : Alignment boundary (3) must be a power of 2, ".lcomm x,-1,3"
   exit 3

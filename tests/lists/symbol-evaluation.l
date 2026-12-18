@@ -8,7 +8,7 @@ x=y+1;y=x+1
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "y=x+1"
   exit 3
 x=y;y=x+1
-  msg p.s(4) : Error : Failed to evaluate "y", "y=x+1"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "y=x+1"
   exit 3
 x=y*2;y=x+1;z=x+2
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "z=x+2"
@@ -62,8 +62,8 @@ x=y+1;y=3;.word x
   exit 0
   object 420
 x=y+1;y=z;z=4
-  msg p.s(5) : Error : Failed to evaluate "x", "z=4"
-  exit 3
+  exit 0
+  object 352
 x=y+1;y=z+1;z=4
   exit 0
   object 352
@@ -104,19 +104,19 @@ x=a*2;a=x;b=c;c=b
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "c=b"
   exit 3
 x=a;a=x
-  exit 0
-  object 388
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 x=a;a=x;.word x
-  exit 0
-  object 512
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  exit 3
 x=x
-  exit 0
-  object 368
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "x=x"
+  exit 3
 x=x;.word 0
-  exit 0
-  object 436
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word 0"
+  exit 3
 x=x;.word w;w=v+1
-  msg p.s(3) : Error : Failed to evaluate "w", "w=v+1"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "w=v+1"
   exit 3
 .word w;w=v+1;x=x
   msg p.s(2) : Error : Failed to evaluate "w", "x=x"
@@ -137,7 +137,7 @@ w=v+1;nop;.word w
   msg p.s(4) : Error : Failed to evaluate "w", ".word w"
   exit 3
 x=x;w=v+1;.word w
-  msg p.s(4) : Error : Failed to evaluate "w", ".word w"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word w"
   exit 3
 w=v+1;x=x;.word w
   msg p.s(4) : Error : Failed to evaluate "w", ".word w"
@@ -155,35 +155,35 @@ nop;nop;.word w;nop;x=x;w=v+1
   msg p.s(4) : Error : Failed to evaluate "w", "w=v+1"
   exit 3
 x=x;nop;nop;.word w;nop;w=v+1
-  msg p.s(5) : Error : Failed to evaluate "w", "w=v+1"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "w=v+1"
   exit 3
 x=x;nop;nop;.word w;nop;w=v+1;nop
-  msg p.s(5) : Error : Failed to evaluate "w", "nop"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "nop"
   exit 3
 x=x;nop;nop;.word w;nop;.word u;w=v+1
-  msg p.s(7) : Error : Failed to evaluate "w", "w=v+1"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "w=v+1"
   exit 3
 v=x+1;x=x;nop;.word 0
-  msg p.s(6) : Error : Failed to evaluate "v", ".word 0"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word 0"
   exit 3
 v=x+1;x=x;nop;.word v
-  msg p.s(5) : Error : Failed to evaluate "v", ".word v"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word v"
   exit 3
 x=x;nop;.word u;nop;.word v
-  exit 0
-  object 548
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word v"
+  exit 3
 x=x;nop;lw $2,u;nop;nop
-  exit 0
-  object 536
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "nop"
+  exit 3
 x=x;nop;j u;nop;nop
-  exit 0
-  object 524
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "nop"
+  exit 3
 x=x;nop;b u;nop;nop
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "nop"
   exit 3
 x=x;.word u;y=y;.word t
-  exit 0
-  object 560
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word t"
+  exit 3
 w=v+1;.word w;nop;.word w
   msg p.s(5) : Error : Failed to evaluate "w", ".word w"
   exit 3
@@ -219,25 +219,25 @@ w=v+1;nop;b u;nop
   msg p.s(4) : Error : Failed to evaluate "w", "nop"
   exit 3
 nop;b u;nop;x=x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "x=x"
   exit 3
 nop;b u;nop;x=x;.word 0
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".word 0"
   exit 3
 nop;b u;nop;x=x;.word z
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 .word z;nop;b u;nop;x=x
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "x=x"
   exit 3
 x=x;nop;b u;nop;.word z
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 x=x;nop;b u;nop;.word z;.word 0
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word 0"
   exit 3
 x=x;nop;b u;nop;.word z;nop;nop
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "nop"
   exit 3
 .word a;.word b;b=v*2;a=u*2
   msg p.s(3) : Error : Failed to evaluate "a", "a=u*2"
@@ -252,10 +252,10 @@ b=v+1;a=u*2;.word a;nop;.word b
   msg p.s(6) : Error : Failed to evaluate "b", ".word b"
   exit 3
 .word z;x=x
-  exit 0
-  object 512
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "x=x"
+  exit 3
 b u;nop;x=x
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "x=x"
   exit 3
 b u;nop
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -270,11 +270,11 @@ nop;.word z;w=v+1;.word 0
   msg p.s(3) : Error : Failed to evaluate "w", ".word 0"
   exit 3
 lw $2,u;x=x
-  exit 0
-  object 524
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "x=x"
+  exit 3
 x=x;lw $2,u
-  exit 0
-  object 524
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "lw $2,u"
+  exit 3
 .float u;nop;w=v+1
   msg p.s(2) : Error : Failed to evaluate "w", "w=v+1"
   exit 3
@@ -282,15 +282,14 @@ w=v+1;.float u
   msg p.s(3) : Error : Failed to evaluate "w", ".float u"
   exit 3
 .float u;x=x
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "x=x"
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "x=x"
   exit 3
 .bss;.word 1;.text;w=v+1
   msg p.s(6) : Error : Failed to evaluate "w", "w=v+1"
   exit 3
 .bss;.word 1;.text;x=x
-  msg p.s(6) : Error : Initialised data in bss section, "x=x"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "x=x"
   exit 3
-  object 123
 .word 1;w=v+1;.bss;.word 1
   msg p.s(6) : Error : Failed to evaluate "w", ".word 1"
   exit 3
@@ -343,7 +342,7 @@ aa=v+1;zz=u+1;.word 0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word u*2;nop;x=x
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "x=x"
   exit 3
 .float 1.0;nop;w=v+1
   msg p.s(5) : Error : Failed to evaluate "w", "w=v+1"
@@ -407,28 +406,28 @@ nop;.dword u;nop;w=v+1
   exit 3
 x=y*1;y:;.word x
   exit 0
-  object 512
+  object 492
 x=y*1;.word x
   exit 0
-  object 512
+  object 492
 x=y*2;y:;.word x
   msg p.s(4) : Error : Failed to evaluate "x", ".word x"
   exit 3
 x=1*y;y:;.word x
   exit 0
-  object 512
+  object 492
 x=y/1;y:;.word x
   exit 0
-  object 512
+  object 492
 x=y<<0;y:;.word x
   msg p.s(4) : Error : Failed to evaluate "x", ".word x"
   exit 3
 x=(y);y:;.word x
   exit 0
-  object 512
+  object 492
 x=+y;y:;.word x
   exit 0
-  object 512
+  object 492
 x=y+0;.word x
   msg p.s(3) : Error : Failed to evaluate "x", ".word x"
   exit 3
@@ -452,13 +451,13 @@ x=y*1+0;.word x
   object 492
 x=y*1;y=4;.word x
   exit 0
-  object 492
+  object 420
 x=y*3;y=4;.word x
   exit 0
   object 420
 x=y*1
   exit 0
-  object 388
+  object 368
 x=y*2
   msg p.s(3) : Error : Failed to evaluate "x", "x=y*2"
   exit 3
@@ -500,16 +499,20 @@ x=(y*2)*3;y=1;.word x
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word z;.word x;.word u;z=w+1;x=a;a=x
-  msg p.s(4) : Error : Failed to evaluate "z", "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word z;nop;.word u;z=w+1;x=a;a=x
   msg p.s(4) : Error : Failed to evaluate "z", "a=x"
   exit 3
 .word z;lw $2,x;.word u;z=w+1;x=a;a=x
-  msg p.s(4) : Error : Failed to evaluate "z", "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word z;.word x+1;.word u;z=w+1;x=a;a=x
-  msg p.s(4) : Error : Failed to evaluate "z", "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word u;zz=v+1;.space 4;nop
   msg p.s(4) : Error : Failed to evaluate "zz", "nop"
@@ -545,65 +548,81 @@ x=(y*2)*3;y=1;.word x
   msg p.s(4) : Error : Failed to evaluate "zz", ".lcomm c,4"
   exit 3
 .word u;x=x;.bss;.space 4
-  exit 0
-  object 576
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".space 4"
+  exit 3
 .data;.space 4;.text;.word u;zz=v+1
   msg p.s(3) : Error : Failed to evaluate "zz", "zz=v+1"
   exit 3
 .word x;.word u;z=w+1;x=a;a=x
-  msg p.s(3) : Error : Failed to evaluate "z", "a=x"
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word x;.word u;x=a;a=x
-  exit 0
-  object 540
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word u;.word x;x=a;a=x
-  exit 0
-  object 540
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word z;.word x;.word u;z=w+1;x=a;a=x;b=b
-  msg p.s(4) : Error : Failed to evaluate "z", "b=b"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "b=b"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "b=b"
   exit 3
 .word x;.word y;.word u;x=a;a=x;y=b;b=y
-  exit 0
-  object 588
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "b=y"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "b=y"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "b=y"
+  exit 3
 z=w+1;.word x;.word u;x=a;a=x
-  msg p.s(4) : Error : Failed to evaluate "z", "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word x;.word u;x=a;a=x;z=w+1
-  msg p.s(3) : Error : Failed to evaluate "z", "z=w+1"
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "z=w+1"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "z=w+1"
   exit 3
 .word z;.word u;z=w+1;x=x
   msg p.s(3) : Error : Failed to evaluate "z", "x=x"
   exit 3
 x=x;.word z;.word u;z=w+1
-  msg p.s(4) : Error : Failed to evaluate "z", "z=w+1"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "z=w+1"
   exit 3
 .word x;.word z;.word u;z=w+1;x=a;a=x
-  msg p.s(4) : Error : Failed to evaluate "z", "a=x"
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word x;.word x;.word u;x=a;a=x
-  exit 0
-  object 552
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;nop;.word x;.word u;x=a;a=x
-  exit 0
-  object 556
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;nop;.word x+1;.word u;x=a;a=x
-  exit 0
-  object 556
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word z;.word u;z=w+1;.word x;x=a;a=x
-  msg p.s(5) : Error : Failed to evaluate "z", "a=x"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word z;.word u;z=w+1;.word x;nop;x=a;a=x
-  msg p.s(5) : Error : Failed to evaluate "z", "a=x"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word z;.word u;z=w+1;.word x;.word t;x=a;a=x
-  msg p.s(6) : Error : Failed to evaluate "z", "a=x"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word x;x=a;a=x
-  exit 0
-  object 512
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 nop;.word x;x=a;a=x
-  exit 0
-  object 516
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 nop;1:;2:;.word 2b-1b;zz=v+1
   msg p.s(7) : Error : Failed to evaluate "zz", "zz=v+1"
   exit 3
@@ -656,32 +675,50 @@ nop;1:;2:;.word 2b-1b;zz=v+1
   msg p.s(4) : Error : Failed to evaluate "zz", "zz=v+1"
   exit 3
 .word x;.word k;.word u;k=3;x=a;a=x
-  exit 0
-  object 544
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;.word m;.word u;m=n;x=a;a=x
-  exit 0
-  object 588
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;.word m;.word u;m=n+1;n=3;x=a;a=x
-  exit 0
-  object 544
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;.word m;.word u;m=n*2;n=3;x=a;a=x
-  exit 0
-  object 544
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;.word m;.word u;m=n*2;x=a;a=x
-  msg p.s(4) : Error : Failed to evaluate "m", "a=x"
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word x;.word m;.word u;m:;x=a;a=x
-  exit 0
-  object 572
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;.word m+1;.word u;m=n;x=a;a=x
-  exit 0
-  object 588
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;.word 1f;.word u;1:;x=a;a=x
-  exit 0
-  object 552
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;.word u+1;.word t;x=a;a=x
-  exit 0
-  object 572
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 beq $2,$3,1f;.space 0x40000;1:
   msg p.s(2) : Error : Value out of range, "1:"
   exit 3
@@ -722,29 +759,36 @@ blt $2,$3,1f;nop;.space 0x20000;1:
   msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format, ".space 2,u"
   exit 3
 .word x;.space 4;x=a;a=x
-  exit 0
-  object 516
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;.space 4;.word u;x=a;a=x
-  exit 0
-  object 544
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;.float u;x=a;a=x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "a=x"
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word x;.float u;.word t;x=a;a=x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "a=x"
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 .word x;.data;.space 4;x=a;a=x
-  exit 0
-  object 580
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;.data;.word u;x=a;a=x
-  exit 0
-  object 652
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .data;.word x;.text;.word u;x=a;a=x
-  exit 0
-  object 652
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 .word x;.word u;.word t;.space 4;x=a;a=x
-  exit 0
-  object 576
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  exit 3
 b 1f;.space 0x40000;1:;.word u*2
   msg p.s(2) : Error : Value out of range, ".word u*2"
   exit 3
@@ -762,7 +806,7 @@ x=y-1;y:
   exit 3
 x=y*1;y:
   exit 0
-  object 388
+  object 368
 x=y+0;y:
   msg p.s(4) : Error : Failed to evaluate "x", "y:"
   exit 3
@@ -792,10 +836,10 @@ x=1+y;y=4;.word x
   object 420
 x=y;y=4;.word x
   exit 0
-  object 492
+  object 420
 x=y;y=z+1;z=4;.word x
   exit 0
-  object 492
+  object 420
 x=y;y=z+1;.word x
   msg p.s(4) : Error : Failed to evaluate "y", ".word x"
   exit 3
@@ -806,7 +850,7 @@ x=y+1;y=x-1
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "y=x-1"
   exit 3
 x=y+1;y=z;z=x
-  msg p.s(5) : Error : Failed to evaluate "x", "z=x"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "z=x"
   exit 3
 x=1;x=x+1
   exit 0
@@ -892,7 +936,8 @@ x=x;beq $2,$3,1f;nop;.space 0x20000;1:
   msg p.s(3) : Error : Value out of range, "1:"
   exit 3
 .word x;beq $2,$3,1f;nop;.space 0x20000;1:;x=a;a=x
-  msg p.s(3) : Error : Value out of range, "a=x"
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "a=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "a=x"
   exit 3
 beq $2,$3,1f;nop;.space 0x20000;1:;.float u
   msg p.s(2) : Error : Value out of range, ".float u"

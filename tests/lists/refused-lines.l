@@ -505,7 +505,7 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   exit 3
 .size x;.file 1 "a";j=w+4;x=x;.file 2
   msg p.s(2) : Error : Missing / misplaced comma, ".size x"
-  msg p.s(6) : Error : Failed to evaluate "j", ".file 2"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 2"
   exit 3
 .size x;.file 1 "a";j=w+4;.word x;x=x+4;.file 2
   msg p.s(2) : Error : Missing / misplaced comma, ".size x"
@@ -658,23 +658,23 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode, " lw x"
   exit 3
 .file 1"";w=z;z=q; .file 1;z=text;q=""%x
-  msg p.s(8) : Error : Failed to evaluate "q", "q=""%x"
+  msg p.s(8) : Error : Failed to evaluate "w", "q=""%x"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=1%x
-  msg p.s(8) : Error : Failed to evaluate "q", "q=1%x"
+  msg p.s(8) : Error : Failed to evaluate "w", "q=1%x"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4
-  msg p.s(8) : Error : Failed to evaluate "q", "q=x+4"
+  msg p.s(8) : Error : Failed to evaluate "w", "q=x+4"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=5
   exit 0
-  object 388
+  object 352
 .file 1"";w=z;z=q; .file 1;z=text
   exit 0
-  object 404
+  object 368
 .file 1"";w=z; .file 1;z=t;q=x+4
   msg p.s(7) : Error : Failed to evaluate "q", "q=x+4"
   exit 3
@@ -690,211 +690,211 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   msg p.s(7) : Error : Failed to evaluate "q", "q=x+4"
   exit 3
 .file 1"";w=z;z=q; .file 1;q=x+4
-  msg p.s(7) : Error : Failed to evaluate "q", "q=x+4"
+  msg p.s(7) : Error : Failed to evaluate "z", "q=x+4"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=4;q=x+4
-  msg p.s(8) : Error : Failed to evaluate "q", "q=x+4"
+  msg p.s(8) : Error : Failed to evaluate "w", "q=x+4"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;.file 2
-  msg p.s(9) : Error : Failed to evaluate "q", ".file 2"
+  msg p.s(9) : Error : Failed to evaluate "w", ".file 2"
   exit 3
   object 52
 .file 1"";w=z+4;z=q; .file 1;z=text;q=x+4
   msg p.s(5) : Error : Failed to evaluate "w", " .file 1"
   exit 3
 .file 1"";w=z;z=q; .file 1;z=text;q=%lo(x)
-  msg p.s(8) : Error : Failed to evaluate "q", "q=%lo(x)"
+  msg p.s(8) : Error : Failed to evaluate "w", "q=%lo(x)"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=%lo(5)
   exit 0
-  object 388
+  object 352
 .file 1"";w=z;z=q; .file 1;q=%lo(x)
-  msg p.s(7) : Error : Failed to evaluate "q", "q=%lo(x)"
+  msg p.s(7) : Error : Failed to evaluate "z", "q=%lo(x)"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;.word w
   exit 0
-  object 528
+  object 492
 .file 1"";w=z;z=q; .file 1;z=5;.word w
   exit 0
-  object 492
+  object 472
 .file 1"";w=z;z=q; .file 1;z=5;.word w;q=3
   exit 0
-  object 472
+  object 400
 .file 1"";w=z;z=q; .file 1;z=text;q=1;.word w
   exit 0
-  object 512
+  object 420
 .file 1"";w=z;z=q; .file 1;q=1;.word w
   exit 0
-  object 492
+  object 400
 .file 1"";w=z;z=q;v=w; .file 1;z=5;.word v;q=3
   exit 0
-  object 492
+  object 400
 .file 1"";w=z;z=q;v=w; .file 1;w=5;.word v;q=3
   exit 0
-  object 492
+  object 400
 .file 1"";w=z;z=q;v=w; .file 1;q=9;w=5;.word v;q=3
   exit 0
-  object 492
+  object 400
 .file 1"";z=q;w=z; .file 1;z=text;.word w;q=3
   exit 0
-  object 512
+  object 420
 .file 1"";z=q;w=z; .file 1;z=text;q=x+4
   msg p.s(8) : Error : Failed to evaluate "q", "q=x+4"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;.word w
-  msg p.s(8) : Error : Failed to evaluate "q", ".word w"
+  msg p.s(8) : Error : Failed to evaluate "w", ".word w"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;x=5;.word w
   exit 0
-  object 512
+  object 420
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;x=5
   exit 0
-  object 388
+  object 352
 .file 1"";w=z;z=q; .file 1;z=text;.globl w
   exit 0
-  object 404
+  object 368
 .file 1"";w=z;z=q; .file 1;z=text;.globl w;.globl q
   exit 0
-  object 404
+  object 368
 .file 1"";w=z;z=q; .file 1;z=text;q:;.globl w
   exit 0
-  object 404
+  object 368
 .file 1"";w=z;z=q; .file 1;z=text;q:;.word w
   exit 0
-  object 528
+  object 492
 .file 1"";w=z;z=q; .word w; .file 1;z=text;q:;.word w
   exit 0
-  object 540
+  object 504
 .file 1"";w=z;z=q; .file 1; .file 2;z=text;q:;.word w
   exit 0
-  object 528
+  object 492
 .file 1"";w=z;z=q; .file 1;z=text; .file 2;.word w
   exit 0
-  object 528
+  object 492
 .file 1"";w=z;z=q; .file 1;z=text; .file 2;q=5;.word w
   exit 0
-  object 512
+  object 420
 .file 1"";w=z;z=q; .file 1;z=text;q=1;x=w;.word x
   exit 0
-  object 528
+  object 420
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;.word w;.weak w
   exit 0
-  object 528
+  object 492
 .file 1"";w=z;z=q; .file 1;z=5;.word w;.weak w
   exit 0
-  object 492
+  object 472
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=1;.word w;.weak w
   exit 0
-  object 512
+  object 436
 .file 1"";w=z;z=q; .file 1;q=1;.word w;.weak w
   exit 0
-  object 492
+  object 416
 .file 1"";z=q;w=z; .file 1;z=text;.data;text:.text;.word w;q=3
   exit 0
-  object 512
+  object 420
 .file 1"";z=q;w=z; .file 1;z=text;.data;text:.text;q=x+4
   msg p.s(10) : Error : Failed to evaluate "q", "q=x+4"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;.word w;.weak w
-  msg p.s(10) : Error : Failed to evaluate "q", ".weak w"
+  msg p.s(10) : Error : Failed to evaluate "w", ".weak w"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;x=5;.word w;.weak w
   exit 0
-  object 512
+  object 436
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;x=5
   exit 0
-  object 388
+  object 352
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;.globl w
   exit 0
-  object 404
+  object 368
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;.globl w;.globl q
   exit 0
-  object 404
+  object 368
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q:;.globl w
   exit 0
-  object 404
+  object 368
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q:;.word w;.weak w
   exit 0
-  object 528
+  object 492
 .file 1"";w=z;z=q; .word w; .file 1;z=text;.data;text:.text;q:;.word w;.weak w
   exit 0
-  object 540
+  object 504
 .file 1"";w=z;z=q; .file 1; .file 2;z=text;.data;text:.text;q:;.word w;.weak w
   exit 0
-  object 528
+  object 492
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text; .file 2;.word w;.weak w
   exit 0
-  object 528
+  object 492
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text; .file 2;q=5;.word w;.weak w
   exit 0
-  object 512
+  object 436
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=1;x=w;.word x
   exit 0
-  object 528
+  object 420
 .file 1"";w=z;z=q;v=w+4; .file 1;z=text;.word v;q=3
   msg p.s(6) : Error : Failed to evaluate "v", " .file 1"
   exit 3
 .file 1"";w=z;z=q;.word w+4; .file 1;z=5;q=3
   exit 0
-  object 472
+  object 400
 .file 1"";v=w+4;w=z;z=q; .file 1;z=5;.word v;q=3
   msg p.s(6) : Error : Failed to evaluate "v", " .file 1"
   exit 3
 .file 1"";v=w;w=z;z=q; .file 1;w=5;.word v;q=3
   exit 0
-  object 492
+  object 400
 .file 1"";v=w;w=z;z=q; .file 1;z=5;.word v;q=3
   exit 0
-  object 492
+  object 400
 .file 1"";v=w;w=z;z=q; .file 1;z=5;w=6;.word v;q=3
   exit 0
-  object 472
+  object 400
 .file 1"";w=z;z=q;z=r; .file 1;z=5;.word w;q=3;r=4
   exit 0
-  object 472
+  object 400
 .file 1"";w=z;z=q; .file 1;z=5;w=7;.word w;q=3;r=4
   exit 0
   object 400
 .file 1"";w=z;z=.text; .file 1;z=5;.word w
   exit 0
-  object 472
+  object 400
 .file 1"";w=z;z=$3; .file 1;z=5;.word w
-  exit 0
-  object 472
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  exit 3
 .file 1"";w=z;z=$3; .file 1;z=5;addu $2,$2,w
   exit 0
-  object 488
+  object 400
 .file 1"";w=z;z=l;l:nop; .file 1;z=5;.word w
   exit 0
-  object 496
+  object 476
 .file 1"";w=z;z=l;l:nop; .file 1;l=5;.word w
   exit 0
-  object 496
+  object 404
 .file 1"";w=z;z=foo;.comm foo,4; .file 1;z=5;.word w
   exit 0
-  object 492
+  object 476
 .file 1"";w=z;z=foo;.globl foo; .file 1;z=5;.word w
   exit 0
-  object 492
+  object 476
 .file 1"";w=z;z=w; .file 1
-  exit 0
-  object 368
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., " .file 1"
+  exit 3
 .file 1"";.word w;w=z; .file 1;z=5
   exit 0
-  object 472
+  object 400
 .file 1"";.word w;w=z;z=q; .file 1;z=5;q=6
   exit 0
-  object 472
+  object 400
 .file 1"";.word w;w=z;z=q+4; .file 1;z=5;q=6
-  msg p.s(6) : Error : Failed to evaluate "z", " .file 1"
+  msg p.s(6) : Error : Failed to evaluate "w", " .file 1"
   exit 3
 mtc0 $3,+$fp
   msg p.s(2) : Error : Illegal addressing mode, "mtc0 $3,+$fp"

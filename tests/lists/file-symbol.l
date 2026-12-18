@@ -135,7 +135,7 @@ x=5;.globl x
   exit 3
 x=y;.word x
   exit 0
-  object 512
+  object 492
 x=y+4;.word x
   msg p.s(3) : Error : Failed to evaluate "x", ".word x"
   exit 3

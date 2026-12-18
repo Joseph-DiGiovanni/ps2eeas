@@ -12,7 +12,7 @@
   exit 3
 .word t;t=bar*z;z=1
   exit 0
-  object 512
+  object 496
 .word t;t=bar+1
   msg p.s(2) : Error : Failed to evaluate "t", "t=bar+1"
   exit 3
@@ -41,7 +41,7 @@
   msg p.s(2) : Error : Failed to evaluate "t", "z=bar"
   exit 3
 .word t;t=u;u=bar+z;z=1
-  msg p.s(2) : Error : Failed to evaluate "u", "z=1"
+  msg p.s(2) : Error : Failed to evaluate "t", "z=1"
   exit 3
 lw $2,t;t=bar+z;z=1
   msg p.s(2) : Error : Failed to evaluate "t", "z=1"
@@ -264,61 +264,61 @@ li $2,t;t=bar+z;z=1
   object 440
 .word t;t=z*bar;z=1
   exit 0
-  object 512
+  object 496
 .word t;t=z*bar;z=0
   exit 0
   object 440
 .word t;t=bar/z;z=1
   exit 0
-  object 512
+  object 496
 .word t;t=bar*z+1;z=1
   msg p.s(2) : Error : Failed to evaluate "t", "z=1"
   exit 3
 .word t+1;t=bar*z;z=1
   exit 0
-  object 512
+  object 496
 .word t;t=bar*z;z=1;.globl t
   exit 0
-  object 512
+  object 496
 .word t;t=bar*z;z=2
   msg p.s(2) : Error : Failed to evaluate "t", "z=2"
   exit 3
 .word t;t=a*z;z=1;a:
   exit 0
-  object 512
+  object 492
 .word t;t=bar*z;z=1.0
   exit 0
-  object 512
+  object 496
 .word t;t=bar*z;z=y;y=1
-  msg p.s(2) : Error : Failed to evaluate "t", "y=1"
-  exit 3
+  exit 0
+  object 496
 t=bar*z;z=1;.word t
   exit 0
-  object 512
+  object 496
 .word t;t=(bar*z);z=1
   exit 0
-  object 512
+  object 496
 .word t;t=bar*z*z;z=1
   exit 0
-  object 512
+  object 496
 .word t;t=bar*z*1;z=1
   exit 0
-  object 512
+  object 496
 lw $2,t;t=bar*z;z=1
   exit 0
-  object 524
+  object 508
 la $2,t;t=bar*z;z=1
   exit 0
-  object 524
+  object 508
 .half t;t=bar*z;z=1
   exit 0
-  object 512
+  object 496
 .word t;t=bar*z;z=1;.word t
   exit 0
-  object 524
+  object 508
 .word t;t=u;u=bar*z;z=1
   exit 0
-  object 532
+  object 496
 .word t;t=bar*z-0;z=1
   msg p.s(2) : Error : Failed to evaluate "t", "z=1"
   exit 3
@@ -327,7 +327,7 @@ la $2,t;t=bar*z;z=1
   exit 3
 t=bar*z;z=1
   exit 0
-  object 388
+  object 372
 t=bar+z;z=1
   msg p.s(4) : Error : Failed to evaluate "t", "z=1"
   exit 3
@@ -345,19 +345,19 @@ t=bar*2
   exit 3
 t=bar*z;z=1;.globl t
   exit 0
-  object 388
+  object 372
 t=bar+z;z=1;.globl t
   msg p.s(5) : Error : Failed to evaluate "t", ".globl t"
   exit 3
 t=bar*z;.word t;z=1
   exit 0
-  object 512
+  object 496
 t=bar*z;z=1;.word t+1
   exit 0
-  object 512
+  object 496
 t=bar*z;z=1;u=t;.word u
   exit 0
-  object 532
+  object 496
 .set nomacro;lw $2,bar*z;z=1;.globl bar
   msg p.s(3) : Error : Undefined local label 'bar', ".globl bar"
   exit 3

@@ -171,7 +171,7 @@ j y;y=4
   exit 3
 j y;y=r
   exit 0
-  object 516
+  object 496
 j y;y=r+1
   msg p.s(2) : Error : Failed to evaluate "y", "y=r+1"
   exit 3

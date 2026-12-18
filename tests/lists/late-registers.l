@@ -12,14 +12,14 @@ t=$31*z;z=1;.fail t
   msg p.s(4) : Error : Constant integer expression required, ".fail t"
   exit 3
 t=$31*z;z=y;y=1
-  msg p.s(5) : Error : Failed to evaluate "t", "y=1"
-  exit 3
+  exit 0
+  object 352
 t=$31*z;z=y;y=1;addu $1,$2,t
   msg p.s(5) : Warning : Use of AT register, "addu $1,$2,t"
-  msg p.s(5) : Error : Failed to evaluate "t", "addu $1,$2,t"
-  exit 3
+  exit 0
+  object 420
 t=$31*z;z=y;y=1;.word t
-  msg p.s(5) : Error : Failed to evaluate "t", ".word t"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 t=$31*z;z=y;y=1;.fail t
   msg p.s(5) : Error : Constant integer expression required, ".fail t"

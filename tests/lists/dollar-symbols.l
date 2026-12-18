@@ -27,10 +27,10 @@ $L1:;.globl $L1;nop
   object 476
 x=y
   exit 0
-  object 368
+  object 348
 x=y;.word 0
   exit 0
-  object 436
+  object 416
 .word ext-ext
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

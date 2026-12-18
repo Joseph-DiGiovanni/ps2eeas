@@ -63,7 +63,7 @@ x=%lo(y);x=3;.word x
   object 436
 x=3;x=y;.word x
   exit 0
-  object 512
+  object 492
 x=y;x=z;.word x
   exit 0
-  object 528
+  object 512

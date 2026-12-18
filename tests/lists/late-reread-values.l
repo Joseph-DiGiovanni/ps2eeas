@@ -1,12 +1,12 @@
 v=8+ofs;.word v+1;l:.word ext+3;ofs=8;x=l
   exit 0
-  object 544
+  object 524
 v=ofs+8;l:;q=1+v;.word ofs+0x10,v;ofs=8;x=l
   exit 0
-  object 516
+  object 496
 v=ofs+8;l:.dword v+4;.word ofs+0x10;ofs=8;x=l
   exit 0
-  object 524
+  object 508
 v=x+3;.dword v+4;.word ext+0,v;x=1;l:.word ext
   exit 0
   object 548
@@ -15,7 +15,7 @@ l:;v=ofs+8;q=v+1;.word 5-ofs,v;lw $2,l;ofs=8
   exit 3
 v=ofs+8;l:;q=1+v;.word ofs+0x10,v;ofs=8;x=ext
   exit 0
-  object 536
+  object 516
 v=ofs+8;l:;q=1+v;.word ofs+0x10,v;ofs=8;.word l
   exit 0
   object 508
@@ -275,8 +275,8 @@ v=w+5.;q=ofs+3;w=q;.word 0,0,q+(5);.word 0,0,m+x;ofs=8;x=3
   exit 0
   object 520
 w=q;v=w+5.;q=ofs+3;.word 0,0,q+(5);.word 0,0,m+x;ofs=8;x=3
-  msg p.s(6) : Error : Failed to evaluate "v", "x=3"
-  exit 3
+  exit 0
+  object 520
 v=q+5.;q=ofs+3;.word 0,0,q+(5);.word q;.word 0,0,m+x;ofs=8;x=3
   exit 0
   object 524
@@ -324,8 +324,8 @@ y=ofs+5.;.word m+ofs;ofs=x+1;x=0x30000
   exit 0
   object 492
 y=ofs+5.;.word m+ofs;ofs=x;x=0x30000
-  msg p.s(3) : Error : Failed to evaluate "y", "x=0x30000"
-  exit 3
+  exit 0
+  object 492
 y=ofs+5.;.word m+ofs;ofs=x+1;x=0x30000;y=1
   exit 0
   object 492
@@ -437,7 +437,10 @@ q=x+4;.float q+5.;.word q;x=1
   exit 0
   object 424
 y=ofs;q=ofs+4;.fill 1,,q+(3);sw $2,q+(0x12345);addiu $2,$2,%lo(y);ofs=1.
-  msg p.s(6) : Error : Failed to evaluate "q", "ofs=1."
+  msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(5) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(5) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(6) : Error : Cannot perform operation on a floating point value, "ofs=1."
   exit 3
 q=ofs+4;.fill 1,,q+(3);sw $2,q+(0x12345);addiu $2,$2,%lo(ofs);ofs=1.
   msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
@@ -643,13 +646,18 @@ x=0x18000;.fill 2,2,%lo(x)
   object 420
 v=x+0x12345;q=y;addiu $2,$3,x*0x12345;.fill 2,,y;y=%hi(v+5);sltu $2,$3,5.+q;x=4
   msg p.s(5) : Error : Cannot perform operation on a floating point value, "x=4"
+  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=4"
+  msg p.s(7) : Error : Cannot perform operation on a floating point value, "x=4"
+  msg p.s(7) : Error : Cannot perform operation on a floating point value, "x=4"
   exit 3
 q=y;.fill 2,,y;y=%hi(v+5);sltu $2,$3,5.+q;v=0x12349
-  exit 0
-  object 512
+  msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "v=0x12349"
+  msg p.s(5) : Error : Cannot perform operation on a floating point value, "v=0x12349"
+  msg p.s(5) : Error : Cannot perform operation on a floating point value, "v=0x12349"
+  exit 3
 q=y;.fill 2,,y;y=%hi(v+5);sltu $2,$3,q;v=0x12349
   exit 0
-  object 512
+  object 424
 .fill 2,,y;y=%hi(v+5);sltu $2,$3,5.+y;v=0x12349
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "v=0x12349"
   msg p.s(4) : Error : Cannot perform operation on a floating point value, "v=0x12349"
@@ -745,11 +753,13 @@ y=%hi(ofs+0x8000);v=y;lw $2,v;ofs=1.
   msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
   exit 3
 v=y*1;lw $2,v;y=%hi(ofs+0x8000);ofs=1
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=1"
   exit 0
-  object 504
+  object 424
 v=y*1;lw $2,v;y=%hi(ofs+0x8000);ofs=0x12345
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=0x12345"
   exit 0
-  object 504
+  object 424
 v=y*1;lw $2,v;y=%hi(ofs+0x8000);ofs=ext
   msg p.s(3) : Error : Failed to evaluate "y", "ofs=ext"
   exit 3
@@ -767,37 +777,37 @@ v=y/1;lw $2,v;y=%hi(ofs+0x8000);ofs=1.
   exit 3
 v=ofs*1;dli $2,v+5.;ofs=x+1;x=4;sltu $2,$3,m+ofs
   exit 0
-  object 668
+  object 596
 v=ofs;dli $2,v+5.;ofs=x+1;x=4;sltu $2,$3,m+ofs
   exit 0
-  object 668
+  object 596
 dli $2,ofs+5.;ofs=x+1;x=4;sltu $2,$3,m+ofs
   exit 0
   object 596
 v=ofs*1;.double v+5.;ofs=x+1;x=4;sltu $2,$3,m+ofs
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "sltu $2,$3,m+ofs"
-  exit 3
+  exit 0
+  object 524
 v=ofs*1;.double v+5.;ofs=x+1;x=4;.word m+ofs
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word m+ofs"
-  exit 3
+  exit 0
+  object 508
 v=ofs*1;.float v+5.;ofs=x+1;x=4;.word m+ofs
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word m+ofs"
-  exit 3
+  exit 0
+  object 496
 v=ofs*1;.float v+5.;ofs=x+1;x=4;.word ofs
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word ofs"
-  exit 3
+  exit 0
+  object 424
 v=ofs*1;dli $2,v+5.;ofs=x+1;x=4;.word m+ofs
   exit 0
-  object 652
+  object 580
 v=ofs*1;.word m+ofs;.float v+5.;ofs=x+1;x=4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "x=4"
-  exit 3
+  exit 0
+  object 496
 v=ofs*1;.data;.float v+5.;.text;ofs=x+1;x=4;.word m+ofs
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".word m+ofs"
-  exit 3
+  exit 0
+  object 560
 v=ofs;.data;.float v+5.;.text;ofs=x+1;x=4;.word m+ofs
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".word m+ofs"
-  exit 3
+  exit 0
+  object 560
 .data;.float ofs+5.;.text;ofs=x+1;x=4;.word m+ofs
   exit 0
   object 560
@@ -805,8 +815,8 @@ v=ofs;.data;.float v+5.;.text;ofs=x+1;x=4;.word m+ofs
   exit 0
   object 560
 v=ofs*1;.data;.float v+5.;.text;.word m+ofs;ofs=x+1;x=4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "x=4"
-  exit 3
+  exit 0
+  object 560
 v=ofs;.data;.float v+5.;.text;.word m+ofs;ofs=x+1;x=4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "x=4"
-  exit 3
+  exit 0
+  object 560

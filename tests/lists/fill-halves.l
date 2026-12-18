@@ -45,7 +45,7 @@ a: .word 1;beq $2,$3,a;nop;.word a;lw $2,a;a=8
   object 460
 a: .word 1;.data;x: .word a;.text;beq $2,$3,a;a=x
   exit 0
-  object 604
+  object 584
 .file 1 "a.c";a=1b;.file 1 "a.c";.ent a
   msg p.s(6) : Error : Missing .end directive at end of file, ".ent a"
   exit 3

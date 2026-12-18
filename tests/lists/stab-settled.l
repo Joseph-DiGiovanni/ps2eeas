@@ -95,14 +95,14 @@ a=1b;.ent a
   msg p.s(4) : Error : Missing .end directive at end of file, ".ent a"
   exit 3
 a=b;.file 1 "a.c";.ent a;nop;.end a;a:
-  exit 0
-  object 808
+  msg p.s(7) : Error : Label a multiply defined, "a:"
+  exit 3
 .file 1 "a.c";.ent a;nop;.end a;a=5
   exit 0
   object 752
 .file 1 "a.c";a=b;.file 2 "b.c";c:;.ent c;.end c;.globl c;a:
-  exit 0
-  object 880
+  msg p.s(9) : Error : Label a multiply defined, "a:"
+  exit 3
 .stabs "s",36,0,0,0xffffffff;.stabs "s",36,0,0,0x80000000;.stabs "s",36,0,0,-0x80000000;.stabs "s",36,0,0,4294967295.5;.stabs "s",36,0,0,-2147483648.5
   msg p.s(6) : Error : Value out of range, ".stabs "s"
   exit 3

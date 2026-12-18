@@ -1,45 +1,45 @@
 .lcomm x,4;la $2,x;x=y
   exit 0
-  object 576
+  object 556
 .lcomm x,4;la $2,x;x=y;.globl y
-  exit 0
-  object 576
+  msg p.s(3) : Error : Undefined local label 'y', ".globl y"
+  exit 3
 .lcomm x,4;la $2,x;x=y;.extern y
   exit 0
-  object 576
+  object 556
 .lcomm x,4;la $2,x;x=y;.extern y,4
   exit 0
-  object 576
+  object 556
 .lcomm x,4;la $2,x;x=y;.weak y
   exit 0
-  object 576
+  object 556
 .lcomm x,4;la $2,x;x=y;.comm y,4
   exit 0
-  object 576
+  object 556
 .lcomm x,8;la $2,x+4;x=y
   exit 0
-  object 588
+  object 568
 .lcomm x,8;la $2,x+4;x=y;.globl y
   exit 0
-  object 588
+  object 568
 .lcomm x,4;lw $2,x;x=y
   exit 0
-  object 576
+  object 556
 .lcomm x,4;lw $2,x;x=y;.globl y
-  exit 0
-  object 576
+  msg p.s(3) : Error : Undefined local label 'y', ".globl y"
+  exit 3
 .lcomm x,4;sw $2,x;x=y;.globl y
-  exit 0
-  object 576
+  msg p.s(3) : Error : Undefined local label 'y', ".globl y"
+  exit 3
 .lcomm x,4;la $2,x;x=y;.globl y;y:
   exit 0
-  object 576
+  object 556
 .lcomm x,4;la $2,x;x=y;y=z
   exit 0
-  object 592
+  object 556
 .lcomm x,4;la $2,x;x=y;y=z;.globl z
-  exit 0
-  object 592
+  msg p.s(3) : Error : Undefined local label 'z', ".globl z"
+  exit 3
 .extern x,4;la $2,x
   exit 0
   object 492
@@ -51,28 +51,29 @@
   object 556
 .lcomm x,4;la $2,x;x=y;.weak y;.type y,@object
   exit 0
-  object 576
+  object 556
 .lcomm x,4;la $2,x;x=y;y=x
-  exit 0
-  object 576
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "y=x"
+  exit 3
 .lcomm x,4;la $2,x;la $3,x;x=y;.globl y
-  exit 0
-  object 588
+  msg p.s(3) : Error : Undefined local label 'y', ".globl y"
+  msg p.s(4) : Error : Undefined local label 'y', ".globl y"
+  exit 3
 .lcomm x,4;la $2,x;x=y;.globl y;.globl y
-  exit 0
-  object 576
+  msg p.s(3) : Error : Undefined local label 'y', ".globl y"
+  exit 3
 .sdata;x:;.word 0;.text;la $2,x;x=y;.globl y
-  exit 0
-  object 580
+  msg p.s(6) : Error : Undefined local label 'y', ".globl y"
+  exit 3
 .lcomm x,4;la $2,x;.globl y;x=y
-  exit 0
-  object 576
+  msg p.s(3) : Error : Undefined local label 'y', "x=y"
+  exit 3
 .lcomm x,4;.globl y;la $2,x;x=y
-  exit 0
-  object 576
+  msg p.s(4) : Error : Undefined local label 'y', "x=y"
+  exit 3
 .extern x,4;la $2,x;x=y;.globl y
-  exit 0
-  object 512
+  msg p.s(3) : Error : Undefined local label 'y', ".globl y"
+  exit 3
 .gpword 3
   msg p.s(2) : Error : .gpword not implemented, ".gpword 3"
   exit 3

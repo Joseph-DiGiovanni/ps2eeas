@@ -11,8 +11,8 @@
   exit 0
   object 436
 .octa x;x=y;y=0x123456789abcdef0123
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "y=0x123456789abcdef0123"
-  exit 3
+  exit 0
+  object 436
 .octa x+1;x=0x123456789abcdef0123
   exit 0
   object 436

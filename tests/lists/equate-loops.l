@@ -285,6 +285,7 @@ q:;.data;d:;.text;.comm cm,4;.extern ex,4;k=5;eu=foo+4;el=q+4;ek=k+4;ea=foo;.wea
   exit 3
 q:;.data;d:;.text;.comm cm,4;.extern ex,4;k=5;eu=foo+4;el=q+4;ek=k+4;ea=foo;.weak wk;z=z+1;.word z;.word ea;nop;bad
   msg p.s(15) : Error : Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(16) : Error : Expression is self-referencing. In infinite loop., ".word ea"
   msg p.s(18) : Error : Unrecognised opcode "bad", "bad"
   exit 3
 q:;.data;d:;.text;.comm cm,4;.extern ex,4;k=5;eu=foo+4;el=q+4;ek=k+4;ea=foo;.weak wk;z=z+1;.word z;.word eu+1;nop;bad
@@ -470,6 +471,7 @@ z=z+1;q: .word z;bge $2,$3,.+8
   exit 3
 z=z+1;q: .word z;b q;a=q;b a
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "q: .word z"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "b a"
   exit 3
 z=z+1;a=q;q: .word z;b a
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "q: .word z"

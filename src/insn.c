@@ -100,6 +100,7 @@ static void name_register(enum regclass rc, int n, const char *name)
     s->version = NULL;
     s->regclass = rc;
     s->value = (uint32_t)n;
+    s->gpr_name = rc == REG_GPR;
 }
 
 void insn_name_registers(void)
@@ -138,7 +139,7 @@ static enum regclass reg_named_at(const char *s, const char *e, size_t *len, int
         p++;
     *len = (size_t)(p - s);
     /* "." is the location whatever it is set to. */
-    return *len == 1 && *s == '.' ? NO_REG : sym_register(s, *len, num);
+    return *len == 1 && *s == '.' ? NO_REG : sym_look_register(s, *len, num);
 }
 
 /* Nor does vcallms: what follows its expression is left over. */
@@ -2170,6 +2171,9 @@ static void select_row(const char *name, const struct opcode *op, int count, str
             msg_error("Illegal register usage");
             return;
         }
+        if ((it[i].kind == IT_GPR || it[i].kind == IT_FPR) &&
+            !expr_read_register(it[i].text, name_length(it[i].text)))
+            return;
         if (it[i].kind == IT_EXPR) {
             if (!eval_item(&it[i]))
                 return;
@@ -2581,7 +2585,7 @@ void insn_assemble(const char *mnemonic, size_t len, const char *args)
                     at_warnings -= ats;
             }
         } else if (it[i].kind != IT_VF && (it[i].kind != IT_VI || cop2_operand == 0)) {
-            if (!left && !expr_count_token(NULL))
+            if (!left && !expr_register_token(it[i].text, name_length(it[i].text)))
                 return;
             if (at_reading && it[i].kind == IT_GPR && it[i].reg == 1)
                 ats += times_read(name, it, (int)i, n);

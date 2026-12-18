@@ -2949,22 +2949,22 @@ j b*1;b:
   object 496
 x=b*1;.word x;b=0x12345
   exit 0
-  object 492
+  object 420
 x=b*1;.word x
   exit 0
-  object 512
+  object 492
 x=b*1;.word x;b:
   exit 0
-  object 512
+  object 492
 x=b*1;addiu $2,$3,x;b=0x12345
   exit 0
-  object 508
+  object 428
 x=b*1;addiu $2,$3,x
   exit 0
-  object 528
+  object 508
 x=b*1;addiu $2,$3,x;b:
   exit 0
-  object 528
+  object 508
 slti $2,$3,b*1;b=0x12345
   exit 0
   object 428

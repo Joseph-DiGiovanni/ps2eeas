@@ -370,7 +370,7 @@
   exit 3
 .word x-1;x=bar
   exit 0
-  object 512
+  object 496
 .word x-1;x=bar+1
   msg p.s(2) : Error : Failed to evaluate "x", "x=bar+1"
   exit 3
@@ -460,7 +460,7 @@ x=bar;.word x+1-1
   exit 3
 x=bar;.word x-1
   exit 0
-  object 512
+  object 496
 x=bar+1;.word x-1
   msg p.s(3) : Error : Failed to evaluate "x", ".word x-1"
   exit 3
@@ -885,7 +885,7 @@ x=-bar;.word x
   msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
   exit 3
 .word -y;y=x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "y", "x=-bar"
   exit 3
 .word y;y=-x;x=-bar
   msg p.s(2) : Error : Failed to evaluate "y", "x=-bar"
@@ -921,7 +921,7 @@ li $2,-x;x=-bar
   msg p.s(2) : Error : Division by zero, "y=0"
   exit 3
 .word y;y=x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "y", "x=-bar"
   exit 3
 .word y;y=x+1;x=-bar
   msg p.s(2) : Error : Failed to evaluate "y", "x=-bar"
@@ -951,22 +951,22 @@ x=-bar;y=-x;.word y
   msg p.s(2) : Error : Failed to evaluate "y", "y=-x"
   exit 3
 .word y;y=x;x=bar|0
-  msg p.s(2) : Error : Failed to evaluate "x", "x=bar|0"
+  msg p.s(2) : Error : Failed to evaluate "y", "x=bar|0"
   exit 3
 .word y;y=x;x=z;z=-bar
-  msg p.s(2) : Error : Failed to evaluate "z", "z=-bar"
+  msg p.s(2) : Error : Failed to evaluate "y", "z=-bar"
   exit 3
 .word y,x;y=x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "y", "x=-bar"
   exit 3
 .word y;y=x;x=bar+1
-  msg p.s(2) : Error : Failed to evaluate "x", "x=bar+1"
+  msg p.s(2) : Error : Failed to evaluate "y", "x=bar+1"
   exit 3
 y=x;x=bar+1;.word y
   msg p.s(4) : Error : Failed to evaluate "x", ".word y"
   exit 3
 .word z;z=y;y=x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "z", "x=-bar"
   exit 3
 .word 1.5+.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word 1.5+."

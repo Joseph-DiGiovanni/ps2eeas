@@ -562,7 +562,7 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;u=ofs*2;l:;sltu $2,$3,ofs;.file 1 "a.c";ofs=8;.wo
   object 524
 v=ofs+8;q=1+v;.word 0x10+ofs,v;ofs=8;x=ext
   exit 0
-  object 516
+  object 500
 l:;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;li $2,ofs;ofs=8;.word ext;.file 1 "a.c"
   exit 0
   object 548

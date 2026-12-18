@@ -419,7 +419,7 @@ w=a+8;q=5+n;addiu $2,$2,%gprel(q);.word 0,w+4;w=7;n=100
   exit 3
 w=a+8;v=z;lui $2,%hi(v+4+4);addiu $2,$2,%lo(v+4+4);.word 0,0,w+4;w=7
   exit 0
-  object 560
+  object 544
 w=a+8;.double (z-4)*1;.word w+4;w=7
   msg p.s(3) : Error : Required relocation can't be represented in ELF format, "w=7"
   exit 3
@@ -464,7 +464,7 @@ w=a+8;l: .word 1;.half z-l;.word 0,0,w+4;w=7
   exit 3
 w=a+8;v=z;ld $2,v-4;.word 0,w+4;w=7
   exit 0
-  object 556
+  object 540
 w=a+8;sw $2,n-4;.word w+4;w=7;n=100
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "n=100"
   exit 0
@@ -490,13 +490,13 @@ w=a+8;b (z-4)*1;.word 0,w+4;w=7
   exit 3
 w=a+8;p=p2;addiu $2,$3,%lo(p-8);.word 0,w+4;w=7;p2=.-4
   exit 0
-  object 544
+  object 528
 w=a+8;.half z-4-0;.word 0,0,w+4;w=7
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 w=a+8;r=t;addiu $2,$3,%lo(r-4);.word 0,0,w+4;w=7;t=z
   exit 0
-  object 568
+  object 532
 w=a+8;la $2,-4+z;.word w+4;w=7
   exit 0
   object 536
@@ -518,7 +518,7 @@ w=a+8;.word u;.word 0,0,w+4;w=7;u=0x12345678
   object 504
 w=a+8;v=z;.word v;.word 0,w+4;w=7
   exit 0
-  object 544
+  object 528
 w=a+8;lui $2,%hi(4+z);addiu $2,$2,%lo(4+z);.word 0,w+4;w=7
   exit 0
   object 540
@@ -563,13 +563,13 @@ w=a+8;r=t;jal r-4;.word 0,0,w+4;w=7;t=z
   exit 3
 w=a+8;r=t;.half r-4;.word w+4;w=7;t=z
   exit 0
-  object 560
+  object 524
 w=a+8;b z-n;.word 0,0,w+4;w=7;n=100
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 w=a+8;v=z;lui $2,%hi(v+4);addiu $2,$2,%lo(v+4);.word 0,w+4;w=7
   exit 0
-  object 556
+  object 540
 w=a+8;addiu $2,$2,%gprel(z-0x100000000000000000000);.word w+4;w=7
   msg p.s(3) : Error : Error in binary constant, "addiu $2,$2,%gprel(z-0x100000000000000000000)"
   exit 3
@@ -649,7 +649,7 @@ w=a+8;la $2,1*(z-4);.word 0,0,w+4;w=7
   object 544
 w=a+8;p=p2;lw $2,p($3);.word 0,0,w+4;w=7;p2=.-4
   exit 0
-  object 564
+  object 548
 w=a+8;q=5+n;lui $2,%hi(q-1);addiu $2,$2,%lo(q-1);.word w+4;w=7;n=100
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "n=100"
   exit 0

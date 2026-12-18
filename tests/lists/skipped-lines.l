@@ -54,7 +54,7 @@ nop;.ent f;nop;f:nop;.end f
   object 512
 .comm f,8;nop;nop;f2=f;.ent f2;nop;.end f2
   exit 0
-  object 464
+  object 444
 .data;.ent .data;.word 1;.end .data
   exit 0
   object 420

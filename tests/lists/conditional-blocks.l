@@ -500,7 +500,7 @@ x:;.ifdef x;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifdef x;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifdef y;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -527,7 +527,7 @@ x:;.ifdef y;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifdef y;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifdef $3;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -554,7 +554,7 @@ x:;.ifdef $3;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifdef $3;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifdef 1;.word 1;.else;.word 2;.endif
   msg p.s(2) : Error : Illegal name specified, ".ifdef 1"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -752,7 +752,7 @@ x:;.ifdef .;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifdef .;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifdef 1f;.word 1;.else;.word 2;.endif
   msg p.s(2) : Error : Illegal name specified, ".ifdef 1f"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -869,7 +869,7 @@ x:;.ifdef z;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifdef z;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifdef L1;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -896,7 +896,7 @@ x:;.ifdef L1;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifdef L1;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -923,7 +923,7 @@ x:;.ifdef foo;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifdef foo;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifndef x;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -950,7 +950,7 @@ x:;.ifndef x;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifndef x;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifndef y;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -977,7 +977,7 @@ x:;.ifndef y;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifndef y;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifndef $3;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -1004,7 +1004,7 @@ x:;.ifndef $3;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifndef $3;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifndef 1;.word 1;.else;.word 2;.endif
   msg p.s(2) : Error : Illegal name specified, ".ifndef 1"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -1202,7 +1202,7 @@ x:;.ifndef .;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifndef .;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifndef 1f;.word 1;.else;.word 2;.endif
   msg p.s(2) : Error : Illegal name specified, ".ifndef 1f"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -1319,7 +1319,7 @@ x:;.ifndef z;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifndef z;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifndef L1;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -1346,7 +1346,7 @@ x:;.ifndef L1;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifndef L1;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifndef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -1373,7 +1373,7 @@ x:;.ifndef foo;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifndef foo;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifnotdef x;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -1400,7 +1400,7 @@ x:;.ifnotdef x;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifnotdef x;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifnotdef y;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -1427,7 +1427,7 @@ x:;.ifnotdef y;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifnotdef y;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifnotdef $3;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -1454,7 +1454,7 @@ x:;.ifnotdef $3;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifnotdef $3;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifnotdef 1;.word 1;.else;.word 2;.endif
   msg p.s(2) : Error : Illegal name specified, ".ifnotdef 1"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -1652,7 +1652,7 @@ x:;.ifnotdef .;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifnotdef .;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifnotdef 1f;.word 1;.else;.word 2;.endif
   msg p.s(2) : Error : Illegal name specified, ".ifnotdef 1f"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -1769,7 +1769,7 @@ x:;.ifnotdef z;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifnotdef z;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifnotdef L1;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -1796,7 +1796,7 @@ x:;.ifnotdef L1;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifnotdef L1;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
   object 420
@@ -1823,7 +1823,7 @@ x:;.ifnotdef foo;.word 1;.else;.word 2;.endif
   object 496
 x=y;.ifnotdef foo;.word 1;.else;.word 2;.endif
   exit 0
-  object 456
+  object 436
 .ifc a,a;.word 1;.else;.word 2;.endif
   exit 0
   object 420

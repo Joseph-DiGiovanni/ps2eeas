@@ -21,7 +21,7 @@ x=4 5;.word x
   object 420
 x=y z;.word x
   exit 0
-  object 512
+  object 492
 x=4$;.word x
   exit 0
   object 420

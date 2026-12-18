@@ -101,10 +101,10 @@
   object 476
 .=x;.word .
   exit 0
-  object 512
+  object 492
 .=x;b .
   exit 0
-  object 480
+  object 460
 .=.+4;.word .
   exit 0
   object 492

@@ -105,7 +105,7 @@ x=y+1;x=x+1;x=x+1;y=.+q;q=4;nop
   exit 3
 x=y;y=.+q;q=4;nop
   exit 0
-  object 456
+  object 436
 x=y+1;y=z;z=.+q;q=4;nop
   msg p.s(7) : Error : Failed to evaluate "x", "nop"
   exit 3
@@ -128,8 +128,8 @@ x=y-1;y=.+q;q=4;nop
   msg p.s(5) : Error : Failed to evaluate "x", "y:"
   exit 3
 .set noat;x=y+3;x=x+20;y=z;z=100;li.s $f2,5
-  msg p.s(7) : Error : Failed to evaluate "x", "li.s"
-  exit 3
+  exit 0
+  object 560
 .set noat;x=y+3;x=x-20;y=100;li.s $f2,5
   exit 0
   object 544

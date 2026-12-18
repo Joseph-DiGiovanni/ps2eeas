@@ -160,7 +160,7 @@ bgeu $4,3,L1;.word q-w
   object 588
 .comm s,4;.globl s;y=s;lw $2,y;.lcomm z,8
   exit 0
-  object 604
+  object 588
 .comm s,4,16;.globl s;sw $2,s;.lcomm z,8
   exit 0
   object 588

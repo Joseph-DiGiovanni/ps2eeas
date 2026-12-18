@@ -226,232 +226,220 @@ t=bar+z+w+v;L=foo+1;z=1;w=1;v=1;.file 1;.file 2"";.file 3;.file 4;.file 5
   msg p.s(11) : Error : Failed to evaluate "t", ".file 5"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-x($3)
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,x($3)
-  exit 0
-  object 508
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : Error : Illegal addressing mode, "sw $2,x($3)"
+  exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,y($3)
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   msg p.s(7) : Error : Illegal addressing mode, "sw $2,y($3)"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-y($3)
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.word -x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.word -y
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.word -q
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.word x
-  exit 0
-  object 492
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.word q
-  exit 0
-  object 508
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.word 1
-  exit 0
-  object 436
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.word w
-  exit 0
-  object 492
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word w"
+  exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-x($3)
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-y
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-q
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-q($3)
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;lw $2,-$3
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,-x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,-$3
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,-y
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;addiu $2,$3,x
-  exit 0
-  object 508
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : Error : Illegal addressing mode, "addiu $2,$3,x"
+  exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;b x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : Error : Illegal addressing mode, "b x"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;b y
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   msg p.s(7) : Error : Illegal addressing mode, "b y"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;b q
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "b q"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;j x
-  exit 0
-  object 496
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;u=x
-  exit 0
-  object 384
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;u=-x
-  msg p.s(8) : Error : Failed to evaluate "u", "u=-x"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;li $2,x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : Error : Illegal addressing mode, "li $2,x"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;li $2,-x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;la $2,-x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=5;w=w;.file 1"";.file 1;sw $2,-x($3)
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=5;w=w;.file 1"";.file 1;.word x
-  exit 0
-  object 492
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  exit 3
 x=y;y=foo;w=w;.file 1"";.file 1;.word x
-  exit 0
-  object 528
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  exit 3
 x=y;y=foo;w=w;.file 1"";.file 1;.word -x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word -x"
   exit 3
 x=y;y=foo;w=w;.file 1"";.file 1;sw $2,-x($3)
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "sw $2,-x($3)"
   exit 3
 x=y;w=w;.file 1"";.file 1;sw $2,-x($3)
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "sw $2,-x($3)"
   exit 3
 w=w;.file 1"";.file 1;sw $2,-x($3)
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 w=w;.file 1"";.file 1;x=y;y=$3;sw $2,-x($3)
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "sw $2,-x($3)"
   exit 3
 x=y;y=$3;w=w;.word w;sw $2,-x($3)
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word w"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "sw $2,-x($3)"
   exit 3
 x=y;y=$3;sw $2,-x($3)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-x($3);sw $2,-x($3)
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;sw $2,-x($3);sw $2,-y($3);sw $2,-q($3)
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
-  msg p.s(9) : Error : Required relocation can't be represented in ELF format
-  msg p.s(9) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;.file 1"a";.file 2"b";y=$4;addu $2,x,x
-  msg p.s(7) : Error : Illegal addressing mode, "addu $2,x,x"
-  exit 3
+  exit 0
+  object 400
 x=y;y=$3;.file 1"a";.file 2"b";.file 3"c";y=$4;addu $2,x,x
-  msg p.s(8) : Error : Illegal addressing mode, "addu $2,x,x"
-  exit 3
+  exit 0
+  object 400
 x=y;y=$3;y=$4;addu $2,x,x
-  msg p.s(5) : Error : Illegal addressing mode, "addu $2,x,x"
-  exit 3
+  exit 0
+  object 420
 x=y;y=$3;addu $2,x,x;y=$4;addu $2,x,x
-  msg p.s(4) : Error : Illegal addressing mode, "addu $2,x,x"
-  msg p.s(6) : Error : Illegal addressing mode, "addu $2,x,x"
-  exit 3
+  exit 0
+  object 424
 x=y;y=$3;.file 1"a";.file 2"b";.word x
-  exit 0
-  object 472
-x=y;y=$3;.file 1"a";.file 2"b";y=5;.word x
-  exit 0
-  object 472
-x=y;y=$3;y=5;.word x
-  exit 0
-  object 492
-x=y;y=$3;.file 1"a";.file 2"b";y=q;.word x
-  exit 0
-  object 508
-w=w;x=y;y=$3;.file 1"";.file 1;.word -x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  exit 3
-y=$3;w=w;.file 1"";.file 1;.word -y
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
-y=$3;x=y;w=w;.file 1"";.file 1;.word -x
+x=y;y=$3;.file 1"a";.file 2"b";y=5;.word x
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  exit 3
+x=y;y=$3;y=5;.word x
+  exit 0
+  object 420
+x=y;y=$3;.file 1"a";.file 2"b";y=q;.word x
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  exit 3
+w=w;x=y;y=$3;.file 1"";.file 1;.word -x
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word -x"
+  exit 3
+y=$3;w=w;.file 1"";.file 1;.word -y
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  exit 3
+y=$3;x=y;w=w;.file 1"";.file 1;.word -x
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=z;z=$3;w=w;.file 1"";.file 1;.word -x
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=z;z=$3;w=w;.file 1"";.file 1;.word -y
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;w=w;y=$3;.file 1"";.file 1;.word -x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;.word y;w=w;y=$3;.file 1"";.file 1;.word -x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=z;w=w;z=$3;.file 1"";.file 1;.word -x
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 .word y;w=w;x=y;y=$3;.file 1"";.file 1;.word -x
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word -x"
   exit 3
 x=y;y=$f3;w=w;.file 1"";.file 1;.word -x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$vf3;w=w;.file 1"";.file 1;.word -x
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word -x"
   exit 3
 x=y+1;y=$3;w=w;.file 1"";.file 1;.word -x
   msg p.s(6) : Error : Failed to evaluate "x", ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.word -x;.file 1
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;w=w;.file 1"";.word w;.word -x;.file 1
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word w"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word -x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;x=x;.file 1"";.file 1;.word -x
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.globl x;.word -x
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3

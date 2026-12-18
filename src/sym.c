@@ -233,46 +233,78 @@ uint32_t sym_place(const struct symbol *sym)
     case SYM_LABEL: case SYM_EQU: return sym->value;
     case SYM_COMMON: return sym->common_size;
     case SYM_UNDEF: return sym->extern_size_set ? sym->extern_size : 0;
-    case SYM_STRING: return sym->value;
+    case SYM_STRING: case SYM_ALIAS: return sym->value;
     default: return 0;
     }
 }
 
-void sym_copy(struct symbol *to, const struct symbol *from)
+struct symbol *sym_resolve(struct symbol *s)
 {
-    to->kind = from->kind;
-    to->sect = from->sect;
-    to->value = from->value;
-    to->common_size = from->common_size;
-    to->weakext = from->weakext;
-    to->extern_seen = from->extern_seen;
-    to->extern_size_set = from->extern_size_set;
-    to->extern_size = from->extern_size;
-    to->tree = NULL;
-    to->referenced = 1;
+    int steps = 0;
+    for (;;) {
+        if (s->version)
+            s = s->version;
+        if (s->kind != SYM_ALIAS)
+            return s;
+        s = s->alias;
+        if (++steps > 100000)
+            return NULL;
+    }
+}
+
+void sym_keep_register(struct symbol *named, const struct symbol *reg)
+{
+    struct symbol *d = named->version ? named->version : named;
+    if (d->kind != SYM_ALIAS)
+        return;
+    d->kind = SYM_REG;
+    d->regclass = reg->regclass;
+    d->value = reg->value;
+    /* The symbol whose definition in force that is holds it too. */
+    if (d->orig && d->orig->version == d) {
+        d->orig->kind = SYM_REG;
+        d->orig->regclass = reg->regclass;
+        d->orig->value = reg->value;
+    }
 }
 
 const char *sym_register_spelling(const char *name, size_t len)
 {
     struct symbol *s = lookup(name, len, 0);
+    int steps = 0;
     if (!s)
         return NULL;
     for (;;) {
         if (s->version)
             s = s->version;
-        if (s->kind != SYM_REG || !s->alias)
+        /* A name kept as a register still names the one it went to. */
+        if ((s->kind != SYM_ALIAS && s->kind != SYM_REG) || !s->alias)
             return s->name;
         s = s->alias;
+        if (++steps > 100000)
+            return NULL;
     }
+}
+
+enum regclass sym_look_register(const char *name, size_t len, int *num)
+{
+    struct symbol *s = lookup(name, len, 0), *d;
+    if (!s)
+        return NO_REG;
+    d = sym_resolve(s);
+    if (!d || d->kind != SYM_REG)
+        return NO_REG;
+    *num = (int)d->value;
+    return d->regclass;
 }
 
 enum regclass sym_register(const char *name, size_t len, int *num)
 {
-    const struct symbol *s = lookup(name, len, 0);
-    if (s && s->version)
-        s = s->version;
-    if (!s || s->kind != SYM_REG)
-        return NO_REG;
-    *num = (int)s->value;
-    return s->regclass;
+    enum regclass rc = sym_look_register(name, len, num);
+    struct symbol *s;
+    if (rc != NO_REG) {
+        s = lookup(name, len, 0);
+        sym_keep_register(s, sym_resolve(s));
+    }
+    return rc;
 }

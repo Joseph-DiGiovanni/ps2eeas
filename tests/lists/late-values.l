@@ -228,8 +228,8 @@ a:;.word %hi(a-a)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".octa x"
   exit 3
 .octa x;x=y;y=2
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "y=2"
-  exit 3
+  exit 0
+  object 436
 .data;.octa x;x=3
   exit 0
   object 436
@@ -316,7 +316,7 @@ a:;.word %hi(a-a)
   msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
   exit 3
 .word 2<<x;x=y;y=1.5
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Shift count must be an integer, "y=1.5"
   exit 3
 y=2<<x;.word y;x=1.5
   msg p.s(3) : Error : Shift count must be an integer, "x=1.5"

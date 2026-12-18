@@ -24,7 +24,7 @@ y=8+x;.word 0,0,0,0,0,1+y;ofs=l;.word 0,0,0,0,0,y+0x12345;x=1;teq $2,8+y
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "teq $2,8+y"
   exit 3
 y=ofs*1;.dword y;.word 0,0,0,ext-8;.word 0,l;.fill 1,,y+0x100000001;ofs=x+1;x=4
-  msg p.s(6) : Error : Relocation patch cannot be represented in ELF file format, "x=4"
+  msg p.s(6) : Error : Value out of range, "x=4"
   exit 3
 y=-ofs;v=y-1;q=ofs*1;.word 0,0,l-m;q=v+1;x=1;ofs=l;.word %hi(y);.word 0,0,0,.+8;sleu $2,$3,3+v
   msg p.s(11) : Error : Failed to evaluate "y", "sleu $2,$3,3+v"
@@ -49,7 +49,7 @@ y=-ofs;v=%hi(ofs);x=ext;ofs=x;.word 0,0,0,0,y-1;addi $2,$3,v
   exit 3
 y=ofs+0x500;v=ofs+1;x=1;ofs=x;.word 0,0,3+v;.word y+1;.octa y;y=ext
   exit 0
-  object 484
+  object 468
 y=x-1;.word 0,0,0,0,0,y;.word 0,0,.;l:;x=1;ofs=8;swr $2,y($3)
   exit 0
   object 528
@@ -68,7 +68,7 @@ y=v;v=x+0x11111111111111111111;.word 0,0,0,y;.file 1 "a.c";x=ext;.word 0,0,0+v;t
   exit 3
 y=-v;v=x+3;.word 0,0,0,0,y;x=1;ofs=l;.word 0,0,.+0x100000001;sle $2,$3,y+0x10
   exit 0
-  object 544
+  object 524
 y=q+0x12345;v=.+ofs;q=x;.word 0,0,0,0,l-m;.sdata;x=l;ofs=x;.word 0,0,0,0,y+4;.word 0,0,0,0,v+0;tle $2,$3,q+8
   msg p.s(11) : Error : Code must be a constant, "tle $2,$3,q+8"
   exit 3
@@ -141,7 +141,7 @@ y=ofs+ofs;v=ofs;.word 0,.+-4;x=ext;ofs=x;.word 0,0,0,0,v+8;bc1tl v
   exit 3
 y=v+0x500;v=ofs;x=1;.word 0,0,0,0,0,v+0x500;tle $2,y+0x12345;ofs=1;y=ext
   exit 0
-  object 556
+  object 464
 y=ofs-0x12345;v=(ofs+8)+0x500;.word 0,v-0x10;.word 0,$l;.file 1 "a.c";x=ext;ofs=x;usd $2,v+0x10($3)
   msg p.s(9) : Error : Failed to evaluate "y", "usd $2,v+0x10($3)"
   exit 3
@@ -159,13 +159,13 @@ y=x-x;v=-x;.word 0,0,0,0,l+0x500;x=1;ofs=4;pref $l,($3)
   exit 3
 y=ofs*1;x=1;ofs=l;.word 0,ext;.word 0,0,0,-x;l:;sqc2 $2,1+y
   exit 0
-  object 596
+  object 556
 y=x+0x12345;.dword -x;ofs=1;.word y;.word 0,0,ext-1;bc0f y+0x12345;x=1
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs*1;.word 0,0,$l-0x500;.word 0,0,0,0,y-0x10;vcallms 3+y;w=1*($l);x=1;ofs=x
   exit 0
-  object 576
+  object 524
 y=x+x;v=%hi(q);q=x+0x10;.word 0,0,0,q-1;.space v;.word 0,q-5.;ball v;q=ext-0x500;x=4;ofs=x
   msg p.s(6) : Error : Constant integer expression required, ".space v"
   exit 3
@@ -216,7 +216,6 @@ y=x-x;v=-y;.word 0,0,0,v+0x500;.dword l;ofs=4;x=1;lui $2,%hi(y+0x10);w=$l+3
   exit 3
 y=x;.float l;.word 0,0,0,0,0,y+0x12345;x=1;ofs=x;$l:;.word 0,.;lui $2,%hi(y-0x12345)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format, "lui $2,%hi(y-0x12345)"
-  msg p.s(9) : Error : Could not pair all HI relocs with LOs, "lui $2,%hi(y-0x12345)"
   exit 3
 y=-v;v=x+0x500;x=ext;ofs=x+1;.word 0,0,0,0,0,4+y;.word 0,0,0,y+0x10;.half v+4,v-1
   msg p.s(8) : Error : Failed to evaluate "v", ".half v+4,v-1"
@@ -251,7 +250,7 @@ y=ofs+0x12345;.word 0,0,0,ext-1;.word 0,0,0,y;subiu $2,7;x=1;ofs=8
   object 528
 y=ofs+1;.word 0,0,0,0,0,l;ofs=1;.word 0,0,l+3;.globl ext;slti $2,$3,y+0x12345;y=ext;x=ext
   exit 0
-  object 600
+  object 564
 y=-x;.word %hi(l+1);.byte .;.extern ext,4;.word 0,0,0,$l;ofs=x;x=1;sw $2,y+1
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -301,7 +300,7 @@ y=x+x;.word 0,0,0,y+0x10;.word y;.word 0,0,0,0,y+0x500;.space 4;x=1;ofs=x+1
   object 460
 y=ofs;.word 0,0,0,y+4;.word 0,y-4;ofs=x+1;x=1;xori $2,$3,y+3
   exit 0
-  object 548
+  object 444
 y=x*1;v=ofs+1;.word 0,y+8;.word 0,0,0,0,%hi(l);x=l;ofs=l;bltz $2,y+0x12345
   msg p.s(8) : Error : Failed to evaluate "v", "bltz $2,y+0x12345"
   exit 3
@@ -318,14 +317,14 @@ y=0x12345+x;x=1;ofs=l;.word 0,y+0x11111111111111111111;bne $2,y+8,-4+y
   msg p.s(5) : Error : Value out of range, ".word 0,y+0x11111111111111111111"
   exit 3
 y=ofs*1;.word y+0x500;.word 0,0,0x10;$l:;.fill 1,,ofs+8;.byte 0,y;x=ext;ofs=1
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, "ofs=1"
-  exit 3
+  exit 0
+  object 456
 y=x;.word 0,0,0,0,y+0x500;x=l;ofs=x;.word 0,0,0,0,0x12345+y;.word 0,0,0,0,0x500+y;lqc2 $vf1,y($3);.word 0,0,0,0,0x10
   exit 0
-  object 668
+  object 612
 y=v-1;v=x*1;x=1;.word 0,0,0,v;ofs=8;lb $2,y+4($3)
-  msg p.s(7) : Error : Failed to evaluate "y", "lb $2,y+4($3)"
-  exit 3
+  exit 0
+  object 436
 y=ofs+8;.word 0,0,0,0,y;x=4;ofs=x+1;blt $2,y,ext+0x100000001
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -333,30 +332,35 @@ y=ofs+0x500;.sdata;.fill y-0x500,1;.word 0,0,0,0,0,1+y;.word 0,0,0,4+y;ofs=l;x=1
   msg p.s(4) : Error : Constant integer expression required, ".fill y-0x500,1"
   exit 3
 y=q+x;v=y+1;q=ofs;.word q+0x10;.comm ext,8;.word 0,0,0,0,q-8;tnei $2,y;x=1;ofs=1;y=7
-  msg p.s(7) : Error : Failed to evaluate "v", "y=7"
-  exit 3
+  exit 0
+  object 464
 y=(x+1)+0x10;ofs=1;x=l;.word 0,0,y-0x12345;.word y+1;dla $2,y+8($3)
   msg p.s(7) : Error : Failed to evaluate "y", "dla $2,y+8($3)"
   exit 3
 y=v;v=-y;ofs=x;.word 0,0,0,v+0;.word 0,0,0,0,0,0x11111111111111111111+y;.word 0x100000001+y;x=1;sdl $2,v;.word 0,0,0,v
-  msg p.s(10) : Error : Failed to evaluate "v", ".word 0,0,0,v"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,0,v+0"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,0,0,0,0x11111111111111111111+y"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word 0x100000001+y"
+  msg p.s(9) : Error : Expression is self-referencing. In infinite loop., "sdl $2,v"
+  msg p.s(10) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,0,v"
   exit 3
 y=ofs-1;.word 0,y+0x12345;.word (l-m)*1;.word (x)*1;x=l;ofs=1;.comm ext,8;la $2,8+y
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs;v=1+x;q=ofs;.word v+1;.file 1 "a.c";.word 0,0,v+4;li.s $f2,q;x=ext;ofs=x
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,v+4"
-  msg p.s(8) : Error : Operand must be a constant, "li.s"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "li.s"
+  msg p.s(10) : Error : Expression is self-referencing. In infinite loop., "ofs=x"
   exit 3
 y=ofs-1;v=0x500+x;.word 0,0,0,0,0,0x500+y;ofs=x;.word 0,0,0,0,0,v+3;x=1;.dword v-4;.dword -ofs
-  msg p.s(9) : Error : Failed to evaluate "y", ".dword -ofs"
-  exit 3
+  exit 0
+  object 484
 y=0x11111111111111111111+ofs;v=%hi(q);q=v-x;m:;.word 0,ofs+4;.word ofs;sleu $2,$3,8+q;.word $3;x=1.5;ofs=x
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "sleu $2,$3,8+q"
   exit 3
 y=ofs*1;v=y+1;.word y+0x500;$l:;x=1;ofs=x+1;lw $2,y+4;.word 0,0,0,0,0,8+y
-  msg p.s(9) : Error : Failed to evaluate "v", ".word 0,0,0,0,0,8+y"
-  exit 3
+  exit 0
+  object 448
 y=%hi(v);v=(y+4)+0x11111111111111111111;x=l;.word 0,0,0,0,0,8+v;bltzall $2,y+0x12345
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,0,0,0,8+v"
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "bltzall $2,y+0x12345"
@@ -365,21 +369,21 @@ y=x;v=-ofs;.word 0,0,0,0,0,.;ofs=x;.half %hi(l);.word l+0x10;x=ext;tne $2,v,v+0x
   msg p.s(9) : Error : Code must be a constant, "tne $2,v,v+0x12345"
   exit 3
 y=x;v=ofs*1;.word 0,0,0,0,0,4+v;x=1;ofs=1;.word ext;.word 0,0,0,0,0,4+v;psllw $2,v
-  msg p.s(9) : Error : Operand must be a constant, "psllw $2,v"
-  exit 3
+  exit 0
+  object 548
 y=ofs-l;v=-y;.word 0,0,0x10+v;lui $2,%hi(v-1);x=1;ofs=8
   msg p.s(5) : Error : Failed to evaluate "y", "ofs=8"
   exit 3
 y=x+1;.set noreorder;.word (ext-4)*1;x=l;ofs=8;.word .;tgeiu $2,1+y;y=ofs
   exit 0
-  object 548
+  object 528
 y=ofs;v=1+ofs;.word v;.octa y+0x10;.word 0,0,0,0,0,y-1;la $2,v+0x500($3);ofs=8;x=1
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=1"
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, "x=1"
-  exit 3
+  exit 0
+  object 500
 y=v*1;v=x;x=l;ofs=4;.word ext-0x12345;.word 0,0,0,0,ext-3;dsubiu $2,$3,y-8
   exit 0
-  object 624
+  object 568
 y=v+1;v=(ofs+1)+1;.word 0x12345+y;.word 0,0,v+0x500;seq $2,$3,y;ofs=4
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,v+0x500"
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "seq $2,$3,y"
@@ -390,7 +394,7 @@ y=ofs+x;v=x;.word 0,0x500+v;ofs=1.5;.word 0,0,0,0,0,y;.set nomacro;.word 0x10000
   exit 3
 y=x+1;.word y;.word 0,0,1*(ext);uld $2,l+1;x=1;ofs=ext
   exit 0
-  object 576
+  object 556
 y=%hi(x);v=%hi(x);q=x+x;.word 0,0,0,0,0,l+5.;.word 0,0,0,0,0,1*(ofs);bltl $2,$3,y+-4;x=1.5;ofs=x;b q+-4
   msg p.s(7) : Error : Cannot perform operation on a floating point value, "b q+-4"
   exit 3
@@ -448,7 +452,8 @@ y=(x+4)+3;.word y+8;.file 1 "a.c";.word 0,0x500+y;tltu $2,y+0x500;x=1;ofs=x
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "tltu $2,y+0x500"
   exit 3
 y=v*1;v=(y+0x8000)+8;.word 0,0,0,0,.;.word 0,0,y+0x12345;x=1.5;ofs=ext;sd $2,v+0
-  msg p.s(8) : Error : Failed to evaluate "v", "sd $2,v+0"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,y+0x12345"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "sd $2,v+0"
   exit 3
 y=x-l;v=0x500+x;.fill 1,,v+8;.half v;ofs=1;slei $2,$3,y+0x12345;nop
   msg p.s(7) : Error : Failed to evaluate "y", "nop"
@@ -495,7 +500,7 @@ y=x+0x11111111111111111111;.word 1+y;.extern ext,4;.word 0,0,0,$l+0x500;.word 0,
   exit 3
 y=x-1;v=ofs*1;x=1;ofs=1;.word 0,0,0x12345+v;.word 0,0,0,v;lw $2,%lo(y+0x500)($2)
   exit 0
-  object 528
+  object 448
 y=ofs;v=ofs+8;.fill y+0x500,1;x=1;ofs=x+1;.word 0,0,0,0,0,.;.word 0,0,0,0,0,3+v;.comm ext,8;lw $2,%lo(v+0x500)($2)
   msg p.s(4) : Error : Constant integer expression required, ".fill y+0x500,1"
   exit 3

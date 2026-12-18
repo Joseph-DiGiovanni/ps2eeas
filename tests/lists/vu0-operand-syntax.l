@@ -444,10 +444,10 @@ $$vf1=3;vadd $vf1,$vf1,$vf2
   object 420
 $$vf1=$vf2;vadd $$vf1,$vf1,$vf2
   exit 0
-  object 460
+  object 440
 $vf1=$vf2;vadd $$vf1,$vf1,$vf2
   exit 0
-  object 460
+  object 440
 $vf1=3;vadd $vf1,$vf1,$vf2
   exit 0
   object 420

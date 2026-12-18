@@ -142,7 +142,7 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   object 544
 .half 9;f1:;f2=f1;g1: nop
   exit 0
-  object 480
+  object 460
 .half 9;f1:;f2=.;g1: nop
   exit 0
   object 480

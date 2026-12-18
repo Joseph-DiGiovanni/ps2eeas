@@ -763,10 +763,10 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=z;z=3;.word q;.endm;m 1;.word q;q=9
   exit 0
-  object 496
+  object 424
 .macro m q;q=z;.word q;.endm;m 1;.word q;q=9
   exit 0
-  object 516
+  object 496
 .macro m q;q:;nop;.endm;m 1;m 2
   msg p.s(3) : Error : Label q multiply defined, "q:"
   msg   in macro called from p.s(6)
@@ -1192,10 +1192,10 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=z;z=3;.word q;.endm;m 1;m 2
   exit 0
-  object 496
+  object 424
 .macro m q;q=z;.word q;.endm;m 1;m 2
   exit 0
-  object 540
+  object 504
 .irp q,1;q:;nop;.endr
   msg p.s(3) : Error : Label q multiply defined, "q:"
   exit 3
@@ -1448,10 +1448,10 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .irp q,1;q=z;z=3;.word q;.endr
   exit 0
-  object 492
+  object 420
 .irp q,1;q=z;.word q;.endr
   exit 0
-  object 512
+  object 492
 .macro m q;q:;nop;.endm;m 1
   msg p.s(3) : Error : Label q multiply defined, "q:"
   msg   in macro called from p.s(6)
@@ -1745,10 +1745,10 @@ a=9;.macro m a,b;a=\b;.word a;.endm;m 1,2;.word a
   exit 3
 .macro m q;q=z;z=3;.word q;.endm;m 1
   exit 0
-  object 492
+  object 420
 .macro m q;q=z;.word q;.endm;m 1
   exit 0
-  object 512
+  object 492
 q:nop;.macro m q;q:;nop;.endm;m 1;.word q
   msg p.s(4) : Error : Label q multiply defined, "q:"
   msg   in macro called from p.s(7)
@@ -2058,10 +2058,10 @@ q:nop;.macro m q;q=q+1;.endm;m 1;.word q
   exit 3
 q:nop;.macro m q;q=z;z=3;.word q;.endm;m 1;.word q
   exit 0
-  object 528
+  object 500
 q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 0
-  object 544
+  object 528
 .macro n r;q:;nop;.endm;.macro m q;n 1;.endm;m 1
   msg p.s(3) : Error : Label q multiply defined, "q:"
   msg   in macro called from p.s(7)
@@ -2430,7 +2430,7 @@ q:nop;.macro m q;q=z;.word q;.endm;m 1;.word q
   exit 3
 .macro n r;q=z;z=3;.word q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 492
+  object 420
 .macro n r;q=z;.word q;.endm;.macro m q;n 1;.endm;m 1
   exit 0
-  object 512
+  object 492

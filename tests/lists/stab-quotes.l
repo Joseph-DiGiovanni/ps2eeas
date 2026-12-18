@@ -184,7 +184,7 @@ x=a*2;a=x;.stabs"f",36,0,0,a
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".stabs"f"
   exit 3
 x=x;.stabs"f",36,0,0,x
-  msg p.s(3) : Error : Could not calculate value for stab record
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".stabs"f"
   exit 3
 x=u+1;.stabs"f",36,0,0,x
   msg p.s(4) : Error : Failed to evaluate "x", ".stabs"f"

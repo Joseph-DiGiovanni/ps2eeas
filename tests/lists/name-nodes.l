@@ -1,9 +1,9 @@
 a=b;.byte a=1.;.weak a;.ifdef x;.endif;b=99
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b=99"
-  exit 3
+  exit 0
+  object 436
 a=b;.byte a;.weak a;b=99
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b=99"
-  exit 3
+  exit 0
+  object 436
 a=b;.weak a;b=99
   exit 0
   object 368
@@ -18,22 +18,22 @@ a=b;.globl a;b=99
   object 368
 a=b;.word a;.globl a;b=99
   exit 0
-  object 492
+  object 436
 a=b;.word a;.weak a;b=99
   exit 0
-  object 492
+  object 436
 a=b;.weak a;.word a;b=99
   exit 0
-  object 492
+  object 436
 a=b;.word a;.weak a;b:
   exit 0
-  object 512
+  object 492
 a=b;.word a;.type a,@function;b=99
   exit 0
-  object 492
+  object 436
 a=b;.word a;.size a,4;b=99
   exit 0
-  object 492
+  object 420
 a=b+1;.word a;.weak a;b=99
   exit 0
   object 436
@@ -51,22 +51,22 @@ a=b;.weak a;b=99;b=98
   object 368
 a=b;.weak a;.word a;b=1.5
   exit 0
-  object 492
+  object 436
 a=b;.byte a=1.;.weak a;b=99
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b=99"
-  exit 3
+  exit 0
+  object 436
 a=b;.byte 1.=a;.weak a;b=99
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b=99"
-  exit 3
+  exit 0
+  object 436
 a=b;.word a=1;.weak a;b=99
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 436
 a=b;.word a*2;.weak a;b=99
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 436
 a=b;.word a+1.5;.weak a;b=99
   exit 0
-  object 492
+  object 436
 a=b;.word b=1.;.weak a;b=99
   exit 0
   object 436
@@ -118,28 +118,28 @@ blezl $1,fwd x $5,:,$7
   exit 3
 a=b;.word a+1.5;.weak a;.globl b;b=99
   exit 0
-  object 512
+  object 456
 a=b;.word a+1.5;.word a;.weak a;.globl b;b=99
   exit 0
-  object 524
+  object 460
 a=b;.word b+1.5;.word a;.weak a;.globl b;b=99
   exit 0
-  object 516
+  object 460
 a=b;.word b+1.5;.word b;.weak a;.globl b;b=99
   exit 0
   object 460
 a=b;.word a+1.5;.word b;.weak a;.globl b;b=99
   exit 0
-  object 516
+  object 460
 a=b;c=a;.word a+1.5;.word c;.weak a;.globl c;b=99
   exit 0
-  object 524
+  object 460
 a=b;c=a;.word c+1.5;.word a;.weak a;.globl c;b=99
   exit 0
-  object 524
+  object 460
 a=b;.word a+1.5;.half b;.byte a;.weak a;.globl b;b=99
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, "b=99"
-  exit 3
+  exit 0
+  object 460
 a=b;.word a+1.5,a+1;.weak a;b=99
   exit 0
-  object 504
+  object 440

@@ -1,15 +1,15 @@
 x=x;x:
-  exit 0
-  object 368
+  msg p.s(3) : Error : Label x multiply defined, "x:"
+  exit 3
 x=y;y=x;x:
-  exit 0
-  object 388
+  msg p.s(4) : Error : Label x multiply defined, "x:"
+  exit 3
 x=y;y=x;y:
-  exit 0
-  object 388
+  msg p.s(4) : Error : Label y multiply defined, "y:"
+  exit 3
 x=y;x:
-  exit 0
-  object 388
+  msg p.s(3) : Error : Label x multiply defined, "x:"
+  exit 3
 x=y+1;x:
   msg p.s(3) : Error : Label x multiply defined, "x:"
   exit 3
@@ -26,14 +26,14 @@ x=x;x=1
   exit 0
   object 352
 x=x;.globl x;x:
-  exit 0
-  object 368
+  msg p.s(4) : Error : Label x multiply defined, "x:"
+  exit 3
 x=y;y:;x:
-  exit 0
-  object 388
+  msg p.s(4) : Error : Label x multiply defined, "x:"
+  exit 3
 x:;x=x
-  exit 0
-  object 368
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "x=x"
+  exit 3
 x:;x=3
   exit 0
   object 352
@@ -44,11 +44,11 @@ x=%lo(y);x:
   msg p.s(2) : Error : Unrecognised option in .set directive, ".set x,x"
   exit 3
 x=x;nop;x:
-  exit 0
-  object 436
+  msg p.s(4) : Error : Label x multiply defined, "x:"
+  exit 3
 x=x;x: nop
-  exit 0
-  object 436
+  msg p.s(3) : Error : Label x multiply defined, "x: nop"
+  exit 3
 .equ x,3;x:
   msg p.s(3) : Error : Label x multiply defined, "x:"
   exit 3

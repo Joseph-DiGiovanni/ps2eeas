@@ -1,56 +1,87 @@
 y=x;x=$3;mtc0 y,;x=b;b=x*5;.word x;x=y
   msg p.s(4) : Error : Unexpected end of line in expression, "mtc0 y,"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;mtc0 y,$2;x=b;b=x*5;.word x;x=y
-  msg p.s(4) : Error : Illegal addressing mode, "mtc0 y,$2"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;mtc0 y;x=b;b=x*5;.word x;x=y
   msg p.s(4) : Error : Illegal addressing mode, "mtc0 y"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;mtc0 $2,y;x=b;b=x*5;.word x;x=y
-  msg p.s(4) : Error : Illegal addressing mode, "mtc0 $2,y"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;add $2,y,;x=b;b=x*5;.word x;x=y
   msg p.s(4) : Error : Unexpected end of line in expression, "add $2,y,"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;add y,,$2;x=b;b=x*5;.word x;x=y
   msg p.s(4) : Error : Syntax error in expression, "add y,,$2"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;add y,$2,$3 x;x=b;b=x*5;.word x;x=y
-  msg p.s(4) : Error : Illegal addressing mode, "add y,$2,$3 x"
+  msg p.s(4) : Error : Unexpected text at end of line, "add y,$2,$3 x"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;add y,$2,1+;x=b;b=x*5;.word x;x=y
   msg p.s(4) : Error : Unexpected end of line in expression, "add y,$2,1+"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;add $2,1+,y;x=b;b=x*5;.word x;x=y
   msg p.s(4) : Error : Syntax error in expression, "add $2,1+,y"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;add $2 x,y;x=b;b=x*5;.word x;x=y
   msg p.s(4) : Error : Illegal addressing mode, "add $2 x,y"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;foo y;x=b;b=x*5;.word x;x=y
   msg p.s(4) : Error : Unrecognised opcode "foo", "foo y"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;lw $2,(y);x=b;b=x*5;.word x;x=y
-  msg p.s(7) : Error : Failed to evaluate "b", "x=y"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;lw $2,4(y);x=b;b=x*5;.word x;x=y
-  msg p.s(4) : Error : Error in base register specification, "lw $2,4(y)"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;lw $2,4(y;x=b;b=x*5;.word x;x=y
   msg p.s(4) : Error : Missing / misplaced ')' in expression, "lw $2,4(y"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;lw y,;x=b;b=x*5;.word x;x=y
   msg p.s(4) : Error : Unexpected end of line in expression, "lw y,"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;lw ,y;x=b;b=x*5;.word x;x=y
   msg p.s(4) : Error : Syntax error in expression, "lw ,y"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;.set noat;rol y,$2;x=b;b=x*5;.word x;x=y
   msg p.s(5) : Error : Assembler does not have AT register available, "rol y,$2"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(9) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 y=x;x=$3;x=b;b=x*5;.word x;x=y
-  msg p.s(6) : Error : Failed to evaluate "b", "x=y"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "x=y"
   exit 3
 x:.space 0x20000;.set nomacro;ctc1 $4,$31;bc1t x
   msg p.s(5) : Error : Macro expansion is disabled, "bc1t x"

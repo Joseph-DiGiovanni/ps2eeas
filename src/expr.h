@@ -110,6 +110,9 @@ void expr_statement(void);
    (a register operand, or NUMBER if it is not NULL); returns 0 after
    reporting one too many. */
 int expr_count_token(const i128 *number);
+/* So for the register operand NAME of LEN characters: another name of a
+   register is a name to work out. */
+int expr_register_token(const char *name, size_t len);
 /* The next token was to be a number, but there is none after an error: it is
    the number that the same token of a statement before was. */
 void expr_spoil_token(void);
@@ -195,6 +198,9 @@ void expr_second_pass(void);
    error, which is not reported if SILENT; once a statement met an equate that
    refers to itself, all but a number is one. */
 struct expr *expr_work_out(struct expr *e, int silent);
+/* An operand that is a register is read, with the name NAME (LEN
+   characters) or as an expression ("+$2").  Returns 0 after an error. */
+int expr_read_register(const char *name, size_t len);
 /* The equates set to expressions that had to wait for the end of the
    input are worked out, in the order of the symbols; the first that
    still has no value a symbol can hold is reported ("Failed to

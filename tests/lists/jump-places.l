@@ -65,11 +65,11 @@ j $L3;.data;.space 5;$L3:;.type $L3,@function
   msg p.s(2) : Error : Value out of range, ".type $L3,@function"
   exit 3
 x=$L3;j x;.data;.space 5;$L3:
-  exit 0
-  object 568
+  msg p.s(3) : Error : Value out of range, "$L3:"
+  exit 3
 j x;.data;.space 5;$L3:;x=$L3
-  exit 0
-  object 568
+  msg p.s(2) : Error : Value out of range, "x=$L3"
+  exit 3
 j x;.data;.space 5;$L3:;x=$L3+1
   msg p.s(4) : Error : Failed to evaluate "x", "x=$L3+1"
   exit 3

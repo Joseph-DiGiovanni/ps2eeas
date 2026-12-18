@@ -12,7 +12,7 @@
   object 468
 .lcomm x,4;.lcomm y,4;y=x
   exit 0
-  object 452
+  object 432
 .lcomm x,4;.lcomm y,4;y=x+0
   msg p.s(3) : Error : Failed to evaluate "y", "y=x+0"
   exit 3
@@ -39,22 +39,22 @@
   object 432
 .lcomm x,4;x=y;y=5;.word x
   exit 0
-  object 556
+  object 496
 .lcomm x,4;x=y;y=5;lw $2,x
   exit 0
-  object 568
+  object 496
 .lcomm x,4;x=y
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y;.word x
   exit 0
-  object 576
+  object 556
 .lcomm x,4;x=y;.globl y
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y;.extern y
   exit 0
-  object 452
+  object 432
 .lcomm x,4;y=5;x=y
   exit 0
   object 432
@@ -66,31 +66,31 @@
   object 432
 .lcomm x,4;x=y;y:
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y;.word 0;y:
   exit 0
-  object 516
+  object 496
 .lcomm x,4;x=y;.data;.word 0;y:
   exit 0
-  object 516
+  object 496
 .lcomm x,4;x=y;y=z;z=5
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y;.lcomm y,8
   exit 0
-  object 452
+  object 432
 .lcomm x,4;.lcomm y,8;x=y
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y;.comm y,8
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y;y=.
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y;y=$3
   exit 0
-  object 432
+  object 416
 .lcomm x,4;x=$3
   exit 0
   object 416
@@ -174,7 +174,7 @@
   exit 3
 .size x,4;x=y;y=5
   exit 0
-  object 368
+  object 352
 .type x,@object;x=y;y=5
   exit 0
   object 368
@@ -210,10 +210,10 @@ x=1.5;.size x,4
   object 352
 x=y;y=5;.size x,4
   exit 0
-  object 368
+  object 352
 x=y;.size x,4;y=5
   exit 0
-  object 368
+  object 352
 x=.;.size x,4
   exit 0
   object 368
@@ -261,52 +261,52 @@ x=.;.size x,4
   object 368
 .globl x;x=y;y=5;.word x
   exit 0
-  object 492
+  object 436
 .globl x;x=y;y:
   exit 0
-  object 388
+  object 368
 .globl x;x=y;.word 0;y:
   exit 0
-  object 456
+  object 436
 .globl x;x=y;.word 0;y:;.word x
   exit 0
-  object 516
+  object 496
 .globl x;.word 0;y:;x=y
   exit 0
-  object 456
+  object 436
 .globl x;.word 0;y:;x=y;.word x
   exit 0
-  object 516
+  object 496
 .globl x;x=y;.globl y;y:
   exit 0
-  object 388
+  object 368
 .globl x;x=y
   exit 0
-  object 388
+  object 368
 .globl x;x=y;.word x
   exit 0
-  object 512
+  object 492
 .globl x;x=y;.extern y
   exit 0
-  object 388
+  object 368
 .globl x;x=y;.globl y
   exit 0
-  object 388
+  object 368
 .globl x;x=y;.comm y,4
   exit 0
-  object 388
+  object 368
 .globl x;x=y;.lcomm y,4
   exit 0
-  object 452
+  object 432
 .globl x;x=y;.lcomm y,4;.word x
   exit 0
-  object 576
+  object 556
 .globl x;x=y;y=z;z=5
   exit 0
-  object 388
+  object 368
 .globl x;x=y;y=z;z:
   exit 0
-  object 404
+  object 368
 .globl x;x=y+1;y=5
   exit 0
   object 368
@@ -327,65 +327,64 @@ x=.;.size x,4
   object 368
 .globl x;x=y;y=$3
   exit 0
-  object 368
+  object 352
 .globl x;x=y;y=x
-  exit 0
-  object 388
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "y=x"
+  exit 3
 .globl x;x=x
-  exit 0
-  object 368
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "x=x"
+  exit 3
 .weak x;x=y;y:
   exit 0
-  object 388
+  object 368
 .weak x;x=y
   exit 0
-  object 388
+  object 368
 .size x,4;x=y;y:
   exit 0
-  object 388
+  object 368
 .size x,4;x=y;.word 0;y:
   exit 0
-  object 456
+  object 436
 .size x,4;x=y;.size y,8;y:
   exit 0
-  object 388
+  object 368
 .type x,@object;x=y;y:
   exit 0
-  object 388
+  object 368
 .type x,@function;x=y;y=5
   exit 0
   object 368
 .size x,4;x=y
   exit 0
-  object 388
+  object 368
 .lcomm x,4;x=y;.data;y:;.word 0
   exit 0
-  object 516
+  object 496
 .lcomm x,4;.lcomm y,8;x=y;.word x
   exit 0
-  object 576
+  object 556
 .lcomm x,4;.lcomm y,8;y=x
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y;.size y,8;y:
   exit 0
-  object 452
+  object 432
 .lcomm x,4;.size y,8;y:;x=y
   exit 0
-  object 452
+  object 432
 .lcomm x,4;x=y;y=5;la $2,x
   exit 0
-  object 568
+  object 496
 .lcomm x,4;x=y;y=5;li $2,x
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 496
 .lcomm x,4;x=y;y=5;addiu $2,$3,x
   exit 0
-  object 572
+  object 496
 .lcomm x,4;x=y;y=5;lw $2,x+4
   exit 0
-  object 568
+  object 496
 .lcomm x,4;x=5;lw $2,x
   exit 0
   object 496
@@ -402,14 +401,14 @@ x=.;.size x,4
   exit 0
   object 496
 .lcomm x,4;lw $2,x;x=y;y=3
-  exit 0
-  object 556
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
 .lcomm x,4;la $2,x;x=y;y=3
-  exit 0
-  object 556
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
 .lcomm x,4;.word x;x=y;y=3
   exit 0
-  object 556
+  object 496
 .size x,4;la $2,x;x=3
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
   exit 0

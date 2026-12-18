@@ -51,7 +51,7 @@ x:nop;.byte 1;x=.;nop;.word x
   object 504
 x:nop;.byte 1;y:;x=y;nop
   exit 0
-  object 464
+  object 444
 x:nop;.byte 1;x=.;.align 2
   exit 0
   object 440

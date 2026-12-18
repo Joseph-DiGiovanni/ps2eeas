@@ -2,8 +2,8 @@ x=12;w=5;ofs=5;lab:;SIZE=5;v=0x40;lw $6,w+0x20;li $6,v;tab:;li $6,v
   exit 0
   object 468
 lab:;q=SIZE;v=q-8;z=w-3;.word v;y=SIZE+ofs;tab:;SIZE=0x40;x=100;w=0x20;ofs=16
-  msg p.s(6) : Error : Failed to evaluate "v", "ofs=16"
-  exit 3
+  exit 0
+  object 460
 q=ofs+3;lab:;z=q+5;lw $2,ext+3($4);.half x,1,q,0x20;tab:;.half x,1,q,0x20;.word 8,4,q-0x20;.word 8,4,q-0x20;.word 12,z-100,z+8,z+12,16;v=z;.word ofs-0x20;y=v-16;lui $9,%hi(q+ofs);sw $2,%lo(q+ofs)($9);.fill 3,4,0x40;.word z;.word 3+q,q+0x20,3,y;SIZE=0x20;x=100;ofs=100;w=0x10
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".half x,1,q,0x20"
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".half x,1,q,0x20"
@@ -21,11 +21,11 @@ x=1;w=0x20;tab:;ofs=0x20;SIZE=3;q=3;v=SIZE*8;lab:;.word v+0x10,q,0x20,q-5;.half 
   object 476
 v=SIZE;z=0x10+x;lab:;q=v+0x20;addiu $7,$6,z;tab:;w=4;SIZE=12;x=1;ofs=1
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=1"
-  msg p.s(6) : Error : Failed to evaluate "q", "ofs=1"
-  exit 3
+  exit 0
+  object 468
 z=0x10;q=x;y=ofs+0x20;v=SIZE+12;tab:;y=x+5;.word 3,y,8;lab:;.word z+16,0x10;SIZE=0x40;x=0x20;ofs=12;w=0x40
   exit 0
-  object 492
+  object 476
 v=ofs+0x9000;q=v;.word SIZE,0x9000,0x7ffc;lab:;tab:;y=SIZE+0x1234;ofs=0x7ffc;x=0x8000;SIZE=0x18000;w=1
   exit 0
   object 468
@@ -61,7 +61,7 @@ x=0x20;w=3;ofs=4;SIZE=0x20;y=0x40;tab:;z=0x10+ofs;lab:;.half 12,y,z
   object 464
 q=SIZE+0x1234;z=w+0x12345;.dword q-0x18000;y=x;lab:;tab:;ld $8,z-4;beq $8,$7,lab;nop;ofs=0x7ffc;SIZE=0x1234;x=1;w=0x12345
   exit 0
-  object 516
+  object 500
 v=(ofs+0x8000)*2;tab:;z=0x12345+SIZE;.if 1;.word x+0x1234;.else;.word 8;.endif;lhu $7,z($8);lab:;lhu $7,z($8);SIZE=0x9000;ofs=0x7ffc;x=0x10000;w=8
   exit 0
   object 484
@@ -72,8 +72,8 @@ lab:;z=3+SIZE;tab:;.dword z;.word x-0x10;beq $3,$3,lab;nop;la $8,tab+4($7);x=100
   exit 0
   object 572
 q=ofs;z=x+0x18000;v=q;lw $4,tab($2);.word 0x8000,q,0x12345,1,v-0x10000;lab:;tab:;y=q+0x8000;.word y+0x1234,z,y,y;w=0x9000;x=0x10;SIZE=4;ofs=1
-  msg p.s(10) : Error : Failed to evaluate "y", "ofs=1"
-  exit 3
+  exit 0
+  object 568
 x=5;w=5;ofs=12;SIZE=3;v=(w+4)*2;.word v,v+12,12;beq $9,$7,lab;nop;lab:;.word v+0x10,4;.word v,8,0x40,v;addu $3,$2,v;bne $4,$5,lab;nop;sb $9,v+0x40($6);.word v,0x40+v,16,v*4;li $4,v+8;sw $2,lab+4($2);.fill 4,4,v+3;ld $3,ext+4;tab:;.word 0x20,0x10,v,v
   exit 0
   object 696
@@ -87,13 +87,13 @@ x=3;w=4;ofs=5;tab:;SIZE=4;z=SIZE+x;q=(ofs+5)*4;y=q+0x40;bne $5,$7,lab;nop;lab:;.
   exit 0
   object 472
 q=x;v=ofs+0x10;lab:;y=w;li $7,v+8;.float q+3,y;li $2,v+3;tab:;lui $7,%hi(tab);lw $7,%lo(tab)($7);.word y;x=5;SIZE=16;ofs=12;w=0x20
-  msg p.s(12) : Error : Failed to evaluate "v", "w=0x20"
-  exit 3
+  exit 0
+  object 556
 y=w-4;bne $9,$5,lab;nop;.word y*4,y+16;lab:;.word y*4,y+16;sh $6,y+4($4);q=x;lui $3,%hi(ext+100);lw $5,%lo(ext+100)($3);li $7,y*4;.word y,q,ofs+0x10,1;tab:;.word y,q,ofs+0x10,1;.word y,16;.word y,4;l12:;l13:;.word 100,q;lui $9,%hi(q*4);lw $8,%lo(q*4)($9);.word y,1+ofs,0x20,1+w,q+0x40;w=4;ofs=8;x=8;SIZE=0x20
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "SIZE=0x20"
-  msg p.s(21) : Error : Required relocation can't be represented in ELF format
-  msg p.s(22) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  msg p.s(21) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "SIZE=0x20"
+  exit 0
+  object 720
 x=1;w=3;ofs=12;SIZE=4;y=w+x;tab:;lab:;z=(x+4)*2;v=y+3;.word v-8;lhu $6,ofs-8;q=SIZE-0x20
   exit 0
   object 464
@@ -101,9 +101,8 @@ q=ofs+0x7ffc;v=w-0x12345;y=SIZE*4;lab:;.word v*2;li $9,0x1234+v;.word 0x12345,v+
   msg p.s(7) : Error : Value out of range, "x=0x10"
   exit 3
 lab:;v=ofs;z=ofs;tab:;li $5,z;.word 0x7ffc,0x9000,0x1234,v,v-4;.word z,z-0x10,x*2,z,v+0x1234;.word z,z-0x10,x*2,z,v+0x1234;beq $9,$6,lab;nop;x=8;ofs=0x7ffc;SIZE=0x18000;w=8
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 536
 x=0x7ffc;w=0x10000;ofs=8;SIZE=0x100;v=w+0x12345;z=x*4;q=z;.word SIZE+0x1234;.float SIZE;lui $3,%hi(lab+4);addiu $3,$3,%lo(lab+4);tab:;l10:;.fill 3,4,q;.dword 0x9000+q;.word 4,v-0x10,v,SIZE*4,z-0x8000;lab:
   exit 0
   object 604
@@ -202,7 +201,7 @@ x=0x8000;w=0x8000;tab:;ofs=0x100;SIZE=0x18000;v=SIZE*8;lb $5,v+0x1234;q=ofs-4;la
   object 464
 lab:;z=SIZE;y=x;l2:;l3:;tab:;w=0x100;ofs=0x8000;x=0x10;SIZE=4
   exit 0
-  object 464
+  object 428
 v=w+100;z=w+0x40;q=0x20;sw $2,tab+4;bne $8,$3,lab;nop;ori $2,$6,SIZE;.dword q+4;.dword q+4;jal ext;nop;.word z;lb $9,SIZE*4($7);tab:;lab:;w=3;ofs=1;x=0x20;SIZE=1
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "SIZE=1"
   msg p.s(14) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "SIZE=1"
@@ -214,7 +213,12 @@ x=8;w=5;ofs=8;SIZE=0x10;tab:;v=ofs+w;y=v-0x10;z=v-100;li $8,v;li $9,v+12;lab:
 z=SIZE+1;y=z*8;q=x;jal ext;nop;.word z+0x20;.word y+SIZE,z+12;tab:;.float z,z,5;li $7,q;lab:;.word ofs+4;li $5,q+3;.word y,q+12,z,z+3,4;.word 0x10,0x10,q,q+4,100;sh $7,q($4);.word q+16,x;w=3;x=0x40;ofs=3;SIZE=4
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word y+SIZE,z+12"
   msg p.s(10) : Error : Expression is self-referencing. In infinite loop., ".float z,z,5"
+  msg p.s(11) : Error : Expression is self-referencing. In infinite loop., "li $7,q"
+  msg p.s(14) : Error : Expression is self-referencing. In infinite loop., "li $5,q+3"
   msg p.s(15) : Error : Expression is self-referencing. In infinite loop., ".word y,q+12,z,z+3,4"
+  msg p.s(16) : Error : Expression is self-referencing. In infinite loop., ".word 0x10,0x10,q,q+4,100"
+  msg p.s(17) : Error : Expression is self-referencing. In infinite loop., "sh $7,q($4)"
+  msg p.s(18) : Error : Expression is self-referencing. In infinite loop., ".word q+16,x"
   exit 3
 q=w+x;v=(SIZE+16)*2;li $9,q-3;bne $6,$8,lab;nop;lab:;tab:;SIZE=1;w=12;ofs=0x40;x=1
   exit 0
@@ -246,7 +250,7 @@ lab:;y=3;z=12;la $5,y($2);tab:;.word 100,z,z-16,0x20,12;.half y*4,z*2,16;.half y
   object 548
 q=ofs+SIZE;v=SIZE;z=x+16;lab:;.word 8,3,q+3,0x20;.half 5,v,4,0x10;.fill 3,4,3;tab:;ofs=0x20;x=5;SIZE=3;w=100
   exit 0
-  object 564
+  object 492
 tab:;x=100;w=8;ofs=16;SIZE=1;y=1;z=5+w;q=x;v=z+0x40;lab:;.word z+0x10,w+4,z+1;sw $2,tab+0x20($9)
   exit 0
   object 544
@@ -290,7 +294,7 @@ y=3+w;q=ofs;v=100+y;z=SIZE+0x40;.word q;lw $2,ext+4;li $8,v+3;lb $4,ext+4($6);ta
   exit 3
 tab:;lab:;v=x+1;q=0x10000;.word q,ofs;z=SIZE;w=0x1234;SIZE=0x10000;x=0x1234;ofs=1
   exit 0
-  object 480
+  object 464
 tab:;z=w+12;q=SIZE-0x20;lab:;y=z+8;.float y+0x40,y;.half SIZE;sh $3,ext+0x10($8);w=4;SIZE=0x40;ofs=12;x=0x20
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".float y+0x40,y"
   exit 3

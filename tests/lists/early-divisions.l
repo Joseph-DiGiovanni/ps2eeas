@@ -144,19 +144,19 @@ l:z=y;.word 0*(q/0)
   msg p.s(3) : Error : Division by zero, ".word 0*(q/0)"
   exit 3
 z=y;y=z;.word z/0
-  msg p.s(4) : Error : Division by zero, ".word z/0"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word z/0"
   exit 3
 z=y;y=z;.word z/0+%hi(1.)
-  msg p.s(4) : Error : Division by zero, ".word z/0+%hi(1.)"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word z/0+%hi(1.)"
   exit 3
 z=y;y=z;.word z/0+(1
-  msg p.s(4) : Error : Division by zero, ".word z/0+(1"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word z/0+(1"
   exit 3
 z=y;y=z;.word 1/0+(1
   msg p.s(4) : Error : Division by zero, ".word 1/0+(1"
   exit 3
 z=y;y=z;.word z+1/0+(1
-  msg p.s(4) : Error : Division by zero, ".word z+1/0+(1"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word z+1/0+(1"
   exit 3
 .word (0.5&1)/0
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, ".word (0.5&1)/0"

@@ -20,8 +20,8 @@
   msg p.s(5) : Error : Failed to evaluate "y", "l:nop"
   exit 3
 .file 1"a.c";y=l;l:nop
-  exit 0
-  object 736
+  msg p.s(5) : Error : Symbol y, set to another symbol, cannot be written to .mdebug, "l:nop"
+  exit 3
 .file 1"a.c";y=q+.;q=1
   exit 0
   object 632
@@ -41,8 +41,8 @@ y=.;q=1
   exit 0
   object 672
 y=l;l:nop
-  exit 0
-  object 776
+  msg p.s(4) : Error : Symbol y, set to another symbol, cannot be written to .mdebug, "l:nop"
+  exit 3
 y=q+.;q=1
   exit 0
   object 672
