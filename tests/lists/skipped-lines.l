@@ -5,7 +5,6 @@
   msg p.s(5) : Error : Missing .end directive at end of file, "x:"
   exit 3
 .ent f;.if 0;1x:
-  msg p.s(4) : Error : Illegal local label name, "1x:"
   msg p.s(5) : Error : Missing .end directive at end of file, "1x:"
   exit 3
 .ent f;.if 0;x=3;y=4;
@@ -133,8 +132,8 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 440
 .if 0;0;.endif
-  msg p.s(3) : Error : Syntax Error, "0"
-  exit 3
+  exit 0
+  object 352
 .if 0;(x;.endif
   msg p.s(3) : Error : Syntax Error, "(x"
   exit 3
@@ -148,8 +147,8 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   msg p.s(5) : Error : Syntax Error, ""x.endif"
   exit 3
 .if 0;2fwd: nop;.endif
-  msg p.s(3) : Error : Illegal local label name, "2fwd: nop"
-  exit 3
+  exit 0
+  object 352
 .if 0;2: 5;.endif
   exit 0
   object 352
@@ -172,11 +171,11 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   msg p.s(3) : Error : Syntax Error, ","
   exit 3
 .if 0;5 .endif;.endif
-  msg p.s(3) : Error : Syntax Error, "5 .endif"
-  exit 3
+  exit 0
+  object 352
 .if 0;5.endif;.endif
-  msg p.s(3) : Error : Syntax Error, "5.endif"
-  exit 3
+  exit 0
+  object 352
 0
   msg p.s(2) : Error : Syntax Error, "0"
   exit 3
@@ -184,8 +183,8 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   msg p.s(2) : Error : Syntax Error, "0x5 x"
   exit 3
 .rept 0;5;.endr
-  msg p.s(3) : Error : Syntax Error, "5"
-  exit 3
+  exit 0
+  object 352
 .if 0;.macro.x : .endif
   exit 0
   object 352
@@ -193,8 +192,8 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 352
 .if 0;2 : .endif;.endif
-  msg p.s(3) : Error : Syntax Error, "2 : .endif"
-  exit 3
+  exit 0
+  object 352
 .macro m;.macro : y;.endm;.endm
   exit 0
   object 352

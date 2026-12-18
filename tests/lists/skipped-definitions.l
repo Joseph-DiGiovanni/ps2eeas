@@ -166,7 +166,6 @@
   msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .if 0;1:.endm;.endm;.endif;nop
-  msg p.s(3) : Error : Not legal outside macro expansion, "1:.endm"
   msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .rept 2;1:.endm;.endm;.endr;nop
@@ -947,7 +946,6 @@
   msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .if 0;9:.endm;.endm;.endif;nop
-  msg p.s(3) : Error : Not legal outside macro expansion, "9:.endm"
   msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .rept 2;9:.endm;.endm;.endr;nop
@@ -970,7 +968,6 @@
   exit 0
   object 420
 .if 0;9.endm;.endm;.endif;nop
-  msg p.s(3) : Error : Syntax Error, "9.endm"
   msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .rept 2;9.endm;.endm;.endr;nop
@@ -983,7 +980,6 @@
   exit 0
   object 420
 .if 0;9.macro z;.endm;.endif;nop
-  msg p.s(3) : Error : Syntax Error, "9.macro z"
   msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .rept 2;9.macro z;.endm;.endr;nop

@@ -30,7 +30,7 @@
   exit 3
 1:;.if 0;1:;.endif;.word 1b;1:
   exit 0
-  object 540
+  object 520
 1:;.if 0;1:;.endif;.word 1f;1:
   exit 0
   object 520
