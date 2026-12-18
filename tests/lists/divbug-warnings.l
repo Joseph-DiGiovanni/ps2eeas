@@ -1,156 +1,157 @@
 f:;div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 436
 f: div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 436
 f:;nop;div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 440
 f:;nop;nop;div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 444
 b 1f;nop;div.s $f0,$f1,$f2;1:
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 432
 b 1f;div.s $f0,$f1,$f2;1:
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 428
 b 1f;f:;div.s $f0,$f1,$f2;1:
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 444
 b 1f;nop;f:;div.s $f0,$f1,$f2;1:
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 448
 f:;b 1f;nop;div.s $f0,$f1,$f2;1:
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 448
 f:;vdiv Q,$vf1x,$vf2y
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 436
 f:;  vdiv   Q,$vf1x,$vf2y
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 436
 f:;vsqrt Q,$vf1x
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 436
 f:;vrsqrt Q,$vf1x,$vf2y
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 436
 f:;sqrt.s $f0,$f1
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 436
 f:;rsqrt.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 436
 .set noreorder;f:;div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 436
 .set noreorder;b 1f;nop;div.s $f0,$f1,$f2;1:
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 428
 .set noreorder;b 1f;div.s $f0,$f1,$f2;1:
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 424
 .set noreorder;b 1f;.word 0;div.s $f0,$f1,$f2;1:
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 428
 f:;.set noreorder;b 1f;div.s $f0,$f1,$f2;1:
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 440
 mtc1 $2,$f1;f:;div.s $f0,$f1,$f1
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 444
 mtc1 $2,$f1;f:;nop;div.s $f0,$f1,$f1
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 444
 f:;mtc1 $2,$f1;div.s $f0,$f1,$f1
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 444
 mtc1 $2,$f1;div.s $f0,$f1,$f1
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 428
 f:;.byte 0;div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 440
 f:;.word 0;div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 440
 .data;f:;.text;div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 436
 f:;div.s $f0,$f1,$f2;g:;div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 460
 f:;div.s $f0,$f1,$f2;f2:;b f2;div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 488
 f:;li.s $f0,1.0;div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 444
 .set nomacro;f:;div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 436
 .set nomacro;nop;f:;div.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 440
 .set nomacro;b 1f;nop;f:;div.s $f0,$f1,$f2;1:
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 448
 .set nomacro;nop;f:;div.s $f0,$f1,$f2,$f3
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(5) : error: Illegal addressing mode, "div.s"
   exit 3
 f:;div.s $f0,$f1,$f2 junk
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Unexpected text at end of line, "div.s"
   exit 3
 f:;div.s $f0,$f1
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 436
 f:;div.s $f0,$f1,$f2,$f3
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Illegal addressing mode, "div.s"
   exit 3
 f:;div.s $f0,$f1,x
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Illegal addressing mode, "div.s"
   exit 3
 f:;div.s $f0,$f1,1+
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Unexpected end of line in expression, "div.s"
   exit 3
 f:;div.s $f0,$f1,$2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Illegal addressing mode, "div.s"
   exit 3
 f:;div.s $f0
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Illegal addressing mode, "div.s"
   exit 3
 f:;div.s
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Unexpected end of line in expression, "div.s"
   exit 3
 f:;div.s $f0,$f1,(
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Unexpected end of line in expression, "div.s"
   exit 3
 f:;div.s $f0,$f1,$f2,
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Unexpected end of line in expression, "div.s"
   exit 3
 f:;div.s $f0,$at,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : warning: Use of AT register, "div.s"
+  msg p.s(3) : error: Illegal addressing mode, "div.s"
   exit 3
 f:;div.s $f0,$f1,%hi(x)
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Illegal addressing mode, "div.s"
   exit 3
 f:;sqrt.s $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Illegal addressing mode, "sqrt.s"
   exit 3
 f:;vdiv Q,$vf1,$vf2y
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Only one field may be specified, "vdiv Q,$vf1,$vf2y"
   exit 3
 f:;vdiv Q,$vf1x,$vf2y,junk
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Unexpected text at end of line, "vdiv Q,$vf1x,$vf2y,junk"
   exit 3
 f:;div.d $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Illegal format specified, "div.d"
   exit 3
 f:;div $2,$3
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
-  exit 3
+  exit 0
+  object 468
 f:;div.x $f0,$f1,$f2
-  msg (COMMAND LINE) : error: Error in command line option "-Wdivbug-on -o p.o p.s"
+  msg p.s(3) : error: Illegal format specified, "div.x"
   exit 3
