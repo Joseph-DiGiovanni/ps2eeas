@@ -29,17 +29,22 @@ xor $2,$3,r
   exit 0
   object 508
 .data;.space -1
+  msg Second pass... patching
   msg p.s(3) : Error : Error writing output file. Disk full?
   exit 3
 .space -1
+  msg Second pass... patching
   msg p.s(2) : Error : Error writing output file. Disk full?
   exit 3
 .sdata;.space -1
+  msg Second pass... patching
   msg p.s(3) : Error : Error writing output file. Disk full?
   exit 3
 .data;.space 0x80000000;.word 1
+  msg Second pass... patching
   msg p.s(3) : Error : Error writing output file. Disk full?
   exit 3
 nop;.data;.space -2;.text;nop
+  msg Second pass... patching
   msg p.s(4) : Error : Error writing output file. Disk full?
   exit 3

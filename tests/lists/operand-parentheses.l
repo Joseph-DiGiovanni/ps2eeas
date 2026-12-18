@@ -179,6 +179,7 @@ lqc2 $vf1,($3)x
   msg p.s(2) : Error : Unexpected text at end of line, "lqc2 $vf1,($3)x"
   exit 3
 lqc2 $vf1,($3)+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

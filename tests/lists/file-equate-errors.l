@@ -357,6 +357,7 @@ x=y;y=$3;w=w;.word w;sw $2,-x($3)
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "sw $2,-x($3)"
   exit 3
 x=y;y=$3;sw $2,-x($3)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -379,15 +380,18 @@ x=y;y=$3;addu $2,x,x;y=$4;addu $2,x,x
   exit 0
   object 424
 x=y;y=$3;.file 1"a";.file 2"b";.word x
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;.file 1"a";.file 2"b";y=5;.word x
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;y=5;.word x
   exit 0
   object 420
 x=y;y=$3;.file 1"a";.file 2"b";y=q;.word x
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 w=w;x=y;y=$3;.file 1"";.file 1;.word -x
@@ -438,6 +442,7 @@ x=y;y=$3;w=w;.file 1"";.word w;.word -x;.file 1
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 x=y;y=$3;x=x;.file 1"";.file 1;.word -x
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;w=w;.file 1"";.file 1;.globl x;.word -x

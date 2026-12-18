@@ -12,24 +12,31 @@ add $1,$1x,$1
   msg p.s(2) : Error : Illegal addressing mode, "add $1,$1x,$1"
   exit 3
 b (0x10000000000000000/1)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b 0x10000000000000000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b -0x10000000000000000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b (1<<65)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b (1<<66)+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b (1<<63)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b (1<<40)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 jal (0x10000000000000000/-1)
@@ -90,6 +97,7 @@ bne $2, !(340282366920938463463374607431768210584),.
   msg p.s(3) : Error : Macro expansion is disabled, "bne $2, 1<<100,."
   exit 3
 beqz $2,1<<100
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;.set noat;b 1f;dsrl32 $5,ext+4;1:
@@ -279,6 +287,7 @@ jal (~((0x10000000000000000/-1)))%((18446744073709551330)/(0x2))
   exit 0
   object 436
 uld $2,%hi(ext)($gp)
+  msg Second pass... patching
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;nop;j ~(0x10000000000000000/1)

@@ -1,16 +1,21 @@
 .word $1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half $at
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword $sp
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word $f1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word $zero
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word $kt0
@@ -20,18 +25,23 @@
   exit 0
   object 496
 .word $1+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 4+$1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word $1-$1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$1;.word x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$1+4;.word x
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 lui $2,$1
@@ -42,6 +52,7 @@ li $2,$ra
   msg p.s(2) : Error : Illegal addressing mode, "li $2,$ra"
   exit 3
 li $2,$1+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -64,6 +75,7 @@ lw $2,$f1($3)
   msg p.s(2) : Error : Illegal index register specified, "lw $2,$f1($3)"
   exit 3
 lw $2,$1+4($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -71,6 +83,7 @@ j $f1
   msg p.s(2) : Error : Illegal addressing mode, "j $f1"
   exit 3
 j $1+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b $1
@@ -81,9 +94,11 @@ beq $2,$3,$31
   msg p.s(2) : Error : Illegal addressing mode, "beq $2,$3,$31"
   exit 3
 vcallms $1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 vcallms $sp+8
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sll $2,$3,$1

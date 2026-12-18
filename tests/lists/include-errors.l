@@ -78,6 +78,7 @@ bad;.ifndef d;d=1;.include "p.s";.endif
   msg p.s(2) : Error : Unrecognised opcode "bad", "bad"
   exit 3
 .ifndef d;d=1;.include "p.s";.endif;.word q-3-w
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3

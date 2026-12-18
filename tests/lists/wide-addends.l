@@ -23,15 +23,19 @@
   exit 0
   object 500
 .dword y+0xffffffffffffffff8000000000000000
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword y+0xffffffffffffffff80000000ffffffff
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword y+0xffffffffffffffffffffffff00000000
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword y+0xffffffffffffffffffffffff7fffffff
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword y+0xffffffffffffffffffffffff80000000
@@ -41,6 +45,7 @@
   exit 0
   object 500
 .dword y+0xffffffffffffffff8000000080000000
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword y+0xffffffffffffffff7fffffff80000000
@@ -368,27 +373,33 @@
   exit 0
   object 492
 .half y+0xffffffffffffffff0000000080000000
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 lw $2,y+0xffffffffffffffff0000000000000005
   exit 0
   object 504
 x=0x10000000000000005;.dword y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x10000000000000005;.word y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x10000000000000005;.dword y+x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x10000000000000005;.octa -x
   exit 0
   object 436
 x=0xffffffffffffffff0000000000000005;.dword y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0xffffffffffffffff0000000000000005;.word y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0xffffffffffffffff0000000000000005;.dword y+x
@@ -398,24 +409,30 @@ x=0xffffffffffffffff0000000000000005;.octa -x
   exit 0
   object 436
 x=0x7fffffff00000005;.dword y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x7fffffff00000005;.word y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x7fffffff00000005;.dword y+x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x7fffffff00000005;.octa -x
   exit 0
   object 436
 x=0xffffffff80000005;.dword y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0xffffffff80000005;.word y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0xffffffff80000005;.dword y+x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0xffffffff80000005;.octa -x
@@ -446,12 +463,15 @@ x=0x80000000000000000000000000000000;.octa -x
   exit 0
   object 436
 x=0xfffffffffffffffb;.dword y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0xfffffffffffffffb;.word y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0xfffffffffffffffb;.dword y+x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0xfffffffffffffffb;.octa -x
@@ -464,6 +484,7 @@ x=0x1000000020000000300000004;.word y-x
   exit 0
   object 492
 x=0x1000000020000000300000004;.dword y+x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x1000000020000000300000004;.octa -x
@@ -476,18 +497,22 @@ x=0x1ffffffffffffffffffffff04;.word y-x
   exit 0
   object 492
 x=0x1ffffffffffffffffffffff04;.dword y+x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0x1ffffffffffffffffffffff04;.octa -x
   exit 0
   object 436
 x=0xfffffffffffffffeffffff04;.dword y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0xfffffffffffffffeffffff04;.word y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0xfffffffffffffffeffffff04;.dword y+x
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 x=0xfffffffffffffffeffffff04;.octa -x
@@ -590,9 +615,11 @@ a: \; .word 1
   exit 0
   object 420
 .word 0xffffffffffff8000+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0xffffffffffff8000/1+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0xffffffffffff8000/2+w
@@ -605,9 +632,11 @@ a: \; .word 1
   exit 0
   object 492
 .word 0x7fffffffffffffff/0x10000+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0x7fffffffffffffff/0xffff+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0xffffffffffffffff/2+w
@@ -620,24 +649,31 @@ a: \; .word 1
   exit 0
   object 492
 .word 0xffffffffffffffff*1+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0xffffffffffffffff*2+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0xffffffffffff8000-1+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0xffffffffffff8000%0xffff+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0xffffffffffff8000>>4+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word (0xffffffffffff8000>>4)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word (0xffffffffffff8000/0xffff)-w
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (0xffffffffffff8000/0xffff)
@@ -653,10 +689,12 @@ a: \; .word 1
   exit 0
   object 492
 li $2,0xffffffffffff8000/0xffff+w
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lui $2,%hi(0xffffffffffff8000/0xffff+w)
+  msg Second pass... patching
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 .quad 0xffffffffffff8000/0xffff
@@ -666,9 +704,11 @@ lui $2,%hi(0xffffffffffff8000/0xffff+w)
   exit 0
   object 492
 .word 0xffffffffffff8000/0xffff+1+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0x12345678900/0x10+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0x12345678900/0x1000+w
@@ -690,6 +730,7 @@ lui $2,%hi(0xffffffffffff8000/0xffff+w)
   exit 0
   object 492
 .word 0x1000000000000/3+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0x1000000000000/0x30000+w
@@ -714,21 +755,27 @@ lui $2,%hi(0xffffffffffff8000/0xffff+w)
   exit 0
   object 500
 .dword 0xffffffffffff8000/0xffff+w+1
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword 0xffffffffffff8000/0xffff+w-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword w-1+0xffffffffffff8000/0xffff
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword w+1+0xffffffffffff8000/0xffff
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword 0xffffffffffff8000/0xffff+1+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword 0xffffffffffff8000/0xffff-1+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword 0xffffffffffff8000/0xffff*1+w
@@ -765,9 +812,11 @@ lui $2,%hi(0xffffffffffff8000/0xffff+w)
   exit 0
   object 492
 .word 0xffffffffffff8000/0xffff+l-l;l:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword 0xffffffffffff8000/0xffff+l-l;l:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word y+w;y=0xffffffffffff8000/0xffff
@@ -783,6 +832,7 @@ y=0xffffffffffff8000/0xffff;.dword w+y
   exit 0
   object 500
 y=0xffffffffffff8000/0xffff+w;.dword y
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 .word 0xffffffffffff8000/x+w;x=0xffff
@@ -813,6 +863,7 @@ y=0xffffffffffff8000/0xffff+w;.dword y
   exit 0
   object 428
 .dword 0x8000000000000000/1+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword 0x8000000000000000/2+w
@@ -840,12 +891,15 @@ y=0xffffffffffff8000/0xffff+w;.dword y
   exit 0
   object 500
 .dword 0x10000000000000001+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword 0x10000000080000000+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword 0x1000000007fffffff+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword (0xffffffffffff8000&0xf)+w
@@ -867,33 +921,43 @@ y=0xffffffffffff8000/0xffff+w;.dword y
   exit 0
   object 500
 .dword (0xffffffffffff8000>>16)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword (0xffffffffffff8000-0xffffffffffff7000)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword (0xffffffffffff8000-0xfffffffe00000000)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword (0xffffffffffff8000-0xfffffffeffff8000)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword (0xffffffffffff8000-0xffffffff00008000)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword (0xffffffffffff8000-0xffffffffffff8001)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword (0xfffffffffffffffff-0xfffffffffffffffff)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword -0xffffffffffff8000+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword -0xffffffffffffffff+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .dword 0xffffffffffffffff+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word (0xffffffffffff8000&0xffffffff)+w
@@ -903,15 +967,19 @@ y=0xffffffffffff8000/0xffff+w;.dword y
   exit 0
   object 492
 .half (0xffffffffffff8000&0xffff0000)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .half (0xffffffffffff8000&0x1ffff)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .half (0x8000000000000000|0x1ffff)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .byte (0xffffffffffff8000&0xffffffff)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word w-(0xffffffffffff8000&0xffffffff)
@@ -927,21 +995,27 @@ y=0xffffffffffff8000/0xffff+w;.dword y
   exit 0
   object 492
 .word (0xffffffffffff8000|0x80000001)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0xffffffff80008000+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0xffffffff7fff8000+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0x180000000+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0x1ffffffff+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0xffffffff80000000+w
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 lui $2,(0xffffffffffff8000&0xffffffff)+w
@@ -966,6 +1040,7 @@ la $2,(0xffffffffffff8000&0xffffffff)+w
   exit 0
   object 504
 li $2,(0xffffffffffff8000&0xffffffff)+w
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -979,14 +1054,17 @@ lw $2,w-(0xffffffffffff8000&0xffffffff)
   exit 0
   object 504
 j w+(0xffffffffffff8000&0xffffffff)
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 jal w+(0xffffffffffff8000&0xf)
   exit 0
   object 496
 b w+(0xffffffffffff8000&0xffffffff)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b w+(0xffffffffffff8000&0xf)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

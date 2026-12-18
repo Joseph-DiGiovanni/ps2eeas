@@ -50,6 +50,7 @@ t=(x)+1;x=5;z=z+1;.file 1;.file 1;.word t
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=(x)+1;x=5;z=z+1;.file 1;.word t
+  msg Second pass... patching
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 t=(x)+1;x=5;z=z+1;.file 1;.file 1;.file 1;.word t
@@ -73,6 +74,7 @@ t=(x)+1;x=5;.word t;z=z+1;.word z;.file 1;.word t
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word t"
   exit 3
 t=(x)+1;x=5;z=z+1;.file 1;.word t;.word t
+  msg Second pass... patching
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=z+1;t=(x)+1;x=5;.file 1;.file 1;.word t
@@ -80,6 +82,7 @@ z=z+1;t=(x)+1;x=5;.file 1;.file 1;.word t
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word t"
   exit 3
 z=z+1;t=(x)+1;x=5;.file 1;.word t
+  msg Second pass... patching
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=z+1;t=(x)+1;x=5;.word z;.file 1;.word t
@@ -93,6 +96,7 @@ t=x;x=5;z=z+1;.file 1;.file 1;.word t
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=x;x=5;z=z+1;.file 1;.word t
+  msg Second pass... patching
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 t=x+1;x=5;z=z+1;.file 1;.file 1;.word x
@@ -208,10 +212,12 @@ x=y;.word x-y;.file 1 "";y=1;.file 2 "";y=2;.word x-y
   exit 0
   object 404
 x=y;addiu $2,$3,x;.file 1 "";y=1;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 408
 x=y;lw $2,x($3);.file 1 "";y=1;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 408
@@ -219,6 +225,7 @@ x=y;.byte x;.half x;.dword x;.file 1 "";y=1;.file 2 "";y=2
   exit 0
   object 412
 x=y;la $2,x;.file 1 "";y=1;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 404
@@ -226,6 +233,7 @@ x=y;.word %lo(x);.file 1 "";y=1;.file 2 "";y=2
   exit 0
   object 400
 x=y;b x;.file 1 "";y=1;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.file 1 "";y=.;.file 2 "";nop
@@ -244,6 +252,7 @@ x=y;.word x;.file 1 "";y=1.5;.file 2 "";y=2
   exit 0
   object 400
 x=y;.word x;.file 1 "";y=$3;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.globl x;.file 1 "";y=1;.file 2 "";y=2
@@ -271,13 +280,16 @@ x=y;.word 3;.file 1 "";y=$3;.file 2 "";z=z+1;.word z;.word x
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 x=y;w=x;.word w;.file 1 "";y=$3;.file 2 "";y=2;addu $2,$3,w
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;addiu $2,$3,x;.file 1 "";y=$3;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x+1;.file 1 "";y=$3;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.file 1 "";y=$3;y=2;.file 2 ""
@@ -335,6 +347,7 @@ t=(x)+1;x=5;z=z+1;.file 1;.file 1;.word t
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=(x)+1;x=5;z=z+1;.file 1;.word t
+  msg Second pass... patching
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 t=(x)+1;x=5;z=z+1;.file 1;.file 1;.file 1;.word t
@@ -358,6 +371,7 @@ t=(x)+1;x=5;.word t;z=z+1;.word z;.file 1;.word t
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word t"
   exit 3
 t=(x)+1;x=5;z=z+1;.file 1;.word t;.word t
+  msg Second pass... patching
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=z+1;t=(x)+1;x=5;.file 1;.file 1;.word t
@@ -365,6 +379,7 @@ z=z+1;t=(x)+1;x=5;.file 1;.file 1;.word t
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word t"
   exit 3
 z=z+1;t=(x)+1;x=5;.file 1;.word t
+  msg Second pass... patching
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=z+1;t=(x)+1;x=5;.word z;.file 1;.word t
@@ -378,6 +393,7 @@ t=x;x=5;z=z+1;.file 1;.file 1;.word t
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=x;x=5;z=z+1;.file 1;.word t
+  msg Second pass... patching
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 t=x+1;x=5;z=z+1;.file 1;.file 1;.word x
@@ -493,10 +509,12 @@ x=y;.word x-y;.file 1 "";y=1;.file 2 "";y=2;.word x-y
   exit 0
   object 404
 x=y;addiu $2,$3,x;.file 1 "";y=1;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 408
 x=y;lw $2,x($3);.file 1 "";y=1;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 408
@@ -504,6 +522,7 @@ x=y;.byte x;.half x;.dword x;.file 1 "";y=1;.file 2 "";y=2
   exit 0
   object 412
 x=y;la $2,x;.file 1 "";y=1;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 404
@@ -511,6 +530,7 @@ x=y;.word %lo(x);.file 1 "";y=1;.file 2 "";y=2
   exit 0
   object 400
 x=y;b x;.file 1 "";y=1;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.file 1 "";y=.;.file 2 "";nop
@@ -529,6 +549,7 @@ x=y;.word x;.file 1 "";y=1.5;.file 2 "";y=2
   exit 0
   object 400
 x=y;.word x;.file 1 "";y=$3;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.globl x;.file 1 "";y=1;.file 2 "";y=2
@@ -556,13 +577,16 @@ x=y;.word 3;.file 1 "";y=$3;.file 2 "";z=z+1;.word z;.word x
   msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 x=y;w=x;.word w;.file 1 "";y=$3;.file 2 "";y=2;addu $2,$3,w
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;addiu $2,$3,x;.file 1 "";y=$3;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x+1;.file 1 "";y=$3;.file 2 "";y=2
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.file 1 "";y=$3;y=2;.file 2 ""

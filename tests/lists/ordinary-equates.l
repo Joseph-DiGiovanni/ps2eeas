@@ -20,6 +20,7 @@ x=1;w=0x20;tab:;ofs=0x20;SIZE=3;q=3;v=SIZE*8;lab:;.word v+0x10,q,0x20,q-5;.half 
   exit 0
   object 476
 v=SIZE;z=0x10+x;lab:;q=v+0x20;addiu $7,$6,z;tab:;w=4;SIZE=12;x=1;ofs=1
+  msg Second pass... patching
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 468
@@ -54,6 +55,7 @@ y=(SIZE+0x20)*4;q=1;lab:;z=q+3;.word 0x40,z+4;v=ofs-8;lw $5,ext+4;lw $5,ext+4;ta
   exit 0
   object 584
 q=SIZE+1;z=q+0x40;.float w;lui $3,%hi(lab+4);lw $9,%lo(lab+4)($3);lb $7,q;.if 1;.word z,12;.else;.word 8;.endif;bne $6,$8,lab;nop;.word 1,z,ofs+16,5;.word 1,z,ofs+16,5;lab:;tab:;lui $8,%hi(tab);sw $7,%lo(tab)($8);w=0x40;x=0x20;SIZE=100;ofs=0x40
+  msg Second pass... patching
   msg p.s(20) : Error : Failed to evaluate "q"
   exit 3
 x=0x20;w=3;ofs=4;SIZE=0x20;y=0x40;tab:;z=0x10+ofs;lab:;.half 12,y,z
@@ -78,6 +80,7 @@ x=5;w=5;ofs=12;SIZE=3;v=(w+4)*2;.word v,v+12,12;beq $9,$7,lab;nop;lab:;.word v+0
   exit 0
   object 696
 q=x+100;z=q+5;tab:;l2:;beq $6,$2,lab;nop;lab:;x=0x20;w=1;SIZE=16;ofs=0x40
+  msg Second pass... patching
   msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
 v=SIZE+0x10;z=0x10+x;li $6,z;.float v;lb $2,z+0x10000($6);.word 1,8,x+1,z+0x12345,0x12345;tab:;lab:;sd $5,tab+4($4);.word z;.word 0x12345,w,v;x=0x10000;ofs=4;w=0x10;SIZE=0x100
@@ -90,6 +93,7 @@ q=x;v=ofs+0x10;lab:;y=w;li $7,v+8;.float q+3,y;li $2,v+3;tab:;lui $7,%hi(tab);lw
   exit 0
   object 556
 y=w-4;bne $9,$5,lab;nop;.word y*4,y+16;lab:;.word y*4,y+16;sh $6,y+4($4);q=x;lui $3,%hi(ext+100);lw $5,%lo(ext+100)($3);li $7,y*4;.word y,q,ofs+0x10,1;tab:;.word y,q,ofs+0x10,1;.word y,16;.word y,4;l12:;l13:;.word 100,q;lui $9,%hi(q*4);lw $8,%lo(q*4)($9);.word y,1+ofs,0x20,1+w,q+0x40;w=4;ofs=8;x=8;SIZE=0x20
+  msg Second pass... patching
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(21) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
@@ -98,6 +102,7 @@ x=1;w=3;ofs=12;SIZE=4;y=w+x;tab:;lab:;z=(x+4)*2;v=y+3;.word v-8;lhu $6,ofs-8;q=S
   exit 0
   object 464
 q=ofs+0x7ffc;v=w-0x12345;y=SIZE*4;lab:;.word v*2;li $9,0x1234+v;.word 0x12345,v+0x10,q*4,ofs,w;.word 0x12345,v+0x10,q*4,ofs,w;tab:;l7:;z=v+0x10000;SIZE=0x10000;w=4;ofs=0x10000;x=0x10
+  msg Second pass... patching
   msg p.s(7) : Error : Value out of range
   exit 3
 lab:;v=ofs;z=ofs;tab:;li $5,z;.word 0x7ffc,0x9000,0x1234,v,v-4;.word z,z-0x10,x*2,z,v+0x1234;.word z,z-0x10,x*2,z,v+0x1234;beq $9,$6,lab;nop;x=8;ofs=0x7ffc;SIZE=0x18000;w=8
@@ -127,6 +132,7 @@ x=5;w=100;lab:;ofs=1;tab:;SIZE=5;v=x+16;z=v+0x40;q=x*2;li $7,z-4;.word q;.word q
   exit 0
   object 548
 z=w+5;lab:;li $2,z;lui $9,%hi(z+SIZE);lw $8,%lo(z+SIZE)($9);.word SIZE,z;q=x-8;.word 5,q,q+x,z;.word SIZE,q;.word SIZE,q;tab:;v=q+z;.half z+0x10,v;ofs=3;w=0x40;x=0x40;SIZE=0x20
+  msg Second pass... patching
   msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 516
@@ -137,10 +143,12 @@ x=8;w=0x40;ofs=0x10;SIZE=100;tab:;y=ofs+x;lab:;z=4;.half y-12,z;.word z,y+16,0x1
   exit 0
   object 492
 q=w+0x10000;y=SIZE*8;li $6,q;li $6,q;.word q,y;lui $3,%hi(w+0x10000);addiu $3,$3,%lo(w+0x10000);jal lab;nop;.word y;.word q+0x1234,8,y,q,0x10;la $6,x-0x100;lab:;tab:;z=SIZE+0x9000;SIZE=4;x=4;w=0x10;ofs=8
+  msg Second pass... patching
   msg p.s(13) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 588
 tab:;v=(x+0x1234)*2;q=w+0x7ffc;lab:;li $9,x+0x10;la $6,q;x=0x10;ofs=0x10000;w=1;SIZE=0x8000
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 472
@@ -160,6 +168,7 @@ x=0x9000;tab:;w=1;ofs=0x7ffc;SIZE=0x10;y=x+0x10000;.word y,y,y;beq $6,$6,lab;nop
   exit 0
   object 492
 v=ofs*2;li $4,v+0x10;li $4,v+0x10;lab:;tab:;la $8,v+100;.word v*4,0x10,v+3;w=5;x=12;SIZE=12;ofs=0x10
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 492
@@ -203,6 +212,7 @@ lab:;z=SIZE;y=x;l2:;l3:;tab:;w=0x100;ofs=0x8000;x=0x10;SIZE=4
   exit 0
   object 428
 v=w+100;z=w+0x40;q=0x20;sw $2,tab+4;bne $8,$3,lab;nop;ori $2,$6,SIZE;.dword q+4;.dword q+4;jal ext;nop;.word z;lb $9,SIZE*4($7);tab:;lab:;w=3;ofs=1;x=0x20;SIZE=1
+  msg Second pass... patching
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(14) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
@@ -236,10 +246,12 @@ x=0x12345;w=8;ofs=0x18000;lab:;SIZE=0x8000;tab:;z=4+x;q=SIZE-0x12345;y=z+8;li $2
   exit 0
   object 472
 v=x*8;tab:;li $7,v+0x10000;sh $5,v;li $6,v;lab:;lui $6,%hi(tab+4);addiu $6,$6,%lo(tab+4);.word 0x7ffc,0x18000,0x10,w;SIZE=0x1234;x=0x10;ofs=1;w=0x1234
+  msg Second pass... patching
   msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 568
 v=ofs+0x20;li $2,v;tab:;addu $8,$8,v+0x40;lab:;sw $3,tab+4($9);w=0x40;ofs=8;SIZE=12;x=0x20
+  msg Second pass... patching
   msg p.s(7) : Error : Failed to evaluate "v"
   exit 3
 tab:;x=1;lab:;w=0x10;ofs=0x1234;SIZE=0x8000;z=ofs-0x1234;v=x+4;li $5,z+0x1234;.word v+0x18000,0x12345,0x8000,0x7ffc;.word v+0x18000,0x12345,0x8000,0x7ffc
@@ -255,10 +267,12 @@ tab:;x=100;w=8;ofs=16;SIZE=1;y=1;z=5+w;q=x;v=z+0x40;lab:;.word z+0x10,w+4,z+1;sw
   exit 0
   object 544
 y=ofs+x;v=x+8;.fill 2,4,y*4;l3:;lb $5,lab+0x10000;lab:;la $6,lab+4($6);z=0x1234+w;tab:;la $8,z;ofs=0x18000;x=0x8000;w=1;SIZE=1
+  msg Second pass... patching
   msg p.s(11) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 588
 lab:;v=ofs-0x10;y=ofs+3;q=SIZE;li $7,v-100;.word 5,v,100;tab:;w=3;SIZE=0x10;x=1;ofs=8
+  msg Second pass... patching
   msg p.s(6) : Error : Value out of range
   exit 3
 x=12;tab:;w=1;ofs=3;SIZE=0x40;q=12+w;lab:;z=ofs+4;y=q*8;li $5,q+12;.half 5,y+1,q,1;.dword y
@@ -274,6 +288,7 @@ x=0x10;w=8;lab:;ofs=0x7ffc;SIZE=0x7ffc;v=ofs-0x12345;z=0x100+x;q=v+SIZE;.word 0x
   exit 0
   object 616
 z=ofs+4;q=w;v=x*4;y=z+1;bne $8,$9,lab;nop;tab:;lab:;ofs=0x20;SIZE=0x10;x=0x20;w=0x40
+  msg Second pass... patching
   msg p.s(6) : Error : Failed to evaluate "z"
   exit 3
 tab:;z=(ofs+12)*2;q=z-3;lab:;sh $4,tab+0x10($4);.word 1,z,q,8,z;la $9,tab+0x20;.byte q*2,4,100,z;lui $3,%hi(lab+8);lw $5,%lo(lab+8)($3);li $2,q;w=0x20;ofs=16;x=8;SIZE=5
@@ -305,6 +320,7 @@ lab:;z=ofs+ofs;tab:;q=SIZE+0x7ffc;.word x;sd $9,ext+0x10000;w=0x7ffc;ofs=0x100;x
   exit 0
   object 552
 v=0x10+SIZE;tab:;lab:;q=v;.float 1,v,q+0x18000;.float 1,v,q+0x18000;y=SIZE+0x1234;x=1;ofs=0x18000;w=0x1234;SIZE=0x18000
+  msg Second pass... patching
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.

@@ -30,6 +30,7 @@ x=1;l:q=0d-;.word 2;.word q
   msg p.s(3) : Error : Unrecognised opcode "q", "l:q=0d-"
   exit 3
 x=1;l: .float 0F-inf
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .fail (1e400-1e400);x=0
@@ -81,6 +82,7 @@ x=1;l:.word 00fnan
   msg p.s(3) : Error : Illegal local label name, "l:.word 00fnan"
   exit 3
 x=1;l: .float 0f
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.space 0g-1ex
@@ -127,6 +129,7 @@ x=1;l:.word 2*0e.5+1
   exit 0
   object 436
 x=1;l:.word foo+0F -x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l: .float 0R-$3
@@ -261,6 +264,7 @@ x=1;l:.word 2*0d-+x+1
   exit 0
   object 436
 x=1;l:lw $2,%lo(0E-e5)($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.word 0p.
@@ -342,18 +346,21 @@ x=1;l: .float 0s- x
   msg p.s(3) : Error : Unexpected text at end of line, "l: .float 0s- x"
   exit 3
 x=1;l: .float 0r-l
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:q=0g-1.5.5;.word q
   msg p.s(3) : Error : Unrecognised opcode "q", "l:q=0g-1.5.5"
   exit 3
 x=1;l: .float 00f-1e5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;j (1e400/1e400)
   msg p.s(3) : Error : Value out of range, "j (1e400/1e400)"
   exit 3
 x=1;l:.word 2*0F-e5+1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l: .float 0w--x
@@ -369,6 +376,7 @@ x=1;l:.word 2*0d-~1+1
   exit 0
   object 436
 x=1;l: .float 00f-l
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 0d+x;x=5
@@ -418,9 +426,11 @@ x=1;l:.double 0e-1x
   msg p.s(3) : Error : Unexpected text at end of line, "l:.double 0e-1x"
   exit 3
 x=1;l:.word 2*0f++1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.word 0b-l
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.word 0q-_
@@ -433,6 +443,7 @@ x=1;l:.double 0E_
   msg p.s(3) : Error : Unexpected text at end of line, "l:.double 0E_"
   exit 3
 x=1;l:lw $2,%lo(0D-.x)($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.word 0E$
@@ -442,6 +453,7 @@ x=1;l: .float 0l-\n
   msg p.s(3) : Error : Unexpected text at end of line, "l: .float 0l-\n"
   exit 3
 x=1;l:.double 0E-nan
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l: .float 0p-(1)
@@ -466,6 +478,7 @@ x=1;l: .float 0be5
   msg p.s(3) : Error : Illegal local label name, "l: .float 0be5"
   exit 3
 x=1;l:.double 0g-.x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.space 0E-%lo(5)
@@ -487,6 +500,7 @@ x=1;l: .float 0d$-x
   msg p.s(3) : Error : Unexpected text at end of line, "l: .float 0d$-x"
   exit 3
 x=1;l: .float 0E-.
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.if 0e-.5;.word 7;.endif
@@ -500,9 +514,11 @@ x=1;l:.space 0f-_
   msg p.s(3) : Error : Constant integer expression required, "l:.space 0f-_"
   exit 3
 x=1;l:.word 0F-e5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.word 0G-_
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.word 2*0g5+1
@@ -518,12 +534,14 @@ x=1;.word 0||(1e400*0.0)
   msg p.s(3) : Error : Syntax error in expression, ".word 0||(1e400*0.0)"
   exit 3
 x=1;l: .float 00f-1f
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.word foo+0F*x
   exit 0
   object 512
 x=1;l:.word foo+0E-x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:li $2,0F-+x
@@ -569,6 +587,7 @@ x=1;l: .float 0R*x
   msg p.s(3) : Error : Unexpected text at end of line, "l: .float 0R*x"
   exit 3
 x=1;l:.word foo+0e-%lo(5)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (1e400-1e400)*x;x=1
@@ -602,6 +621,7 @@ x=1;l: .float 0i-l
   msg p.s(3) : Error : Unexpected text at end of line, "l: .float 0i-l"
   exit 3
 x=1;l:.word 0b-$3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.if 0Fnan;.word 7;.endif
@@ -646,6 +666,7 @@ x=1;l:.word 2*0F$-x+1
   msg p.s(3) : Error : Unexpected text at end of line, "l:.word 2*0F$-x+1"
   exit 3
 x=1;l:.double 0f-e5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.word 0binf
@@ -696,6 +717,7 @@ x=1;l:.word foo+0d-1f
   msg p.s(2) : Error : Can't use remainder operator with floating point operands, ".word 7%3e38"
   exit 3
 x=1;l:.word 2*0D-$3+1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:li $2,0d -x
@@ -720,6 +742,7 @@ x=1;l: .float 0w_
   msg p.s(3) : Error : Unexpected text at end of line, "l: .float 0w_"
   exit 3
 x=1;l:.word 2*0E-.+l+1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.word foo+0D$-x
@@ -759,6 +782,7 @@ x=1;l:.word 2*0d.x+1
   msg p.s(3) : Error : Unexpected text at end of line, "l:.word 2*0d.x+1"
   exit 3
 x=1;l: .float 1f-1f
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .double 1.5d-400
@@ -799,6 +823,7 @@ x=1;l:.if 0D-(1);.word 7;.endif
   exit 0
   object 420
 x=1;l: .float 00f-foo
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l: .float 0p-~1
@@ -830,6 +855,7 @@ x=1;l:q=0E-1e5;.word q
   msg p.s(3) : Error : Unrecognised opcode "q", "l:q=0E-1e5"
   exit 3
 x:.word x+1e39-x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l: .float 0w-;.word 2
@@ -848,6 +874,7 @@ x=1;l: .float 0w-.x
   msg p.s(3) : Error : Unexpected text at end of line, "l: .float 0w-.x"
   exit 3
 x=1;l:.word foo+0g -x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;.space (1e400*0.0)
@@ -876,6 +903,7 @@ x=1;l:.word 0q.5
   msg p.s(3) : Error : Unexpected text at end of line, "l:.word 0q.5"
   exit 3
 x=1;l:.word foo+0d-l
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=1;l:.word 0b-1

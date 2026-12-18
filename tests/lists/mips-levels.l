@@ -637,6 +637,7 @@ cvt.l.w ;nop
   msg p.s(5) : Error : Illegal format specified, "nmsub.ps"
   exit 3
 bc0t.w
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set mips4;.sdata;.byte 1;beq.;1:

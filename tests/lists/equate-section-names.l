@@ -1,4 +1,5 @@
 .word .sdata*2;.sdata=4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word .sdata-.sdata;.sdata=4
@@ -8,6 +9,7 @@
   exit 0
   object 420
 .word .sdata==.sdata;.sdata=4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .stabn 192,0,0,.sdata;.sdata=5
@@ -29,9 +31,11 @@ nop;.sdata=.;.stabn 192,0,0,.sdata;.sdata=5
   exit 0
   object 668
 a=.sdata;.word a*2;.sdata=4
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word foo*2;.section foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word foo+4;.section foo;.word 1;foo=5
@@ -44,15 +48,18 @@ a=.sdata;.word a*2;.sdata=4
   exit 0
   object 668
 .stabs "",132,0,0,f*2;.section f
+  msg Second pass... patching
   msg p.s(2) : Error : Could not calculate value for stab record
   exit 3
 .section f;.stabs "",132,0,0,f+4;.stabs "",132,0,0,f*2
+  msg Second pass... patching
   msg p.s(4) : Error : Could not calculate value for stab record
   exit 3
 .section f;.stabs "a",38,0,0,f+4;.stabs "a",38,0,0,.sdata+4
   exit 0
   object 680
 a: nop;.stabs "a",38,0,0,a+4
+  msg Second pass... patching
   msg p.s(3) : Error : Could not calculate value for stab record
   exit 3
 .stabs "a",38,0,0,f+4;.section f
@@ -74,36 +81,45 @@ a: nop;.stabs "a",38,0,0,a+4
   msg p.s(11) : Error : Missing .end directive at end of file, "g:"
   exit 3
 bnez $2,%lo(a+4);a=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 bnez $2,%lo(a);a=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 j %lo(a);a=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 j %lo(a+4);a=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 j a+4;a=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b a+4;a=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b a/0;a=1.5
   msg p.s(2) : Error : Division by zero, "b a/0"
   exit 3
 la $3,e;.extern e,4;lw $2,e;.byte zz;e=1.5
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 .extern e,4;lw $2,e;.byte zz;e=1.5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern e,4;lw $2,e;.word zz-yy;e=1.5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3

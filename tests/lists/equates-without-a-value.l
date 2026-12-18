@@ -226,6 +226,7 @@ x=1+x;.ent b;ld:sub 5,6,ld;y=w;.file 2;w=6;v=y+1;.file 3
   msg p.s(8) : Error : Missing .end directive at end of file, ".file 3"
   exit 3
 y=q;p=1.;q=z;.word p-y;.file 1"";.file 2;addu $2,$2,y;z=10
+  msg Second pass... patching
   msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 412
@@ -236,34 +237,42 @@ y=q;q=z;.word 1-y;.file 1"";.file 2;.word y;z=10
   exit 0
   object 404
 y=q;q=z;.word 1-y;.file 1"";.file 2;addu $2,$2,y;z=10
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 412
 y=q;q=z;.word 1-y,7,9;.file 1"";.file 2;addu $2,$2,y;z=10
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 420
 y=q;q=z;.word 7+y,7,9;.file 1"";.file 2;addu $2,$2,y;z=10
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 420
 y=q;q=z;.word y,7,9;.file 1"";.file 2;addu $2,$2,y;z=10
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 420
 y=q;q=z;.file 1"";.file 2;addu $2,$2,y;z=10
+  msg Second pass... patching
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 408
 y=q;q=z;.word 7,9;.file 1"";.file 2;addu $2,$2,y;z=10
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 416
 x=y;.half x;p=$3;y=p;.word-p;addu $2,$2,x;y=7
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;p=$3;y=p;addu $2,$2,x;y=7
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;y=p;addu $2,$2,x;y=7
@@ -273,31 +282,39 @@ x=y;.half x;p=$3;y=p;y=7
   exit 0
   object 420
 x=y;.half x;p=$3;y=p;.word -p;y=7
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;p=$3;y=p;.word x;y=7
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;p=$3;y=p;.word p;y=7
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;p=$3;y=p;addu $2,$2,x;y=7
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;p=$3;y=p;.word x;y=7;.word x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;p=$3;y=p;addu $2,$2,x;y=7;.word x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;p=$3;y=p;addu $2,$2,x;y=7;addu $2,$2,x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;p=$3;y=p;lw $2,(x);y=7;addu $2,$2,x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half 1;p=$3;y=p;addu $2,$2,x;y=7;addu $2,$2,x
@@ -316,16 +333,20 @@ x=y;.half x;p=$3;y=p;addu $2,$2,y;y=7
   exit 0
   object 424
 x=y;.half x;p=$3;y=$3;addu $2,$2,x;y=7;addu $2,$2,x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;y=$3;addu $2,$2,x;y=7
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;y=$3;.word x;y=7
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;.half x;x=$3;.word x;x=7
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=q;p=1.;q=z;.word p-y;.file 1"";.file 2;.word y,y;z=10
@@ -389,12 +410,15 @@ y=q;q=z;.float y*0x1111111111111111111;.file 1;.file 2;.dword y;z=11
   exit 0
   object 412
 x=a;a=y;.half x;y=$3;addu $2,$2,x;y=7
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a;.half x;a=y;y=$3;addu $2,$2,x;y=7
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a;.half x;a=y;y=$3;addu $2,$2,x;y=7;.half a,x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
@@ -406,25 +430,31 @@ x=a;.half a;a=y;y=$3;addu $2,$2,x;a=7
   exit 0
   object 424
 x=a;.half a;a=y;y=$3;addu $2,$2,x;y=7
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a;.half a;a=y;y=$3;addu $2,$2,a;y=7;.half x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a;.half a;a=y;y=$3;lw $2,(a);y=7;.half x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a;.half a;a=y;y=$f3;add.s $f2,$f2,a;y=7;.half x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a;.half a;a=y;y=$f3;add.s $f2,$f2,x;y=7;.half x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a;.half a;a=y;y=$3;mtc0 $2,a;y=7;.half x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -435,22 +465,27 @@ x=a;.half a;a=y;y=$3;.ifdef x;.endif;y=7;.half x
   exit 0
   object 420
 x=a;.half a;a=y;y=$3;move $2,x;y=7;.half x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a;.half a;a=y;y=$3;lw x,4($3);y=7;.half x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a;.half a;a=y;y=$3;b1:bne x,$3,b1;y=7;.half x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a;.half a;a=y;y=$3;li x,5;y=7;.half x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a;.half a;a=y;y=$3;li $4,5+x;y=7;.half x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -728,6 +763,7 @@ ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5,6,ld;.file 1;.word 7,8;.file 2;y=ld;.wor
   msg p.s(12) : Error : Missing .end directive at end of file, ".file 3"
   exit 3
 ld:;x=y+4;z=x+1;.word z+3;.word 5,6;.file 2;.word 1,2,3
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 ld:;x=y+4;z=x+1;.word z+3;.word 5,6;.file 2;.word 1,2,3;.file 3
@@ -747,6 +783,7 @@ x=y+4;x=1+x;ld:;.word 5,6;.file 1;.file 2;.word 1,2,3;.file 3
   msg p.s(9) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 ld:;x=y+4;x=1+x;.word 5,6;.file 2;.word 1,2
+  msg Second pass... patching
   msg p.s(8) : Error : Failed to evaluate "x"
   exit 3
 .ent b;ld:;x=y+4;.word x+1;.word 5,6,7;.file 1;.file 2;.word 1,2
@@ -1120,6 +1157,7 @@ x=y+4;x=x+1;y=3;.set noat;b 1f;ulh $2,%lo(x)
   msg p.s(7) : Error : Assembler does not have AT register available, "ulh $2,%lo(x)"
   exit 3
 x=y+4;x=x+1;y=3;b 1f;ulh $2,%lo(x)
+  msg Second pass... patching
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
@@ -1130,6 +1168,7 @@ x=y+4;y=3;.set noat;b 1f;ulh $2,%lo(x)
   msg p.s(6) : Error : Assembler does not have AT register available, "ulh $2,%lo(x)"
   exit 3
 x=y+4;x=x+1;y=3;.set noat;b 1f;lw $2,%lo(x)
+  msg Second pass... patching
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
@@ -1140,6 +1179,7 @@ x=y+4;x=x+1;y=3;.set noat;b 1f;ulh $2,x
   msg p.s(7) : Error : Assembler does not have AT register available, "ulh $2,x"
   exit 3
 x=y+4;x=x+1;y=3;.set noat;b 1f;ulw $2,%lo(x)
+  msg Second pass... patching
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3

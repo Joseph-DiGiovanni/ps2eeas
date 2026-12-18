@@ -2,6 +2,7 @@ y=ofs+0x500;dsubi $2,$3,y+4;.fill 1,,q+(0x500);dli $2,(3);x=1;ofs=x;ulh $2,y+(3)
   msg p.s(8) : Error : Illegal addressing mode, "ulh $2,y+(3)($3)"
   exit 3
 y=ofs+0x500;dsubi $2,$3,y+4;ofs=1;ulh $2,y+(3)($3)
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 444
@@ -72,144 +73,187 @@ y=ofs+0x500;.word 0,y+4;ofs=1;sll $2,$3,y+3
   msg p.s(5) : Error : Illegal operand value, "sll $2,$3,y+3"
   exit 3
 .set nomacro;sw $2,%lo(-l2);l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $2,%lo(l2);l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $2,%hi(l2);l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $2,%hi(l2+1);l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $2,%hi(-l2);l2=1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sw $2,-l2;l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sw $2,%hi(l2);l2=1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;y=%hi(l2);sw $2,y;l2=1.
+  msg Second pass... patching
   msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;y=%hi(-l2);sw $2,y;l2=1.
+  msg Second pass... patching
   msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;y=-l2;sw $2,%lo(y);l2=1.
+  msg Second pass... patching
   msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $2,%lo(-l2)($3);l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;lb $2,%lo(-l2);l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;swc1 $f2,%lo(-l2);l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $2,%lo(l3-l2);l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sw $2,%lo(l3);l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sw $2,-%lo(-l2);l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $2,%lo(~l2);l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .set nomacro;sw $2,~l2;l2=1.
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 y=ofs+0x500;dsubi $2,$3,y+4;.fill 1,,q+0x500;ofs=x;ulh $2,y+(3)($3)
+  msg Second pass... patching
   msg p.s(6) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;dsubi $2,$3,y+4;.fill 1,,q+0x500;ulh $2,y+(3)($3)
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;ulh $2,y+(3)($3)
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;ulh $2,y($3)
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;ulh $2,y
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;ulh $2,y+3
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;ulw $2,y+3
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;ush $2,y+3
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;ulhu $2,y+3
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;la $2,y+3
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;la $2,y+3($3)
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;lw $2,y+3($3)
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;ld $2,y+3($3)
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;sw $2,y+3($3)
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;lwc1 $f2,y+3($3)
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;pref 0,y+3($3)
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;addu $2,$3,y+3
+  msg Second pass... patching
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;sltu $2,$3,y+3
+  msg Second pass... patching
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;sle $2,$3,y+3
+  msg Second pass... patching
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;seq $2,$3,y+3
+  msg Second pass... patching
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;bgt $2,y+3,.
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;beq $2,y+3,.
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;li $2,y+3
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;dli $2,y+3
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,0,0,q;teq $2,y+3
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 dsll32 $2,40
@@ -246,9 +290,11 @@ sll $2,w
   msg p.s(3) : Error : Macro expansion is disabled, "dsll32 $2,w"
   exit 3
 y=v+ofs;v=ofs+0x12345;.word 0,0,0,0,v+4;slei $2,$3,3+y
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "v"
   exit 3
 y=0x12345+x;.word 0,0,0,0,y+3;.word 0,0,0,0,v+4;sleu $2,$3,1+y
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 v=(x)+1;.word 0,0,0,0x12345+v;pref y,y+3($3);b v
@@ -282,12 +328,14 @@ pref x,z($3)
   msg p.s(2) : Error : Hint code must be a constant, "pref x,z($3)"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;blez $2,y+3
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;teq $2,y+3,y+3
   msg p.s(7) : Error : Illegal operand value, "teq $2,y+3,y+3"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;beq $2,y+3,y+3
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;ble $2,$3,y+3
@@ -306,6 +354,7 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;tltu $2,y+3,y+3
   msg p.s(7) : Error : Illegal operand value, "tltu $2,y+3,y+3"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;bgezl $2,y+3
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;slei $2,$3,y+3
@@ -324,6 +373,7 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;tgtu $2,$3,y+3
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "tgtu $2,$3,y+3"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;add $2,y+3
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 524
@@ -331,6 +381,7 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;viadd $vi1,$vi2,y+3
   msg p.s(7) : Error : Constant operand required, "viadd $vi1,$vi2,y+3"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;sd $2,y+3
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 520
@@ -344,10 +395,12 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;tgeu $2,y+3
   exit 0
   object 516
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;bgtl $2,y+3,y+3
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;lqc2 $2,y+3
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 520
@@ -355,6 +408,7 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;bc0f y+3
   exit 0
   object 520
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;andi $2,y+3
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 524
@@ -371,6 +425,7 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;or $2,$3,y+3
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "or $2,$3,y+3"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;ush $2,y+3
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 544
@@ -378,12 +433,14 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;dli $2,y+3
   exit 0
   object 596
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;.byte 0,y+3
+  msg Second pass... patching
   msg p.s(7) : Error : Value out of range
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;sub $2,$3,y+3
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "sub $2,$3,y+3"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;s.s $f2,y+3
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 520
@@ -406,6 +463,7 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;psrlw $2,y+3
   msg p.s(7) : Error : Operand must be a constant, "psrlw $2,y+3"
   exit 3
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;swl $2,y+3
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 520
@@ -425,10 +483,12 @@ y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;.half y+3,y+3
   exit 0
   object 516
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;lh $2,y+3
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 520
 y=ofs+0x500;.word 0,0,y+4;.word 0,0,q+0x500;x=1;ofs=x;ble $2,y+3,y+3
+  msg Second pass... patching
   msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -457,6 +517,7 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;.fill 2,4,y+4
   exit 0
   object 540
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;ulh $2,y+4($3)
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -476,6 +537,7 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;tgei $2,y+4
   exit 0
   object 536
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;ulwu $2,y+4($3)
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -501,10 +563,12 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sw $2,y+4
   exit 0
   object 556
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sb $2,y+4($3)
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sltu $2,$3,y+4
+  msg Second pass... patching
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 544
@@ -515,10 +579,12 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;ball y+4
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "ball y+4"
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sge $2,$3,y+4
+  msg Second pass... patching
   msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 548
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;lqc2 $2,y+4($3)
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -547,10 +613,12 @@ y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;blezl $2,y+4
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "blezl $2,y+4"
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sq $2,y+4($3)
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=ofs+3;.word 0,0,0,0,y+4;.word 0,0,0,0,ext+3;ofs=4;sqc2 $2,y+4($3)
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -576,15 +644,18 @@ y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);ball y+8;bltul $2,$3,y
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "bltul $2,$3,y"
   exit 3
 y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);ball y+8;.word y
+  msg Second pass... patching
   msg p.s(6) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);.word y
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);.word 0,0,y+8
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,y+8"
   exit 3
 y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);.word y+8
+  msg Second pass... patching
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
@@ -594,30 +665,36 @@ y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);.word y+8;.word y
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word y"
   exit 3
 y=ofs+3;lh $2,y+8($3);lui $2,%hi(-ofs);nop;ofs=1
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 436
 y=ofs+3;lh $2,y+8($3);.word -ofs;ofs=1
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 432
 v=x+3;.fill 1,,v+(4);bltzl $2,v+(4);sw $2,3+v
+  msg Second pass... patching
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 v=x+3;.fill 1,,v+(4);bltzl $2,v+(4);x=1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=x+3;.fill 1,,v+(4);bltzl $2,v+(4);sw $2,3+v;x=1
+  msg Second pass... patching
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 v=x+3;.fill 1,,v+(4);sltu $2,$3,ext+0x10;bltzl $2,v+(4);sw $2,3+v;x=1
+  msg Second pass... patching
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
@@ -626,12 +703,15 @@ v=x+3;.fill 1,,v+(4);sltu $2,$3,ext+0x10;bltzl $2,v+(4);sw $2,3+v;x=1
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 v=x+3;.fill 1,,v+(4);sltu $2,$3,ext+0x10;bltzl $2,v+(4);x=1
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=x+3;.fill 1,,v+(4);sltu $2,$3,ext+0x10;x=1
+  msg Second pass... patching
   msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 v=x+3;.fill 1,,v+(4);sltu $2,$3,ext+0x10;.word v+4;x=1
+  msg Second pass... patching
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
@@ -647,6 +727,7 @@ y=ofs+3;v=x;q=y*1;l:;lh $2,y+8($3);.set nomacro;lui $2,%hi(-ofs);ball y+8;bltul 
   msg p.s(13) : Error : Expression is self-referencing. In infinite loop., "tnei $2,y"
   exit 3
 v=x+3;q=x;y=ofs+3;.fill 1,,v+(4);sltu $2,$3,ext+0x10;bltzl $2,v+(4);l:;sw $2,3+v;x=1;ofs=0x9000
+  msg Second pass... patching
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
@@ -672,9 +753,11 @@ break w,4($5)
   msg p.s(2) : Error : Illegal addressing mode, "break w,4($5)"
   exit 3
 .word%lo(a+5);a=$3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %lo(a+5);a=$3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 break w,$5

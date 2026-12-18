@@ -104,6 +104,7 @@ l:;beq $2,-1e-310,l
   exit 0
   object 436
 .word 1e-307*x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1e-310==0
@@ -152,6 +153,7 @@ li.d $2,1e-310
   exit 0
   object 420
 l:;beq $2,x-x,l;x=1e-310
+  msg Second pass... patching
   msg p.s(3) : Error : Can only shift integer values
   msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -192,6 +194,7 @@ l:;beq $2,1e-310-1e-310,l
   exit 0
   object 420
 .word 1e-300*1e-10*x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .double 1e-300*1e-10*1e10
@@ -270,6 +273,7 @@ ush $2,-0.5($3)
   exit 0
   object 428
 bgezall $2,-0.5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 nori $2,$3,-0.5
@@ -312,6 +316,7 @@ viaddi $vi1,$vi2,-0.5
   msg p.s(3) : Error : Assembler does not have AT register available, "ush $2,-0.5($3)"
   exit 3
 .set noat;bgezall $2,-0.5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noat;nori $2,$3,-0.5
@@ -354,6 +359,7 @@ ush $2,-32768.5($3)
   exit 0
   object 448
 bgezall $2,-32768.5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 nori $2,$3,-32768.5
@@ -396,6 +402,7 @@ viaddi $vi1,$vi2,-32768.5
   msg p.s(3) : Error : Assembler does not have AT register available, "ush $2,-32768.5($3)"
   exit 3
 .set noat;bgezall $2,-32768.5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noat;nori $2,$3,-32768.5
@@ -438,6 +445,7 @@ ush $2,-2147483648.5($3)
   exit 0
   object 448
 bgezall $2,-2147483648.5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 nori $2,$3,-2147483648.5
@@ -480,6 +488,7 @@ viaddi $vi1,$vi2,-2147483648.5
   msg p.s(3) : Error : Assembler does not have AT register available, "ush $2,-2147483648.5($3)"
   exit 3
 .set noat;bgezall $2,-2147483648.5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noat;nori $2,$3,-2147483648.5
@@ -522,6 +531,7 @@ ush $2,1023.5($3)
   exit 0
   object 428
 bgezall $2,1023.5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 nori $2,$3,1023.5
@@ -564,6 +574,7 @@ viaddi $vi1,$vi2,1023.5
   msg p.s(3) : Error : Assembler does not have AT register available, "ush $2,1023.5($3)"
   exit 3
 .set noat;bgezall $2,1023.5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noat;nori $2,$3,1023.5
@@ -606,6 +617,7 @@ ush $2,4294967295.5($3)
   exit 0
   object 448
 bgezall $2,4294967295.5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 nori $2,$3,4294967295.5
@@ -648,6 +660,7 @@ viaddi $vi1,$vi2,4294967295.5
   msg p.s(3) : Error : Assembler does not have AT register available, "ush $2,4294967295.5($3)"
   exit 3
 .set noat;bgezall $2,4294967295.5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noat;nori $2,$3,4294967295.5

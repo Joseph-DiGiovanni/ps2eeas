@@ -26,12 +26,15 @@
   msg p.s(3) : Error : Unsupported stabs type 44, ".stabs "s"
   exit 3
 .stabs "u",36,0,0,u
+  msg Second pass... patching
   msg p.s(3) : Error : Could not calculate value for stab record
   exit 3
 .globl u;.stabs "u",36,0,0,u
+  msg Second pass... patching
   msg p.s(4) : Error : Could not calculate value for stab record
   exit 3
 L: nop;.stabs "v",36,0,0,L+4
+  msg Second pass... patching
   msg p.s(4) : Error : Could not calculate value for stab record
   exit 3
 L: nop;M: nop;.stabs "w",36,0,0,M-L
@@ -44,21 +47,25 @@ L: nop;M: nop;.stabs "w",36,0,0,L-M
   exit 0
   object 788
 .data;L: .word 0;.text;M: nop;.stabs "w",36,0,0,M-L
+  msg Second pass... patching
   msg p.s(7) : Error : Could not calculate value for stab record
   exit 3
 L: nop;M: nop;.stabs "w",36,0,0,L+M
+  msg Second pass... patching
   msg p.s(5) : Error : Could not calculate value for stab record
   exit 3
 .ent g;g: nop;.end g;$Ls: .stabs "",36,0,0,$Ls-g
   exit 0
   object 804
 L: nop;.stabs "w",36,0,0,L*2
+  msg Second pass... patching
   msg p.s(4) : Error : Could not calculate value for stab record
   exit 3
 .comm c,4;.stabs "c:G1",32,0,1,c
   msg p.s(4) : Error : Constant integer expression required, ".stabs "c:G1"
   exit 3
 .globl e;.stabs "e",38,0,0,e
+  msg Second pass... patching
   msg p.s(4) : Error : Could not calculate value for stab record
   exit 3
 .stabs "s",100,0,0,$L;$L: nop

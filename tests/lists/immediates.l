@@ -14,14 +14,17 @@ sub $2,$3,r
   exit 0
   object 508
 addiu $2,$3,4-r
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 li $2,r
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 li $2,r+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -32,6 +35,7 @@ li $2,r+4
   exit 0
   object 492
 .set nomacro;sub $2,$3,r
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;li $2,r
@@ -44,13 +48,16 @@ la $2,%lo(r)($3)
   exit 0
   object 492
 la $2,%hi(r)($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 lw $2,%lo(r)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lw $2,%hi(r)($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 lw $2,($a0)

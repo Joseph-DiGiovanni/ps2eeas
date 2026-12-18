@@ -14,6 +14,7 @@ f:;nop;b f;nop
   exit 0
   object 464
 b ext;nop
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 nop;$L1:;nop;jal $L1;nop
@@ -80,6 +81,7 @@ f:;.word f+4;.word 0
   exit 0
   object 440
 .half ext;.byte ext
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword ext

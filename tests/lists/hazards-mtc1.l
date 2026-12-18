@@ -266,33 +266,42 @@ l.d $f2,x;s.s $f3,x
   exit 0
   object 528
 ctc1 $2,$31;bc1f 1b
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 ctc1 $2,$30;bc1f 1b
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 ctc1 $2,$0;bc1f 1b
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 ctc1 $2,$f31;bc1f 1b
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 ctc1 $2,$ra;bc1f 1b
   msg p.s(2) : Error : Illegal addressing mode, "ctc1 $2,$ra"
   exit 3
 ctc1 $2,$15;bc1f 1b
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 ctc1 $31,$2;bc1f 1b
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 ctc1 $2,$31;nop;bc1f 1b
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 ctc1 $2,$31;nop;nop;bc1f 1b
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 ctc1 $2,$1;nop;bc1f 1b
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 sync.p;vcallms 8
@@ -338,6 +347,7 @@ sync.p;div $2,$3
   exit 0
   object 424
 beq $2,$3,1b;vcallmsr
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 1:;nop;nop;nop;mtc1 $2,$f2;s.d $f2,($2)

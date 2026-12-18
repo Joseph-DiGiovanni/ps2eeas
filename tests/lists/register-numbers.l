@@ -57,9 +57,11 @@ mtc1 $1,$f001
   exit 0
   object 496
 .word $01
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 li $2,$001
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -124,9 +126,11 @@ viadd $vi001,$vi2,$vi3
   exit 0
   object 420
 .word $00
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word $09
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word $010

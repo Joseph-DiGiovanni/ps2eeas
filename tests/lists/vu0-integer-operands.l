@@ -275,9 +275,11 @@ vcallms sym+0x7fff
   exit 0
   object 496
 vcallms sym+0x8000
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 vcallms sym-8
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 vcallms sym+8;sym:

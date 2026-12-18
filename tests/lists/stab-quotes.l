@@ -187,9 +187,11 @@ x=x;.stabs"f",36,0,0,x
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".stabs"f"
   exit 3
 x=u+1;.stabs"f",36,0,0,x
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=u*2;.stabs"f",36,0,0,x
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=u*2;.stabs"f",36,0,0,x;u=4

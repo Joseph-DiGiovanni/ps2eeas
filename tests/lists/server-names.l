@@ -84,15 +84,18 @@ nop;#70"q:";nop+;foo
   msg q:\(71) : Error : Unrecognised opcode "foo", "foo"
   exit 3
 nop;x=x+1;#9"q:";z='
+  msg Second pass... patching
   msg q:\(10) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 nop;x=x+1;#9"q:x";z='
+  msg Second pass... patching
   msg q:\x(10) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 nop;#9"q:";z='
   exit 0
   object 420
 nop;x=x+1;#9"/q/r";z='
+  msg Second pass... patching
   msg /q/r(10) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 nop;#70"//x//n.s";000
@@ -117,84 +120,111 @@ nop;#70"///../x/n.s";000
   msg \\\..\x\n.s(70) : Error : Syntax Error, "000"
   exit 3
 x=x+1;#70"///x/n.s";z=1;nop
+  msg Second pass... patching
   msg \\\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//x/n.s";z=1;nop
+  msg Second pass... patching
   msg \\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"/x/n.s";z=1;nop
+  msg Second pass... patching
   msg /x/n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"////x/n.s";z=1;nop
+  msg Second pass... patching
   msg \\\\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"\\\\x\\n.s";z=1;nop
+  msg Second pass... patching
   msg \\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"\\x\\n.s";z=1;nop
+  msg Second pass... patching
   msg /x/n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"\\\\\\x\\n.s";z=1;nop
+  msg Second pass... patching
   msg \\\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"\\\\\\\\x\\n.s";z=1;nop
+  msg Second pass... patching
   msg \\\\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"///n.s";z=1;nop
+  msg Second pass... patching
   msg \\\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"////";z=1;nop
+  msg Second pass... patching
   msg \\\\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"///";z=1;nop
+  msg Second pass... patching
   msg \\\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//";z=1;nop
+  msg Second pass... patching
   msg \\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"/";z=1;nop
+  msg Second pass... patching
   msg /(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"/\\\\n.s";z=1;nop
+  msg Second pass... patching
   msg \\\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"\\\\";z=1;nop
+  msg Second pass... patching
   msg \\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"\\";z=1;nop
+  msg Second pass... patching
   msg /(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"c:///x/n.s";z=1;nop
+  msg Second pass... patching
   msg c:\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"c://x/n.s";z=1;nop
+  msg Second pass... patching
   msg c:\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"c:////x/n.s";z=1;nop
+  msg Second pass... patching
   msg c:\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:";z=1;nop
+  msg Second pass... patching
   msg q:\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:";z=';nop
+  msg Second pass... patching
   msg q:\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:x";z=1;nop
+  msg Second pass... patching
   msg q:\x(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:.";z=1;nop
+  msg Second pass... patching
   msg q:\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:/";z=1;nop
+  msg Second pass... patching
   msg q:\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:\\";z=1;nop
+  msg Second pass... patching
   msg q:\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"c:";z=1;nop
+  msg Second pass... patching
   msg c:\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"c:..";z=1;nop
+  msg Second pass... patching
   msg c:\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"q:";nop+;foo;nop
@@ -202,33 +232,43 @@ x=x+1;#70"q:";nop+;foo;nop
   msg q:\(71) : Error : Unrecognised opcode "foo", "foo"
   exit 3
 x=x+1;#9"q:";z=';nop
+  msg Second pass... patching
   msg q:\(11) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#9"q:x";z=';nop
+  msg Second pass... patching
   msg q:\x(11) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#9"/q/r";z=';nop
+  msg Second pass... patching
   msg /q/r(11) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//x//n.s";z=1;nop
+  msg Second pass... patching
   msg \\x\\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//x";z=1;nop
+  msg Second pass... patching
   msg \\x(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//x/";z=1;nop
+  msg Second pass... patching
   msg \\x\(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"///x";z=1;nop
+  msg Second pass... patching
   msg \\\x(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//./x/n.s";z=1;nop
+  msg Second pass... patching
   msg \\.\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"//../x/n.s";z=1;nop
+  msg Second pass... patching
   msg \\..\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x+1;#70"///../x/n.s";z=1;nop
+  msg Second pass... patching
   msg \\\..\x\n.s(72) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 nop;#70"//x/a/./n.s";000

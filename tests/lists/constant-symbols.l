@@ -11,6 +11,7 @@
   exit 0
   object 432
 .lcomm x,4;x=x
+  msg Second pass... patching
   msg p.s(2) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .lcomm x,4;x=3;x=4
@@ -86,6 +87,7 @@ x:;.lcomm x,4
   exit 0
   object 432
 .lcomm x,4;x=3+y
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .lcomm x,4;.size x,8;x=3

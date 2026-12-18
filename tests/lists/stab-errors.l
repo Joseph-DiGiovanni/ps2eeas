@@ -47,6 +47,7 @@
   msg p.s(2) : Error : Unexpected text at end of line, ".stabs ""
   exit 3
 .stabs "",40,0,0,.&1
+  msg Second pass... patching
   msg p.s(2) : Error : Could not calculate value for stab record
   exit 3
 .stabs "",40,0,0,-. x
@@ -119,6 +120,7 @@ z=0;.stabs "",36,0,0,x/z x
   msg p.s(3) : Error : Division by zero, ".stabs ""
   exit 3
 .stabs "",36,0,0,x/z;z=0
+  msg Second pass... patching
   msg p.s(2) : Error : Division by zero
   exit 3
 .stabs "",36,0,0,x/z x;z=0

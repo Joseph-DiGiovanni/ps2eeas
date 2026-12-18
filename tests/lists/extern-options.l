@@ -17,6 +17,7 @@
   exit 0
   object 504
 .extern y,0;lw $2,y;y=4
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
@@ -246,6 +247,7 @@
   exit 0
   object 492
 .extern y,0;lw $2,y;y=4
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern y,0;lw $2,y;.data;y:

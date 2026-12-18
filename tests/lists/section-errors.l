@@ -151,6 +151,7 @@
   msg p.s(4) : Error : Not legal outside macro expansion, ".endm"
   exit 3
 .section .bss,"z";.word 1;.section .foo;nop
+  msg Second pass... patching
   msg p.s(6) : Error : Initialised data in bss section
   exit 3
   object 121

@@ -5,6 +5,7 @@ x=y+4; .word x;x=3;y=7
   exit 0
   object 420
 x=y+4; .word x;x=z+3
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a; .word x;x=3
@@ -101,6 +102,7 @@ x=y*4; .word -x;y=1
   msg p.s(2) : Error : Missing / misplaced ')' in expression, ".word (z*z"
   exit 3
 .word (z*z)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (5/0
@@ -138,12 +140,15 @@ x=y+4;.word %lo(%hi(x)
   msg p.s(4) : Error : Unrecognised opcode "bad", "bad"
   exit 3
 x=y;y=a==4;.word x;y=5
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=a==4;.word x
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 x=y;y=a*4;.word x;y=5
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=a+4;.word x;y=5
@@ -162,15 +167,18 @@ x=y;y=x+1;.word x
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 x=y;y=5;.word x;y=a+6
+  msg Second pass... patching
   msg p.s(6) : Error : Failed to evaluate "y"
   exit 3
 x=y;.word x;y=a+6;.word x;y=6;.word x
   exit 0
   object 500
 x=y;y=a+6;u=x+1;y=6;.word u
+  msg Second pass... patching
   msg p.s(6) : Error : Failed to evaluate "u"
   exit 3
 x=y;z=x;y=a+6;u=z+1;y=6;.word u
+  msg Second pass... patching
   msg p.s(7) : Error : Failed to evaluate "u"
   exit 3
  .set noreorder; b 1f; bge $2,0x123456789012345678,1f;1: nop
@@ -225,5 +233,6 @@ x=y+4;y=a;a:; .word x;x=5
   exit 0
   object 492
 x=a+4;a:; .word -x;x=5
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3

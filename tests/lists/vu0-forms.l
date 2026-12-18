@@ -437,12 +437,15 @@ vmtir $vi1(x),$vf2x
   exit 0
   object 420
 .word 1.5*foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 2.0*foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 0.5*foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1.0*foo
@@ -455,12 +458,15 @@ vmtir $vi1(x),$vf2x
   exit 0
   object 440
 .word 0.0/foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 0.0|foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 0.0&foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 2.5*x;x=3

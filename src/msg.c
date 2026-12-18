@@ -1,4 +1,4 @@
-/* Messages: errors, warnings and the banner.
+/* Messages: errors, warnings, the banner and the progress lines.
 
    Copyright (c) 2026 Joseph DiGiovanni
    SPDX-License-Identifier: MIT */
@@ -26,6 +26,8 @@ static int warnings_off;
 static int banner_done;
 static int nerrors;
 
+/* The progress line held until a message is printed. */
+static const char *held;
 
 static struct srcpos cur_pos;
 static const char *cur_quote;
@@ -62,13 +64,24 @@ void msg_banner_stdout(void)
     fflush(stdout);
 }
 
-/* Print the banner before the first message. */
-static void banner_once(void)
+void msg_progress(const char *line)
+{
+    /* A progress line is printed only if a message follows it before
+       the next one; only the latest is held. */
+    held = line;
+}
+
+/* Print the banner before the first message, and the progress line
+   held since the last message. */
+static void flush_held(void)
 {
     if (!banner_done) {
         banner_done = 1;
         print_banner(out_stream);
     }
+    if (held)
+        fprintf(out_stream, "%s%s", held, msg_newline);
+    held = NULL;
 }
 
 void msg_set_pos(const char *file, unsigned long line)
@@ -112,7 +125,7 @@ static void vreport(struct srcpos pos, const char *quote, int calls, const char 
                     const char *fmt, va_list ap)
 {
     int i;
-    banner_once();
+    flush_held();
     if (pos.file) {
         put_name(pos.file);
         fprintf(out_stream, "(%ld) : %s : ", (long)(int32_t)pos.line, kind);

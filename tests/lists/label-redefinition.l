@@ -32,6 +32,7 @@ x=y;y:;x:
   msg p.s(4) : Error : Label x multiply defined, "x:"
   exit 3
 x:;x=x
+  msg Second pass... patching
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x:;x=3

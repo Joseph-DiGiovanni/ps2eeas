@@ -50,6 +50,7 @@
   exit 0
   object 452
 .lcomm x,0x80000000;.sbss;.word 1
+  msg Second pass... patching
   msg p.s(2) : Error : Initialised data in bss section
   exit 3
   object 123
@@ -84,21 +85,26 @@
   msg p.s(4) : Error : Constant integer expression required, ".size x,y-x"
   exit 3
 .comm x,8;.word y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word x-y
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word x-x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word x+1
   exit 0
   object 492
 .comm x,8;y:;.word y-x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word .-x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,8;.size x,y-x
@@ -108,22 +114,28 @@
   msg p.s(3) : Error : Constant integer expression required, ".size y,y-x"
   exit 3
 .comm x,8;.half y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;la $2,y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.dword y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word x-x+4
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word (x-x)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word 4+x-x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word x-4
@@ -133,12 +145,15 @@
   exit 0
   object 420
 .comm x,8;.word y-x;y:
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word y-x;y=x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word x-y;y=x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.space y-x
@@ -149,39 +164,49 @@
   msg p.s(4) : Error : Unexpected .endif, ".endif"
   exit 3
 .comm x,8;addiu $2,$3,y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;li $2,x-x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;z=y-x;.word z
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "z"
   exit 3
 .comm x,8;.comm y,4;.word y-x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.comm y,4;.size x,y-x
   msg p.s(4) : Error : Constant integer expression required, ".size x,y-x"
   exit 3
 .comm x,8;.extern y;.word y-x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.float y-x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.byte x-x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word x-x,1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;lw $2,x-x($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word %hi(x-x)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.size x,x-x;.word 1 y
@@ -189,6 +214,7 @@
   msg p.s(4) : Error : Unexpected text at end of line, ".word 1 y"
   exit 3
 .comm x,8;.fill 1,4,x-x
+  msg Second pass... patching
   msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .comm x,8;.align x-x
@@ -198,9 +224,11 @@
   exit 0
   object 368
 .comm x,8;.word x-x-y
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %hi(y-y)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=5;.word %hi(x-x)
@@ -225,6 +253,7 @@ a:;.word %hi(a-a)
   exit 0
   object 436
 .octa x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;x=y;y=2
@@ -240,9 +269,11 @@ a:;.word %hi(a-a)
   exit 0
   object 436
 .octa x;x:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa 1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x y
@@ -261,9 +292,11 @@ a:;.word %hi(a-a)
   exit 0
   object 436
 .octa x;.comm x,4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;.extern x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x-y;x:;y:
@@ -273,18 +306,21 @@ a:;.word %hi(a-a)
   exit 0
   object 436
 .octa x;x=$3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;x='a'
   exit 0
   object 436
 .octa x;x=.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;.equ x,5
   exit 0
   object 436
 .bss;.octa x;x=1
+  msg Second pass... patching
   msg p.s(3) : Error : Initialised data in bss section
   exit 3
   object 105
@@ -292,53 +328,68 @@ a:;.word %hi(a-a)
   exit 0
   object 452
 .word 2&x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .word 2%x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .word 2<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word x<<2;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Can only shift integer values
   exit 3
 .word 2
   exit 0
   object 420
 .word ~x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .word 2/x;x=0
+  msg Second pass... patching
   msg p.s(2) : Error : Division by zero
   exit 3
 .word 2>>x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 2<<x;x=y;y=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 y=2<<x;.word y;x=1.5
+  msg Second pass... patching
   msg p.s(3) : Error : Shift count must be an integer
   exit 3
 .byte 2<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .half 2<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .dword 2<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 li $2,2<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 2<<x,3<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 2<<x;.word 3<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   msg p.s(3) : Error : Shift count must be an integer
   exit 3
@@ -346,12 +397,15 @@ li $2,2<<x;x=1.5
   msg p.s(2) : Error : Constant integer expression required, ".space 2<<x"
   exit 3
 .float 2<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 1<<y;y=2.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 1>>y;y=0.0
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 2<<x;x=2
@@ -364,6 +418,7 @@ li $2,2<<x;x=1.5
   exit 0
   object 420
 .word 2^x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .word !x;x=1.5
@@ -376,16 +431,20 @@ li $2,2<<x;x=1.5
   msg p.s(3) : Error : Division by zero, ".word 1/0"
   exit 3
 .word 1<<x;.word z;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word y<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addiu $2,$3,2<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 lw $2,2<<x($3);x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
@@ -393,18 +452,23 @@ lw $2,2<<x($3);x=1.5
   msg p.s(4) : Error : Unexpected text at end of line, ".word 3 y"
   exit 3
 .word 2<<x;.word y<<z;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .octa 2<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .fill 2,4,2<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word %lo(2<<x);x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word x<<x;x=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Shift count must be an integer
   exit 3
 cop2 $1

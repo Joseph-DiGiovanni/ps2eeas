@@ -28,6 +28,7 @@
   msg p.s(4) : Error : Instruction is not allowed in a delay slot, "b 1f"
   exit 3
 .set noreorder;b 1f;.space 4;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;b 1f;b 1f;.space 4;nop;div.s $f1,$f2,$f3
@@ -118,21 +119,25 @@ x1=y+1;.word x1+1;.word x1+1;y=5;nop;.word x1
   msg p.s(5) : Error : Instruction is not allowed in a delay slot, "b -3"
   exit 3
 .set noreorder;b L1;.set nomacro;.word 0;rsqrt.s $f0,$f1,$f2
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;.set nomacro;fwd:;bal -2;beql $5,$0,fwd
   msg p.s(6) : Error : Macro expansion is disabled, "beql $5,$0,fwd"
   exit 3
 .set noreorder;.set nomacro;b 1f;.space 4;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;b 1f;.sbss;foo:;div.s ,$f1,$f3
   msg p.s(6) : Error : Syntax error in expression, "div.s"
   exit 3
 b 1f;.data;foo:;div.s $f0,$f1,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b 1f;foo:;.data;div.s $f0,$f1,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 nop;nop;nop;foo:;.data;nop;nop;div.s $f0,$f1,$f3
@@ -406,21 +411,27 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   msg p.s(6) : Error : Illegal format specified, "div."
   exit 3
 .set noreorder;bc1f-32;x2:.half 1;div.s $f1,$f2,$f3;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;bc1f-32;x2:.word 1;div.s $f1,$f2,$f3;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;bc1f-32;x2:.word 1,2;div.s $f1,$f2,$f3;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;bc1f-32;.word 1;div.s $f1,$f2,$f3;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;bc1f-32;.word 1;x2:div.s $f1,$f2,$f3;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;bc1f-32;x2:div.s $f1,$f2,$f3;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;bc1f-32;x2:div.;div.
@@ -508,12 +519,15 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   msg p.s(6) : Error : Illegal format specified, "sqrt."
   exit 3
 .set noreorder;nop;b-32;.word 1;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;nop;sync.p;b-32;.word 1;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;nop;sync.p;nop;b-32;.word 1;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;.set nomacro;nop;1:sync.p;.data;jr $31;.align 3;vdiv Q,vf1x,vf2x
@@ -588,9 +602,11 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   exit 0
   object 432
 .set noreorder;.set nomacro;nop;b x;div.s $f1,$f2,$f3;.set macro;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;.set nomacro;nop;b x;nop;div.s $f1,$f2,$f3;.set macro;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;.set nomacro;nop;sync.p;div.s $f1,$f2,$f3;.set macro;div.s $f1,$f2,$f3
@@ -655,6 +671,7 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Macro expansion not allowed in a delay slot, "1:j -4"
   exit 3
 .set noreorder;b x;ctc1 $2,$31;bc1f x;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -680,6 +697,7 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Macro expansion not allowed in a delay slot, "1:b 1b"
   exit 3
 .set noreorder;b x;nop;1:b 1b;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;j x;1:b 1b;div.s $f1,$f2,$f3
@@ -699,6 +717,7 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   msg p.s(4) : Error : Illegal addressing mode, "vdiv"
   exit 3
 .set noreorder;b x;vdiv Q,vf1x,vf2x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;b x;b y;vdiv
@@ -803,6 +822,7 @@ beq $2,$,40;div.;div.
   msg p.s(4) : Error : Illegal format specified, "div."
   exit 3
 beq $2,$,40;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -832,6 +852,7 @@ b-32;beq $2,$3,.;.half 1;div.
   msg p.s(5) : Error : Illegal format specified, "div."
   exit 3
 b-32;beq $2,$3,.;.byte 1;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,.;.half 1;div.

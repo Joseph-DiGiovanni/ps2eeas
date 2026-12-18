@@ -65,9 +65,11 @@ li.s $f0,'abcdefgh'
   exit 0
   object 420
 beq $2,$3,'abcdefghi'
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,'abcdefgh'
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 j 'abcdefghi'
@@ -77,9 +79,11 @@ j 'abcdefgh'
   msg p.s(2) : Error : Value out of range, "j 'abcdefgh'"
   exit 3
 b 'abcdefghi'
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bal 'abcdefghi'
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,'abcdefghi',1f;1:
@@ -140,27 +144,35 @@ li $2,'abcdefghi'&0xffffffff
   exit 0
   object 424
 beq $2,$3,4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,0x100000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,0x7fffffff
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,0x12345678abcd
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,-4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b 0x100000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bal 0x100000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,x;x=0x100000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 li $2,'abcdefghi'*1

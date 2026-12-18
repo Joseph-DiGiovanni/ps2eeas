@@ -47,6 +47,7 @@
   msg p.s(3) : Error : Illegal addressing mode, "beq .,$2,8"
   exit 3
 .=$3;beq $2,.,8
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -175,10 +176,12 @@
   exit 0
   object 476
 .=$3;li $2,.
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .=$3;li $2,(.)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3

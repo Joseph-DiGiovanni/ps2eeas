@@ -343,6 +343,7 @@ li $2,"a
   exit 0
   object 424
 b "a  
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,"a  ($3)

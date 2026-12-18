@@ -83,12 +83,15 @@
   exit 0
   object 420
 .space 4,x;x=300
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .space 4,x;x:
+  msg Second pass... patching
   msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .half 3;.space 4,x;.word 5;.space 2,y
+  msg Second pass... patching
   msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
   msg p.s(5) : Error : Relocation patch cannot be represented in ELF file format
   exit 3

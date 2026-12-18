@@ -7982,6 +7982,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;add $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $5,$6,cs;fwd:
@@ -8042,6 +8043,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;add $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $5,$5,cs;fwd:
@@ -8102,6 +8104,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;add $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $0,$6,cs;fwd:
@@ -8162,6 +8165,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;add $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $5,$0,cs;fwd:
@@ -8232,6 +8236,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;add $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "add $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $1,$6,cs;fwd:
@@ -8304,6 +8309,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;add $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "add $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $5,$1,cs;fwd:
@@ -8342,6 +8348,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;add $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $5,cs;fwd:
@@ -8402,6 +8409,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;add $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $0,cs;fwd:
@@ -8472,6 +8480,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;add $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "add $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $1,cs;fwd:
@@ -8774,6 +8783,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addi $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $5,$6,cs;fwd:
@@ -8834,6 +8844,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addi $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $5,$5,cs;fwd:
@@ -8894,6 +8905,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addi $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $0,$6,cs;fwd:
@@ -8954,6 +8966,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addi $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $5,$0,cs;fwd:
@@ -9024,6 +9037,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addi $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addi $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $1,$6,cs;fwd:
@@ -9096,6 +9110,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addi $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addi $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $5,$1,cs;fwd:
@@ -9134,6 +9149,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addi $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $5,cs;fwd:
@@ -9194,6 +9210,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addi $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $0,cs;fwd:
@@ -9264,6 +9281,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addi $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addi $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $1,cs;fwd:
@@ -9566,6 +9584,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addiu $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $5,$6,cs;fwd:
@@ -9626,6 +9645,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addiu $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $5,$5,cs;fwd:
@@ -9686,6 +9706,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addiu $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $0,$6,cs;fwd:
@@ -9746,6 +9767,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addiu $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $5,$0,cs;fwd:
@@ -9816,6 +9838,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addiu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addiu $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $1,$6,cs;fwd:
@@ -9888,6 +9911,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addiu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addiu $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $5,$1,cs;fwd:
@@ -9926,6 +9950,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addiu $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $5,cs;fwd:
@@ -9986,6 +10011,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addiu $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $0,cs;fwd:
@@ -10056,6 +10082,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addiu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addiu $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $1,cs;fwd:
@@ -10358,6 +10385,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addu $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $5,$6,cs;fwd:
@@ -10418,6 +10446,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addu $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $5,$5,cs;fwd:
@@ -10478,6 +10507,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addu $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $0,$6,cs;fwd:
@@ -10538,6 +10568,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addu $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $5,$0,cs;fwd:
@@ -10608,6 +10639,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addu $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $1,$6,cs;fwd:
@@ -10680,6 +10712,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addu $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $5,$1,cs;fwd:
@@ -10718,6 +10751,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addu $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $5,cs;fwd:
@@ -10778,6 +10812,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addu $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $0,cs;fwd:
@@ -10848,6 +10883,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addu $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $1,cs;fwd:
@@ -11150,6 +11186,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;dadd $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $5,$6,cs;fwd:
@@ -11210,6 +11247,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;dadd $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $5,$5,cs;fwd:
@@ -11270,6 +11308,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;dadd $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $0,$6,cs;fwd:
@@ -11330,6 +11369,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;dadd $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $5,$0,cs;fwd:
@@ -11400,6 +11440,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;dadd $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dadd $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $1,$6,cs;fwd:
@@ -11472,6 +11513,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;dadd $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dadd $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $5,$1,cs;fwd:
@@ -11510,6 +11552,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;dadd $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $5,cs;fwd:
@@ -11570,6 +11613,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;dadd $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $0,cs;fwd:
@@ -11640,6 +11684,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;dadd $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dadd $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $1,cs;fwd:
@@ -11942,6 +11987,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddi $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $5,$6,cs;fwd:
@@ -12002,6 +12048,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddi $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $5,$5,cs;fwd:
@@ -12062,6 +12109,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddi $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $0,$6,cs;fwd:
@@ -12122,6 +12170,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddi $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $5,$0,cs;fwd:
@@ -12192,6 +12241,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddi $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddi $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $1,$6,cs;fwd:
@@ -12264,6 +12314,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddi $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddi $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $5,$1,cs;fwd:
@@ -12302,6 +12353,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddi $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $5,cs;fwd:
@@ -12362,6 +12414,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddi $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $0,cs;fwd:
@@ -12432,6 +12485,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddi $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddi $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $1,cs;fwd:
@@ -12734,6 +12788,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddiu $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $5,$6,cs;fwd:
@@ -12794,6 +12849,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddiu $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $5,$5,cs;fwd:
@@ -12854,6 +12910,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddiu $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $0,$6,cs;fwd:
@@ -12914,6 +12971,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddiu $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $5,$0,cs;fwd:
@@ -12984,6 +13042,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddiu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddiu $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $1,$6,cs;fwd:
@@ -13056,6 +13115,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddiu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddiu $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $5,$1,cs;fwd:
@@ -13094,6 +13154,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddiu $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $5,cs;fwd:
@@ -13154,6 +13215,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddiu $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $0,cs;fwd:
@@ -13224,6 +13286,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddiu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddiu $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $1,cs;fwd:
@@ -13526,6 +13589,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddu $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $5,$6,cs;fwd:
@@ -13586,6 +13650,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddu $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $5,$5,cs;fwd:
@@ -13646,6 +13711,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddu $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $0,$6,cs;fwd:
@@ -13706,6 +13772,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddu $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $5,$0,cs;fwd:
@@ -13776,6 +13843,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddu $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $1,$6,cs;fwd:
@@ -13848,6 +13916,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddu $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $5,$1,cs;fwd:
@@ -13886,6 +13955,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddu $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $5,cs;fwd:
@@ -13946,6 +14016,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddu $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $0,cs;fwd:
@@ -14016,6 +14087,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddu $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $1,cs;fwd:
@@ -14447,15 +14519,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;sub $5,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;sub $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;sub $5,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;sub $5,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;sub $5,$6,ext;fwd:
@@ -14507,15 +14583,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "sub $5,$5,ld"
   exit 3
 .text;.set nomacro;sub $5,$5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;sub $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;sub $5,$5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;sub $5,$5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;sub $5,$5,ext;fwd:
@@ -14567,15 +14647,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;sub $0,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;sub $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;sub $0,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;sub $0,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;sub $0,$6,ext;fwd:
@@ -14627,15 +14711,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;sub $5,$0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;sub $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;sub $5,$0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;sub $5,$0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;sub $5,$0,ext;fwd:
@@ -14696,18 +14784,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;sub $1,$6,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "sub $1,$6,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;sub $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sub $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;sub $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "sub $1,$6,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;sub $1,$6,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "sub $1,$6,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;sub $1,$6,ext;fwd:
@@ -14768,18 +14860,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;sub $5,$1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "sub $5,$1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;sub $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sub $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;sub $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "sub $5,$1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;sub $5,$1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "sub $5,$1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;sub $5,$1,ext;fwd:
@@ -14807,15 +14903,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "sub $5,ld"
   exit 3
 .text;.set nomacro;sub $5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;sub $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;sub $5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;sub $5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;sub $5,ext;fwd:
@@ -14867,15 +14967,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "sub $0,ld"
   exit 3
 .text;.set nomacro;sub $0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;sub $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;sub $0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;sub $0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;sub $0,ext;fwd:
@@ -14936,18 +15040,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 3
 .text;.set nomacro;sub $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "sub $1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;sub $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sub $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;sub $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "sub $1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;sub $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "sub $1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;sub $1,ext;fwd:
@@ -15371,15 +15479,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;subi $5,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subi $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subi $5,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subi $5,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subi $5,$6,ext;fwd:
@@ -15431,15 +15543,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "subi $5,$5,ld"
   exit 3
 .text;.set nomacro;subi $5,$5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subi $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subi $5,$5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subi $5,$5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subi $5,$5,ext;fwd:
@@ -15491,15 +15607,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;subi $0,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subi $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subi $0,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subi $0,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subi $0,$6,ext;fwd:
@@ -15551,15 +15671,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;subi $5,$0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subi $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subi $5,$0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subi $5,$0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subi $5,$0,ext;fwd:
@@ -15620,18 +15744,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;subi $1,$6,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "subi $1,$6,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subi $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "subi $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subi $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "subi $1,$6,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subi $1,$6,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "subi $1,$6,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subi $1,$6,ext;fwd:
@@ -15692,18 +15820,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;subi $5,$1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "subi $5,$1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subi $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "subi $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subi $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "subi $5,$1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subi $5,$1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "subi $5,$1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subi $5,$1,ext;fwd:
@@ -15731,15 +15863,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "subi $5,ld"
   exit 3
 .text;.set nomacro;subi $5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subi $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subi $5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subi $5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subi $5,ext;fwd:
@@ -15791,15 +15927,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "subi $0,ld"
   exit 3
 .text;.set nomacro;subi $0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subi $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subi $0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subi $0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subi $0,ext;fwd:
@@ -15860,18 +16000,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 3
 .text;.set nomacro;subi $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "subi $1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subi $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "subi $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subi $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "subi $1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subi $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "subi $1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subi $1,ext;fwd:
@@ -16265,15 +16409,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;subiu $5,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subiu $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subiu $5,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subiu $5,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subiu $5,$6,ext;fwd:
@@ -16325,15 +16473,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "subiu $5,$5,ld"
   exit 3
 .text;.set nomacro;subiu $5,$5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subiu $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subiu $5,$5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subiu $5,$5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subiu $5,$5,ext;fwd:
@@ -16385,15 +16537,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;subiu $0,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subiu $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subiu $0,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subiu $0,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subiu $0,$6,ext;fwd:
@@ -16445,15 +16601,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;subiu $5,$0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subiu $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subiu $5,$0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subiu $5,$0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subiu $5,$0,ext;fwd:
@@ -16514,18 +16674,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;subiu $1,$6,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "subiu $1,$6,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subiu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "subiu $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subiu $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "subiu $1,$6,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subiu $1,$6,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "subiu $1,$6,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subiu $1,$6,ext;fwd:
@@ -16586,18 +16750,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;subiu $5,$1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "subiu $5,$1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subiu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "subiu $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subiu $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "subiu $5,$1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subiu $5,$1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "subiu $5,$1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subiu $5,$1,ext;fwd:
@@ -16625,15 +16793,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "subiu $5,ld"
   exit 3
 .text;.set nomacro;subiu $5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subiu $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subiu $5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subiu $5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subiu $5,ext;fwd:
@@ -16685,15 +16857,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "subiu $0,ld"
   exit 3
 .text;.set nomacro;subiu $0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subiu $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subiu $0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subiu $0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subiu $0,ext;fwd:
@@ -16754,18 +16930,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 3
 .text;.set nomacro;subiu $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "subiu $1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subiu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "subiu $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subiu $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "subiu $1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subiu $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "subiu $1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subiu $1,ext;fwd:
@@ -17159,15 +17339,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;subu $5,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subu $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subu $5,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subu $5,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subu $5,$6,ext;fwd:
@@ -17219,15 +17403,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "subu $5,$5,ld"
   exit 3
 .text;.set nomacro;subu $5,$5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subu $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subu $5,$5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subu $5,$5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subu $5,$5,ext;fwd:
@@ -17279,15 +17467,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;subu $0,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subu $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subu $0,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subu $0,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subu $0,$6,ext;fwd:
@@ -17339,15 +17531,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;subu $5,$0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subu $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subu $5,$0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subu $5,$0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subu $5,$0,ext;fwd:
@@ -17408,18 +17604,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;subu $1,$6,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "subu $1,$6,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "subu $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subu $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "subu $1,$6,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subu $1,$6,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "subu $1,$6,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subu $1,$6,ext;fwd:
@@ -17480,18 +17680,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;subu $5,$1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "subu $5,$1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "subu $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subu $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "subu $5,$1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subu $5,$1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "subu $5,$1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subu $5,$1,ext;fwd:
@@ -17519,15 +17723,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "subu $5,ld"
   exit 3
 .text;.set nomacro;subu $5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subu $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subu $5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subu $5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subu $5,ext;fwd:
@@ -17579,15 +17787,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "subu $0,ld"
   exit 3
 .text;.set nomacro;subu $0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subu $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subu $0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subu $0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subu $0,ext;fwd:
@@ -17648,18 +17860,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 3
 .text;.set nomacro;subu $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "subu $1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;subu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "subu $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;subu $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "subu $1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;subu $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "subu $1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;subu $1,ext;fwd:
@@ -18083,15 +18299,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;dsub $5,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsub $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsub $5,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsub $5,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsub $5,$6,ext;fwd:
@@ -18143,15 +18363,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "dsub $5,$5,ld"
   exit 3
 .text;.set nomacro;dsub $5,$5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsub $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsub $5,$5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsub $5,$5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsub $5,$5,ext;fwd:
@@ -18203,15 +18427,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;dsub $0,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsub $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsub $0,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsub $0,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsub $0,$6,ext;fwd:
@@ -18263,15 +18491,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;dsub $5,$0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsub $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsub $5,$0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsub $5,$0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsub $5,$0,ext;fwd:
@@ -18332,18 +18564,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;dsub $1,$6,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsub $1,$6,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsub $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsub $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsub $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dsub $1,$6,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsub $1,$6,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "dsub $1,$6,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsub $1,$6,ext;fwd:
@@ -18404,18 +18640,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;dsub $5,$1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsub $5,$1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsub $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsub $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsub $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dsub $5,$1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsub $5,$1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "dsub $5,$1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsub $5,$1,ext;fwd:
@@ -18443,15 +18683,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "dsub $5,ld"
   exit 3
 .text;.set nomacro;dsub $5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsub $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsub $5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsub $5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsub $5,ext;fwd:
@@ -18503,15 +18747,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "dsub $0,ld"
   exit 3
 .text;.set nomacro;dsub $0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsub $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsub $0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsub $0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsub $0,ext;fwd:
@@ -18572,18 +18820,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 3
 .text;.set nomacro;dsub $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsub $1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsub $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsub $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsub $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dsub $1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsub $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "dsub $1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsub $1,ext;fwd:
@@ -19007,15 +19259,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;dsubi $5,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubi $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubi $5,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubi $5,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubi $5,$6,ext;fwd:
@@ -19067,15 +19323,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "dsubi $5,$5,ld"
   exit 3
 .text;.set nomacro;dsubi $5,$5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubi $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubi $5,$5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubi $5,$5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubi $5,$5,ext;fwd:
@@ -19127,15 +19387,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;dsubi $0,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubi $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubi $0,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubi $0,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubi $0,$6,ext;fwd:
@@ -19187,15 +19451,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;dsubi $5,$0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubi $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubi $5,$0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubi $5,$0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubi $5,$0,ext;fwd:
@@ -19256,18 +19524,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;dsubi $1,$6,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubi $1,$6,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubi $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubi $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubi $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dsubi $1,$6,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubi $1,$6,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "dsubi $1,$6,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubi $1,$6,ext;fwd:
@@ -19328,18 +19600,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;dsubi $5,$1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubi $5,$1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubi $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubi $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubi $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dsubi $5,$1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubi $5,$1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "dsubi $5,$1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubi $5,$1,ext;fwd:
@@ -19367,15 +19643,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "dsubi $5,ld"
   exit 3
 .text;.set nomacro;dsubi $5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubi $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubi $5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubi $5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubi $5,ext;fwd:
@@ -19427,15 +19707,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "dsubi $0,ld"
   exit 3
 .text;.set nomacro;dsubi $0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubi $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubi $0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubi $0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubi $0,ext;fwd:
@@ -19496,18 +19780,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 3
 .text;.set nomacro;dsubi $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubi $1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubi $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubi $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubi $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dsubi $1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubi $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "dsubi $1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubi $1,ext;fwd:
@@ -19931,15 +20219,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;dsubiu $5,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubiu $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubiu $5,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubiu $5,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubiu $5,$6,ext;fwd:
@@ -19991,15 +20283,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "dsubiu $5,$5,ld"
   exit 3
 .text;.set nomacro;dsubiu $5,$5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubiu $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubiu $5,$5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubiu $5,$5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubiu $5,$5,ext;fwd:
@@ -20051,15 +20347,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;dsubiu $0,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubiu $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubiu $0,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubiu $0,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubiu $0,$6,ext;fwd:
@@ -20111,15 +20411,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;dsubiu $5,$0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubiu $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubiu $5,$0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubiu $5,$0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubiu $5,$0,ext;fwd:
@@ -20180,18 +20484,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;dsubiu $1,$6,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubiu $1,$6,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubiu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubiu $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubiu $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dsubiu $1,$6,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubiu $1,$6,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "dsubiu $1,$6,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubiu $1,$6,ext;fwd:
@@ -20252,18 +20560,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;dsubiu $5,$1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubiu $5,$1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubiu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubiu $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubiu $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dsubiu $5,$1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubiu $5,$1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "dsubiu $5,$1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubiu $5,$1,ext;fwd:
@@ -20291,15 +20603,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "dsubiu $5,ld"
   exit 3
 .text;.set nomacro;dsubiu $5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubiu $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubiu $5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubiu $5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubiu $5,ext;fwd:
@@ -20351,15 +20667,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "dsubiu $0,ld"
   exit 3
 .text;.set nomacro;dsubiu $0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubiu $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubiu $0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubiu $0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubiu $0,ext;fwd:
@@ -20420,18 +20740,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 3
 .text;.set nomacro;dsubiu $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubiu $1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubiu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubiu $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubiu $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dsubiu $1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubiu $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "dsubiu $1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubiu $1,ext;fwd:
@@ -20855,15 +21179,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;dsubu $5,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubu $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubu $5,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubu $5,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubu $5,$6,ext;fwd:
@@ -20915,15 +21243,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "dsubu $5,$5,ld"
   exit 3
 .text;.set nomacro;dsubu $5,$5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubu $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubu $5,$5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubu $5,$5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubu $5,$5,ext;fwd:
@@ -20975,15 +21307,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;dsubu $0,$6,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubu $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubu $0,$6,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubu $0,$6,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubu $0,$6,ext;fwd:
@@ -21035,15 +21371,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 600
 .text;.set nomacro;dsubu $5,$0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubu $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubu $5,$0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubu $5,$0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubu $5,$0,ext;fwd:
@@ -21104,18 +21444,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;dsubu $1,$6,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubu $1,$6,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubu $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubu $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dsubu $1,$6,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubu $1,$6,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "dsubu $1,$6,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubu $1,$6,ext;fwd:
@@ -21176,18 +21520,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 600
 .text;.set nomacro;dsubu $5,$1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubu $5,$1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubu $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubu $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dsubu $5,$1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubu $5,$1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "dsubu $5,$1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubu $5,$1,ext;fwd:
@@ -21215,15 +21563,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "dsubu $5,ld"
   exit 3
 .text;.set nomacro;dsubu $5,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubu $5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubu $5,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubu $5,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubu $5,ext;fwd:
@@ -21275,15 +21627,19 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   msg p.s(7) : Error : Assembler does not have AT register available, "dsubu $0,ld"
   exit 3
 .text;.set nomacro;dsubu $0,ext;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubu $0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubu $0,cs;fwd:
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubu $0,ld;fwd:
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubu $0,ext;fwd:
@@ -21344,18 +21700,22 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 3
 .text;.set nomacro;dsubu $1,ext;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubu $1,ext"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set nomacro;dsubu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dsubu $1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm cs,4;.text;.set nomacro;dsubu $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dsubu $1,cs"
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set nomacro;dsubu $1,ld;fwd:
   msg p.s(7) : Warning : Use of AT register, "dsubu $1,ld"
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.set noreorder;.set noat;dsubu $1,ext;fwd:
@@ -28880,6 +29240,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slt $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slt $5,$6,cs;fwd:
@@ -28940,6 +29301,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slt $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slt $5,$5,cs;fwd:
@@ -29000,6 +29362,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slt $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slt $0,$6,cs;fwd:
@@ -29060,6 +29423,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slt $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slt $5,$0,cs;fwd:
@@ -29130,6 +29494,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;slt $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "slt $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slt $1,$6,cs;fwd:
@@ -29202,6 +29567,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;slt $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "slt $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slt $5,$1,cs;fwd:
@@ -29630,6 +29996,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slti $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slti $5,$6,cs;fwd:
@@ -29690,6 +30057,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slti $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slti $5,$5,cs;fwd:
@@ -29750,6 +30118,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slti $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slti $0,$6,cs;fwd:
@@ -29810,6 +30179,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slti $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slti $5,$0,cs;fwd:
@@ -29880,6 +30250,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;slti $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "slti $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slti $1,$6,cs;fwd:
@@ -29952,6 +30323,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;slti $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "slti $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slti $5,$1,cs;fwd:
@@ -30380,6 +30752,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltu $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltu $5,$6,cs;fwd:
@@ -30440,6 +30813,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltu $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltu $5,$5,cs;fwd:
@@ -30500,6 +30874,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltu $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltu $0,$6,cs;fwd:
@@ -30560,6 +30935,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltu $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltu $5,$0,cs;fwd:
@@ -30630,6 +31006,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;sltu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sltu $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltu $1,$6,cs;fwd:
@@ -30702,6 +31079,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;sltu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sltu $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltu $5,$1,cs;fwd:
@@ -31130,6 +31508,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltiu $5,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltiu $5,$6,cs;fwd:
@@ -31190,6 +31569,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltiu $5,$5,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltiu $5,$5,cs;fwd:
@@ -31250,6 +31630,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltiu $0,$6,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltiu $0,$6,cs;fwd:
@@ -31310,6 +31691,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltiu $5,$0,ext+0x8000;fwd:
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltiu $5,$0,cs;fwd:
@@ -31380,6 +31762,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;sltiu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sltiu $1,$6,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltiu $1,$6,cs;fwd:
@@ -31452,6 +31835,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;sltiu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sltiu $5,$1,ext+0x8000"
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltiu $5,$1,cs;fwd:

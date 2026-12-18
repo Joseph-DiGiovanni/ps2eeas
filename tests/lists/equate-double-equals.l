@@ -38,6 +38,7 @@ x=(4==4)
   exit 0
   object 352
 .word x==4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 4==4
@@ -110,8 +111,10 @@ x==.
   msg p.s(2) : Error : Syntax error in expression, "x==."
   exit 3
 x=.=4
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=. ==4
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3

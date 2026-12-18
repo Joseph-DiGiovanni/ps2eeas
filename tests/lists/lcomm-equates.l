@@ -14,9 +14,11 @@
   exit 0
   object 432
 .lcomm x,4;.lcomm y,4;y=x+0
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 .lcomm x,4;.lcomm y,4;y=x+4
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 .lcomm x,4;.lcomm y,4;y=z;z=6
@@ -167,9 +169,11 @@
   exit 0
   object 432
 .lcomm x,4;x=%hi(y)
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .lcomm x,4;x=%lo(y)
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .size x,4;x=y;y=5
@@ -311,12 +315,15 @@ x=.;.size x,4
   exit 0
   object 368
 .globl x;x=y+1;y:
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 .globl x;x=y+0;y:
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 .globl x;x=y-y
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .globl x;x=y;y=1.5
@@ -329,9 +336,11 @@ x=.;.size x,4
   exit 0
   object 352
 .globl x;x=y;y=x
+  msg Second pass... patching
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .globl x;x=x
+  msg Second pass... patching
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .weak x;x=y;y:
@@ -392,40 +401,49 @@ x=.;.size x,4
   exit 0
   object 496
 .lcomm x,4;la $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;lw $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;.word x;x=3
   exit 0
   object 496
 .lcomm x,4;lw $2,x;x=y;y=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;la $2,x;x=y;y=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;.word x;x=y;y=3
   exit 0
   object 496
 .size x,4;la $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 440
 .globl x;la $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 440
 .globl x;lw $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 440
 la $2,x;x=3
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 lw $2,x;x=3
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424

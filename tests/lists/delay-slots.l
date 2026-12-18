@@ -100,6 +100,7 @@ b 1f;.data;.text;la $2,x;1:nop
   msg p.s(5) : Error : Macro expansion not allowed in a delay slot, "la $2,x"
   exit 3
 b 1f
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b 1f;nop;b 1f;nop;1:nop
@@ -406,6 +407,7 @@ b 1f;nop;.set reorder;b 1f;1:nop
   exit 0
   object 436
 b 1f;.data
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;b 1f;.text;b 1f;1:nop
@@ -415,6 +417,7 @@ b 1f;.data
   msg p.s(4) : Error : Instruction is not allowed in a delay slot, "b 1f"
   exit 3
 .data;b 1f;nop;.text;b 1f;1:nop
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;b 1f;.text;nop;.data;b 1f;1:nop

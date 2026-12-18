@@ -464,6 +464,7 @@ x=y;y=$3;addu $2,$2,x x;y=$f4;addu $2,$3,x
   msg p.s(4) : Error : Unexpected text at end of line, "addu $2,$2,x x"
   exit 3
 x=y;y=$3;.word x;y=$f4;addu $2,$3,x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;bogus x;y=$f4;addu $2,$3,x
@@ -539,6 +540,7 @@ x=y;y=$3;qmtc2 x,$vf3;y=$f4;addu $2,$3,x
   exit 0
   object 424
 x=y;y=$3;blt x,3,q;y=$f4;addu $2,$3,x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=$3;li x,3;y=$f4;addu $2,$3,x
@@ -682,6 +684,7 @@ q:nop;ctc1 $2,$31;x=x;bc1f x;.set nomacro;bleul $3,$6,q
   exit 3
 q:nop;ctc1 $2,$31;bc1f z;.set nomacro;bleul $3,$6,q
   msg p.s(6) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;c.lt.s $f1,$f2;x=x;bc1f x;.set nomacro;bleul $3,$6,q

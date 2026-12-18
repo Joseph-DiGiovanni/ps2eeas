@@ -110,12 +110,15 @@ dli $2,0x1000000000*-0x8000000
   exit 0
   object 424
 beq $2,0x1000000000*-0x8000000,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 blt $2,0x1000000000*-0x8000000,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgt $2,0x1000000000*-0x8000000,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,0x1000000000*-0x8000000
@@ -182,12 +185,15 @@ dli $2,(0x8000000000000000*2)-0x10000000080000000
   exit 0
   object 424
 beq $2,(0x8000000000000000*2)-0x10000000080000000,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 blt $2,(0x8000000000000000*2)-0x10000000080000000,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgt $2,(0x8000000000000000*2)-0x10000000080000000,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,(0x8000000000000000*2)-0x10000000080000000
@@ -254,12 +260,15 @@ dli $2,(0x8000000000000000*2)-0x10000000000008000
   exit 0
   object 428
 beq $2,(0x8000000000000000*2)-0x10000000000008000,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 blt $2,(0x8000000000000000*2)-0x10000000000008000,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgt $2,(0x8000000000000000*2)-0x10000000000008000,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,(0x8000000000000000*2)-0x10000000000008000
@@ -326,12 +335,15 @@ dli $2,(0x8000000000000000*2)-0x10000000080000000+1
   exit 0
   object 428
 beq $2,(0x8000000000000000*2)-0x10000000080000000+1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 blt $2,(0x8000000000000000*2)-0x10000000080000000+1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgt $2,(0x8000000000000000*2)-0x10000000080000000+1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,(0x8000000000000000*2)-0x10000000080000000+1
@@ -398,12 +410,15 @@ dli $2,(0x8000000000000000*2)-0x10000000080000000-1
   exit 0
   object 432
 beq $2,(0x8000000000000000*2)-0x10000000080000000-1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 blt $2,(0x8000000000000000*2)-0x10000000080000000-1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgt $2,(0x8000000000000000*2)-0x10000000080000000-1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,(0x8000000000000000*2)-0x10000000080000000-1
@@ -470,12 +485,15 @@ dli $2,(0x8000000000000000*2)-0x10000000000008000-1
   exit 0
   object 424
 beq $2,(0x8000000000000000*2)-0x10000000000008000-1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 blt $2,(0x8000000000000000*2)-0x10000000000008000-1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgt $2,(0x8000000000000000*2)-0x10000000000008000-1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,(0x8000000000000000*2)-0x10000000000008000-1
@@ -542,12 +560,15 @@ dli $2,(0x8000000000000000*2)-0x10000000000008000+1
   exit 0
   object 428
 beq $2,(0x8000000000000000*2)-0x10000000000008000+1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 blt $2,(0x8000000000000000*2)-0x10000000000008000+1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgt $2,(0x8000000000000000*2)-0x10000000000008000+1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,(0x8000000000000000*2)-0x10000000000008000+1
@@ -614,12 +635,15 @@ dli $2,0x1000000000*-0x8000000+1
   exit 0
   object 428
 beq $2,0x1000000000*-0x8000000+1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 blt $2,0x1000000000*-0x8000000+1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgt $2,0x1000000000*-0x8000000+1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,0x1000000000*-0x8000000+1
@@ -686,12 +710,15 @@ dli $2,0x1000000000*-0x8000000-1
   exit 0
   object 424
 beq $2,0x1000000000*-0x8000000-1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 blt $2,0x1000000000*-0x8000000-1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgt $2,0x1000000000*-0x8000000-1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,0x1000000000*-0x8000000-1

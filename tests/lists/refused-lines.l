@@ -146,72 +146,94 @@
   exit 0
   object 424
 .set nomacro;sw $5,%lo(s-0.);s=0xffff
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $5,%lo(s-0.);s=0x7fff
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $5,%lo(s-0.);s=5.5
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $5,%lo(s+1.);s=0xffff
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $5,%lo(s*1.);s=0xffff
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sw $5,%lo(s-0.)($3);s=0xffff
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $5,%hi(s-0.);s=0xffff
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $5,%lo(s-0.);s:
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sw $5,%lo(s-0.)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sw $5,%lo(s-0);s=0xffff
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sw $5,%lo(s);s=0xffff
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sw $5,%lo(s);s=1.5
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $5,%lo(s-0.);s=x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 sw $5,%lo(s-0.);s=0xffff
+  msg Second pass... patching
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 sw $5,%hi(s-0.);s=0xffff
+  msg Second pass... patching
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 lui $5,%hi(s-0.);s=0xffff
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 .word %lo(s-0.);s=0xffff
+  msg Second pass... patching
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 addiu $5,$5,%lo(s-0.);s=0xffff
+  msg Second pass... patching
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;lw $5,%lo(s-0.);s=0xffff
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;swc1 $f5,%lo(s-0.);s=0xffff
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $5,%lo(s-0.);.globl s;s=0xffff
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .set nomacro;sw $5,%lo(q);q=s-0.;s=0xffff
+  msg Second pass... patching
   msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .macro x;.MACRO y;.endm;.endm;x;y 1
@@ -632,6 +654,7 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   msg p.s(8) : Error : Missing .end directive at end of file, " .file 2"
   exit 3
 .file 1""; .word x; .file 1;x=%lo(y); .file 2
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
   object 52
@@ -658,14 +681,17 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   msg p.s(3) : Error : Illegal addressing mode, " lw x"
   exit 3
 .file 1"";w=z;z=q; .file 1;z=text;q=""%x
+  msg Second pass... patching
   msg p.s(8) : Error : Failed to evaluate "w"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=1%x
+  msg Second pass... patching
   msg p.s(8) : Error : Failed to evaluate "w"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4
+  msg Second pass... patching
   msg p.s(8) : Error : Failed to evaluate "w"
   exit 3
   object 52
@@ -676,28 +702,35 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   exit 0
   object 368
 .file 1"";w=z; .file 1;z=t;q=x+4
+  msg Second pass... patching
   msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
 .file 1"";w=q; .file 1;q=x+4
+  msg Second pass... patching
   msg p.s(6) : Error : Failed to evaluate "q"
   exit 3
   object 52
 .file 1"";z=q; .file 1;z=text;q=x+4
+  msg Second pass... patching
   msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
   object 52
 .file 1"";w=z;z=q;z=text;q=x+4
+  msg Second pass... patching
   msg p.s(7) : Error : Failed to evaluate "q"
   exit 3
 .file 1"";w=z;z=q; .file 1;q=x+4
+  msg Second pass... patching
   msg p.s(7) : Error : Failed to evaluate "z"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=4;q=x+4
+  msg Second pass... patching
   msg p.s(8) : Error : Failed to evaluate "w"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;.file 2
+  msg Second pass... patching
   msg p.s(9) : Error : Failed to evaluate "w"
   exit 3
   object 52
@@ -705,6 +738,7 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   msg p.s(5) : Error : Failed to evaluate "w", " .file 1"
   exit 3
 .file 1"";w=z;z=q; .file 1;z=text;q=%lo(x)
+  msg Second pass... patching
   msg p.s(8) : Error : Failed to evaluate "w"
   exit 3
   object 52
@@ -712,6 +746,7 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   exit 0
   object 352
 .file 1"";w=z;z=q; .file 1;q=%lo(x)
+  msg Second pass... patching
   msg p.s(7) : Error : Failed to evaluate "z"
   exit 3
   object 52
@@ -743,10 +778,12 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   exit 0
   object 420
 .file 1"";z=q;w=z; .file 1;z=text;q=x+4
+  msg Second pass... patching
   msg p.s(8) : Error : Failed to evaluate "q"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;q=x+4;.word w
+  msg Second pass... patching
   msg p.s(8) : Error : Failed to evaluate "w"
   exit 3
   object 52
@@ -799,10 +836,12 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   exit 0
   object 420
 .file 1"";z=q;w=z; .file 1;z=text;.data;text:.text;q=x+4
+  msg Second pass... patching
   msg p.s(10) : Error : Failed to evaluate "q"
   exit 3
   object 52
 .file 1"";w=z;z=q; .file 1;z=text;.data;text:.text;q=x+4;.word w;.weak w
+  msg Second pass... patching
   msg p.s(10) : Error : Failed to evaluate "w"
   exit 3
   object 52
@@ -867,6 +906,7 @@ lw x;.file 1;.ent x;x=%lo(y); .file 2
   exit 0
   object 400
 .file 1"";w=z;z=$3; .file 1;z=5;.word w
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .file 1"";w=z;z=$3; .file 1;z=5;addu $2,$2,w

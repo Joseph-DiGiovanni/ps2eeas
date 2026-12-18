@@ -11,6 +11,7 @@ x=$3;$3=4;lw x,0($4)
   exit 0
   object 420
 x=$3;$3=4;.word x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;li $2,x
@@ -29,6 +30,7 @@ x=$3;$03=4;lw x,0($4)
   exit 0
   object 420
 x=$3;$03=4;.word x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$03=4;li $2,x
@@ -47,6 +49,7 @@ x=$3;$v1=4;lw x,0($4)
   exit 0
   object 420
 x=$3;$v1=4;.word x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$v1=4;li $2,x
@@ -65,6 +68,7 @@ x=$3;$3=4;$03=4;lw x,0($4)
   exit 0
   object 420
 x=$3;$3=4;$03=4;.word x
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;$03=4;li $2,x
@@ -83,6 +87,7 @@ x=$3;$3=4;$v1=4;lw x,0($4)
   exit 0
   object 420
 x=$3;$3=4;$v1=4;.word x
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;$v1=4;li $2,x
@@ -101,6 +106,7 @@ x=$3;$03=4;$v1=4;lw x,0($4)
   exit 0
   object 420
 x=$3;$03=4;$v1=4;.word x
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$03=4;$v1=4;li $2,x
@@ -119,6 +125,7 @@ x=$3;$3=4;$03=4;$v1=4;lw x,0($4)
   exit 0
   object 420
 x=$3;$3=4;$03=4;$v1=4;.word x
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;$03=4;$v1=4;li $2,x
@@ -137,6 +144,7 @@ x=$3;$v1=4;$03=4;$3=4;lw x,0($4)
   exit 0
   object 420
 x=$3;$v1=4;$03=4;$3=4;.word x
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$v1=4;$03=4;$3=4;li $2,x
@@ -170,6 +178,7 @@ $3=4;$03=4;$v1=4;x=$3;.word x
   exit 0
   object 420
 y=x;x=$3;$3=4;$03=4;$v1=4;.word y
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 $3=4;$03=4;$v1=4;x=$3;li $2,x
@@ -368,6 +377,7 @@ x=$f3;$f3=4;$f03=4;add.s $f1,$f2,x
   exit 0
   object 420
 x=$f3;$f3=4;.word x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$vf3;$vf3=4;vadd.xyz $vf1,$vf2,x
@@ -392,6 +402,7 @@ x=$3;$3=4;$03=4;$v1=4;x=5;addu $2,x,$5
   msg p.s(7) : Error : Illegal addressing mode, "addu $2,x,$5"
   exit 3
 x=$3;$3=4;$03=4;$v1=4;.word x;x=5
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=y;$03=y;$v1=y;y=4;addu $2,x,$5
@@ -425,9 +436,11 @@ x=$3;$3=4;$03=4;$v1=4;addu $2,$03,$5
   msg p.s(6) : Error : Illegal addressing mode, "addu $2,x,$5"
   exit 3
 x=$3;$3=4;$03=4;$v1=4;.word x+1
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;$03=4;$v1=4;li $2,x+1
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -465,35 +478,44 @@ x=$3;$3=4;$03=4;$v1=4;$3=5;addu $2,x,$5
   exit 0
   object 420
 x=$3;.word x;x=5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;.word x;x=5
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;.word x+1;x=5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;.half x;x=5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;.word x;x=y;y:
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;.word x;x=$4
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;li $2,x;x=5
   msg p.s(3) : Error : Illegal addressing mode, "li $2,x"
   exit 3
 x=$3;li $2,x+1;x=5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;li $2,x+1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;li $2,x+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -501,10 +523,12 @@ x=$3;li $2,x
   msg p.s(3) : Error : Illegal addressing mode, "li $2,x"
   exit 3
 x=$3;addiu $2,$4,x+1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;addiu $2,$4,x+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -512,38 +536,49 @@ x=$3;$3=4;addiu $2,$4,x
   msg p.s(4) : Error : Illegal addressing mode, "addiu $2,$4,x"
   exit 3
 x=$3;$3=4;lw $2,x+4($5)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;lw $2,x+4($5)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;.word x*2
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;.word x*2
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;y=x+1;.word y
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 x=$3;y=x+1;.word y
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 x=$3;$3=4;.word -x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;.float x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;.float x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;.fill 2,4,x
+  msg Second pass... patching
   msg p.s(4) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 x=$3;.fill 2,4,x
+  msg Second pass... patching
   msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 x=$3;$3=4;.space x
@@ -562,21 +597,26 @@ x=$3;$3=4;b x
   msg p.s(4) : Error : Illegal addressing mode, "b x"
   exit 3
 x=$3;$3=4;.word x-x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;.byte x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;li.s $f1,x
   msg p.s(4) : Error : Illegal addressing mode, "li.s"
   exit 3
 x=$3;$3=4;.dword x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;lui $2,%hi(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;.word %lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 $3=4;x=$3;.word x
@@ -586,12 +626,15 @@ $3=4;x=$3;li $2,x+1
   exit 0
   object 420
 y=$3;x=y;$3=4;.word x
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;$3=4;x=x;.word x
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;x=x;.word x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;x=x;addu $2,x,$5
@@ -601,44 +644,55 @@ x=$3;$3=4;x=x;addu $2,x,$5
   exit 0
   object 420
 x=$3;x=x+0;.word x
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=$3;x=x+1;.word x
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 $3=$3;addu $2,$3,$5
   exit 0
   object 420
 $3=$3;.word $3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$f3;x=x;add.s $f1,$f2,x
   exit 0
   object 420
 lui $2,%hi($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;lui $2,%hi(x)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 lui $2,%hi($3);addiu $2,$2,%lo($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 lui $2,%hi($3);.word $3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %hi($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;lui $2,%hi($3);.text;lui $2,%hi(y)
+  msg Second pass... patching
   msg p.s(5) : Error : Could not pair all HI relocs with LOs
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 lui $2,%hi($3+4)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lui $2,%hi($f3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

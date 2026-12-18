@@ -44,6 +44,7 @@ beq $2,$3,1f;addu $2,$2,$2;addu $2,$2,$2;1:;div.s $f2,$f1,$f3
   exit 0
   object 460
 beq $2,$3,1f;add.s $f0,$f0,$f0;mul.s $f0,$f0,$f0;cvt.s.w $f0,$f0;add.s $f0,$f0,$f0
+  msg Second pass... patching
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,1f;abs.s $f0,$f0;mov.s $f0,$f0;neg.s $f0,$f0;sub.s $f0,$f0,$f0;1:

@@ -32,6 +32,7 @@
   exit 0
   object 428
 .macro m a=4,b=5,c=6;.word \a,\b,\c;.endm;m d=1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .macro m a=4,b=5,c=6;.word \a,\b,\c;.endm;m a=1,a=2

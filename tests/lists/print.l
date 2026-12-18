@@ -57,5 +57,6 @@ bad;.print "a"
   exit 3
 .print "a";.word -foo
   msg a
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
