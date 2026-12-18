@@ -43,10 +43,11 @@ x=y+1;y=x;addu x,$4,$5
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "addu x,$4,$5"
   exit 3
 .word */'\
-  msg p.s(3) : Error : Division by zero, ".word */'"
+  msg p.s(2) : Warning : Unknown escape sequence in string, ".word */'\"
+  msg p.s(2) : Error : Division by zero, ".word */'\"
   exit 3
 .word */'\\'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word */'\\'"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1*/'a'
   msg p.s(2) : Error : Syntax error in expression, ".word 1*/'a'"
@@ -58,17 +59,19 @@ x=y+1;y=x;addu x,$4,$5
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word ./'\
-  msg p.s(3) : Error : Division by zero, ".word ./'"
+  msg p.s(2) : Warning : Unknown escape sequence in string, ".word ./'\"
+  msg p.s(2) : Error : Division by zero, ".word ./'\"
   exit 3
 .word 5/'\
-  msg p.s(3) : Error : Division by zero, ".word 5/'"
+  msg p.s(2) : Warning : Unknown escape sequence in string, ".word 5/'\"
+  msg p.s(2) : Error : Division by zero, ".word 5/'\"
   exit 3
 .word 5/'\'
   exit 0
   object 420
 .word 5/''
-  exit 0
-  object 420
+  msg p.s(2) : Error : Division by zero, ".word 5/''"
+  exit 3
 t=x+fwd;.file 1 "y.c";.file 2 "z.c";x:;fwd:
   msg p.s(4) : Error : Failed to evaluate "t", ".file 2 "z.c""
   exit 3

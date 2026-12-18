@@ -11,9 +11,11 @@
   msg p.s(3) : Error : Unterminated string literal, ".ascii "\"
   exit 3
 .byte 'a\
-  exit 0
-  object 420
+  msg p.s(2) : Warning : Unknown escape sequence in string, ".byte 'a\"
+  msg p.s(2) : Error : Value out of range, ".byte 'a\"
+  exit 3
 .word "ab\
+  msg p.s(3) : Warning : Unknown escape sequence in string, ".word "ab\"
   exit 0
   object 420
 .ascii "ab\\

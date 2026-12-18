@@ -68,8 +68,8 @@
   msg p.s(2) : Error : Constant integer expression required, ".fill 1.5,1,1"
   exit 3
 .fill 2,1,'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".fill 2,1,'a'"
-  exit 3
+  exit 0
+  object 420
 .fill 2,1,x;x=3.5
   exit 0
   object 420
@@ -98,8 +98,8 @@
   exit 0
   object 448
 .fill 2,16,'abcdefghijklmnop'
-  msg p.s(2) : Error : Unexpected text at end of line, ".fill 2,16,'abcdefghijklmnop'"
-  exit 3
+  exit 0
+  object 448
 .fill 2,16,0x123456789abcdef0
   exit 0
   object 448

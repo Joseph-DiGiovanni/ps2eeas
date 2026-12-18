@@ -19,6 +19,7 @@
   msg p.s(4) : Error : Unexpected end of file search for end of macro definition, ".macro m a="a\"
   exit 3
 .ascii "ab";.float "a\
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".float "a\"
   exit 0
   object 424
 .word 12345678901234567890123456789;.li.s $f2,"a\
@@ -85,6 +86,7 @@
   exit 3
 .err  "12345678901234'67890123";.stabn "a\
   msg p.s(2) : Error : .err directive, ".err "12345678901234'67890123""
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".stabn "a\"
   msg p.s(4) : Error : Missing / misplaced comma, ".stabn "a\"
   exit 3
 .word 12345678901234567890123456789;# 5 "a\
@@ -94,6 +96,7 @@
   msg p.s(4) : Error : Missing closing quote, ".incbin "a\\"
   exit 3
 .ascii "ab";.rept "a\
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".rept "a\"
   exit 0
   object 420
 .ascii "abcdefghijklmnopqrstuvw;.include\
@@ -121,10 +124,13 @@
   object 448
 .word 12345678901234567890123456789;.word "a\
   msg p.s(2) : Error : Value out of range, ".word 12345678901234567890123456789"
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".word "a\"
+  msg p.s(4) : Error : Value out of range, ".word "a\"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.half "a\
-  exit 0
-  object 444
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".half "a\"
+  msg p.s(4) : Error : Value out of range, ".half "a\"
+  exit 3
 .ascii "abcdefghijklmnopqrstuvw;.print "a\
   msg p.s(4) : Error : Unexpected text at end of line, ".ascii "abcdefghijklmnopqrstuvw.print "a"
   exit 3
@@ -207,11 +213,13 @@
   exit 0
   object 444
 .ascii "abcdefghijklmnopqrstuvw";.word "\
-  exit 0
-  object 444
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".word "\"
+  msg p.s(4) : Error : Value out of range, ".word "\"
+  exit 3
 .word 1,2,3,4,5,6,"7";.if "a\
-  exit 0
-  object 444
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".if "a\"
+  msg p.s(4) : Error : Unexpected text at end of line, ".if "a\"
+  exit 3
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.err "\
   msg p.s(4) : Error : Unexpected text at end of line, ".ascii "abcdefgh","ij","k\"l" ,"mn"o"p"q".err ""
   exit 3
@@ -248,6 +256,8 @@
   exit 3
 .err  "12345678901234'67890123";li $2,"a\
   msg p.s(2) : Error : .err directive, ".err "12345678901234'67890123""
+  msg p.s(4) : Warning : Unknown escape sequence in string, "li $2,"a\"
+  msg p.s(4) : Error : Value out of range, "li $2,"a\"
   exit 3
 .word 12345678901234567890123456789;.ascii "\
   msg p.s(2) : Error : Value out of range, ".word 12345678901234567890123456789"
@@ -261,13 +271,15 @@
   msg p.s(4) : Error : Include file name must be a quoted string, ".include"
   exit 3
 .ascii "ab";.if "a\
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".if "a\"
   exit 0
   object 420
 .word 1,2,3,4,5,6,"7";.irpc a,"b\
   exit 0
   object 444
 .word 1,2,3,4,5,6,"7";.align "a\
-  msg p.s(4) : Error : Alignment boundary 268435456 too large, ".align "a\"
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".align "a\"
+  msg p.s(4) : Error : Unexpected text at end of line, ".align "a\"
   exit 3
 .word 1,2,3,4,5,6,"7";.irp a,"b\
   exit 0
@@ -276,9 +288,11 @@
   msg p.s(4) : Error : Unexpected text at end of line, ".ascii "abcdefgh","ij","k\"l" ,"mn"o"p"q".elseif "a"
   exit 3
 .ascii "ab";.stabn "a\
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".stabn "a\"
   msg p.s(4) : Error : Missing / misplaced comma, ".stabn "a\"
   exit 3
 .word 1,2,3,4,5,6,"7";.byte "a\
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".byte "a\"
   msg p.s(4) : Error : Value out of range, ".byte "a\"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw;.irep a,"b\
@@ -307,6 +321,7 @@
   exit 3
 .word 12345678901234567890123456789;.rept "a\
   msg p.s(2) : Error : Value out of range, ".word 12345678901234567890123456789"
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".rept "a\"
   exit 3
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.title "a\
   msg p.s(4) : Error : Unexpected text at end of line, ".ascii "abcdefgh","ij","k\"l" ,"mn"o"p"q".title "a"
@@ -381,9 +396,11 @@
   exit 3
 .word 12345678901234567890123456789;.space "a\
   msg p.s(2) : Error : Value out of range, ".word 12345678901234567890123456789"
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".space "a\"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.align "a\
-  msg p.s(4) : Error : Alignment boundary 268435456 too large, ".align "a\"
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".align "a\"
+  msg p.s(4) : Error : Alignment boundary 8388608 too large, ".align "a\"
   exit 3
 .err  "12345678901234'67890123";# 5 "a\
   msg p.s(2) : Error : .err directive, ".err "12345678901234'67890123""
@@ -417,8 +434,9 @@
   msg p.s(4) : Error : Unexpected text at end of line, ".sdata "a\"
   exit 3
 .word 1,2,3,4,5,6,"7";.rept "a\
-  exit 0
-  object 444
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".rept "a\"
+  msg p.s(4) : Error : Unexpected text at end of line, ".rept "a\"
+  exit 3
 .ascii "abcdefghijklmnopqrstuvw;.word "a\
   msg p.s(4) : Error : Unexpected text at end of line, ".ascii "abcdefghijklmnopqrstuvw.word "a"
   exit 3
@@ -432,7 +450,7 @@
   exit 3
 .err  "12345678901234'67890123";.ifc 'a\
   msg p.s(2) : Error : .err directive, ".err "12345678901234'67890123""
-  msg p.s(4) : Error : First string not terminated, ".ifc 'a"
+  msg p.s(3) : Error : First string not terminated, ".ifc 'a\"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.include\
   msg p.s(4) : Error : Include file name must be a quoted string, ".include"
@@ -441,8 +459,9 @@
   exit 0
   object 444
 .word 1,2,3,4,5,6,"7";.half "a\
-  exit 0
-  object 448
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".half "a\"
+  msg p.s(4) : Error : Value out of range, ".half "a\"
+  exit 3
 .ascii "ab";.set "a\
   msg p.s(4) : Error : Unrecognised option in .set directive, ".set "a\"
   exit 3
@@ -473,6 +492,7 @@
   msg p.s(5) : Error : Could not open file \, ".include"\"
   exit 3
 .ascii "abcdefghijklmnopqrstuvw";.stabn "a\
+  msg p.s(4) : Warning : Unknown escape sequence in string, ".stabn "a\"
   msg p.s(4) : Error : Missing / misplaced comma, ".stabn "a\"
   exit 3
 .err  "12345678901234'67890123";.stabs "\
@@ -492,8 +512,9 @@
   msg p.s(2) : Error : Value out of range, ".word 12345678901234567890123456789"
   exit 3
 .ascii "ab";.word '\
-  msg p.s(4) : Error : Unexpected text at end of line, ".word '"
-  exit 3
+  msg p.s(3) : Warning : Unknown escape sequence in string, ".word '\"
+  exit 0
+  object 424
 .ascii "abcdefgh","ij","k\"l"  ,"mn"o"p"q";.globl "a\
   msg p.s(4) : Error : Unexpected text at end of line, ".ascii "abcdefgh","ij","k\"l" ,"mn"o"p"q".globl "a"
   exit 3
@@ -507,7 +528,7 @@
   exit 0
   object 440
 .ascii "ab";.ifc 'a\
-  msg p.s(4) : Error : First string not terminated, ".ifc 'a"
+  msg p.s(3) : Error : First string not terminated, ".ifc 'a\"
   exit 3
 .err  "12345678901234'67890123";.include"\
   msg p.s(2) : Error : .err directive, ".err "12345678901234'67890123""

@@ -14,60 +14,60 @@ lw $2,0($3)''
   msg p.s(2) : Error : Unexpected text at end of line, "lw $2,0($3)''"
   exit 3
 syscall'a'
-  msg p.s(2) : Error : Unexpected text at end of line, "syscall'a'"
-  exit 3
+  exit 0
+  object 420
 syscall'ab
-  msg p.s(2) : Error : Unexpected text at end of line, "syscall'ab"
-  exit 3
+  exit 0
+  object 420
 syscall''
   exit 0
   object 420
 .word 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 'a'"
-  exit 3
+  exit 0
+  object 420
 .word 'ab'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 'ab'"
-  exit 3
+  exit 0
+  object 420
 .word 'abcd'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 'abcd'"
-  exit 3
+  exit 0
+  object 420
 .word 'abcde'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 'abcde'"
+  msg p.s(2) : Error : Value out of range, ".word 'abcde'"
   exit 3
 .word ''
   exit 0
   object 420
 .word 'a'+1
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 'a'+1"
-  exit 3
+  exit 0
+  object 420
 .word 'a"b'
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'a"b'"
-  exit 3
+  exit 0
+  object 420
 .word "a'b"
   exit 0
   object 420
 .word 'a,2
   exit 0
-  object 424
+  object 420
 .word 'a#'
   exit 0
   object 420
 .word '\x41'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word '\x41'"
-  exit 3
+  exit 0
+  object 420
 .word '\q'
   msg p.s(2) : Warning : Unknown escape sequence in string, ".word '\q'"
-  msg p.s(2) : Error : Unexpected text at end of line, ".word '\q'"
-  exit 3
+  exit 0
+  object 420
 .word 'a'b
   msg p.s(2) : Error : Unexpected text at end of line, ".word 'a'b"
   exit 3
 .byte 'a b'
-  msg p.s(2) : Error : Unexpected text at end of line, ".byte 'a b'"
+  msg p.s(2) : Error : Value out of range, ".byte 'a b'"
   exit 3
 .float 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".float 'a'"
-  exit 3
+  exit 0
+  object 420
 .ascii 'abc'
   msg p.s(2) : Error : Expecting string literal, ".ascii 'abc'"
   exit 3

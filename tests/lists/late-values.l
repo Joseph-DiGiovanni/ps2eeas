@@ -488,8 +488,8 @@ cop0 -1
   msg p.s(2) : Error : Illegal operand value, "cop0 -1"
   exit 3
 cop2 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, "cop2 'a'"
-  exit 3
+  exit 0
+  object 420
 c2 1
   msg p.s(2) : Error : Unrecognised opcode "c2", "c2 1"
   exit 3

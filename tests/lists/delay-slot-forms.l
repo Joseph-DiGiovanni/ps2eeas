@@ -1,95 +1,95 @@
 b 1f;beq $2,'abcdefghi',1f;1:nop
-  msg p.s(3) : Error : Illegal addressing mode, "beq $2,'abcdefghi',1f"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "beq $2,'abcdefghi',1f"
   exit 3
 b 1f;bne $2,'abcdefghi',1f;1:nop
-  msg p.s(3) : Error : Illegal addressing mode, "bne $2,'abcdefghi',1f"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "bne $2,'abcdefghi',1f"
   exit 3
 b 1f;bge $2,'abcdefghi',1f;1:nop
-  msg p.s(3) : Error : Illegal addressing mode, "bge $2,'abcdefghi',1f"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "bge $2,'abcdefghi',1f"
   exit 3
 b 1f;addu $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "addu $2,$3,'abcdefghi'"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "addu $2,$3,'abcdefghi'"
   exit 3
 b 1f;addiu $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "addiu $2,$3,'abcdefghi'"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "addiu $2,$3,'abcdefghi'"
   exit 3
 b 1f;and $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "and $2,$3,'abcdefghi'"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "and $2,$3,'abcdefghi'"
   exit 3
 b 1f;lw $2,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "lw $2,'abcdefghi'"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "lw $2,'abcdefghi'"
   exit 3
 b 1f;lw $2,'abcdefghi'($3);1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "lw $2,'abcdefghi'($3)"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "lw $2,'abcdefghi'($3)"
   exit 3
 b 1f;sw $2,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "sw $2,'abcdefghi'"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "sw $2,'abcdefghi'"
   exit 3
 b 1f;la $2,'abcdefghi';1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "la $2,'abcdefghi'"
   exit 3
 b 1f;li $2,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "li $2,'abcdefghi'"
+  msg p.s(3) : Error : Value out of range, "li $2,'abcdefghi'"
   exit 3
 b 1f;dli $2,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "dli $2,'abcdefghi'"
+  msg p.s(3) : Error : Value out of range, "dli $2,'abcdefghi'"
   exit 3
 b 1f;li.s $f0,'abcdefghi';1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "li.s"
   exit 3
 b 1f;li.d $f0,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "li.d"
-  exit 3
+  exit 0
+  object 556
 b 1f;li.d $2,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "li.d"
-  exit 3
+  exit 0
+  object 452
 b 1f;sge $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "sge $2,$3,'abcdefghi'"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "sge $2,$3,'abcdefghi'"
   exit 3
 b 1f;sle $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "sle $2,$3,'abcdefghi'"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "sle $2,$3,'abcdefghi'"
   exit 3
 b 1f;slt $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "slt $2,$3,'abcdefghi'"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "slt $2,$3,'abcdefghi'"
   exit 3
 b 1f;seq $2,$3,'abcdefghi';1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "seq $2,$3,'abcdefghi'"
   exit 3
 b 1f;teq $2,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "teq $2,'abcdefghi'"
-  exit 3
+  exit 0
+  object 428
 b 1f;mul $2,$3,'abcdefghi';1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "mul $2,$3,'abcdefghi'"
   exit 3
 b 1f;div $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "div $2,$3,'abcdefghi'"
+  msg p.s(3) : Error : Value out of range, "div $2,$3,'abcdefghi'"
   exit 3
 b 1f;sub $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "sub $2,$3,'abcdefghi'"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "sub $2,$3,'abcdefghi'"
   exit 3
 b 1f;ori $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "ori $2,$3,'abcdefghi'"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "ori $2,$3,'abcdefghi'"
   exit 3
 b 1f;lui $2,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "lui $2,'abcdefghi'"
+  msg p.s(3) : Error : Value out of range, "lui $2,'abcdefghi'"
   exit 3
 b 1f;sll $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Illegal operand value, "sll $2,$3,'abcdefghi'"
+  msg p.s(3) : Error : Value out of range, "sll $2,$3,'abcdefghi'"
   exit 3
 b 1f;b 'abcdefghi';1:nop
   msg p.s(3) : Error : Instruction is not allowed in a delay slot, "b 'abcdefghi'"
   exit 3
 b 1f;j 'abcdefghi';1:nop
-  msg p.s(3) : Error : Instruction is not allowed in a delay slot, "j 'abcdefghi'"
+  msg p.s(3) : Error : Value out of range, "j 'abcdefghi'"
   exit 3
 b 1f;syscall 'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "syscall 'abcdefghi'"
+  msg p.s(3) : Error : Value out of range, "syscall 'abcdefghi'"
   exit 3
 b 1f;dsll $2,$3,'abcdefghi';1:nop
-  msg p.s(3) : Error : Illegal operand value, "dsll $2,$3,'abcdefghi'"
+  msg p.s(3) : Error : Value out of range, "dsll $2,$3,'abcdefghi'"
   exit 3
 b 1f;ld $2,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "ld $2,'abcdefghi'"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "ld $2,'abcdefghi'"
   exit 3
 b 1f;div $2,$3,x;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "div $2,$3,x"

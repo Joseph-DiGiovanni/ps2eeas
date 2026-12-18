@@ -282,10 +282,10 @@ b 1f;jalr $31,$31;1:nop
   msg p.s(3) : Error : The source and return address registers are the same, "jalr $31,$31"
   exit 3
 b 1f;beq $2,'abcdefghi',1f;1:nop
-  msg p.s(3) : Error : Illegal addressing mode, "beq $2,'abcdefghi',1f"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "beq $2,'abcdefghi',1f"
   exit 3
 b 1f;li $2,'abcdefghi';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "li $2,'abcdefghi'"
+  msg p.s(3) : Error : Value out of range, "li $2,'abcdefghi'"
   exit 3
 b 1f;li $2,1/0;1:nop
   msg p.s(3) : Error : Division by zero, "li $2,1/0"
@@ -535,14 +535,14 @@ b 1f;li $2,0x0000ffff00000000;1:nop
   exit 0
   object 432
 b 1f;li $2,'abcd';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "li $2,'abcd'"
+  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "li $2,'abcd'"
   exit 3
 b 1f;li $2,'ab';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "li $2,'ab'"
-  exit 3
+  exit 0
+  object 428
 b 1f;dli $2,'abcdefgh';1:nop
-  msg p.s(3) : Error : Unexpected text at end of line, "dli $2,'abcdefgh'"
-  exit 3
+  exit 0
+  object 452
 b 1f;li $2,4 x;1:nop
   msg p.s(3) : Error : Unexpected text at end of line, "li $2,4 x"
   exit 3

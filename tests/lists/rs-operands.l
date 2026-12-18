@@ -1030,7 +1030,7 @@ s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,z+1;.word z
   msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".dc.b"
   exit 3
 .dc.b 1, \; x
-  msg p.s(3) : Error : Syntax error in expression, ".dc.b"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".dc.b"
   exit 3
 .dc\;.b x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".dc.b"
@@ -1054,11 +1054,11 @@ s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,z+1;.word z
   exit 0
   object 424
 .dc.w \; \; x
-  msg p.s(4) : Error : Syntax error in expression, ".dc.w"
-  exit 3
+  exit 0
+  object 492
 .word \; \; x
-  msg p.s(4) : Error : Syntax error in expression, ".word   x"
-  exit 3
+  exit 0
+  object 492
 .word \; x
   exit 0
   object 492
@@ -1075,7 +1075,7 @@ s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,z+1;.word z
   msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".dc.b"
   exit 3
 .dc \; .b x
-  msg p.s(3) : Error : Unexpected text at end of line, ".dc  .b x"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".dc .b"
   exit 3
 .dc.b\; x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".dc.b"
@@ -1084,33 +1084,34 @@ s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,z+1;.word z
   msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".dc.b"
   exit 3
 .dc \; \; x
-  msg p.s(4) : Error : Syntax error in expression, ".dc   x"
-  exit 3
+  exit 0
+  object 492
 .dc.b \; \; x
-  msg p.s(4) : Error : Syntax error in expression, ".dc.b"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".dc.b"
   exit 3
 .ds.b \; \; 4
-  msg p.s(4) : Error : Syntax error in expression, ".ds.b"
-  exit 3
+  exit 0
+  object 420
 .ds.b \; \; \; 4
-  msg p.s(5) : Error : Syntax error in expression, ".ds.b"
-  exit 3
+  exit 0
+  object 420
 .dc.b \; \; \; x
-  msg p.s(5) : Error : Syntax error in expression, ".dc.b"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format, ".dc.b"
   exit 3
 .dcb.b \; \; 2,3
-  msg p.s(4) : Error : Syntax error in expression, ".dcb.b"
-  exit 3
+  exit 0
+  object 420
 .ds \; \; 4
-  msg p.s(4) : Error : Syntax error in expression, ".ds   4"
-  exit 3
+  exit 0
+  object 424
 .word \; \; \; x
-  msg p.s(5) : Error : Syntax error in expression, ".word    x"
-  exit 3
+  exit 0
+  object 492
 .dc.b \; x,\; y
   msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".dc.b"
   msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".dc.b"
   exit 3
 .dc.b \; x,\; \; y
-  msg p.s(5) : Error : Syntax error in expression, ".dc.b"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format, ".dc.b"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format, ".dc.b"
   exit 3

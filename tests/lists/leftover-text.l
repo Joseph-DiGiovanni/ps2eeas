@@ -370,16 +370,19 @@ lui $2,"a
   object 420
 .print "abc"; .word '
   msg abc
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  banner 0
+  exit 0
+  object 420
 .print "abc"; .if '
   msg abc
-  msg p.s(3) : Error : Unexpected text at end of line, " .if '"
-  exit 3
+  banner 0
+  exit 0
+  object 352
 .print "abcdefgh"; .word '
   msg abcdefgh
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  banner 0
+  exit 0
+  object 420
 .print "abcdefgh"; .word 'x
   msg abcdefgh
   banner 0
@@ -453,22 +456,21 @@ lui $2,"a
   exit 0
   object 420
 .ascii "abcdefg"; .word '
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  exit 0
+  object 428
 .error "abcdefg"; .word '
   msg p.s(2) : Error : Unrecognised opcode ".error", ".error "abcdefg""
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
   exit 3
 .fail "abcdefg"; .word '
   msg p.s(2) : Warning : .fail 1684366951, ".fail "abcdefg""
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  exit 0
+  object 420
 .file 1 "abcdefg"; .word '
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  exit 0
+  object 400
 .ident "abcdefg"; .word '
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  exit 0
+  object 420
 .ifc a,abcdefg; .word '
   exit 0
   object 352
@@ -480,8 +482,9 @@ lui $2,"a
   exit 3
 .print "a\ncdefg"; .word '
   msg a\ncdefg
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  banner 0
+  exit 0
+  object 420
 .print "ab"cdefgh"; .word '
   msg ab
   msg p.s(4) : Error : Unexpected text at end of line, ".print "ab"
@@ -489,7 +492,6 @@ lui $2,"a
 .print "ab\"cdefgh"; .word '
   msg ab\
   msg p.s(2) : Error : Unexpected text at end of line, ".print "ab\"
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
   exit 3
 .print "abcdefg""; .word '
   msg abcdefg
@@ -497,63 +499,60 @@ lui $2,"a
   exit 3
 .print "abcdefg"; .word '
   msg abcdefg
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  banner 0
+  exit 0
+  object 420
 .print "qqqq" x; .word '
   msg qqqq
   msg p.s(2) : Error : Unexpected text at end of line, ".print "qqqq"
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
   exit 3
 .print "qqqq"; .word '
   msg qqqq
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  banner 0
+  exit 0
+  object 420
 .print "qqqq; .word '
   msg p.s(4) : Error : Unterminated string, ".print "qqqq .word '"
   exit 3
 .print "qqqqq" x; .word '
   msg qqqqq
   msg p.s(2) : Error : Unexpected text at end of line, ".print "qqqqq"
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
   exit 3
 .print "qqqqq"; .word '
   msg qqqqq
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  banner 0
+  exit 0
+  object 420
 .print "qqqqq; .word '
   msg p.s(4) : Error : Unterminated string, ".print "qqqqq .word '"
   exit 3
 .print "qqqqqq" x; .word '
   msg qqqqqq
   msg p.s(2) : Error : Unexpected text at end of line, ".print "qqqqqq"
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
   exit 3
 .print "qqqqqq"; .word '
   msg qqqqqq
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  banner 0
+  exit 0
+  object 420
 .print "qqqqqq; .word '
   msg p.s(4) : Error : Unterminated string, ".print "qqqqqq .word '"
   exit 3
 .print 'abcdefg'; .word '
   msg p.s(2) : Error : Expecting quoted string, ".print 'abcdefg'"
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
   exit 3
 .print qqqqi; .word '
   msg p.s(2) : Error : Expecting quoted string, ".print qqqqi"
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
   exit 3
 .print qqqqqi; .word '
   msg p.s(2) : Error : Expecting quoted string, ".print qqqqqi"
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
   exit 3
 .print qqqqqqi; .word '
   msg p.s(2) : Error : Expecting quoted string, ".print qqqqqqi"
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
   exit 3
 .section "abcdefg"; .word '
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  exit 0
+  object 420
 .stabs "abcdefg",36,0,1,2; .word '
-  msg p.s(3) : Error : Unexpected text at end of line, " .word '"
-  exit 3
+  exit 0
+  object 740

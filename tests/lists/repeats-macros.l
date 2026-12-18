@@ -40,8 +40,8 @@
   msg p.s(4) : Error : Unexpected .endr, ".endr"
   exit 3
 .rept 'a'/32;.word 1;.endr
-  msg p.s(2) : Error : Unexpected text at end of line, ".rept 'a'/32"
-  exit 3
+  exit 0
+  object 428
 .rept y;.word 1;.endr;y=2
   msg p.s(2) : Error : Constant integer expression required, ".rept y"
   msg p.s(4) : Error : Unexpected .endr, ".endr"

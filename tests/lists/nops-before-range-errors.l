@@ -105,15 +105,15 @@ x:.space 0x20000;.set nomacro;nop;b x
   msg p.s(5) : Error : Illegal operand value, "sll $5,99"
   exit 3
 1:.byte 'a\x';.fail .-1b
-  msg p.s(2) : Error : Unexpected text at end of line, "1:.byte 'a\x'"
-  msg p.s(3) : Error : .fail 1, ".fail .-1b"
+  msg p.s(2) : Error : Missing hex digits in escape sequence in string, "1:.byte 'a\x'"
+  msg p.s(3) : Error : .fail 0, ".fail .-1b"
   exit 3
 1:.byte 1,'\x';.fail .-1b
   msg p.s(2) : Error : Missing hex digits in escape sequence in string, "1:.byte 1,'\x'"
   msg p.s(3) : Error : .fail 1, ".fail .-1b"
   exit 3
 1:.byte "a\x";.fail .-1b
-  msg p.s(2) : Error : Value out of range, "1:.byte "a\x""
+  msg p.s(2) : Error : Missing hex digits in escape sequence in string, "1:.byte "a\x""
   msg p.s(3) : Error : .fail 0, ".fail .-1b"
   exit 3
 .set nomacro;ctc1 $4,$31;a=z+5;.word 1,a+16;bc1f.bss;y=a

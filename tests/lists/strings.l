@@ -26,17 +26,18 @@
   msg p.s(2) : Error : Value out of range, ".word "\n\t\r\b\f\v\a\e""
   exit 3
 .word "\x41\x4142"
-  msg p.s(2) : Error : Value out of range, ".word "\x41\x4142""
-  exit 3
+  exit 0
+  object 420
 .word "\101\08"
-  msg p.s(2) : Error : Value out of range, ".word "\101\08""
-  exit 3
+  exit 0
+  object 420
 .word "\q"
+  msg p.s(2) : Warning : Unknown escape sequence in string, ".word "\q""
   exit 0
   object 420
 .word "\xg"
-  exit 0
-  object 420
+  msg p.s(2) : Error : Missing hex digits in escape sequence in string, ".word "\xg""
+  exit 3
 .word ""
   exit 0
   object 420

@@ -9,20 +9,23 @@
   msg p.s(3) : Error : Unterminated string literal, ".ascii "b\",1"
   exit 3
 li $2,'--bc%"(\xe9\xe9,/\xe9\",a1ab "c" 1xa+bc\qab "c" .word 1+"(aba%)"\.word 1a\%'ab "c" nx=2
-  msg p.s(3) : Error : Illegal addressing mode, "li $2,'--bc%"(\xe9\xe9,/\xe9\",a1ab "c" 1xa+bc\qab "c" .word 1+"(aba%)"\.word 1a\%'ab "c" nx=2"
+  msg p.s(2) : Warning : Unknown escape sequence in string, "li $2,'--bc%"(\xe9\xe9,/\xe9\",a1ab "c" 1xa+bc\qab "c" .word 1+"(aba%)"\.word 1a\%'ab "c" nx=2"
+  msg p.s(2) : Warning : Unknown escape sequence in string, "li $2,'--bc%"(\xe9\xe9,/\xe9\",a1ab "c" 1xa+bc\qab "c" .word 1+"(aba%)"\.word 1a\%'ab "c" nx=2"
+  msg p.s(2) : Warning : Unknown escape sequence in string, "li $2,'--bc%"(\xe9\xe9,/\xe9\",a1ab "c" 1xa+bc\qab "c" .word 1+"(aba%)"\.word 1a\%'ab "c" nx=2"
+  msg p.s(2) : Error : Value out of range, "li $2,'--bc%"(\xe9\xe9,/\xe9\",a1ab "c" 1xa+bc\qab "c" .word 1+"(aba%)"\.word 1a\%'ab "c" nx=2"
   exit 3
 li $2,'--bc(a)
-  msg p.s(2) : Error : Error in base register specification, "li $2,'--bc(a)"
-  exit 3
+  exit 0
+  object 444
 li $2,'--bc,(a)
-  msg p.s(2) : Error : Illegal addressing mode, "li $2,'--bc,(a)"
-  exit 3
+  exit 0
+  object 444
 li $2,'--b,/a\",a1
-  msg p.s(3) : Error : Syntax error in expression, "li $2,'--b,/a\",a1"
+  msg p.s(2) : Error : Value out of range, "li $2,'--b,/a\",a1"
   exit 3
 li $2,'--b"(aa,/a\",a1
-  msg p.s(3) : Error : Unexpected text at end of line, "li $2,'--b"(aa,/a\",a1"
+  msg p.s(2) : Error : Value out of range, "li $2,'--b"(aa,/a\",a1"
   exit 3
 li $2,'--b"(aa,/a\",a1b"(a%)
-  msg p.s(2) : Error : Unexpected text at end of line, "li $2,'--b"(aa,/a\",a1b"(a%)"
+  msg p.s(2) : Error : Value out of range, "li $2,'--b"(aa,/a\",a1b"(a%)"
   exit 3

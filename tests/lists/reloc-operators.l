@@ -242,7 +242,7 @@ sll $2,$3,-%lo(4)
   msg p.s(4) : Error : Value out of range, "sll $2,$3,-%lo(4)"
   exit 3
 sll $2,$3,%lo('a')
-  msg p.s(4) : Error : Missing / misplaced ')' in expression, "sll $2,$3,%lo('a')"
+  msg p.s(4) : Error : Illegal operand value, "sll $2,$3,%lo('a')"
   exit 3
 dsll32 $2,$3,%lo(4)
   exit 0
@@ -407,8 +407,8 @@ la $2,%lo($1)
   exit 0
   object 440
 .word %lo('a')
-  msg p.s(4) : Error : Missing / misplaced ')' in expression, ".word %lo('a')"
-  exit 3
+  exit 0
+  object 440
 cache %lo(x),0($2)
   msg p.s(4) : Error : Operand must be a constant, "cache %lo(x),0($2)"
   exit 3
@@ -616,8 +616,8 @@ x=%lo(1.5);.word x
   msg p.s(4) : Error : Cannot perform operation on a floating point value, "x=%lo(1.5)"
   exit 3
 x=%lo('a');.word x
-  msg p.s(4) : Error : Missing / misplaced ')' in expression, "x=%lo('a')"
-  exit 3
+  exit 0
+  object 440
 x=%lo(z);.word x
   exit 0
   object 440

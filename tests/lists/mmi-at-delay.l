@@ -1791,8 +1791,9 @@ lw $2,1+1($at) junk
   msg p.s(2) : Error : Unexpected text at end of line, "lw $2,1+1($at) junk"
   exit 3
 lw $2,'a'($at)
-  msg p.s(2) : Error : Unexpected text at end of line, "lw $2,'a'($at)"
-  exit 3
+  msg p.s(2) : Warning : Use of AT register, "lw $2,'a'($at)"
+  exit 0
+  object 420
 lw $2,1.5($at)
   msg p.s(2) : Warning : Use of AT register, "lw $2,1.5($at)"
   exit 0

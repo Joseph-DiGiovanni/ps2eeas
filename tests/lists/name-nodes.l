@@ -92,12 +92,15 @@ a=b;.word 1.;.weak a;b=99
   exit 0
   object 500
 .octa 'abc\;.if 0+
-  msg p.s(3) : Error : Unexpected text at end of line, ".octa 'abc.if 0+"
+  msg p.s(2) : Warning : Unknown escape sequence in string, ".octa 'abc\"
+  msg p.s(3) : Error : Unexpected end of line in expression, ".if 0+"
   exit 3
 .word '4\;.if 000000+
-  msg p.s(3) : Error : Unexpected text at end of line, ".word '4.if 000000+"
+  msg p.s(2) : Warning : Unknown escape sequence in string, ".word '4\"
+  msg p.s(3) : Error : Unexpected end of line in expression, ".if 000000+"
   exit 3
 .word '4\
+  msg p.s(2) : Warning : Unknown escape sequence in string, ".word '4\"
   exit 0
   object 420
 blezl $1,fwd sgtiu $5,:,$7;.if 0000+

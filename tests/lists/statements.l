@@ -145,7 +145,6 @@ nop
   msg p.s(2) : Error : Unexpected text at end of line, ".word x y z"
   exit 3
 nop
-  msg p.s(2) : Error : Unexpected text at end of line, "b'"
   msg p.s(2) : Error : Unexpected text at end of line, "addu $2,$3 x"
   exit 3
 nop
@@ -175,41 +174,36 @@ nop
   msg p.s(4) : Error : Missing .end directive at end of file, "nop"
   exit 3
 nop
-  msg p.s(2) : Error : Unexpected text at end of line, "b'"
-  exit 3
-nop
   exit 0
-  object 428
+  object 424
+nop
+  msg p.s(2) : Error : Value out of range, ".word 'a;.word 2"
+  exit 3
 nop
   msg p.s(2) : Error : Unexpected text at end of line, ".word x y"
   exit 3
 nop
-  msg p.s(2) : Error : Unexpected text at end of line, "b'"
   msg p.s(2) : Error : Unexpected text at end of line, "addu $2,$3 x"
   exit 3
 nop
   msg p.s(2) : Error : Unexpected text at end of line, "nop x"
   exit 3
 nop
-  msg p.s(2) : Error : Unexpected text at end of line, ".byte 'a','b"
-  msg p.s(2) : Error : Opcode not recognised, "c'"
+  msg p.s(2) : Error : Value out of range, ".byte 'a','b;c'"
   exit 3
 nop
-  msg p.s(2) : Error : Unrecognised opcode "d", "d'"
   msg p.s(2) : Error : Unexpected text at end of line, "nop x"
   exit 3
 nop
-  msg p.s(2) : Error : Instruction is not allowed in a delay slot, "b'"
+  msg p.s(2) : Error : Value out of range, "j 'a;b'"
   exit 3
 nop
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 'a\'"
   msg p.s(2) : Error : Unexpected text at end of line, "nop x"
   exit 3
 nop
-  msg p.s(4) : Error : Unexpected text at end of line, ".word "a\";nop xnop"
+  msg p.s(4) : Error : Value out of range, ".word "a\";nop xnop"
   exit 3
 nop
-  msg p.s(2) : Error : Unexpected text at end of line, "li $2,'a\'"
   msg p.s(2) : Error : Unexpected text at end of line, "nop x"
   exit 3
 addu $2,$3 x

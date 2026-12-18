@@ -128,7 +128,7 @@ break 0xfffff,'a'
   msg p.s(2) : Error : Illegal operand value, "break 0xfffff,'a'"
   exit 3
 break 'abcdefghi'
-  msg p.s(2) : Error : Unexpected text at end of line, "break 'abcdefghi'"
+  msg p.s(2) : Error : Value out of range, "break 'abcdefghi'"
   exit 3
 teq $2,$3,x
   msg p.s(2) : Error : Code must be a constant, "teq $2,$3,x"
@@ -191,7 +191,7 @@ break 0x400,1x
   msg p.s(2) : Error : Illegal operand value, "break 0x400,1x"
   exit 3
 break 0x400,'abcdefghi'
-  msg p.s(2) : Error : Illegal operand value, "break 0x400,'abcdefghi'"
+  msg p.s(2) : Error : Value out of range, "break 0x400,'abcdefghi'"
   exit 3
 break 0x400,1.5
   msg p.s(2) : Error : Illegal operand value, "break 0x400,1.5"
@@ -266,7 +266,7 @@ pref x,1.5e10($3)
   msg p.s(2) : Error : Hint code must be a constant, "pref x,1.5e10($3)"
   exit 3
 pref x,'abcdefghi'($3)
-  msg p.s(2) : Error : Illegal addressing mode, "pref x,'abcdefghi'($3)"
+  msg p.s(2) : Error : Hint code must be a constant, "pref x,'abcdefghi'($3)"
   exit 3
 pref x,0xffff($3)x
   msg p.s(2) : Error : Hint code must be a constant, "pref x,0xffff($3)x"

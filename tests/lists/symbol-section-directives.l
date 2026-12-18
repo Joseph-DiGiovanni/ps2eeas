@@ -56,8 +56,8 @@
   msg p.s(2) : Error : Constant integer expression required, ".comm x,1.5"
   exit 3
 .comm x,'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".comm x,'a'"
-  exit 3
+  exit 0
+  object 368
 .comm x,,4
   msg p.s(2) : Error : Syntax error in expression, ".comm x,,4"
   exit 3
@@ -140,8 +140,8 @@
   msg p.s(2) : Error : Constant integer expression required, ".lcomm x,1.5"
   exit 3
 .lcomm x,'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".lcomm x,'a'"
-  exit 3
+  exit 0
+  object 432
 .lcomm x,,4
   msg p.s(2) : Error : Syntax error in expression, ".lcomm x,,4"
   exit 3
@@ -227,8 +227,8 @@
   msg p.s(2) : Error : Constant integer expression required, ".xcom x,1.5"
   exit 3
 .xcom x,'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".xcom x,'a'"
-  exit 3
+  exit 0
+  object 368
 .xcom x,,4
   msg p.s(2) : Error : Syntax error in expression, ".xcom x,,4"
   exit 3
@@ -314,8 +314,8 @@
   msg p.s(2) : Error : Constant integer expression required, ".size x,1.5"
   exit 3
 .size x,'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".size x,'a'"
-  exit 3
+  exit 0
+  object 368
 .size x,,4
   msg p.s(2) : Error : Syntax error in expression, ".size x,,4"
   exit 3
@@ -656,8 +656,8 @@
   msg p.s(2) : Error : Constant integer expression required, ".xref x,1.5"
   exit 3
 .xref x,'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".xref x,'a'"
-  exit 3
+  exit 0
+  object 368
 .xref x,,4
   msg p.s(2) : Error : Syntax error in expression, ".xref x,,4"
   exit 3
@@ -743,8 +743,8 @@
   msg p.s(2) : Error : Constant integer expression required, ".extern x,1.5"
   exit 3
 .extern x,'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".extern x,'a'"
-  exit 3
+  exit 0
+  object 368
 .extern x,,4
   msg p.s(2) : Error : Syntax error in expression, ".extern x,,4"
   exit 3
@@ -1772,8 +1772,8 @@ x=3;.weak x
   msg p.s(2) : Error : Constant integer expression required, ".p2alignw x y"
   exit 3
 .p2alignw 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".p2alignw 'a'"
-  exit 3
+  exit 0
+  object 352
 .p2alignw -1
   msg p.s(2) : Error : Alignment boundary -2147483648 too large, ".p2alignw -1"
   exit 3
@@ -1805,8 +1805,8 @@ x=3;.weak x
   msg p.s(2) : Error : Constant integer expression required, ".p2alignl x y"
   exit 3
 .p2alignl 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".p2alignl 'a'"
-  exit 3
+  exit 0
+  object 352
 .p2alignl -1
   msg p.s(2) : Error : Alignment boundary -2147483648 too large, ".p2alignl -1"
   exit 3
@@ -1871,8 +1871,8 @@ x=3;.weak x
   msg p.s(2) : Error : Constant integer expression required, ".p2align x y"
   exit 3
 .p2align 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".p2align 'a'"
-  exit 3
+  exit 0
+  object 352
 .p2align -1
   msg p.s(2) : Error : Alignment boundary -2147483648 too large, ".p2align -1"
   exit 3
@@ -2261,8 +2261,8 @@ x=3;.weak x
   exit 0
   object 468
 .octa 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".octa 'a'"
-  exit 3
+  exit 0
+  object 436
 .octa -1
   exit 0
   object 436
@@ -2393,8 +2393,8 @@ x=3;.weak x
   msg p.s(2) : Error : Unexpected text at end of line, ".sleb128 x y"
   exit 3
 .sleb128 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".sleb128 'a'"
-  exit 3
+  exit 0
+  object 352
 .sleb128 -1
   exit 0
   object 352
@@ -2426,8 +2426,8 @@ x=3;.weak x
   msg p.s(2) : Error : Unexpected text at end of line, ".uleb128 x y"
   exit 3
 .uleb128 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".uleb128 'a'"
-  exit 3
+  exit 0
+  object 352
 .uleb128 -1
   exit 0
   object 352
@@ -3005,8 +3005,8 @@ x=3;.weak x
   msg p.s(2) : Error : Unexpected text at end of line, ".2byte x y"
   exit 3
 .2byte 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".2byte 'a'"
-  exit 3
+  exit 0
+  object 420
 .2byte -1
   exit 0
   object 420
@@ -3038,8 +3038,8 @@ x=3;.weak x
   msg p.s(2) : Error : Unexpected text at end of line, ".4byte x y"
   exit 3
 .4byte 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".4byte 'a'"
-  exit 3
+  exit 0
+  object 420
 .4byte -1
   exit 0
   object 420
@@ -3071,8 +3071,8 @@ x=3;.weak x
   msg p.s(2) : Error : Unexpected text at end of line, ".8byte x y"
   exit 3
 .8byte 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".8byte 'a'"
-  exit 3
+  exit 0
+  object 424
 .8byte -1
   exit 0
   object 424
@@ -3104,8 +3104,8 @@ x=3;.weak x
   msg p.s(2) : Error : Unexpected text at end of line, ".hword x y"
   exit 3
 .hword 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".hword 'a'"
-  exit 3
+  exit 0
+  object 420
 .hword -1
   exit 0
   object 420
@@ -3137,8 +3137,8 @@ x=3;.weak x
   msg p.s(2) : Error : Unexpected text at end of line, ".int x y"
   exit 3
 .int 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".int 'a'"
-  exit 3
+  exit 0
+  object 420
 .int -1
   exit 0
   object 420
@@ -3170,8 +3170,8 @@ x=3;.weak x
   msg p.s(2) : Error : Unexpected text at end of line, ".long x y"
   exit 3
 .long 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".long 'a'"
-  exit 3
+  exit 0
+  object 420
 .long -1
   exit 0
   object 420
@@ -3203,8 +3203,8 @@ x=3;.weak x
   msg p.s(2) : Error : Unexpected text at end of line, ".short x y"
   exit 3
 .short 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".short 'a'"
-  exit 3
+  exit 0
+  object 420
 .short -1
   exit 0
   object 420
@@ -3236,8 +3236,8 @@ x=3;.weak x
   msg p.s(2) : Error : Unexpected text at end of line, ".quad x y"
   exit 3
 .quad 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".quad 'a'"
-  exit 3
+  exit 0
+  object 428
 .quad -1
   exit 0
   object 428
@@ -3269,8 +3269,8 @@ x=3;.weak x
   msg p.s(2) : Error : Constant integer expression required, ".zero x y"
   exit 3
 .zero 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".zero 'a'"
-  exit 3
+  exit 0
+  object 516
 .zero ""
   exit 0
   object 416
@@ -3299,8 +3299,8 @@ x=3;.weak x
   msg p.s(2) : Error : Constant integer expression required, ".skip x y"
   exit 3
 .skip 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".skip 'a'"
-  exit 3
+  exit 0
+  object 516
 .skip ""
   exit 0
   object 416
@@ -3329,8 +3329,8 @@ x=3;.weak x
   msg p.s(2) : Error : Unexpected text at end of line, ".single x y"
   exit 3
 .single 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".single 'a'"
-  exit 3
+  exit 0
+  object 420
 .single -1
   exit 0
   object 420
@@ -4175,8 +4175,8 @@ x=1<<y;y=1.5;.word x
   msg p.s(2) : Error : Shift count must be an integer, ".space 1<<1.5"
   exit 3
 .word 1<<'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 1<<'a'"
-  exit 3
+  exit 0
+  object 420
 lui $2,1<<1.5
   msg p.s(2) : Error : Shift count must be an integer, "lui $2,1<<1.5"
   exit 3
