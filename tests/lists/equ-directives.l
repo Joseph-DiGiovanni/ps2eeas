@@ -40,10 +40,10 @@ y=$3;.equ x,y
   object 352
 .equ x,y;y=$3
   exit 0
-  object 368
+  object 352
 .equ x,y;y=$3;addu $2,$3,x
   exit 0
-  object 508
+  object 420
 .equ x,$3+0
   msg p.s(3) : Error : Failed to evaluate "x", ".equ x,$3+0"
   exit 3
@@ -99,13 +99,13 @@ x:;.equ x,$3
   object 352
 .equ x,$kt0
   exit 0
-  object 388
+  object 372
 .equ x,$vf3
   exit 0
-  object 388
+  object 372
 .equ x,$40
   exit 0
-  object 388
+  object 372
 .equ x,$01
   msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr., ".equ x,$01"
   msg p.s(2) : Warning :     .equr is available when -sn is used on the command line., ".equ x,$01"
@@ -113,7 +113,7 @@ x:;.equ x,$3
   object 352
 .equ x,$f01
   exit 0
-  object 388
+  object 372
 .globl x;.equ x,$3
   msg p.s(3) : Warning : Setting x to a register is normally only supported by directive .equr., ".equ x,$3"
   msg p.s(3) : Warning :     .equr is available when -sn is used on the command line., ".equ x,$3"
@@ -133,7 +133,7 @@ x=$3;y=x;.equ z,y
   msg p.s(3) : Warning : Setting y to a register is normally only supported by directive .equr., ".equ y,$3"
   msg p.s(3) : Warning :     .equr is available when -sn is used on the command line., ".equ y,$3"
   exit 0
-  object 508
+  object 420
 .equ x , $3
   msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr., ".equ x , $3"
   msg p.s(2) : Warning :     .equr is available when -sn is used on the command line., ".equ x , $3"
@@ -175,17 +175,17 @@ x:;.equiv x,5;.word x
   msg p.s(3) : Error : Cannot redefine symbol x, ".equiv x,4"
   exit 3
 .equiv x,y;.equiv x,z
-  exit 0
-  object 404
+  msg p.s(3) : Error : Cannot redefine symbol x, ".equiv x,z"
+  exit 3
 .equiv x,y;.word x
   exit 0
-  object 512
+  object 492
 .word x;.equiv x,4
   exit 0
   object 420
 x=y;.equiv x,4;.word x
-  exit 0
-  object 436
+  msg p.s(3) : Error : Cannot redefine symbol x, ".equiv x,4"
+  exit 3
 .equiv x,$3;.equiv x,$4
   msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr., ".equiv x,$3"
   msg p.s(2) : Warning :     .equr is available when -sn is used on the command line., ".equiv x,$3"

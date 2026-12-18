@@ -152,79 +152,83 @@ y=L+1;z=y+4;.if y*2;.endif
   msg p.s(5) : Error : Unexpected .endif, ".endif"
   exit 3
 .fill 2,4,a;la $2,a*0xffffffffffffffff0000000000000001;lq $2,a($3);a=b;b=0x100008333
-  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format, "b=0x100008333"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  exit 0
+  object 444
 .word a*0xffffffffffffffff0000000000000001;lq $2,a($3);a=b;b=0x100008333
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  exit 0
+  object 432
 .octa a*0xffffffffffffffff0000000000000001;lq $2,a($3);a=b;b=0x100008333
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "b=0x100008333"
-  exit 3
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  exit 0
+  object 452
 .octa a*0xffffffffffffffff0000000000000001;.dword a;a=b;b=0x100008333
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "b=0x100008333"
-  exit 3
+  exit 0
+  object 452
 .octa a+0xffffffffffffffff0000000000000001;.dword a;a=b;b=0x100008333
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "b=0x100008333"
-  exit 3
+  exit 0
+  object 452
 .octa a+0xffffffffffffffff0000000000000001;.dword a;a=b;b=-0x100008333
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "b=-0x100008333"
-  exit 3
+  exit 0
+  object 452
 la $2,a*0xffffffffffffffff0000000000000001;.dword a;a=b;b=0x100008333
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  exit 0
+  object 436
 la $2,a*0xffffffffffffffff0000000000000001;.word 1;a=b;b=0x100008333
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  exit 0
+  object 428
 la $2,a*0xffffffffffffffff0000000000000001;a=b;b=0x100008333
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  exit 0
+  object 424
 la $2,a*0xffffffffffffffff0000000000000001;lw $2,a;a=b;b=0x100008333
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  exit 0
+  object 432
 la $2,a*0xffffffffffffffff0000000000000001;la $2,a;a=b;b=0x333
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x333"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x333"
+  exit 0
+  object 432
 la $2,b;b=0x100008333
   msg p.s(2) : Error : Value out of range, "b=0x100008333"
   msg p.s(2) : Error : Value out of range, "b=0x100008333"
   exit 3
 .octa a*0xffffffffffffffff0000000000000001;a=b;b=0x100008333
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "b=0x100008333"
-  exit 3
+  exit 0
+  object 436
 y=L+b;sd $2,y+8;y=a;b=3
   exit 0
-  object 540
+  object 524
 y=L+b;sd $2,y+8;b=3
   msg p.s(3) : Error : Failed to evaluate "y", "b=3"
   exit 3
 y=L+b;sd $2,y+8;y=a;b=3;.word b
   exit 0
-  object 544
+  object 528
 y=L+b;sd $2,y;y=a;b=3
   exit 0
-  object 540
+  object 524
 y=L+b;.word y+8;y=a;b=3
   exit 0
-  object 528
+  object 512
 y=L+b;.word y;y=a;b=3
   exit 0
-  object 528
+  object 512
 y=L+b;lw $2,y;y=a;b=3
   exit 0
-  object 540
+  object 524
 y=L+b;lui $2,%hi(y);lw $2,%lo(y)($2);y=a;b=3
   exit 0
-  object 540
+  object 524
 y=L+b;lw $2,y+8;y=a;b=3;L:
   exit 0
-  object 540
+  object 524
 z=(w)+8;.float a,z+1;bne $2,z-8,1f
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
@@ -281,13 +285,13 @@ z=w+8;.word a,z+1;j z-8
   exit 3
 y=L+b;.word y+8;.word y+8;y=a;b=3
   exit 0
-  object 540
+  object 524
 y=L+b;.word y+8;.word y+4;.word y;y=a;b=3
   exit 0
-  object 552
+  object 536
 y=L+b;.word y+8;.word y+4;j y;y=a;b=8
   exit 0
-  object 556
+  object 540
 y=L-b;.word y+8;.word y+4;j y;y=a;b=8
   msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b=8"
   msg p.s(4) : Error : Required relocation can't be represented in ELF format, "b=8"

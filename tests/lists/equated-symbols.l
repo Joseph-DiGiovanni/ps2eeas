@@ -1,21 +1,21 @@
 _f:;nop;f=_f;jal f
   exit 0
-  object 520
+  object 500
 _f:;nop;.globl f;f=_f;jal f
   exit 0
-  object 520
+  object 500
 _f:;nop;.weak f;f=_f;jal f
   exit 0
-  object 520
+  object 500
 _f:;nop;.weak f;f=_f
   exit 0
-  object 456
+  object 436
 _f:;nop;f=_f
   exit 0
-  object 456
+  object 436
 _f:;nop;f=_f;.word f
   exit 0
-  object 516
+  object 496
 _f:;nop;f=_f+4;.word f
   msg p.s(5) : Error : Failed to evaluate "f", ".word f"
   exit 3
@@ -24,13 +24,13 @@ _f:;nop;f=_f+4
   exit 3
 f=_f;jal f
   exit 0
-  object 516
+  object 496
 f=_f;.globl f;jal f
   exit 0
-  object 516
+  object 496
 f=_f
   exit 0
-  object 388
+  object 368
 nop;x=.;.word x
   exit 0
   object 496
@@ -42,22 +42,22 @@ nop;x=.+4;.word x
   object 496
 _f:;nop;f=_f;g=f;jal g
   exit 0
-  object 536
+  object 500
 _f:;nop;.set f,_f;jal f
   msg p.s(4) : Error : Unrecognised option in .set directive, ".set f,_f"
   exit 3
 _f:;nop;.equ f,_f;jal f
   exit 0
-  object 520
+  object 500
 .data;$L1:;.word 0;f=$L1;.word f
   exit 0
-  object 496
+  object 480
 _f:;nop;f=_f;b f
   exit 0
-  object 480
+  object 460
 _f:;nop;f=_f;lui $2,%hi(f);addiu $2,$2,%lo(f)
   exit 0
-  object 528
+  object 508
 x=5;.word x
   exit 0
   object 420

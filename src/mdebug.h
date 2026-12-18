@@ -61,6 +61,10 @@ void mdebug_finish(void);
    whose places may go backwards from one section to another, take more
    room than there is, with or without a .mdebug to write. */
 void mdebug_check_lines(void);
+/* Once the sections are finished: a symbol left another name of a symbol
+   (not of a register) has no entry of its own to write, which is an
+   error. */
+void mdebug_check_names(void);
 /* Does the object get a .mdebug? */
 int mdebug_wanted(void);
 

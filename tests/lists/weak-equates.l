@@ -12,7 +12,7 @@
   object 516
 .weakext eq1,v2;nop;x=.;eq1=x;.word eq1
   exit 0
-  object 536
+  object 516
 .weak eq1;eq1=.
   exit 0
   object 372
@@ -24,7 +24,7 @@
   object 388
 .weakext eq1,v2;.comm x,4;eq1=x
   exit 0
-  object 408
+  object 388
 .weakext a,b;a=5;.word a
   exit 0
   object 456
@@ -39,10 +39,10 @@
   object 368
 .weakext a,b;a=c;.word a
   exit 0
-  object 528
+  object 512
 .weak c;a=c;.word a
   exit 0
-  object 512
+  object 492
 .weakext a,b;nop;a=.;.weak a
   exit 0
   object 456

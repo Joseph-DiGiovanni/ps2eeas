@@ -202,12 +202,11 @@
   msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 .extern y,0;x=y;x:
-  msg p.s(4) : Warning : Symbol x previously assumed to be in section .sbss, "x:"
-  exit 0
-  object 388
+  msg p.s(4) : Error : Label x multiply defined, "x:"
+  exit 3
 .extern y,0;y=x;x:
   exit 0
-  object 388
+  object 368
 .extern y,4;lw $2,y;.comm y,4
   exit 0
   object 504
@@ -227,7 +226,7 @@
   object 368
 .extern y,0;1:;y=1b
   exit 0
-  object 368
+  object 352
 .extern y,0;lw $2,y
   exit 0
   object 492
@@ -414,12 +413,11 @@
   msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 .extern y,0;x=y;x:
-  msg p.s(4) : Warning : Symbol x previously assumed to be in section .sbss, "x:"
-  exit 0
-  object 388
+  msg p.s(4) : Error : Label x multiply defined, "x:"
+  exit 3
 .extern y,0;y=x;x:
   exit 0
-  object 388
+  object 368
 .extern y,4;lw $2,y;.comm y,4
   exit 0
   object 492
@@ -439,4 +437,4 @@
   object 368
 .extern y,0;1:;y=1b
   exit 0
-  object 368
+  object 352

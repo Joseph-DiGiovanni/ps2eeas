@@ -11,8 +11,8 @@
   exit 0
   object 420
 .word 1.5-x;x=y;y=3
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 420
 .word 0.5-x+1;x=2
   exit 0
   object 420
@@ -35,7 +35,7 @@
   msg p.s(2) : Error : Can't use remainder operator with floating point operands, "x=7"
   exit 3
 .word 1.5%x;x=y;y=3
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands, "y=3"
   exit 3
 .word 0.5%x+1;x=2
   msg p.s(2) : Error : Can't use remainder operator with floating point operands, "x=2"
@@ -56,7 +56,7 @@
   msg p.s(2) : Error : Shift count must be an integer, "x=7"
   exit 3
 .word 1.5<<x;x=y;y=3
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Can only shift integer values, "y=3"
   exit 3
 .word 0.5<<x+1;x=2
   msg p.s(2) : Error : Can only shift integer values, "x=2"
@@ -77,7 +77,7 @@
   msg p.s(2) : Error : Shift count must be an integer, "x=7"
   exit 3
 .word 1.5>>x;x=y;y=3
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Can only shift integer values, "y=3"
   exit 3
 .word 0.5>>x+1;x=2
   msg p.s(2) : Error : Can only shift integer values, "x=2"
@@ -98,7 +98,7 @@
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, "x=7"
   exit 3
 .word 1.5&x;x=y;y=3
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, "y=3"
   exit 3
 .word 0.5&x+1;x=2
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, "x=2"
@@ -119,7 +119,7 @@
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, "x=7"
   exit 3
 .word 1.5|x;x=y;y=3
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, "y=3"
   exit 3
 .word 0.5|x+1;x=2
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, "x=2"
@@ -140,7 +140,7 @@
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, "x=7"
   exit 3
 .word 1.5^x;x=y;y=3
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, "y=3"
   exit 3
 .word 0.5^x+1;x=2
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, "x=2"
@@ -449,13 +449,13 @@ lw $2,%lo(x+0.5)($3);x=8
   object 436
 x = 1f
   exit 0
-  object 392
+  object 372
 x = 1b
   exit 0
-  object 392
+  object 372
 .globl x;x = 1f
   exit 0
-  object 392
+  object 372
 .word 0f
   exit 0
   object 496
@@ -470,13 +470,13 @@ x = 1b
   object 440
 x=1f;y=x
   exit 0
-  object 408
+  object 372
 .equ x,1f
   exit 0
-  object 392
+  object 372
 .equiv x,1f
   exit 0
-  object 392
+  object 372
 .word 0b
   exit 0
   object 496
@@ -485,7 +485,7 @@ x=1f;y=x
   object 508
 x=0b
   exit 0
-  object 392
+  object 372
 .word 00f
   exit 0
   object 496

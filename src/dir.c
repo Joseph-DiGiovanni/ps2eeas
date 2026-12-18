@@ -1062,7 +1062,7 @@ static void d_equr(const char *p)
     }
     if (!expr_parse(&p, &v))
         return;
-    if (s->kind != SYM_UNDEF || s->extern_seen) {
+    if ((s->kind != SYM_UNDEF && s->kind != SYM_REG) || s->extern_seen) {
         msg_error("Name already defined");
         return;
     }
@@ -1072,6 +1072,7 @@ static void d_equr(const char *p)
         return;
     }
     s->kind = SYM_REG;
+    s->version = NULL;
     s->regclass = rc;
     s->value = (uint32_t)num;
     dir_check_end(p);

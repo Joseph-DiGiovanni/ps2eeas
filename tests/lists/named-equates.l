@@ -83,7 +83,7 @@ x=foo*2;y=x;nop
   msg p.s(4) : Error : Failed to evaluate "y", "y=foo*2"
   exit 3
 .extern y;y=x;x=foo*2
-  msg p.s(5) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(5) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .extern y;x=foo/2;y=x
   msg p.s(5) : Error : Failed to evaluate "y", "y=x"
@@ -134,7 +134,7 @@ x=foo*2;y=x;nop
   msg p.s(4) : Error : Failed to evaluate "y", "y=foo*2"
   exit 3
 .extern y,0;y=x;x=foo*2
-  msg p.s(5) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(5) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .extern y,0;x=foo/2;y=x
   msg p.s(5) : Error : Failed to evaluate "y", "y=x"
@@ -185,7 +185,7 @@ x=foo*2;y=x;nop
   msg p.s(4) : Error : Failed to evaluate "y", "y=foo*2"
   exit 3
 .extern y,4;y=x;x=foo*2
-  msg p.s(5) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(5) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .extern y,4;x=foo/2;y=x
   msg p.s(5) : Error : Failed to evaluate "y", "y=x"
@@ -236,7 +236,7 @@ x=foo*2;y=x;nop
   msg p.s(4) : Error : Failed to evaluate "y", "y=foo*2"
   exit 3
 .globl y;y=x;x=foo*2
-  msg p.s(5) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(5) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .globl y;x=foo/2;y=x
   msg p.s(5) : Error : Failed to evaluate "y", "y=x"
@@ -287,7 +287,7 @@ x=foo*2;y=x;nop
   msg p.s(4) : Error : Failed to evaluate "y", "y=foo*2"
   exit 3
 .weak y;y=x;x=foo*2
-  msg p.s(5) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(5) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .weak y;x=foo/2;y=x
   msg p.s(5) : Error : Failed to evaluate "y", "y=x"
@@ -338,7 +338,7 @@ x=foo*2;y=x;nop
   msg p.s(4) : Error : Failed to evaluate "y", "y=foo*2"
   exit 3
 .comm y,4;y=x;x=foo*2
-  msg p.s(5) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(5) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .comm y,4;x=foo/2;y=x
   msg p.s(5) : Error : Failed to evaluate "y", "y=x"
@@ -542,7 +542,7 @@ x=foo*2;y=x;nop
   msg p.s(5) : Error : Failed to evaluate "y", "y=foo*2"
   exit 3
 .extern y,0;.extern x,0;y=x;x=foo*2
-  msg p.s(6) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(6) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .extern y,0;.extern x,0;x=foo/2;y=x
   msg p.s(6) : Error : Failed to evaluate "y", "y=x"
@@ -593,7 +593,7 @@ x=foo*2;y=x;nop
   msg p.s(2) : Error : Failed to evaluate "y", "y=foo*2"
   exit 3
 .lcomm y,4;y=x;x=foo*2
-  msg p.s(2) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(2) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .lcomm y,4;x=foo/2;y=x
   msg p.s(2) : Error : Failed to evaluate "y", "y=x"
@@ -617,7 +617,7 @@ x=foo*2;y=x;nop
   msg p.s(5) : Error : Failed to evaluate "y", ".word y"
   exit 3
 .type y,@object;y=x;x=foo*2
-  msg p.s(5) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(5) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .size y,4;x=foo*2;y=x
   msg p.s(5) : Error : Failed to evaluate "y", "y=x"
@@ -626,7 +626,7 @@ x=foo*2;y=x;nop
   msg p.s(5) : Error : Failed to evaluate "y", ".word y"
   exit 3
 .size y,4;y=x;x=foo*2
-  msg p.s(5) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(5) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .ifdef y;.endif;x=foo*2;y=x
   msg p.s(6) : Error : Failed to evaluate "x", "y=x"
@@ -653,7 +653,7 @@ y=1;x=-foo;y=x;.word y
   msg p.s(5) : Error : Failed to evaluate "y", ".word y"
   exit 3
 y=1;y=x;x=foo*2
-  msg p.s(5) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(5) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .equ y,1;x=foo*2;y=x
   msg p.s(5) : Error : Failed to evaluate "y", "y=x"
@@ -662,7 +662,7 @@ y=1;y=x;x=foo*2
   msg p.s(5) : Error : Failed to evaluate "y", ".word y"
   exit 3
 .equ y,1;y=x;x=foo*2
-  msg p.s(5) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(5) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .set y,1;x=foo*2;y=x
   msg p.s(2) : Error : Unrecognised option in .set directive, ".set y,1"
@@ -737,7 +737,7 @@ y=1;y=x;x=foo*2
   msg p.s(5) : Error : Failed to evaluate "y", ".word y"
   exit 3
 .weakext y;y=x;x=foo*2
-  msg p.s(5) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(5) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .ent y;.end y;x=foo*2;y=x
   msg p.s(6) : Error : Failed to evaluate "y", "y=x"
@@ -746,7 +746,7 @@ y=1;y=x;x=foo*2
   msg p.s(6) : Error : Failed to evaluate "y", ".word y"
   exit 3
 .ent y;.end y;y=x;x=foo*2
-  msg p.s(6) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(6) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .frame y,0,$31;x=foo*2;y=x
   msg p.s(2) : Error : Register required, ".frame y,0,$31"
@@ -764,7 +764,7 @@ y=1;y=x;x=foo*2
   msg p.s(6) : Error : Failed to evaluate "y", ".word y"
   exit 3
 .globl y;.globl x;y=x;x=foo*2
-  msg p.s(6) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(6) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3
 .globl x;.globl y;x=foo*2;y=x
   msg p.s(6) : Error : Failed to evaluate "x", "y=x"
@@ -782,5 +782,5 @@ y=1;y=x;x=foo*2
   msg p.s(7) : Error : Failed to evaluate "y", ".word y"
   exit 3
 .data;y:;.text;y=x;x=foo*2
-  msg p.s(7) : Error : Failed to evaluate "x", "x=foo*2"
+  msg p.s(7) : Error : Failed to evaluate "y", "x=foo*2"
   exit 3

@@ -755,8 +755,8 @@ teq $2,%hi(x+1)
   exit 0
   object 436
 t=x;lui $2,t;x=0x18000
-  exit 0
-  object 492
+  msg p.s(3) : Error : Value out of range, "x=0x18000"
+  exit 3
 t=x+1;lui $2,t;x:
   msg p.s(3) : Error : Failed to evaluate "t", "x:"
   exit 3
@@ -785,7 +785,7 @@ t=%hi(%lo(x));lui $2,t;x=0x80008000
   object 420
 t=x;addiu $2,$3,t
   exit 0
-  object 528
+  object 508
 t=x*2;addiu $2,$3,t;x=0x18000
   exit 0
   object 428
@@ -810,9 +810,8 @@ t=%hi(x+1);addiu $2,$3,t;x:
   msg p.s(3) : Error : Failed to evaluate "t", "x:"
   exit 3
 t=x;li $2,t;x=5
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 424
 t=x+1;li $2,t;x=0x80008000
   exit 0
   object 424
@@ -839,7 +838,7 @@ t=%hi(%lo(x));li $2,t;x=0x18000
   object 424
 t=x;.word t;x:
   exit 0
-  object 512
+  object 492
 t=x*2;.word t;x=5
   exit 0
   object 420

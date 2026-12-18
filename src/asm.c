@@ -1052,6 +1052,8 @@ int asm_relocate(void)
         if (msg_errors() == 0 || asm_unpaired == list[k])
             asm_written = k + 1;
     }
+    if (!asm_partial)
+        mdebug_check_names();
     return msg_errors() == 0 || asm_partial;
 }
 
@@ -1082,25 +1084,22 @@ void asm_set_constant(struct symbol *sym, const struct value *v)
    (2), which may not set a symbol already defined (a label, a common
    symbol, an equate, a register, a macro) or named by .extern; the
    directives take nothing after the expression, though NAME is set
-   even then.  A number makes NAME a constant, and a place a label
-   there.  A symbol makes NAME a copy of that symbol as it is now: a
-   label at the same place, a common symbol of the same size, or a
-   symbol to be defined elsewhere (NAME then stays undefined, whatever
-   the symbol becomes).  Anything else is kept as an expression, worked
-   out where NAME is used and once more at the end of the input
-   (expr_check_equates), which must then come to a number. */
+   even then.  A number makes NAME
+   a constant, a symbol another name of that symbol, and a place a
+   label there.  Anything else is kept as an expression, worked out
+   where NAME is used and checked once more at the end of the input
+   (expr_check_equates); a symbol plus a constant known now is not a
+   value NAME can hold, unless the end of the input makes it a number. */
 int asm_equate(const char *name, size_t len, const char **p, int how)
 {
     struct value v;
-    /* A directive names NAME before it reads the expression. */
-    struct symbol *sym = how != 0 ? sym_getn(name, len) : NULL;
+    struct symbol *sym;
     int rest_ok;
     struct expr *e = expr_read(p);
     if (!e)
         return 0;
     expr_value(e, &v);
-    if (!sym)
-        sym = sym_getn(name, len);
+    sym = sym_getn(name, len);
     if (how != 0 && v.kind == V_BAD && v.reg) {
         /* The directives are not the way to name a register. */
         msg_warning("Setting %s to a register is normally only supported by directive .equr.",
@@ -1125,9 +1124,11 @@ int asm_equate(const char *name, size_t len, const char **p, int how)
         sym->value = v.reg->value;
         sym->alias = v.reg;
     } else if (v.kind == V_SYM && !v.reloc && v.form == F_SYM) {
-        sym_copy(sym, v.sym);
-        sym->version = NULL;
-        return rest_ok;
+        /* What refers to NAME, before or after this, refers to that
+           symbol. */
+        sym->kind = SYM_ALIAS;
+        sym->alias = expr_name(e);
+        sym->number = expr_keep(e);
     } else if (v.kind == V_CONST) {
         asm_set_constant(sym, &v);
         return rest_ok;

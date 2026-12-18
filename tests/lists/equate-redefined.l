@@ -9,10 +9,10 @@ x=y+4; .word x;x=z+3
   exit 3
 x=y+4;y=a; .word x;x=3
   exit 0
-  object 512
+  object 492
 x=y+4; .word x;y=a;x=3
   exit 0
-  object 512
+  object 492
 x=y+4; .word x;y=a;x=3;y=9
   exit 0
   object 436
@@ -63,7 +63,7 @@ x=y*4; .word -x;x=5;y=1
   object 420
 x=y*4; .word -x;x=q;y=1
   exit 0
-  object 456
+  object 436
 x=y*4; .word -x;y=1
   exit 0
   object 420
@@ -138,35 +138,35 @@ x=y+4;.word %lo(%hi(x)
   msg p.s(4) : Error : Unrecognised opcode "bad", "bad"
   exit 3
 x=y;y=a==4;.word x;y=5
-  exit 0
-  object 512
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  exit 3
 x=y;y=a==4;.word x
   msg p.s(4) : Error : Failed to evaluate "y", ".word x"
   exit 3
 x=y;y=a*4;.word x;y=5
-  exit 0
-  object 512
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  exit 3
 x=y;y=a+4;.word x;y=5
   exit 0
-  object 512
+  object 492
 x=y;.word x;y=5
   exit 0
-  object 492
+  object 420
 x=y;.word x;y=a+4;y=5
   exit 0
-  object 512
+  object 436
 x:;x=y;.word x
   exit 0
-  object 512
+  object 492
 x=y;y=x+1;.word x
-  msg p.s(4) : Error : Failed to evaluate "y", ".word x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 x=y;y=5;.word x;y=a+6
-  msg p.s(4) : Error : Failed to evaluate "y", "y=a+6"
+  msg p.s(6) : Error : Failed to evaluate "y", "y=a+6"
   exit 3
 x=y;.word x;y=a+6;.word x;y=6;.word x
   exit 0
-  object 536
+  object 500
 x=y;y=a+6;u=x+1;y=6;.word u
   msg p.s(6) : Error : Failed to evaluate "u", ".word u"
   exit 3
@@ -223,7 +223,7 @@ x=3; .globl x
   object 368
 x=y+4;y=a;a:; .word x;x=5
   exit 0
-  object 512
+  object 492
 x=a+4;a:; .word -x;x=5
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3

@@ -494,8 +494,8 @@ vmtir $vi1(x),$vf2x
   exit 0
   object 440
 .word 1.5*x;x=y;y=2
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 420
 vmadd.z $vf1x,$vf0,Qx
   msg p.s(2) : Error : Illegal addressing mode, "vmadd.z"
   exit 3

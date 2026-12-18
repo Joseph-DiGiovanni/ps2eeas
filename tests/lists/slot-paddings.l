@@ -256,8 +256,8 @@ y=3;x=y;.set nomacro;li $2,x
   exit 0
   object 420
 x=y;y=3;.set nomacro;li $2,x
-  msg p.s(5) : Error : Macro expansion is disabled, "li $2,x"
-  exit 3
+  exit 0
+  object 420
 x=y*4;y=3;.set nomacro;li $2,x
   exit 0
   object 420

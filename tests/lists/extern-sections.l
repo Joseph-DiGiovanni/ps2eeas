@@ -45,7 +45,7 @@
   exit 3
 .extern y;.equ y,x
   exit 0
-  object 388
+  object 368
 .extern y;.globl y;y:
   exit 0
   object 368
@@ -131,7 +131,7 @@
   exit 3
 .extern y,0;.equ y,x
   exit 0
-  object 388
+  object 368
 .extern y,0;.globl y;y:
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss, "y:"
   exit 0
@@ -224,7 +224,7 @@
   exit 3
 .extern y,1;.equ y,x
   exit 0
-  object 388
+  object 368
 .extern y,1;.globl y;y:
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss, "y:"
   exit 0
@@ -317,7 +317,7 @@
   exit 3
 .extern y,4;.equ y,x
   exit 0
-  object 388
+  object 368
 .extern y,4;.globl y;y:
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss, "y:"
   exit 0
@@ -410,7 +410,7 @@
   exit 3
 .extern y,8;.equ y,x
   exit 0
-  object 388
+  object 368
 .extern y,8;.globl y;y:
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss, "y:"
   exit 0
@@ -503,7 +503,7 @@
   exit 3
 .extern y,9;.equ y,x
   exit 0
-  object 388
+  object 368
 .extern y,9;.globl y;y:
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .bss, "y:"
   exit 0
@@ -599,7 +599,7 @@
   exit 3
 .extern y,16;.equ y,x
   exit 0
-  object 388
+  object 368
 .extern y,16;.globl y;y:
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .bss, "y:"
   exit 0
@@ -695,7 +695,7 @@
   exit 3
 .extern y,-1;.equ y,x
   exit 0
-  object 388
+  object 368
 .extern y,-1;.globl y;y:
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss, "y:"
   exit 0
@@ -788,7 +788,7 @@
   exit 3
 .extern y,0x80000000;.equ y,x
   exit 0
-  object 388
+  object 368
 .extern y,0x80000000;.globl y;y:
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss, "y:"
   exit 0
@@ -1011,16 +1011,16 @@ y:;.extern y,0
   exit 3
 .extern y,4;lw $2,y;y=x
   exit 0
-  object 512
+  object 492
 .extern y,0;lw $2,y;y=x
   exit 0
-  object 512
+  object 492
 .extern y,0;lw $2,y;y=x;x:
   exit 0
-  object 512
+  object 492
 .extern y,0;lw $2,y;.data;x:;y=x
   exit 0
-  object 512
+  object 492
 .extern y,0;lw $2,y;.sdata;y:;.word 1
   msg p.s(5) : Warning : Symbol y previously assumed to be in section .sbss, "y:"
   exit 0
@@ -1214,12 +1214,11 @@ y:;.extern y,0
   msg p.s(5) : Error : Label y multiply defined, "y:"
   exit 3
 .extern y,0;x=y;x:
-  msg p.s(4) : Warning : Symbol x previously assumed to be in section .sbss, "x:"
-  exit 0
-  object 388
+  msg p.s(4) : Error : Label x multiply defined, "x:"
+  exit 3
 .extern y,0;y=x;x:
   exit 0
-  object 388
+  object 368
 .extern y,4;lw $2,y;.comm y,4
   exit 0
   object 492
@@ -1239,7 +1238,7 @@ y:;.extern y,0
   object 368
 .extern y,0;1:;y=1b
   exit 0
-  object 368
+  object 352
 .extern y x;.ifdef y;.word 1 2;.endif
   msg p.s(2) : Error : Unexpected text at end of line, ".extern y x"
   msg p.s(4) : Error : Unexpected text at end of line, ".word 1 2"

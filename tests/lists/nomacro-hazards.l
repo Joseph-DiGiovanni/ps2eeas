@@ -299,10 +299,10 @@ qmtc2 $2,vf2+)
   msg p.s(5) : Error : Value out of range, "s.s"
   exit 3
 x=a;a=x;.word x+y;.set nomacro;nop;b 1f
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, "b 1f"
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word x+y"
+  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "b 1f"
   exit 3
 x=a;a=x;.word x+y;.set noreorder;b 1b;ctc1 $2,$31
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, "ctc1 $2,$31"
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word x+y"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "b 1b"
   exit 3

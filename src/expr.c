@@ -1199,6 +1199,7 @@ static void sync(struct symbol *v)
     s->vtype = v->vtype;
     s->ival = v->ival;
     s->fval = v->fval;
+    s->alias = v->alias;
     s->number = v->number;
     s->tree = v->tree;
     s->sect = v->sect;
@@ -1209,6 +1210,7 @@ static void sync(struct symbol *v)
    of D shares. */
 static void set_number(struct symbol *d, struct expr *e)
 {
+    d->alias = NULL;
     d->kind = SYM_EQU;
     d->number = e;
     d->vtype = e->type;
@@ -1226,7 +1228,7 @@ static struct expr *eval(struct expr *e);
 static struct expr *eval_name(struct expr *e)
 {
     struct symbol *d = definition(e->sym);
-    struct expr *r, *tree = d->tree;
+    struct expr *r, *tree = d->kind == SYM_ALIAS ? d->number : d->tree;
     int outer = in_equate;
     switch (d->kind) {
     /* A name that became a macro or a repeat's variable after it was
@@ -1241,6 +1243,7 @@ static struct expr *eval_name(struct expr *e)
         e->kind = N_REG;
         e->sym = d;
         return e;
+    case SYM_ALIAS:
     case SYM_EQU:
         if (tree) {
             if (!deeper(1))
@@ -1250,6 +1253,8 @@ static struct expr *eval_name(struct expr *e)
             in_equate = outer;
             if (r && tree->kind == N_CONST)
                 set_number(d, tree);
+            else if (r && r->kind == N_REG && d->kind == SYM_ALIAS && !final_pass)
+                sym_keep_register(d, r->sym);
             return r;
         }
         if (d->number)
@@ -1474,10 +1479,14 @@ static int height(struct expr *e, int in)
     int h, k = 0;
     if (e->kind == N_SYM) {
         struct symbol *d = definition(e->sym);
+        if (!sym_resolve(d))
+            return -1;
+        for (h = 0; d->kind == SYM_ALIAS; h++)
+            d = definition(d->alias);
         if (d->kind != SYM_EQU || !d->tree)
-            return 0;
+            return h;
         k = height(d->tree, 1);
-        return k < 0 ? -1 : 1 + k;
+        return k < 0 ? -1 : h + 1 + k;
     }
     if (e->kind < N_NEG)
         return 0;
@@ -1758,7 +1767,14 @@ struct expr *expr_top_half(struct expr *e, enum reloc_op *op)
         }
         if (e->kind != N_SYM)
             break;
-        sym = e->sym->version ? e->sym->version : e->sym;
+        sym = e->sym;
+        for (;;) {
+            if (sym->version)
+                sym = sym->version;
+            if (sym->kind != SYM_ALIAS || ++steps > 100000)
+                break;
+            sym = sym->alias;
+        }
         if (sym->kind != SYM_EQU || !sym->tree || ++steps > 100000)
             break;
         e = sym->tree;
@@ -1836,6 +1852,20 @@ static struct expr *summed_name(const struct symbol *s)
     return t->op == '+' && t->l->slot && !t->r->slot ? t->r : t->l;
 }
 
+/* Is the symbol S within the depth limit?  Its own step is not
+   counted. */
+static int within_depth(struct symbol *s)
+{
+    int steps = 0;
+    if (!sym_resolve(s))
+        return 1;
+    for (s = definition(s); s->kind == SYM_ALIAS; steps++)
+        s = definition(s->alias);
+    if (s->kind != SYM_EQU || !s->tree)
+        return steps <= MAX_DEPTH + 1;
+    return steps + height(s->tree, steps > 0) <= MAX_DEPTH;
+}
+
 /* Work out the expression of the equate S at the end of the input,
    reporting a failure under the name NAME.  A name with a number added must
    come to a number or be a section's, but the one added may have become a
@@ -1844,7 +1874,10 @@ static int check_equate(struct symbol *s, const char *name)
 {
     struct value v;
     struct expr *y = summed_name(s);
-    struct expr *e = begin_final() ? eval(s->tree) : NULL;
+    struct expr *e;
+    in_equate = depth >= 0;
+    e = depth++ < 0 || deeper(0) ? eval(s->tree) : NULL;
+    in_equate = 0;
     if (!e)
         return 0;
     value_of(e, &v);
@@ -1859,10 +1892,10 @@ static int check_equate(struct symbol *s, const char *name)
         s->tree = NULL;
         sync(s);
     } else if (v.kind == V_SYM && v.form == F_SYM && !v.reloc && !s->tree_was_reloc) {
-        /* A symbol: a copy of it, as an equate set to it is. */
-        sym_copy(s, v.sym);
-        if (s->orig && s->orig->version == s)
-            sym_copy(s->orig, v.sym);
+        s->kind = SYM_ALIAS;
+        s->alias = v.sym;
+        s->tree = NULL;
+        sync(s);
     } else {
         /* It is looked at again at the next .file. */
         s->tree = e;
@@ -1904,37 +1937,75 @@ int expr_check_equates(enum equates when)
     struct value v;
     late_error = when == EQUATES_FILE ? msg_error : msg_error_late;
     /* The depth of each symbol first, before any equate is replaced
-       by its value; its own step is not counted. */
+       by its value. */
     final_pass = 1;
     session++;
     for (s = first; s; s = s->next) {
-        if (settled(s, when) && s->kind == SYM_EQU && s->tree && height(s->tree, 0) > MAX_DEPTH) {
+        if (settled(s, when) && (s->kind == SYM_ALIAS || (s->kind == SYM_EQU && s->tree)) && !within_depth(s)) {
             late_error("%s", SELF_REFERENCE);
             return 0;
         }
     }
     left = NULL;
     for (s = first; s; s = s->next) {
-        if (!settled(s, when) || s->kind != SYM_EQU)
+        struct symbol *t;
+        int ok;
+        if (!settled(s, when))
             continue;
-        if (!s->tree) {
+        if (s->kind == SYM_EQU && !s->tree && when != EQUATES_FILE) {
             /* The object holds the number as it is now. */
-            if (when != EQUATES_FILE) {
-                definition_number(definition(s), &v);
-                s->ival = v.i;
-                s->fval = v.f;
-            }
-            continue;
+            definition_number(definition(s), &v);
+            s->ival = v.i;
+            s->fval = v.f;
         }
-        /* Once an equate referred to itself every other is found to. */
+        if (s->kind != SYM_ALIAS && (s->kind != SYM_EQU || !s->tree))
+            continue;
+        /* Once a name referred to itself every other is found to. */
         if (looped && when == EQUATES_FILE) {
             late_error("%s", SELF_REFERENCE);
             left = s;
             return 0;
         }
-        if (!check_equate(definition(s), s->name)) {
+        /* Another name of an equate fails under its own name.  A
+           register's name stays the register's whatever it is set
+           to. */
+        if (!sym_resolve(s) && s->gpr_name)
+            continue;
+        /* Its own step is not counted. */
+        ok = begin_final();
+        depth = -1;
+        for (t = definition(s); ok && t->kind == SYM_ALIAS; t = definition(t->alias))
+            ok = deeper(1);
+        ok = ok && (t->kind != SYM_EQU || !t->tree || check_equate(t, s->name));
+        depth = 0;
+        if (!ok) {
             left = s;
             return 0;
+        }
+        /* Another name of a section is a label at its start. */
+        if (s->kind == SYM_ALIAS && t->section) {
+            struct symbol *d = definition(s);
+            d->kind = SYM_LABEL;
+            d->sect = t->sect;
+            d->value = 0;
+            sync(d);
+        }
+        /* Another name of a register is that register from then on. */
+        if (t->kind == SYM_REG)
+            sym_keep_register(s, t);
+        /* Another name of a number is that number, and is written to
+           the object as one if its attributes ask for it. */
+        if (s->kind == SYM_ALIAS && t->kind == SYM_EQU && !t->tree) {
+            if (s->number && s->number->kind == N_CONST)
+                v = node_number(s->number);
+            else
+                definition_number(t, &v);
+            s->number = NULL;
+            s->kind = SYM_EQU;
+            s->vtype = v.type;
+            s->ival = v.i;
+            s->fval = v.f;
+            s->alias = NULL;
         }
     }
     return 1;

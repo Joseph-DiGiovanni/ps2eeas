@@ -347,10 +347,11 @@ lui $2,%hi(x);x=0x10;.half y;y=0x10000
   exit 0
   object 496
 .word $3;.word z;z=z
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "z=z"
   exit 3
 .word z;z=z;.word $3
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., ".word $3"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word $3"
   exit 3
 .word $3;beq $2,$3,x;nop;.data;x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -422,9 +423,11 @@ lw $2,1/y($3);y=0
 .word 1/y;y=0;.half x;x=0x10000;.word z;z=z
   msg p.s(2) : Error : Division by zero, "z=z"
   msg p.s(4) : Error : Value out of range, "z=z"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "z=z"
   exit 3
 .word z;z=z;.word 1/y;y=0
-  msg p.s(4) : Error : Division by zero, "y=0"
+  msg p.s(2) : Error : Expression is self-referencing. In infinite loop., "y=0"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "y=0"
   exit 3
 b x;nop;x=4/y;y=0
   msg p.s(2) : Error : Division by zero, "y=0"

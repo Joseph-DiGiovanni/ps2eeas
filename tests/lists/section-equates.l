@@ -40,7 +40,7 @@ x=foo;.globl foo;.section foo
   object 368
 x=foo;.globl foo
   exit 0
-  object 388
+  object 372
 x=foo+4;.section foo
   exit 0
   object 368
@@ -49,7 +49,7 @@ x=foo;.section foo,"aw"
   object 428
 x=foo;.data
   exit 0
-  object 388
+  object 372
 x=.data
   exit 0
   object 368
@@ -67,10 +67,10 @@ x=.sdata;.sdata
   object 368
 x=foo;foo:
   exit 0
-  object 388
+  object 372
 x=foo;.comm foo,4
   exit 0
-  object 388
+  object 372
 x=4+foo;.section foo
   exit 0
   object 368
@@ -118,7 +118,7 @@ x=foo+4;.section foo;.file 1"a";.file 2"b";.word x
   object 468
 x=y;y=foo;.section foo;.word x,y
   exit 0
-  object 520
+  object 500
 x=y+4;y=.
   msg p.s(4) : Error : Failed to evaluate "x", "y=."
   exit 3
@@ -180,5 +180,5 @@ x=y-4;y=x+8
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "y=x+8"
   exit 3
 x=y-4;y=q;.word 1,2,3;q=5
-  msg p.s(6) : Error : Failed to evaluate "x", "q=5"
-  exit 3
+  exit 0
+  object 428

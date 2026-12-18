@@ -126,7 +126,7 @@ L:;.word %lo(z)+L;z=1
   object 420
 .word bar+%lo(z);bar=y;z=1
   exit 0
-  object 512
+  object 492
 .word bar+%lo(z);.comm bar,4;z=1
   exit 0
   object 496
@@ -270,8 +270,8 @@ lw $2,bar+%lo(z)($3);z=1
   exit 0
   object 496
 .word bar*z;z=y;y=1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 496
 .word bar*(z);z=1
   exit 0
   object 496

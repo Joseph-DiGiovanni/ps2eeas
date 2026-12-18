@@ -88,7 +88,7 @@ $$vf1=5;vadd $$vf1,$vf2,$vf3
   object 420
 $$vf1=x;vadd $$vf1,$vf2,$vf3
   exit 0
-  object 460
+  object 436
 $vf1=$3;vadd $vf1,$vf2,$vf3
   exit 0
   object 420
@@ -312,7 +312,6 @@ y=x;.equr y,$4;addu $2,y,x
   exit 3
 y=x;x=$3;.equr y,$4;addu $2,y,x
   msg p.s(4) : Error : Unrecognised opcode ".equr", ".equr y,$4"
-  msg p.s(5) : Error : Illegal addressing mode, "addu $2,y,x"
   exit 3
 .equr $3,$4;addu $2,$3,$03
   msg p.s(2) : Error : Unrecognised opcode ".equr", ".equr $3,$4"

@@ -270,10 +270,11 @@ y:;x=y;x=1+;x:
   exit 3
 x=y;x=1+;y=2;x:
   msg p.s(3) : Error : Unexpected end of line in expression, "x=1+"
+  msg p.s(5) : Error : Label x multiply defined, "x:"
   exit 3
 x=x;x:
-  exit 0
-  object 368
+  msg p.s(3) : Error : Label x multiply defined, "x:"
+  exit 3
 .set x,1;x=1+;x:
   msg p.s(2) : Error : Unrecognised option in .set directive, ".set x,1"
   msg p.s(3) : Error : Unexpected end of line in expression, "x=1+"

@@ -1516,7 +1516,7 @@ nop; .ent f1; .p2align 3; .bss; .space 4; .sdata; .ascii "\000\001x"
  .sbss; .word 0x8000;eq2=w1
   msg p.s(5) : Error : Initialised data in bss section, "eq2=w1"
   exit 3
-  object 144
+  object 124
  .ent f1; j f1; nop; nop; .end f1
   exit 0
   object 896

@@ -243,19 +243,19 @@ x=$3;.size x,4
   object 352
 x=y;y=$3;addu $2,$3,x
   exit 0
-  object 508
+  object 420
 y=$3;addu $2,$3,y
   exit 0
   object 420
 x=y;y=$f3;add.s $f1,$f2,x
-  msg p.s(4) : Error : Illegal addressing mode, "add.s"
-  exit 3
+  exit 0
+  object 420
 x=y;y=$3;lw $2,0(x)
-  msg p.s(4) : Error : Error in base register specification, "lw $2,0(x)"
-  exit 3
+  exit 0
+  object 420
 x=y;y=$3;addu x,$3,$4
-  msg p.s(4) : Error : Illegal addressing mode, "addu x,$3,$4"
-  exit 3
+  exit 0
+  object 420
 addu $2,$3,x;x=$3
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -264,8 +264,9 @@ lw $2,0(x);x=$3
   msg p.s(2) : Error : Error in base register specification, "lw $2,0(x)"
   exit 3
 x=y;addu $2,$3,x;y=$3
-  exit 0
-  object 508
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  exit 3
 x=$3;x
   msg p.s(3) : Error : Unrecognised opcode "x", "x"
   exit 3
@@ -610,7 +611,7 @@ x=$3;y=x;z=y;addu $2,$3,z
   object 420
 z=y;y=x;x=$3;addu $2,$3,z
   exit 0
-  object 528
+  object 420
 x=$3;.set noat;addu $2,$3,x
   exit 0
   object 420
@@ -784,19 +785,19 @@ x=$f3;y=x;x=$4;add.s $f1,$f2,y
   object 420
 x=y;y=$3;addu $2,$3,x;y=$4;addu $2,$3,x
   exit 0
-  object 536
+  object 424
 x=y;y=$3;addu $2,$3,x;y=$f4;addu $2,$3,x
   exit 0
-  object 536
+  object 424
 x=y;y=$3;addu $2,$3,x;y=5;addu $2,$3,x
   exit 0
-  object 536
+  object 424
 x=($3);addu $2,$3,x
   exit 0
   object 420
 x=(y);y=$3;addu $2,$3,x
   exit 0
-  object 508
+  object 420
 x=y+0;y=$3;addu $2,$3,x
   msg p.s(4) : Error : Failed to evaluate "x", "addu $2,$3,x"
   exit 3
@@ -883,51 +884,50 @@ x=$f4;.set reorder;mtc1 $2,x;add.s $f1,x,$f2
   object 456
 x=y;y=$3;y=$4;addu $2,$3,x
   exit 0
-  object 508
+  object 420
 x=y;y=$3;y=5;addu $2,$3,x
   exit 0
-  object 508
+  object 420
 x=y;y=5;y=$3;addu $2,$3,x
   exit 0
-  object 508
+  object 420
 x=y;y=5;li $2,x;y=6;li $2,x
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 424
 x=y;y=5;y=6;li $2,x
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 420
 x=y;y=$3;li $2,5;y=$4;addu $2,$3,x
   exit 0
-  object 512
+  object 424
 x=y;y=$3;z=x;y=$4;addu $2,$3,z
   exit 0
-  object 528
+  object 420
 x=y;y=$3;.equ z,x
+  msg p.s(4) : Warning : Setting z to a register is normally only supported by directive .equr., ".equ z,x"
+  msg p.s(4) : Warning :     .equr is available when -sn is used on the command line., ".equ z,x"
   exit 0
-  object 388
+  object 352
 x=y;y=$3;.equ z,x;y=$4;addu $2,$3,x
+  msg p.s(4) : Warning : Setting z to a register is normally only supported by directive .equr., ".equ z,x"
+  msg p.s(4) : Warning :     .equr is available when -sn is used on the command line., ".equ z,x"
   exit 0
-  object 528
+  object 420
 x=y;z=x;y=$3;addu $2,$3,z
   exit 0
-  object 528
+  object 420
 x=y;y=$3;addu $2,$3,x;y=$4;addu $2,$3,y
   exit 0
-  object 512
+  object 424
 x=y;y=$3;.word 0;y=$4;addu $2,$3,x
   exit 0
-  object 512
+  object 424
 x=y;y=z;z=$3;addu $2,$3,x;z=$4;addu $2,$3,x
   exit 0
-  object 556
+  object 424
 x=y;y=$3;lw $2,0(x);y=$4;lw $2,0(x)
-  msg p.s(4) : Error : Error in base register specification, "lw $2,0(x)"
-  msg p.s(6) : Error : Error in base register specification, "lw $2,0(x)"
-  exit 3
+  exit 0
+  object 424
 vdiv $3,$vf1x,$vf2y
   msg p.s(2) : Error : Illegal register usage, "vdiv $3,$vf1x,$vf2y"
   exit 3

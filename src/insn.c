@@ -76,6 +76,7 @@ static void name_register(enum regclass rc, int n, const char *name)
     s->version = NULL;
     s->regclass = rc;
     s->value = (uint32_t)n;
+    s->gpr_name = rc == REG_GPR;
 }
 
 void insn_name_registers(void)

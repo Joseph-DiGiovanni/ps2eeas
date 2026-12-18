@@ -158,6 +158,7 @@ static int sym_written(const struct symbol *s)
         return 1;
     case SYM_UNDEF:
         return s->global || s->weak || s->referenced;
+    case SYM_ALIAS:
     case SYM_REG:
         return 0;   /* only another name */
     case SYM_MACRO:

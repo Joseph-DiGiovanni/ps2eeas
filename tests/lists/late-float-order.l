@@ -662,8 +662,8 @@ x=1.5|%lo(1e10)
   msg p.s(2) : Error : Value out of range, "x=1e19"
   exit 3
 .octa x;x=y;y=1e19
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "y=1e19"
-  exit 3
+  exit 0
+  object 436
 .octa x;x=1e19+1
   exit 0
   object 436

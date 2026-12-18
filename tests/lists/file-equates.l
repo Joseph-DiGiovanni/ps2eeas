@@ -24,7 +24,7 @@ t=x+fwd;.file 1 "y.c";u=y+fwd;.file 2 "z.c";nop
   exit 3
 x=y*2;y=x+1;.word y;x=nop;addu x,$4,$5
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word y"
-  msg p.s(6) : Error : Illegal addressing mode, "addu x,$4,$5"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "addu x,$4,$5"
   exit 3
 x=y*2;y=x+1;.word y;x=nop;addu y,$4,$5
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word y"
@@ -100,8 +100,8 @@ t=x+4;u=t+z;v=t+z;.file 1 "y.c";.file 2 "z.c";nop
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".file 1 "y.c""
   exit 3
 .file 1 "y.c";.word u;u=y;y=u;.file 1 "y.c";nop
-  exit 0
-  object 496
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1 "y.c""
+  exit 3
 u=y+z;.file 1 "y.c";u=6;.file 1 "y.c";nop
   exit 0
   object 436
@@ -126,11 +126,12 @@ u=y*2;.word u;.file 2 "z.c";y=9;.word u
   msg p.s(4) : Error : Failed to evaluate "u", ".file 2 "z.c""
   exit 3
 w=w;.file 1 "a";.file 1
-  exit 0
-  object 348
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  exit 3
 w=w;.word w;.file 1 "a";.file 1
-  exit 0
-  object 472
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".word w"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  exit 3
 eu=foo+4;z=z+1;.word z;.file 1 "a";.file 1
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word z"
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
@@ -175,4 +176,5 @@ z=z+1;.word z;z=5;w=foo+6;.file 1 "a";.file 1;w=3
   exit 3
 z=z+1;.word z;z=5;w=foo;.file 1 "a";.file 1;w=3
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 1"
   exit 3

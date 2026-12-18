@@ -120,4 +120,4 @@ $b:;nop
   object 420
 x=$b
   exit 0
-  object 388
+  object 368

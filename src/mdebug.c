@@ -823,6 +823,24 @@ void mdebug_finish(void)
         msg_error_at(bad->pos, NULL, "%s", bad_why);
 }
 
+void mdebug_check_names(void)
+{
+    struct symbol *s;
+    if (!mdebug_wanted())
+        return;
+    for (s = symbols; s; s = s->next) {
+        const struct symbol *t;
+        if (s->kind != SYM_ALIAS)
+            continue;
+        t = sym_resolve(s);
+        if (t && t->kind != SYM_REG) {
+            msg_error_late("Symbol %s, set to another symbol, cannot be written to .mdebug",
+                              s->name);
+            return;
+        }
+    }
+}
+
 /* Writing. */
 
 static void put32(struct buf *b, uint32_t v)

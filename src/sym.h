@@ -35,6 +35,7 @@ enum symkind {
     SYM_EQU,        /* set to a constant, or to an expression (tree) */
     SYM_COMMON,     /* .comm */
     SYM_WEAKEXT,    /* .weakext NAME,NAME2 */
+    SYM_ALIAS,      /* set to another symbol: another name of it */
     SYM_MACRO,      /* .macro: named in lower case */
     SYM_STRING,     /* the variable of .irp or .irpc */
     SYM_REG         /* a register: class REGCLASS, number VALUE */
@@ -63,8 +64,9 @@ struct symbol {
     enum regclass regclass; /* SYM_REG */
     i128 ival;              /* SYM_EQU */
     double fval;
-    struct expr *number;    /* the node of the number an expression came to */
-    struct symbol *alias;   /* SYM_REG: the register symbol it was set to */
+    struct expr *number;    /* the node of the number an expression came to, or
+                               the one of the symbol another name names */
+    struct symbol *alias;   /* SYM_ALIAS: the symbol it names */
     struct expr *tree;      /* SYM_EQU: an expression to work out where used */
     struct symbol *version; /* the definition in force: a copy, which keeps it */
     struct symbol *orig;    /* of a copy: the symbol */
@@ -78,6 +80,7 @@ struct symbol {
     unsigned global : 1;    /* named by .globl */
     unsigned weak : 1;      /* named by .weak or .weakext */
     unsigned referenced : 1;
+    unsigned gpr_name : 1;      /* the name of a general register */
     unsigned local_label : 1;   /* $- and @-names and numeric labels: omitted */
     unsigned extern_seen : 1;
     unsigned tree_was_reloc : 1;    /* the tree gave a relocatable value when set */
@@ -98,11 +101,9 @@ struct symbol *sym_get(const char *name);
 struct symbol *sym_find_n(const char *name, size_t len);
 struct symbol *sym_getn(const char *name, size_t len);
 
-/* Make TO a copy of the symbol FROM as it is now (an equate set to a
-   symbol): a label at the same place, a common symbol of the same
-   size, or a symbol to be defined elsewhere, with what .extern said of
-   it.  TO keeps its own name, binding, type and size. */
-void sym_copy(struct symbol *to, const struct symbol *from);
+/* The definition a symbol stands for, through its definition in force
+   and any other names; NULL if the names go round in a loop. */
+struct symbol *sym_resolve(struct symbol *s);
 
 /* The class of the register that the symbol NAME (LEN characters)
    stands for, with its number in *NUM. */
@@ -120,6 +121,11 @@ const char *sym_register_spelling(const char *name, size_t len);
 /* The scope of the names that start with '@': those named in another one
    are other symbols, but macros and repeats' variables. */
 extern unsigned sym_scope;
+
+/* Another name NAMED of the register REG that is used keeps standing
+   for that register, whatever the names it went through are set to
+   later. */
+void sym_keep_register(struct symbol *named, const struct symbol *reg);
 
 /* Numeric local labels "N:" and their references "Nb" and "Nf". */
 struct symbol *sym_numeric_define(unsigned n);
