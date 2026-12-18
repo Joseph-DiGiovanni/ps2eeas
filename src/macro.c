@@ -1112,9 +1112,9 @@ static void branch(const char *name, struct item *it)
                 return;
             }
         } else {
+            at();
             if (!expanding())
                 return;
-            at();
         }
         if (cmp[i].swap) {
             a = it[1].reg;
@@ -1637,10 +1637,7 @@ int macro_loads_at(const char *name)
 int macro_wants_at(const char *name)
 {
     static const char *const wants[] = {
-        "rol", "ror",
-        /* the branches that exist only as macros */
-        "bge", "bgeu", "bgt", "bgtu", "ble", "bleu", "blt", "bltu",
-        "bgel", "bgeul", "bgtl", "bgtul", "blel", "bleul", "bltl", "bltul", NULL
+        "rol", "ror", NULL
     };
     return is_one_of(name, wants);
 }

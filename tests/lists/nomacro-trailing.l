@@ -383,46 +383,46 @@
   msg p.s(4) : Error : Illegal addressing mode, "bne $2,0x10000 $3,1f"
   exit 3
 .set nomacro;b 2f;bge $2,-0x8001 x,1f;2:
-  msg p.s(4) : Error : Macro expansion is disabled, "bge $2,-0x8001 x,1f"
+  msg p.s(4) : Error : Illegal addressing mode, "bge $2,-0x8001 x,1f"
   exit 3
 .set nomacro;bge $2,0x8000 x,1f
-  msg p.s(3) : Error : Macro expansion is disabled, "bge $2,0x8000 x,1f"
+  msg p.s(3) : Error : Illegal addressing mode, "bge $2,0x8000 x,1f"
   exit 3
 .set nomacro;.set reorder;bge $2,1 x,1f
-  msg p.s(4) : Error : Macro expansion is disabled, "bge $2,1 x,1f"
+  msg p.s(4) : Error : Illegal addressing mode, "bge $2,1 x,1f"
   exit 3
 .set nomacro;b 2f;bge $2,-1 x,1f;2:
-  msg p.s(4) : Error : Macro expansion is disabled, "bge $2,-1 x,1f"
+  msg p.s(4) : Error : Illegal addressing mode, "bge $2,-1 x,1f"
   exit 3
 .set nomacro;blt $2,0x10000 x,1f
-  msg p.s(3) : Error : Macro expansion is disabled, "blt $2,0x10000 x,1f"
+  msg p.s(3) : Error : Illegal addressing mode, "blt $2,0x10000 x,1f"
   exit 3
 .set nomacro;.set reorder;blt $2,0x123456789 x,1f
-  msg p.s(4) : Error : Macro expansion is disabled, "blt $2,0x123456789 x,1f"
+  msg p.s(4) : Error : Illegal addressing mode, "blt $2,0x123456789 x,1f"
   exit 3
 .set nomacro;b 2f;blt $2,0x8000 x,1f;2:
-  msg p.s(4) : Error : Macro expansion is disabled, "blt $2,0x8000 x,1f"
+  msg p.s(4) : Error : Illegal addressing mode, "blt $2,0x8000 x,1f"
   exit 3
 .set nomacro;blt $2,0 x,1f
-  msg p.s(3) : Error : Macro expansion is disabled, "blt $2,0 x,1f"
+  msg p.s(3) : Error : Illegal addressing mode, "blt $2,0 x,1f"
   exit 3
 .set nomacro;.set reorder;blt $2,32 x,1f
-  msg p.s(4) : Error : Macro expansion is disabled, "blt $2,32 x,1f"
+  msg p.s(4) : Error : Illegal addressing mode, "blt $2,32 x,1f"
   exit 3
 .set nomacro;b 2f;bgeu $2,0x10000 x,1f;2:
-  msg p.s(4) : Error : Macro expansion is disabled, "bgeu $2,0x10000 x,1f"
+  msg p.s(4) : Error : Illegal addressing mode, "bgeu $2,0x10000 x,1f"
   exit 3
 .set nomacro;bgeu $2,4 x,1f
-  msg p.s(3) : Error : Macro expansion is disabled, "bgeu $2,4 x,1f"
+  msg p.s(3) : Error : Illegal addressing mode, "bgeu $2,4 x,1f"
   exit 3
 .set nomacro;.set reorder;bgeu $2,0xffff x,1f
-  msg p.s(4) : Error : Macro expansion is disabled, "bgeu $2,0xffff x,1f"
+  msg p.s(4) : Error : Illegal addressing mode, "bgeu $2,0xffff x,1f"
   exit 3
 .set nomacro;b 2f;bgeu $2,0 x,1f;2:
-  msg p.s(4) : Error : Macro expansion is disabled, "bgeu $2,0 x,1f"
+  msg p.s(4) : Error : Illegal addressing mode, "bgeu $2,0 x,1f"
   exit 3
 .set nomacro;bgeu $2,0x10000 $3,1f
-  msg p.s(3) : Error : Macro expansion is disabled, "bgeu $2,0x10000 $3,1f"
+  msg p.s(3) : Error : Illegal addressing mode, "bgeu $2,0x10000 $3,1f"
   exit 3
 .set nomacro;.set reorder;beql $2,-0x8001 x,1f
   msg p.s(4) : Error : Illegal addressing mode, "beql $2,-0x8001 x,1f"

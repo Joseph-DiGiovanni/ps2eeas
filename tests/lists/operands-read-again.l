@@ -641,7 +641,8 @@ v=x+3;.fill 1,,v+(4);x=1
   exit 0
   object 420
 y=ofs+3;v=x;q=y*1;l:;lh $2,y+8($3);.set nomacro;lui $2,%hi(-ofs);ball y+8;bltul $2,$3,y;lw $2,y+0x12345($3);bltz $2,y+8;tnei $2,y;x=0x30000;ofs=1.5;.set macro;.word 0,0,8
-  msg p.s(10) : Error : Macro expansion is disabled, "bltul $2,$3,y"
+  msg p.s(10) : Error : Expression is self-referencing. In infinite loop., "bltul $2,$3,y"
+  msg p.s(11) : Error : Expression is self-referencing. In infinite loop., "lw $2,y+0x12345($3)"
   msg p.s(12) : Error : Expression is self-referencing. In infinite loop., "bltz $2,y+8"
   msg p.s(13) : Error : Expression is self-referencing. In infinite loop., "tnei $2,y"
   exit 3
@@ -658,7 +659,8 @@ q=x*1;y=ofs+0x500;li $2,l-l;li $2,v;lw $2,y+4($3);.set macro;dsubi $2,$3,y+4;.fi
   exit 3
 .set noat;y=x+0x12345;v=x-1;q=(v+3)+8;sw $2,y+8;q=v-0x10;lui $2,%hi(q+(0x500));bc0f y+3;l:;.set macro;bgt $2,$3,y+3;lw $2,8+v;psrlh $2,$3,y+3;.dword y+3;ofs=x+1;x=l
   msg p.s(6) : Error : Assembler does not have AT register available, "sw $2,y+8"
-  msg p.s(12) : Error : Assembler does not have AT register available, "bgt $2,$3,y+3"
+  msg p.s(12) : Error : Expression is self-referencing. In infinite loop., "bgt $2,$3,y+3"
+  msg p.s(13) : Error : Expression is self-referencing. In infinite loop., "lw $2,8+v"
   msg p.s(14) : Error : Expression is self-referencing. In infinite loop., "psrlh $2,$3,y+3"
   msg p.s(15) : Error : Expression is self-referencing. In infinite loop., ".dword y+3"
   exit 3

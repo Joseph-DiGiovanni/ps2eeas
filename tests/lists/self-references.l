@@ -602,83 +602,104 @@ z=z+1;x=y;y=$3;.word z;addu $2,x,@
   exit 3
 q:nop;ctc1 $2,$31;bc1f z@;.set nomacro;bleul $3,$6,q
   msg p.s(4) : Error : Unexpected text at end of line, "bc1f z@"
-  msg p.s(6) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(6) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
   exit 3
 q:nop;ctc1 $2,$31;bc1f z@;.set nomacro;beql $3,$6,q
   msg p.s(4) : Error : Unexpected text at end of line, "bc1f z@"
   exit 3
 q:nop;ctc1 $2,$31;bc1f z@;nop;.set nomacro;bleul $3,$6,q
   msg p.s(4) : Error : Unexpected text at end of line, "bc1f z@"
-  msg p.s(7) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(7) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
   exit 3
 q:nop;ctc1 $2,$31;bc1f z@;nop;nop;.set nomacro;bleul $3,$6,q
   msg p.s(4) : Error : Unexpected text at end of line, "bc1f z@"
-  msg p.s(8) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(8) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
   exit 3
 q:nop;ctc1 $2,$31;bc1f z@;nop;nop;nop;.set nomacro;bleul $3,$6,q
   msg p.s(4) : Error : Unexpected text at end of line, "bc1f z@"
-  msg p.s(9) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(9) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
   exit 3
 q:nop;ctc1 $2,$31;.set nomacro;bleul $3,$6,q
+  msg p.s(5) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
   msg p.s(5) : Error : Macro expansion is disabled, "bleul $3,$6,q"
   exit 3
 q:nop;ctc1 $2,$31;nop;.set nomacro;bleul $3,$6,q
+  msg p.s(6) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
   msg p.s(6) : Error : Macro expansion is disabled, "bleul $3,$6,q"
   exit 3
 q:nop;ctc1 $2,$31;nop;nop;.set nomacro;bleul $3,$6,q
-  msg p.s(7) : Error : Macro expansion is disabled, "bleul $3,$6,q"
-  exit 3
+  msg p.s(7) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  exit 0
+  object 460
 q:nop;ctc1 $2,$31;nop;nop;nop;.set nomacro;bleul $3,$6,q
-  msg p.s(8) : Error : Macro expansion is disabled, "bleul $3,$6,q"
-  exit 3
+  msg p.s(8) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  exit 0
+  object 464
 q:nop;ctc1 $2,$31;x=x;.word x;bc1f 1f;.set nomacro;bleul $3,$6,q
-  msg p.s(8) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(8) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;ctc1 $2,$31;x=x;.word x;bc1f 1f;nop;.set nomacro;bleul $3,$6,q
-  msg p.s(9) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(9) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;ctc1 $2,$31;x=x;.word x;bc1f 1f;nop;nop;.set nomacro;bleul $3,$6,q
-  msg p.s(10) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(10) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;ctc1 $2,$31;x=x;bc1f x;nop;nop;.set nomacro;bleul $3,$6,q
-  msg p.s(9) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(9) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;ctc1 $2,$31;x=x;bc1f x;.set nomacro;bleul $3,$6,q
-  msg p.s(7) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(7) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;ctc1 $2,$31;bc1f z;.set nomacro;bleul $3,$6,q
-  msg p.s(6) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(6) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;c.lt.s $f1,$f2;x=x;bc1f x;.set nomacro;bleul $3,$6,q
-  msg p.s(7) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(7) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;x=x;bc1f x;.set nomacro;bleul $3,$6,q
+  msg p.s(6) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
   msg p.s(6) : Error : Macro expansion is disabled, "bleul $3,$6,q"
   exit 3
 q:nop;x=x;beq $2,$3,x;.set nomacro;bleul $3,$6,q
+  msg p.s(6) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
   msg p.s(6) : Error : Macro expansion is disabled, "bleul $3,$6,q"
   exit 3
 q:nop;x=x;.word x;beq $2,$3,1f;.set nomacro;bleul $3,$6,q
-  msg p.s(7) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(7) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;x=x;.word x;beq $2,$3,1f;nop;nop;.set nomacro;bleul $3,$6,q
-  msg p.s(9) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(9) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;x=x;.word x;beq $2,$3,1f;nop;.set nomacro;bleul $3,$6,q
-  msg p.s(8) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(8) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;x=x;.word x;nop;beq $2,$3,1f;nop;.set nomacro;bleul $3,$6,q
-  msg p.s(9) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(9) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;x=x;.word x;nop;bc1f 1f;nop;.set nomacro;bleul $3,$6,q
-  msg p.s(9) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(9) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;x=x;.word x;bc1f 1f;.set nomacro;bleul $3,$6,q
-  msg p.s(7) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(7) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;x=x;nop;.word x;bc1f 1f;.set nomacro;bleul $3,$6,q
-  msg p.s(8) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(8) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 q:nop;x=x;nop;nop;.word x;bc1f 1f;.set nomacro;bleul $3,$6,q
-  msg p.s(9) : Error : Macro expansion is disabled, "bleul $3,$6,q"
+  msg p.s(9) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3,$6,q"
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3

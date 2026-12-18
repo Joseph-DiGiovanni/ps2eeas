@@ -49,7 +49,7 @@ bc1f $2,$3,1b;1:
   exit 3
 .set mips4;.set nomacro;nop;bgtul.s $2,$3;nop
   msg p.s(2) : Error : Unexpected text at end of line, ".set mips4"
-  msg p.s(5) : Error : Macro expansion is disabled, "bgtul.s $2,$3"
+  msg p.s(5) : Error : Illegal addressing mode, "bgtul.s $2,$3"
   exit 3
 .set mips4;.set mips0;bc2f 1,$2($3);add.s $f1,$f2,$f3
   msg p.s(2) : Error : Unexpected text at end of line, ".set mips4"
@@ -191,7 +191,7 @@ mtdvbm.d;nop
   exit 3
 .set mips4;.set noreorder;b 8;bleul.d $2,$3
   msg p.s(2) : Error : Unexpected text at end of line, ".set mips4"
-  msg p.s(5) : Error : Macro expansion not allowed in a delay slot, "bleul.d $2,$3"
+  msg p.s(5) : Error : Illegal addressing mode, "bleul.d $2,$3"
   exit 3
 .set mips4;.set noat;flooru.l.ps $f1,$f2,1.5
   msg p.s(2) : Error : Unexpected text at end of line, ".set mips4"
@@ -395,7 +395,7 @@ mfc2 $2,$3,1.5
   exit 3
 .set mips4;.set nomacro;nop;bgtu.s $2,$3
   msg p.s(2) : Error : Unexpected text at end of line, ".set mips4"
-  msg p.s(5) : Error : Macro expansion is disabled, "bgtu.s $2,$3"
+  msg p.s(5) : Error : Illegal addressing mode, "bgtu.s $2,$3"
   exit 3
 .set mips3;pref $f1,$2($3)
   msg p.s(2) : Error : Unexpected text at end of line, ".set mips3"

@@ -1221,18 +1221,18 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set nomacro;nop;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bgeul $2,foo,%lo(x+3);x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(16) : Error : Macro expansion is disabled, "1: bgeul $2,foo,%lo(x+3)"
-  msg p.s(19) : Error : .fail 21, " .fail a3"
-  msg p.s(20) : Error : .fail 21, " .fail a4"
-  msg p.s(21) : Error : .fail 21, " .fail a5"
-  msg p.s(22) : Error : .fail 21, " .fail a6"
+  msg p.s(19) : Warning : .fail 305419896, " .fail a3"
+  msg p.s(20) : Error : .fail 3, " .fail a4"
+  msg p.s(21) : Warning : .fail 305419899, " .fail a5"
+  msg p.s(22) : Warning : .fail 22139, " .fail a6"
   msg p.s(23) : Error : .fail 21, " .fail a7"
   msg p.s(24) : Error : .fail 21, " .fail a8"
   msg p.s(25) : Error : .fail 0, " .fail .-1b"
   exit 3
 .set nomacro;nop;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bgt $2,8,-0x8001;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(16) : Error : Macro expansion is disabled, "1: bgt $2,8,-0x8001"
-  msg p.s(19) : Error : .fail 21, " .fail a3"
-  msg p.s(20) : Error : .fail 21, " .fail a4"
+  msg p.s(19) : Warning : .fail 32769, " .fail a3"
+  msg p.s(20) : Error : .fail -32769, " .fail a4"
   msg p.s(21) : Error : .fail 21, " .fail a5"
   msg p.s(22) : Error : .fail 21, " .fail a6"
   msg p.s(23) : Error : .fail 21, " .fail a7"
@@ -1241,7 +1241,7 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set nomacro;nop;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bgtl $2,$3,1.5;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(16) : Error : Macro expansion is disabled, "1: bgtl $2,$3,1.5"
-  msg p.s(19) : Error : .fail 21, " .fail a3"
+  msg p.s(19) : Error : Constant integer expression required, " .fail a3"
   msg p.s(20) : Error : .fail 21, " .fail a4"
   msg p.s(21) : Error : .fail 21, " .fail a5"
   msg p.s(22) : Error : .fail 21, " .fail a6"
@@ -1251,9 +1251,9 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set nomacro;nop;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bgtu $2,foo,x+3;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(16) : Error : Macro expansion is disabled, "1: bgtu $2,foo,x+3"
-  msg p.s(19) : Error : .fail 21, " .fail a3"
-  msg p.s(20) : Error : .fail 21, " .fail a4"
-  msg p.s(21) : Error : .fail 21, " .fail a5"
+  msg p.s(19) : Warning : .fail 305419896, " .fail a3"
+  msg p.s(20) : Error : .fail 3, " .fail a4"
+  msg p.s(21) : Warning : .fail 305419899, " .fail a5"
   msg p.s(22) : Error : .fail 21, " .fail a6"
   msg p.s(23) : Error : .fail 21, " .fail a7"
   msg p.s(24) : Error : .fail 21, " .fail a8"
@@ -1261,7 +1261,7 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set nomacro;nop;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: blel $2,foo,foo;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(16) : Error : Macro expansion is disabled, "1: blel $2,foo,foo"
-  msg p.s(19) : Error : .fail 21, " .fail a3"
+  msg p.s(19) : Error : Constant integer expression required, " .fail a3"
   msg p.s(20) : Error : .fail 21, " .fail a4"
   msg p.s(21) : Error : .fail 21, " .fail a5"
   msg p.s(22) : Error : .fail 21, " .fail a6"
@@ -1271,7 +1271,7 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set nomacro;nop;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bleul $2,8,"a";x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(16) : Error : Macro expansion is disabled, "1: bleul $2,8,"a""
-  msg p.s(19) : Error : .fail 21, " .fail a3"
+  msg p.s(19) : Error : .fail 97, " .fail a3"
   msg p.s(20) : Error : .fail 21, " .fail a4"
   msg p.s(21) : Error : .fail 21, " .fail a5"
   msg p.s(22) : Error : .fail 21, " .fail a6"
@@ -1290,7 +1290,7 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set nomacro;nop;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bltu $2,$3,0x1ffffffff;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(16) : Error : Macro expansion is disabled, "1: bltu $2,$3,0x1ffffffff"
-  msg p.s(19) : Error : .fail 21, " .fail a3"
+  msg p.s(19) : Error : .fail -1, " .fail a3"
   msg p.s(20) : Error : .fail 21, " .fail a4"
   msg p.s(21) : Error : .fail 21, " .fail a5"
   msg p.s(22) : Error : .fail 21, " .fail a6"
@@ -1300,7 +1300,7 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set nomacro;nop;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bltu $2,foo,0x7fffffffffffffff;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(16) : Error : Macro expansion is disabled, "1: bltu $2,foo,0x7fffffffffffffff"
-  msg p.s(19) : Error : .fail 21, " .fail a3"
+  msg p.s(19) : Error : .fail -1, " .fail a3"
   msg p.s(20) : Error : .fail 21, " .fail a4"
   msg p.s(21) : Error : .fail 21, " .fail a5"
   msg p.s(22) : Error : .fail 21, " .fail a6"
@@ -1310,7 +1310,7 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set nomacro;nop;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bltul $2,foo,0x1ffffffff;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(16) : Error : Macro expansion is disabled, "1: bltul $2,foo,0x1ffffffff"
-  msg p.s(19) : Error : .fail 21, " .fail a3"
+  msg p.s(19) : Error : .fail -1, " .fail a3"
   msg p.s(20) : Error : .fail 21, " .fail a4"
   msg p.s(21) : Error : .fail 21, " .fail a5"
   msg p.s(22) : Error : .fail 21, " .fail a6"
@@ -2098,7 +2098,7 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set noat;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bge $2,$3,x;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(15) : Error : Assembler does not have AT register available, "1: bge $2,$3,x"
-  msg p.s(18) : Error : .fail 21, " .fail a3"
+  msg p.s(18) : Warning : .fail 305419896, " .fail a3"
   msg p.s(19) : Error : .fail 21, " .fail a4"
   msg p.s(20) : Error : .fail 21, " .fail a5"
   msg p.s(21) : Error : .fail 21, " .fail a6"
@@ -2108,8 +2108,8 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set noat;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bgel $2,8,-0x80000001;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(15) : Error : Assembler does not have AT register available, "1: bgel $2,8,-0x80000001"
-  msg p.s(18) : Error : .fail 21, " .fail a3"
-  msg p.s(19) : Error : .fail 21, " .fail a4"
+  msg p.s(18) : Error : .fail -2147483647, " .fail a3"
+  msg p.s(19) : Warning : .fail 2147483647, " .fail a4"
   msg p.s(20) : Error : .fail 21, " .fail a5"
   msg p.s(21) : Error : .fail 21, " .fail a6"
   msg p.s(22) : Error : .fail 21, " .fail a7"
@@ -2117,8 +2117,8 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   msg p.s(24) : Error : .fail 0, " .fail .-1b"
   exit 3
 .set noat;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bgel $2,8,(1;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
-  msg p.s(15) : Error : Assembler does not have AT register available, "1: bgel $2,8,(1"
-  msg p.s(18) : Error : .fail 21, " .fail a3"
+  msg p.s(15) : Error : Missing / misplaced ')' in expression, "1: bgel $2,8,(1"
+  msg p.s(18) : Error : .fail 1, " .fail a3"
   msg p.s(19) : Error : .fail 21, " .fail a4"
   msg p.s(20) : Error : .fail 21, " .fail a5"
   msg p.s(21) : Error : .fail 21, " .fail a6"
@@ -2155,7 +2155,7 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set noat;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bgt $2,foo,0x7fffffffffffffff;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(15) : Error : Assembler does not have AT register available, "1: bgt $2,foo,0x7fffffffffffffff"
-  msg p.s(18) : Error : .fail 21, " .fail a3"
+  msg p.s(18) : Error : .fail -1, " .fail a3"
   msg p.s(19) : Error : .fail 21, " .fail a4"
   msg p.s(20) : Error : .fail 21, " .fail a5"
   msg p.s(21) : Error : .fail 21, " .fail a6"
@@ -2165,8 +2165,8 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set noat;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bgtl $2,foo,-x;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(15) : Error : Assembler does not have AT register available, "1: bgtl $2,foo,-x"
-  msg p.s(18) : Error : .fail 21, " .fail a3"
-  msg p.s(19) : Error : .fail 21, " .fail a4"
+  msg p.s(18) : Warning : .fail 305419896, " .fail a3"
+  msg p.s(19) : Error : .fail -305419896, " .fail a4"
   msg p.s(20) : Error : .fail 21, " .fail a5"
   msg p.s(21) : Error : .fail 21, " .fail a6"
   msg p.s(22) : Error : .fail 21, " .fail a7"
@@ -2175,7 +2175,7 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   exit 3
 .set noat;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: bgtul $2,$3,"a";x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(15) : Error : Assembler does not have AT register available, "1: bgtul $2,$3,"a""
-  msg p.s(18) : Error : .fail 21, " .fail a3"
+  msg p.s(18) : Error : .fail 97, " .fail a3"
   msg p.s(19) : Error : .fail 21, " .fail a4"
   msg p.s(20) : Error : .fail 21, " .fail a5"
   msg p.s(21) : Error : .fail 21, " .fail a6"
@@ -2184,8 +2184,8 @@ a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1
   msg p.s(24) : Error : .fail 0, " .fail .-1b"
   exit 3
 .set noat;a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: blt $2,$3,(1;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
-  msg p.s(15) : Error : Assembler does not have AT register available, "1: blt $2,$3,(1"
-  msg p.s(18) : Error : .fail 21, " .fail a3"
+  msg p.s(15) : Error : Missing / misplaced ')' in expression, "1: blt $2,$3,(1"
+  msg p.s(18) : Error : .fail 1, " .fail a3"
   msg p.s(19) : Error : .fail 21, " .fail a4"
   msg p.s(20) : Error : .fail 21, " .fail a5"
   msg p.s(21) : Error : .fail 21, " .fail a6"

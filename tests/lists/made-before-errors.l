@@ -90,24 +90,27 @@ ll:foo;tge $3,x;.fail .-ll
   msg p.s(4) : Error : .fail 4, ".fail .-ll"
   exit 3
 .set nomacro;nop;l:bleul $2,$3,.;.fail .-l
+  msg p.s(4) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "l:bleul $2,$3,."
   msg p.s(4) : Error : Macro expansion is disabled, "l:bleul $2,$3,."
-  msg p.s(5) : Error : .fail 0, ".fail .-l"
+  msg p.s(5) : Error : .fail 4, ".fail .-l"
   exit 3
 .set nomacro;l:bleul $2,$3,.;.fail .-l
+  msg p.s(3) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "l:bleul $2,$3,."
   msg p.s(3) : Error : Macro expansion is disabled, "l:bleul $2,$3,."
-  msg p.s(4) : Error : .fail 0, ".fail .-l"
+  msg p.s(4) : Error : .fail 4, ".fail .-l"
   exit 3
 .set nomacro;l:bleul $2,$3,l;.fail .-l
+  msg p.s(3) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "l:bleul $2,$3,l"
   msg p.s(3) : Error : Macro expansion is disabled, "l:bleul $2,$3,l"
-  msg p.s(4) : Error : .fail 0, ".fail .-l"
+  msg p.s(4) : Error : .fail 4, ".fail .-l"
   exit 3
 .set nomacro;l:bleul $2,$3,32;.fail .-l
-  msg p.s(3) : Error : Macro expansion is disabled, "l:bleul $2,$3,32"
-  msg p.s(4) : Error : .fail 0, ".fail .-l"
+  msg p.s(3) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "l:bleul $2,$3,32"
+  msg p.s(4) : Error : .fail 12, ".fail .-l"
   exit 3
 .set noat;l:bleul $2,$3,.;.fail .-l
-  msg p.s(3) : Error : Assembler does not have AT register available, "l:bleul $2,$3,."
-  msg p.s(4) : Error : .fail 0, ".fail .-l"
+  msg p.s(3) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "l:bleul $2,$3,."
+  msg p.s(4) : Error : .fail 28, ".fail .-l"
   exit 3
 .set nomacro;nop;l:b .;.fail .-l
   msg p.s(4) : Error : Macro expansion is disabled, "l:b ."
@@ -541,7 +544,7 @@ nop;1:vmr32.x $vf1;.fail .-1b
   msg p.s(6) : Error : .fail 0, ".fail .-1b"
   exit 3
 .set nomacro;nop;nop;1:bgeu $2,8,;.fail .-1b
-  msg p.s(5) : Error : Macro expansion is disabled, "1:bgeu $2,8,"
+  msg p.s(5) : Error : Unexpected end of line in expression, "1:bgeu $2,8,"
   msg p.s(6) : Error : .fail 0, ".fail .-1b"
   exit 3
 .set nomacro;nop;nop;1:bgeul $2,8,foo;.fail .-1b

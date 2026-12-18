@@ -143,7 +143,7 @@
   msg p.s(4) : Error : Macro expansion not allowed in a delay slot, " bge $2,0x1234567890,1f x"
   exit 3
  .set noreorder; b 1f; bleul $2,$0,1f;1: nop
-  msg p.s(4) : Error : Macro expansion not allowed in a delay slot, " bleul $2,$0,1f"
+  msg p.s(4) : Error : Instruction is not allowed in a delay slot, " bleul $2,$0,1f"
   exit 3
  .set noreorder; b 1f; tge $2,0x12345;1: nop
   exit 0

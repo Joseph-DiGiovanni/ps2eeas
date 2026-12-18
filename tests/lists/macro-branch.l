@@ -832,6 +832,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "blt $1,$6,fwd"
   exit 3
 .text;.set nomacro;blt $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "blt $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "blt $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;blt $1,$6,fwd;fwd:
@@ -849,6 +850,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "blt $5,$1,fwd"
   exit 3
 .text;.set nomacro;blt $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "blt $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "blt $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;blt $5,$1,fwd;fwd:
@@ -904,6 +906,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "blt $1,3,fwd"
   exit 3
 .text;.set nomacro;blt $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "blt $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "blt $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;blt $1,3,fwd;fwd:
@@ -975,6 +978,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "ble $1,$6,fwd"
   exit 3
 .text;.set nomacro;ble $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "ble $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "ble $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;ble $1,$6,fwd;fwd:
@@ -992,6 +996,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "ble $5,$1,fwd"
   exit 3
 .text;.set nomacro;ble $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "ble $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "ble $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;ble $5,$1,fwd;fwd:
@@ -1047,6 +1052,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "ble $1,3,fwd"
   exit 3
 .text;.set nomacro;ble $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "ble $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "ble $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;ble $1,3,fwd;fwd:
@@ -1118,6 +1124,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgt $1,$6,fwd"
   exit 3
 .text;.set nomacro;bgt $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgt $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgt $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgt $1,$6,fwd;fwd:
@@ -1135,6 +1142,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgt $5,$1,fwd"
   exit 3
 .text;.set nomacro;bgt $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgt $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgt $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgt $5,$1,fwd;fwd:
@@ -1190,6 +1198,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgt $1,3,fwd"
   exit 3
 .text;.set nomacro;bgt $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgt $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgt $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgt $1,3,fwd;fwd:
@@ -1261,6 +1270,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bge $1,$6,fwd"
   exit 3
 .text;.set nomacro;bge $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bge $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bge $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;bge $1,$6,fwd;fwd:
@@ -1278,6 +1288,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bge $5,$1,fwd"
   exit 3
 .text;.set nomacro;bge $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bge $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bge $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;bge $5,$1,fwd;fwd:
@@ -1333,6 +1344,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bge $1,3,fwd"
   exit 3
 .text;.set nomacro;bge $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bge $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bge $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bge $1,3,fwd;fwd:
@@ -1404,6 +1416,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bltu $1,$6,fwd"
   exit 3
 .text;.set nomacro;bltu $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bltu $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bltu $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;bltu $1,$6,fwd;fwd:
@@ -1421,6 +1434,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bltu $5,$1,fwd"
   exit 3
 .text;.set nomacro;bltu $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bltu $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bltu $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;bltu $5,$1,fwd;fwd:
@@ -1490,6 +1504,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bltu $1,3,fwd"
   exit 3
 .text;.set nomacro;bltu $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bltu $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bltu $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bltu $1,3,fwd;fwd:
@@ -1561,6 +1576,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bleu $1,$6,fwd"
   exit 3
 .text;.set nomacro;bleu $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bleu $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bleu $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;bleu $1,$6,fwd;fwd:
@@ -1578,6 +1594,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bleu $5,$1,fwd"
   exit 3
 .text;.set nomacro;bleu $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bleu $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bleu $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;bleu $5,$1,fwd;fwd:
@@ -1647,6 +1664,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bleu $1,3,fwd"
   exit 3
 .text;.set nomacro;bleu $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bleu $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bleu $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bleu $1,3,fwd;fwd:
@@ -1718,6 +1736,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgtu $1,$6,fwd"
   exit 3
 .text;.set nomacro;bgtu $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgtu $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgtu $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgtu $1,$6,fwd;fwd:
@@ -1735,6 +1754,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgtu $5,$1,fwd"
   exit 3
 .text;.set nomacro;bgtu $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgtu $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgtu $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgtu $5,$1,fwd;fwd:
@@ -1804,6 +1824,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgtu $1,3,fwd"
   exit 3
 .text;.set nomacro;bgtu $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgtu $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgtu $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgtu $1,3,fwd;fwd:
@@ -1875,6 +1896,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgeu $1,$6,fwd"
   exit 3
 .text;.set nomacro;bgeu $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgeu $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgeu $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgeu $1,$6,fwd;fwd:
@@ -1892,6 +1914,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgeu $5,$1,fwd"
   exit 3
 .text;.set nomacro;bgeu $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgeu $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgeu $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgeu $5,$1,fwd;fwd:
@@ -1961,6 +1984,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgeu $1,3,fwd"
   exit 3
 .text;.set nomacro;bgeu $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgeu $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgeu $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgeu $1,3,fwd;fwd:
@@ -2032,6 +2056,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bltl $1,$6,fwd"
   exit 3
 .text;.set nomacro;bltl $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bltl $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bltl $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;bltl $1,$6,fwd;fwd:
@@ -2049,6 +2074,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bltl $5,$1,fwd"
   exit 3
 .text;.set nomacro;bltl $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bltl $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bltl $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;bltl $5,$1,fwd;fwd:
@@ -2104,6 +2130,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bltl $1,3,fwd"
   exit 3
 .text;.set nomacro;bltl $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bltl $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bltl $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bltl $1,3,fwd;fwd:
@@ -2175,6 +2202,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "blel $1,$6,fwd"
   exit 3
 .text;.set nomacro;blel $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "blel $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "blel $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;blel $1,$6,fwd;fwd:
@@ -2192,6 +2220,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "blel $5,$1,fwd"
   exit 3
 .text;.set nomacro;blel $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "blel $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "blel $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;blel $5,$1,fwd;fwd:
@@ -2247,6 +2276,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "blel $1,3,fwd"
   exit 3
 .text;.set nomacro;blel $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "blel $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "blel $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;blel $1,3,fwd;fwd:
@@ -2318,6 +2348,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgtl $1,$6,fwd"
   exit 3
 .text;.set nomacro;bgtl $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgtl $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgtl $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgtl $1,$6,fwd;fwd:
@@ -2335,6 +2366,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgtl $5,$1,fwd"
   exit 3
 .text;.set nomacro;bgtl $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgtl $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgtl $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgtl $5,$1,fwd;fwd:
@@ -2390,6 +2422,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgtl $1,3,fwd"
   exit 3
 .text;.set nomacro;bgtl $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgtl $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgtl $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgtl $1,3,fwd;fwd:
@@ -2461,6 +2494,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgel $1,$6,fwd"
   exit 3
 .text;.set nomacro;bgel $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgel $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgel $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgel $1,$6,fwd;fwd:
@@ -2478,6 +2512,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgel $5,$1,fwd"
   exit 3
 .text;.set nomacro;bgel $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgel $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgel $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgel $5,$1,fwd;fwd:
@@ -2533,6 +2568,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgel $1,3,fwd"
   exit 3
 .text;.set nomacro;bgel $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgel $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgel $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgel $1,3,fwd;fwd:
@@ -2604,6 +2640,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bltul $1,$6,fwd"
   exit 3
 .text;.set nomacro;bltul $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bltul $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bltul $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;bltul $1,$6,fwd;fwd:
@@ -2621,6 +2658,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bltul $5,$1,fwd"
   exit 3
 .text;.set nomacro;bltul $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bltul $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bltul $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;bltul $5,$1,fwd;fwd:
@@ -2690,20 +2728,24 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bltul $1,3,fwd"
   exit 3
 .text;.set nomacro;bltul $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bltul $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bltul $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bltul $1,3,fwd;fwd:
   msg p.s(5) : Error : Assembler does not have AT register available, "bltul $1,3,fwd"
   exit 3
 .text;.set noat;bleul $5,$6,fwd;fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "bleul $5,$6,fwd"
-  exit 3
+  msg p.s(4) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $5,$6,fwd"
+  exit 0
+  object 448
 .text;.set nomacro;bleul $5,$6,fwd;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "bleul $5,$6,fwd"
-  exit 3
+  msg p.s(4) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $5,$6,fwd"
+  exit 0
+  object 448
 .text;.set noreorder;.set noat;bleul $5,$6,fwd;fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "bleul $5,$6,fwd"
-  exit 3
+  msg p.s(5) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $5,$6,fwd"
+  exit 0
+  object 444
 .text;bleul $5,$5,fwd;fwd:
   exit 0
   object 448
@@ -2711,14 +2753,17 @@
   exit 0
   object 444
 .text;.set noat;bleul $5,$5,fwd;fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "bleul $5,$5,fwd"
-  exit 3
+  msg p.s(4) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $5,$5,fwd"
+  exit 0
+  object 448
 .text;.set nomacro;bleul $5,$5,fwd;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "bleul $5,$5,fwd"
-  exit 3
+  msg p.s(4) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $5,$5,fwd"
+  exit 0
+  object 448
 .text;.set noreorder;.set noat;bleul $5,$5,fwd;fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "bleul $5,$5,fwd"
-  exit 3
+  msg p.s(5) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $5,$5,fwd"
+  exit 0
+  object 444
 .text;bleul $0,$6,fwd;fwd:
   exit 0
   object 448
@@ -2726,14 +2771,17 @@
   exit 0
   object 444
 .text;.set noat;bleul $0,$6,fwd;fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "bleul $0,$6,fwd"
-  exit 3
+  msg p.s(4) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $0,$6,fwd"
+  exit 0
+  object 448
 .text;.set nomacro;bleul $0,$6,fwd;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "bleul $0,$6,fwd"
-  exit 3
+  msg p.s(4) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $0,$6,fwd"
+  exit 0
+  object 448
 .text;.set noreorder;.set noat;bleul $0,$6,fwd;fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "bleul $0,$6,fwd"
-  exit 3
+  msg p.s(5) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $0,$6,fwd"
+  exit 0
+  object 444
 .text;bleul $5,$0,fwd;fwd:
   exit 0
   object 444
@@ -2741,14 +2789,14 @@
   exit 0
   object 440
 .text;.set noat;bleul $5,$0,fwd;fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "bleul $5,$0,fwd"
-  exit 3
+  exit 0
+  object 444
 .text;.set nomacro;bleul $5,$0,fwd;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "bleul $5,$0,fwd"
-  exit 3
+  exit 0
+  object 444
 .text;.set noreorder;.set noat;bleul $5,$0,fwd;fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "bleul $5,$0,fwd"
-  exit 3
+  exit 0
+  object 440
 .text;bleul $1,$6,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register, "bleul $1,$6,fwd"
   exit 0
@@ -2758,14 +2806,18 @@
   exit 0
   object 444
 .text;.set noat;bleul $1,$6,fwd;fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "bleul $1,$6,fwd"
-  exit 3
+  msg p.s(4) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $1,$6,fwd"
+  exit 0
+  object 448
 .text;.set nomacro;bleul $1,$6,fwd;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "bleul $1,$6,fwd"
-  exit 3
+  msg p.s(4) : Warning : Use of AT register, "bleul $1,$6,fwd"
+  msg p.s(4) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $1,$6,fwd"
+  exit 0
+  object 448
 .text;.set noreorder;.set noat;bleul $1,$6,fwd;fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "bleul $1,$6,fwd"
-  exit 3
+  msg p.s(5) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $1,$6,fwd"
+  exit 0
+  object 444
 .text;bleul $5,$1,fwd;fwd:
   msg p.s(3) : Warning : Use of AT register, "bleul $5,$1,fwd"
   exit 0
@@ -2775,14 +2827,18 @@
   exit 0
   object 444
 .text;.set noat;bleul $5,$1,fwd;fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "bleul $5,$1,fwd"
-  exit 3
+  msg p.s(4) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $5,$1,fwd"
+  exit 0
+  object 448
 .text;.set nomacro;bleul $5,$1,fwd;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "bleul $5,$1,fwd"
-  exit 3
+  msg p.s(4) : Warning : Use of AT register, "bleul $5,$1,fwd"
+  msg p.s(4) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $5,$1,fwd"
+  exit 0
+  object 448
 .text;.set noreorder;.set noat;bleul $5,$1,fwd;fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "bleul $5,$1,fwd"
-  exit 3
+  msg p.s(5) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $5,$1,fwd"
+  exit 0
+  object 444
 .text;.set noat;bleul $5,3,fwd;fwd:
   msg p.s(4) : Error : Assembler does not have AT register available, "bleul $5,3,fwd"
   exit 3
@@ -2847,6 +2903,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bleul $1,3,fwd"
   exit 3
 .text;.set nomacro;bleul $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bleul $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bleul $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bleul $1,3,fwd;fwd:
@@ -2918,6 +2975,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgtul $1,$6,fwd"
   exit 3
 .text;.set nomacro;bgtul $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgtul $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgtul $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgtul $1,$6,fwd;fwd:
@@ -2935,6 +2993,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgtul $5,$1,fwd"
   exit 3
 .text;.set nomacro;bgtul $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgtul $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgtul $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgtul $5,$1,fwd;fwd:
@@ -3004,6 +3063,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgtul $1,3,fwd"
   exit 3
 .text;.set nomacro;bgtul $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgtul $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgtul $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgtul $1,3,fwd;fwd:
@@ -3075,6 +3135,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgeul $1,$6,fwd"
   exit 3
 .text;.set nomacro;bgeul $1,$6,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgeul $1,$6,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgeul $1,$6,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgeul $1,$6,fwd;fwd:
@@ -3092,6 +3153,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgeul $5,$1,fwd"
   exit 3
 .text;.set nomacro;bgeul $5,$1,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgeul $5,$1,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgeul $5,$1,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgeul $5,$1,fwd;fwd:
@@ -3161,6 +3223,7 @@
   msg p.s(4) : Error : Assembler does not have AT register available, "bgeul $1,3,fwd"
   exit 3
 .text;.set nomacro;bgeul $1,3,fwd;fwd:
+  msg p.s(4) : Warning : Use of AT register, "bgeul $1,3,fwd"
   msg p.s(4) : Error : Macro expansion is disabled, "bgeul $1,3,fwd"
   exit 3
 .text;.set noreorder;.set noat;bgeul $1,3,fwd;fwd:
