@@ -66,22 +66,22 @@ nop;.section"word ""
   exit 3
 .section "word ", "aw"
   exit 0
-  object 352
+  object 416
 .section "word ","aw" ,@nobits
   exit 0
-  object 352
+  object 416
 .section "word " 
   exit 0
   object 352
 .section "word "/**/,"aw"
   exit 0
-  object 352
+  object 416
 .section word ,"aw"
   exit 0
-  object 352
+  object 416
 .section word  ,"aw"
   exit 0
-  object 352
+  object 416
 .section "word ";.word 1
   exit 0
   object 420

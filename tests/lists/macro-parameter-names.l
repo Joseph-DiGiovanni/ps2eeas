@@ -1,9 +1,9 @@
 .section a;.section "a b"
   exit 0
-  object 352
+  object 412
 .section a;.section "a
   exit 0
-  object 352
+  object 412
 .section "a b";.section a x
   msg p.s(2) : Error : Missing / illegal section name specified, ".section "a b""
   exit 3

@@ -1055,14 +1055,14 @@ y:;.extern y,0
   object 368
 .extern y,0;.section .sbss;y:
   exit 0
-  object 368
+  object 432
 .extern y,9;.section .bss;y:
   exit 0
-  object 368
+  object 432
 .extern y,9;.section .foo,"aw";y:
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .bss, "y:"
   exit 0
-  object 368
+  object 432
 .extern y,0;.lit4;y:
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss, "y:"
   exit 0

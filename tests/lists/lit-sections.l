@@ -15,13 +15,13 @@
   object 560
 .section .lit4,"",@progbits
   exit 0
-  object 352
+  object 416
 .section .foo,"a"
   exit 0
-  object 352
+  object 416
 .section .data
   exit 0
-  object 352
+  object 416
 .section .lit4;.word 2;.section .lit8;.word 1;.sdata;.word 3;.data;.word 4;.rodata;.word 5;.bss;.space 4;.sbss;.space 4;.text;nop;.section .foo,"aw";.word 6
   exit 0
   object 944
