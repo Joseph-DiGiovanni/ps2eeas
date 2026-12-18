@@ -119,8 +119,8 @@ mult1 $2,$3;mflo1 $4
   exit 0
   object 424
 pmthi $2;pmfhi $3
-  msg p.s(2) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 lw $2,0($3);jr $2
   exit 0
   object 428

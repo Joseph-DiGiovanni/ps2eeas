@@ -1345,9 +1345,7 @@ const struct opcode optab[] = {
      {0, 0, 0, 0}, {0, 0, 0, 0}},
     {"pmsubw", GROUP_MMI, 0, 3, {TOK_RD, TOK_RS, TOK_RT}, 0x70000109, 0xfc0007ff, OPF_MULT, DEST_NONE, 0x0,
      {0, 0, 0, 0}, {0, 0, 0, 0}},
-    {"pmthi", GROUP_MMI, 0, 2, {TOK_RD_RS, TOK_RT}, 0x70000229, 0xfc0007ff, OPF_MTHILO, DEST_NONE, 0x0,
-     {0, 0, 0, 0}, {0, 0, 0, 0}},
-    {"pmthi", GROUP_MMI, 0, 3, {TOK_RD, TOK_RS, TOK_RT}, 0x70000229, 0xfc0007ff, OPF_MTHILO, DEST_NONE, 0x0,
+    {"pmthi", GROUP_MMI, 0, 1, {TOK_RS}, 0x70000229, 0xfc1fffff, OPF_MTHILO, DEST_NONE, 0x0,
      {0, 0, 0, 0}, {0, 0, 0, 0}},
     {"pmthl.lw", GROUP_MMI, 0, 1, {TOK_RS}, 0x70000031, 0xfc1fffff, OPF_MTHILO, DEST_NONE, 0x0,
      {0, 0, 0, 0}, {0, 0, 0, 0}},
@@ -2829,7 +2827,7 @@ const struct opcode optab[] = {
      {0, 0, 0, 0}, {0, 0, 0, 0}},
 };
 
-const int optab_size = 1412;
+const int optab_size = 1411;
 
 /* Mnemonics known but not available on the R5900, sorted. */
 const char *const optab_unavailable[] = {

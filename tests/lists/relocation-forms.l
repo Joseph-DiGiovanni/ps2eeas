@@ -1282,8 +1282,8 @@ pmthi 1
   msg p.s(2) : Error : Illegal addressing mode, "pmthi 1"
   exit 3
 pmthi $2,$3
-  exit 0
-  object 420
+  msg p.s(2) : Error : Illegal addressing mode, "pmthi $2,$3"
+  exit 3
 pmtlo (1)
   msg p.s(2) : Error : Illegal addressing mode, "pmtlo (1)"
   exit 3

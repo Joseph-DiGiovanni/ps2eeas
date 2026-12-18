@@ -299,8 +299,8 @@ qfsrv $28,$28
   exit 0
   object 420
 pmthi $28,$28
-  exit 0
-  object 420
+  msg p.s(2) : Error : Illegal addressing mode, "pmthi $28,$28"
+  exit 3
 paddub $28,$28
   exit 0
   object 420

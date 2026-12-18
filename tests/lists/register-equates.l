@@ -447,8 +447,8 @@ x=$3;pmfhl.lw x
   exit 0
   object 420
 x=$3;pmthi x
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi x"
-  exit 3
+  exit 0
+  object 420
 x=$3;mfsa x
   exit 0
   object 420
