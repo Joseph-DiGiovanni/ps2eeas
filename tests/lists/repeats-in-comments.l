@@ -67,6 +67,8 @@
   exit 0
   object 352
 x=3;.rept x;#7"";.endr;.print"\a"/*
+  msg \a
+  banner 0
   exit 0
   object 352
 a;.rept 2;#7"v.s"; .endr/*; */.endr
