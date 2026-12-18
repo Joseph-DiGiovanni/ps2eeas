@@ -5,7 +5,7 @@ x=y+4; .word x;x=3;y=7
   exit 0
   object 420
 x=y+4; .word x;x=z+3
-  msg p.s(3) : Error : Failed to evaluate "x", "x=z+3"
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a; .word x;x=3
   exit 0
@@ -141,7 +141,7 @@ x=y;y=a==4;.word x;y=5
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=a==4;.word x
-  msg p.s(4) : Error : Failed to evaluate "y", ".word x"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 x=y;y=a*4;.word x;y=5
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -162,16 +162,16 @@ x=y;y=x+1;.word x
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 x=y;y=5;.word x;y=a+6
-  msg p.s(6) : Error : Failed to evaluate "y", "y=a+6"
+  msg p.s(6) : Error : Failed to evaluate "y"
   exit 3
 x=y;.word x;y=a+6;.word x;y=6;.word x
   exit 0
   object 500
 x=y;y=a+6;u=x+1;y=6;.word u
-  msg p.s(6) : Error : Failed to evaluate "u", ".word u"
+  msg p.s(6) : Error : Failed to evaluate "u"
   exit 3
 x=y;z=x;y=a+6;u=z+1;y=6;.word u
-  msg p.s(7) : Error : Failed to evaluate "u", ".word u"
+  msg p.s(7) : Error : Failed to evaluate "u"
   exit 3
  .set noreorder; b 1f; bge $2,0x123456789012345678,1f;1: nop
   msg p.s(4) : Error : Macro expansion not allowed in a delay slot, " bge $2,0x123456789012345678,1f"

@@ -215,7 +215,7 @@ x=2e19;.dword x
   msg p.s(3) : Error : Value out of range, ".dword x"
   exit 3
 .dword x;x=2e19
-  msg p.s(2) : Error : Value out of range, "x=2e19"
+  msg p.s(2) : Error : Value out of range
   exit 3
 li $2,-2e19
   msg p.s(2) : Error : Value out of range, "li $2,-2e19"
@@ -227,7 +227,7 @@ x=-2e19;.dword x
   msg p.s(3) : Error : Value out of range, ".dword x"
   exit 3
 .dword x;x=-2e19
-  msg p.s(2) : Error : Value out of range, "x=-2e19"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .octa -3.7
   exit 0

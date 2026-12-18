@@ -10,7 +10,7 @@ z=b+0;x=y;y=$3;addu $2,$3,$4;z=z+1;.file 1 "a";.file 2 "b"
   msg p.s(8) : Error : Failed to evaluate "z", ".file 2 "b""
   exit 3
 z=b+0;x=y;y=$3;addu $2,$3,x;z=z+1;.file 1 "a"
-  msg p.s(8) : Error : Failed to evaluate "z", ".file 1 "a""
+  msg p.s(8) : Error : Failed to evaluate "z"
   exit 3
 z=b+0;x=y;y=$3;addu $2,$3,x;.file 1 "a";.file 2 "b"
   msg p.s(7) : Error : Failed to evaluate "z", ".file 2 "b""
@@ -64,16 +64,16 @@ v=ofs+3;.word 0,v+8;x=y;y=$3;addu $2,$3,$4;.word v;ofs=1
   exit 0
   object 432
 v=ofs+3;.word v+8;x=y;y=$3;addu $2,$3,x;.word v;ofs=1
-  msg p.s(7) : Error : Failed to evaluate "v", "ofs=1"
+  msg p.s(7) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+3;.word v+8;x=y;y=$3;addu $2,$3,x;.word 0,0,v;ofs=1
   msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,v"
   exit 3
 v=ofs+3;.word v+8;x=y;y=$3;addu $2,$3,x;.word v;.word 0,0,0;ofs=1
-  msg p.s(7) : Error : Failed to evaluate "v", "ofs=1"
+  msg p.s(7) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+3;.word v+8;x=y;y=$3;addu $2,$3,x;.word v;y=5;ofs=1
-  msg p.s(7) : Error : Failed to evaluate "v", "ofs=1"
+  msg p.s(7) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+3;.word v+8;x=y;y=$3;addu $2,$3,y;.word v;.word 0,0,0;ofs=1
   exit 0

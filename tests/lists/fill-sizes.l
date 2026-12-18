@@ -50,16 +50,16 @@
   exit 0
   object 420
 .fill 2,1,u
-  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format, ".fill 2,1,u"
+  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .space 2,u
-  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format, ".space 2,u"
+  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .space 2,x;x=3
   exit 0
   object 420
 .space 2,x;x=300
-  msg p.s(2) : Error : Value out of range, "x=300"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .fill 2,1,1.5
   exit 0

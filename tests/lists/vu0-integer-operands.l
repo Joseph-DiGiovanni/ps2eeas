@@ -275,10 +275,10 @@ vcallms sym+0x7fff
   exit 0
   object 496
 vcallms sym+0x8000
-  msg p.s(2) : Error : Value out of range, "vcallms sym+0x8000"
+  msg p.s(2) : Error : Value out of range
   exit 3
 vcallms sym-8
-  msg p.s(2) : Error : Value out of range, "vcallms sym-8"
+  msg p.s(2) : Error : Value out of range
   exit 3
 vcallms sym+8;sym:
   exit 0

@@ -74,16 +74,16 @@ a: nop;.stabs "a",38,0,0,a+4
   msg p.s(11) : Error : Missing .end directive at end of file, "g:"
   exit 3
 bnez $2,%lo(a+4);a=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value, "a=1.5"
+  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 bnez $2,%lo(a);a=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value, "a=1.5"
+  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 j %lo(a);a=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value, "a=1.5"
+  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 j %lo(a+4);a=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value, "a=1.5"
+  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 j a+4;a=1.5
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -95,9 +95,9 @@ b a/0;a=1.5
   msg p.s(2) : Error : Division by zero, "b a/0"
   exit 3
 la $3,e;.extern e,4;lw $2,e;.byte zz;e=1.5
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "e=1.5"
-  msg p.s(2) : Error : Cannot perform operation on a floating point value, "e=1.5"
-  msg p.s(2) : Error : Cannot perform operation on a floating point value, "e=1.5"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(2) : Error : Cannot perform operation on a floating point value
+  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 .extern e,4;lw $2,e;.byte zz;e=1.5
   msg p.s(3) : Error : Required relocation can't be represented in ELF format

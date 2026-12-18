@@ -20,10 +20,10 @@
   exit 0
   object 496
 .word $1+4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word $1+4"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 4+$1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word 4+$1"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word $1-$1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -32,7 +32,7 @@ x=$1;.word x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$1+4;.word x
-  msg p.s(3) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 lui $2,$1
   msg p.s(2) : Warning : Use of AT register, "lui $2,$1"
@@ -64,14 +64,14 @@ lw $2,$f1($3)
   msg p.s(2) : Error : Illegal index register specified, "lw $2,$f1($3)"
   exit 3
 lw $2,$1+4($3)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $2,$1+4($3)"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $2,$1+4($3)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 j $f1
   msg p.s(2) : Error : Illegal addressing mode, "j $f1"
   exit 3
 j $1+4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "j $1+4"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b $1
   msg p.s(2) : Warning : Use of AT register, "b $1"
@@ -84,7 +84,7 @@ vcallms $1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 vcallms $sp+8
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "vcallms $sp+8"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sll $2,$3,$1
   msg p.s(2) : Warning : Use of AT register, "sll $2,$3,$1"

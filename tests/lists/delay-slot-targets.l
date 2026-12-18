@@ -629,7 +629,7 @@ x=.;nop;beq $2,$3,x;nop
   exit 0
   object 460
 a:;x=a+0;nop;beq $2,$3,x;nop
-  msg p.s(5) : Error : Failed to evaluate "x", "nop"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 .set nomacro;a:;nop;beq $2,$3,a+0;nop
   msg p.s(5) : Error : Required relocation can't be represented in ELF format

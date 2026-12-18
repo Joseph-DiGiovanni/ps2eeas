@@ -1420,7 +1420,7 @@ nop;.file 1 "a.c";.ent f;nop;.end f
   exit 0
   object 896
 .ent f;.data;.word 1;.end f;.word undef+0;.byte undef
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, ".byte undef"
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word undef;.byte 1;.ent f;nop;.data;.word 1;.text;.end f
   exit 0
@@ -1474,7 +1474,7 @@ nop; .ent f1; .p2align 3; .bss; .space 4; .sdata; .ascii "\000\001x"
   exit 0
   object 848
  .sbss; .space 4; .byte ext1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, " .byte ext1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.word 1;.text;nop;.ent f;.align 3;nop;nop;.data;nop;nop;nop;.end f
   exit 0
@@ -1504,7 +1504,7 @@ nop; .ent f1; .p2align 3; .bss; .space 4; .sdata; .ascii "\000\001x"
   exit 0
   object 888
 .bss;.space 4;$L1:;.space 4;.word $L1;.word y
-  msg p.s(7) : Error : Initialised data in bss section, ".word y"
+  msg p.s(7) : Error : Initialised data in bss section
   exit 3
   object 123
 .bss;.space 4;lw $2,%gp_rel(x)($gp);j x;nop;lui $2,%hi(x);lw $2,%lo(x)($2)
@@ -1514,7 +1514,7 @@ nop; .ent f1; .p2align 3; .bss; .space 4; .sdata; .ascii "\000\001x"
   exit 0
   object 832
  .sbss; .word 0x8000;eq2=w1
-  msg p.s(5) : Error : Initialised data in bss section, "eq2=w1"
+  msg p.s(5) : Error : Initialised data in bss section
   exit 3
   object 124
  .ent f1; j f1; nop; nop; .end f1

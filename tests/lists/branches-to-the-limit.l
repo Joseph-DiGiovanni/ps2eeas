@@ -23,22 +23,22 @@ beq $2,$3,b;.space 131067;b:
   exit 0
   object 131508
 beq $2,$3,b;.space 131068;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 beq $2,$3,b;.space 131069;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 beq $2,$3,b;.space 131070;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 beq $2,$3,b;.space 131071;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 beq $2,$3,b;.space 131072;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 beq $2,$3,b;.space 131073;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .set noreorder;bne $2,$3,b;.space 131060;b:
   exit 0
@@ -77,10 +77,10 @@ beq $2,$3,b;.space 131073;b:
   exit 0
   object 131508
 .set noreorder;bne $2,$3,b;.space 131072;b:
-  msg p.s(3) : Error : Value out of range, "b:"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set noreorder;bne $2,$3,b;.space 131073;b:
-  msg p.s(3) : Error : Value out of range, "b:"
+  msg p.s(3) : Error : Value out of range
   exit 3
 bc1tl b;.space 131060;b:
   exit 0
@@ -107,22 +107,22 @@ bc1tl b;.space 131067;b:
   exit 0
   object 131508
 bc1tl b;.space 131068;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 bc1tl b;.space 131069;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 bc1tl b;.space 131070;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 bc1tl b;.space 131071;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 bc1tl b;.space 131072;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 bc1tl b;.space 131073;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 blt $2,5,b;.space 131060;b:
   exit 0
@@ -149,22 +149,22 @@ blt $2,5,b;.space 131067;b:
   exit 0
   object 131512
 blt $2,5,b;.space 131068;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 blt $2,5,b;.space 131069;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 blt $2,5,b;.space 131070;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 blt $2,5,b;.space 131071;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 blt $2,5,b;.space 131072;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 blt $2,5,b;.space 131073;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 b b;.space 131060;b:
   exit 0
@@ -191,22 +191,22 @@ b b;.space 131067;b:
   exit 0
   object 131508
 b b;.space 131068;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 b b;.space 131069;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 b b;.space 131070;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 b b;.space 131071;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 b b;.space 131072;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 b b;.space 131073;b:
-  msg p.s(2) : Error : Value out of range, "b:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 b:.space 131062;.set noreorder;beq $2,$3,b
   exit 0

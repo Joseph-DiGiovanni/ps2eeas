@@ -152,8 +152,8 @@ li.d $2,1e-310
   exit 0
   object 420
 l:;beq $2,x-x,l;x=1e-310
-  msg p.s(3) : Error : Can only shift integer values, "x=1e-310"
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value, "x=1e-310"
+  msg p.s(3) : Error : Can only shift integer values
+  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 l:;beq $2,1e-310-1e-310,l
   exit 0

@@ -11,7 +11,7 @@ l:;x=y+1;.word x+9;teq $5,q 5,$6;.word x
   msg p.s(5) : Error : Unexpected text at end of line, "teq $5,q 5,$6"
   exit 3
 x=y+1;x=x+z;dsubu $5,q;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+1;x=x+1;dsubu $5,daddu 5,$6;.word 1,x
   msg p.s(4) : Error : Unexpected text at end of line, "dsubu $5,daddu 5,$6"
@@ -45,7 +45,7 @@ l:;x=y+1;.word x+9;foo $5,q 5,$6;.word 1,x
   msg p.s(5) : Error : Unrecognised opcode "foo", "foo $5,q 5,$6"
   exit 3
 x=y+1;x=x+1;dsubu $5,q;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+1;dsubu $5,(q),$6;.word 1,1,x
   msg p.s(3) : Error : Illegal addressing mode, "dsubu $5,(q),$6"
@@ -130,7 +130,7 @@ x=y+1;dsubu $5,q,$6;.word 1,1,1,x
   msg p.s(3) : Error : Illegal addressing mode, "dsubu $5,q,$6"
   exit 3
 x=y+1;x=x+z;dsubu $5,q;.word 1,x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word 1,x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 l:;x=y+1;.word 1,1,1,x+9;addu $5,$6 5,$7;.word 1,1,1,1,x
   msg p.s(5) : Error : Unexpected text at end of line, "addu $5,$6 5,$7"
@@ -242,7 +242,7 @@ l:;x=y+1;.word x+9;mtc1 $5,$f1 5,$6;.word 1,x
   msg p.s(5) : Error : Unexpected text at end of line, "mtc1 $5,$f1 5,$6"
   exit 3
 x=y+1;dsubu $5,$6,q;.word 1,x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word 1,x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 l:;x=y+1;.word x+9;div $5,$6 5,$7;.word 1,x
   msg p.s(5) : Error : Unexpected text at end of line, "div $5,$6 5,$7"
@@ -266,7 +266,7 @@ l:;x=y+1;.word 1,1,x+9;sll $5,q 5,$6;.word 1,1,1,x
   msg p.s(5) : Error : Operand must be a constant, "sll $5,q 5,$6"
   exit 3
 x=y+1;x=x+z;dsubu $5,$6,q;.word 1,x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word 1,x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 l:;x=y+1;.word 1,x+9;mtc1 $5,$f1 5,$6;.word 1,x
   msg p.s(5) : Error : Unexpected text at end of line, "mtc1 $5,$f1 5,$6"
@@ -375,7 +375,7 @@ l:;x=y+1;.word 1,1,1,x+9;jr $5 5,$6;.word 1,x
   msg p.s(5) : Error : Unexpected text at end of line, "jr $5 5,$6"
   exit 3
 x=y+1;x=x+z;dsubu $5,q;.word 1,1,1,x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word 1,1,1,x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 l:;x=y+1;.word 1,x+9;vadd.x $vf1,$vf2 5,$vf3;.word 1,1,x
   msg p.s(5) : Error : Unexpected text at end of line, "vadd.x"
@@ -448,8 +448,8 @@ l:;x=y+1;.word 1,1,1,x+9;mtc1 $5,$f1 5,$6;.word 1,1,1,1,x
   msg p.s(5) : Error : Unexpected text at end of line, "mtc1 $5,$f1 5,$6"
   exit 3
 x=y+1;x=x+z;dsubu $5,q;.word 1,1,x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word 1,1,x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+1;dsubu $5,q;.word x-x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word x-x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3

@@ -8,7 +8,7 @@ lwc1 $f4,%lo(x)($5);.bss;a=w;.comm b,4;vcallms a*0xffff=0xffff
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .bss;vcallms 8
-  msg p.s(4) : Error : Initialised data in bss section, "vcallms 8"
+  msg p.s(4) : Error : Initialised data in bss section
   exit 3
   object 105
 vcallms a*0xffff=0xffff
@@ -45,16 +45,16 @@ lwc1 $f4,%lo(x)($5);.bss;.word a*2
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .bss;vcallms a+0x100000
-  msg p.s(3) : Error : Value out of range, "vcallms a+0x100000"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .bss;vcallms a-1
-  msg p.s(3) : Error : Value out of range, "vcallms a-1"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .bss;vcallms a;a=0x100000
-  msg p.s(3) : Error : Value out of range, "a=0x100000"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .bss;vcallms a*2;a=8000000
-  msg p.s(3) : Error : Value out of range, "a=8000000"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .bss;vcallms $2
   msg p.s(3) : Error : Required relocation can't be represented in ELF format

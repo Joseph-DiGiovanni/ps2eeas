@@ -873,7 +873,7 @@ static unsigned session;
 
 /* How the errors of the check of the equates are reported: by themselves
    at the end of the input, else as those of the statement. */
-static void (*late_error)(const char *fmt, ...) = msg_error_late;
+static void (*late_error)(const char *fmt, ...) = msg_error_noquote;
 
 static int fail(const char *text)
 {
@@ -1095,9 +1095,6 @@ static void value_of(struct expr *e, struct value *v)
     memset(v, 0, sizeof *v);
     v->kind = V_BAD;
     v->type = T_INT;
-    /* An error about a value that an addition made of no use leaves the
-       statement quoted (asm.c, relocate). */
-    v->sum = e->kind == N_BINARY && e->op == '+';
     switch (e->kind) {
     case N_CONST:
         *v = node_number(e);
@@ -1122,7 +1119,6 @@ static void value_of(struct expr *e, struct value *v)
             return;
         value_of(e->l, v);
         v->reg = NULL;
-        v->sum = 0;
         if (v->kind != V_BAD && v->reloc) {
             memset(v, 0, sizeof *v);
             v->kind = V_BAD;
@@ -1140,7 +1136,6 @@ static void value_of(struct expr *e, struct value *v)
             if (x->kind != N_SYM)
                 return;
             value_of(x, v);
-            v->sum = 0;
             v->form = e->op == '+' ? F_SUM : F_DIFF;
             v->offset = 1;
             v->type = c.type;
@@ -1988,7 +1983,6 @@ void expr_value_again(struct value *v)
             *v = now;
         } else if (v->kind != V_CONST && (now.kind == V_BAD || now.kind == V_CONST)) {
             v->kind = V_BAD;
-            v->sum = now.sum;
         }
         return;
     }
@@ -2175,7 +2169,7 @@ static int check_equate(struct symbol *s, const char *name)
 
 void expr_second_pass(void)
 {
-    late_error = msg_error_late;
+    late_error = msg_error_noquote;
 }
 
 struct expr *expr_work_out(struct expr *e, int silent)
@@ -2237,7 +2231,7 @@ int expr_check_equates(enum equates when)
     static struct symbol *left;
     struct symbol *s, *first = when == EQUATES_FILE && left ? left : symbols;
     struct value v;
-    late_error = when == EQUATES_FILE ? msg_error : msg_error_late;
+    late_error = when == EQUATES_FILE ? msg_error : msg_error_noquote;
     /* The depth of each symbol first, before any equate is replaced
        by its value. */
     final_pass = 1;

@@ -7982,7 +7982,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;add $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $5,$6,cs;fwd:
   exit 0
@@ -8042,7 +8042,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;add $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $5,$5,cs;fwd:
   exit 0
@@ -8102,7 +8102,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;add $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $0,$6,cs;fwd:
   exit 0
@@ -8162,7 +8162,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;add $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $5,$0,cs;fwd:
   exit 0
@@ -8232,7 +8232,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;add $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "add $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "add $1,$6,cs"
@@ -8304,7 +8304,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;add $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "add $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "add $5,$1,cs"
@@ -8342,7 +8342,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;add $5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $5,cs;fwd:
   exit 0
@@ -8402,7 +8402,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;add $0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $0,cs;fwd:
   exit 0
@@ -8472,7 +8472,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;add $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "add $1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;add $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "add $1,cs"
@@ -8774,7 +8774,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addi $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $5,$6,cs;fwd:
   exit 0
@@ -8834,7 +8834,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addi $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $5,$5,cs;fwd:
   exit 0
@@ -8894,7 +8894,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addi $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $0,$6,cs;fwd:
   exit 0
@@ -8954,7 +8954,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addi $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $5,$0,cs;fwd:
   exit 0
@@ -9024,7 +9024,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addi $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addi $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "addi $1,$6,cs"
@@ -9096,7 +9096,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addi $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addi $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "addi $5,$1,cs"
@@ -9134,7 +9134,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addi $5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $5,cs;fwd:
   exit 0
@@ -9194,7 +9194,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addi $0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $0,cs;fwd:
   exit 0
@@ -9264,7 +9264,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addi $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addi $1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addi $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "addi $1,cs"
@@ -9566,7 +9566,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addiu $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $5,$6,cs;fwd:
   exit 0
@@ -9626,7 +9626,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addiu $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $5,$5,cs;fwd:
   exit 0
@@ -9686,7 +9686,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addiu $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $0,$6,cs;fwd:
   exit 0
@@ -9746,7 +9746,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addiu $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $5,$0,cs;fwd:
   exit 0
@@ -9816,7 +9816,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addiu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addiu $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "addiu $1,$6,cs"
@@ -9888,7 +9888,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addiu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addiu $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "addiu $5,$1,cs"
@@ -9926,7 +9926,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addiu $5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $5,cs;fwd:
   exit 0
@@ -9986,7 +9986,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addiu $0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $0,cs;fwd:
   exit 0
@@ -10056,7 +10056,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addiu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addiu $1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addiu $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "addiu $1,cs"
@@ -10358,7 +10358,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addu $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $5,$6,cs;fwd:
   exit 0
@@ -10418,7 +10418,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addu $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $5,$5,cs;fwd:
   exit 0
@@ -10478,7 +10478,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addu $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $0,$6,cs;fwd:
   exit 0
@@ -10538,7 +10538,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addu $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $5,$0,cs;fwd:
   exit 0
@@ -10608,7 +10608,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addu $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "addu $1,$6,cs"
@@ -10680,7 +10680,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addu $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "addu $5,$1,cs"
@@ -10718,7 +10718,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addu $5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $5,cs;fwd:
   exit 0
@@ -10778,7 +10778,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;addu $0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $0,cs;fwd:
   exit 0
@@ -10848,7 +10848,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;addu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "addu $1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;addu $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "addu $1,cs"
@@ -11150,7 +11150,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;dadd $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $5,$6,cs;fwd:
   exit 0
@@ -11210,7 +11210,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;dadd $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $5,$5,cs;fwd:
   exit 0
@@ -11270,7 +11270,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;dadd $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $0,$6,cs;fwd:
   exit 0
@@ -11330,7 +11330,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;dadd $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $5,$0,cs;fwd:
   exit 0
@@ -11400,7 +11400,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;dadd $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dadd $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dadd $1,$6,cs"
@@ -11472,7 +11472,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;dadd $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dadd $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dadd $5,$1,cs"
@@ -11510,7 +11510,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;dadd $5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $5,cs;fwd:
   exit 0
@@ -11570,7 +11570,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;dadd $0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $0,cs;fwd:
   exit 0
@@ -11640,7 +11640,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;dadd $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "dadd $1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;dadd $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "dadd $1,cs"
@@ -11942,7 +11942,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddi $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $5,$6,cs;fwd:
   exit 0
@@ -12002,7 +12002,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddi $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $5,$5,cs;fwd:
   exit 0
@@ -12062,7 +12062,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddi $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $0,$6,cs;fwd:
   exit 0
@@ -12122,7 +12122,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddi $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $5,$0,cs;fwd:
   exit 0
@@ -12192,7 +12192,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddi $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddi $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "daddi $1,$6,cs"
@@ -12264,7 +12264,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddi $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddi $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "daddi $5,$1,cs"
@@ -12302,7 +12302,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddi $5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $5,cs;fwd:
   exit 0
@@ -12362,7 +12362,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddi $0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $0,cs;fwd:
   exit 0
@@ -12432,7 +12432,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddi $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddi $1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddi $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "daddi $1,cs"
@@ -12734,7 +12734,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddiu $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $5,$6,cs;fwd:
   exit 0
@@ -12794,7 +12794,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddiu $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $5,$5,cs;fwd:
   exit 0
@@ -12854,7 +12854,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddiu $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $0,$6,cs;fwd:
   exit 0
@@ -12914,7 +12914,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddiu $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $5,$0,cs;fwd:
   exit 0
@@ -12984,7 +12984,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddiu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddiu $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "daddiu $1,$6,cs"
@@ -13056,7 +13056,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddiu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddiu $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "daddiu $5,$1,cs"
@@ -13094,7 +13094,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddiu $5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $5,cs;fwd:
   exit 0
@@ -13154,7 +13154,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddiu $0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $0,cs;fwd:
   exit 0
@@ -13224,7 +13224,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddiu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddiu $1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddiu $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "daddiu $1,cs"
@@ -13526,7 +13526,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddu $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $5,$6,cs;fwd:
   exit 0
@@ -13586,7 +13586,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddu $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $5,$5,cs;fwd:
   exit 0
@@ -13646,7 +13646,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddu $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $0,$6,cs;fwd:
   exit 0
@@ -13706,7 +13706,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddu $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $5,$0,cs;fwd:
   exit 0
@@ -13776,7 +13776,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddu $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "daddu $1,$6,cs"
@@ -13848,7 +13848,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddu $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "daddu $5,$1,cs"
@@ -13886,7 +13886,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddu $5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $5,cs;fwd:
   exit 0
@@ -13946,7 +13946,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;daddu $0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $0,cs;fwd:
   exit 0
@@ -14016,7 +14016,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;daddu $1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "daddu $1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;daddu $1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "daddu $1,cs"
@@ -28880,7 +28880,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slt $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slt $5,$6,cs;fwd:
   exit 0
@@ -28940,7 +28940,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slt $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slt $5,$5,cs;fwd:
   exit 0
@@ -29000,7 +29000,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slt $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slt $0,$6,cs;fwd:
   exit 0
@@ -29060,7 +29060,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slt $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slt $5,$0,cs;fwd:
   exit 0
@@ -29130,7 +29130,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;slt $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "slt $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slt $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "slt $1,$6,cs"
@@ -29202,7 +29202,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;slt $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "slt $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slt $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "slt $5,$1,cs"
@@ -29630,7 +29630,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slti $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slti $5,$6,cs;fwd:
   exit 0
@@ -29690,7 +29690,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slti $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slti $5,$5,cs;fwd:
   exit 0
@@ -29750,7 +29750,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slti $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slti $0,$6,cs;fwd:
   exit 0
@@ -29810,7 +29810,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slti $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slti $5,$0,cs;fwd:
   exit 0
@@ -29880,7 +29880,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;slti $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "slti $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slti $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "slti $1,$6,cs"
@@ -29952,7 +29952,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;slti $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "slti $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slti $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "slti $5,$1,cs"
@@ -30380,7 +30380,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltu $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltu $5,$6,cs;fwd:
   exit 0
@@ -30440,7 +30440,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltu $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltu $5,$5,cs;fwd:
   exit 0
@@ -30500,7 +30500,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltu $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltu $0,$6,cs;fwd:
   exit 0
@@ -30560,7 +30560,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltu $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltu $5,$0,cs;fwd:
   exit 0
@@ -30630,7 +30630,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;sltu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sltu $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltu $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "sltu $1,$6,cs"
@@ -30702,7 +30702,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;sltu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sltu $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltu $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "sltu $5,$1,cs"
@@ -31130,7 +31130,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltiu $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltiu $5,$6,cs;fwd:
   exit 0
@@ -31190,7 +31190,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltiu $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltiu $5,$5,cs;fwd:
   exit 0
@@ -31250,7 +31250,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltiu $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltiu $0,$6,cs;fwd:
   exit 0
@@ -31310,7 +31310,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sltiu $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltiu $5,$0,cs;fwd:
   exit 0
@@ -31380,7 +31380,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;sltiu $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sltiu $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltiu $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "sltiu $1,$6,cs"
@@ -31452,7 +31452,7 @@ abss = 0x10;.text;.set noreorder;sltiu $5,abss;fwd:
   object 516
 .text;.set nomacro;sltiu $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sltiu $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sltiu $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "sltiu $5,$1,cs"

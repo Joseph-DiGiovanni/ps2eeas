@@ -182,13 +182,13 @@
   msg p.s(4) : Error : Macro expansion not allowed in a delay slot, " nor $2,$3,4"
   exit 3
  .set noreorder; b 1f; addu $2,$3,%hi(x);1: nop
-  msg p.s(4) : Error : Could not pair all HI relocs with LOs, "1: nop"
+  msg p.s(4) : Error : Could not pair all HI relocs with LOs
   exit 3
  .set noreorder; b 1f; addiu $2,$3,%hi(x)+1;1: nop; x=5
   msg p.s(4) : Error : Macro expansion not allowed in a delay slot, " addiu $2,$3,%hi(x)+1"
   exit 3
  .set noreorder; b 1f; addiu $2,$3,%hi(x);1: nop; x=5
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, " x=5"
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 428
  .set noreorder; b 1f; addiu $2,$3,x;1: nop; x=5

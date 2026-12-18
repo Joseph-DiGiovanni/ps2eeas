@@ -371,7 +371,7 @@ pref x,1($3)x
   msg p.s(2) : Error : Hint code must be a constant, "pref x,1($3)x"
   exit 3
 pref 1,%hi(y)+1($3)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "pref 1,%hi(y)+1($3)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,%hi(y)($3);y=4
   exit 0
@@ -449,7 +449,7 @@ pref 1,%hi(y)($3);y=0x123456789
   exit 0
   object 420
 pref 1,%hi(y)($3);y=1.5
-  msg p.s(2) : Error : Cannot perform operation on a floating point value, "y=1.5"
+  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 pref 1,%hi(y)($3);y=$3
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

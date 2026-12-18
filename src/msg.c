@@ -82,11 +82,6 @@ void msg_set_quote(const char *text)
     cur_quote = text;
 }
 
-void msg_drop_quote(void)
-{
-    cur_quote = NULL;
-}
-
 void msg_set_chain(const struct srcpos *calls, int n)
 {
     cur_chain = calls;
@@ -162,11 +157,11 @@ void msg_warning(const char *fmt, ...)
     va_end(ap);
 }
 
-void msg_error_late(const char *fmt, ...)
+void msg_error_noquote(const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
-    vreport(cur_pos, cur_quote, 1, "Error", fmt, ap);
+    vreport(cur_pos, NULL, 1, "Error", fmt, ap);
     va_end(ap);
     nerrors++;
 }
@@ -222,7 +217,7 @@ void msg_exit(void)
 
 void msg_out_of_memory(void)
 {
-    msg_error_late("Out of memory");
+    msg_error_noquote("Out of memory");
     msg_exit();
 }
 

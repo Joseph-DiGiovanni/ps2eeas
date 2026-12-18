@@ -1,20 +1,20 @@
 .stabs "a",36,0,0,zz;.byte zz
   msg p.s(2) : Error : Could not calculate value for stab record
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".byte zz"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte zz;.stabs "a",36,0,0,zz
   msg p.s(3) : Error : Could not calculate value for stab record
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".stabs "a"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1;.byte zz;.data;.byte zz;.stabs "a",36,0,0,zz
   msg p.s(6) : Error : Could not calculate value for stab record
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".stabs "a"
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, ".stabs "a"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1;.byte zz;.data;.byte zz;.stabs "a",36,0,0,zz;.ent f;.data;nop;.text;.end f
   msg p.s(6) : Error : Could not calculate value for stab record
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".end f"
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, ".end f"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1;.ent f;.data;nop;.text;.end f;.word 1 ,,
   msg p.s(8) : Error : Syntax error in expression, ".word 1 ,,"
@@ -498,16 +498,16 @@ a=1.5;.stabn 192,0,0,a
   msg p.s(3) : Error : Division by zero
   exit 3
 .stabn 192,0,0,eq2;.half z;z=0x12345
-  msg p.s(3) : Error : Value out of range, "z=0x12345"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .stabn 192,0,0,eq2;.bss;.word 1
   msg p.s(2) : Error : Could not calculate value for stabn record
-  msg p.s(2) : Error : Initialised data in bss section, ".word 1"
+  msg p.s(2) : Error : Initialised data in bss section
   exit 3
   object 0
 .stabn 192,0,0,eq2;.half z;z=0x12345;eq5=w1
-  msg p.s(3) : Error : Value out of range, "eq5=w1"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .half z;z=0x12345;eq5=w1
-  msg p.s(2) : Error : Value out of range, "eq5=w1"
+  msg p.s(2) : Error : Value out of range
   exit 3

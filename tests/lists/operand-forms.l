@@ -221,8 +221,8 @@ sw $2,($f32)
   exit 0
   object 508
 lw $2,($f3)+4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $2,($f3)+4"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $2,($f3)+4"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,( $f3 )
   msg p.s(2) : Error : Illegal base register specified, "lw $2,( $f3 )"
@@ -246,25 +246,25 @@ lw $2,($f3)($3)
   exit 0
   object 496
 .half 0x10000+bar
-  msg p.s(2) : Error : Value out of range, ".half 0x10000+bar"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .byte 0x100+bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte 0x100+bar"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte bar*2
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte bar*2"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 0x100000000+bar
-  msg p.s(2) : Error : Value out of range, ".word 0x100000000+bar"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .byte -foo
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte -foo"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 1f+0x12345;1:
-  msg p.s(2) : Error : Value out of range, "1:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .byte bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte bar"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte 0x100
   msg p.s(2) : Error : Value out of range, ".byte 0x100"
@@ -273,13 +273,13 @@ lw $2,($f3)($3)
   exit 0
   object 496
 .half bar-0x8001
-  msg p.s(2) : Error : Value out of range, ".half bar-0x8001"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .word %hi(x)+0x10000
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word %hi(x)+0x10000"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half x;x=0x10000
-  msg p.s(2) : Error : Value out of range, "x=0x10000"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .half x
   exit 0

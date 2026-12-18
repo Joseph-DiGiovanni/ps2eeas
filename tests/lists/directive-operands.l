@@ -83,14 +83,14 @@
   exit 0
   object 420
 .space 4,x;x=300
-  msg p.s(2) : Error : Value out of range, "x=300"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .space 4,x;x:
-  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format, "x:"
+  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .half 3;.space 4,x;.word 5;.space 2,y
-  msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format, ".space 2,y"
-  msg p.s(5) : Error : Relocation patch cannot be represented in ELF file format, ".space 2,y"
+  msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
+  msg p.s(5) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .globl 
   msg p.s(2) : Error : Illegal name specified, ".globl"

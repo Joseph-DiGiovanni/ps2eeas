@@ -11,7 +11,7 @@ v=x+3;.dword v+4;.word ext+0,v;x=1;l:.word ext
   exit 0
   object 548
 l:;v=ofs+8;q=v+1;.word 5-ofs,v;lw $2,l;ofs=8
-  msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
+  msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+8;l:;q=1+v;.word ofs+0x10,v;ofs=8;x=ext
   exit 0
@@ -41,37 +41,37 @@ nop;l:;nop;$m:;v=ofs+8;q=1+v;.word ofs+0x10,v;ofs=8;.word ext
   exit 0
   object 536
 l:;v=ofs+8;q=v+1;.word 5-ofs,v;.word 0,l;ofs=8
-  msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
+  msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5-ofs,v;.word 0,ext;ofs=8
-  msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
+  msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+8;q=v+1;.word 5-ofs,v;.word 0,ext;ofs=8
-  msg p.s(5) : Error : Failed to evaluate "v", "ofs=8"
+  msg p.s(5) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+8;q=v+1;.word 5-ofs,v;.word 0,ext;ofs=8;l:
-  msg p.s(5) : Error : Failed to evaluate "v", "l:"
+  msg p.s(5) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+8;q=v+1;.word ext-ext,v;ofs=8
-  msg p.s(4) : Error : Failed to evaluate "v", "ofs=8"
+  msg p.s(4) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+8;q=v+1;.word ext-ext2,v;ofs=8
-  msg p.s(4) : Error : Failed to evaluate "v", "ofs=8"
+  msg p.s(4) : Error : Failed to evaluate "v"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5-ofs,v;.word 0,m;ofs=8;m:
-  msg p.s(6) : Error : Failed to evaluate "v", "m:"
+  msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5*ofs,v;.word 0,l;ofs=8
-  msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
+  msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5*ofs,v;.word 0,ext;ofs=8
-  msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
+  msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+8;q=v+1;.word 5*ofs,v;.word 0,ext;ofs=8
-  msg p.s(5) : Error : Failed to evaluate "v", "ofs=8"
+  msg p.s(5) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+8;q=v+1;.word 5&ofs,v;.word 0,ext;ofs=8;l:
-  msg p.s(5) : Error : Failed to evaluate "v", "l:"
+  msg p.s(5) : Error : Failed to evaluate "v"
   exit 3
 v=ofs+8;q=v+1;.word 5+ofs,v;.word 0,ext;ofs=8;l:
   exit 0
@@ -80,16 +80,16 @@ l:;v=ofs+8;q=v+1;.word 5+ofs,v;.word 0,l;ofs=8
   exit 0
   object 512
 v=ofs+8;q=v+1;.word 5+ofs,v;.word 0,m;ofs=8;l:;m=$3
-  msg p.s(5) : Error : Failed to evaluate "v", "m=$3"
+  msg p.s(5) : Error : Failed to evaluate "v"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5-ofs,v,0;lw $2,l;ofs=8
-  msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
+  msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5-ofs,v;lw $2,l+4;ofs=8
   exit 0
   object 512
 l:;v=ofs+8;q=v+1;.word 5-ofs,v+1;lw $2,l;ofs=8
-  msg p.s(6) : Error : Failed to evaluate "v", "ofs=8"
+  msg p.s(6) : Error : Failed to evaluate "v"
   exit 3
 l:;v=ofs+8;q=v+1;.word 5-ofs;.half v;lw $2,l;ofs=8
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".half v"
@@ -126,7 +126,7 @@ la $2,m+0x30010;jal %hi(l);la $2,m
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,m+0x30010;.byte l;la $2,m
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "la $2,m"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,m+0x30010;jal %hi(l)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -135,93 +135,93 @@ la $2,m;jal %hi(l)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,m;.byte l;la $2,m
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "la $2,m"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,ext;.byte l;la $2,m
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "la $2,m"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,ext;jal %hi(l);la $2,m
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));sltu $2,$3,ext+x;sltu $2,$3,m;ofs=8;x=0x30000
-  msg p.s(6) : Error : Could not pair all HI relocs with LOs, "x=0x30000"
+  msg p.s(6) : Error : Could not pair all HI relocs with LOs
   exit 3
 q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));sltu $2,$3,ext+x;sltu $2,$3,m;ofs=8;x=3
-  msg p.s(6) : Error : Could not pair all HI relocs with LOs, "x=3"
+  msg p.s(6) : Error : Could not pair all HI relocs with LOs
   exit 3
 q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));sltu $2,$3,ext+x;.word 0,0,m;ofs=8;x=3
-  msg p.s(6) : Error : Could not pair all HI relocs with LOs, "x=3"
+  msg p.s(6) : Error : Could not pair all HI relocs with LOs
   exit 3
 q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));.word 0,0,m+4;ofs=8;x=3
-  msg p.s(5) : Error : Could not pair all HI relocs with LOs, "x=3"
+  msg p.s(5) : Error : Could not pair all HI relocs with LOs
   exit 3
 q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));.byte ext;.word 0,0,m+4;ofs=8;x=3
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, "x=3"
-  msg p.s(6) : Error : Could not pair all HI relocs with LOs, "x=3"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Could not pair all HI relocs with LOs
   exit 3
 q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));.byte ext;.word 0,0,m+4;.word m;ofs=8;x=3
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, "x=3"
-  msg p.s(7) : Error : Could not pair all HI relocs with LOs, "x=3"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Could not pair all HI relocs with LOs
   exit 3
 v=q+5.;q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));jal%hi(l);sltu $2,$3,ext+x;sltu $2,$3,m;ofs=8;x=0x30000
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Could not pair all HI relocs with LOs
   exit 3
 v=q+5.;q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));sltu $2,$3,ext+x;sltu $2,$3,m;ofs=8;x=0x30000
-  msg p.s(7) : Error : Could not pair all HI relocs with LOs, "x=0x30000"
+  msg p.s(7) : Error : Could not pair all HI relocs with LOs
   exit 3
 v=q+5.;q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));sltu $2,$3,ext+x;sltu $2,$3,m;ofs=8;x=3
-  msg p.s(7) : Error : Could not pair all HI relocs with LOs, "x=3"
+  msg p.s(7) : Error : Could not pair all HI relocs with LOs
   exit 3
 v=q+5.;q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));.byte ext;sltu $2,$3,ext+x;sltu $2,$3,m;ofs=8;x=3
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "x=3"
-  msg p.s(8) : Error : Could not pair all HI relocs with LOs, "x=3"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : Error : Could not pair all HI relocs with LOs
   exit 3
 v=q+5;q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));.byte ext;sltu $2,$3,ext+x;sltu $2,$3,m;ofs=8;x=3
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "x=3"
-  msg p.s(8) : Error : Could not pair all HI relocs with LOs, "x=3"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : Error : Could not pair all HI relocs with LOs
   exit 3
 v=q+5;q=ofs+3;la $2,q+(5);.byte ext;sltu $2,$3,ext+x;sltu $2,$3,m;ofs=8;x=3
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, "x=3"
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=q+5.;q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));.byte ext;.word 0,0,ext+x;.word 0,0,m;ofs=8;x=3
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "x=3"
-  msg p.s(8) : Error : Could not pair all HI relocs with LOs, "x=3"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : Error : Could not pair all HI relocs with LOs
   exit 3
 v=q+5.;q=ofs+3;lui $2,%hi(q+(5));addiu $2,$2,%lo(q+(5));.byte ext;.word 0,0,m+x;ofs=8;x=3
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "x=3"
-  msg p.s(7) : Error : Could not pair all HI relocs with LOs, "x=3"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Could not pair all HI relocs with LOs
   exit 3
 v=q+5.;q=ofs+3;lui $2,%hi(q);addiu $2,$2,%lo(q+(5));.byte ext;.word 0,0,m+x;ofs=8;x=3
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "x=3"
-  msg p.s(7) : Error : Could not pair all HI relocs with LOs, "x=3"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Could not pair all HI relocs with LOs
   exit 3
 v=q+5.;q=ofs+3;.word 0,0,q+(5);.byte ext;.word 0,0,m+x;ofs=8;x=3
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, "x=3"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 v=q+5.;q=ofs+3;.word 0,0,q+(5);.word 0,0,m+x;ofs=8;x=3
   exit 0
   object 520
 v=q+5.;q=ofs+3;.word 0,0,q+(5);lui $2,%hi(q);.word 0,0,m+x;ofs=8;x=3
-  msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
+  msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 524
 v=q+5.;q=ofs+3;.word 0,0,q+(5);lui $2,%hi(m);.word 0,0,m+x;ofs=8;x=3
-  msg p.s(6) : Error : Could not pair all HI relocs with LOs, "x=3"
+  msg p.s(6) : Error : Could not pair all HI relocs with LOs
   exit 3
 v=q+5.;q=ofs+3;.word 0,0,q+(5);addiu $2,$2,%lo(q);.word 0,0,m+x;ofs=8;x=3
   exit 0
   object 524
 v=q+5.;q=ofs+3;.word 0,0,q+(5);lui $2,%hi(q);addiu $2,$2,%lo(q);.word 0,0,m+x;ofs=8;x=3
-  msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
+  msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 528
 q=ofs+3;v=q+5.;.word 0,0,q+(5);.word 0,0,m+x;ofs=8;x=3
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word 0,0,q+(5)"
   exit 3
 q=ofs+3;.word 0,0,q+(5);v=q+5.;.word 0,0,m+x;ofs=8;x=3
-  msg p.s(5) : Error : Failed to evaluate "q", "x=3"
+  msg p.s(5) : Error : Failed to evaluate "q"
   exit 3
 q=ofs+3;.word 0,0,q+(5);.word 0,0,m+x;ofs=8;x=3;v=q+5.
   exit 0
@@ -299,17 +299,17 @@ q=ofs+3;.word 0,0,q+(5);.word q;.word 0,0,m+x;ofs=8;x=3;v=q+5.
   msg p.s(2) : Error : Unrecognised option in .set directive, ".set v,3"
   exit 3
 q=ofs+3;.word 0,0,q+(5);.word q;.word 0,0,m+4;v=q+x;ofs=8;x=3.
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "x=3."
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "x=3."
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "x=3."
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 q=ofs+3;.word 0,0,q+(5);.word 0,0,m+4;v=q+x;ofs=8;x=3.
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "x=3."
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "x=3."
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 q=ofs+3;.word 0,0,q+(5);.word 0,0,m+4;v=x+q;ofs=8;x=3.
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "x=3."
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "x=3."
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 v=x+q;q=ofs+3;.word 0,0,q+(5);.word 0,0,m+4;ofs=8;x=3.
   exit 0
@@ -351,10 +351,10 @@ y=ofs*2.;.word m+ofs;ofs=x+1;x=0x30000
   exit 0
   object 492
 ofs=x+1;y=ofs+5.;.word m+ofs;x=0x30000
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "x=0x30000"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=%hi(q+0x8000);.half 0,y;.float q+(0x11111111111111111111);q=ofs+8;la $2,y+(4);ofs=8
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 432
 y=%hi(q+0x8000);.half 0,y;.float q+(0x11111111111111111111);q=ofs+8;ofs=8
@@ -382,10 +382,10 @@ y=%lo(q);.word y;.float q+5.;q=ofs+8;ofs=8
   exit 0
   object 424
 y=%lo(q);.word y;.word 0,q+0x11111111111111111111;q=ofs+8;ofs=8
-  msg p.s(4) : Error : Value out of range, "ofs=8"
+  msg p.s(4) : Error : Value out of range
   exit 3
 y=%hi(q+0x8000);.half 0,y;.float q+(0x11111111111111111111);q=ofs+8;la $2,y;ofs=8
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 432
 y=%hi(q+0x8000);.half 0,y;.float q+(0x11111111111111111111);q=ofs+8;.word y+4;ofs=8
@@ -437,30 +437,30 @@ q=x+4;.float q+5.;.word q;x=1
   exit 0
   object 424
 y=ofs;q=ofs+4;.fill 1,,q+(3);sw $2,q+(0x12345);addiu $2,$2,%lo(y);ofs=1.
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(5) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(5) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(6) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
+  msg p.s(5) : Error : Cannot perform operation on a floating point value
+  msg p.s(5) : Error : Cannot perform operation on a floating point value
+  msg p.s(6) : Error : Cannot perform operation on a floating point value
   exit 3
 q=ofs+4;.fill 1,,q+(3);sw $2,q+(0x12345);addiu $2,$2,%lo(ofs);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(5) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
+  msg p.s(5) : Error : Cannot perform operation on a floating point value
   exit 3
 q=ofs+4;.fill 1,,q+3;sw $2,q+0x12345;addiu $2,$2,7;ofs=1.
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 q=ofs+4;.word 0,q+3;sw $2,q+0x12345;addiu $2,$2,%lo(ofs);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(5) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
+  msg p.s(5) : Error : Cannot perform operation on a floating point value
   exit 3
 q=ofs+4;.word 0,q+3;.word 0,q+0x12345;.word 0,0,%lo(ofs);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(5) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(5) : Error : Cannot perform operation on a floating point value
   exit 3
 q=ofs+4;.word 0,q+3;.word 0,q+0x12345;.word 0,0,-ofs;ofs=1.
   exit 0
@@ -469,45 +469,45 @@ q=ofs+4;.word 0,q+0x12345;.word 0,0,-ofs;ofs=1.
   exit 0
   object 436
 q=ofs+4;lw $2,q+0x12345;.word 0,0,-ofs;ofs=1.
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=1."
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 q=ofs+4;lw $2,q+0x12345;.word 0,0,-ofs;ofs=1
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=1"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 436
 q=ofs+4;lw $2,q;.word 0,0,-ofs;ofs=1.
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=1."
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 q=ofs+4;lw $2,q+4;.word 0,0,%lo(ofs);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 q=ofs+4;lw $2,q+0x12345;.word 0,0,%lo(ofs);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 q=ofs+4;lw $2,q+0x12345;.word 0,0,%lo(ofs);ofs=1
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=1"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 436
 q=x+4;.fill 2,4,q+(0x12345);.byte q;li $2,ofs*0x500;addiu $2,$2,%lo(q+3);.word 0,0,0,0,1.;x=1
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "x=1"
-  msg p.s(4) : Error : Value out of range, "x=1"
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Value out of range
   exit 3
 q=x+4;.fill 2,4,q+(0x12345);.byte q;addiu $2,$2,%lo(q+3);.word 0,0,0,0,1.;x=1
-  msg p.s(5) : Error : Cannot perform operation on a floating point value, "x=1"
+  msg p.s(5) : Error : Cannot perform operation on a floating point value
   exit 3
 q=x+4;.byte q;addiu $2,$2,%lo(q+3);.word 0,0,0,0,1.;x=1
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "x=1"
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 q=x+4;.byte q;.word 0,0,%lo(q+3);.word 0,0,0,0,1.;x=1
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "x=1"
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 q=x+4;.byte q;.word 0,0,%lo(q+3);.word 0,0,0,0,5;x=1
   exit 0
@@ -516,18 +516,18 @@ q=x+4;.byte q;.word 0,0,0,q+3;.word 0,0,0,0,1.;x=1
   exit 0
   object 456
 q=ofs+ofs;y=0x11111111111111111111+ofs;addiu $2,$3,y+0x10;sw $2,x+-4;l:sltu $2,$3,q;ofs=8
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=0x11111111111111111111+ofs;addiu $2,$3,y+0x10;sw $2,x+-4;ofs=8
-  msg p.s(4) : Error : Could not pair all HI relocs with LOs, "ofs=8"
+  msg p.s(4) : Error : Could not pair all HI relocs with LOs
   exit 3
 y=0x11111111111111111111+ofs;addiu $2,$3,y+0x10;sw $2,x+-4;sltu $2,$3,ofs;ofs=8
-  msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=0x11111111111111111111+ofs;addiu $2,$3,y+0x10;.word 0,0,x+4;ofs=8
-  msg p.s(4) : Error : Could not pair all HI relocs with LOs, "ofs=8"
+  msg p.s(4) : Error : Could not pair all HI relocs with LOs
   exit 3
 y=0x11111111111111111111+ofs;.word 0,0,y+0x10;.word 0,0,x+4;ofs=8
   exit 0
@@ -570,58 +570,58 @@ q=x+4;dli $2,q+5.;.fill 2,4,q;.fill 1,4,q+1;x=1
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".fill 1,4,q+1"
   exit 3
 q=ofs+ofs;y=0x11111111111111111111+ofs;addiu $2,$3,y+0x10;sw $2,x+-4;sltu $2,$3,q;ofs=8
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 q=ofs+ofs;y=3+ofs;addiu $2,$3,y+0x10;sw $2,x+-4;l:sltu $2,$3,q;ofs=8
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 q=ofs+ofs;y=3+ofs;addiu $2,$3,y+0x10;.word 0,0,0,x+4;l:sltu $2,$3,q;ofs=8
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 548
 q=ofs+ofs;y=3+ofs;addiu $2,$3,y+0x10;.word 0,x+-4;l:sltu $2,$3,q;ofs=8
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 q=ofs+ofs;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:sltu $2,$3,q;ofs=8
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 q=ofs+ofs;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:.word 0,$3,q;ofs=8
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 q=ofs+ofs;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:addu $2,$3,$4;ofs=8
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 q=ofs+ofs;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;addu $2,$3,$4;ofs=8
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 l:;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;addu $2,$3,$4;ofs=8
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;addu $2,$3,$4;l:;ofs=8
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;addu $2,$3,$4;ofs=8;lui $2,%hi(ofs)
   exit 0
   object 516
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;addu $2,$3,$4;sltu $2,$3,ofs;ofs=8
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;addu $2,$3,$4;addiu $2,$3,%lo(ofs);ofs=8
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;addiu $2,$3,%lo(ofs);addu $2,$3,$4;ofs=8
-  msg p.s(5) : Error : Failed to evaluate "y", "ofs=8"
+  msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;lui $2,%hi(ofs);addu $2,$3,$4;ofs=8
-  msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=8"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ofs=8"
+  msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .fill 2,4,%lo(x);x=0x18000
   exit 0
@@ -645,50 +645,50 @@ x=0x18000;.fill 2,2,%lo(x)
   exit 0
   object 420
 v=x+0x12345;q=y;addiu $2,$3,x*0x12345;.fill 2,,y;y=%hi(v+5);sltu $2,$3,5.+q;x=4
-  msg p.s(5) : Error : Cannot perform operation on a floating point value, "x=4"
-  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=4"
-  msg p.s(7) : Error : Cannot perform operation on a floating point value, "x=4"
-  msg p.s(7) : Error : Cannot perform operation on a floating point value, "x=4"
+  msg p.s(5) : Error : Cannot perform operation on a floating point value
+  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(7) : Error : Cannot perform operation on a floating point value
+  msg p.s(7) : Error : Cannot perform operation on a floating point value
   exit 3
 q=y;.fill 2,,y;y=%hi(v+5);sltu $2,$3,5.+q;v=0x12349
-  msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "v=0x12349"
-  msg p.s(5) : Error : Cannot perform operation on a floating point value, "v=0x12349"
-  msg p.s(5) : Error : Cannot perform operation on a floating point value, "v=0x12349"
+  msg p.s(5) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(5) : Error : Cannot perform operation on a floating point value
+  msg p.s(5) : Error : Cannot perform operation on a floating point value
   exit 3
 q=y;.fill 2,,y;y=%hi(v+5);sltu $2,$3,q;v=0x12349
   exit 0
   object 424
 .fill 2,,y;y=%hi(v+5);sltu $2,$3,5.+y;v=0x12349
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "v=0x12349"
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "v=0x12349"
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "v=0x12349"
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 .word y;y=%hi(v+5);sltu $2,$3,5.+y;v=0x12349
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "v=0x12349"
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "v=0x12349"
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "v=0x12349"
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 y=%hi(v+5);.fill 2,,y;sltu $2,$3,5.+y;v=0x12349
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "v=0x12349"
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "v=0x12349"
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "v=0x12349"
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 y=%hi(v+5);.fill 2,,y;sltu $2,$3,5+y;v=0x12349
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "v=0x12349"
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 432
 y=%hi(v+5);sltu $2,$3,5.+y;v=0x12349
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "v=0x12349"
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "v=0x12349"
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "v=0x12349"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 y=%hi(v+5);lui $2,%hi(5.+y);v=0x12349
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "v=0x12349"
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "v=0x12349"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 y=%hi(v+5);.fill 2,,y;lui $2,%hi(5.+y);v=0x12349
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "v=0x12349"
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "v=0x12349"
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 y=%hi(v+5);.fill 2,,y;.word 5.+y;v=0x12349
   exit 0
@@ -697,83 +697,83 @@ y=%hi(v+5);.fill 2,,y;.float 5.+y;v=0x12349
   exit 0
   object 424
 y=q+0x10;.byte 0,y;lw $2,y+0x12345;q=%hi(x+5.);.fill 1,,q;x=1
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "x=1"
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=1"
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 3
 y=q+0x10;lw $2,y+0x12345;q=%hi(x+5.);.fill 1,,q;x=1
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "x=1"
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 y=q+0x10;lw $2,y+0x12345;q=%hi(x+5.);x=1
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "x=1"
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "x=1"
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 lw $2,q+0x12345;q=%hi(x+5.);x=1
-  msg p.s(2) : Error : Cannot perform operation on a floating point value, "x=1"
+  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 lw $2,q;q=%hi(x+5.);x=1
-  msg p.s(2) : Error : Cannot perform operation on a floating point value, "x=1"
+  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 .byte q;lw $2,q+0x12345;q=%hi(x+5.);x=1
-  msg p.s(2) : Error : Cannot perform operation on a floating point value, "x=1"
+  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 y=q+0x10;.byte 0,y;lw $2,y+0x12345;q=%hi(x+5.);x=1
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "x=1"
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "x=1"
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 y=q+0x10;.byte 0,y;.word 0,y+0x12345;q=%hi(x+5.);x=1
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "x=1"
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "x=1"
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 y=q+0x10;.byte 0,y;.byte 0,y+0x12345;q=%hi(x+5.);x=1
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "x=1"
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "x=1"
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 v=y*1;lw $2,v;y=%hi(ofs+0x8000);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 v=y*1;.word v;y=%hi(ofs+0x8000);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 v=y;lw $2,v;y=%hi(ofs+0x8000);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 v=y+0;lw $2,v;y=%hi(ofs+0x8000);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 lw $2,y;y=%hi(ofs+0x8000);ofs=1.
-  msg p.s(2) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 y=%hi(ofs+0x8000);lw $2,y;ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 y=%hi(ofs+0x8000);v=y*1;lw $2,v;ofs=1.
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 y=%hi(ofs+0x8000);v=y;lw $2,v;ofs=1.
-  msg p.s(4) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(4) : Error : Cannot perform operation on a floating point value
   exit 3
 v=y*1;lw $2,v;y=%hi(ofs+0x8000);ofs=1
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=1"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 v=y*1;lw $2,v;y=%hi(ofs+0x8000);ofs=0x12345
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "ofs=0x12345"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 v=y*1;lw $2,v;y=%hi(ofs+0x8000);ofs=ext
-  msg p.s(3) : Error : Failed to evaluate "y", "ofs=ext"
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 v=y*1;la $2,v;y=%lo(ofs+0x8000);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 v=y*1;addiu $2,$3,v;y=%lo(ofs+0x8000);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 v=1*y;lw $2,v;y=%hi(ofs+0x8000);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 v=y/1;lw $2,v;y=%hi(ofs+0x8000);ofs=1.
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "ofs=1."
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 v=ofs*1;dli $2,v+5.;ofs=x+1;x=4;sltu $2,$3,m+ofs
   exit 0

@@ -17,7 +17,7 @@
   exit 0
   object 504
 .extern y,0;lw $2,y;y=4
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "y=4"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 .extern y,0;lw $2,y;.data;y:

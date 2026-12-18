@@ -1591,8 +1591,8 @@ swc1 $f3,1+*2($at)
   msg p.s(2) : Error : Unexpected text at end of line, "swc1 $f3,1+*2($at)"
   exit 3
 swc1 $f3,1+($at)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "swc1 $f3,1+($at)"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "swc1 $f3,1+($at)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 swc1 $f3,(1($at)
   msg p.s(2) : Error : Missing / misplaced ')' in expression, "swc1 $f3,(1($at)"
@@ -1601,8 +1601,8 @@ lw $2,1+*2($at)
   msg p.s(2) : Error : Unexpected text at end of line, "lw $2,1+*2($at)"
   exit 3
 lw $2,1+($at)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $2,1+($at)"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $2,1+($at)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,(1($at)
   msg p.s(2) : Error : Missing / misplaced ')' in expression, "lw $2,(1($at)"
@@ -1616,8 +1616,8 @@ lw $at,1+*2($3)
   exit 3
 lw $at,1+($3)
   msg p.s(2) : Warning : Use of AT register, "lw $at,1+($3)"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $at,1+($3)"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $at,1+($3)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addu $at,$2,1+
   msg p.s(2) : Warning : Use of AT register, "addu $at,$2,1+"
@@ -1661,8 +1661,8 @@ lw $2,4($at) junk
   exit 3
 sw $at,1+($3)
   msg p.s(2) : Warning : Use of AT register, "sw $at,1+($3)"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "sw $at,1+($3)"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "sw $at,1+($3)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,1+*2($1)
   msg p.s(2) : Error : Unexpected text at end of line, "lw $2,1+*2($1)"
@@ -1691,8 +1691,8 @@ lw $2,(($at))
   exit 0
   object 420
 lw $2,4+($at)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $2,4+($at)"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $2,4+($at)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,4 ($at)
   msg p.s(2) : Warning : Use of AT register, "lw $2,4 ($at)"
@@ -1803,8 +1803,8 @@ lqc2 $vf1,4($at)
   exit 0
   object 420
 sqc2 $vf1,1+($at)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "sqc2 $vf1,1+($at)"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "sqc2 $vf1,1+($at)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lq $2,4($at)
   msg p.s(2) : Warning : Use of AT register, "lq $2,4($at)"

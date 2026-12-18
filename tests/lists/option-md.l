@@ -11,7 +11,7 @@ nop
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1;.bss;.word 2
-  msg p.s(5) : Error : Initialised data in bss section, ".word 2"
+  msg p.s(5) : Error : Initialised data in bss section
   exit 3
   object 128
 .data;.word x
@@ -36,7 +36,7 @@ nop
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1;.bss;.word 2
-  msg p.s(5) : Error : Initialised data in bss section, ".word 2"
+  msg p.s(5) : Error : Initialised data in bss section
   exit 3
   object 128
 nop

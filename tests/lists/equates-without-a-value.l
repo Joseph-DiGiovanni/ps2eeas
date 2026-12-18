@@ -226,7 +226,7 @@ x=1+x;.ent b;ld:sub 5,6,ld;y=w;.file 2;w=6;v=y+1;.file 3
   msg p.s(8) : Error : Missing .end directive at end of file, ".file 3"
   exit 3
 y=q;p=1.;q=z;.word p-y;.file 1"";.file 2;addu $2,$2,y;z=10
-  msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "z=10"
+  msg p.s(8) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 412
 y=q;p=1.;q=z;.word p-y;.file 1"";.file 2;.word y;z=10
@@ -236,27 +236,27 @@ y=q;q=z;.word 1-y;.file 1"";.file 2;.word y;z=10
   exit 0
   object 404
 y=q;q=z;.word 1-y;.file 1"";.file 2;addu $2,$2,y;z=10
-  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "z=10"
+  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 412
 y=q;q=z;.word 1-y,7,9;.file 1"";.file 2;addu $2,$2,y;z=10
-  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "z=10"
+  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 420
 y=q;q=z;.word 7+y,7,9;.file 1"";.file 2;addu $2,$2,y;z=10
-  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "z=10"
+  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 420
 y=q;q=z;.word y,7,9;.file 1"";.file 2;addu $2,$2,y;z=10
-  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "z=10"
+  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 420
 y=q;q=z;.file 1"";.file 2;addu $2,$2,y;z=10
-  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "z=10"
+  msg p.s(6) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 408
 y=q;q=z;.word 7,9;.file 1"";.file 2;addu $2,$2,y;z=10
-  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "z=10"
+  msg p.s(7) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 416
 x=y;.half x;p=$3;y=p;.word-p;addu $2,$2,x;y=7
@@ -728,7 +728,7 @@ ld:;y=0;x=y;y=y+4;.word 1;x=y+4;.word 5,6,ld;.file 1;.word 7,8;.file 2;y=ld;.wor
   msg p.s(12) : Error : Missing .end directive at end of file, ".file 3"
   exit 3
 ld:;x=y+4;z=x+1;.word z+3;.word 5,6;.file 2;.word 1,2,3
-  msg p.s(5) : Error : Failed to evaluate "x", ".word 1,2,3"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 ld:;x=y+4;z=x+1;.word z+3;.word 5,6;.file 2;.word 1,2,3;.file 3
   msg p.s(9) : Error : Failed to evaluate "x", ".file 3"
@@ -747,7 +747,7 @@ x=y+4;x=1+x;ld:;.word 5,6;.file 1;.file 2;.word 1,2,3;.file 3
   msg p.s(9) : Error : Failed to evaluate "x", ".file 3"
   exit 3
 ld:;x=y+4;x=1+x;.word 5,6;.file 2;.word 1,2
-  msg p.s(8) : Error : Failed to evaluate "x", ".word 1,2"
+  msg p.s(8) : Error : Failed to evaluate "x"
   exit 3
 .ent b;ld:;x=y+4;.word x+1;.word 5,6,7;.file 1;.file 2;.word 1,2
   msg p.s(7) : Error : Failed to evaluate "x", ".file 1"
@@ -1120,8 +1120,8 @@ x=y+4;x=x+1;y=3;.set noat;b 1f;ulh $2,%lo(x)
   msg p.s(7) : Error : Assembler does not have AT register available, "ulh $2,%lo(x)"
   exit 3
 x=y+4;x=x+1;y=3;b 1f;ulh $2,%lo(x)
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "ulh $2,%lo(x)"
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "ulh $2,%lo(x)"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=y+4;x=x+1;.set noat;b 1f;ulh $2,%lo(x)
   msg p.s(6) : Error : Assembler does not have AT register available, "ulh $2,%lo(x)"
@@ -1130,8 +1130,8 @@ x=y+4;y=3;.set noat;b 1f;ulh $2,%lo(x)
   msg p.s(6) : Error : Assembler does not have AT register available, "ulh $2,%lo(x)"
   exit 3
 x=y+4;x=x+1;y=3;.set noat;b 1f;lw $2,%lo(x)
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "lw $2,%lo(x)"
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "lw $2,%lo(x)"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=y+4;x=x+1;y=3;.set noat;ulh $2,%lo(x)
   msg p.s(6) : Error : Assembler does not have AT register available, "ulh $2,%lo(x)"
@@ -1140,6 +1140,6 @@ x=y+4;x=x+1;y=3;.set noat;b 1f;ulh $2,x
   msg p.s(7) : Error : Assembler does not have AT register available, "ulh $2,x"
   exit 3
 x=y+4;x=x+1;y=3;.set noat;b 1f;ulw $2,%lo(x)
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "ulw $2,%lo(x)"
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "ulw $2,%lo(x)"
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
   exit 3

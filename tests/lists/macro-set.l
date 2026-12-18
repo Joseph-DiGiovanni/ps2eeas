@@ -1796,8 +1796,8 @@ abss = 0x10;.text;.set noreorder;sgtiu $5,$6,abss;fwd:
   exit 0
   object 532
 .text;sle $5,$6,ext-4;fwd:
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "fwd:"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "fwd:"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern es,4;.text;sle $5,$6,es;fwd:
   exit 0
@@ -1860,8 +1860,8 @@ abss = 0x10;.text;sle $5,$6,abss;fwd:
   exit 0
   object 532
 .text;.set noreorder;sle $5,$6,ext-4;fwd:
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "fwd:"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "fwd:"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern es,4;.text;.set noreorder;sle $5,$6,es;fwd:
   exit 0
@@ -2002,8 +2002,8 @@ abss = 0x10;.text;.set noreorder;sle $5,$6,abss;fwd:
   exit 0
   object 532
 .text;slei $5,$6,ext-4;fwd:
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "fwd:"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "fwd:"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern es,4;.text;slei $5,$6,es;fwd:
   exit 0
@@ -2066,8 +2066,8 @@ abss = 0x10;.text;slei $5,$6,abss;fwd:
   exit 0
   object 532
 .text;.set noreorder;slei $5,$6,ext-4;fwd:
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "fwd:"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "fwd:"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern es,4;.text;.set noreorder;slei $5,$6,es;fwd:
   exit 0
@@ -2208,8 +2208,8 @@ abss = 0x10;.text;.set noreorder;slei $5,$6,abss;fwd:
   exit 0
   object 532
 .text;sleu $5,$6,ext-4;fwd:
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "fwd:"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "fwd:"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern es,4;.text;sleu $5,$6,es;fwd:
   exit 0
@@ -2272,8 +2272,8 @@ abss = 0x10;.text;sleu $5,$6,abss;fwd:
   exit 0
   object 532
 .text;.set noreorder;sleu $5,$6,ext-4;fwd:
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "fwd:"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "fwd:"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern es,4;.text;.set noreorder;sleu $5,$6,es;fwd:
   exit 0
@@ -2414,8 +2414,8 @@ abss = 0x10;.text;.set noreorder;sleu $5,$6,abss;fwd:
   exit 0
   object 532
 .text;sleiu $5,$6,ext-4;fwd:
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "fwd:"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "fwd:"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern es,4;.text;sleiu $5,$6,es;fwd:
   exit 0
@@ -2478,8 +2478,8 @@ abss = 0x10;.text;sleiu $5,$6,abss;fwd:
   exit 0
   object 532
 .text;.set noreorder;sleiu $5,$6,ext-4;fwd:
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "fwd:"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "fwd:"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern es,4;.text;.set noreorder;sleiu $5,$6,es;fwd:
   exit 0
@@ -11366,7 +11366,7 @@ abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sle $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sle $5,$6,cs;fwd:
   exit 0
@@ -11426,7 +11426,7 @@ abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sle $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sle $5,$5,cs;fwd:
   exit 0
@@ -11486,7 +11486,7 @@ abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sle $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sle $0,$6,cs;fwd:
   exit 0
@@ -11546,7 +11546,7 @@ abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;sle $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sle $5,$0,cs;fwd:
   exit 0
@@ -11616,7 +11616,7 @@ abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   object 516
 .text;.set nomacro;sle $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sle $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sle $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "sle $1,$6,cs"
@@ -11688,7 +11688,7 @@ abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   object 516
 .text;.set nomacro;sle $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "sle $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sle $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "sle $5,$1,cs"
@@ -12074,7 +12074,7 @@ abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slei $5,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slei $5,$6,cs;fwd:
   exit 0
@@ -12134,7 +12134,7 @@ abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slei $5,$5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slei $5,$5,cs;fwd:
   exit 0
@@ -12194,7 +12194,7 @@ abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slei $0,$6,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slei $0,$6,cs;fwd:
   exit 0
@@ -12254,7 +12254,7 @@ abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   exit 0
   object 516
 .text;.set nomacro;slei $5,$0,ext+0x8000;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slei $5,$0,cs;fwd:
   exit 0
@@ -12324,7 +12324,7 @@ abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   object 516
 .text;.set nomacro;slei $1,$6,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "slei $1,$6,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slei $1,$6,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "slei $1,$6,cs"
@@ -12396,7 +12396,7 @@ abss = 0x10;.text;.set noreorder;sleiu $5,$6,abss;fwd:
   object 516
 .text;.set nomacro;slei $5,$1,ext+0x8000;fwd:
   msg p.s(4) : Warning : Use of AT register, "slei $5,$1,ext+0x8000"
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;slei $5,$1,cs;fwd:
   msg p.s(5) : Warning : Use of AT register, "slei $5,$1,cs"

@@ -31,8 +31,6 @@ void msg_banner_stdout(void);
 /* The statement messages quote and the place they point at. */
 void msg_set_pos(const char *file, unsigned long line);
 void msg_set_quote(const char *text);
-/* The messages from now on quote no statement. */
-void msg_drop_quote(void);
 struct srcpos msg_pos(void);
 const char *msg_quote(void);
 
@@ -43,10 +41,8 @@ void msg_set_chain(const struct srcpos *calls, int n);
 /* An error at the current position, quoting the current statement. */
 void msg_error(const char *fmt, ...);
 void msg_warning(const char *fmt, ...);
-/* An error found after the statement it belongs to was read (the
-   second pass, the object's writing): it quotes the statement read
-   last, whichever that is. */
-void msg_error_late(const char *fmt, ...);
+/* An error without a quoted statement. */
+void msg_error_noquote(const char *fmt, ...);
 /* Called before msg_error reports, if set: messages a statement holds
    back come out (or are dropped) before its error. */
 extern void (*msg_before_error)(void);

@@ -51,27 +51,27 @@ t=z*$31;z=1;.fail t
   msg p.s(4) : Error : Constant integer expression required, ".fail t"
   exit 3
 t=$31*z;z=2
-  msg p.s(4) : Error : Failed to evaluate "t", "z=2"
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=$31*z;z=2;addu $1,$2,t
   msg p.s(4) : Warning : Use of AT register, "addu $1,$2,t"
-  msg p.s(4) : Error : Failed to evaluate "t", "addu $1,$2,t"
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=$31*z;z=2;.word t
-  msg p.s(4) : Error : Failed to evaluate "t", ".word t"
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=$31*z;z=2;.fail t
   msg p.s(4) : Error : Constant integer expression required, ".fail t"
   exit 3
 t=$31+z;z=0
-  msg p.s(4) : Error : Failed to evaluate "t", "z=0"
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=$31+z;z=0;addu $1,$2,t
   msg p.s(4) : Warning : Use of AT register, "addu $1,$2,t"
-  msg p.s(4) : Error : Failed to evaluate "t", "addu $1,$2,t"
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=$31+z;z=0;.word t
-  msg p.s(4) : Error : Failed to evaluate "t", ".word t"
+  msg p.s(4) : Error : Failed to evaluate "t"
   exit 3
 t=$31+z;z=0;.fail t
   msg p.s(4) : Error : Constant integer expression required, ".fail t"

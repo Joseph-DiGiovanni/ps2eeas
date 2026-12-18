@@ -1,8 +1,8 @@
 a=z+5;.word a+16;a=86;ld $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ld $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;ld $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ld $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,a+16;a=86;ld $4,%lo(x)($5)
   exit 0
@@ -35,118 +35,118 @@ a=z+5;.word 1,1,1,1,a+16;a=86;jal -1
   exit 0
   object 536
 a=z+5;.word a+16;a=86;ulw $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulw $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;ulw $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulw $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,a+16;a=86;ulw $4,%lo(x)
   exit 0
   object 544
 a=z+5;.word 1,1,1,1,a+16;a=86;ulw $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulw $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;a=86;ulw $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulw $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;ulw $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulw $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,a+16;a=86;ulw $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulw $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,1,1,a+16;a=86;ulw $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulw $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;a=86;uld $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "uld $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;uld $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "uld $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,a+16;a=86;uld $4,%lo(x)
   exit 0
   object 544
 a=z+5;.word 1,1,1,1,a+16;a=86;uld $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "uld $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;a=86;ulh $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulh $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;ulh $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulh $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,a+16;a=86;ulh $4,%lo(x)
   exit 0
   object 552
 a=z+5;.word 1,1,1,1,a+16;a=86;ulh $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulh $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;a=86;ulhu $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulhu $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;ulhu $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulhu $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,a+16;a=86;ulhu $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulhu $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,1,1,a+16;a=86;ulhu $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ulhu $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;a=86;ush $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ush $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;ush $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ush $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,a+16;a=86;ush $4,%lo(x)
   exit 0
   object 548
 a=z+5;.word 1,1,1,1,a+16;a=86;ush $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ush $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;a=86;ush $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ush $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;ush $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ush $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,a+16;a=86;ush $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ush $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,1,1,a+16;a=86;ush $4,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ush $4,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;a=86;usw $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "usw $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;usw $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "usw $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,a+16;a=86;usw $4,%lo(x)
   exit 0
   object 544
 a=z+5;.word 1,1,1,1,a+16;a=86;usw $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "usw $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;a=86;usd $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "usd $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;usd $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "usd $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,a+16;a=86;usd $4,%lo(x)
   exit 0
   object 544
 a=z+5;.word 1,1,1,1,a+16;a=86;usd $4,%lo(x)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "usd $4,%lo(x)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;a=86;pref 1,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "pref 1,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;pref 1,%lo(x)($5)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "pref 1,%lo(x)($5)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,1,a+16;a=86;pref 1,%lo(x)($5)
   exit 0
@@ -155,7 +155,7 @@ a=z+5;.word 1,1,1,1,a+16;a=86;pref 1,%lo(x)($5)
   exit 0
   object 540
 a=z+5;.word a+16;a=86;vcallms $3
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "vcallms $3"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word 1,a+16;a=86;vcallms $3
@@ -168,13 +168,13 @@ a=z+5;.word 1,1,1,1,a+16;a=86;vcallms $3
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 e=x+3;uld $4,%lo(e);.word e
-  msg p.s(4) : Error : Failed to evaluate "e", ".word e"
+  msg p.s(4) : Error : Failed to evaluate "e"
   exit 3
 e=x+3;uld $4,%lo(e);uld $4,%lo(e)
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "uld $4,%lo(e)"
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "uld $4,%lo(e)"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "uld $4,%lo(e)"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "uld $4,%lo(e)"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 e=x+3;ulh $4,%lo(e);.word e;x=5
   exit 0
@@ -183,7 +183,7 @@ e=x-3;ulh $4,%lo(e);.word e;x=5
   exit 0
   object 436
 e=x+3;f=e;ush $4,%lo(e);.word e,f;x:
-  msg p.s(5) : Error : Failed to evaluate "e", "x:"
+  msg p.s(5) : Error : Failed to evaluate "e"
   exit 3
 e=x+3;f=e+1;ush $4,%lo(e);.word e,f
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word e,f"
@@ -204,37 +204,37 @@ usw $4,%lo(x-3);x=9
   exit 0
   object 424
 usw $4,%lo(x-3)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "usw $4,%lo(x-3)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 usw $4,%lo(x*2)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "usw $4,%lo(x*2)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 usw $4,%lo(x*2);x=9
   exit 0
   object 424
 ulh $4,%lo(x*2);x:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "x:"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 e=x+3;.data;.word e;.text;uld $4,%lo(e);.word e
-  msg p.s(4) : Error : Failed to evaluate "e", ".word e"
+  msg p.s(4) : Error : Failed to evaluate "e"
   exit 3
 e=1.5+x;uld $4,%lo(e);.word e;x=1
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "x=1"
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "x=1"
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 e=x+0x123456789;uld $4,%lo(e);.word e
-  msg p.s(4) : Error : Failed to evaluate "e", ".word e"
+  msg p.s(4) : Error : Failed to evaluate "e"
   exit 3
 e=x+0x7fffffff;uld $4,%lo(e);.dword e;x=5
   exit 0
   object 436
 e=x+0x7fffffff;uld $4,%lo(e);.dword e
-  msg p.s(4) : Error : Failed to evaluate "e", ".dword e"
+  msg p.s(4) : Error : Failed to evaluate "e"
   exit 3
 e=x+3;pref 1,%lo(e)($5);.word e
-  msg p.s(4) : Error : Failed to evaluate "e", ".word e"
+  msg p.s(4) : Error : Failed to evaluate "e"
   exit 3
 e=-3;j e;.word e
   exit 0
@@ -246,11 +246,11 @@ e=x+3;.file 1 "a";uld $4,%lo(e);.word e;.file 2 "b"
   msg p.s(6) : Error : Failed to evaluate "e", ".file 2 "b""
   exit 3
 uld $4,%lo(x)+3
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "uld $4,%lo(x)+3"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "uld $4,%lo(x)+3"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 uld $4,%lo(x)+3;x=3
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=3"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 432
 uld $4,%lo(x+3)($4)
@@ -260,25 +260,25 @@ ulwu $4,%lo(x+3)($4)
   exit 0
   object 512
 uld $4,%lo($5)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "uld $4,%lo($5)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 uld $4,%lo($5+3)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "uld $4,%lo($5+3)"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "uld $4,%lo($5+3)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 e=$5;uld $4,%lo(e)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "uld $4,%lo(e)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 e=%lo(x);f=%lo(e);uld $4,f
-  msg p.s(4) : Error : Failed to evaluate "e", "uld $4,f"
+  msg p.s(4) : Error : Failed to evaluate "e"
   exit 3
 uld $4,%lo(foo.)
   exit 0
   object 508
 .text;foo:;uld $4,%lo(foo+4);e=foo+4;.word e
-  msg p.s(6) : Error : Failed to evaluate "e", ".word e"
+  msg p.s(6) : Error : Failed to evaluate "e"
   exit 3
 a8=z1+5; .word 1,1,1,1,1,a8+16;a7=z1+5; .word 1,1,1,1,a7+16;a6=z1+5; .word 1,1,1,a6+16;a5=z1+5; .word 1,1,a5+16;a4=z1+5; .word 1,a4+16;a3=z1+5; .word a3+16;1: dla $4;x=0x12345678;z1=0; .fail a3; .fail a4; .fail a5; .fail a6; .fail a7; .fail a8; .fail .-1b
   msg p.s(14) : Error : Illegal addressing mode, "1: dla $4"

@@ -80,7 +80,7 @@ f:;.word f+4;.word 0
   exit 0
   object 440
 .half ext;.byte ext
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".byte ext"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword ext
   exit 0

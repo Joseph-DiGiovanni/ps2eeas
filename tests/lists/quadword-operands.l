@@ -71,7 +71,7 @@ x=y+4;x=x+1;lqc2 q,1,2,x,x
   msg p.s(4) : Error : Illegal addressing mode, "lqc2 q,1,2,x,x"
   exit 3
 x=y+4;x=x+1;lqc2 $2,x
-  msg p.s(4) : Error : Failed to evaluate "x", "lqc2 $2,x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x+1;lqc2 $2,1,x
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "lqc2 $2,1,x"
@@ -89,7 +89,7 @@ x=y+4;x=x+1;lqc2 $2,1,2,x,x
   msg p.s(4) : Error : Illegal addressing mode, "lqc2 $2,1,2,x,x"
   exit 3
 x=y+4;x=x+1;lqc2 vf2,x
-  msg p.s(4) : Error : Failed to evaluate "x", "lqc2 vf2,x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x+1;lqc2 vf2,1,x
   msg p.s(4) : Error : Unexpected text at end of line, "lqc2 vf2,1,x"
@@ -107,7 +107,7 @@ x=y+4;x=x+1;lqc2 vf2,1,2,x,x
   msg p.s(4) : Error : Unexpected text at end of line, "lqc2 vf2,1,2,x,x"
   exit 3
 x=y+4;x=x+1;lqc2 $vf2,x
-  msg p.s(4) : Error : Failed to evaluate "x", "lqc2 $vf2,x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x+1;lqc2 $vf2,1,x
   msg p.s(4) : Error : Unexpected text at end of line, "lqc2 $vf2,1,x"
@@ -143,7 +143,7 @@ x=y+4;x=x+1;lqc2 5,1,2,x,x
   msg p.s(4) : Error : Illegal addressing mode, "lqc2 5,1,2,x,x"
   exit 3
 x=y+4;x=x+1;lqc2 0,x
-  msg p.s(4) : Error : Failed to evaluate "x", "lqc2 0,x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x+1;lqc2 0,1,x
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "lqc2 0,1,x"
@@ -215,7 +215,7 @@ x=y+4;x=x+1;lwc1 vi2,1,2,x,x
   msg p.s(4) : Error : Illegal addressing mode, "lwc1 vi2,1,2,x,x"
   exit 3
 x=y+4;x=x+1;lwc1 $f2,x
-  msg p.s(4) : Error : Failed to evaluate "x", "lwc1 $f2,x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x+1;lwc1 $f2,1,x
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "lwc1 $f2,1,x"
@@ -233,7 +233,7 @@ x=y+4;x=x+1;lwc1 $f2,1,2,x,x
   msg p.s(4) : Error : Illegal addressing mode, "lwc1 $f2,1,2,x,x"
   exit 3
 x=y+4;x=x+1;lw $2,x
-  msg p.s(4) : Error : Failed to evaluate "x", "lw $2,x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x+1;lw $2,1,x
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "lw $2,1,x"

@@ -5,8 +5,8 @@ absq=0Fx12345
   exit 0
   object 352
 .word L;w=a+1;z=w+-1;sub $2,$3,z
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "sub $2,$3,z"
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "sub $2,$3,z"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 a=((b+59)<0)+0xffffffff;.word y,((a+1)<<8)+x;a=b-0;.fill 2,,a&a;a=12;b=62
   exit 0
@@ -50,35 +50,35 @@ x=z+4;.word x+4;jal x+1
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "jal x+1"
   exit 3
 y=L+1;z=y+4;.word b*y
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word b*y"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=L+1;z=y+4;.word b*y;j foo
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "j foo"
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "j foo"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=L+1;z=y+4;.word b*y;b foo
-  msg p.s(5) : Error : Failed to evaluate "y", "b foo"
+  msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;.word b*y;nop
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "nop"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=L+1;z=y+4;.word b*y,1
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word b*y,1"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=L+1;z=y+4;lw $2,b*y
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "lw $2,b*y"
   exit 3
 y=L+1;z=y+4;lw $2,y+b
-  msg p.s(4) : Error : Failed to evaluate "y", "lw $2,y+b"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;j y
-  msg p.s(4) : Error : Failed to evaluate "y", "j y"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;j z
-  msg p.s(4) : Error : Failed to evaluate "y", "j z"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;j b
-  msg p.s(4) : Error : Failed to evaluate "y", "j b"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;beq $2,$3,z
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "beq $2,$3,z"
@@ -90,13 +90,13 @@ y=L+1;z=y+4;j b+y
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "j b+y"
   exit 3
 y=L+1;z=y+4;j b+0
-  msg p.s(4) : Error : Failed to evaluate "y", "j b+0"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;j 5+0
-  msg p.s(5) : Error : Failed to evaluate "y", "j 5+0"
+  msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;j b+0;j c
-  msg p.s(5) : Error : Failed to evaluate "y", "j c"
+  msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;jal b-y
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "jal b-y"
@@ -111,10 +111,10 @@ y=L+1;z=y+4;jal y+1+1
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "jal y+1+1"
   exit 3
 y=L+1;z=y+4;beq $2,$3,b*y
-  msg p.s(4) : Error : Failed to evaluate "y", "beq $2,$3,b*y"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;blt $2,3,b*y
-  msg p.s(4) : Error : Failed to evaluate "y", "blt $2,3,b*y"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;vcallms b*y
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "vcallms b*y"
@@ -126,16 +126,16 @@ y=L+1;z=y+4;la $2,b*y
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "la $2,b*y"
   exit 3
 y=L+1;z=y+4;sub $2,$3,b*y
-  msg p.s(4) : Error : Failed to evaluate "y", "sub $2,$3,b*y"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;sle $2,$3,b*y
-  msg p.s(4) : Error : Failed to evaluate "y", "sle $2,$3,b*y"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;addiu $2,$3,b*y
-  msg p.s(4) : Error : Failed to evaluate "y", "addiu $2,$3,b*y"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=L+1;z=y+4;x=b*y
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "x=b*y"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=L+1;z=y+4;x=b*y;j x
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "j x"
@@ -152,16 +152,16 @@ y=L+1;z=y+4;.if y*2;.endif
   msg p.s(5) : Error : Unexpected .endif, ".endif"
   exit 3
 .fill 2,4,a;la $2,a*0xffffffffffffffff0000000000000001;lq $2,a($3);a=b;b=0x100008333
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 444
 .word a*0xffffffffffffffff0000000000000001;lq $2,a($3);a=b;b=0x100008333
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 432
 .octa a*0xffffffffffffffff0000000000000001;lq $2,a($3);a=b;b=0x100008333
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 452
 .octa a*0xffffffffffffffff0000000000000001;.dword a;a=b;b=0x100008333
@@ -174,30 +174,30 @@ y=L+1;z=y+4;.if y*2;.endif
   exit 0
   object 452
 la $2,a*0xffffffffffffffff0000000000000001;.dword a;a=b;b=0x100008333
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 436
 la $2,a*0xffffffffffffffff0000000000000001;.word 1;a=b;b=0x100008333
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 428
 la $2,a*0xffffffffffffffff0000000000000001;a=b;b=0x100008333
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 la $2,a*0xffffffffffffffff0000000000000001;lw $2,a;a=b;b=0x100008333
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x100008333"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 432
 la $2,a*0xffffffffffffffff0000000000000001;la $2,a;a=b;b=0x333
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x333"
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "b=0x333"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 432
 la $2,b;b=0x100008333
-  msg p.s(2) : Error : Value out of range, "b=0x100008333"
-  msg p.s(2) : Error : Value out of range, "b=0x100008333"
+  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : Error : Value out of range
   exit 3
 .octa a*0xffffffffffffffff0000000000000001;a=b;b=0x100008333
   exit 0
@@ -206,7 +206,7 @@ y=L+b;sd $2,y+8;y=a;b=3
   exit 0
   object 524
 y=L+b;sd $2,y+8;b=3
-  msg p.s(3) : Error : Failed to evaluate "y", "b=3"
+  msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=L+b;sd $2,y+8;y=a;b=3;.word b
   exit 0
@@ -230,58 +230,58 @@ y=L+b;lw $2,y+8;y=a;b=3;L:
   exit 0
   object 524
 z=(w)+8;.float a,z+1;bne $2,z-8,1f
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=w+8;.float a,z+1;bne $2,z-8,1f
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=w+8;.word a,z+1;bne $2,z-8,1f
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,1f"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=w+8;.word a,z+1;bne $2,z-8,.
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,."
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,."
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,."
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "bne $2,z-8,."
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=w+8;.word a,z+1;bne $2,z,.
-  msg p.s(4) : Error : Failed to evaluate "z", "bne $2,z,."
+  msg p.s(4) : Error : Failed to evaluate "z"
   exit 3
 z=w+8;.word a,z+1;li $2,z-8
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "li $2,z-8"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "li $2,z-8"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "li $2,z-8"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=w+8;.word a,z+1;li $2,z
-  msg p.s(4) : Error : Failed to evaluate "z", "li $2,z"
+  msg p.s(4) : Error : Failed to evaluate "z"
   exit 3
 z=w+8;.word a,z+1;lui $2,z-8
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "lui $2,z-8"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "lui $2,z-8"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=w+8;.word a,z+1;.word 1,z-8
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".word 1,z-8"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word 1,z-8"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=w+8;.word a,z+1;lw $2,z-8
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "lw $2,z-8"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "lw $2,z-8"
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "lw $2,z-8"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=w+8;.word a,z+1;beq $2,$3,z-8
-  msg p.s(4) : Error : Failed to evaluate "z", "beq $2,$3,z-8"
+  msg p.s(4) : Error : Failed to evaluate "z"
   exit 3
 z=w+8;.word a,z+1;j z-8
-  msg p.s(4) : Error : Failed to evaluate "z", "j z-8"
+  msg p.s(4) : Error : Failed to evaluate "z"
   exit 3
 y=L+b;.word y+8;.word y+8;y=a;b=3
   exit 0
@@ -293,26 +293,26 @@ y=L+b;.word y+8;.word y+4;j y;y=a;b=8
   exit 0
   object 540
 y=L-b;.word y+8;.word y+4;j y;y=a;b=8
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "b=8"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "b=8"
-  msg p.s(5) : Error : Value out of range, "b=8"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : Error : Value out of range
   exit 3
 y=L+b;.half y+8;lui $2,y+0x7000;lui $2,y+0x7000;y=a;b=8
-  msg p.s(4) : Error : Value out of range, "b=8"
-  msg p.s(5) : Error : Value out of range, "b=8"
+  msg p.s(4) : Error : Value out of range
+  msg p.s(5) : Error : Value out of range
   exit 3
 y=L+b;.word y+8,b*0x10000000000000001;.word y+4;j y;y=a;b=8
-  msg p.s(3) : Error : Value out of range, "b=8"
+  msg p.s(3) : Error : Value out of range
   exit 3
 y=a+4;.fill 3,4,y;.fill 3,4,y+4;.octa y+0x10000000000000001;a=4
-  msg p.s(3) : Error : Value out of range, "a=4"
-  msg p.s(4) : Error : Value out of range, "a=4"
+  msg p.s(3) : Error : Value out of range
+  msg p.s(4) : Error : Value out of range
   exit 3
 y=a+4;.fill 3,4,y;.fill 3,4,y+4;.octa y+1.5;a=4
   exit 0
   object 468
 y=a+4;.fill 3,4,%lo(y);.fill 3,4,y+4;.octa y+1.5;a=4
-  msg p.s(3) : Error : Cannot perform operation on a floating point value, "a=4"
+  msg p.s(3) : Error : Cannot perform operation on a floating point value
   exit 3
 .word 0x1_2
   msg p.s(2) : Error : Error in hex constant, ".word 0x1_2"

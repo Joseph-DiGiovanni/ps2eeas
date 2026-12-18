@@ -254,7 +254,7 @@ x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu $2,($6);.octa
   exit 0
   object 468
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);lwu $2,0($6);.octa x
-  msg p.s(7) : Error : Failed to evaluate "x", ".octa x"
+  msg p.s(7) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x+1;y=3;.octa (0x8000000000000000*0x10000000000000000);nop;.octa x
   exit 0

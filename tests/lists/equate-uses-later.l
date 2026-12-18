@@ -1,113 +1,113 @@
 x=y+4;y=a;a:;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;a:
-  msg p.s(5) : Error : Failed to evaluate "x", "a:"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;a:;.word y
-  msg p.s(5) : Error : Failed to evaluate "x", ".word y"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y;y=a;a:;.word x
   exit 0
   object 492
 x=y+4;y=a+0;a:;.word x
-  msg p.s(5) : Error : Failed to evaluate "y", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 x=y+4;a:;y=a;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 a:;y=a;x=y+4;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 a:;x=y+4;y=a;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;.word x;a:
-  msg p.s(4) : Error : Failed to evaluate "x", "a:"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=5;.word x
   exit 0
   object 420
 x=a+4;a:;.word x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=a+4;.word x;a:
-  msg p.s(3) : Error : Failed to evaluate "x", "a:"
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 a:;x=a+4;.word x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;a:;la $2,x
-  msg p.s(5) : Error : Failed to evaluate "x", "la $2,x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;a:;lw $2,x
-  msg p.s(5) : Error : Failed to evaluate "x", "lw $2,x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y*2;y=a;a:;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=z;z=a;a:;.word x
-  msg p.s(6) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=z;z=5;.word x
   exit 0
   object 420
 x=y+4;y=a;.data;a:;.text;.word x
-  msg p.s(7) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(7) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;.globl a;a:;.word x
-  msg p.s(6) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;.word x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;.extern a;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;.globl a;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;.lcomm a,4;.word x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;.comm a,4;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y-4;y=a;a:;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=4+y;y=a;a:;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=.;.word x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;a=b;b:;.word x
-  msg p.s(6) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;a:;.word x-a
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x-a"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;a:;.word x;x=5
   exit 0
   object 492
 x=y+4;y=a;a:;b=x
-  msg p.s(6) : Error : Failed to evaluate "x", "b=x"
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;a:;.word x+0
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x+0"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+0;y=a;a:;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;a:;.word 0
-  msg p.s(6) : Error : Failed to evaluate "x", ".word 0"
+  msg p.s(6) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;a:;j x
-  msg p.s(5) : Error : Failed to evaluate "x", "j x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;a:;b x
-  msg p.s(5) : Error : Failed to evaluate "x", "b x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;y=a;nop;a:;.word x;x=5
   exit 0
@@ -155,7 +155,7 @@ x=a+4;a:;.word x*2;x=5
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a+4;a:;y=x;.word y;x=5
-  msg p.s(5) : Error : Failed to evaluate "y", "x=5"
+  msg p.s(5) : Error : Failed to evaluate "y"
   exit 3
 x=a+4;a:;j x;x=5
   exit 0
@@ -180,7 +180,7 @@ x=y+4;.word x;y=5
   exit 0
   object 420
 x=y+4;.word x;y=a;a:
-  msg p.s(3) : Error : Failed to evaluate "x", "a:"
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;.word x;y=5;x=3
   exit 0
@@ -222,7 +222,7 @@ x=a+4;a:;.word x-x;x=5
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=a+4;a:;b x
-  msg p.s(4) : Error : Failed to evaluate "x", "b x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=a;a:;b x
   exit 0
@@ -354,5 +354,5 @@ a:;y=a;.word y-a
   exit 0
   object 436
 a:;y=a+4;.word y-a
-  msg p.s(4) : Error : Failed to evaluate "y", ".word y-a"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3

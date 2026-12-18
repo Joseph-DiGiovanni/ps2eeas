@@ -98,5 +98,5 @@ f: 1: nop
   exit 0
   object 736
 .globl r;.comm r,4;sw $3,r
-  msg p.s(4) : Error : Relocation against the empty section .sbss, "sw $3,r"
+  msg p.s(4) : Error : Relocation against the empty section .sbss
   exit 3

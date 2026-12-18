@@ -101,12 +101,12 @@ x=$3;li $2,x
   msg p.s(3) : Error : Illegal addressing mode, "li $2,x"
   exit 3
 x=$3;addu $2,$3,x+1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "addu $2,$3,x+1"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "addu $2,$3,x+1"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;addu $2,$3,x+0
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "addu $2,$3,x+0"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "addu $2,$3,x+0"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;addu $2,$3,(x)
   msg p.s(3) : Error : Illegal addressing mode, "addu $2,$3,(x)"
@@ -115,7 +115,7 @@ x=$3;y=x;addu $2,$3,y
   exit 0
   object 420
 x=$3;y=x+1;addu $2,$3,y
-  msg p.s(4) : Error : Failed to evaluate "y", "addu $2,$3,y"
+  msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 x=$3;addu $2,$3,x;x=$4;addu $2,$3,x
   exit 0
@@ -310,7 +310,7 @@ x=$3;cache 1,0(x)
   exit 0
   object 420
 x=$3;.word x+1
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word x+1"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;.word x-x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -324,7 +324,7 @@ x=$3;y=4;li $2,x-y
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;.byte x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".byte x"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;.space x
   msg p.s(3) : Error : Constant integer expression required, ".space x"
@@ -799,10 +799,10 @@ x=(y);y=$3;addu $2,$3,x
   exit 0
   object 420
 x=y+0;y=$3;addu $2,$3,x
-  msg p.s(4) : Error : Failed to evaluate "x", "addu $2,$3,x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(y);y=$3;addu $2,$3,x
-  msg p.s(4) : Error : Failed to evaluate "x", "addu $2,$3,x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=$3;.word 0;addu $2,$3,x
   exit 0
@@ -832,11 +832,11 @@ x=$3;li $2,~x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;j x+4
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "j x+4"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;lw $2,x+4($4)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "lw $2,x+4($4)"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "lw $2,x+4($4)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=$3;li $2,'x'
   exit 0

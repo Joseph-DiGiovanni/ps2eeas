@@ -1,27 +1,27 @@
 .half 0x10000|bar;.half x;x=0x10000
-  msg p.s(3) : Error : Value out of range, "x=0x10000"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .half x;.half 0x10000|bar;x=0x10000
-  msg p.s(2) : Error : Value out of range, "x=0x10000"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .half 0x10000+bar;.half x;x=0x10000
-  msg p.s(3) : Error : Value out of range, "x=0x10000"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .half x;.half 0x10000+bar;x=0x10000
-  msg p.s(2) : Error : Value out of range, "x=0x10000"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .half bar|1;.half x;x=0x10000
-  msg p.s(3) : Error : Value out of range, "x=0x10000"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .half x;.half bar|1;x=0x10000
-  msg p.s(2) : Error : Value out of range, "x=0x10000"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .half 0x10000|bar;.half 0x10000+bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Value out of range
   exit 3
 .half 0x10000+bar;.half 0x10000|bar
-  msg p.s(2) : Error : Value out of range, ".half 0x10000|bar"
+  msg p.s(2) : Error : Value out of range
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000|bar;.byte bar
@@ -29,7 +29,7 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte bar;.half 0x10000|bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half 0x10000|bar"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half -bar
@@ -39,19 +39,19 @@
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar-0x10000
-  msg p.s(2) : Error : Value out of range, ".half bar-0x10000"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .half bar*1+0x10000
-  msg p.s(2) : Error : Value out of range, ".half bar*1+0x10000"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .half 0x10000+bar*1
-  msg p.s(2) : Error : Value out of range, ".half 0x10000+bar*1"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .half (0x10000+bar)|0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half (bar+0x10000)+0
-  msg p.s(2) : Error : Value out of range, ".half (bar+0x10000)+0"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .half (bar+0x10000)-0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -60,43 +60,43 @@
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half ~bar+0x10000
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half ~bar+0x10000"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+~bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half 0x10000+~bar"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar<<0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+(bar<<0)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half 0x10000+(bar<<0)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar+bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half bar+bar"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar+bar+0x10000
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half bar+bar+0x10000"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+bar-bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar-bar+0x10000
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half bar-bar+0x10000"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+bar-foo
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar-foo+0x10000
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half bar-foo+0x10000"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar+foo
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half bar+foo"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 0x100000000|bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 0x100000000+bar
-  msg p.s(2) : Error : Value out of range, ".word 0x100000000+bar"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .word 0x100000000-bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -117,19 +117,19 @@
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte 0x100|bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte 0x100|bar"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte 0x100+bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte 0x100+bar"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte 1|bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte 1|bar"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000|L1;L1:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+L1;L1:
-  msg p.s(2) : Error : Value out of range, "L1:"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .half L1|0x10000;L1:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -138,7 +138,7 @@
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+.
-  msg p.s(2) : Error : Value out of range, ".half 0x10000+."
+  msg p.s(2) : Error : Value out of range
   exit 3
 .half 0x10000-.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -147,10 +147,10 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half (0x10000|bar)+0
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half (0x10000|bar)+0"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0+(0x10000|bar)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half 0+(0x10000|bar)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000|bar|0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -180,43 +180,43 @@
   msg p.s(2) : Error : Syntax error in expression, ".half 0x10000&&bar"
   exit 3
 .half x;x=0x10000|bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=0x10000|bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=0x10000+bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=0x10000+bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x+0;x=0x10000|bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=0x10000|bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=y|0x10000;y=bar
-  msg p.s(2) : Error : Failed to evaluate "x", "y=bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=y+0x10000;y=bar
-  msg p.s(2) : Error : Failed to evaluate "x", "y=bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x+0x10000;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half 0x10000|x;x=bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+x;x=bar
-  msg p.s(2) : Error : Value out of range, "x=bar"
+  msg p.s(2) : Error : Value out of range
   exit 3
 .half 0x10000|x;x=bar+1
-  msg p.s(2) : Error : Failed to evaluate "x", "x=bar+1"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half %lo(bar)|0x10000
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half %hi(bar)+0x10000
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half %hi(bar)+0x10000"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+%hi(bar)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half 0x10000+%hi(bar)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000|1f;1:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -231,7 +231,7 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm c,4;.half 0x10000+c
-  msg p.s(3) : Error : Value out of range, ".half 0x10000+c"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .half 0x8000|bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -261,7 +261,7 @@
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-1+1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word bar-1+1"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-1-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -276,7 +276,7 @@
   exit 0
   object 496
 .word (bar-1)+1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word (bar-1)+1"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1+bar
   exit 0
@@ -294,7 +294,7 @@
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1+(bar-1)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word 1+(bar-1)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1+(bar+1)
   exit 0
@@ -372,16 +372,16 @@
   exit 0
   object 496
 .word x-1;x=bar+1
-  msg p.s(2) : Error : Failed to evaluate "x", "x=bar+1"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x+1;x=bar-1
-  msg p.s(2) : Error : Failed to evaluate "x", "x=bar-1"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x-1;x=bar-1
-  msg p.s(2) : Error : Failed to evaluate "x", "x=bar-1"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word bar+1-1+1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word bar+1-1+1"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-1-1-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -390,7 +390,7 @@
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-L1+L1;L1:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "L1:"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+(L1-L1);L1:
   exit 0
@@ -438,7 +438,7 @@
   exit 0
   object 476
 .word .+(.+1-1)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word .+(.+1-1)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (.-1)+1
   exit 0
@@ -462,16 +462,16 @@ x=bar;.word x-1
   exit 0
   object 496
 x=bar+1;.word x-1
-  msg p.s(3) : Error : Failed to evaluate "x", ".word x-1"
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=bar+1;.word x+1
-  msg p.s(3) : Error : Failed to evaluate "x", ".word x+1"
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=bar-1;.word x+1
-  msg p.s(3) : Error : Failed to evaluate "x", ".word x+1"
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=bar-1;.word x-1
-  msg p.s(3) : Error : Failed to evaluate "x", ".word x-1"
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 .word x+1-1;x=bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -531,7 +531,7 @@ bar:;.word bar+1-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-x+1;x=1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "x=1"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-x-1;x=1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -549,7 +549,7 @@ bar:;.word bar+1-1
   exit 0
   object 496
 .word bar-1+(1-1)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word bar-1+(1-1)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1-(1-1)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -561,13 +561,13 @@ bar:;.word bar+1-1
   exit 0
   object 496
 .word bar-1+1*0
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word bar-1+1*0"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1+1*0
   exit 0
   object 496
 .word (bar|0)+1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word (bar|0)+1"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+%lo(1)
   exit 0
@@ -588,13 +588,13 @@ bar:;.word bar+1-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar+1-1+0x10000
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half bar+1-1+0x10000"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar+0x10000-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar-1+0x10000
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half bar-1+0x10000"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1-x<x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -603,7 +603,7 @@ bar:;.word bar+1-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (bar|0)+(foo|0)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word (bar|0)+(foo|0)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word ((bar|0)|0)|0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -694,8 +694,8 @@ bar:;.word bar+1-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,(bar|0)+(foo|0)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $2,(bar|0)+(foo|0)"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lw $2,(bar|0)+(foo|0)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,-(-bar)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -717,29 +717,29 @@ addiu $2,$3,-(-bar)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .float -(-bar)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".float -(-bar)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .float -bar,-bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".float -bar,-bar"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".float -bar,-bar"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .double (bar|0)+(foo|0)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".double (bar|0)+(foo|0)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x;x=-(-bar)
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-(-bar)"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x,x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word (bar|0)+x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word L1-bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -754,10 +754,10 @@ addiu $2,$3,-(-bar)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 33-$3+1
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word 33-$3+1"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 33-$3+'\n'
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word 33-$3+'\n'"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 33-$3,1-x<x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -776,17 +776,17 @@ addiu $2,$3,-(-bar)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte -bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte -bar"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte -(-bar)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte -(-bar)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte bar"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte bar,bar
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte bar,bar"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte bar,bar"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half %hi(y),%hi(y)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -840,160 +840,160 @@ lw $2,bar-foo
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte (bar|0)-(foo|0)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte (bar|0)-(foo|0)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word ~x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x|0;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x+1;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word 1+x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x*2;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=bar|0
-  msg p.s(2) : Error : Failed to evaluate "x", "x=bar|0"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=bar+1
-  msg p.s(2) : Error : Failed to evaluate "x", "x=bar+1"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -x;nop;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x,x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x,-x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 x=-bar;.word -x
-  msg p.s(3) : Error : Failed to evaluate "x", ".word -x"
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=-bar;.word x
-  msg p.s(3) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 .word -(x);x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -y;y=x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "y", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=-x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "y", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=-x;x=bar
-  msg p.s(2) : Error : Failed to evaluate "y", "x=bar"
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 lw $2,-x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 lw $2,x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 li $2,-x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half -x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .byte -x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .float -x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .float x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "x", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=-bar;.word -x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word -x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=1/y;y=0
-  msg p.s(2) : Error : Division by zero, "y=0"
+  msg p.s(2) : Error : Division by zero
   exit 3
 .word y;y=x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "y", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=x+1;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "y", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=x|0;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "y", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 y=x;x=-bar;.word y
-  msg p.s(4) : Error : Failed to evaluate "x", ".word y"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 y=-x;x=-bar;.word y
-  msg p.s(4) : Error : Failed to evaluate "x", ".word y"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=-bar;y=x;.word y
-  msg p.s(4) : Error : Failed to evaluate "x", ".word y"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=-bar;y=-x;.word y
-  msg p.s(4) : Error : Failed to evaluate "x", ".word y"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .word x;x=-bar;y=x
-  msg p.s(2) : Error : Failed to evaluate "x", "y=x"
+  msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word y;x=-bar;y=x
-  msg p.s(2) : Error : Failed to evaluate "y", "y=x"
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;x=-bar;y=-x
-  msg p.s(2) : Error : Failed to evaluate "y", "y=-x"
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=x;x=bar|0
-  msg p.s(2) : Error : Failed to evaluate "y", "x=bar|0"
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=x;x=z;z=-bar
-  msg p.s(2) : Error : Failed to evaluate "y", "z=-bar"
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y,x;y=x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "y", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=x;x=bar+1
-  msg p.s(2) : Error : Failed to evaluate "y", "x=bar+1"
+  msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 y=x;x=bar+1;.word y
-  msg p.s(4) : Error : Failed to evaluate "x", ".word y"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .word z;z=y;y=x;x=-bar
-  msg p.s(2) : Error : Failed to evaluate "z", "x=-bar"
+  msg p.s(2) : Error : Failed to evaluate "z"
   exit 3
 .word 1.5+.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word 1.5+."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -2.5+.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word -2.5+."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (-2.5)+.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word (-2.5)+."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (+-2.5)+.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word (+-2.5)+."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (+-2.5e3)+.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word (+-2.5e3)+."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word +-2.5e3+.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word +-2.5e3+."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -2.5e3+.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word -2.5e3+."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word .+(-2.5e3)
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word .+(-2.5e3)"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word .+-2.5e3
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word .+-2.5e3"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word .-2.5e3
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1041,10 +1041,10 @@ y=x;x=bar+1;.word y
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, ".word ~1.5+bar"
   exit 3
 .half (+-2.5e3)+.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half (+-2.5e3)+."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 1,(+-2.5e3)+.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".half 1,(+-2.5e3)+."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,bar|0
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1083,7 +1083,7 @@ addiu $2,$3,-bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,x-1-1;x=5
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=5"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 lw $2,x+1-1;x=bar
@@ -1091,7 +1091,7 @@ lw $2,x+1-1;x=bar
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,x+1-1;x=5
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=5"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 li $2,x+1-1;x=5
@@ -1101,36 +1101,36 @@ li $2,x-1-1;x=0x12345
   exit 0
   object 424
 addiu $2,$3,x+1-1;x=5
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=5"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 428
 addiu $2,$3,x+1-1;x=0x12345
   exit 0
   object 428
 lw $2,(L2-L1)-1;L1:;nop;L2:
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "L2:"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 464
 li $2,(L2-L1)-1;L1:;nop;L2:
   exit 0
   object 464
 addiu $2,$3,(L2-L1)-1;L1:;nop;L2:
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "L2:"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 468
 lw $2,x+1;x=5
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=5"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 lw $2,x-1;x=5
-  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "x=5"
+  msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 j x+1-1;x=0x100
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 j bar+1-1+4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "j bar+1-1+4"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x+4-4;x:
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

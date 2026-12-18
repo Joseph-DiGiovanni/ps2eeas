@@ -35,11 +35,11 @@
   exit 0
   object 508
  .bss; .word 1
-  msg p.s(4) : Error : Initialised data in bss section, " .word 1"
+  msg p.s(4) : Error : Initialised data in bss section
   exit 3
   object 105
  .bss;1: .word 1
-  msg p.s(4) : Error : Initialised data in bss section, "1: .word 1"
+  msg p.s(4) : Error : Initialised data in bss section
   exit 3
   object 105
  .bss; .word $L2
@@ -47,24 +47,24 @@
   object 492
  .bss; .word 1;.stabn 192,0,0,eq2
   msg p.s(4) : Error : Could not calculate value for stabn record
-  msg p.s(4) : Error : Initialised data in bss section, ".stabn 192,0,0,eq2"
+  msg p.s(4) : Error : Initialised data in bss section
   exit 3
   object 0
 .stabn 192,0,0,eq2; .bss; .word 1
   msg p.s(2) : Error : Could not calculate value for stabn record
-  msg p.s(2) : Error : Initialised data in bss section, " .word 1"
+  msg p.s(2) : Error : Initialised data in bss section
   exit 3
   object 0
  .bss;x: .word 1;.stabn 192,0,0,x
-  msg p.s(5) : Error : Initialised data in bss section, ".stabn 192,0,0,x"
+  msg p.s(5) : Error : Initialised data in bss section
   exit 3
   object 123
 .data; .word 5;.bss; .word 1
-  msg p.s(6) : Error : Initialised data in bss section, " .word 1"
+  msg p.s(6) : Error : Initialised data in bss section
   exit 3
   object 128
  .ent f;f:; .end f;.bss; .word 1
-  msg p.s(7) : Error : Initialised data in bss section, " .word 1"
+  msg p.s(7) : Error : Initialised data in bss section
   exit 3
   object 123
 .ent f;.if 0;.macro x
@@ -84,29 +84,29 @@ t=x+q;.macro y;nop
   msg p.s(3) : Error : Unexpected end of file search for end of macro definition, "nop"
   exit 3
  .bss; .word 1; nop
-  msg p.s(5) : Error : Initialised data in bss section, " nop"
+  msg p.s(5) : Error : Initialised data in bss section
   exit 3
   object 105
  .bss; .irp x,$4,$5; addu $2,$3,\x
-  msg p.s(5) : Error : Initialised data in bss section, " addu $2,$3,$4"
+  msg p.s(5) : Error : Initialised data in bss section
   exit 3
   object 105
  .bss; .ent f2; addu $2,$3,$4; .end f2
-  msg p.s(6) : Error : Initialised data in bss section, " .end f2"
+  msg p.s(6) : Error : Initialised data in bss section
   exit 3
   object 124
  .bss; .ent f2; addu $2,$3,$4
   msg p.s(5) : Error : Missing .end directive at end of file, " addu $2,$3,$4"
   exit 3
  .bss; .irp x,1; .word 1; nop
-  msg p.s(6) : Error : Initialised data in bss section, " nop"
+  msg p.s(6) : Error : Initialised data in bss section
   exit 3
   object 105
  .bss; .irp x,1; .word 1; .endr; nop
-  msg p.s(7) : Error : Initialised data in bss section, " nop"
+  msg p.s(7) : Error : Initialised data in bss section
   exit 3
   object 105
  .bss; .if 1; .word 1; nop
-  msg p.s(6) : Error : Initialised data in bss section, " nop"
+  msg p.s(6) : Error : Initialised data in bss section
   exit 3
   object 105

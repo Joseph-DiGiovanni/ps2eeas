@@ -341,10 +341,10 @@ x=0x10000000000000000+7;.word y+1;.word %lo(0x1ffffffffffff1234)
   exit 0
   object 496
 x=0x10000000000000000+7;.word y+1+0x10000000000000003;.word %lo(0x1ffffffffffff1234)
-  msg p.s(3) : Error : Value out of range, ".word %lo(0x1ffffffffffff1234)"
+  msg p.s(3) : Error : Value out of range
   exit 3
 x=0x10000000000000000+7;.word y+1+0x10000000000000003;.word %lo(z);z=0x1ffffffffffff1234
-  msg p.s(3) : Error : Value out of range, "z=0x1ffffffffffff1234"
+  msg p.s(3) : Error : Value out of range
   exit 3
 x=0x10000000000000000+7;.word %lo(z),%lo(z+0x10000000000000003),%lo(z);z=0x1ffffffffffff1234
   exit 0
@@ -431,17 +431,17 @@ x=1+(0x10000000000000005+7);sw $2,0x30000000000000000
   exit 0
   object 516
 .octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009,0x10000000000000019,0x10000000000000029;lw $2,%lo(z);z=0x30000000000000000
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?, "z=0x30000000000000000"
+  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 516
 .octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009,0x10000000000000019,0x10000000000000029;addiu $2,$3,%lo(z);z=0x30000000000000000
   exit 0
   object 516
 .octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009,0x10000000000000019,0x10000000000000029;lw $2,z;z=0x30000000000000000
-  msg p.s(3) : Error : Value out of range, "z=0x30000000000000000"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009,0x10000000000000019,0x10000000000000029;.word 1,2,3;lw $2,z;z=0x30000000000000000
-  msg p.s(4) : Error : Value out of range, "z=0x30000000000000000"
+  msg p.s(4) : Error : Value out of range
   exit 3
 x=%lo(z);.octa 0x1000000000000c003,0x1000000000000c004,0x10000000000000009;.word x;z=0x30000000000000000
   exit 0
@@ -459,7 +459,7 @@ x=0x10000000000000005;.double x*1.5;.word 1,%lo(0x30000000000000000)
   exit 0
   object 436
 .octa 1,2,0x10000000000000005;.double 1,x*1.5;.word 1,%lo(0x30000000000000000)
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word 1,%lo(0x30000000000000000)"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa 0x10000000000000005&3;.word 1,%lo(0x30000000000000000)
   exit 0
