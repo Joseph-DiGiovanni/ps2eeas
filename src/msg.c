@@ -128,9 +128,9 @@ static void vreport(struct srcpos pos, const char *quote, int calls, const char 
     flush_held();
     if (pos.file) {
         put_name(pos.file);
-        fprintf(out_stream, "(%ld) : %s : ", (long)(int32_t)pos.line, kind);
+        fprintf(out_stream, "(%ld) : %s: ", (long)(int32_t)pos.line, kind);
     } else {
-        fprintf(out_stream, "(COMMAND LINE) : %s : ", kind);
+        fprintf(out_stream, "(COMMAND LINE) : %s: ", kind);
     }
     vfprintf(out_stream, fmt, ap);
     if (quote)
@@ -155,7 +155,7 @@ void msg_error(const char *fmt, ...)
     if (msg_before_error)
         msg_before_error();
     va_start(ap, fmt);
-    vreport(cur_pos, cur_quote, 1, "Error", fmt, ap);
+    vreport(cur_pos, cur_quote, 1, "error", fmt, ap);
     va_end(ap);
     nerrors++;
 }
@@ -166,7 +166,7 @@ void msg_warning(const char *fmt, ...)
     if (warnings_off)
         return;
     va_start(ap, fmt);
-    vreport(cur_pos, cur_quote, 1, "Warning", fmt, ap);
+    vreport(cur_pos, cur_quote, 1, "warning", fmt, ap);
     va_end(ap);
 }
 
@@ -174,7 +174,7 @@ void msg_error_noquote(const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
-    vreport(cur_pos, NULL, 1, "Error", fmt, ap);
+    vreport(cur_pos, NULL, 1, "error", fmt, ap);
     va_end(ap);
     nerrors++;
 }
@@ -184,7 +184,7 @@ void msg_cmdline_error(const char *fmt, ...)
     struct srcpos none = {NULL, 0};
     va_list ap;
     va_start(ap, fmt);
-    vreport(none, NULL, 0, "Error", fmt, ap);
+    vreport(none, NULL, 0, "error", fmt, ap);
     va_end(ap);
     nerrors++;
 }
@@ -193,7 +193,7 @@ void msg_error_at(struct srcpos pos, const char *quote, const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
-    vreport(pos, quote, 0, "Error", fmt, ap);
+    vreport(pos, quote, 0, "error", fmt, ap);
     va_end(ap);
     nerrors++;
 }
@@ -204,7 +204,7 @@ void msg_warning_at(struct srcpos pos, const char *quote, const char *fmt, ...)
     if (warnings_off)
         return;
     va_start(ap, fmt);
-    vreport(pos, quote, 0, "Warning", fmt, ap);
+    vreport(pos, quote, 0, "warning", fmt, ap);
     va_end(ap);
 }
 

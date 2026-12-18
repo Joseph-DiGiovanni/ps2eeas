@@ -11,16 +11,16 @@ s=32768.5;subi $5,s
   exit 0
   object 424
 s=32768.5;.set nomacro;nop;sub $5,s
-  msg p.s(5) : Error : Value out of range, "sub $5,s"
+  msg p.s(5) : error: Value out of range, "sub $5,s"
   exit 3
 s=32768.5;.set nomacro;nop;subu $5,$6,s
-  msg p.s(5) : Error : Value out of range, "subu $5,$6,s"
+  msg p.s(5) : error: Value out of range, "subu $5,$6,s"
   exit 3
 s=32768.5;.set nomacro;nop;dsubu $6,s
-  msg p.s(5) : Error : Value out of range, "dsubu $6,s"
+  msg p.s(5) : error: Value out of range, "dsubu $6,s"
   exit 3
 s=32768.5;.set nomacro;nop;subi $5,s
-  msg p.s(5) : Error : Value out of range, "subi $5,s"
+  msg p.s(5) : error: Value out of range, "subi $5,s"
   exit 3
 s=32767.5;sub $5,s
   exit 0
@@ -83,16 +83,16 @@ s=-32768.5;subi $5,s
   exit 0
   object 424
 s=-32768.5;.set nomacro;nop;sub $5,s
-  msg p.s(5) : Error : Value out of range, "sub $5,s"
+  msg p.s(5) : error: Value out of range, "sub $5,s"
   exit 3
 s=-32768.5;.set nomacro;nop;subu $5,$6,s
-  msg p.s(5) : Error : Value out of range, "subu $5,$6,s"
+  msg p.s(5) : error: Value out of range, "subu $5,$6,s"
   exit 3
 s=-32768.5;.set nomacro;nop;dsubu $6,s
-  msg p.s(5) : Error : Value out of range, "dsubu $6,s"
+  msg p.s(5) : error: Value out of range, "dsubu $6,s"
   exit 3
 s=-32768.5;.set nomacro;nop;subi $5,s
-  msg p.s(5) : Error : Value out of range, "subi $5,s"
+  msg p.s(5) : error: Value out of range, "subi $5,s"
   exit 3
 s=-32767.5;sub $5,s
   exit 0

@@ -2,7 +2,7 @@
   exit 0
   object 444
 .text;lqc2 $vf5,-6917529027641049088;fwd:
-  msg p.s(3) : Error : Value out of range, "lqc2 $vf5,-6917529027641049088"
+  msg p.s(3) : error: Value out of range, "lqc2 $vf5,-6917529027641049088"
   exit 3
 .text;lqc2 $vf5,-8589934592;fwd:
   exit 0
@@ -20,7 +20,7 @@
   exit 0
   object 444
 .text;.set noreorder;lqc2 $vf5,-6917529027641049088;fwd:
-  msg p.s(4) : Error : Value out of range, "lqc2 $vf5,-6917529027641049088"
+  msg p.s(4) : error: Value out of range, "lqc2 $vf5,-6917529027641049088"
   exit 3
 .text;.set noreorder;lqc2 $vf5,-8589934592;fwd:
   exit 0
@@ -35,7 +35,7 @@
   exit 0
   object 444
 .text;lqc2 $vf5,-9223372036854775808($6);fwd:
-  msg p.s(3) : Error : Value out of range, "lqc2 $vf5,-9223372036854775808($6)"
+  msg p.s(3) : error: Value out of range, "lqc2 $vf5,-9223372036854775808($6)"
   exit 3
 .text;lqc2 $vf5,-2147483648($6);fwd:
   exit 0
@@ -44,7 +44,7 @@
   exit 0
   object 440
 .text;.set noreorder;lqc2 $vf5,-9223372036854775808($6);fwd:
-  msg p.s(4) : Error : Value out of range, "lqc2 $vf5,-9223372036854775808($6)"
+  msg p.s(4) : error: Value out of range, "lqc2 $vf5,-9223372036854775808($6)"
   exit 3
 .text;.set noreorder;lqc2 $vf5,-2147483648($6);fwd:
   exit 0
@@ -314,7 +314,7 @@ abss = 0x10;.text;.set noreorder;lqc2 $vf5,abss($6);fwd:
   exit 0
   object 444
 .text;sqc2 $vf5,-6917529027641049088;fwd:
-  msg p.s(3) : Error : Value out of range, "sqc2 $vf5,-6917529027641049088"
+  msg p.s(3) : error: Value out of range, "sqc2 $vf5,-6917529027641049088"
   exit 3
 .text;sqc2 $vf5,-8589934592;fwd:
   exit 0
@@ -332,7 +332,7 @@ abss = 0x10;.text;.set noreorder;lqc2 $vf5,abss($6);fwd:
   exit 0
   object 444
 .text;.set noreorder;sqc2 $vf5,-6917529027641049088;fwd:
-  msg p.s(4) : Error : Value out of range, "sqc2 $vf5,-6917529027641049088"
+  msg p.s(4) : error: Value out of range, "sqc2 $vf5,-6917529027641049088"
   exit 3
 .text;.set noreorder;sqc2 $vf5,-8589934592;fwd:
   exit 0
@@ -347,7 +347,7 @@ abss = 0x10;.text;.set noreorder;lqc2 $vf5,abss($6);fwd:
   exit 0
   object 444
 .text;sqc2 $vf5,-9223372036854775808($6);fwd:
-  msg p.s(3) : Error : Value out of range, "sqc2 $vf5,-9223372036854775808($6)"
+  msg p.s(3) : error: Value out of range, "sqc2 $vf5,-9223372036854775808($6)"
   exit 3
 .text;sqc2 $vf5,-2147483648($6);fwd:
   exit 0
@@ -356,7 +356,7 @@ abss = 0x10;.text;.set noreorder;lqc2 $vf5,abss($6);fwd:
   exit 0
   object 440
 .text;.set noreorder;sqc2 $vf5,-9223372036854775808($6);fwd:
-  msg p.s(4) : Error : Value out of range, "sqc2 $vf5,-9223372036854775808($6)"
+  msg p.s(4) : error: Value out of range, "sqc2 $vf5,-9223372036854775808($6)"
   exit 3
 .text;.set noreorder;sqc2 $vf5,-2147483648($6);fwd:
   exit 0
@@ -632,19 +632,19 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 440
 .text;.set noat;lqc2 $vf5,32768;fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,32768"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,32768"
   exit 3
 .text;.set nomacro;lqc2 $vf5,3;fwd:
   exit 0
   object 440
 .text;.set nomacro;lqc2 $vf5,32768;fwd:
-  msg p.s(4) : Error : Value out of range, "lqc2 $vf5,32768"
+  msg p.s(4) : error: Value out of range, "lqc2 $vf5,32768"
   exit 3
 .text;.set noreorder;.set noat;lqc2 $vf5,3;fwd:
   exit 0
   object 440
 .text;.set noreorder;.set noat;lqc2 $vf5,32768;fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,32768"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,32768"
   exit 3
 .text;lqc2 $vf5,74565($6);fwd:
   exit 0
@@ -656,19 +656,19 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 440
 .text;.set noat;lqc2 $vf5,32768($6);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,32768($6)"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,32768($6)"
   exit 3
 .text;.set nomacro;lqc2 $vf5,3($6);fwd:
   exit 0
   object 440
 .text;.set nomacro;lqc2 $vf5,32768($6);fwd:
-  msg p.s(4) : Error : Value out of range, "lqc2 $vf5,32768($6)"
+  msg p.s(4) : error: Value out of range, "lqc2 $vf5,32768($6)"
   exit 3
 .text;.set noreorder;.set noat;lqc2 $vf5,3($6);fwd:
   exit 0
   object 440
 .text;.set noreorder;.set noat;lqc2 $vf5,32768($6);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,32768($6)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,32768($6)"
   exit 3
 .text;lqc2 $vf5,3($5);fwd:
   exit 0
@@ -680,7 +680,7 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 448
 .text;lqc2 $vf5,4886718345($5);fwd:
-  msg p.s(3) : Error : Value out of range, "lqc2 $vf5,4886718345($5)"
+  msg p.s(3) : error: Value out of range, "lqc2 $vf5,4886718345($5)"
   exit 3
 .text;.set noreorder;lqc2 $vf5,3($5);fwd:
   exit 0
@@ -692,25 +692,25 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 448
 .text;.set noreorder;lqc2 $vf5,4886718345($5);fwd:
-  msg p.s(4) : Error : Value out of range, "lqc2 $vf5,4886718345($5)"
+  msg p.s(4) : error: Value out of range, "lqc2 $vf5,4886718345($5)"
   exit 3
 .text;.set noat;lqc2 $vf5,3($5);fwd:
   exit 0
   object 440
 .text;.set noat;lqc2 $vf5,32768($5);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,32768($5)"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,32768($5)"
   exit 3
 .text;.set nomacro;lqc2 $vf5,3($5);fwd:
   exit 0
   object 440
 .text;.set nomacro;lqc2 $vf5,32768($5);fwd:
-  msg p.s(4) : Error : Value out of range, "lqc2 $vf5,32768($5)"
+  msg p.s(4) : error: Value out of range, "lqc2 $vf5,32768($5)"
   exit 3
 .text;.set noreorder;.set noat;lqc2 $vf5,3($5);fwd:
   exit 0
   object 440
 .text;.set noreorder;.set noat;lqc2 $vf5,32768($5);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,32768($5)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,32768($5)"
   exit 3
 .text;lqc2 $vf5,3($0);fwd:
   exit 0
@@ -722,7 +722,7 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 448
 .text;lqc2 $vf5,4886718345($0);fwd:
-  msg p.s(3) : Error : Value out of range, "lqc2 $vf5,4886718345($0)"
+  msg p.s(3) : error: Value out of range, "lqc2 $vf5,4886718345($0)"
   exit 3
 .text;.set noreorder;lqc2 $vf5,3($0);fwd:
   exit 0
@@ -734,96 +734,96 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 448
 .text;.set noreorder;lqc2 $vf5,4886718345($0);fwd:
-  msg p.s(4) : Error : Value out of range, "lqc2 $vf5,4886718345($0)"
+  msg p.s(4) : error: Value out of range, "lqc2 $vf5,4886718345($0)"
   exit 3
 .text;.set noat;lqc2 $vf5,3($0);fwd:
   exit 0
   object 440
 .text;.set noat;lqc2 $vf5,32768($0);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,32768($0)"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,32768($0)"
   exit 3
 .text;.set nomacro;lqc2 $vf5,3($0);fwd:
   exit 0
   object 440
 .text;.set nomacro;lqc2 $vf5,32768($0);fwd:
-  msg p.s(4) : Error : Value out of range, "lqc2 $vf5,32768($0)"
+  msg p.s(4) : error: Value out of range, "lqc2 $vf5,32768($0)"
   exit 3
 .text;.set noreorder;.set noat;lqc2 $vf5,3($0);fwd:
   exit 0
   object 440
 .text;.set noreorder;.set noat;lqc2 $vf5,32768($0);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,32768($0)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,32768($0)"
   exit 3
 .text;lqc2 $vf5,3($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "lqc2 $vf5,3($1)"
+  msg p.s(3) : warning: Use of AT register, "lqc2 $vf5,3($1)"
   exit 0
   object 440
 .text;lqc2 $vf5,32768($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "lqc2 $vf5,32768($1)"
+  msg p.s(3) : warning: Use of AT register, "lqc2 $vf5,32768($1)"
   exit 0
   object 448
 .text;lqc2 $vf5,74565($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "lqc2 $vf5,74565($1)"
+  msg p.s(3) : warning: Use of AT register, "lqc2 $vf5,74565($1)"
   exit 0
   object 448
 .text;lqc2 $vf5,4886718345($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "lqc2 $vf5,4886718345($1)"
-  msg p.s(3) : Error : Value out of range, "lqc2 $vf5,4886718345($1)"
+  msg p.s(3) : warning: Use of AT register, "lqc2 $vf5,4886718345($1)"
+  msg p.s(3) : error: Value out of range, "lqc2 $vf5,4886718345($1)"
   exit 3
 .text;.set noreorder;lqc2 $vf5,3($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,3($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,3($1)"
   exit 0
   object 440
 .text;.set noreorder;lqc2 $vf5,32768($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,32768($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,32768($1)"
   exit 0
   object 448
 .text;.set noreorder;lqc2 $vf5,74565($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,74565($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,74565($1)"
   exit 0
   object 448
 .text;.set noreorder;lqc2 $vf5,4886718345($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,4886718345($1)"
-  msg p.s(4) : Error : Value out of range, "lqc2 $vf5,4886718345($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,4886718345($1)"
+  msg p.s(4) : error: Value out of range, "lqc2 $vf5,4886718345($1)"
   exit 3
 .text;.set noat;lqc2 $vf5,3($1);fwd:
   exit 0
   object 440
 .text;.set noat;lqc2 $vf5,32768($1);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,32768($1)"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,32768($1)"
   exit 3
 .text;.set nomacro;lqc2 $vf5,3($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,3($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,3($1)"
   exit 0
   object 440
 .text;.set nomacro;lqc2 $vf5,32768($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,32768($1)"
-  msg p.s(4) : Error : Value out of range, "lqc2 $vf5,32768($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,32768($1)"
+  msg p.s(4) : error: Value out of range, "lqc2 $vf5,32768($1)"
   exit 3
 .text;.set noreorder;.set noat;lqc2 $vf5,3($1);fwd:
   exit 0
   object 440
 .text;.set noreorder;.set noat;lqc2 $vf5,32768($1);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,32768($1)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,32768($1)"
   exit 3
 .text;.set noat;lqc2 $vf5,ext;fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,ext"
   exit 3
 .text;.set noat;lqc2 $vf5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000"
   exit 3
 .comm cs,4;.text;.set noat;lqc2 $vf5,cs;fwd:
   exit 0
   object 512
 .data;.word 0;ld:	.word 0;.text;.set noat;lqc2 $vf5,ld;fwd:
-  msg p.s(7) : Error : Assembler does not have AT register available, "lqc2 $vf5,ld"
+  msg p.s(7) : error: Assembler does not have AT register available, "lqc2 $vf5,ld"
   exit 3
 .text;.set nomacro;lqc2 $vf5,ext;fwd:
   exit 0
   object 516
 .text;.set nomacro;lqc2 $vf5,ext+0x8000;fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;lqc2 $vf5,cs;fwd:
   exit 0
@@ -832,35 +832,35 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 584
 .text;.set noreorder;.set noat;lqc2 $vf5,ext;fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,ext"
   exit 3
 .text;.set noreorder;.set noat;lqc2 $vf5,ext+0x8000;fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000"
   exit 3
 .comm cs,4;.text;.set noreorder;.set noat;lqc2 $vf5,cs;fwd:
   exit 0
   object 512
 .data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;lqc2 $vf5,ld;fwd:
-  msg p.s(8) : Error : Assembler does not have AT register available, "lqc2 $vf5,ld"
+  msg p.s(8) : error: Assembler does not have AT register available, "lqc2 $vf5,ld"
   exit 3
 .text;.set noat;lqc2 $vf5,ext($6);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext($6)"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,ext($6)"
   exit 3
 .text;.set noat;lqc2 $vf5,ext+0x8000($6);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($6)"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($6)"
   exit 3
 .comm cs,4;.text;.set noat;lqc2 $vf5,cs($6);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,cs($6)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,cs($6)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noat;lqc2 $vf5,ld($6);fwd:
-  msg p.s(7) : Error : Assembler does not have AT register available, "lqc2 $vf5,ld($6)"
+  msg p.s(7) : error: Assembler does not have AT register available, "lqc2 $vf5,ld($6)"
   exit 3
 .text;.set nomacro;lqc2 $vf5,ext($6);fwd:
   exit 0
   object 516
 .text;.set nomacro;lqc2 $vf5,ext+0x8000($6);fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;lqc2 $vf5,cs($6);fwd:
   exit 0
@@ -869,16 +869,16 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 584
 .text;.set noreorder;.set noat;lqc2 $vf5,ext($6);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext($6)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,ext($6)"
   exit 3
 .text;.set noreorder;.set noat;lqc2 $vf5,ext+0x8000($6);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($6)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($6)"
   exit 3
 .comm cs,4;.text;.set noreorder;.set noat;lqc2 $vf5,cs($6);fwd:
-  msg p.s(6) : Error : Assembler does not have AT register available, "lqc2 $vf5,cs($6)"
+  msg p.s(6) : error: Assembler does not have AT register available, "lqc2 $vf5,cs($6)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;lqc2 $vf5,ld($6);fwd:
-  msg p.s(8) : Error : Assembler does not have AT register available, "lqc2 $vf5,ld($6)"
+  msg p.s(8) : error: Assembler does not have AT register available, "lqc2 $vf5,ld($6)"
   exit 3
 .text;lqc2 $vf5,ext($5);fwd:
   exit 0
@@ -905,23 +905,23 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 600
 .text;.set noat;lqc2 $vf5,ext($5);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext($5)"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,ext($5)"
   exit 3
 .text;.set noat;lqc2 $vf5,ext+0x8000($5);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($5)"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($5)"
   exit 3
 .comm cs,4;.text;.set noat;lqc2 $vf5,cs($5);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,cs($5)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,cs($5)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noat;lqc2 $vf5,ld($5);fwd:
-  msg p.s(7) : Error : Assembler does not have AT register available, "lqc2 $vf5,ld($5)"
+  msg p.s(7) : error: Assembler does not have AT register available, "lqc2 $vf5,ld($5)"
   exit 3
 .text;.set nomacro;lqc2 $vf5,ext($5);fwd:
   exit 0
   object 516
 .text;.set nomacro;lqc2 $vf5,ext+0x8000($5);fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;lqc2 $vf5,cs($5);fwd:
   exit 0
@@ -930,16 +930,16 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 584
 .text;.set noreorder;.set noat;lqc2 $vf5,ext($5);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext($5)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,ext($5)"
   exit 3
 .text;.set noreorder;.set noat;lqc2 $vf5,ext+0x8000($5);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($5)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($5)"
   exit 3
 .comm cs,4;.text;.set noreorder;.set noat;lqc2 $vf5,cs($5);fwd:
-  msg p.s(6) : Error : Assembler does not have AT register available, "lqc2 $vf5,cs($5)"
+  msg p.s(6) : error: Assembler does not have AT register available, "lqc2 $vf5,cs($5)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;lqc2 $vf5,ld($5);fwd:
-  msg p.s(8) : Error : Assembler does not have AT register available, "lqc2 $vf5,ld($5)"
+  msg p.s(8) : error: Assembler does not have AT register available, "lqc2 $vf5,ld($5)"
   exit 3
 .text;lqc2 $vf5,ext($0);fwd:
   exit 0
@@ -966,23 +966,23 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 600
 .text;.set noat;lqc2 $vf5,ext($0);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext($0)"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,ext($0)"
   exit 3
 .text;.set noat;lqc2 $vf5,ext+0x8000($0);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($0)"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($0)"
   exit 3
 .comm cs,4;.text;.set noat;lqc2 $vf5,cs($0);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,cs($0)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,cs($0)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noat;lqc2 $vf5,ld($0);fwd:
-  msg p.s(7) : Error : Assembler does not have AT register available, "lqc2 $vf5,ld($0)"
+  msg p.s(7) : error: Assembler does not have AT register available, "lqc2 $vf5,ld($0)"
   exit 3
 .text;.set nomacro;lqc2 $vf5,ext($0);fwd:
   exit 0
   object 516
 .text;.set nomacro;lqc2 $vf5,ext+0x8000($0);fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;lqc2 $vf5,cs($0);fwd:
   exit 0
@@ -991,89 +991,89 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 584
 .text;.set noreorder;.set noat;lqc2 $vf5,ext($0);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext($0)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,ext($0)"
   exit 3
 .text;.set noreorder;.set noat;lqc2 $vf5,ext+0x8000($0);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($0)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($0)"
   exit 3
 .comm cs,4;.text;.set noreorder;.set noat;lqc2 $vf5,cs($0);fwd:
-  msg p.s(6) : Error : Assembler does not have AT register available, "lqc2 $vf5,cs($0)"
+  msg p.s(6) : error: Assembler does not have AT register available, "lqc2 $vf5,cs($0)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;lqc2 $vf5,ld($0);fwd:
-  msg p.s(8) : Error : Assembler does not have AT register available, "lqc2 $vf5,ld($0)"
+  msg p.s(8) : error: Assembler does not have AT register available, "lqc2 $vf5,ld($0)"
   exit 3
 .text;lqc2 $vf5,ext($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "lqc2 $vf5,ext($1)"
+  msg p.s(3) : warning: Use of AT register, "lqc2 $vf5,ext($1)"
   exit 0
   object 532
 .text;lqc2 $vf5,ext+0x8000($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "lqc2 $vf5,ext+0x8000($1)"
+  msg p.s(3) : warning: Use of AT register, "lqc2 $vf5,ext+0x8000($1)"
   exit 0
   object 532
 .comm cs,4;.text;lqc2 $vf5,cs($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,cs($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,cs($1)"
   exit 0
   object 528
 .data;.word 0;ld:	.word 0;.text;lqc2 $vf5,ld($1);fwd:
-  msg p.s(6) : Warning : Use of AT register, "lqc2 $vf5,ld($1)"
+  msg p.s(6) : warning: Use of AT register, "lqc2 $vf5,ld($1)"
   exit 0
   object 600
 .text;.set noreorder;lqc2 $vf5,ext($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,ext($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,ext($1)"
   exit 0
   object 532
 .text;.set noreorder;lqc2 $vf5,ext+0x8000($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,ext+0x8000($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,ext+0x8000($1)"
   exit 0
   object 532
 .comm cs,4;.text;.set noreorder;lqc2 $vf5,cs($1);fwd:
-  msg p.s(5) : Warning : Use of AT register, "lqc2 $vf5,cs($1)"
+  msg p.s(5) : warning: Use of AT register, "lqc2 $vf5,cs($1)"
   exit 0
   object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;lqc2 $vf5,ld($1);fwd:
-  msg p.s(7) : Warning : Use of AT register, "lqc2 $vf5,ld($1)"
+  msg p.s(7) : warning: Use of AT register, "lqc2 $vf5,ld($1)"
   exit 0
   object 600
 .text;.set noat;lqc2 $vf5,ext($1);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext($1)"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,ext($1)"
   exit 3
 .text;.set noat;lqc2 $vf5,ext+0x8000($1);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($1)"
+  msg p.s(4) : error: Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($1)"
   exit 3
 .comm cs,4;.text;.set noat;lqc2 $vf5,cs($1);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,cs($1)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,cs($1)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noat;lqc2 $vf5,ld($1);fwd:
-  msg p.s(7) : Error : Assembler does not have AT register available, "lqc2 $vf5,ld($1)"
+  msg p.s(7) : error: Assembler does not have AT register available, "lqc2 $vf5,ld($1)"
   exit 3
 .text;.set nomacro;lqc2 $vf5,ext($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,ext($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,ext($1)"
   exit 0
   object 516
 .text;.set nomacro;lqc2 $vf5,ext+0x8000($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,ext+0x8000($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,ext+0x8000($1)"
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;lqc2 $vf5,cs($1);fwd:
-  msg p.s(5) : Warning : Use of AT register, "lqc2 $vf5,cs($1)"
+  msg p.s(5) : warning: Use of AT register, "lqc2 $vf5,cs($1)"
   exit 0
   object 512
 .data;.word 0;ld:	.word 0;.text;.set nomacro;lqc2 $vf5,ld($1);fwd:
-  msg p.s(7) : Warning : Use of AT register, "lqc2 $vf5,ld($1)"
+  msg p.s(7) : warning: Use of AT register, "lqc2 $vf5,ld($1)"
   exit 0
   object 584
 .text;.set noreorder;.set noat;lqc2 $vf5,ext($1);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext($1)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,ext($1)"
   exit 3
 .text;.set noreorder;.set noat;lqc2 $vf5,ext+0x8000($1);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($1)"
+  msg p.s(5) : error: Assembler does not have AT register available, "lqc2 $vf5,ext+0x8000($1)"
   exit 3
 .comm cs,4;.text;.set noreorder;.set noat;lqc2 $vf5,cs($1);fwd:
-  msg p.s(6) : Error : Assembler does not have AT register available, "lqc2 $vf5,cs($1)"
+  msg p.s(6) : error: Assembler does not have AT register available, "lqc2 $vf5,cs($1)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;lqc2 $vf5,ld($1);fwd:
-  msg p.s(8) : Error : Assembler does not have AT register available, "lqc2 $vf5,ld($1)"
+  msg p.s(8) : error: Assembler does not have AT register available, "lqc2 $vf5,ld($1)"
   exit 3
 .text;.set noat;lqc2 $vf5,($6);fwd:
   exit 0
@@ -1115,18 +1115,18 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 440
 .text;lqc2 $vf5,($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "lqc2 $vf5,($1)"
+  msg p.s(3) : warning: Use of AT register, "lqc2 $vf5,($1)"
   exit 0
   object 440
 .text;.set noreorder;lqc2 $vf5,($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,($1)"
   exit 0
   object 440
 .text;.set noat;lqc2 $vf5,($1);fwd:
   exit 0
   object 440
 .text;.set nomacro;lqc2 $vf5,($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "lqc2 $vf5,($1)"
+  msg p.s(4) : warning: Use of AT register, "lqc2 $vf5,($1)"
   exit 0
   object 440
 .text;.set noreorder;.set noat;lqc2 $vf5,($1);fwd:
@@ -1142,19 +1142,19 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 440
 .text;.set noat;sqc2 $vf5,32768;fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,32768"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,32768"
   exit 3
 .text;.set nomacro;sqc2 $vf5,3;fwd:
   exit 0
   object 440
 .text;.set nomacro;sqc2 $vf5,32768;fwd:
-  msg p.s(4) : Error : Value out of range, "sqc2 $vf5,32768"
+  msg p.s(4) : error: Value out of range, "sqc2 $vf5,32768"
   exit 3
 .text;.set noreorder;.set noat;sqc2 $vf5,3;fwd:
   exit 0
   object 440
 .text;.set noreorder;.set noat;sqc2 $vf5,32768;fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,32768"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,32768"
   exit 3
 .text;sqc2 $vf5,74565($6);fwd:
   exit 0
@@ -1166,19 +1166,19 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 440
 .text;.set noat;sqc2 $vf5,32768($6);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,32768($6)"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,32768($6)"
   exit 3
 .text;.set nomacro;sqc2 $vf5,3($6);fwd:
   exit 0
   object 440
 .text;.set nomacro;sqc2 $vf5,32768($6);fwd:
-  msg p.s(4) : Error : Value out of range, "sqc2 $vf5,32768($6)"
+  msg p.s(4) : error: Value out of range, "sqc2 $vf5,32768($6)"
   exit 3
 .text;.set noreorder;.set noat;sqc2 $vf5,3($6);fwd:
   exit 0
   object 440
 .text;.set noreorder;.set noat;sqc2 $vf5,32768($6);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,32768($6)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,32768($6)"
   exit 3
 .text;sqc2 $vf5,3($5);fwd:
   exit 0
@@ -1190,7 +1190,7 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 448
 .text;sqc2 $vf5,4886718345($5);fwd:
-  msg p.s(3) : Error : Value out of range, "sqc2 $vf5,4886718345($5)"
+  msg p.s(3) : error: Value out of range, "sqc2 $vf5,4886718345($5)"
   exit 3
 .text;.set noreorder;sqc2 $vf5,3($5);fwd:
   exit 0
@@ -1202,25 +1202,25 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 448
 .text;.set noreorder;sqc2 $vf5,4886718345($5);fwd:
-  msg p.s(4) : Error : Value out of range, "sqc2 $vf5,4886718345($5)"
+  msg p.s(4) : error: Value out of range, "sqc2 $vf5,4886718345($5)"
   exit 3
 .text;.set noat;sqc2 $vf5,3($5);fwd:
   exit 0
   object 440
 .text;.set noat;sqc2 $vf5,32768($5);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,32768($5)"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,32768($5)"
   exit 3
 .text;.set nomacro;sqc2 $vf5,3($5);fwd:
   exit 0
   object 440
 .text;.set nomacro;sqc2 $vf5,32768($5);fwd:
-  msg p.s(4) : Error : Value out of range, "sqc2 $vf5,32768($5)"
+  msg p.s(4) : error: Value out of range, "sqc2 $vf5,32768($5)"
   exit 3
 .text;.set noreorder;.set noat;sqc2 $vf5,3($5);fwd:
   exit 0
   object 440
 .text;.set noreorder;.set noat;sqc2 $vf5,32768($5);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,32768($5)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,32768($5)"
   exit 3
 .text;sqc2 $vf5,3($0);fwd:
   exit 0
@@ -1232,7 +1232,7 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 448
 .text;sqc2 $vf5,4886718345($0);fwd:
-  msg p.s(3) : Error : Value out of range, "sqc2 $vf5,4886718345($0)"
+  msg p.s(3) : error: Value out of range, "sqc2 $vf5,4886718345($0)"
   exit 3
 .text;.set noreorder;sqc2 $vf5,3($0);fwd:
   exit 0
@@ -1244,96 +1244,96 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 448
 .text;.set noreorder;sqc2 $vf5,4886718345($0);fwd:
-  msg p.s(4) : Error : Value out of range, "sqc2 $vf5,4886718345($0)"
+  msg p.s(4) : error: Value out of range, "sqc2 $vf5,4886718345($0)"
   exit 3
 .text;.set noat;sqc2 $vf5,3($0);fwd:
   exit 0
   object 440
 .text;.set noat;sqc2 $vf5,32768($0);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,32768($0)"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,32768($0)"
   exit 3
 .text;.set nomacro;sqc2 $vf5,3($0);fwd:
   exit 0
   object 440
 .text;.set nomacro;sqc2 $vf5,32768($0);fwd:
-  msg p.s(4) : Error : Value out of range, "sqc2 $vf5,32768($0)"
+  msg p.s(4) : error: Value out of range, "sqc2 $vf5,32768($0)"
   exit 3
 .text;.set noreorder;.set noat;sqc2 $vf5,3($0);fwd:
   exit 0
   object 440
 .text;.set noreorder;.set noat;sqc2 $vf5,32768($0);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,32768($0)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,32768($0)"
   exit 3
 .text;sqc2 $vf5,3($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "sqc2 $vf5,3($1)"
+  msg p.s(3) : warning: Use of AT register, "sqc2 $vf5,3($1)"
   exit 0
   object 440
 .text;sqc2 $vf5,32768($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "sqc2 $vf5,32768($1)"
+  msg p.s(3) : warning: Use of AT register, "sqc2 $vf5,32768($1)"
   exit 0
   object 448
 .text;sqc2 $vf5,74565($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "sqc2 $vf5,74565($1)"
+  msg p.s(3) : warning: Use of AT register, "sqc2 $vf5,74565($1)"
   exit 0
   object 448
 .text;sqc2 $vf5,4886718345($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "sqc2 $vf5,4886718345($1)"
-  msg p.s(3) : Error : Value out of range, "sqc2 $vf5,4886718345($1)"
+  msg p.s(3) : warning: Use of AT register, "sqc2 $vf5,4886718345($1)"
+  msg p.s(3) : error: Value out of range, "sqc2 $vf5,4886718345($1)"
   exit 3
 .text;.set noreorder;sqc2 $vf5,3($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,3($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,3($1)"
   exit 0
   object 440
 .text;.set noreorder;sqc2 $vf5,32768($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,32768($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,32768($1)"
   exit 0
   object 448
 .text;.set noreorder;sqc2 $vf5,74565($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,74565($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,74565($1)"
   exit 0
   object 448
 .text;.set noreorder;sqc2 $vf5,4886718345($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,4886718345($1)"
-  msg p.s(4) : Error : Value out of range, "sqc2 $vf5,4886718345($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,4886718345($1)"
+  msg p.s(4) : error: Value out of range, "sqc2 $vf5,4886718345($1)"
   exit 3
 .text;.set noat;sqc2 $vf5,3($1);fwd:
   exit 0
   object 440
 .text;.set noat;sqc2 $vf5,32768($1);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,32768($1)"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,32768($1)"
   exit 3
 .text;.set nomacro;sqc2 $vf5,3($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,3($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,3($1)"
   exit 0
   object 440
 .text;.set nomacro;sqc2 $vf5,32768($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,32768($1)"
-  msg p.s(4) : Error : Value out of range, "sqc2 $vf5,32768($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,32768($1)"
+  msg p.s(4) : error: Value out of range, "sqc2 $vf5,32768($1)"
   exit 3
 .text;.set noreorder;.set noat;sqc2 $vf5,3($1);fwd:
   exit 0
   object 440
 .text;.set noreorder;.set noat;sqc2 $vf5,32768($1);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,32768($1)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,32768($1)"
   exit 3
 .text;.set noat;sqc2 $vf5,ext;fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,ext"
   exit 3
 .text;.set noat;sqc2 $vf5,ext+0x8000;fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000"
   exit 3
 .comm cs,4;.text;.set noat;sqc2 $vf5,cs;fwd:
   exit 0
   object 512
 .data;.word 0;ld:	.word 0;.text;.set noat;sqc2 $vf5,ld;fwd:
-  msg p.s(7) : Error : Assembler does not have AT register available, "sqc2 $vf5,ld"
+  msg p.s(7) : error: Assembler does not have AT register available, "sqc2 $vf5,ld"
   exit 3
 .text;.set nomacro;sqc2 $vf5,ext;fwd:
   exit 0
   object 516
 .text;.set nomacro;sqc2 $vf5,ext+0x8000;fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sqc2 $vf5,cs;fwd:
   exit 0
@@ -1342,35 +1342,35 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 584
 .text;.set noreorder;.set noat;sqc2 $vf5,ext;fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,ext"
   exit 3
 .text;.set noreorder;.set noat;sqc2 $vf5,ext+0x8000;fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000"
   exit 3
 .comm cs,4;.text;.set noreorder;.set noat;sqc2 $vf5,cs;fwd:
   exit 0
   object 512
 .data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;sqc2 $vf5,ld;fwd:
-  msg p.s(8) : Error : Assembler does not have AT register available, "sqc2 $vf5,ld"
+  msg p.s(8) : error: Assembler does not have AT register available, "sqc2 $vf5,ld"
   exit 3
 .text;.set noat;sqc2 $vf5,ext($6);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext($6)"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,ext($6)"
   exit 3
 .text;.set noat;sqc2 $vf5,ext+0x8000($6);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($6)"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($6)"
   exit 3
 .comm cs,4;.text;.set noat;sqc2 $vf5,cs($6);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,cs($6)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,cs($6)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noat;sqc2 $vf5,ld($6);fwd:
-  msg p.s(7) : Error : Assembler does not have AT register available, "sqc2 $vf5,ld($6)"
+  msg p.s(7) : error: Assembler does not have AT register available, "sqc2 $vf5,ld($6)"
   exit 3
 .text;.set nomacro;sqc2 $vf5,ext($6);fwd:
   exit 0
   object 516
 .text;.set nomacro;sqc2 $vf5,ext+0x8000($6);fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sqc2 $vf5,cs($6);fwd:
   exit 0
@@ -1379,16 +1379,16 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 584
 .text;.set noreorder;.set noat;sqc2 $vf5,ext($6);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext($6)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,ext($6)"
   exit 3
 .text;.set noreorder;.set noat;sqc2 $vf5,ext+0x8000($6);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($6)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($6)"
   exit 3
 .comm cs,4;.text;.set noreorder;.set noat;sqc2 $vf5,cs($6);fwd:
-  msg p.s(6) : Error : Assembler does not have AT register available, "sqc2 $vf5,cs($6)"
+  msg p.s(6) : error: Assembler does not have AT register available, "sqc2 $vf5,cs($6)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;sqc2 $vf5,ld($6);fwd:
-  msg p.s(8) : Error : Assembler does not have AT register available, "sqc2 $vf5,ld($6)"
+  msg p.s(8) : error: Assembler does not have AT register available, "sqc2 $vf5,ld($6)"
   exit 3
 .text;sqc2 $vf5,ext($5);fwd:
   exit 0
@@ -1415,23 +1415,23 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 600
 .text;.set noat;sqc2 $vf5,ext($5);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext($5)"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,ext($5)"
   exit 3
 .text;.set noat;sqc2 $vf5,ext+0x8000($5);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($5)"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($5)"
   exit 3
 .comm cs,4;.text;.set noat;sqc2 $vf5,cs($5);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,cs($5)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,cs($5)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noat;sqc2 $vf5,ld($5);fwd:
-  msg p.s(7) : Error : Assembler does not have AT register available, "sqc2 $vf5,ld($5)"
+  msg p.s(7) : error: Assembler does not have AT register available, "sqc2 $vf5,ld($5)"
   exit 3
 .text;.set nomacro;sqc2 $vf5,ext($5);fwd:
   exit 0
   object 516
 .text;.set nomacro;sqc2 $vf5,ext+0x8000($5);fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sqc2 $vf5,cs($5);fwd:
   exit 0
@@ -1440,16 +1440,16 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 584
 .text;.set noreorder;.set noat;sqc2 $vf5,ext($5);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext($5)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,ext($5)"
   exit 3
 .text;.set noreorder;.set noat;sqc2 $vf5,ext+0x8000($5);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($5)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($5)"
   exit 3
 .comm cs,4;.text;.set noreorder;.set noat;sqc2 $vf5,cs($5);fwd:
-  msg p.s(6) : Error : Assembler does not have AT register available, "sqc2 $vf5,cs($5)"
+  msg p.s(6) : error: Assembler does not have AT register available, "sqc2 $vf5,cs($5)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;sqc2 $vf5,ld($5);fwd:
-  msg p.s(8) : Error : Assembler does not have AT register available, "sqc2 $vf5,ld($5)"
+  msg p.s(8) : error: Assembler does not have AT register available, "sqc2 $vf5,ld($5)"
   exit 3
 .text;sqc2 $vf5,ext($0);fwd:
   exit 0
@@ -1476,23 +1476,23 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 600
 .text;.set noat;sqc2 $vf5,ext($0);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext($0)"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,ext($0)"
   exit 3
 .text;.set noat;sqc2 $vf5,ext+0x8000($0);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($0)"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($0)"
   exit 3
 .comm cs,4;.text;.set noat;sqc2 $vf5,cs($0);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,cs($0)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,cs($0)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noat;sqc2 $vf5,ld($0);fwd:
-  msg p.s(7) : Error : Assembler does not have AT register available, "sqc2 $vf5,ld($0)"
+  msg p.s(7) : error: Assembler does not have AT register available, "sqc2 $vf5,ld($0)"
   exit 3
 .text;.set nomacro;sqc2 $vf5,ext($0);fwd:
   exit 0
   object 516
 .text;.set nomacro;sqc2 $vf5,ext+0x8000($0);fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sqc2 $vf5,cs($0);fwd:
   exit 0
@@ -1501,89 +1501,89 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 584
 .text;.set noreorder;.set noat;sqc2 $vf5,ext($0);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext($0)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,ext($0)"
   exit 3
 .text;.set noreorder;.set noat;sqc2 $vf5,ext+0x8000($0);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($0)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($0)"
   exit 3
 .comm cs,4;.text;.set noreorder;.set noat;sqc2 $vf5,cs($0);fwd:
-  msg p.s(6) : Error : Assembler does not have AT register available, "sqc2 $vf5,cs($0)"
+  msg p.s(6) : error: Assembler does not have AT register available, "sqc2 $vf5,cs($0)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;sqc2 $vf5,ld($0);fwd:
-  msg p.s(8) : Error : Assembler does not have AT register available, "sqc2 $vf5,ld($0)"
+  msg p.s(8) : error: Assembler does not have AT register available, "sqc2 $vf5,ld($0)"
   exit 3
 .text;sqc2 $vf5,ext($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "sqc2 $vf5,ext($1)"
+  msg p.s(3) : warning: Use of AT register, "sqc2 $vf5,ext($1)"
   exit 0
   object 532
 .text;sqc2 $vf5,ext+0x8000($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "sqc2 $vf5,ext+0x8000($1)"
+  msg p.s(3) : warning: Use of AT register, "sqc2 $vf5,ext+0x8000($1)"
   exit 0
   object 532
 .comm cs,4;.text;sqc2 $vf5,cs($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,cs($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,cs($1)"
   exit 0
   object 528
 .data;.word 0;ld:	.word 0;.text;sqc2 $vf5,ld($1);fwd:
-  msg p.s(6) : Warning : Use of AT register, "sqc2 $vf5,ld($1)"
+  msg p.s(6) : warning: Use of AT register, "sqc2 $vf5,ld($1)"
   exit 0
   object 600
 .text;.set noreorder;sqc2 $vf5,ext($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,ext($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,ext($1)"
   exit 0
   object 532
 .text;.set noreorder;sqc2 $vf5,ext+0x8000($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,ext+0x8000($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,ext+0x8000($1)"
   exit 0
   object 532
 .comm cs,4;.text;.set noreorder;sqc2 $vf5,cs($1);fwd:
-  msg p.s(5) : Warning : Use of AT register, "sqc2 $vf5,cs($1)"
+  msg p.s(5) : warning: Use of AT register, "sqc2 $vf5,cs($1)"
   exit 0
   object 528
 .data;.word 0;ld:	.word 0;.text;.set noreorder;sqc2 $vf5,ld($1);fwd:
-  msg p.s(7) : Warning : Use of AT register, "sqc2 $vf5,ld($1)"
+  msg p.s(7) : warning: Use of AT register, "sqc2 $vf5,ld($1)"
   exit 0
   object 600
 .text;.set noat;sqc2 $vf5,ext($1);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext($1)"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,ext($1)"
   exit 3
 .text;.set noat;sqc2 $vf5,ext+0x8000($1);fwd:
-  msg p.s(4) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($1)"
+  msg p.s(4) : error: Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($1)"
   exit 3
 .comm cs,4;.text;.set noat;sqc2 $vf5,cs($1);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,cs($1)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,cs($1)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noat;sqc2 $vf5,ld($1);fwd:
-  msg p.s(7) : Error : Assembler does not have AT register available, "sqc2 $vf5,ld($1)"
+  msg p.s(7) : error: Assembler does not have AT register available, "sqc2 $vf5,ld($1)"
   exit 3
 .text;.set nomacro;sqc2 $vf5,ext($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,ext($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,ext($1)"
   exit 0
   object 516
 .text;.set nomacro;sqc2 $vf5,ext+0x8000($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,ext+0x8000($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,ext+0x8000($1)"
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .comm cs,4;.text;.set nomacro;sqc2 $vf5,cs($1);fwd:
-  msg p.s(5) : Warning : Use of AT register, "sqc2 $vf5,cs($1)"
+  msg p.s(5) : warning: Use of AT register, "sqc2 $vf5,cs($1)"
   exit 0
   object 512
 .data;.word 0;ld:	.word 0;.text;.set nomacro;sqc2 $vf5,ld($1);fwd:
-  msg p.s(7) : Warning : Use of AT register, "sqc2 $vf5,ld($1)"
+  msg p.s(7) : warning: Use of AT register, "sqc2 $vf5,ld($1)"
   exit 0
   object 584
 .text;.set noreorder;.set noat;sqc2 $vf5,ext($1);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext($1)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,ext($1)"
   exit 3
 .text;.set noreorder;.set noat;sqc2 $vf5,ext+0x8000($1);fwd:
-  msg p.s(5) : Error : Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($1)"
+  msg p.s(5) : error: Assembler does not have AT register available, "sqc2 $vf5,ext+0x8000($1)"
   exit 3
 .comm cs,4;.text;.set noreorder;.set noat;sqc2 $vf5,cs($1);fwd:
-  msg p.s(6) : Error : Assembler does not have AT register available, "sqc2 $vf5,cs($1)"
+  msg p.s(6) : error: Assembler does not have AT register available, "sqc2 $vf5,cs($1)"
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noreorder;.set noat;sqc2 $vf5,ld($1);fwd:
-  msg p.s(8) : Error : Assembler does not have AT register available, "sqc2 $vf5,ld($1)"
+  msg p.s(8) : error: Assembler does not have AT register available, "sqc2 $vf5,ld($1)"
   exit 3
 .text;.set noat;sqc2 $vf5,($6);fwd:
   exit 0
@@ -1625,18 +1625,18 @@ abss = 0x10;.text;.set noreorder;sqc2 $vf5,abss($6);fwd:
   exit 0
   object 440
 .text;sqc2 $vf5,($1);fwd:
-  msg p.s(3) : Warning : Use of AT register, "sqc2 $vf5,($1)"
+  msg p.s(3) : warning: Use of AT register, "sqc2 $vf5,($1)"
   exit 0
   object 440
 .text;.set noreorder;sqc2 $vf5,($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,($1)"
   exit 0
   object 440
 .text;.set noat;sqc2 $vf5,($1);fwd:
   exit 0
   object 440
 .text;.set nomacro;sqc2 $vf5,($1);fwd:
-  msg p.s(4) : Warning : Use of AT register, "sqc2 $vf5,($1)"
+  msg p.s(4) : warning: Use of AT register, "sqc2 $vf5,($1)"
   exit 0
   object 440
 .text;.set noreorder;.set noat;sqc2 $vf5,($1);fwd:

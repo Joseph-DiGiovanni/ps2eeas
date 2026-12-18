@@ -51,40 +51,40 @@
   object 504
 beq $2,$3,L1;.word q-w
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 b L1;.word q-w;b L2
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 .word q-w;b L1;.word q-w
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 b L1;.word x+0x123456789
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Value out of range
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Value out of range
   exit 3
 b L1;lui $2,%hi(z)
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Could not pair all HI relocs with LOs
   exit 3
 b L1;.section .foo;.word q-w
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 .word q-w;.section .foo;b L1
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 .comm s,8;sd $4,s;.sbss;.globl s;.word 0
   exit 0
@@ -97,12 +97,12 @@ b L1;.section .foo;.word q-w
   object 568
 .word q-w;.sbss;.word 0
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 bgeu $4,3,L1;.word q-w
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 .comm s,8;.globl s;lw $2,s;.sbss;.word 0
   exit 0
@@ -123,10 +123,10 @@ bgeu $4,3,L1;.word q-w
   exit 0
   object 628
 .comm s,4;.globl s;lw $2,%gp_rel(s)($gp);.sbss;.word 0
-  msg p.s(4) : Error : Error in binary constant, "lw $2,%gp_rel(s)($gp)"
+  msg p.s(4) : error: Error in binary constant, "lw $2,%gp_rel(s)($gp)"
   exit 3
 .comm s,4;.globl s;addiu $2,$gp,%gp_rel(s);.sbss;.word 0
-  msg p.s(4) : Error : Error in binary constant, "addiu $2,$gp,%gp_rel(s)"
+  msg p.s(4) : error: Error in binary constant, "addiu $2,$gp,%gp_rel(s)"
   exit 3
 .comm s,4;.globl s;la $2,s;.sbss;.word 0
   exit 0

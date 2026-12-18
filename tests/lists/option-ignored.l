@@ -17,14 +17,14 @@ nop
   exit 0
   object 420
 nop
-  msg (COMMAND LINE) : Error : Error in command line option "-MM -o p.o p.s"
+  msg (COMMAND LINE) : error: Error in command line option "-MM -o p.o p.s"
   exit 3
 nop
-  msg (COMMAND LINE) : Error : Error in command line option "-Mx -o p.o p.s"
+  msg (COMMAND LINE) : error: Error in command line option "-Mx -o p.o p.s"
   exit 3
 nop
-  msg (COMMAND LINE) : Error : Error in command line option "-m -o p.o p.s"
+  msg (COMMAND LINE) : error: Error in command line option "-m -o p.o p.s"
   exit 3
 nop
-  msg (COMMAND LINE) : Error : Error in command line option "-wx -o p.o p.s"
+  msg (COMMAND LINE) : error: Error in command line option "-wx -o p.o p.s"
   exit 3

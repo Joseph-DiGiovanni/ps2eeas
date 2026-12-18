@@ -15,7 +15,7 @@ f:;nop;b f;nop
   object 464
 b ext;nop
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 nop;$L1:;nop;jal $L1;nop
   exit 0
@@ -82,7 +82,7 @@ f:;.word f+4;.word 0
   object 440
 .half ext;.byte ext
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 .dword ext
   exit 0
@@ -109,7 +109,7 @@ lui $2,%hi(ext);lui $3,%hi(ext2);addiu $3,$3,%lo(ext2);addiu $2,$2,%lo(ext)
   exit 0
   object 552
 lw $2,%gp_rel(ext)($gp)
-  msg p.s(2) : Error : Error in binary constant, "lw $2,%gp_rel(ext)($gp)"
+  msg p.s(2) : error: Error in binary constant, "lw $2,%gp_rel(ext)($gp)"
   exit 3
 lw $2,ext($gp)
   exit 0

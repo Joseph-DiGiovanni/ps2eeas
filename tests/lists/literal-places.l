@@ -14,7 +14,7 @@
   exit 0
   object 500
 .set nomacro;.lit4;li.s $f0,1
-  msg p.s(4) : Error : Macro expansion is disabled, "li.s"
+  msg p.s(4) : error: Macro expansion is disabled, "li.s"
   exit 3
 .lit4;li.s $f0,1
   exit 0
@@ -36,15 +36,15 @@
   object 552
 .set noat;.set noreorder;.lit4;b x;li.s $f0,1
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 .set noat;.set noreorder;b x;li.s $f0,1
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 .set noat;.set noreorder;.lit8;b x;li.d $f0,1
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 .set noat;.lit4;li.s $f0,1;1:li.s $f1,2
   exit 0

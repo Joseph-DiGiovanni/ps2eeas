@@ -41,16 +41,16 @@ li $2,'abcdefghi'%256
   exit 0
   object 424
 .word '\377\377\377\377\377\377\377\377\377'-'\377\377\377\377\377\377\377\377\377'
-  msg p.s(2) : Error : Value out of range, ".word '\377\377\377\377\377\377\377\377\377'-'\377\377\377\377\377\377\377\377\377'"
+  msg p.s(2) : error: Value out of range, ".word '\377\377\377\377\377\377\377\377\377'-'\377\377\377\377\377\377\377\377\377'"
   exit 3
 li $2,'\377\377\377\377\377\377\377\377\377'-'\377\377\377\377\377\377\377\377\377'
-  msg p.s(2) : Error : Value out of range, "li $2,'\377\377\377\377\377\377\377\377\377'-'\377\377\377\377\377\377\377\377\377'"
+  msg p.s(2) : error: Value out of range, "li $2,'\377\377\377\377\377\377\377\377\377'-'\377\377\377\377\377\377\377\377\377'"
   exit 3
 .word 'abcdefghi'*0
   exit 0
   object 420
 .word -'abcdefghi'+'abcdefghi'
-  msg p.s(2) : Error : Value out of range, ".word -'abcdefghi'+'abcdefghi'"
+  msg p.s(2) : error: Value out of range, ".word -'abcdefghi'+'abcdefghi'"
   exit 3
 .word ('abcdefghi'<'abcdefghj')
   exit 0

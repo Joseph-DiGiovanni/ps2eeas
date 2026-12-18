@@ -44,8 +44,8 @@ nop;nop;.ent f;f: nop;.end f
   exit 0
   object 836
 .ent f;f: nop;nop;.ent g;g: nop;.end g;nop;.end f
-  msg p.s(5) : Error : Missing .end directive for previous .ent, ".ent g"
-  msg p.s(7) : Error : .end name does not match preceding .ent name, ".end g"
+  msg p.s(5) : error: Missing .end directive for previous .ent, ".ent g"
+  msg p.s(7) : error: .end name does not match preceding .ent name, ".end g"
   exit 3
 .globl f;.ent f;f: nop;.end f
   exit 0

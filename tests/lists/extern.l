@@ -8,7 +8,7 @@
   exit 0
   object 492
 .extern x,4;x:;nop
-  msg p.s(3) : Warning : Symbol x previously assumed to be in section .sbss, "x:"
+  msg p.s(3) : warning: Symbol x previously assumed to be in section .sbss, "x:"
   exit 0
   object 436
 .extern x;x:;nop
@@ -30,19 +30,19 @@ x:;nop;.extern x,4
   exit 0
   object 368
 .extern x 4
-  msg p.s(2) : Error : Unexpected text at end of line, ".extern x 4"
+  msg p.s(2) : error: Unexpected text at end of line, ".extern x 4"
   exit 3
 .extern x,
-  msg p.s(2) : Error : Unexpected end of line in expression, ".extern x,"
+  msg p.s(2) : error: Unexpected end of line in expression, ".extern x,"
   exit 3
 .extern 4
-  msg p.s(2) : Error : Illegal name specified, ".extern 4"
+  msg p.s(2) : error: Illegal name specified, ".extern 4"
   exit 3
 .extern
-  msg p.s(2) : Error : Illegal name specified, ".extern"
+  msg p.s(2) : error: Illegal name specified, ".extern"
   exit 3
 .extern x,y
-  msg p.s(2) : Error : Constant integer expression required, ".extern x,y"
+  msg p.s(2) : error: Constant integer expression required, ".extern x,y"
   exit 3
 .extern x,-1
   exit 0

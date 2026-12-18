@@ -8,13 +8,13 @@
   exit 0
   object 424
 .irp x,1,2,3;.endr;.word \\x
-  msg p.s(4) : Error : Syntax error in expression, ".word \3"
+  msg p.s(4) : error: Syntax error in expression, ".word \3"
   exit 3
 .irp x,1,2,3;.endr;.word 1
   exit 0
   object 420
 .rept 4;x: .endr
-  msg p.s(3) : Error : Label x multiply defined, "x: .endr"
+  msg p.s(3) : error: Label x multiply defined, "x: .endr"
   exit 3
 .rept 4;1:;.endr; b 1b
   exit 0

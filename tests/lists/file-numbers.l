@@ -47,148 +47,148 @@ a1=t1+0;li $2,100|a1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1
   exit 0
   object 404
 t=(x)+1;x=5;z=z+1;.file 1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=(x)+1;x=5;z=z+1;.file 1;.word t
   msg Second pass... patching
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop.
   exit 3
 t=(x)+1;x=5;z=z+1;.file 1;.file 1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=(x)+1;x=5;.file 1;z=z+1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=(x)+1;x=5;.file 1;.file 1;.word t
   exit 0
   object 400
 t=(x)+1;.file 1;x=5;z=z+1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=(x)+1;x=5;.word t;z=z+1;.file 1;.file 1;.word t
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=(x)+1;x=5;.word t;z=z+1;.word z;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word z"
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word t"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".word t"
   exit 3
 t=(x)+1;x=5;z=z+1;.file 1;.word t;.word t
   msg Second pass... patching
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop.
   exit 3
 z=z+1;t=(x)+1;x=5;.file 1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word t"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".word t"
   exit 3
 z=z+1;t=(x)+1;x=5;.file 1;.word t
   msg Second pass... patching
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop.
   exit 3
 z=z+1;t=(x)+1;x=5;.word z;.file 1;.word t
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word z"
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word t"
+  msg p.s(5) : error: Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".word t"
   exit 3
 t=5;z=z+1;.file 1;.file 1;.word t
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(5) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=x;x=5;z=z+1;.file 1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=x;x=5;z=z+1;.file 1;.word t
   msg Second pass... patching
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop.
   exit 3
 t=x+1;x=5;z=z+1;.file 1;.file 1;.word x
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=x+1;x=5;z=z+1;.file 1;.file 1;u=6;.word u
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=x+1;x=5;z=z+1;.file 1;.file 1;u=7+q;q=1;.word u
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
-  msg p.s(9) : Error : Expression is self-referencing. In infinite loop., ".word u"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(9) : error: Expression is self-referencing. In infinite loop., ".word u"
   exit 3
 y=a+1;.word y+1;a=5;.file 1 "";.file 2 "";u=y
   exit 0
   object 400
 y=a+1;.word y+1;a=5;foo=foo2+9;.file 1 "";.file 2 "";u=y
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.file 1 "";.file 2 "";u=y+1
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.file 1 "";.file 2 "";.word y
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.file 1 "";.file 2 "";li $2,y
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.file 1 "";.file 2 "";u=1
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.file 1 "";.file 2 "";.file 3 "";u=y
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
-  msg p.s(8) : Error : Failed to evaluate "y", ".file 3 """
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
+  msg p.s(8) : error: Failed to evaluate "y", ".file 3 """
   exit 3
 y=a+1;.word y+1;a=5;.file 1 "";.file 2 "";u=y;.word u
   exit 0
   object 404
 y=a+1;.word y+1;a=5;addu=foo+9;.word 3;.file 1 "";.file 2 "";u=y
-  msg p.s(8) : Error : Failed to evaluate "addu", ".file 2 """
+  msg p.s(8) : error: Failed to evaluate "addu", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.word 3+4+5;.file 1 "";.file 2 "";u=y
-  msg p.s(8) : Error : Failed to evaluate "addu", ".file 2 """
+  msg p.s(8) : error: Failed to evaluate "addu", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.file 1 "";.word 3+4;.file 2 "";u=y
-  msg p.s(8) : Error : Failed to evaluate "addu", ".file 2 """
+  msg p.s(8) : error: Failed to evaluate "addu", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;w=foo+foo+9;.file 1 "";.file 2 "";u=y
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "u=y"
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., "u=y"
   exit 3
 y=a+1;.word y+1;a=5;w=foo;.file 1 "";.file 2 "";u=y
   exit 0
   object 420
 y=a+1;.word y+1;w=foo+9;.file 1 "";.file 2 "";u=y
-  msg p.s(6) : Error : Failed to evaluate "y", ".file 2 """
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "u=y"
+  msg p.s(6) : error: Failed to evaluate "y", ".file 2 """
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., "u=y"
   exit 3
 y=a+1;.word y+1;a=5;u=y;.word u
   exit 0
   object 424
 y=a+1;.word y+1;a=5;w=foo+9;u=y;.word u
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "u=y"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., "u=y"
   exit 3
 y=a+1;.word y+1;a=5;w=foo+9;.word y
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word y"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".word y"
   exit 3
 x=y+4;y=1;.word x;z=z+1;.file 1 "";.file 2 "";.word x
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".file 2 """
   exit 3
 x=y+4;y=1;.word x;z=z+1;.word z;.file 1 "";.word x;.file 2 "";.word x
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word z"
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word x"
-  msg p.s(9) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
-  msg p.s(10) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(9) : error: Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(10) : error: Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 z=z+1;x=y+4;y=1;.word x;.file 1 "";.file 2 "";.word x
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 x=y;y=1;.word x;z=z+1;.file 1 "";.file 2 "";.word x
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".file 2 """
   exit 3
 x=y;y=1;w=x+1;.word w;z=z+1;.file 1 "";.file 2 "";.word w,x
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".file 2 """
   exit 3
 .file 1 "";x=y+4;y=1;.word x;z=z+1;.file 2 "";.word x;.file 3 "";.word x
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
-  msg p.s(9) : Error : Expression is self-referencing. In infinite loop., ".file 3 """
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(9) : error: Expression is self-referencing. In infinite loop., ".file 3 """
   exit 3
 .file 1 "";x=y+4;y=1;z=z+1;.file 2 "";.word x;.file 3 "";.word x
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 3 """
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".file 3 """
   exit 3
 x=y+4;.word x+1;y=1;.file 1 "";.file 2 "";y=2;.word x
   exit 0
@@ -213,12 +213,12 @@ x=y;.word x-y;.file 1 "";y=1;.file 2 "";y=2;.word x-y
   object 404
 x=y;addiu $2,$3,x;.file 1 "";y=1;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 408
 x=y;lw $2,x($3);.file 1 "";y=1;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 408
 x=y;.byte x;.half x;.dword x;.file 1 "";y=1;.file 2 "";y=2
@@ -226,7 +226,7 @@ x=y;.byte x;.half x;.dword x;.file 1 "";y=1;.file 2 "";y=2
   object 412
 x=y;la $2,x;.file 1 "";y=1;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 404
 x=y;.word %lo(x);.file 1 "";y=1;.file 2 "";y=2
@@ -234,7 +234,7 @@ x=y;.word %lo(x);.file 1 "";y=1;.file 2 "";y=2
   object 400
 x=y;b x;.file 1 "";y=1;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.file 1 "";y=.;.file 2 "";nop
   exit 0
@@ -253,7 +253,7 @@ x=y;.word x;.file 1 "";y=1.5;.file 2 "";y=2
   object 400
 x=y;.word x;.file 1 "";y=$3;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.globl x;.file 1 "";y=1;.file 2 "";y=2
   exit 0
@@ -271,26 +271,26 @@ y=1;x=y;.word x;.file 1 "";.file 2 "";y=2
   exit 0
   object 400
 x=y;.word 3;.file 1 "";y=$3;.file 2 "";z=z+1;.word z;addu $2,$3,x
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 x=y;y=$3;addu $2,$3,x;.file 1 "";.file 2 "";z=z+1;.word z;addu $2,$3,x
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 x=y;.word 3;.file 1 "";y=$3;.file 2 "";z=z+1;.word z;.word x
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 x=y;w=x;.word w;.file 1 "";y=$3;.file 2 "";y=2;addu $2,$3,w
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 x=y;addiu $2,$3,x;.file 1 "";y=$3;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x+1;.file 1 "";y=$3;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.file 1 "";y=$3;y=2;.file 2 ""
   exit 0
@@ -344,148 +344,148 @@ a1=t1+0;li $2,100|a1;.file 3 "";t1=7;.file 1 "";t1=t9&t1;t9=1
   exit 0
   object 404
 t=(x)+1;x=5;z=z+1;.file 1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=(x)+1;x=5;z=z+1;.file 1;.word t
   msg Second pass... patching
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop.
   exit 3
 t=(x)+1;x=5;z=z+1;.file 1;.file 1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=(x)+1;x=5;.file 1;z=z+1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=(x)+1;x=5;.file 1;.file 1;.word t
   exit 0
   object 400
 t=(x)+1;.file 1;x=5;z=z+1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=(x)+1;x=5;.word t;z=z+1;.file 1;.file 1;.word t
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=(x)+1;x=5;.word t;z=z+1;.word z;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word z"
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word t"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".word t"
   exit 3
 t=(x)+1;x=5;z=z+1;.file 1;.word t;.word t
   msg Second pass... patching
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop.
   exit 3
 z=z+1;t=(x)+1;x=5;.file 1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word t"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".word t"
   exit 3
 z=z+1;t=(x)+1;x=5;.file 1;.word t
   msg Second pass... patching
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop.
   exit 3
 z=z+1;t=(x)+1;x=5;.word z;.file 1;.word t
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word z"
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".word t"
+  msg p.s(5) : error: Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".word t"
   exit 3
 t=5;z=z+1;.file 1;.file 1;.word t
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(5) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=x;x=5;z=z+1;.file 1;.file 1;.word t
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=x;x=5;z=z+1;.file 1;.word t
   msg Second pass... patching
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop.
   exit 3
 t=x+1;x=5;z=z+1;.file 1;.file 1;.word x
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=x+1;x=5;z=z+1;.file 1;.file 1;u=6;.word u
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
   exit 3
 t=x+1;x=5;z=z+1;.file 1;.file 1;u=7+q;q=1;.word u
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 1"
-  msg p.s(9) : Error : Expression is self-referencing. In infinite loop., ".word u"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 1"
+  msg p.s(9) : error: Expression is self-referencing. In infinite loop., ".word u"
   exit 3
 y=a+1;.word y+1;a=5;.file 1 "";.file 2 "";u=y
   exit 0
   object 400
 y=a+1;.word y+1;a=5;foo=foo2+9;.file 1 "";.file 2 "";u=y
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.file 1 "";.file 2 "";u=y+1
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.file 1 "";.file 2 "";.word y
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.file 1 "";.file 2 "";li $2,y
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.file 1 "";.file 2 "";u=1
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.file 1 "";.file 2 "";.file 3 "";u=y
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
-  msg p.s(8) : Error : Failed to evaluate "y", ".file 3 """
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
+  msg p.s(8) : error: Failed to evaluate "y", ".file 3 """
   exit 3
 y=a+1;.word y+1;a=5;.file 1 "";.file 2 "";u=y;.word u
   exit 0
   object 404
 y=a+1;.word y+1;a=5;addu=foo+9;.word 3;.file 1 "";.file 2 "";u=y
-  msg p.s(8) : Error : Failed to evaluate "addu", ".file 2 """
+  msg p.s(8) : error: Failed to evaluate "addu", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.word 3+4+5;.file 1 "";.file 2 "";u=y
-  msg p.s(8) : Error : Failed to evaluate "addu", ".file 2 """
+  msg p.s(8) : error: Failed to evaluate "addu", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;addu=foo+9;.file 1 "";.word 3+4;.file 2 "";u=y
-  msg p.s(8) : Error : Failed to evaluate "addu", ".file 2 """
+  msg p.s(8) : error: Failed to evaluate "addu", ".file 2 """
   exit 3
 y=a+1;.word y+1;a=5;w=foo+foo+9;.file 1 "";.file 2 "";u=y
-  msg p.s(7) : Error : Failed to evaluate "y", ".file 2 """
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., "u=y"
+  msg p.s(7) : error: Failed to evaluate "y", ".file 2 """
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., "u=y"
   exit 3
 y=a+1;.word y+1;a=5;w=foo;.file 1 "";.file 2 "";u=y
   exit 0
   object 420
 y=a+1;.word y+1;w=foo+9;.file 1 "";.file 2 "";u=y
-  msg p.s(6) : Error : Failed to evaluate "y", ".file 2 """
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., "u=y"
+  msg p.s(6) : error: Failed to evaluate "y", ".file 2 """
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., "u=y"
   exit 3
 y=a+1;.word y+1;a=5;u=y;.word u
   exit 0
   object 424
 y=a+1;.word y+1;a=5;w=foo+9;u=y;.word u
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "u=y"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., "u=y"
   exit 3
 y=a+1;.word y+1;a=5;w=foo+9;.word y
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word y"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".word y"
   exit 3
 x=y+4;y=1;.word x;z=z+1;.file 1 "";.file 2 "";.word x
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".file 2 """
   exit 3
 x=y+4;y=1;.word x;z=z+1;.word z;.file 1 "";.word x;.file 2 "";.word x
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word z"
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word x"
-  msg p.s(9) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
-  msg p.s(10) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(9) : error: Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(10) : error: Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 z=z+1;x=y+4;y=1;.word x;.file 1 "";.file 2 "";.word x
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word x"
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 x=y;y=1;.word x;z=z+1;.file 1 "";.file 2 "";.word x
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".file 2 """
   exit 3
 x=y;y=1;w=x+1;.word w;z=z+1;.file 1 "";.file 2 "";.word w,x
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".file 2 """
   exit 3
 .file 1 "";x=y+4;y=1;.word x;z=z+1;.file 2 "";.word x;.file 3 "";.word x
-  msg p.s(7) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
-  msg p.s(9) : Error : Expression is self-referencing. In infinite loop., ".file 3 """
+  msg p.s(7) : error: Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(9) : error: Expression is self-referencing. In infinite loop., ".file 3 """
   exit 3
 .file 1 "";x=y+4;y=1;z=z+1;.file 2 "";.word x;.file 3 "";.word x
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 3 """
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".file 3 """
   exit 3
 x=y+4;.word x+1;y=1;.file 1 "";.file 2 "";y=2;.word x
   exit 0
@@ -510,12 +510,12 @@ x=y;.word x-y;.file 1 "";y=1;.file 2 "";y=2;.word x-y
   object 404
 x=y;addiu $2,$3,x;.file 1 "";y=1;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 408
 x=y;lw $2,x($3);.file 1 "";y=1;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 408
 x=y;.byte x;.half x;.dword x;.file 1 "";y=1;.file 2 "";y=2
@@ -523,7 +523,7 @@ x=y;.byte x;.half x;.dword x;.file 1 "";y=1;.file 2 "";y=2
   object 412
 x=y;la $2,x;.file 1 "";y=1;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(3) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 404
 x=y;.word %lo(x);.file 1 "";y=1;.file 2 "";y=2
@@ -531,7 +531,7 @@ x=y;.word %lo(x);.file 1 "";y=1;.file 2 "";y=2
   object 400
 x=y;b x;.file 1 "";y=1;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.file 1 "";y=.;.file 2 "";nop
   exit 0
@@ -550,7 +550,7 @@ x=y;.word x;.file 1 "";y=1.5;.file 2 "";y=2
   object 400
 x=y;.word x;.file 1 "";y=$3;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.globl x;.file 1 "";y=1;.file 2 "";y=2
   exit 0
@@ -568,32 +568,32 @@ y=1;x=y;.word x;.file 1 "";.file 2 "";y=2
   exit 0
   object 400
 x=y;.word 3;.file 1 "";y=$3;.file 2 "";z=z+1;.word z;addu $2,$3,x
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 x=y;y=$3;addu $2,$3,x;.file 1 "";.file 2 "";z=z+1;.word z;addu $2,$3,x
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 x=y;.word 3;.file 1 "";y=$3;.file 2 "";z=z+1;.word z;.word x
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".word z"
   exit 3
 x=y;w=x;.word w;.file 1 "";y=$3;.file 2 "";y=2;addu $2,$3,w
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 x=y;addiu $2,$3,x;.file 1 "";y=$3;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x+1;.file 1 "";y=$3;.file 2 "";y=2
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=y;.word x;.file 1 "";y=$3;y=2;.file 2 ""
   exit 0
   object 400
 x=y;y=$3;addu $2,$3,x;z=z+1;.word z;.file 1 "";.file 2 "";addu $2,$3,x
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word z"
-  msg p.s(8) : Error : Expression is self-referencing. In infinite loop., ".file 2 """
-  msg p.s(9) : Error : Expression is self-referencing. In infinite loop., "addu $2,$3,x"
+  msg p.s(6) : error: Expression is self-referencing. In infinite loop., ".word z"
+  msg p.s(8) : error: Expression is self-referencing. In infinite loop., ".file 2 """
+  msg p.s(9) : error: Expression is self-referencing. In infinite loop., "addu $2,$3,x"
   exit 3

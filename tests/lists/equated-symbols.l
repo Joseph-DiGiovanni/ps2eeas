@@ -18,11 +18,11 @@ _f:;nop;f=_f;.word f
   object 496
 _f:;nop;f=_f+4;.word f
   msg Second pass... patching
-  msg p.s(5) : Error : Failed to evaluate "f"
+  msg p.s(5) : error: Failed to evaluate "f"
   exit 3
 _f:;nop;f=_f+4
   msg Second pass... patching
-  msg p.s(5) : Error : Failed to evaluate "f"
+  msg p.s(5) : error: Failed to evaluate "f"
   exit 3
 f=_f;jal f
   exit 0
@@ -46,7 +46,7 @@ _f:;nop;f=_f;g=f;jal g
   exit 0
   object 500
 _f:;nop;.set f,_f;jal f
-  msg p.s(4) : Error : Unrecognised option in .set directive, ".set f,_f"
+  msg p.s(4) : error: Unrecognised option in .set directive, ".set f,_f"
   exit 3
 _f:;nop;.equ f,_f;jal f
   exit 0

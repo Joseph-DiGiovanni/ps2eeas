@@ -2,7 +2,7 @@
 
    A message names the source file and line and quotes the statement:
 
-       FILE(LINE) : Error : TEXT, "STATEMENT"
+       FILE(LINE) : error: TEXT, "STATEMENT"
 
    Nothing is printed while the assembly goes well.  The banner and the
    progress lines ("First pass...", "Second pass... patching") are held
@@ -49,7 +49,7 @@ void msg_error_noquote(const char *fmt, ...);
 /* Called before msg_error reports, if set: messages a statement holds
    back come out (or are dropped) before its error. */
 extern void (*msg_before_error)(void);
-/* An error of the command line: "(COMMAND LINE) : Error : TEXT". */
+/* An error of the command line: "(COMMAND LINE) : error: TEXT". */
 void msg_cmdline_error(const char *fmt, ...);
 /* An error at POS quoting QUOTE (NULL: no quote). */
 void msg_error_at(struct srcpos pos, const char *quote, const char *fmt, ...);

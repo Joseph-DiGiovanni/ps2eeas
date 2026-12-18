@@ -2,31 +2,31 @@
   msg [b]
   msg [
   msg [' '' ']
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,"";.irep a,b,\y,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,' ';.irp a\y\y,b;.print "[\a]";.endr;.endr
   msg [\a]
-  msg p.s(3) : Error : Expected comma after name, ".irp a' '' ',b"
-  msg p.s(6) : Error : Unexpected .endr, ".endr"
+  msg p.s(3) : error: Expected comma after name, ".irp a' '' ',b"
+  msg p.s(6) : error: Unexpected .endr, ".endr"
   exit 3
 .irp y," ";.irp a,\y ;.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irpc y,x z;.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
   msg [
   msg [
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y, ;.irpc a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [\]
@@ -37,7 +37,7 @@
   object 352
 .irp y,"";.irp a,"b\y\y";.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,"";.irp a,"b,\y;.print "[\a]";.endr;.endr
   exit 0
@@ -50,7 +50,7 @@
 .irp y,"";.irp a,b\y\y,c;.print "[\a]";.endr;.endr
   msg [b
   msg [c]
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "[b"
+  msg p.s(4) : error: Unexpected text at end of line, ".print "[b"
   exit 3
 .irp y, ;.irep a,,\y ;.print "[\a]";.endr;.endr
   msg []
@@ -64,8 +64,8 @@
   object 352
 .irp y,' ';.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
   msg [\a]
-  msg p.s(3) : Error : Expected comma after name, ".irp a ' '' ',b,,' '' '' '"
-  msg p.s(6) : Error : Unexpected .endr, ".endr"
+  msg p.s(3) : error: Expected comma after name, ".irp a ' '' ',b,,' '' '' '"
+  msg p.s(6) : error: Unexpected .endr, ".endr"
   exit 3
 .irpc y,x z;.irep a,b,\y,\y ;.print "[\a]";.endr;.endr
   msg [b]
@@ -84,9 +84,9 @@
   msg [
   msg [
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irpc y,x z;.irep a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
@@ -100,7 +100,7 @@
   object 352
 .irp y," ";.irep a,\y ;.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,' ';.irep a,b\y ;.print "[\a]";.endr;.endr
   msg [b' ']
@@ -109,11 +109,11 @@
   object 352
 .irp y,"";.irp a,\y ;.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y," ";.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y," ";.irp a,"b,\y;.print "[\a]";.endr;.endr
   exit 0
@@ -137,11 +137,11 @@
 .irp y, ;.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y, ;.irp a,"b\y\y";.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irpc y,x z;.irep a,,\y ;.print "[\a]";.endr;.endr
   msg []
@@ -155,19 +155,19 @@
   object 352
 .irp y,"";.irep a\y ;.print "[\a]";.endr;.endr
   msg [\a]
-  msg p.s(3) : Error : Expected comma after name, ".irep a"""
-  msg p.s(6) : Error : Unexpected .endr, ".endr"
+  msg p.s(3) : error: Expected comma after name, ".irep a"""
+  msg p.s(6) : error: Unexpected .endr, ".endr"
   exit 3
 .irp y,"";.irp a,\y\y;.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y," ";.irep a,b,\y,c\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
   msg [c
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "[c"
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "[c"
   exit 3
 .irp y, ;.irep a,\y ;.print "[\a]";.endr;.endr
   msg []
@@ -194,7 +194,7 @@
 .irp y,"";.irep a, b, \y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,' ';.irp a,"b,\y;.print "[\a]";.endr;.endr
   exit 0
@@ -220,20 +220,20 @@
   msg [b]
   msg [
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y," ";.irep a,,\y ;.print "[\a]";.endr;.endr
   msg []
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y," ";.irp a,b,"c"\y\y,\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg [
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irpc y,x z;.irep a\y ;.print "[\a]";.endr;.endr
   msg [\a]
@@ -252,12 +252,12 @@
   msg [
   msg [
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irpc y,x z;.irep a,\y ;.print "[\a]";.endr;.endr
   msg [x]
@@ -273,31 +273,31 @@
   msg [
   msg [b]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,"";.irep a,b,\y,c\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
   msg [c
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "[c"
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "[c"
   exit 3
 .irp y," ";.irp a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y," ";.irep a\y ;.print "[\a]";.endr;.endr
   msg [\a]
-  msg p.s(3) : Error : Expected comma after name, ".irep a" ""
-  msg p.s(6) : Error : Unexpected .endr, ".endr"
+  msg p.s(3) : error: Expected comma after name, ".irep a" ""
+  msg p.s(6) : error: Unexpected .endr, ".endr"
   exit 3
 .irp y," ";.irp a\y\y,b;.print "[\a]";.endr;.endr
   msg [\a]
-  msg p.s(3) : Error : Expected comma after name, ".irp a" "" ",b"
-  msg p.s(6) : Error : Unexpected .endr, ".endr"
+  msg p.s(3) : error: Expected comma after name, ".irp a" "" ",b"
+  msg p.s(6) : error: Unexpected .endr, ".endr"
   exit 3
 .irp y,' ';.irpc a,b\y\y\y;.print "[\a]";.endr;.endr
   msg [b]
@@ -315,11 +315,11 @@
   object 352
 .irp y," ";.irp a,"b\y\y";.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y," ";.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,' ';.irep a, b, \y ;.print "[\a]";.endr;.endr
   msg [b]
@@ -329,12 +329,12 @@
   object 352
 .irp y,' ';.irp a,"b\y\y";.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y," ";.irp a,b\y\y,c;.print "[\a]";.endr;.endr
   msg [b
   msg [c]
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "[b"
+  msg p.s(4) : error: Unexpected text at end of line, ".print "[b"
   exit 3
 .irpc y,x z;.irp a,b\y\y,c;.print "[\a]";.endr;.endr
   msg [bxx]
@@ -348,7 +348,7 @@
   object 352
 .irp y," ";.irep a,b\y ;.print "[\a]";.endr;.endr
   msg [b
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "[b"
+  msg p.s(4) : error: Unexpected text at end of line, ".print "[b"
   exit 3
 .irpc y,x z;.irpc a,b\y\y\y;.print "[\a]";.endr;.endr
   msg [b]
@@ -375,9 +375,9 @@
   msg [b]
   msg [
   msg [zz]
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,' ';.irep a,,\y ;.print "[\a]";.endr;.endr
   msg []
@@ -388,11 +388,11 @@
 .irp y," ";.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,"";.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irpc y,x z;.irpc a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [x]
@@ -423,13 +423,13 @@
   object 352
 .irp y,"";.irp a\y\y,b;.print "[\a]";.endr;.endr
   msg [\a]
-  msg p.s(3) : Error : Expected comma after name, ".irp a"""",b"
-  msg p.s(6) : Error : Unexpected .endr, ".endr"
+  msg p.s(3) : error: Expected comma after name, ".irp a"""",b"
+  msg p.s(6) : error: Unexpected .endr, ".endr"
   exit 3
 .irp y,' ';.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irpc y,x z;.irp a,\y\y;.print "[\a]";.endr;.endr
   msg [xx]
@@ -453,7 +453,7 @@
   object 352
 .irp y," ";.irp a,\y\y\y;.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y, ;.irp a,\y\y;.print "[\a]";.endr;.endr
   msg []
@@ -462,23 +462,23 @@
   object 352
 .irp y,"";.irep a,\y ;.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irpc y,x z;.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
   msg [\a]
   msg [\a]
   msg [\a]
-  msg p.s(3) : Error : Expected comma after name, ".irp a xx,b,,xxx"
-  msg p.s(3) : Error : Expected comma after name, ".irp a   ,b,,  "
-  msg p.s(3) : Error : Expected comma after name, ".irp a zz,b,,zzz"
-  msg p.s(6) : Error : Unexpected .endr, ".endr"
+  msg p.s(3) : error: Expected comma after name, ".irp a xx,b,,xxx"
+  msg p.s(3) : error: Expected comma after name, ".irp a   ,b,,  "
+  msg p.s(3) : error: Expected comma after name, ".irp a zz,b,,zzz"
+  msg p.s(6) : error: Unexpected .endr, ".endr"
   exit 3
 .irp y," ";.irep a,b,\y,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,"";.irpc a,b\y\y\y;.print "[\a]";.endr;.endr
   msg [b]
@@ -488,12 +488,12 @@
   msg [
   msg [
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irpc y,x z;.irep a,b\y ;.print "[\a]";.endr;.endr
   msg [bx]
@@ -510,7 +510,7 @@
   object 352
 .irp y," ";.irp a,\y\y;.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y, ;.irp a\y\y,b;.print "[\a]";.endr;.endr
   msg [b]
@@ -519,12 +519,12 @@
   object 352
 .irp y,' ';.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y, ;.irp a,b,"c"\y\y,\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irpc y,x z;.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [x\ybxx]
@@ -536,16 +536,16 @@
 .irp y,"";.irp a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,"";.irp a,b,"c"\y\y;.print "[\a]";.endr;.endr
   msg [b]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,"";.irep a,b\y ;.print "[\a]";.endr;.endr
   msg [b
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "[b"
+  msg p.s(4) : error: Unexpected text at end of line, ".print "[b"
   exit 3
 .irp y, ;.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [\yb]
@@ -563,12 +563,12 @@
   msg [
   msg [ ]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,' ';.irp a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [' '\yb' '' ']
@@ -579,7 +579,7 @@
   msg [\a]
   msg [\a]
   msg [\a]
-  msg p.s(3) : Error : Expected comma after name, ".irp a  ,b"
+  msg p.s(3) : error: Expected comma after name, ".irp a  ,b"
   exit 3
 .irp y," ";.irpc a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [
@@ -594,17 +594,17 @@
   msg [
   msg [ ]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,' ';.irep a\y ;.print "[\a]";.endr;.endr
   msg [\a]
-  msg p.s(3) : Error : Expected comma after name, ".irep a' '"
-  msg p.s(6) : Error : Unexpected .endr, ".endr"
+  msg p.s(3) : error: Expected comma after name, ".irep a' '"
+  msg p.s(6) : error: Unexpected .endr, ".endr"
   exit 3
 .irp y, ;.irep a, b, \y ;.print "[\a]";.endr;.endr
   msg [b]
@@ -619,8 +619,8 @@
   object 352
 .irp y,"";.irp a \y\y,b,,\y\y\y;.print "[\a]";.endr;.endr
   msg [\a]
-  msg p.s(3) : Error : Expected comma after name, ".irp a """",b,,"""""""
-  msg p.s(6) : Error : Unexpected .endr, ".endr"
+  msg p.s(3) : error: Expected comma after name, ".irp a """",b,,"""""""
+  msg p.s(6) : error: Unexpected .endr, ".endr"
   exit 3
 .irp y, ;.irp a,"b,\y;.print "[\a]";.endr;.endr
   exit 0
@@ -628,11 +628,11 @@
 .irp y," ";.irep a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,"";.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,' ';.irep a,b,\y,\y ;.print "[\a]";.endr;.endr
   msg [b]
@@ -644,7 +644,7 @@
 .irp y,"";.irep a,b,\y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,' ';.irep a,b,\y,c\y ;.print "[\a]";.endr;.endr
   msg [b]
@@ -655,12 +655,12 @@
   object 352
 .irp y, ;.irp a,"b"\y\y"c";.print "[\a]";.endr;.endr
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y," ";.irep a, b, \y ;.print "[\a]";.endr;.endr
   msg [b]
   msg [
-  msg p.s(4) : Error : Unexpected text at end of line, ".print "["
+  msg p.s(4) : error: Unexpected text at end of line, ".print "["
   exit 3
 .irp y,' ';.irpc a,\y\yb\y\y;.print "[\a]";.endr;.endr
   msg [']

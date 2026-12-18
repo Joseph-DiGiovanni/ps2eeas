@@ -1,46 +1,46 @@
 ctc2 $1:,$1x
-  msg p.s(2) : Warning : Use of AT register, "ctc2 $1:,$1x"
-  msg p.s(2) : Error : Missing / misplaced comma, "ctc2 $1:,$1x"
+  msg p.s(2) : warning: Use of AT register, "ctc2 $1:,$1x"
+  msg p.s(2) : error: Missing / misplaced comma, "ctc2 $1:,$1x"
   exit 3
 ctc2 $1:,$2
-  msg p.s(2) : Warning : Use of AT register, "ctc2 $1:,$2"
-  msg p.s(2) : Error : Missing / misplaced comma, "ctc2 $1:,$2"
+  msg p.s(2) : warning: Use of AT register, "ctc2 $1:,$2"
+  msg p.s(2) : error: Missing / misplaced comma, "ctc2 $1:,$2"
   exit 3
 add $1,$1x,$1
-  msg p.s(2) : Warning : Use of AT register, "add $1,$1x,$1"
-  msg p.s(2) : Warning : Use of AT register, "add $1,$1x,$1"
-  msg p.s(2) : Error : Illegal addressing mode, "add $1,$1x,$1"
+  msg p.s(2) : warning: Use of AT register, "add $1,$1x,$1"
+  msg p.s(2) : warning: Use of AT register, "add $1,$1x,$1"
+  msg p.s(2) : error: Illegal addressing mode, "add $1,$1x,$1"
   exit 3
 b (0x10000000000000000/1)
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b 0x10000000000000000
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b -0x10000000000000000
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b (1<<65)
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b (1<<66)+4
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b (1<<63)
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b (1<<40)
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 jal (0x10000000000000000/-1)
-  msg p.s(2) : Error : Operand out of range, "jal (0x10000000000000000/-1)"
+  msg p.s(2) : error: Operand out of range, "jal (0x10000000000000000/-1)"
   exit 3
 jal -(1<<64)
   exit 0
@@ -58,34 +58,34 @@ jal 1<<64
   exit 0
   object 424
 jal 1<<63
-  msg p.s(2) : Error : Value out of range, "jal 1<<63"
+  msg p.s(2) : error: Value out of range, "jal 1<<63"
   exit 3
 jal 549755813888<<70
-  msg p.s(2) : Error : Operand out of range, "jal 549755813888<<70"
+  msg p.s(2) : error: Operand out of range, "jal 549755813888<<70"
   exit 3
 jal (549755813888<<70)+8
-  msg p.s(2) : Error : Operand out of range, "jal (549755813888<<70)+8"
+  msg p.s(2) : error: Operand out of range, "jal (549755813888<<70)+8"
   exit 3
 beq $2,(1<<100),.
   exit 0
   object 444
 .set nomacro;beq $2,(1<<100),.
-  msg p.s(3) : Error : Macro expansion is disabled, "beq $2,(1<<100),."
+  msg p.s(3) : error: Macro expansion is disabled, "beq $2,(1<<100),."
   exit 3
 .set nomacro;beq $2,-(1<<100),.
-  msg p.s(3) : Error : Macro expansion is disabled, "beq $2,-(1<<100),."
+  msg p.s(3) : error: Macro expansion is disabled, "beq $2,-(1<<100),."
   exit 3
 .set nomacro;bne $2, !(340282366920938463463374607431768210584),.
   exit 0
   object 444
 .set nomacro;bne $2, (1<<100)>>100,.
-  msg p.s(3) : Error : Macro expansion is disabled, "bne $2, (1<<100)>>100,."
+  msg p.s(3) : error: Macro expansion is disabled, "bne $2, (1<<100)>>100,."
   exit 3
 .set nomacro;bne $2, 0,.
   exit 0
   object 444
 .set nomacro;bne $2, 5,.
-  msg p.s(3) : Error : Macro expansion is disabled, "bne $2, 5,."
+  msg p.s(3) : error: Macro expansion is disabled, "bne $2, 5,."
   exit 3
 bne $2, !(340282366920938463463374607431768210584),.
   exit 0
@@ -94,23 +94,23 @@ bne $2, !(340282366920938463463374607431768210584),.
   exit 0
   object 444
 .set nomacro;bne $2, 1<<100,.
-  msg p.s(3) : Error : Macro expansion is disabled, "bne $2, 1<<100,."
+  msg p.s(3) : error: Macro expansion is disabled, "bne $2, 1<<100,."
   exit 3
 beqz $2,1<<100
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;.set noat;b 1f;dsrl32 $5,ext+4;1:
-  msg p.s(5) : Error : Macro expansion not allowed in a delay slot, "dsrl32 $5,ext+4"
+  msg p.s(5) : error: Macro expansion not allowed in a delay slot, "dsrl32 $5,ext+4"
   exit 3
 .set noreorder;.set noat;.set nomacro;b 1f;dsrl32 $5,ext+4;1:
-  msg p.s(6) : Error : Macro expansion is disabled, "dsrl32 $5,ext+4"
+  msg p.s(6) : error: Macro expansion is disabled, "dsrl32 $5,ext+4"
   exit 3
 .set noat;dsrl32 $5,ext+4
-  msg p.s(3) : Error : Assembler does not have AT register available, "dsrl32 $5,ext+4"
+  msg p.s(3) : error: Assembler does not have AT register available, "dsrl32 $5,ext+4"
   exit 3
 .set noat;.set nomacro;dsrl32 $5,ext+4
-  msg p.s(4) : Error : Macro expansion is disabled, "dsrl32 $5,ext+4"
+  msg p.s(4) : error: Macro expansion is disabled, "dsrl32 $5,ext+4"
   exit 3
 .set noreorder;.set noat;b 1f;li.s $f2,1.5;1:
   exit 0
@@ -131,73 +131,73 @@ beqz $2,1<<100
   exit 0
   object 544
  jal 0x100000000>>30
-  msg p.s(2) : Error : Operand out of range, " jal 0x100000000>>30"
+  msg p.s(2) : error: Operand out of range, " jal 0x100000000>>30"
   exit 3
  jal 0x100000000>>4
-  msg p.s(2) : Error : Value out of range, " jal 0x100000000>>4"
+  msg p.s(2) : error: Value out of range, " jal 0x100000000>>4"
   exit 3
  jal 0x100000000&0
-  msg p.s(2) : Error : Operand out of range, " jal 0x100000000&0"
+  msg p.s(2) : error: Operand out of range, " jal 0x100000000&0"
   exit 3
  jal 0x100000000*0
   exit 0
   object 424
  jal 0x100000000<<32
-  msg p.s(2) : Error : Operand out of range, " jal 0x100000000<<32"
+  msg p.s(2) : error: Operand out of range, " jal 0x100000000<<32"
   exit 3
  jal 0x100000000<<31
-  msg p.s(2) : Error : Value out of range, " jal 0x100000000<<31"
+  msg p.s(2) : error: Value out of range, " jal 0x100000000<<31"
   exit 3
  jal 0x100000000<<33
-  msg p.s(2) : Error : Operand out of range, " jal 0x100000000<<33"
+  msg p.s(2) : error: Operand out of range, " jal 0x100000000<<33"
   exit 3
  jal -(0x100000000<<33)
-  msg p.s(2) : Error : Operand out of range, " jal -(0x100000000<<33)"
+  msg p.s(2) : error: Operand out of range, " jal -(0x100000000<<33)"
   exit 3
  jal 0x100000000<<31<<1
-  msg p.s(2) : Error : Operand out of range, " jal 0x100000000<<31<<1"
+  msg p.s(2) : error: Operand out of range, " jal 0x100000000<<31<<1"
   exit 3
  jal 0x100000000<<33>>1
-  msg p.s(2) : Error : Operand out of range, " jal 0x100000000<<33>>1"
+  msg p.s(2) : error: Operand out of range, " jal 0x100000000<<33>>1"
   exit 3
  jal 0*0x10000000000000000
   exit 0
   object 424
  jal 0x10000000000000000&0
-  msg p.s(2) : Error : Operand out of range, " jal 0x10000000000000000&0"
+  msg p.s(2) : error: Operand out of range, " jal 0x10000000000000000&0"
   exit 3
  jal 0&0x10000000000000000
-  msg p.s(2) : Error : Operand out of range, " jal 0&0x10000000000000000"
+  msg p.s(2) : error: Operand out of range, " jal 0&0x10000000000000000"
   exit 3
  jal 0|0x10000000000000000
-  msg p.s(2) : Error : Value out of range, " jal 0|0x10000000000000000"
+  msg p.s(2) : error: Value out of range, " jal 0|0x10000000000000000"
   exit 3
  jal 0^0x10000000000000000
-  msg p.s(2) : Error : Value out of range, " jal 0^0x10000000000000000"
+  msg p.s(2) : error: Value out of range, " jal 0^0x10000000000000000"
   exit 3
  jal 1*0x10000000000000000
-  msg p.s(2) : Error : Value out of range, " jal 1*0x10000000000000000"
+  msg p.s(2) : error: Value out of range, " jal 1*0x10000000000000000"
   exit 3
  jal 0x10000000000000000*0
   exit 0
   object 424
  jal 0x10000000000000000+0
-  msg p.s(2) : Error : Value out of range, " jal 0x10000000000000000+0"
+  msg p.s(2) : error: Value out of range, " jal 0x10000000000000000+0"
   exit 3
  jal 0x10000000000000000%5
-  msg p.s(2) : Error : Value out of range, " jal 0x10000000000000000%5"
+  msg p.s(2) : error: Value out of range, " jal 0x10000000000000000%5"
   exit 3
  jal 0x10000000000000000/0x10000000000000000
-  msg p.s(2) : Error : Value out of range, " jal 0x10000000000000000/0x10000000000000000"
+  msg p.s(2) : error: Value out of range, " jal 0x10000000000000000/0x10000000000000000"
   exit 3
  jal 1/0x10000000000000000
-  msg p.s(2) : Error : Value out of range, " jal 1/0x10000000000000000"
+  msg p.s(2) : error: Value out of range, " jal 1/0x10000000000000000"
   exit 3
  jal 0x10000000000000000-0x10000000000000000
-  msg p.s(2) : Error : Operand out of range, " jal 0x10000000000000000-0x10000000000000000"
+  msg p.s(2) : error: Operand out of range, " jal 0x10000000000000000-0x10000000000000000"
   exit 3
  jal 0x10000000000000000>>64
-  msg p.s(2) : Error : Operand out of range, " jal 0x10000000000000000>>64"
+  msg p.s(2) : error: Operand out of range, " jal 0x10000000000000000>>64"
   exit 3
  jal (1<<100)>>50
   exit 0
@@ -206,7 +206,7 @@ beqz $2,1<<100
   exit 0
   object 424
  jal (1<<100)&0x100000000
-  msg p.s(2) : Error : Operand out of range, " jal (1<<100)&0x100000000"
+  msg p.s(2) : error: Operand out of range, " jal (1<<100)&0x100000000"
   exit 3
  jal (1<<100)&(1<<100)
   exit 0
@@ -245,40 +245,40 @@ beqz $2,1<<100
   exit 0
   object 424
 j ~(0x10000000000000000/1)
-  msg p.s(2) : Error : Operand out of range, "j ~(0x10000000000000000/1)"
+  msg p.s(2) : error: Operand out of range, "j ~(0x10000000000000000/1)"
   exit 3
 j -(0x10000000000000000/1)
-  msg p.s(2) : Error : Value out of range, "j -(0x10000000000000000/1)"
+  msg p.s(2) : error: Value out of range, "j -(0x10000000000000000/1)"
   exit 3
 j -0x10000000000000001
-  msg p.s(2) : Error : Value out of range, "j -0x10000000000000001"
+  msg p.s(2) : error: Value out of range, "j -0x10000000000000001"
   exit 3
 j -0x20000000000000001
-  msg p.s(2) : Error : Value out of range, "j -0x20000000000000001"
+  msg p.s(2) : error: Value out of range, "j -0x20000000000000001"
   exit 3
 j ~0x10000000000000000
-  msg p.s(2) : Error : Operand out of range, "j ~0x10000000000000000"
+  msg p.s(2) : error: Operand out of range, "j ~0x10000000000000000"
   exit 3
 j ~0
   exit 0
   object 444
 j -(0x100000000)-4
-  msg p.s(2) : Error : Value out of range, "j -(0x100000000)-4"
+  msg p.s(2) : error: Value out of range, "j -(0x100000000)-4"
   exit 3
 j -(0x100000000)-1
-  msg p.s(2) : Error : Value out of range, "j -(0x100000000)-1"
+  msg p.s(2) : error: Value out of range, "j -(0x100000000)-1"
   exit 3
 j -(0x10000000000000000)-1
-  msg p.s(2) : Error : Value out of range, "j -(0x10000000000000000)-1"
+  msg p.s(2) : error: Value out of range, "j -(0x10000000000000000)-1"
   exit 3
 nop;nop;nop;nop;nop;nop;j ~(0x10000000000000000/1)
-  msg p.s(8) : Error : Operand out of range, "j ~(0x10000000000000000/1)"
+  msg p.s(8) : error: Operand out of range, "j ~(0x10000000000000000/1)"
   exit 3
 .set nomacro;j ~(0x10000000000000000/1)
-  msg p.s(3) : Error : Operand out of range, "j ~(0x10000000000000000/1)"
+  msg p.s(3) : error: Operand out of range, "j ~(0x10000000000000000/1)"
   exit 3
 jal (~((0x10000000000000000/-1)))%((18446744073709551330)/(0x2))
-  msg p.s(2) : Error : Value out of range, "jal (~((0x10000000000000000/-1)))%((18446744073709551330)/(0x2))"
+  msg p.s(2) : error: Value out of range, "jal (~((0x10000000000000000/-1)))%((18446744073709551330)/(0x2))"
   exit 3
 .octa (~((0x10000000000000000/-1)))%((18446744073709551330)/(0x2))
   exit 0
@@ -288,47 +288,47 @@ jal (~((0x10000000000000000/-1)))%((18446744073709551330)/(0x2))
   object 436
 uld $2,%hi(ext)($gp)
   msg Second pass... patching
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : error: Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;nop;j ~(0x10000000000000000/1)
-  msg p.s(4) : Error : Macro expansion is disabled, "j ~(0x10000000000000000/1)"
+  msg p.s(4) : error: Macro expansion is disabled, "j ~(0x10000000000000000/1)"
   exit 3
 .set nomacro;nop;j -1
-  msg p.s(4) : Error : Macro expansion is disabled, "j -1"
+  msg p.s(4) : error: Macro expansion is disabled, "j -1"
   exit 3
 .set nomacro;j -1
   exit 0
   object 444
 .set nomacro;nop;j -(1<<65)
-  msg p.s(4) : Error : Macro expansion is disabled, "j -(1<<65)"
+  msg p.s(4) : error: Macro expansion is disabled, "j -(1<<65)"
   exit 3
 .set nomacro;nop;j (-(0x2))-((0x2)|((0x10000000000000000/1)))
-  msg p.s(4) : Error : Macro expansion is disabled, "j (-(0x2))-((0x2)|((0x10000000000000000/1)))"
+  msg p.s(4) : error: Macro expansion is disabled, "j (-(0x2))-((0x2)|((0x10000000000000000/1)))"
   exit 3
 .set nomacro;nop;j (0x10000000000000000/1)
-  msg p.s(4) : Error : Value out of range, "j (0x10000000000000000/1)"
+  msg p.s(4) : error: Value out of range, "j (0x10000000000000000/1)"
   exit 3
 .set nomacro;nop;j -(0x100000000>>30)
-  msg p.s(4) : Error : Macro expansion is disabled, "j -(0x100000000>>30)"
+  msg p.s(4) : error: Macro expansion is disabled, "j -(0x100000000>>30)"
   exit 3
 j -(0x100000000>>30)
-  msg p.s(2) : Error : Operand out of range, "j -(0x100000000>>30)"
+  msg p.s(2) : error: Operand out of range, "j -(0x100000000>>30)"
   exit 3
 .set nomacro;nop;j -(0x10000000000000000/1)
-  msg p.s(4) : Error : Value out of range, "j -(0x10000000000000000/1)"
+  msg p.s(4) : error: Value out of range, "j -(0x10000000000000000/1)"
   exit 3
 .set noreorder;b 1f;j 0x100000000>>30;1:nop
-  msg p.s(4) : Error : Operand out of range, "j 0x100000000>>30"
+  msg p.s(4) : error: Operand out of range, "j 0x100000000>>30"
   exit 3
 j 0x100000000>>30 x
-  msg p.s(2) : Error : Operand out of range, "j 0x100000000>>30 x"
+  msg p.s(2) : error: Operand out of range, "j 0x100000000>>30 x"
   exit 3
 .set noreorder;b 1f;j -(0x100000000>>30);1:nop
-  msg p.s(4) : Error : Macro expansion not allowed in a delay slot, "j -(0x100000000>>30)"
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "j -(0x100000000>>30)"
   exit 3
 .set noreorder;.set nomacro;b 1f;j -(0x100000000>>30);1:nop
-  msg p.s(5) : Error : Macro expansion is disabled, "j -(0x100000000>>30)"
+  msg p.s(5) : error: Macro expansion is disabled, "j -(0x100000000>>30)"
   exit 3
 .set noreorder;.set nomacro;j -(0x100000000>>30);1:nop
-  msg p.s(4) : Error : Operand out of range, "j -(0x100000000>>30)"
+  msg p.s(4) : error: Operand out of range, "j -(0x100000000>>30)"
   exit 3

@@ -28,7 +28,7 @@ installs `PREFIX/bin/ps2eeas` (`ps2eeas.exe` with `EXE=.exe`).
 
 `ps2eeas --help` lists the options.  Without `-o` the object is named
 after the input with its extension replaced by `.o`.  Messages have the
-form `FILE(LINE) : Error : TEXT, "STATEMENT"`; the exit status is 3
+form `FILE(LINE) : error: TEXT, "STATEMENT"`; the exit status is 3
 after an error.
 
 ## Testing

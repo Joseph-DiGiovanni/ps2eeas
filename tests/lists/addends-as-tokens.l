@@ -1,6 +1,6 @@
 a=b+1.;x=a+-1;li $2,a;.float y;b=2
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 a=b+1.;x=a+-1;li $2,a;.word 0;b=2
   exit 0
@@ -10,50 +10,50 @@ a=b+1.;x=a+-1;li $2,a;b=2
   object 424
 a=b+1.;x=a-1;li $2,a;.float y;b=2
   msg Second pass... patching
-  msg p.s(4) : Error : Can only shift integer values
-  msg p.s(4) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(4) : error: Can only shift integer values
+  msg p.s(4) : error: Cannot perform bitwise operation on a floating point value
   exit 3
 a=b+1.;x=a+1;li $2,a;.float y;b=2
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 a=b+1.;x=a+1.;li $2,a;.float y;b=2
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 a=b+1.;x=a;li $2,a;.float y;b=2
   msg Second pass... patching
-  msg p.s(4) : Error : Can only shift integer values
-  msg p.s(4) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(4) : error: Can only shift integer values
+  msg p.s(4) : error: Cannot perform bitwise operation on a floating point value
   exit 3
 a=b+1.;li $2,a;.float y;b=2
   msg Second pass... patching
-  msg p.s(3) : Error : Can only shift integer values
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : error: Can only shift integer values
+  msg p.s(3) : error: Cannot perform bitwise operation on a floating point value
   exit 3
 a=b+1.;li $2,a;b=2
   msg Second pass... patching
-  msg p.s(3) : Error : Can only shift integer values
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : error: Can only shift integer values
+  msg p.s(3) : error: Cannot perform bitwise operation on a floating point value
   exit 3
 a=b+1.;x=a+-1;.word a;.float y;b=2
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 a=b+1.;x=a+-1;.float y;b=2
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 a=b+1.;x=a+-1;li $2,x;.float y;b=2
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 a=b+1.;x=a+-1;li $2,a;.float 1;b=2
   exit 0
   object 428
 a=b+1.;x=a+-1;li $2,a;.float y;.word y;b=2
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 a=b+1.;x=a+-1;li $2,a;.word y;b=2
   exit 0
@@ -63,26 +63,26 @@ a=b+1.;x=a+-1;li $2,a;y:;b=2
   object 440
 a=b+1.;li $2,a+-1;.float y;b=2
   msg Second pass... patching
-  msg p.s(3) : Error : Can only shift integer values
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : error: Can only shift integer values
+  msg p.s(3) : error: Cannot perform bitwise operation on a floating point value
   exit 3
 a=b+1.;li $2,a+-1;b=2
   msg Second pass... patching
-  msg p.s(3) : Error : Can only shift integer values
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : error: Can only shift integer values
+  msg p.s(3) : error: Cannot perform bitwise operation on a floating point value
   exit 3
 a=b+1.;li $2,a+-1;.float 0;b=2
   msg Second pass... patching
-  msg p.s(3) : Error : Can only shift integer values
-  msg p.s(3) : Error : Cannot perform bitwise operation on a floating point value
+  msg p.s(3) : error: Can only shift integer values
+  msg p.s(3) : error: Cannot perform bitwise operation on a floating point value
   exit 3
 jal z-0;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 jal z-0;y=x+1;sw $2,y+4($3);x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 508
 jal z-0;lw $2,z+(1);x=8
@@ -96,23 +96,23 @@ jal z-0
   object 496
 jal z-0;y=x+1;sw $2,y+4($3);lw $2,z+1;x=8
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 jal z+0;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(5) : Error : Could not pair all HI relocs with LOs
+  msg p.s(5) : error: Could not pair all HI relocs with LOs
   exit 3
 jal z;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(5) : Error : Could not pair all HI relocs with LOs
+  msg p.s(5) : error: Could not pair all HI relocs with LOs
   exit 3
 jal z-0;y=x+1;.word y+4;lw $2,z+(1);x=8
   exit 0
   object 524
 jal z-4;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(2) : Error : Value out of range
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Value out of range
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 jal z-0;y=x+1;lw $2,z+(1);x=8
   exit 0
@@ -128,125 +128,125 @@ jal z-0;addiu $2,$3,y+4;lw $2,z+(1);x=8
   object 568
 jal z-0;y=x+1;sw $2,y+4;lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 jal z-0;y=x+1;sw $2,y+4;x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 504
 jal z-0;y=x+1;sw $2,y;lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 528
 jal z-0;y=x+1;sw $2,y($3);lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 532
 jal z-0;y=x+1;sw $2,y+4($3);lw $2,z;x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 532
 jal z-0;y=x+1;sw $2,y+4($3);.word z;x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 520
 jal z-0;y=x+1;sw $2,y+4($3);nop;x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 512
 jal z-0;y=x+1;sw $2,y+4($3);nop;.word z+4;x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 524
 jal z-0;y=x+1;sw $2,y+4($3);nop;.word x;x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 516
 jal z-0;y=x+1;sw $2,y+4($3);nop;.word x+4;x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 516
 jal z-0;y=x+1;sw $2,y+4($3);nop;.word 3+4;x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 516
 .word z-0;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 .word z-0;y=x+1;sw $2,y+4($3);.word 3;x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 508
 .word z-0;y=x+1;sw $2,y+4($3);x=8
   msg Second pass... patching
-  msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
+  msg p.s(4) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 504
 .word w-0;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 .word w+0;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(5) : Error : Could not pair all HI relocs with LOs
+  msg p.s(5) : error: Could not pair all HI relocs with LOs
   exit 3
 y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(4) : Error : Could not pair all HI relocs with LOs
+  msg p.s(4) : error: Could not pair all HI relocs with LOs
   exit 3
 y=x+1;sw $2,y+4($3);lw $2,z+1;x=8
   msg Second pass... patching
-  msg p.s(4) : Error : Could not pair all HI relocs with LOs
+  msg p.s(4) : error: Could not pair all HI relocs with LOs
   exit 3
 y=x+1;sw $2,y+4($3);.word z-0;lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(5) : Error : Could not pair all HI relocs with LOs
+  msg p.s(5) : error: Could not pair all HI relocs with LOs
   exit 3
 v=8+ofs;q=v+1;.dword ext+0x180000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=ofs*8;q=v+1;.word ext;.word ext+v;.word 0,0,0,0;ofs=8
   exit 0
   object 524
 v=8+ofs;q=v+1;jal ext+1.5;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext-0x100000000;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.dword ext-0x1000000000000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.dword ext+1.5;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.dword ext-0x10000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext-0x200000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 .word z-7.;.word 0,ext+5
   exit 0
@@ -259,21 +259,21 @@ v=ofs+8;.word ext;.word ext-v;ofs=8
   object 508
 v=8+ofs;q=v+1;.half ext-0x10000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,x,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,0,v;ofs=8;.globl x;x=ext;.word ext
   exit 0
   object 516
 v=8+ofs;q=v+1;.word 0x10+ofs,x,v;q=v;ofs=8;x=ext
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "q=v"
+  msg p.s(5) : error: Expression is self-referencing. In infinite loop., "q=v"
   exit 3
 v=8+ofs;q=v+1;lw $2,%gp_rel(ext)($gp);.word 0x10+ofs,0,v;ofs=8;x=ext
-  msg p.s(4) : Error : Error in binary constant, "lw $2,%gp_rel(ext)($gp)"
+  msg p.s(4) : error: Error in binary constant, "lw $2,%gp_rel(ext)($gp)"
   exit 3
 v=8+ofs;q=v+1;li $2,2.5;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 0
@@ -283,32 +283,32 @@ v=ofs+8;.word ext;.word v+ext;ofs=8
   object 508
 v=8+ofs;q=v+1;.sdata;sd:.word 4;.text;lw $2,sd;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(8) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.dword ext+0x7fffffff00000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=ofs+2;.word v+1;.word 0x10+ofs,x,v;ofs=8;x=ext
   exit 0
   object 516
 v=8+ofs;q=v+1;.dword ext-0x7fffffffffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;jal lab+1;lab:;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 .word z-7;.word 0,0,ext+5
   exit 0
   object 532
 v=8+ofs;q=v+1;jal ext-1e20;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;.globl v;.word ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 0
@@ -318,30 +318,30 @@ v=8+ofs;q=v+1;.word ext;.word ofs+1,0,v;ofs=8;.word 0,ext
   object 532
 v=8+ofs;q=v+1;.word lab;lab:;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.comm cc,4;lw $2,cc;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   exit 0
   object 512
 v=8+ofs;q=v+1;.half ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;.word v+1;.word x,0,0,v;ofs=8;x=ext
   exit 0
   object 512
 v=8+ofs;q=v+1;.word x;.word 0x10+ofs,0,v;ofs=8;x=ext;.word ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext+0x180000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.word ext-1e20;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.lit4;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   exit 0
@@ -363,20 +363,20 @@ v=8+ofs;q=v+1;.word 0x10+ofs,0,v;.data;.word ext;ofs=8;x=ext
   object 628
 .half z-0x12345;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(2) : Error : Value out of range
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Value out of range
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word 0,ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word 0,ext+4;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ofs+1,0,v;ofs=8;.word %lo(ext)
   msg Second pass... patching
-  msg p.s(6) : Error : Failed to evaluate "v"
+  msg p.s(6) : error: Failed to evaluate "v"
   exit 3
 y=w+3;q=y+5;.word 0x10+ofs,y;ofs=8;w=1;x=ext
   exit 0
@@ -386,49 +386,49 @@ v=8+ofs;q=v+1;.word 4;.word 0x10+ofs,0,v;ofs=8;x=ext
   object 508
 v=8+ofs;q=v+1;.word ext+0x7fffffff00000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.half ext+0x1000000000000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;la $2, ext+0x180000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.fill 2,4,ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Relocation patch cannot be represented in ELF file format
+  msg p.s(4) : error: Relocation patch cannot be represented in ELF file format
   exit 3
 v=8+ofs;q=v+1;.word ext+1.5;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.dword ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.sdata;.word 4;sd:;.text;lw $2,sd;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(9) : Error : Required relocation can't be represented in ELF format
+  msg p.s(9) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,v,0,v;ofs=8;x=ext
   exit 0
   object 508
 .word z-7;y=ext+3;.word 0,y+5;.word 9
   msg Second pass... patching
-  msg p.s(4) : Error : Failed to evaluate "y"
+  msg p.s(4) : error: Failed to evaluate "y"
   exit 3
 v=8+ofs;q=v+1;.half ext+0x12345;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.half ext-4294967296.;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;x=ext;.word 0x10+ofs,0,v;ofs=8;.word ext
   exit 0
@@ -447,110 +447,110 @@ v=8+ofs;q=v+1;.word 0x10+ofs,v;.word 0,0,0,v+4;ofs=8;x=ext
   object 460
 v=8+ofs;q=v+1;.dword ext+0x80000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;la $2, ext+0xffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 .word z-7;.word 0,ext
   exit 0
   object 528
 v=8+ofs;q=v+1;la $2, ext-0xffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 y=w+3;q=5+y;.word ext;.word ext+3,0,y;.word 0,0,0,0;w=1
   exit 0
   object 532
 v=8+ofs;q=v+1;.dword ext-0x10000000000000005;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext;.word 0x10+ofs,v*1;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext+0x100000000;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.word ext;.word 0x10+ofs,v+4;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;1:;.word 1b;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 y=w+3;q=y+5;.word ext;.word ofs+16,y;ofs=8;w=1;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word lab+4;lab:;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext-0x10000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;li $2,2.5;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   exit 0
   object 440
 v=8+ofs;q=v+1;lui $2,%hi(ext);addiu $2,$2,%lo(ext);.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,x,v;ofs=8;x=ext+1
   msg Second pass... patching
-  msg p.s(4) : Error : Failed to evaluate "x"
+  msg p.s(4) : error: Failed to evaluate "x"
   exit 3
 v=8+ofs;q=v+1;.word ext;.word 0,ext+v;ofs=8
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word 0,ext+v"
+  msg p.s(5) : error: Expression is self-referencing. In infinite loop., ".word 0,ext+v"
   exit 3
 v=8+ofs;q=v+1;jal ext+0x1000000000000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .word z-1e20;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(2) : Error : Value out of range
-  msg p.s(5) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : error: Value out of range
+  msg p.s(5) : error: Could not pair all HI relocs with LOs
   exit 3
 v=8+ofs;q=v+1;.set nomacro;addiu $2,$3,ext+0x12345;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Value out of range
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Value out of range
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 .word z-7;y=ext+3;.word y+5
   msg Second pass... patching
-  msg p.s(4) : Error : Failed to evaluate "y"
+  msg p.s(4) : error: Failed to evaluate "y"
   exit 3
 v=8+ofs;q=v+1;.word ext-0x7fffffff00000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;pref 0,%hi(ext)($2);.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;jal ext+1;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.extern s,4;lw $2,s;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext+0xffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 .word z-7;.word ext+5
   exit 0
@@ -566,11 +566,11 @@ v=8+ofs;q=v+1;.section foo;.word ext;.text;.word 0x10+ofs,0,v;ofs=8;x=ext
   object 624
 v=8+ofs;q=v+1;.half ext-0x1000000000000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 .word x;v=8+ofs;q=v+1;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=ofs+8;.word ext;.word ext+v;ofs=8
   exit 0
@@ -580,33 +580,33 @@ v=ofs+8;.word ext;.word ext+v;ofs=8
   object 508
 v=8+ofs;q=v+1;.half ext-0x100000001;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 .word z-0x100000001;y=x+1;sw $2,y+4($3);lw $2,z+(1);x=8
   msg Second pass... patching
-  msg p.s(2) : Error : Value out of range
-  msg p.s(5) : Error : Could not pair all HI relocs with LOs
+  msg p.s(2) : error: Value out of range
+  msg p.s(5) : error: Could not pair all HI relocs with LOs
   exit 3
 v=8+ofs;q=v+1;.dword ext+0x200000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=ofs*8;.word ext;.word ext+v;ofs=8
   exit 0
   object 508
 v=8+ofs;q=v+1;.half ext+0x80000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,x,q;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;beq $2,$3,ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,v,v;ofs=8;x=ext
   exit 0
@@ -616,7 +616,7 @@ lw $2,z-8($gp);.word 0,ext+5
   object 544
 v=8+ofs;q=v+1;.word ext-ext2;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,0,v;.word 0,0,0,x;ofs=8;x=w;w:
   exit 0
@@ -629,156 +629,156 @@ v=8+ofs;q=v+1;.word 0x10+ofs,0,v;.word ext;ofs=8;x=ext
   object 516
 v=8+ofs;q=v+1;.half ext+0x10000000000000005;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.half ext+0x12345;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;x=ext;.word x;.word 0x10+ofs,0,v;ofs=8;.word ext
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.dword ext-1.5;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext;.word 1+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;jal ext+0x7fffffff00000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,0,v;.word 0,0,0,ext;ofs=8;x=ext
   exit 0
   object 520
 y=w+3;q=y+5;.word ext;.word 0x10+ofs,y;ofs=8;w=1;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 y=w+3;q=y+5;.word ext;.word 16,ofs+16,y;ofs=8;w=1;x=ext
   exit 0
   object 508
 v=8+ofs;q=v+1;.word .+(-0x100000001);lab:;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext+0x10000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=ofs+8;.word v+1;.word 0,0,x,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Failed to evaluate "v"
+  msg p.s(4) : error: Failed to evaluate "v"
   exit 3
 v=8+ofs;q=v+1;.word x;x=ext;.word 0x10+ofs,0,v;ofs=8;.word ext
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;jal ext-0x10000000000000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;1:;.word 1b;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   exit 0
   object 496
 v=8+ofs;q=v+1;.word ext+4;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 la $2,z-8;.word 0,ext+5
   exit 0
   object 540
 v=ofs+8;.word 0,v+1;.word 0,0,x,x,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Failed to evaluate "v"
+  msg p.s(4) : error: Failed to evaluate "v"
   exit 3
 v=8+ofs;q=v+1;.dword ext-0x200000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.set nomacro;addiu $2,$3,ext+0x12345;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   msg Second pass... patching
-  msg p.s(5) : Error : Value out of range
+  msg p.s(5) : error: Value out of range
   exit 3
 jal z-8;.word 0,ext+5
   msg Second pass... patching
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;q=v+1;.word ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext+0x80000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.half ext-0xffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word $3;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;pref 0,%hi(ext)($2);.word 0x10+ofs,0,v;ofs=8;.word 0,0
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;la $2, ext-0x10000000000000005;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,ext,v;ofs=8
   exit 0
   object 504
 v=8+ofs;q=v+1;.half ext-0x200000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.data;.word 0;$d:;.text;.word $d;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(9) : Error : Required relocation can't be represented in ELF format
+  msg p.s(9) : error: Required relocation can't be represented in ELF format
   exit 3
 y=w+3;q=5+y;.word ext;.word ext+3,y;ofs=8;w=1
   exit 0
   object 512
 v=8+ofs;q=v+1;jal ext-0x7fffffffffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word s;.word 0x10+ofs,0,v;ofs=8;s=lab;lab:;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.half ext+1e20;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,x,v,q;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;la $2,ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word %lo(ext);.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word lab-4;lab:;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 v=ofs+8;.word v+1;.word ofs+0x10,x,v;ofs=8;x=ext
   exit 0
@@ -788,148 +788,148 @@ v=ofs+8;.word v+1;.word ofs+0x10,x,v;ofs=8;x=ext
   object 528
 v=8+ofs;q=v+1;.quad ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;jal ext-4294967296.;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;la $2, ext+0x7fffffffffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.dword ext-1e20;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;.word v;.word ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 0
   object 512
 v=8+ofs;q=v+1;.word ext-0xffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.half ext+0x7fffffffffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.word -ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word x;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext;.word 0,0,0,0,ext+v;q=1;ofs=8
   exit 0
   object 524
 v=8+ofs;q=v+1;la $2, ext-1.5;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=(v+1)-x;.word ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Failed to evaluate "q"
+  msg p.s(5) : error: Failed to evaluate "q"
   exit 3
 v=8+ofs;q=v+1;la $2, ext+0x200000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;jal ext+1;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;la $2, ext+1.5;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1+1;.word ext;.word 0x10+ofs,0,v;ofs=8;x=ext
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word 0x10+ofs,0,v"
+  msg p.s(5) : error: Expression is self-referencing. In infinite loop., ".word 0x10+ofs,0,v"
   exit 3
 v=8+ofs;q=v+1;.word x;.word 0x10+ofs,0,v;ofs=8;x=ext;nop
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext+0x200000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=1+v;.word ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;li $2,s;s=5;.word 0x10+ofs,0,v;ofs=8;x=ext
   exit 0
   object 512
 v=8+ofs;q=v+1;.weak ext;.word ext;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 v=ofs+8;.word v+1;.word 0x10+ofs,x,v;ofs=8;x=ext
   exit 0
   object 516
 v=8+ofs;q=v+1;la $2, ext-0x100000001;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word .;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word ext;.word 0x10+ofs,0,v;q=1;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.word 0x10+ofs,0,v;.word 0,0,0,x;ofs=8;x=w
   exit 0
   object 516
 v=8+ofs;q=v+1;jal ext+4294967296.;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.half ext-1.5;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;vcallms 8;.word 0x10+ofs,0,v;ofs=8;.word 0,0
   exit 0
   object 440
 v=8+ofs;q=v+1;.word ext+0x100000001;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;la $2, ext-0x7fffffffffffffff;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 .extern s,4;lw $2,s-8;.word 0,ext+5
   exit 0
   object 540
 v=8+ofs;q=v+1;la $2, ext+0x10000000000000005;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 v=8+ofs;q=v+1;.word s;.word 0x10+ofs,0,v;s=ofs+1;ofs=8;.word ext
   exit 0
   object 520
 v=8+ofs;q=v+1;jal ext-0x180000000;.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Value out of range
+  msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 v=8+ofs;q=v+1;.globl g;lw $2,g($gp);.word 0x10+ofs,0,v;ofs=8;x=ext
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3

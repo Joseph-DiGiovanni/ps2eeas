@@ -33,7 +33,7 @@ x=y;.word 0
   object 416
 .word ext-ext
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 .word f-g;f:;nop;g:
   exit 0
@@ -52,7 +52,7 @@ $L1:;.word $L1;$L2:
   object 456
 .data;$L1:;.text;la $2,$L1+4
   msg Second pass... patching
-  msg p.s(5) : Error : Relocation against the empty section .data
+  msg p.s(5) : error: Relocation against the empty section .data
   exit 3
 .globl x;x:;.word x;.text
   exit 0

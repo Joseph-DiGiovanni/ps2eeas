@@ -74,49 +74,49 @@ a=b;.word 1.;.weak a;b=99
   exit 0
   object 436
 .if 0+;.word y-x
-  msg p.s(2) : Error : Unexpected end of line in expression, ".if 0+"
+  msg p.s(2) : error: Unexpected end of line in expression, ".if 0+"
   exit 3
 .dword y-x;.if 0+
-  msg p.s(3) : Error : Unexpected end of line in expression, ".if 0+"
+  msg p.s(3) : error: Unexpected end of line in expression, ".if 0+"
   exit 3
 .word y-x;.byte 0+
-  msg p.s(3) : Error : Unexpected end of line in expression, ".byte 0+"
+  msg p.s(3) : error: Unexpected end of line in expression, ".byte 0+"
   exit 3
 .word y-x
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 .dword y-x
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 .dword y-x;x=1
   exit 0
   object 500
 .octa 'abc\;.if 0+
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".octa 'abc\"
-  msg p.s(3) : Error : Unexpected end of line in expression, ".if 0+"
+  msg p.s(2) : warning: Unknown escape sequence in string, ".octa 'abc\"
+  msg p.s(3) : error: Unexpected end of line in expression, ".if 0+"
   exit 3
 .word '4\;.if 000000+
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".word '4\"
-  msg p.s(3) : Error : Unexpected end of line in expression, ".if 000000+"
+  msg p.s(2) : warning: Unknown escape sequence in string, ".word '4\"
+  msg p.s(3) : error: Unexpected end of line in expression, ".if 000000+"
   exit 3
 .word '4\
-  msg p.s(2) : Warning : Unknown escape sequence in string, ".word '4\"
+  msg p.s(2) : warning: Unknown escape sequence in string, ".word '4\"
   exit 0
   object 420
 blezl $1,fwd sgtiu $5,:,$7;.if 0000+
-  msg p.s(2) : Warning : Use of AT register, "blezl $1,fwd sgtiu $5,:,$7"
-  msg p.s(2) : Error : Unexpected text at end of line, "blezl $1,fwd sgtiu $5,:,$7"
-  msg p.s(3) : Error : Unexpected end of line in expression, ".if 0000+"
+  msg p.s(2) : warning: Use of AT register, "blezl $1,fwd sgtiu $5,:,$7"
+  msg p.s(2) : error: Unexpected text at end of line, "blezl $1,fwd sgtiu $5,:,$7"
+  msg p.s(3) : error: Unexpected end of line in expression, ".if 0000+"
   exit 3
 blezl $1,fwd sgtiu $5,:,$7
-  msg p.s(2) : Warning : Use of AT register, "blezl $1,fwd sgtiu $5,:,$7"
-  msg p.s(2) : Error : Unexpected text at end of line, "blezl $1,fwd sgtiu $5,:,$7"
+  msg p.s(2) : warning: Use of AT register, "blezl $1,fwd sgtiu $5,:,$7"
+  msg p.s(2) : error: Unexpected text at end of line, "blezl $1,fwd sgtiu $5,:,$7"
   exit 3
 blezl $1,fwd x $5,:,$7
-  msg p.s(2) : Warning : Use of AT register, "blezl $1,fwd x $5,:,$7"
-  msg p.s(2) : Error : Unexpected text at end of line, "blezl $1,fwd x $5,:,$7"
+  msg p.s(2) : warning: Use of AT register, "blezl $1,fwd x $5,:,$7"
+  msg p.s(2) : error: Unexpected text at end of line, "blezl $1,fwd x $5,:,$7"
   exit 3
 a=b;.word a+1.5;.weak a;.globl b;b=99
   exit 0

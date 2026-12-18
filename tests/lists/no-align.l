@@ -15,7 +15,7 @@
   object 420
 .data;.half b-k;.word 0
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 .data;.byte 1;y: .word 0
   exit 0

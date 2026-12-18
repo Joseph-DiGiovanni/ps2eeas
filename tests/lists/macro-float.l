@@ -137,7 +137,7 @@
   exit 0
   object 440
 .text;.set nomacro;li.s $5,0.1;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "li.s"
+  msg p.s(4) : error: Macro expansion is disabled, "li.s"
   exit 3
 .text;.set noreorder;.set noat;li.s $5,1.5;fwd:
   exit 0
@@ -155,29 +155,29 @@
   exit 0
   object 440
 .text;.set nomacro;li.s $0,0.1;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "li.s"
+  msg p.s(4) : error: Macro expansion is disabled, "li.s"
   exit 3
 .text;.set noreorder;.set noat;li.s $0,1.5;fwd:
   exit 0
   object 440
 .text;li.s $1,1.5;fwd:
-  msg p.s(3) : Warning : Use of AT register, "li.s"
+  msg p.s(3) : warning: Use of AT register, "li.s"
   exit 0
   object 440
 .text;.set noreorder;li.s $1,1.5;fwd:
-  msg p.s(4) : Warning : Use of AT register, "li.s"
+  msg p.s(4) : warning: Use of AT register, "li.s"
   exit 0
   object 440
 .text;.set noat;li.s $1,1.5;fwd:
   exit 0
   object 440
 .text;.set nomacro;li.s $1,1.5;fwd:
-  msg p.s(4) : Warning : Use of AT register, "li.s"
+  msg p.s(4) : warning: Use of AT register, "li.s"
   exit 0
   object 440
 .text;.set nomacro;li.s $1,0.1;fwd:
-  msg p.s(4) : Warning : Use of AT register, "li.s"
-  msg p.s(4) : Error : Macro expansion is disabled, "li.s"
+  msg p.s(4) : warning: Use of AT register, "li.s"
+  msg p.s(4) : error: Macro expansion is disabled, "li.s"
   exit 3
 .text;.set noreorder;.set noat;li.s $1,1.5;fwd:
   exit 0
@@ -186,7 +186,7 @@
   exit 0
   object 564
 .text;.set nomacro;li.s $f5,1.5;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "li.s"
+  msg p.s(4) : error: Macro expansion is disabled, "li.s"
   exit 3
 .text;.set noreorder;.set noat;li.s $f5,1.5;fwd:
   exit 0
@@ -198,7 +198,7 @@
   exit 0
   object 440
 .text;.set nomacro;li.s $5,74565;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "li.s"
+  msg p.s(4) : error: Macro expansion is disabled, "li.s"
   exit 3
 .text;.set noreorder;.set noat;li.s $5,3;fwd:
   exit 0
@@ -216,29 +216,29 @@
   exit 0
   object 440
 .text;.set nomacro;li.s $0,74565;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "li.s"
+  msg p.s(4) : error: Macro expansion is disabled, "li.s"
   exit 3
 .text;.set noreorder;.set noat;li.s $0,3;fwd:
   exit 0
   object 440
 .text;li.s $1,3;fwd:
-  msg p.s(3) : Warning : Use of AT register, "li.s"
+  msg p.s(3) : warning: Use of AT register, "li.s"
   exit 0
   object 440
 .text;.set noreorder;li.s $1,3;fwd:
-  msg p.s(4) : Warning : Use of AT register, "li.s"
+  msg p.s(4) : warning: Use of AT register, "li.s"
   exit 0
   object 440
 .text;.set noat;li.s $1,3;fwd:
   exit 0
   object 440
 .text;.set nomacro;li.s $1,3;fwd:
-  msg p.s(4) : Warning : Use of AT register, "li.s"
+  msg p.s(4) : warning: Use of AT register, "li.s"
   exit 0
   object 440
 .text;.set nomacro;li.s $1,74565;fwd:
-  msg p.s(4) : Warning : Use of AT register, "li.s"
-  msg p.s(4) : Error : Macro expansion is disabled, "li.s"
+  msg p.s(4) : warning: Use of AT register, "li.s"
+  msg p.s(4) : error: Macro expansion is disabled, "li.s"
   exit 3
 .text;.set noreorder;.set noat;li.s $1,3;fwd:
   exit 0
@@ -247,7 +247,7 @@
   exit 0
   object 444
 .text;.set nomacro;li.d $5,1.5;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "li.d"
+  msg p.s(4) : error: Macro expansion is disabled, "li.d"
   exit 3
 .text;.set noreorder;.set noat;li.d $5,1.5;fwd:
   exit 0
@@ -262,25 +262,25 @@
   exit 0
   object 444
 .text;.set nomacro;li.d $0,1.5;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "li.d"
+  msg p.s(4) : error: Macro expansion is disabled, "li.d"
   exit 3
 .text;.set noreorder;.set noat;li.d $0,1.5;fwd:
   exit 0
   object 444
 .text;li.d $1,1.5;fwd:
-  msg p.s(3) : Warning : Use of AT register, "li.d"
+  msg p.s(3) : warning: Use of AT register, "li.d"
   exit 0
   object 444
 .text;.set noreorder;li.d $1,1.5;fwd:
-  msg p.s(4) : Warning : Use of AT register, "li.d"
+  msg p.s(4) : warning: Use of AT register, "li.d"
   exit 0
   object 444
 .text;.set noat;li.d $1,1.5;fwd:
   exit 0
   object 444
 .text;.set nomacro;li.d $1,1.5;fwd:
-  msg p.s(4) : Warning : Use of AT register, "li.d"
-  msg p.s(4) : Error : Macro expansion is disabled, "li.d"
+  msg p.s(4) : warning: Use of AT register, "li.d"
+  msg p.s(4) : error: Macro expansion is disabled, "li.d"
   exit 3
 .text;.set noreorder;.set noat;li.d $1,1.5;fwd:
   exit 0
@@ -289,7 +289,7 @@
   exit 0
   object 572
 .text;.set nomacro;li.d $f5,1.5;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "li.d"
+  msg p.s(4) : error: Macro expansion is disabled, "li.d"
   exit 3
 .text;.set nomacro;li.d $f5,0.1;fwd:
   exit 0
@@ -301,7 +301,7 @@
   exit 0
   object 444
 .text;.set nomacro;li.d $5,3;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "li.d"
+  msg p.s(4) : error: Macro expansion is disabled, "li.d"
   exit 3
 .text;.set noreorder;.set noat;li.d $5,3;fwd:
   exit 0
@@ -316,25 +316,25 @@
   exit 0
   object 444
 .text;.set nomacro;li.d $0,3;fwd:
-  msg p.s(4) : Error : Macro expansion is disabled, "li.d"
+  msg p.s(4) : error: Macro expansion is disabled, "li.d"
   exit 3
 .text;.set noreorder;.set noat;li.d $0,3;fwd:
   exit 0
   object 444
 .text;li.d $1,3;fwd:
-  msg p.s(3) : Warning : Use of AT register, "li.d"
+  msg p.s(3) : warning: Use of AT register, "li.d"
   exit 0
   object 444
 .text;.set noreorder;li.d $1,3;fwd:
-  msg p.s(4) : Warning : Use of AT register, "li.d"
+  msg p.s(4) : warning: Use of AT register, "li.d"
   exit 0
   object 444
 .text;.set noat;li.d $1,3;fwd:
   exit 0
   object 444
 .text;.set nomacro;li.d $1,3;fwd:
-  msg p.s(4) : Warning : Use of AT register, "li.d"
-  msg p.s(4) : Error : Macro expansion is disabled, "li.d"
+  msg p.s(4) : warning: Use of AT register, "li.d"
+  msg p.s(4) : error: Macro expansion is disabled, "li.d"
   exit 3
 .text;.set noreorder;.set noat;li.d $1,3;fwd:
   exit 0
