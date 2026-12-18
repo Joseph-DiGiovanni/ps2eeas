@@ -23,19 +23,19 @@
   exit 0
   object 448
 .comm f2,16,16; .ent f2;nop
-  msg p.s(5) : Error : Missing .end directive at end of file, "nop"
+  msg p.s(5) : error: Missing .end directive at end of file, "nop"
   exit 3
 .comm f2,16,16; .ent f2;nop;.end f2
   exit 0
   object 436
 nop;.comm f2,16,16; .ent f2
-  msg p.s(5) : Error : Missing .end directive at end of file, " .ent f2"
+  msg p.s(5) : error: Missing .end directive at end of file, " .ent f2"
   exit 3
 nop;.extern f2,16; .ent f2
-  msg p.s(5) : Error : Missing .end directive at end of file, " .ent f2"
+  msg p.s(5) : error: Missing .end directive at end of file, " .ent f2"
   exit 3
 nop;.type f2,@function;.size f2,12;.ent f2;nop
-  msg p.s(7) : Error : Missing .end directive at end of file, "nop"
+  msg p.s(7) : error: Missing .end directive at end of file, "nop"
   exit 3
 1: nop;.if 0;1: nop;.endif;2: b 1b
   exit 0
@@ -54,8 +54,8 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   object 460
 1:;.if 0;$L1: x=1;f1:;.endif;b $L1;b f1;nop
   msg Second pass... patching
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format
-  msg p.s(8) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : error: Required relocation can't be represented in ELF format
+  msg p.s(8) : error: Required relocation can't be represented in ELF format
   exit 3
 1: nop;.rept 0;1: nop;.endr;b 1b
   exit 0
@@ -88,10 +88,10 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   exit 0
   object 460
 .half 9;f1:;g1: x=1;nop
-  msg p.s(4) : Error : Unrecognised opcode "x", "g1: x=1"
+  msg p.s(4) : error: Unrecognised opcode "x", "g1: x=1"
   exit 3
 .half 9;f1:;g1: x=1;h1: nop
-  msg p.s(4) : Error : Unrecognised opcode "x", "g1: x=1"
+  msg p.s(4) : error: Unrecognised opcode "x", "g1: x=1"
   exit 3
 .half 9;f1:;g1: .set noat;nop
   exit 0

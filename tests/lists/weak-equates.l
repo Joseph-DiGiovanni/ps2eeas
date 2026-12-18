@@ -1,5 +1,5 @@
 .weakext eq1,v2;.ent g1;eq1=.
-  msg p.s(5) : Error : Missing .end directive at end of file, "eq1=."
+  msg p.s(5) : error: Missing .end directive at end of file, "eq1=."
   exit 3
 .weakext eq1,v2;eq1=.
   exit 0
@@ -17,7 +17,7 @@
   exit 0
   object 372
 .ent eq1;.weakext eq1,v2;eq1=.
-  msg p.s(5) : Error : Missing .end directive at end of file, "eq1=."
+  msg p.s(5) : error: Missing .end directive at end of file, "eq1=."
   exit 3
 .weakext eq1,v2;.globl eq1;eq1=.
   exit 0
@@ -74,7 +74,7 @@
   exit 0
   object 492
 .weak a;lw $2,%gp_rel(a)($gp)
-  msg p.s(3) : Error : Error in binary constant, "lw $2,%gp_rel(a)($gp)"
+  msg p.s(3) : error: Error in binary constant, "lw $2,%gp_rel(a)($gp)"
   exit 3
 .weak a;a:;.type a,@function
   exit 0
@@ -101,7 +101,7 @@
   exit 0
   object 572
 .globl a;lw $2,%gp_rel(a)($gp)
-  msg p.s(3) : Error : Error in binary constant, "lw $2,%gp_rel(a)($gp)"
+  msg p.s(3) : error: Error in binary constant, "lw $2,%gp_rel(a)($gp)"
   exit 3
 .globl a;a:;.type a,@function
   exit 0
@@ -128,7 +128,7 @@
   exit 0
   object 572
 .weak a;.globl a;lw $2,%gp_rel(a)($gp)
-  msg p.s(4) : Error : Error in binary constant, "lw $2,%gp_rel(a)($gp)"
+  msg p.s(4) : error: Error in binary constant, "lw $2,%gp_rel(a)($gp)"
   exit 3
 .weak a;.globl a;a:;.type a,@function
   exit 0
@@ -155,7 +155,7 @@
   exit 0
   object 572
 .globl a;.weak a;lw $2,%gp_rel(a)($gp)
-  msg p.s(4) : Error : Error in binary constant, "lw $2,%gp_rel(a)($gp)"
+  msg p.s(4) : error: Error in binary constant, "lw $2,%gp_rel(a)($gp)"
   exit 3
 .globl a;.weak a;a:;.type a,@function
   exit 0
@@ -176,50 +176,50 @@
   exit 0
   object 556
 .weakext a,q;.sdata;a: .word 1;.text;lw $2,a
-  msg p.s(4) : Error : Label a multiply defined, "a: .word 1"
+  msg p.s(4) : error: Label a multiply defined, "a: .word 1"
   exit 3
 .weakext a,q;lw $2,a;.sdata;a: .word 1
-  msg p.s(5) : Error : Label a multiply defined, "a: .word 1"
+  msg p.s(5) : error: Label a multiply defined, "a: .word 1"
   exit 3
 .weakext a,q;lw $2,%gp_rel(a)($gp)
-  msg p.s(3) : Error : Error in binary constant, "lw $2,%gp_rel(a)($gp)"
+  msg p.s(3) : error: Error in binary constant, "lw $2,%gp_rel(a)($gp)"
   exit 3
 .weakext a,q;a:;.type a,@function
-  msg p.s(3) : Error : Label a multiply defined, "a:"
+  msg p.s(3) : error: Label a multiply defined, "a:"
   exit 3
 .weakext a,q;a:;.size a,4
-  msg p.s(3) : Error : Label a multiply defined, "a:"
+  msg p.s(3) : error: Label a multiply defined, "a:"
   exit 3
 .weakext a,q;a=5;.size a,8
   exit 0
   object 388
 .weakext a,q;.ent a;a: nop;.end a
-  msg p.s(4) : Error : Label a multiply defined, "a: nop"
+  msg p.s(4) : error: Label a multiply defined, "a: nop"
   exit 3
 .weakext a,q;.lcomm a,4;.text;lw $2,a
-  msg p.s(3) : Error : Label a multiply defined, ".lcomm a,4"
+  msg p.s(3) : error: Label a multiply defined, ".lcomm a,4"
   exit 3
 .weakext a,q;.globl a;.sdata;a: .word 1;.text;lw $2,a
-  msg p.s(5) : Error : Label a multiply defined, "a: .word 1"
+  msg p.s(5) : error: Label a multiply defined, "a: .word 1"
   exit 3
 .weakext a,q;.globl a;lw $2,a;.sdata;a: .word 1
-  msg p.s(6) : Error : Label a multiply defined, "a: .word 1"
+  msg p.s(6) : error: Label a multiply defined, "a: .word 1"
   exit 3
 .weakext a,q;.globl a;lw $2,%gp_rel(a)($gp)
-  msg p.s(4) : Error : Error in binary constant, "lw $2,%gp_rel(a)($gp)"
+  msg p.s(4) : error: Error in binary constant, "lw $2,%gp_rel(a)($gp)"
   exit 3
 .weakext a,q;.globl a;a:;.type a,@function
-  msg p.s(4) : Error : Label a multiply defined, "a:"
+  msg p.s(4) : error: Label a multiply defined, "a:"
   exit 3
 .weakext a,q;.globl a;a:;.size a,4
-  msg p.s(4) : Error : Label a multiply defined, "a:"
+  msg p.s(4) : error: Label a multiply defined, "a:"
   exit 3
 .weakext a,q;.globl a;a=5;.size a,8
   exit 0
   object 388
 .weakext a,q;.globl a;.ent a;a: nop;.end a
-  msg p.s(5) : Error : Label a multiply defined, "a: nop"
+  msg p.s(5) : error: Label a multiply defined, "a: nop"
   exit 3
 .weakext a,q;.globl a;.lcomm a,4;.text;lw $2,a;
-  msg p.s(4) : Error : Label a multiply defined, ".lcomm a,4"
+  msg p.s(4) : error: Label a multiply defined, ".lcomm a,4"
   exit 3

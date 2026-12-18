@@ -12,13 +12,13 @@
   object 432
 .lcomm x,4;x=x
   msg Second pass... patching
-  msg p.s(2) : Error : Expression is self-referencing. In infinite loop.
+  msg p.s(2) : error: Expression is self-referencing. In infinite loop.
   exit 3
 .lcomm x,4;x=3;x=4
   exit 0
   object 432
 .lcomm x,4;.set x,3
-  msg p.s(3) : Error : Unrecognised option in .set directive, ".set x,3"
+  msg p.s(3) : error: Unrecognised option in .set directive, ".set x,3"
   exit 3
 .lcomm x,4;.equ x,3
   exit 0
@@ -33,16 +33,16 @@
   exit 0
   object 432
 .lcomm x,4;x:
-  msg p.s(3) : Error : Label x multiply defined, "x:"
+  msg p.s(3) : error: Label x multiply defined, "x:"
   exit 3
 .lcomm x,4;x:;nop
-  msg p.s(3) : Error : Label x multiply defined, "x:"
+  msg p.s(3) : error: Label x multiply defined, "x:"
   exit 3
 .lcomm x,4;.data;x:.word 0
-  msg p.s(4) : Error : Label x multiply defined, "x:.word 0"
+  msg p.s(4) : error: Label x multiply defined, "x:.word 0"
   exit 3
 .lcomm x,4;.lcomm x,4
-  msg p.s(3) : Error : Label x multiply defined, ".lcomm x,4"
+  msg p.s(3) : error: Label x multiply defined, ".lcomm x,4"
   exit 3
 .lcomm x,4;.comm x,4
   exit 0
@@ -54,19 +54,19 @@
   exit 0
   object 420
 .comm x,4;x:
-  msg p.s(3) : Error : Label x multiply defined, "x:"
+  msg p.s(3) : error: Label x multiply defined, "x:"
   exit 3
 .comm x,4;x=y
   exit 0
   object 368
 x=3;.lcomm x,4
-  msg p.s(3) : Error : Label x multiply defined, ".lcomm x,4"
+  msg p.s(3) : error: Label x multiply defined, ".lcomm x,4"
   exit 3
 x=3;.comm x,4
   exit 0
   object 352
 x:;.lcomm x,4
-  msg p.s(3) : Error : Label x multiply defined, ".lcomm x,4"
+  msg p.s(3) : error: Label x multiply defined, ".lcomm x,4"
   exit 3
 .lcomm x,4;x=3;la $2,x
   exit 0
@@ -88,7 +88,7 @@ x:;.lcomm x,4
   object 432
 .lcomm x,4;x=3+y
   msg Second pass... patching
-  msg p.s(2) : Error : Failed to evaluate "x"
+  msg p.s(2) : error: Failed to evaluate "x"
   exit 3
 .lcomm x,4;.size x,8;x=3
   exit 0

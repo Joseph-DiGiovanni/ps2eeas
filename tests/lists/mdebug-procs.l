@@ -18,18 +18,18 @@
   object 1184
 .stabs "u",36,0,0,undefined_one;.stabs "v",36,0,0,undefined_two
   msg Second pass... patching
-  msg p.s(11) : Error : Could not calculate value for stab record
+  msg p.s(11) : error: Could not calculate value for stab record
   exit 3
 L1: nop;.stabs "w",36,0,0,L1+4
   msg Second pass... patching
-  msg p.s(11) : Error : Could not calculate value for stab record
+  msg p.s(11) : error: Could not calculate value for stab record
   exit 3
 .ent f;f: nop
-  msg p.s(12) : Error : Missing .end directive at end of file, "f: nop"
+  msg p.s(12) : error: Missing .end directive at end of file, "f: nop"
   exit 3
 .stabs "s",255,0,0,0
-  msg p.s(10) : Error : Unsupported stabs type ff, ".stabs "s"
+  msg p.s(10) : error: Unsupported stabs type ff, ".stabs "s"
   exit 3
 .stabn 68,0,5,$Lnot
-  msg p.s(10) : Error : Name is not a label, ".stabn 68,0,5,$Lnot"
+  msg p.s(10) : error: Name is not a label, ".stabn 68,0,5,$Lnot"
   exit 3

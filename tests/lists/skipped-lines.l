@@ -1,14 +1,14 @@
 .ent f;.if 0;.macro m;nop;nop;nop
-  msg p.s(4) : Error : Unexpected end of file search for end of macro definition, "nop"
+  msg p.s(4) : error: Unexpected end of file search for end of macro definition, "nop"
   exit 3
 .ent f;.if 0;x:
-  msg p.s(5) : Error : Missing .end directive at end of file, "x:"
+  msg p.s(5) : error: Missing .end directive at end of file, "x:"
   exit 3
 .ent f;.if 0;1x:
-  msg p.s(5) : Error : Missing .end directive at end of file, "1x:"
+  msg p.s(5) : error: Missing .end directive at end of file, "1x:"
   exit 3
 .ent f;.if 0;x=3;y=4;
-  msg p.s(7) : Error : Missing .end directive at end of file, "y=4"
+  msg p.s(7) : error: Missing .end directive at end of file, "y=4"
   exit 3
 .ent f;f=5;nop;.end f
   exit 0
@@ -101,23 +101,23 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 424
 .ent f;.end f;.ent g
-  msg p.s(5) : Error : Missing .end directive at end of file, ".ent g"
+  msg p.s(5) : error: Missing .end directive at end of file, ".ent g"
   exit 3
 .ent f;x;.end f
-  msg p.s(3) : Error : Unrecognised opcode "x", "x"
+  msg p.s(3) : error: Unrecognised opcode "x", "x"
   exit 3
 .ent f;.end g;nop;.end f
-  msg p.s(3) : Error : .end name does not match preceding .ent name, ".end g"
+  msg p.s(3) : error: .end name does not match preceding .ent name, ".end g"
   exit 3
 .end f;.ent f;.ent g;.end f
-  msg p.s(2) : Error : .end with no corresponding .ent, ".end f"
-  msg p.s(4) : Error : Missing .end directive for previous .ent, ".ent g"
+  msg p.s(2) : error: .end with no corresponding .ent, ".end f"
+  msg p.s(4) : error: Missing .end directive for previous .ent, ".ent g"
   exit 3
 .ent f;nop;.fmask 0xf0000000,-4;.mask 0x80000000,-8;.frame $sp,32,$31;.end f
   exit 0
   object 436
 .ent f;nop;.frame $sp,32,$31
-  msg p.s(5) : Error : Missing .end directive at end of file, ".frame $sp,32,$31"
+  msg p.s(5) : error: Missing .end directive at end of file, ".frame $sp,32,$31"
   exit 3
 .macro m;.ent f;nop;.endm;m;nop;.end f
   exit 0
@@ -135,16 +135,16 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 352
 .if 0;(x;.endif
-  msg p.s(3) : Error : Syntax Error, "(x"
+  msg p.s(3) : error: Syntax Error, "(x"
   exit 3
 .if 0;$5 x;.endif
   exit 0
   object 352
 .if 0;+x;.endif
-  msg p.s(3) : Error : Syntax Error, "+x"
+  msg p.s(3) : error: Syntax Error, "+x"
   exit 3
 .if 0;"x;.endif
-  msg p.s(5) : Error : Syntax Error, ""x.endif"
+  msg p.s(5) : error: Syntax Error, ""x.endif"
   exit 3
 .if 0;2fwd: nop;.endif
   exit 0
@@ -165,10 +165,10 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 352
 .if 0;'a';.endif
-  msg p.s(3) : Error : Syntax Error, "'a'"
+  msg p.s(3) : error: Syntax Error, "'a'"
   exit 3
 .if 0;,;.endif
-  msg p.s(3) : Error : Syntax Error, ","
+  msg p.s(3) : error: Syntax Error, ","
   exit 3
 .if 0;5 .endif;.endif
   exit 0
@@ -177,10 +177,10 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 352
 0
-  msg p.s(2) : Error : Syntax Error, "0"
+  msg p.s(2) : error: Syntax Error, "0"
   exit 3
 0x5 x
-  msg p.s(2) : Error : Syntax Error, "0x5 x"
+  msg p.s(2) : error: Syntax Error, "0x5 x"
   exit 3
 .rept 0;5;.endr
   exit 0
@@ -198,13 +198,13 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 352
 .macro m;foo : .macro y;.endm;.endm
-  msg p.s(5) : Error : Not legal outside macro expansion, ".endm"
+  msg p.s(5) : error: Not legal outside macro expansion, ".endm"
   exit 3
 .macro m;foo : .endm;nop
-  msg p.s(2) : Error : Unexpected end of file search for end of macro definition, "nop"
+  msg p.s(2) : error: Unexpected end of file search for end of macro definition, "nop"
   exit 3
 .macro m;foo.b : .endm;nop
-  msg p.s(2) : Error : Unexpected end of file search for end of macro definition, "nop"
+  msg p.s(2) : error: Unexpected end of file search for end of macro definition, "nop"
   exit 3
 .macro m;foo.b: .endm;nop
   exit 0
@@ -213,25 +213,25 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 352
 .macro m;nop;::.endm;m
-  msg p.s(2) : Error : Unexpected end of file search for end of macro definition, "m"
+  msg p.s(2) : error: Unexpected end of file search for end of macro definition, "m"
   exit 3
 .macro m;:.macro z;.endm;.endm;m
-  msg p.s(3) : Error : Syntax Error, ":.macro z"
+  msg p.s(3) : error: Syntax Error, ":.macro z"
   msg   in macro called from...
   msg p.s(6):
   exit 3
 .if 0;:.endif;.endif
-  msg p.s(3) : Error : Syntax Error, ":.endif"
+  msg p.s(3) : error: Syntax Error, ":.endif"
   exit 3
 .if 0;:.if 1;.endif;.endif
-  msg p.s(3) : Error : Syntax Error, ":.if 1"
-  msg p.s(5) : Error : Unexpected .endif, ".endif"
+  msg p.s(3) : error: Syntax Error, ":.if 1"
+  msg p.s(5) : error: Unexpected .endif, ".endif"
   exit 3
 :nop
-  msg p.s(2) : Error : Syntax Error, ":nop"
+  msg p.s(2) : error: Syntax Error, ":nop"
   exit 3
 .rept 0;:.endr
-  msg p.s(3) : Error : Syntax Error, ":.endr"
+  msg p.s(3) : error: Syntax Error, ":.endr"
   exit 3
 .macro m;1x:.endm;nop
   exit 0
@@ -243,10 +243,10 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 420
 .macro m;x::.endm;nop
-  msg p.s(2) : Error : Unexpected end of file search for end of macro definition, "nop"
+  msg p.s(2) : error: Unexpected end of file search for end of macro definition, "nop"
   exit 3
 .macro m;x :.endm;nop
-  msg p.s(2) : Error : Unexpected end of file search for end of macro definition, "nop"
+  msg p.s(2) : error: Unexpected end of file search for end of macro definition, "nop"
   exit 3
 .macro m;"":.endm;nop
   exit 0
@@ -282,5 +282,5 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 0
   object 352
 .macro m;(:.endm.x;nop
-  msg p.s(2) : Error : Unexpected end of file search for end of macro definition, "nop"
+  msg p.s(2) : error: Unexpected end of file search for end of macro definition, "nop"
   exit 3

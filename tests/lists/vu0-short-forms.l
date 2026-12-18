@@ -41,7 +41,7 @@ vminiw.xyz $vf1,$vf2
   exit 0
   object 420
 vaddx.xyz $vf1xyz,$vf2xyz
-  msg p.s(2) : Error : Field specifiers must match, "vaddx.xyz"
+  msg p.s(2) : error: Field specifiers must match, "vaddx.xyz"
   exit 3
 vadd.xyz $vf1,I
   exit 0
@@ -59,25 +59,25 @@ vmaxi.xyz $vf1,I
   exit 0
   object 420
 vmax.xyz $vf1,Q
-  msg p.s(2) : Error : Illegal addressing mode, "vmax.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vmax.xyz"
   exit 3
 vminii.xyz $vf1,$vf2
-  msg p.s(2) : Error : Illegal addressing mode, "vminii.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vminii.xyz"
   exit 3
 vaddi.xyz $vf1,$vf2
-  msg p.s(2) : Error : Illegal addressing mode, "vaddi.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vaddi.xyz"
   exit 3
 vaddq.xyz $vf1,$vf2
-  msg p.s(2) : Error : Illegal addressing mode, "vaddq.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vaddq.xyz"
   exit 3
 vadd.xyz $vf1xy,I
-  msg p.s(2) : Error : Field specifiers must match, "vadd.xyz"
+  msg p.s(2) : error: Field specifiers must match, "vadd.xyz"
   exit 3
 vadd.xyz $vf1,I x
-  msg p.s(2) : Error : Unexpected text at end of line, "vadd.xyz"
+  msg p.s(2) : error: Unexpected text at end of line, "vadd.xyz"
   exit 3
 vadd.xyz $vf1,Ix
-  msg p.s(2) : Error : Illegal addressing mode, "vadd.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vadd.xyz"
   exit 3
 vadda.xyz ACC,$vf2
   exit 0
@@ -104,31 +104,31 @@ vadda.xyz ACCxy,$vf2
   exit 0
   object 420
 vadda.xyz ACC,$vf2x
-  msg p.s(2) : Error : Field specifiers must match, "vadda.xyz"
+  msg p.s(2) : error: Field specifiers must match, "vadda.xyz"
   exit 3
 vmula.xyz ACC,$vf2w
-  msg p.s(2) : Error : Field specifiers must match, "vmula.xyz"
+  msg p.s(2) : error: Field specifiers must match, "vmula.xyz"
   exit 3
 vadda.xyz ACC,$vf2 x
-  msg p.s(2) : Error : Unexpected text at end of line, "vadda.xyz"
+  msg p.s(2) : error: Unexpected text at end of line, "vadda.xyz"
   exit 3
 vadda.xyz ACC,I
-  msg p.s(2) : Error : Illegal addressing mode, "vadda.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vadda.xyz"
   exit 3
 vaddai.xyz ACC,I
-  msg p.s(2) : Error : Illegal addressing mode, "vaddai.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vaddai.xyz"
   exit 3
 vaddax.xyz ACC,$vf3x
-  msg p.s(2) : Error : Illegal addressing mode, "vaddax.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vaddax.xyz"
   exit 3
 vaddaq.xyz ACC,$vf2
-  msg p.s(2) : Error : Illegal addressing mode, "vaddaq.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vaddaq.xyz"
   exit 3
 vopmula.xyz ACC,$vf2
-  msg p.s(2) : Error : Illegal addressing mode, "vopmula.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vopmula.xyz"
   exit 3
 vopmsub.xyz $vf1,$vf2
-  msg p.s(2) : Error : Illegal addressing mode, "vopmsub.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vopmsub.xyz"
   exit 3
 vabs.xyz $vf1
   exit 0
@@ -149,28 +149,28 @@ vitof15.xyz $vf1
   exit 0
   object 420
 vabs.xyz $vf1 x
-  msg p.s(2) : Error : Unexpected text at end of line, "vabs.xyz"
+  msg p.s(2) : error: Unexpected text at end of line, "vabs.xyz"
   exit 3
 vabs.xyz $vf1xy x
-  msg p.s(2) : Error : Field specifiers must match, "vabs.xyz"
+  msg p.s(2) : error: Field specifiers must match, "vabs.xyz"
   exit 3
 vmove.xyz $vf1 xy
-  msg p.s(2) : Error : Unexpected text at end of line, "vmove.xyz"
+  msg p.s(2) : error: Unexpected text at end of line, "vmove.xyz"
   exit 3
 vabs.xyz $vf1,
-  msg p.s(2) : Error : Unexpected end of line in expression, "vabs.xyz"
+  msg p.s(2) : error: Unexpected end of line in expression, "vabs.xyz"
   exit 3
 vclipw.xyz $vf1
-  msg p.s(2) : Error : Illegal addressing mode, "vclipw.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vclipw.xyz"
   exit 3
 vmfir.xyz $vf1
-  msg p.s(2) : Error : Illegal addressing mode, "vmfir.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vmfir.xyz"
   exit 3
 vrget.xyz $vf1
-  msg p.s(2) : Error : Illegal addressing mode, "vrget.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vrget.xyz"
   exit 3
 vlqi.xyz $vf1
-  msg p.s(2) : Error : Illegal addressing mode, "vlqi.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vlqi.xyz"
   exit 3
 viadd $vi1,$vi2
   exit 0
@@ -185,40 +185,40 @@ vior $vi1,$vi2
   exit 0
   object 420
 viadd $vi1
-  msg p.s(2) : Error : Illegal addressing mode, "viadd $vi1"
+  msg p.s(2) : error: Illegal addressing mode, "viadd $vi1"
   exit 3
 viadd $vi1,$vi2 x
-  msg p.s(2) : Error : Unexpected text at end of line, "viadd $vi1,$vi2 x"
+  msg p.s(2) : error: Unexpected text at end of line, "viadd $vi1,$vi2 x"
   exit 3
 viaddi $vi1,$vi2
-  msg p.s(2) : Error : Illegal addressing mode, "viaddi $vi1,$vi2"
+  msg p.s(2) : error: Illegal addressing mode, "viaddi $vi1,$vi2"
   exit 3
 vdiv Q,$vf1x
-  msg p.s(2) : Error : Illegal addressing mode, "vdiv Q,$vf1x"
+  msg p.s(2) : error: Illegal addressing mode, "vdiv Q,$vf1x"
   exit 3
 vrsqrt Q,$vf1x
-  msg p.s(2) : Error : Illegal addressing mode, "vrsqrt Q,$vf1x"
+  msg p.s(2) : error: Illegal addressing mode, "vrsqrt Q,$vf1x"
   exit 3
 vsqrt Q
-  msg p.s(2) : Error : Illegal addressing mode, "vsqrt Q"
+  msg p.s(2) : error: Illegal addressing mode, "vsqrt Q"
   exit 3
 vadd.xyz $vf1,$vf2 x
-  msg p.s(2) : Error : Unexpected text at end of line, "vadd.xyz"
+  msg p.s(2) : error: Unexpected text at end of line, "vadd.xyz"
   exit 3
 vadd.xyz $vf1 x,$vf2,$vf3
-  msg p.s(2) : Error : Illegal addressing mode, "vadd.xyz"
+  msg p.s(2) : error: Illegal addressing mode, "vadd.xyz"
   exit 3
 vadd.xyz $vf1,$vf2 x,$vf3
-  msg p.s(2) : Error : Unexpected text at end of line, "vadd.xyz"
+  msg p.s(2) : error: Unexpected text at end of line, "vadd.xyz"
   exit 3
 vabs.xyz $vf1 x,$vf2
-  msg p.s(2) : Error : Unexpected text at end of line, "vabs.xyz"
+  msg p.s(2) : error: Unexpected text at end of line, "vabs.xyz"
   exit 3
 vadd.xyz $vf1xy,$vf2
-  msg p.s(2) : Error : Field specifiers must match, "vadd.xyz"
+  msg p.s(2) : error: Field specifiers must match, "vadd.xyz"
   exit 3
 vadd.xyz $vf1,$vf2xy
-  msg p.s(2) : Error : Field specifiers must match, "vadd.xyz"
+  msg p.s(2) : error: Field specifiers must match, "vadd.xyz"
   exit 3
 vadd.xyz $vf1,$vf2;vadd.xyz $vf3,$vf4
   exit 0

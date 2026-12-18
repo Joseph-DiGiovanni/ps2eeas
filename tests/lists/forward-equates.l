@@ -75,7 +75,7 @@ x=y;y:;la $2,x
   object 504
 x=y;y=5;beq $2,$3,x
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 x=y;y=5;li $2,x+1
   exit 0
@@ -133,8 +133,8 @@ x=b-a;a:;nop;.data;.word 0;.text;b:;li $2,x
   object 524
 x=b;a:;nop;b:;li $2,x
   msg Second pass... patching
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
+  msg p.s(6) : error: Required relocation can't be represented in ELF format
   exit 3
 x=y;y=5;x=6;.word x
   exit 0
@@ -149,36 +149,36 @@ x=y;y=%lo(z);z=0x12345;li $2,x
   exit 0
   object 420
 x=y;y=0x123456789abcdef01;li $2,x
-  msg p.s(4) : Error : Value out of range, "li $2,x"
+  msg p.s(4) : error: Value out of range, "li $2,x"
   exit 3
 x=y;y=0x123456789abcdef01;.dword x
-  msg p.s(4) : Error : Value out of range, ".dword x"
+  msg p.s(4) : error: Value out of range, ".dword x"
   exit 3
 x=y;y='abcdefghi';li $2,x
-  msg p.s(4) : Error : Value out of range, "li $2,x"
+  msg p.s(4) : error: Value out of range, "li $2,x"
   exit 3
 x=y;y=x;li $2,x
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "li $2,x"
+  msg p.s(4) : error: Expression is self-referencing. In infinite loop., "li $2,x"
   exit 3
 x=y+1;y=x;li $2,x
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "li $2,x"
+  msg p.s(4) : error: Expression is self-referencing. In infinite loop., "li $2,x"
   exit 3
 x=y;y=$vf3;vadd.xyz $vf1,$vf2,x
-  msg p.s(4) : Error : Illegal addressing mode, "vadd.xyz"
+  msg p.s(4) : error: Illegal addressing mode, "vadd.xyz"
   exit 3
 x=y;y=$3;.word x
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 x=-y;y=5;li $2,x
   exit 0
   object 420
 x=y/z;y=5;z=0;li $2,x
-  msg p.s(5) : Error : Division by zero, "li $2,x"
+  msg p.s(5) : error: Division by zero, "li $2,x"
   exit 3
 x=y;y=5;.space x+1
   exit 0
   object 424
 x=y;y=5;.set z,x;.word z
-  msg p.s(4) : Error : Unrecognised option in .set directive, ".set z,x"
+  msg p.s(4) : error: Unrecognised option in .set directive, ".set z,x"
   exit 3

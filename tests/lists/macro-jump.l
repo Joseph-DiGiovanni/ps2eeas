@@ -9,22 +9,22 @@
   object 520
 .text;j ext-4;fwd:
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 .text;j ext+0x7fff;fwd:
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 .text;j ext+0x12345;fwd:
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 .data;.word 0;ld:	.word 0;.text;j ld+0x12345;fwd:
   msg Second pass... patching
-  msg p.s(6) : Error : Value out of range
+  msg p.s(6) : error: Value out of range
   exit 3
 absq = 0x12345;.text;j absq;fwd:
-  msg p.s(4) : Error : Value out of range, "j absq"
+  msg p.s(4) : error: Value out of range, "j absq"
   exit 3
 .extern es,4;.text;j es;fwd:
   exit 0
@@ -76,22 +76,22 @@ abss = 0x10;.text;j abss;fwd:
   object 516
 .text;.set noreorder;j ext-4;fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .text;.set noreorder;j ext+0x7fff;fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .text;.set noreorder;j ext+0x12345;fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noreorder;j ld+0x12345;fwd:
   msg Second pass... patching
-  msg p.s(7) : Error : Value out of range
+  msg p.s(7) : error: Value out of range
   exit 3
 absq = 0x12345;.text;.set noreorder;j absq;fwd:
-  msg p.s(5) : Error : Value out of range, "j absq"
+  msg p.s(5) : error: Value out of range, "j absq"
   exit 3
 .extern es,4;.text;.set noreorder;j es;fwd:
   exit 0
@@ -149,22 +149,22 @@ abss = 0x10;.text;.set noreorder;j abss;fwd:
   object 520
 .text;jal ext-4;fwd:
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 .text;jal ext+0x7fff;fwd:
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 .text;jal ext+0x12345;fwd:
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 .data;.word 0;ld:	.word 0;.text;jal ld+0x12345;fwd:
   msg Second pass... patching
-  msg p.s(6) : Error : Value out of range
+  msg p.s(6) : error: Value out of range
   exit 3
 absq = 0x12345;.text;jal absq;fwd:
-  msg p.s(4) : Error : Value out of range, "jal absq"
+  msg p.s(4) : error: Value out of range, "jal absq"
   exit 3
 .extern es,4;.text;jal es;fwd:
   exit 0
@@ -216,22 +216,22 @@ abss = 0x10;.text;jal abss;fwd:
   object 516
 .text;.set noreorder;jal ext-4;fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .text;.set noreorder;jal ext+0x7fff;fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .text;.set noreorder;jal ext+0x12345;fwd:
   msg Second pass... patching
-  msg p.s(4) : Error : Value out of range
+  msg p.s(4) : error: Value out of range
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noreorder;jal ld+0x12345;fwd:
   msg Second pass... patching
-  msg p.s(7) : Error : Value out of range
+  msg p.s(7) : error: Value out of range
   exit 3
 absq = 0x12345;.text;.set noreorder;jal absq;fwd:
-  msg p.s(5) : Error : Value out of range, "jal absq"
+  msg p.s(5) : error: Value out of range, "jal absq"
   exit 3
 .extern es,4;.text;.set noreorder;jal es;fwd:
   exit 0
@@ -339,18 +339,18 @@ abss = 0x10;.text;.set noreorder;jal abss;fwd:
   exit 0
   object 440
 .text;j $1;fwd:
-  msg p.s(3) : Warning : Use of AT register, "j $1"
+  msg p.s(3) : warning: Use of AT register, "j $1"
   exit 0
   object 444
 .text;.set noreorder;j $1;fwd:
-  msg p.s(4) : Warning : Use of AT register, "j $1"
+  msg p.s(4) : warning: Use of AT register, "j $1"
   exit 0
   object 440
 .text;.set noat;j $1;fwd:
   exit 0
   object 444
 .text;.set nomacro;j $1;fwd:
-  msg p.s(4) : Warning : Use of AT register, "j $1"
+  msg p.s(4) : warning: Use of AT register, "j $1"
   exit 0
   object 444
 .text;.set noreorder;.set noat;j $1;fwd:
@@ -417,18 +417,18 @@ abss = 0x10;.text;.set noreorder;jal abss;fwd:
   exit 0
   object 440
 .text;jal $1;fwd:
-  msg p.s(3) : Warning : Use of AT register, "jal $1"
+  msg p.s(3) : warning: Use of AT register, "jal $1"
   exit 0
   object 444
 .text;.set noreorder;jal $1;fwd:
-  msg p.s(4) : Warning : Use of AT register, "jal $1"
+  msg p.s(4) : warning: Use of AT register, "jal $1"
   exit 0
   object 440
 .text;.set noat;jal $1;fwd:
   exit 0
   object 444
 .text;.set nomacro;jal $1;fwd:
-  msg p.s(4) : Warning : Use of AT register, "jal $1"
+  msg p.s(4) : warning: Use of AT register, "jal $1"
   exit 0
   object 444
 .text;.set noreorder;.set noat;jal $1;fwd:

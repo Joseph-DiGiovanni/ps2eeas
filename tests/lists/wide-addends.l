@@ -24,19 +24,19 @@
   object 500
 .dword y+0xffffffffffffffff8000000000000000
   msg Second pass... patching
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : error: Value out of range
   exit 3
 .dword y+0xffffffffffffffff80000000ffffffff
   msg Second pass... patching
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : error: Value out of range
   exit 3
 .dword y+0xffffffffffffffffffffffff00000000
   msg Second pass... patching
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : error: Value out of range
   exit 3
 .dword y+0xffffffffffffffffffffffff7fffffff
   msg Second pass... patching
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : error: Value out of range
   exit 3
 .dword y+0xffffffffffffffffffffffff80000000
   exit 0
@@ -46,7 +46,7 @@
   object 500
 .dword y+0xffffffffffffffff8000000080000000
   msg Second pass... patching
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : error: Value out of range
   exit 3
 .dword y+0xffffffffffffffff7fffffff80000000
   exit 0
@@ -374,33 +374,33 @@
   object 492
 .half y+0xffffffffffffffff0000000080000000
   msg Second pass... patching
-  msg p.s(2) : Error : Value out of range
+  msg p.s(2) : error: Value out of range
   exit 3
 lw $2,y+0xffffffffffffffff0000000000000005
   exit 0
   object 504
 x=0x10000000000000005;.dword y-x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0x10000000000000005;.word y-x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0x10000000000000005;.dword y+x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0x10000000000000005;.octa -x
   exit 0
   object 436
 x=0xffffffffffffffff0000000000000005;.dword y-x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0xffffffffffffffff0000000000000005;.word y-x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0xffffffffffffffff0000000000000005;.dword y+x
   exit 0
@@ -410,30 +410,30 @@ x=0xffffffffffffffff0000000000000005;.octa -x
   object 436
 x=0x7fffffff00000005;.dword y-x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0x7fffffff00000005;.word y-x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0x7fffffff00000005;.dword y+x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0x7fffffff00000005;.octa -x
   exit 0
   object 436
 x=0xffffffff80000005;.dword y-x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0xffffffff80000005;.word y-x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0xffffffff80000005;.dword y+x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0xffffffff80000005;.octa -x
   exit 0
@@ -464,15 +464,15 @@ x=0x80000000000000000000000000000000;.octa -x
   object 436
 x=0xfffffffffffffffb;.dword y-x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0xfffffffffffffffb;.word y-x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0xfffffffffffffffb;.dword y+x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0xfffffffffffffffb;.octa -x
   exit 0
@@ -485,7 +485,7 @@ x=0x1000000020000000300000004;.word y-x
   object 492
 x=0x1000000020000000300000004;.dword y+x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0x1000000020000000300000004;.octa -x
   exit 0
@@ -498,22 +498,22 @@ x=0x1ffffffffffffffffffffff04;.word y-x
   object 492
 x=0x1ffffffffffffffffffffff04;.dword y+x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0x1ffffffffffffffffffffff04;.octa -x
   exit 0
   object 436
 x=0xfffffffffffffffeffffff04;.dword y-x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0xfffffffffffffffeffffff04;.word y-x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0xfffffffffffffffeffffff04;.dword y+x
   msg Second pass... patching
-  msg p.s(3) : Error : Value out of range
+  msg p.s(3) : error: Value out of range
   exit 3
 x=0xfffffffffffffffeffffff04;.octa -x
   exit 0
@@ -534,7 +534,7 @@ x=0xfffffffffffffffeffffff04;.octa -x
   exit 0
   object 420
  nop \;x
-  msg p.s(3) : Error : Unexpected text at end of line, " nop x"
+  msg p.s(3) : error: Unexpected text at end of line, " nop x"
   exit 3
  \; \;nop
   exit 0
@@ -567,7 +567,7 @@ x=0xfffffffffffffffeffffff04;.octa -x
   exit 0
   object 368
  \; foo
-  msg p.s(3) : Error : Unrecognised opcode "foo", " foo"
+  msg p.s(3) : error: Unrecognised opcode "foo", " foo"
   exit 3
 nop;a: \; nop
   exit 0

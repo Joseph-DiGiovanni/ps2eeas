@@ -3,21 +3,21 @@ nop
   exit 0
   object 420
 .word y+
-  msg p.s(2) : Error : Unexpected end of line in expression, ".word y+"
+  msg p.s(2) : error: Unexpected end of line in expression, ".word y+"
   depend p.o: p.s
   exit 3
 .word 1;.end;.word 2
-  msg p.s(3) : Error : Illegal name specified, ".end"
+  msg p.s(3) : error: Illegal name specified, ".end"
   depend p.o: p.s
   exit 3
 .set noreorder;b zz;nop
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   depend p.o: p.s
   exit 3
 .word 1;.bss;.word 2
   msg Second pass... patching
-  msg p.s(5) : Error : Initialised data in bss section
+  msg p.s(5) : error: Initialised data in bss section
   exit 3
   object 128
 .data;.word x
@@ -29,37 +29,37 @@ nop
   exit 0
   object 420
 nop
-  msg (COMMAND LINE) : Error : Multiple dependency files specified
+  msg (COMMAND LINE) : error: Multiple dependency files specified
   exit 3
 nop
-  msg (COMMAND LINE) : Error : Multiple input files specified
+  msg (COMMAND LINE) : error: Multiple input files specified
   exit 3
 nop
   msg Second pass... patching
-  msg p.s(3) : Error : Could not open dependency output file .
+  msg p.s(3) : error: Could not open dependency output file .
   exit 3
 .word y+
-  msg p.s(2) : Error : Unexpected end of line in expression, ".word y+"
+  msg p.s(2) : error: Unexpected end of line in expression, ".word y+"
   msg Second pass... patching
-  msg p.s(3) : Error : Could not open dependency output file .
+  msg p.s(3) : error: Could not open dependency output file .
   exit 3
 .set noreorder;b zz;nop
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Could not open dependency output file .
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Could not open dependency output file .
   exit 3
 .word 1;.bss;.word 2
   msg Second pass... patching
-  msg p.s(5) : Error : Initialised data in bss section
+  msg p.s(5) : error: Initialised data in bss section
   exit 3
   object 128
 nop
   msg Second pass... patching
-  msg p.s(3) : Error : Could not open dependency output file .
+  msg p.s(3) : error: Could not open dependency output file .
   exit 3
 nop
   msg Second pass... patching
-  msg p.s(3) : Error : Could not open dependency output file .
+  msg p.s(3) : error: Could not open dependency output file .
   exit 3
 nop;# 1 "a b.h"
   depend p.o: "a b.h" p.s

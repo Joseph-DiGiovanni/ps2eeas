@@ -80,7 +80,7 @@ vadda.xyzw ACC,vf1,Q
   exit 0
   object 420
 vadda.xyzw ACC,vf1,vf2x
-  msg p.s(2) : Error : Field specifiers must match, "vadda.xyzw"
+  msg p.s(2) : error: Field specifiers must match, "vadda.xyzw"
   exit 3
 vadd.xyzw vf3,vf1,I
   exit 0
@@ -89,19 +89,19 @@ vadd.xyzw vf3,vf1,Q
   exit 0
   object 420
 vadd.xyzw vf3,vf1,vf2x
-  msg p.s(2) : Error : Field specifiers must match, "vadd.xyzw"
+  msg p.s(2) : error: Field specifiers must match, "vadd.xyzw"
   exit 3
 vmul.xyzw vf3,vf1,vf2y
-  msg p.s(2) : Error : Field specifiers must match, "vmul.xyzw"
+  msg p.s(2) : error: Field specifiers must match, "vmul.xyzw"
   exit 3
 vmax.xyzw vf3,vf1,I
   exit 0
   object 420
 vmini.xyzw vf3,vf1,vf2w
-  msg p.s(2) : Error : Field specifiers must match, "vmini.xyzw"
+  msg p.s(2) : error: Field specifiers must match, "vmini.xyzw"
   exit 3
 vmadda.xyzw ACC,vf1,vf2z
-  msg p.s(2) : Error : Field specifiers must match, "vmadda.xyzw"
+  msg p.s(2) : error: Field specifiers must match, "vmadda.xyzw"
   exit 3
 vsub.xyzw vf3,vf1,Q
   exit 0
@@ -116,7 +116,7 @@ vitof12.xyzw vf3,vf1
   exit 0
   object 420
 vclip.xyz vf1,vf2w
-  msg p.s(2) : Error : Unrecognised opcode "vclip", "vclip.xyz vf1,vf2w"
+  msg p.s(2) : error: Unrecognised opcode "vclip", "vclip.xyz vf1,vf2w"
   exit 3
 vclipw.xyz vf1,vf2
   exit 0

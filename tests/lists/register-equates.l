@@ -96,30 +96,30 @@ x=$3;div $0,$4,x
   object 420
 x=$3;.word x
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;li $2,x
-  msg p.s(3) : Error : Illegal addressing mode, "li $2,x"
+  msg p.s(3) : error: Illegal addressing mode, "li $2,x"
   exit 3
 x=$3;addu $2,$3,x+1
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;addu $2,$3,x+0
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;addu $2,$3,(x)
-  msg p.s(3) : Error : Illegal addressing mode, "addu $2,$3,(x)"
+  msg p.s(3) : error: Illegal addressing mode, "addu $2,$3,(x)"
   exit 3
 x=$3;y=x;addu $2,$3,y
   exit 0
   object 420
 x=$3;y=x+1;addu $2,$3,y
   msg Second pass... patching
-  msg p.s(4) : Error : Failed to evaluate "y"
+  msg p.s(4) : error: Failed to evaluate "y"
   exit 3
 x=$3;addu $2,$3,x;x=$4;addu $2,$3,x
   exit 0
@@ -149,18 +149,18 @@ x=$0;addu $2,$3,x
   exit 0
   object 420
 x=$1;addu $2,$3,x
-  msg p.s(3) : Warning : Use of AT register, "addu $2,$3,x"
+  msg p.s(3) : warning: Use of AT register, "addu $2,$3,x"
   exit 0
   object 420
 x=$at;addu $2,$3,x
-  msg p.s(3) : Warning : Use of AT register, "addu $2,$3,x"
+  msg p.s(3) : warning: Use of AT register, "addu $2,$3,x"
   exit 0
   object 420
 x=$f3;addu $2,$3,x
-  msg p.s(3) : Error : Illegal addressing mode, "addu $2,$3,x"
+  msg p.s(3) : error: Illegal addressing mode, "addu $2,$3,x"
   exit 3
 x=$3;add.s $f1,$f2,x
-  msg p.s(3) : Error : Illegal addressing mode, "add.s"
+  msg p.s(3) : error: Illegal addressing mode, "add.s"
   exit 3
 x=$f3;add.s $f1,$f2,x
   exit 0
@@ -184,13 +184,13 @@ x=$f3;mov.s $f1,x
   exit 0
   object 420
 x=$vf3;vadd.xyz $vf1,$vf2,x
-  msg p.s(3) : Error : Illegal addressing mode, "vadd.xyz"
+  msg p.s(3) : error: Illegal addressing mode, "vadd.xyz"
   exit 3
 x=vf3;vadd.xyz $vf1,$vf2,x
-  msg p.s(3) : Error : Illegal addressing mode, "vadd.xyz"
+  msg p.s(3) : error: Illegal addressing mode, "vadd.xyz"
   exit 3
 x=$vi3;viadd $vi1,$vi2,x
-  msg p.s(3) : Error : Constant operand required, "viadd $vi1,$vi2,x"
+  msg p.s(3) : error: Constant operand required, "viadd $vi1,$vi2,x"
   exit 3
 x=$3;qmfc2 x,$vf1
   exit 0
@@ -220,20 +220,20 @@ x:;x=$3;addu $2,$3,x
   exit 0
   object 420
 x=$3;x:;addu $2,$3,x
-  msg p.s(3) : Error : Label x multiply defined, "x:"
+  msg p.s(3) : error: Label x multiply defined, "x:"
   exit 3
 x=$3;.set x,4;addu $2,$3,x
-  msg p.s(3) : Error : Unrecognised option in .set directive, ".set x,4"
+  msg p.s(3) : error: Unrecognised option in .set directive, ".set x,4"
   exit 3
 x=$3;.equ x,4
   exit 0
   object 352
 .set x,$3;addu $2,$3,x
-  msg p.s(2) : Error : Unrecognised option in .set directive, ".set x,$3"
+  msg p.s(2) : error: Unrecognised option in .set directive, ".set x,$3"
   exit 3
 .equ x,$3;addu $2,$3,x
-  msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr., ".equ x,$3"
-  msg p.s(2) : Warning :     .equr is available when -sn is used on the command line., ".equ x,$3"
+  msg p.s(2) : warning: Setting x to a register is normally only supported by directive .equr., ".equ x,$3"
+  msg p.s(2) : warning:     .equr is available when -sn is used on the command line., ".equ x,$3"
   exit 0
   object 420
 x=$3
@@ -262,19 +262,19 @@ x=y;y=$3;addu x,$3,$4
   object 420
 addu $2,$3,x;x=$3
   msg Second pass... patching
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 lw $2,0(x);x=$3
-  msg p.s(2) : Error : Error in base register specification, "lw $2,0(x)"
+  msg p.s(2) : error: Error in base register specification, "lw $2,0(x)"
   exit 3
 x=y;addu $2,$3,x;y=$3
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;x
-  msg p.s(3) : Error : Unrecognised opcode "x", "x"
+  msg p.s(3) : error: Unrecognised opcode "x", "x"
   exit 3
 x=$3;addu $2,$3,X
   exit 0
@@ -295,13 +295,13 @@ x=$3;teq $2,x
   exit 0
   object 420
 x=$3;sw $2,x
-  msg p.s(3) : Error : Illegal addressing mode, "sw $2,x"
+  msg p.s(3) : error: Illegal addressing mode, "sw $2,x"
   exit 3
 x=$3;lw $2,x
-  msg p.s(3) : Error : Illegal addressing mode, "lw $2,x"
+  msg p.s(3) : error: Illegal addressing mode, "lw $2,x"
   exit 3
 x=$3;b x
-  msg p.s(3) : Error : Illegal addressing mode, "b x"
+  msg p.s(3) : error: Illegal addressing mode, "b x"
   exit 3
 x=$3;j x
   exit 0
@@ -310,58 +310,58 @@ x=$3;jal x
   exit 0
   object 420
 x=$3;bal x
-  msg p.s(3) : Error : Illegal addressing mode, "bal x"
+  msg p.s(3) : error: Illegal addressing mode, "bal x"
   exit 3
 x=$3;cache 1,0(x)
   exit 0
   object 420
 x=$3;.word x+1
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;.word x-x
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;li $2,x-x
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;y=4;li $2,x-y
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;.byte x
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;.space x
-  msg p.s(3) : Error : Constant integer expression required, ".space x"
+  msg p.s(3) : error: Constant integer expression required, ".space x"
   exit 3
 x=$3;.align x
-  msg p.s(3) : Error : Constant integer expression required, ".align x"
+  msg p.s(3) : error: Constant integer expression required, ".align x"
   exit 3
 x=$3;addiu $2,$3,x
-  msg p.s(3) : Error : Illegal addressing mode, "addiu $2,$3,x"
+  msg p.s(3) : error: Illegal addressing mode, "addiu $2,$3,x"
   exit 3
 x=$3;ori $2,$3,x
-  msg p.s(3) : Error : Illegal addressing mode, "ori $2,$3,x"
+  msg p.s(3) : error: Illegal addressing mode, "ori $2,$3,x"
   exit 3
 x=$3;slti $2,$3,x
-  msg p.s(3) : Error : Illegal addressing mode, "slti $2,$3,x"
+  msg p.s(3) : error: Illegal addressing mode, "slti $2,$3,x"
   exit 3
 x=$3;addu $2,$3,-x
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;lw $2,x($4)
-  msg p.s(3) : Error : Illegal addressing mode, "lw $2,x($4)"
+  msg p.s(3) : error: Illegal addressing mode, "lw $2,x($4)"
   exit 3
 x=$f3;lw $2,x($4)
-  msg p.s(3) : Error : Illegal index register specified, "lw $2,x($4)"
+  msg p.s(3) : error: Illegal index register specified, "lw $2,x($4)"
   exit 3
 x=$3;addu $2,$3, x
   exit 0
@@ -370,7 +370,7 @@ x=$3;addu $2,$3,x
   exit 0
   object 420
 x=$3;addu $2,$3,x y
-  msg p.s(3) : Error : Unexpected text at end of line, "addu $2,$3,x y"
+  msg p.s(3) : error: Unexpected text at end of line, "addu $2,$3,x y"
   exit 3
 x=$3;addu $2, x ,$4
   exit 0
@@ -409,7 +409,7 @@ vf1=$3;vadd.xyz vf1,$vf2,$vf3
   exit 0
   object 420
 x=$3;vadd.xyz $vf1,$vf2,$vf3x
-  msg p.s(3) : Error : Field specifiers must match, "vadd.xyz"
+  msg p.s(3) : error: Field specifiers must match, "vadd.xyz"
   exit 3
 x=$3;vaddx.xyz $vf1,$vf2,$vf3x
   exit 0
@@ -418,13 +418,13 @@ x=$3;vadd.x $vf1,$vf2,$vf3
   exit 0
   object 420
 x=$3;vmfir.x $vf1,x
-  msg p.s(3) : Error : Illegal register usage, "vmfir.x"
+  msg p.s(3) : error: Illegal register usage, "vmfir.x"
   exit 3
 x=$3;vmtir x,$vf1x
-  msg p.s(3) : Error : Illegal register usage, "vmtir x,$vf1x"
+  msg p.s(3) : error: Illegal register usage, "vmtir x,$vf1x"
   exit 3
 x=$3;vilwr.x $vi1,(x)
-  msg p.s(3) : Error : Illegal register usage, "vilwr.x"
+  msg p.s(3) : error: Illegal register usage, "vilwr.x"
   exit 3
 x=$3;cfc2 $2,x
   exit 0
@@ -466,25 +466,25 @@ x=$3;mfsa x
   exit 0
   object 420
 x=$3;syscall x
-  msg p.s(3) : Error : Illegal addressing mode, "syscall x"
+  msg p.s(3) : error: Illegal addressing mode, "syscall x"
   exit 3
 x=$3;break x
-  msg p.s(3) : Error : Illegal addressing mode, "break x"
+  msg p.s(3) : error: Illegal addressing mode, "break x"
   exit 3
 x=$3;cache x,0($2)
-  msg p.s(3) : Error : Illegal addressing mode, "cache x,0($2)"
+  msg p.s(3) : error: Illegal addressing mode, "cache x,0($2)"
   exit 3
 x=$3;teq $2,$3,x
-  msg p.s(3) : Error : Illegal addressing mode, "teq $2,$3,x"
+  msg p.s(3) : error: Illegal addressing mode, "teq $2,$3,x"
   exit 3
 x=$3;tge $2,x
   exit 0
   object 420
 x=$3;tgei $2,x
-  msg p.s(3) : Error : Illegal addressing mode, "tgei $2,x"
+  msg p.s(3) : error: Illegal addressing mode, "tgei $2,x"
   exit 3
 x=$3;sync x
-  msg p.s(3) : Error : Unexpected text at end of line, "sync x"
+  msg p.s(3) : error: Unexpected text at end of line, "sync x"
   exit 3
 x=$3;dsll $2,x,4
   exit 0
@@ -535,7 +535,7 @@ x=$3;divu $2,x
   exit 0
   object 428
 x=$3;add.s $f1,x,$f2
-  msg p.s(3) : Error : Illegal addressing mode, "add.s"
+  msg p.s(3) : error: Illegal addressing mode, "add.s"
   exit 3
 x=$f3;cvt.s.w $f1,x
   exit 0
@@ -556,10 +556,10 @@ x=$f3;swc1 x,0($2)
   exit 0
   object 420
 x=$f3;lwc1 $f1,0(x)
-  msg p.s(3) : Error : Illegal base register specified, "lwc1 $f1,0(x)"
+  msg p.s(3) : error: Illegal base register specified, "lwc1 $f1,0(x)"
   exit 3
 x=$f3;mtc1 x,$f2
-  msg p.s(3) : Error : Illegal addressing mode, "mtc1 x,$f2"
+  msg p.s(3) : error: Illegal addressing mode, "mtc1 x,$f2"
   exit 3
 x=$f3;ctc1 $2,x
   exit 0
@@ -574,7 +574,7 @@ x=$31;ctc1 $2,x
   exit 0
   object 420
 x=$3;madd.s $f1,$f2,x
-  msg p.s(3) : Error : Illegal addressing mode, "madd.s"
+  msg p.s(3) : error: Illegal addressing mode, "madd.s"
   exit 3
 x=$f3;madd.s $f1,$f2,x
   exit 0
@@ -586,7 +586,7 @@ x=$3;lui x,5
   exit 0
   object 420
 x=$3;lui $2,x
-  msg p.s(3) : Error : Illegal addressing mode, "lui $2,x"
+  msg p.s(3) : error: Illegal addressing mode, "lui $2,x"
   exit 3
 x=$3;la $2,4(x)
   exit 0
@@ -595,28 +595,28 @@ x=$3;la $2,y(x)
   exit 0
   object 508
 x=$3;li.s $f1,x
-  msg p.s(3) : Error : Illegal addressing mode, "li.s"
+  msg p.s(3) : error: Illegal addressing mode, "li.s"
   exit 3
 x=$3;jalr x,$4
   exit 0
   object 420
 x=$31;jalr x
-  msg p.s(3) : Error : The source and return address registers are the same, "jalr x"
+  msg p.s(3) : error: The source and return address registers are the same, "jalr x"
   exit 3
 x=$3;jr (x)
-  msg p.s(3) : Error : Illegal addressing mode, "jr (x)"
+  msg p.s(3) : error: Illegal addressing mode, "jr (x)"
   exit 3
 x=$3;j (x)
-  msg p.s(3) : Error : Illegal addressing mode, "j (x)"
+  msg p.s(3) : error: Illegal addressing mode, "j (x)"
   exit 3
 x=$3;jalr (x)
-  msg p.s(3) : Error : Illegal addressing mode, "jalr (x)"
+  msg p.s(3) : error: Illegal addressing mode, "jalr (x)"
   exit 3
 x=$3;nop x
-  msg p.s(3) : Error : Unexpected text at end of line, "nop x"
+  msg p.s(3) : error: Unexpected text at end of line, "nop x"
   exit 3
 x=$3;addu $2,$3,$4,x
-  msg p.s(3) : Error : Illegal addressing mode, "addu $2,$3,$4,x"
+  msg p.s(3) : error: Illegal addressing mode, "addu $2,$3,$4,x"
   exit 3
 x=$3;y=x;z=y;addu $2,$3,z
   exit 0
@@ -631,15 +631,15 @@ x=$1;.set noat;addu $2,$3,x
   exit 0
   object 420
 x=$1;lw $2,0(x)
-  msg p.s(3) : Warning : Use of AT register, "lw $2,0(x)"
+  msg p.s(3) : warning: Use of AT register, "lw $2,0(x)"
   exit 0
   object 420
 x=$at;sw $2,4(x)
-  msg p.s(3) : Warning : Use of AT register, "sw $2,4(x)"
+  msg p.s(3) : warning: Use of AT register, "sw $2,4(x)"
   exit 0
   object 420
 x=$1;li x,5
-  msg p.s(3) : Warning : Use of AT register, "li x,5"
+  msg p.s(3) : warning: Use of AT register, "li x,5"
   exit 0
   object 420
 x=$3;.set nomacro;addu $2,$3,x
@@ -662,7 +662,7 @@ X=$3;addu $2,$3,X
   object 420
 x=$3;addu $2,$3,x;.word x
   msg Second pass... patching
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;b 1f;addu $2,$3,x;1:
   exit 0
@@ -722,19 +722,19 @@ vf32=$3;addu $2,$3,vf32
   exit 0
   object 420
 vf32=$3;vadd.xyz $vf1,$vf2,vf32
-  msg p.s(3) : Error : Illegal register usage, "vadd.xyz"
+  msg p.s(3) : error: Illegal register usage, "vadd.xyz"
   exit 3
 vfx=$3;vadd.xyz $vf1,$vf2,vfx
-  msg p.s(3) : Error : Illegal register usage, "vadd.xyz"
+  msg p.s(3) : error: Illegal register usage, "vadd.xyz"
   exit 3
 accx=$3;vaddax.xyz accx,$vf2,$vf3
   exit 0
   object 420
 Qx=$3;vdiv Qx,$vf1x,$vf2y
-  msg p.s(3) : Error : Illegal register usage, "vdiv Qx,$vf1x,$vf2y"
+  msg p.s(3) : error: Illegal register usage, "vdiv Qx,$vf1x,$vf2y"
   exit 3
 ix=$3;vaddi.xyz $vf1,$vf2,ix
-  msg p.s(3) : Error : Illegal register usage, "vaddi.xyz"
+  msg p.s(3) : error: Illegal register usage, "vaddi.xyz"
   exit 3
 vf1x=$3;vadd.x $vf1,$vf2,vf1x
   exit 0
@@ -749,22 +749,22 @@ vi1=$3;vilwr.x $vi1,(vi1)
   exit 0
   object 420
 x=$3;viadd $vi1,$vi2,x
-  msg p.s(3) : Error : Illegal register usage, "viadd $vi1,$vi2,x"
+  msg p.s(3) : error: Illegal register usage, "viadd $vi1,$vi2,x"
   exit 3
 x=$f3;viadd $vi1,$vi2,x
-  msg p.s(3) : Error : Illegal register usage, "viadd $vi1,$vi2,x"
+  msg p.s(3) : error: Illegal register usage, "viadd $vi1,$vi2,x"
   exit 3
 x=$3;vmtir $vi1,x
-  msg p.s(3) : Error : Illegal register usage, "vmtir $vi1,x"
+  msg p.s(3) : error: Illegal register usage, "vmtir $vi1,x"
   exit 3
 x=$3;viswr.x $vi1,(x)
-  msg p.s(3) : Error : Illegal register usage, "viswr.x"
+  msg p.s(3) : error: Illegal register usage, "viswr.x"
   exit 3
 x=$3;vsqi $vf1,(x++)
-  msg p.s(3) : Error : Syntax error in expression, "vsqi $vf1,(x++)"
+  msg p.s(3) : error: Syntax error in expression, "vsqi $vf1,(x++)"
   exit 3
 x=$3;vlqd $vf1,(--x)
-  msg p.s(3) : Error : Illegal addressing mode, "vlqd $vf1,(--x)"
+  msg p.s(3) : error: Illegal addressing mode, "vlqd $vf1,(--x)"
   exit 3
 x=$3;qmfc2.i x,$vf1
   exit 0
@@ -776,14 +776,14 @@ x=$3;cfc2.i x,$vi1
   exit 0
   object 420
 x=$3;bc2t x
-  msg p.s(3) : Error : Illegal addressing mode, "bc2t x"
+  msg p.s(3) : error: Illegal addressing mode, "bc2t x"
   exit 3
 x=$3;bc1f x
-  msg p.s(3) : Error : Illegal addressing mode, "bc1f x"
+  msg p.s(3) : error: Illegal addressing mode, "bc1f x"
   exit 3
 x=$3;vcallms x
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;y=x;x=$4;addu $2,$3,y
   exit 0
@@ -814,11 +814,11 @@ x=(y);y=$3;addu $2,$3,x
   object 420
 x=y+0;y=$3;addu $2,$3,x
   msg Second pass... patching
-  msg p.s(4) : Error : Failed to evaluate "x"
+  msg p.s(4) : error: Failed to evaluate "x"
   exit 3
 x=%lo(y);y=$3;addu $2,$3,x
   msg Second pass... patching
-  msg p.s(4) : Error : Failed to evaluate "x"
+  msg p.s(4) : error: Failed to evaluate "x"
   exit 3
 x=$3;.word 0;addu $2,$3,x
   exit 0
@@ -831,34 +831,34 @@ x=$3;.data;.text;addu $2,$3,x
   object 420
 x=$3;lw $2,%lo(x)($4)
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;li $2,%hi(x)
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;addiu $2,$3,x*2
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;li $2,(x)
-  msg p.s(3) : Error : Illegal addressing mode, "li $2,(x)"
+  msg p.s(3) : error: Illegal addressing mode, "li $2,(x)"
   exit 3
 x=$3;li $2,~x
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;j x+4
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;lw $2,x+4($4)
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;li $2,'x'
   exit 0
@@ -871,13 +871,13 @@ x=$3;addu $2,$3,$x
   object 508
 lo=$3;li $2,%lo(y)
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;li $2,x>>1
   msg Second pass... patching
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 x=$3;addu $2,$3,x;addu $2,$3,x
   exit 0
@@ -928,13 +928,13 @@ x=y;y=$3;z=x;y=$4;addu $2,$3,z
   exit 0
   object 420
 x=y;y=$3;.equ z,x
-  msg p.s(4) : Warning : Setting z to a register is normally only supported by directive .equr., ".equ z,x"
-  msg p.s(4) : Warning :     .equr is available when -sn is used on the command line., ".equ z,x"
+  msg p.s(4) : warning: Setting z to a register is normally only supported by directive .equr., ".equ z,x"
+  msg p.s(4) : warning:     .equr is available when -sn is used on the command line., ".equ z,x"
   exit 0
   object 352
 x=y;y=$3;.equ z,x;y=$4;addu $2,$3,x
-  msg p.s(4) : Warning : Setting z to a register is normally only supported by directive .equr., ".equ z,x"
-  msg p.s(4) : Warning :     .equr is available when -sn is used on the command line., ".equ z,x"
+  msg p.s(4) : warning: Setting z to a register is normally only supported by directive .equr., ".equ z,x"
+  msg p.s(4) : warning:     .equr is available when -sn is used on the command line., ".equ z,x"
   exit 0
   object 420
 x=y;z=x;y=$3;addu $2,$3,z
@@ -953,34 +953,34 @@ x=y;y=$3;lw $2,0(x);y=$4;lw $2,0(x)
   exit 0
   object 424
 vdiv $3,$vf1x,$vf2y
-  msg p.s(2) : Error : Illegal register usage, "vdiv $3,$vf1x,$vf2y"
+  msg p.s(2) : error: Illegal register usage, "vdiv $3,$vf1x,$vf2y"
   exit 3
 vaddi.xyz $vf1,$vf2,$3
-  msg p.s(2) : Error : Illegal register usage, "vaddi.xyz"
+  msg p.s(2) : error: Illegal register usage, "vaddi.xyz"
   exit 3
 vadda.xyz $3,$vf2,$vf3
-  msg p.s(2) : Error : Illegal register usage, "vadda.xyz"
+  msg p.s(2) : error: Illegal register usage, "vadda.xyz"
   exit 3
 vrget.xyz $vf1,$3
-  msg p.s(2) : Error : Illegal register usage, "vrget.xyz"
+  msg p.s(2) : error: Illegal register usage, "vrget.xyz"
   exit 3
 vadd.xyz $3,$vf2,$vf3
-  msg p.s(2) : Error : Illegal register usage, "vadd.xyz"
+  msg p.s(2) : error: Illegal register usage, "vadd.xyz"
   exit 3
 vmfir.x $vf1,$3
-  msg p.s(2) : Error : Illegal register usage, "vmfir.x"
+  msg p.s(2) : error: Illegal register usage, "vmfir.x"
   exit 3
 vmtir $3,$vf1x
-  msg p.s(2) : Error : Illegal register usage, "vmtir $3,$vf1x"
+  msg p.s(2) : error: Illegal register usage, "vmtir $3,$vf1x"
   exit 3
 vilwr.x $vi1,($3)
-  msg p.s(2) : Error : Illegal register usage, "vilwr.x"
+  msg p.s(2) : error: Illegal register usage, "vilwr.x"
   exit 3
 vmfir.x $vf1,$f3
-  msg p.s(2) : Error : Illegal register usage, "vmfir.x"
+  msg p.s(2) : error: Illegal register usage, "vmfir.x"
   exit 3
 vadd.xyz $vf1,$vf2,$f3
-  msg p.s(2) : Error : Illegal register usage, "vadd.xyz"
+  msg p.s(2) : error: Illegal register usage, "vadd.xyz"
   exit 3
 q=$3;vdiv q,$vf1x,$vf2y
   exit 0
@@ -995,47 +995,47 @@ r=$3;vrget.xyz $vf1,r
   exit 0
   object 420
 x=$3;vrget.xyz $vf1,x
-  msg p.s(3) : Error : Illegal register usage, "vrget.xyz"
+  msg p.s(3) : error: Illegal register usage, "vrget.xyz"
   exit 3
 x=$3;vrinit x,$vf1x
-  msg p.s(3) : Error : Illegal register usage, "vrinit x,$vf1x"
+  msg p.s(3) : error: Illegal register usage, "vrinit x,$vf1x"
   exit 3
 x=$f3;vrinit R,x
-  msg p.s(3) : Error : Illegal register usage, "vrinit R,x"
+  msg p.s(3) : error: Illegal register usage, "vrinit R,x"
   exit 3
 x=$3;vilwr.x $vi1,x
-  msg p.s(3) : Error : Illegal register usage, "vilwr.x"
+  msg p.s(3) : error: Illegal register usage, "vilwr.x"
   exit 3
 x=$3;vilwr.x $vi1,(x)x
-  msg p.s(3) : Error : Illegal register usage, "vilwr.x"
+  msg p.s(3) : error: Illegal register usage, "vilwr.x"
   exit 3
 x=$3;viaddi $vi1,$vi2,x
-  msg p.s(3) : Error : Illegal register usage, "viaddi $vi1,$vi2,x"
+  msg p.s(3) : error: Illegal register usage, "viaddi $vi1,$vi2,x"
   exit 3
 x=$3;vcallmsr x
-  msg p.s(3) : Error : Illegal register usage, "vcallmsr x"
+  msg p.s(3) : error: Illegal register usage, "vcallmsr x"
   exit 3
 vf1=$f3;vadd.xyz vf1,$vf2,$vf3
   exit 0
   object 420
 x=$3;vadd.xyz x,$vf2,$vf3
-  msg p.s(3) : Error : Illegal register usage, "vadd.xyz"
+  msg p.s(3) : error: Illegal register usage, "vadd.xyz"
   exit 3
 x=$3;viadd x,$vi2,$vi3
-  msg p.s(3) : Error : Illegal register usage, "viadd x,$vi2,$vi3"
+  msg p.s(3) : error: Illegal register usage, "viadd x,$vi2,$vi3"
   exit 3
 x=$3;vmove.xyz x,$vf2
-  msg p.s(3) : Error : Illegal register usage, "vmove.xyz"
+  msg p.s(3) : error: Illegal register usage, "vmove.xyz"
   exit 3
 x=$3;vnop x
-  msg p.s(3) : Error : Unexpected text at end of line, "vnop x"
+  msg p.s(3) : error: Unexpected text at end of line, "vnop x"
   exit 3
 x=$3;vwaitq x
-  msg p.s(3) : Error : Unexpected text at end of line, "vwaitq x"
+  msg p.s(3) : error: Unexpected text at end of line, "vwaitq x"
   exit 3
 x=$3;vabs.xyz $vf1,x
-  msg p.s(3) : Error : Illegal register usage, "vabs.xyz"
+  msg p.s(3) : error: Illegal register usage, "vabs.xyz"
   exit 3
 x=$3;vabs.xyz $vf1,xxyz
-  msg p.s(3) : Error : Illegal addressing mode, "vabs.xyz"
+  msg p.s(3) : error: Illegal addressing mode, "vabs.xyz"
   exit 3

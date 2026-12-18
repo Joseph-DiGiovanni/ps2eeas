@@ -59,7 +59,7 @@ vadd.xyzw vf1xyzw,vf2xyzw,vf3xyzw
   exit 0
   object 420
 vadd.xyzw vf1,vf2,vf3w
-  msg p.s(2) : Error : Field specifiers must match, "vadd.xyzw"
+  msg p.s(2) : error: Field specifiers must match, "vadd.xyzw"
   exit 3
 vaddw.xyzw vf1,vf2,vf3
   exit 0
@@ -197,7 +197,7 @@ viand vi1,vi2,vi3
   exit 0
   object 420
 visw.x vi1,4(vi2)
-  msg p.s(2) : Error : Unrecognised opcode "visw", "visw.x vi1,4(vi2)"
+  msg p.s(2) : error: Unrecognised opcode "visw", "visw.x vi1,4(vi2)"
   exit 3
 vsqi.xyzw vf1,(vi2++)
   exit 0

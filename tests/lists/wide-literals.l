@@ -5,13 +5,13 @@
   exit 0
   object 420
 .word 0x10000000000000000
-  msg p.s(2) : Error : Value out of range, ".word 0x10000000000000000"
+  msg p.s(2) : error: Value out of range, ".word 0x10000000000000000"
   exit 3
 .word 0x10000000000000000/0x100000000
   exit 0
   object 420
 .word 0x123456789abcdef01>>32
-  msg p.s(2) : Error : Value out of range, ".word 0x123456789abcdef01>>32"
+  msg p.s(2) : error: Value out of range, ".word 0x123456789abcdef01>>32"
   exit 3
 .word 0x123456789abcdef01>>64
   exit 0
@@ -23,7 +23,7 @@
   exit 0
   object 420
 .word 0x123456789abcdef0123456789abcdef01
-  msg p.s(2) : Error : Value out of range, ".word 0x123456789abcdef0123456789abcdef01"
+  msg p.s(2) : error: Value out of range, ".word 0x123456789abcdef0123456789abcdef01"
   exit 3
 .word 0x123456789abcdef0123456789abcdef01>>100
   exit 0
@@ -41,13 +41,13 @@
   exit 0
   object 420
 .word (0x10000000000000000-1)>>32
-  msg p.s(2) : Error : Value out of range, ".word (0x10000000000000000-1)>>32"
+  msg p.s(2) : error: Value out of range, ".word (0x10000000000000000-1)>>32"
   exit 3
 .word 0x10000000000000000-1
-  msg p.s(2) : Error : Value out of range, ".word 0x10000000000000000-1"
+  msg p.s(2) : error: Value out of range, ".word 0x10000000000000000-1"
   exit 3
 .word 0x10000000000000000*2>>64
-  msg p.s(2) : Error : Value out of range, ".word 0x10000000000000000*2>>64"
+  msg p.s(2) : error: Value out of range, ".word 0x10000000000000000*2>>64"
   exit 3
 .word -0x10000000000000000>>64
   exit 0
@@ -89,19 +89,19 @@
   exit 0
   object 420
 .word ~0x123456789abcdef01>>64
-  msg p.s(2) : Error : Value out of range, ".word ~0x123456789abcdef01>>64"
+  msg p.s(2) : error: Value out of range, ".word ~0x123456789abcdef01>>64"
   exit 3
 .dword 0x123456789abcdef01>>8
   exit 0
   object 428
 .dword 0x123456789abcdef01
-  msg p.s(2) : Error : Value out of range, ".dword 0x123456789abcdef01"
+  msg p.s(2) : error: Value out of range, ".dword 0x123456789abcdef01"
   exit 3
 li $2,0x123456789abcdef01>>48
   exit 0
   object 424
 li $2,0x123456789abcdef01
-  msg p.s(2) : Error : Value out of range, "li $2,0x123456789abcdef01"
+  msg p.s(2) : error: Value out of range, "li $2,0x123456789abcdef01"
   exit 3
 dli $2,0x123456789abcdef01>>8
   exit 0
@@ -119,7 +119,7 @@ dli $2,0x123456789abcdef01>>8
   exit 0
   object 420
 .word 0x1234567890abcdef1234567890abcdef1234/0x100000000000000000000000000000000
-  msg p.s(2) : Error : Division by zero, ".word 0x1234567890abcdef1234567890abcdef1234/0x100000000000000000000000000000000"
+  msg p.s(2) : error: Division by zero, ".word 0x1234567890abcdef1234567890abcdef1234/0x100000000000000000000000000000000"
   exit 3
 x=0x123456789abcdef01
   exit 0
@@ -128,7 +128,7 @@ x=0x123456789abcdef01;.word x>>64
   exit 0
   object 420
 x=0x123456789abcdef01;.word x
-  msg p.s(3) : Error : Value out of range, ".word x"
+  msg p.s(3) : error: Value out of range, ".word x"
   exit 3
 x=0x123456789abcdef01;.dword x>>8
   exit 0

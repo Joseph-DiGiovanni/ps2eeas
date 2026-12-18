@@ -8,19 +8,19 @@
   exit 0
   object 932
 .extern b,4;.ent a;.file 2 "b.c";.end a;.ent b;b: nop
-  msg p.s(7) : Warning : Symbol b previously assumed to be in section .sbss, "b: nop"
-  msg p.s(8) : Error : Missing .end directive at end of file, "b: nop"
+  msg p.s(7) : warning: Symbol b previously assumed to be in section .sbss, "b: nop"
+  msg p.s(8) : error: Missing .end directive at end of file, "b: nop"
   exit 3
 .extern b,4;.file 2 "b.c";.ent b;b: nop;.end b
-  msg p.s(5) : Warning : Symbol b previously assumed to be in section .sbss, "b: nop"
+  msg p.s(5) : warning: Symbol b previously assumed to be in section .sbss, "b: nop"
   exit 0
   object 772
 .extern b,4;.file 2 "b.c";b: nop;.end b
-  msg p.s(4) : Warning : Symbol b previously assumed to be in section .sbss, "b: nop"
-  msg p.s(5) : Error : .end with no corresponding .ent, ".end b"
+  msg p.s(4) : warning: Symbol b previously assumed to be in section .sbss, "b: nop"
+  msg p.s(5) : error: .end with no corresponding .ent, ".end b"
   exit 3
 .extern b,4;.file 1 "a.c";.file 2 "b.c";b: nop
-  msg p.s(5) : Warning : Symbol b previously assumed to be in section .sbss, "b: nop"
+  msg p.s(5) : warning: Symbol b previously assumed to be in section .sbss, "b: nop"
   exit 0
   object 792
 .word a;a: nop;.ent a;a=5;.end a
@@ -30,22 +30,22 @@ a: nop;.ent a;a=5;.end a
   exit 0
   object 804
 a: nop;.ent a;a=5;nop
-  msg p.s(6) : Error : Missing .end directive at end of file, "nop"
+  msg p.s(6) : error: Missing .end directive at end of file, "nop"
   exit 3
 .ent a;a=5;nop;.end a
   exit 0
   object 808
 .file 1 "a.c";b: nop;.file 1 "b.c";.ent b;.end b;.ent b;.globl b
-  msg p.s(9) : Error : Missing .end directive at end of file, ".globl b"
+  msg p.s(9) : error: Missing .end directive at end of file, ".globl b"
   exit 3
 .file 1 "a.c";b: nop;.file 1 "b.c";.globl b;.ent b
-  msg p.s(7) : Error : Missing .end directive at end of file, ".ent b"
+  msg p.s(7) : error: Missing .end directive at end of file, ".ent b"
   exit 3
 .file 1 "a.c";.globl b;b: nop;.file 1 "b.c";.ent b
-  msg p.s(7) : Error : Missing .end directive at end of file, ".ent b"
+  msg p.s(7) : error: Missing .end directive at end of file, ".ent b"
   exit 3
 .file 1 "a.c";b: nop;.file 1 "b.c";.ent b;.globl b
-  msg p.s(7) : Error : Missing .end directive at end of file, ".globl b"
+  msg p.s(7) : error: Missing .end directive at end of file, ".globl b"
   exit 3
 .file 1 "a.c";b: nop;.file 1 "b.c";.ent b;.end b
   exit 0

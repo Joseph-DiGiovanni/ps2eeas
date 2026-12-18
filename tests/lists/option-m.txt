@@ -1,0 +1,23 @@
+# -M is accepted and changes nothing; it takes no file name and no
+# other spelling is accepted.
+## opt: -M
+nop
+.word 1;.data;x:.word x
+.set noreorder;b 1f;nop;1:
+## opt: -M -g
+nop
+.file 1 "a.c";nop
+## opt: -g -M
+nop
+## opt: -M -M
+nop
+## opt: -MM
+nop
+## opt: -Mx
+nop
+## opt: -MF
+nop
+## opt: -MG
+nop
+## opt: -m
+nop

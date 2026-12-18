@@ -1,59 +1,59 @@
 .byte 256,1+*2
-  msg p.s(2) : Error : Value out of range, ".byte 256,1+*2"
+  msg p.s(2) : error: Value out of range, ".byte 256,1+*2"
   exit 3
 .byte 256,x x
-  msg p.s(2) : Error : Value out of range, ".byte 256,x x"
+  msg p.s(2) : error: Value out of range, ".byte 256,x x"
   exit 3
 .byte 256,2>>0.0
-  msg p.s(2) : Error : Value out of range, ".byte 256,2>>0.0"
+  msg p.s(2) : error: Value out of range, ".byte 256,2>>0.0"
   exit 3
 .byte 256,1.5|1
-  msg p.s(2) : Error : Value out of range, ".byte 256,1.5|1"
+  msg p.s(2) : error: Value out of range, ".byte 256,1.5|1"
   exit 3
 .byte 1,256,1+*2
-  msg p.s(2) : Error : Value out of range, ".byte 1,256,1+*2"
+  msg p.s(2) : error: Value out of range, ".byte 1,256,1+*2"
   exit 3
 .half 0x10000,1+*2
-  msg p.s(2) : Error : Value out of range, ".half 0x10000,1+*2"
+  msg p.s(2) : error: Value out of range, ".half 0x10000,1+*2"
   exit 3
 .half 0x10000,~1.5
-  msg p.s(2) : Error : Value out of range, ".half 0x10000,~1.5"
+  msg p.s(2) : error: Value out of range, ".half 0x10000,~1.5"
   exit 3
 .word 0x100000000,1+*2
-  msg p.s(2) : Error : Value out of range, ".word 0x100000000,1+*2"
+  msg p.s(2) : error: Value out of range, ".word 0x100000000,1+*2"
   exit 3
 .word 0x123456789abcdef,1 x
-  msg p.s(2) : Error : Value out of range, ".word 0x123456789abcdef,1 x"
+  msg p.s(2) : error: Value out of range, ".word 0x123456789abcdef,1 x"
   exit 3
 .word 0x123456789abcdef,'a'%1e10
-  msg p.s(2) : Error : Value out of range, ".word 0x123456789abcdef,'a'%1e10"
+  msg p.s(2) : error: Value out of range, ".word 0x123456789abcdef,'a'%1e10"
   exit 3
 .dword 0x10000000000000000,1+*2
-  msg p.s(2) : Error : Value out of range, ".dword 0x10000000000000000,1+*2"
+  msg p.s(2) : error: Value out of range, ".dword 0x10000000000000000,1+*2"
   exit 3
 .byte -129,1+*2
-  msg p.s(2) : Error : Value out of range, ".byte -129,1+*2"
+  msg p.s(2) : error: Value out of range, ".byte -129,1+*2"
   exit 3
 .byte 'abcdefghi',1+*2
-  msg p.s(2) : Error : Value out of range, ".byte 'abcdefghi',1+*2"
+  msg p.s(2) : error: Value out of range, ".byte 'abcdefghi',1+*2"
   exit 3
 .byte 256 x
-  msg p.s(2) : Error : Value out of range, ".byte 256 x"
+  msg p.s(2) : error: Value out of range, ".byte 256 x"
   exit 3
 .byte 256 , 1+*2
-  msg p.s(2) : Error : Value out of range, ".byte 256 , 1+*2"
+  msg p.s(2) : error: Value out of range, ".byte 256 , 1+*2"
   exit 3
 .half 1e10,1.5|1
-  msg p.s(2) : Error : Value out of range, ".half 1e10,1.5|1"
+  msg p.s(2) : error: Value out of range, ".half 1e10,1.5|1"
   exit 3
 .byte 1.5e10,1+*2
-  msg p.s(2) : Error : Value out of range, ".byte 1.5e10,1+*2"
+  msg p.s(2) : error: Value out of range, ".byte 1.5e10,1+*2"
   exit 3
 .byte 1,2,3,256,4+*2,5
-  msg p.s(2) : Error : Value out of range, ".byte 1,2,3,256,4+*2,5"
+  msg p.s(2) : error: Value out of range, ".byte 1,2,3,256,4+*2,5"
   exit 3
 .ascii "a";.byte 256,1+*2
-  msg p.s(3) : Error : Value out of range, ".byte 256,1+*2"
+  msg p.s(3) : error: Value out of range, ".byte 256,1+*2"
   exit 3
 .byte 1;b .
   exit 0

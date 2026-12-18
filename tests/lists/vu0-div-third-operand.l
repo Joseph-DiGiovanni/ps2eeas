@@ -56,5 +56,5 @@ addu $5,$6,$7;vadd.xyz vf1,vf2,vf8;divu $2,$3
   exit 0
   object 436
 addu $5,$6,$7;vadd.xyz $vf1,$vf8;ddiv $2,$3
-  msg p.s(4) : Error : Opcode not available for this processor, "ddiv $2,$3"
+  msg p.s(4) : error: Opcode not available for this processor, "ddiv $2,$3"
   exit 3
