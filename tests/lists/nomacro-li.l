@@ -203,6 +203,7 @@ lw $2,%lo(r)($3)
   exit 0
   object 492
 lui $2,%hi(r)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 lw $2,%gp_rel(r)($28)

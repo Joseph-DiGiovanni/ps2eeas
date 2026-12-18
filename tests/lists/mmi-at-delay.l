@@ -1542,6 +1542,7 @@ mtps $2,2
   exit 0
   object 420
 .set noat;li $2,foo
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1591,6 +1592,7 @@ swc1 $f3,1+*2($at)
   msg p.s(2) : Error : Unexpected text at end of line, "swc1 $f3,1+*2($at)"
   exit 3
 swc1 $f3,1+($at)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1601,6 +1603,7 @@ lw $2,1+*2($at)
   msg p.s(2) : Error : Unexpected text at end of line, "lw $2,1+*2($at)"
   exit 3
 lw $2,1+($at)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1616,6 +1619,7 @@ lw $at,1+*2($3)
   exit 3
 lw $at,1+($3)
   msg p.s(2) : Warning : Use of AT register, "lw $at,1+($3)"
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1661,6 +1665,7 @@ lw $2,4($at) junk
   exit 3
 sw $at,1+($3)
   msg p.s(2) : Warning : Use of AT register, "sw $at,1+($3)"
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1691,6 +1696,7 @@ lw $2,(($at))
   exit 0
   object 420
 lw $2,4+($at)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1763,14 +1769,17 @@ lw $at,4($at)
   exit 0
   object 420
 lw $2,1-($at)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,-($at)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,~($at)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1803,6 +1812,7 @@ lqc2 $vf1,4($at)
   exit 0
   object 420
 sqc2 $vf1,1+($at)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1919,6 +1929,7 @@ b x x;addu $2 x;b L1
   msg p.s(4) : Error : Instruction is not allowed in a delay slot, "b L1"
   exit 3
 b L1;addu $2,$3;b L2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3

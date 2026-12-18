@@ -176,6 +176,7 @@ pref 1,%lo(0x12345)($3)
   exit 0
   object 420
 pref 1,x*2($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,($3)
@@ -204,6 +205,7 @@ cache 1,u-v($3)
   msg p.s(2) : Error : Operand must be a constant, "cache 1,u-v($3)"
   exit 3
 pref 1,u-v($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,x($3);.set nomacro
@@ -249,12 +251,14 @@ pref 1,0x12345678($3)
   exit 0
   object 420
 pref 1,%lo(x*2)($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,%lo(y-x)($3);x:;nop;y:
   exit 0
   object 460
 pref 1,%lo(u-v)($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,x+0x12345($3)

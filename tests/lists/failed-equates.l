@@ -63,6 +63,7 @@ x=1/0;li $2,x
   msg p.s(2) : Error : Division by zero, "x=1/0"
   exit 3
 x=1+*2;li $2,x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3

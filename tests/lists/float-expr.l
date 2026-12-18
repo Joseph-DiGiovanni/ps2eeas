@@ -1,10 +1,13 @@
 .float x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .float .5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .float -.5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .float 1+1
@@ -122,15 +125,19 @@
   exit 0
   object 420
 .float x+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .float -x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .float 1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .float x,1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .float y;y=3
@@ -143,6 +150,7 @@
   exit 0
   object 420
 .float y;y=x+1
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 y=1.5;.float y*2
@@ -155,12 +163,15 @@ y=2.5;y=y+1;.float y
   exit 0
   object 420
 y=x+1.5
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 .double x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .double .5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .double 1.0/3
@@ -176,6 +187,7 @@ y=x+1.5
   exit 0
   object 428
 .double y;y=x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .float

@@ -320,6 +320,7 @@ cache 1,0x8000($3)
   msg p.s(2) : Error : Value out of range, "cache 1,0x8000($3)"
   exit 3
 pref 1,%hi(y)($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 32,%hi(y)($3)
@@ -371,6 +372,7 @@ pref x,1($3)x
   msg p.s(2) : Error : Hint code must be a constant, "pref x,1($3)x"
   exit 3
 pref 1,%hi(y)+1($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,%hi(y)($3);y=4
@@ -395,6 +397,7 @@ pref 1,0x18000($3)
   msg p.s(2) : Error : Value out of range, "pref 1,0x18000($3)"
   exit 3
 .set nomacro;pref 1,%hi(y)($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;pref x,%hi(y)($3)
@@ -407,12 +410,15 @@ pref 1,%hi(y)($3);y=0x8000
   exit 0
   object 420
 pref 1,%hi(y)($3);y=L;L:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,%hi(L)($3);L:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 L:;pref 1,%hi(L)($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,%hi(y+1)($3);y=0x12348678
@@ -422,18 +428,23 @@ pref 1,%hi(y*2)($3);y=0x12348678
   exit 0
   object 420
 pref 1,%hi(y*2)($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,%hi(%lo(y))($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,%hi(y)($3);.globl y
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,%hi(y)($3);.comm y,4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm y,4;pref 1,%hi(y)($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,%lo(y)($3);y=0x12348678
@@ -449,18 +460,22 @@ pref 1,%hi(y)($3);y=0x123456789
   exit 0
   object 420
 pref 1,%hi(y)($3);y=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 pref 1,%hi(y)($3);y=$3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 31,%hi(y)($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,%hi(y)($3)x
   msg p.s(2) : Error : Unexpected text at end of line, "pref 1,%hi(y)($3)x"
   exit 3
 pref 1,%hi(y) ($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 pref 1,%hi(y),($3)

@@ -5,6 +5,7 @@ add $2,$3,%hi(0x12345678)
   exit 0
   object 440
 add $2,$3,%hi(x)+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -12,20 +13,24 @@ add $2,$3,%lo(y)
   exit 0
   object 496
 addi $2,$3,%lo(x)+4
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 addi $2,$3,%hi(x)+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 addi $2,$3,%lo($1)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 addi $2,$3,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "addi $2,$3,%lo (x)"
   exit 3
 addiu $2,$3,%lo(x)+4
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -39,48 +44,58 @@ addiu $2,$3,%hi(0xffff8000)
   exit 0
   object 440
 slti $2,$3,%lo(x)+4
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 slti $2,$3,%hi(x)+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 slti $2,$3,%lo($1)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 slti $2,$3,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "slti $2,$3,%lo (x)"
   exit 3
 sltiu $2,$3,%lo(x)+4
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 sltiu $2,$3,%hi(x)+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 sltiu $2,$3,%lo($1)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 sltiu $2,$3,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "sltiu $2,$3,%lo (x)"
   exit 3
 andi $2,$3,%lo(x)+4
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 andi $2,$3,%hi(x)+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 andi $2,$3,%lo($1)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 andi $2,$3,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "andi $2,$3,%lo (x)"
   exit 3
 ori $2,$3,%lo(x)+4
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -94,20 +109,24 @@ ori $2,$3,%hi(0xffff8000)
   exit 0
   object 440
 xori $2,$3,%lo(x)+4
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 xori $2,$3,%hi(x)+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 xori $2,$3,%lo($1)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 xori $2,$3,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "xori $2,$3,%lo (x)"
   exit 3
 lui $2,%lo(x)+4
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 lui $2,%lo (x)
@@ -120,6 +139,7 @@ lui $2,%lo(1)(2)
   msg p.s(4) : Error : Error in base register specification, "lui $2,%lo(1)(2)"
   exit 3
 li $2,-%lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -133,28 +153,34 @@ li $2,%lo(1)(2)
   msg p.s(4) : Error : Error in base register specification, "li $2,%lo(1)(2)"
   exit 3
 daddi $2,$3,%lo(x)+4
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddi $2,$3,%hi(x)+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddi $2,$3,%lo($1)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddi $2,$3,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "daddi $2,$3,%lo (x)"
   exit 3
 daddiu $2,$3,%lo(x)+4
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$3,%hi(x)+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$3,%lo($1)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$3,%lo (x)
@@ -257,15 +283,18 @@ dsll32 $2,$3,%lo(x)($2)
   msg p.s(4) : Error : Illegal addressing mode, "dsll32 $2,$3,%lo(x)($2)"
   exit 3
 vcallms %lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 vcallms %lo(0x12345678)
   exit 0
   object 440
 vcallms -%lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 vcallms %hi(y)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 viaddi $vi1,$vi2,%lo(x)
@@ -287,6 +316,7 @@ addu $2,$3,%hi(0x12345678)
   exit 0
   object 440
 addu $2,$3,%hi(x)+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -294,16 +324,19 @@ addu $2,$3,%lo(y)
   exit 0
   object 496
 sub $2,$3,%lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 sub $2,$3,%lo(0x12345678)
   exit 0
   object 440
 sub $2,$3,-%lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 sub $2,$3,%hi(y)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 and $2,$3,%lo(x)
@@ -313,6 +346,7 @@ and $2,$3,%hi(0x12345678)
   exit 0
   object 440
 and $2,$3,%hi(x)+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -326,6 +360,7 @@ or $2,$3,%hi(0x12345678)
   exit 0
   object 440
 or $2,$3,%hi(x)+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -339,6 +374,7 @@ slt $2,$3,%hi(0x12345678)
   exit 0
   object 440
 slt $2,$3,%hi(x)+1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -370,10 +406,12 @@ beq $2,%lo(x,1f;1:
   msg p.s(4) : Error : Missing / misplaced ')' in expression, "beq $2,%lo(x,1f"
   exit 3
 lw $2,-%lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,%lo($3)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -390,17 +428,21 @@ la $2,%lo(0x12345678)
   exit 0
   object 440
 la $2,-%lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,%lo($1)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %hi(y)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -%lo(4)
@@ -422,15 +464,19 @@ cache %hi(y),0($2)
   msg p.s(4) : Error : Operand must be a constant, "cache %hi(y),0($2)"
   exit 3
 bltz $2,%lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 bltz $2,%lo(0x12345678)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 bltz $2,-%lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 bltz $2,%hi(y)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 j %hi(0x12345678)
@@ -440,23 +486,28 @@ j %lo(0x12345678)
   exit 0
   object 440
 j %lo($1)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 j %lo(x)($2)
   msg p.s(4) : Error : Illegal addressing mode, "j %lo(x)($2)"
   exit 3
 sw $2,-%lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 sw $2,%lo($1)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 dli $2,-%lo(x)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 dli $2,%lo($1)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 dli $2,%lo(x)($2)
@@ -532,6 +583,7 @@ pref %lo(x)x,0($2)
   exit 0
   object 440
 .half %lo(1f)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte %lo(0x12348000)
@@ -544,6 +596,7 @@ pref %lo(x)x,0($2)
   exit 0
   object 440
 .byte %lo(1f)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword %lo(0x12348000)
@@ -556,6 +609,7 @@ pref %lo(x)x,0($2)
   exit 0
   object 452
 .dword %lo(1f)
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=%lo(0x12348000);.word x
@@ -625,6 +679,7 @@ x=%hi(z);.word x
   exit 0
   object 440
 x=%lo(y-z);.word x
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=~%lo(4);.word x

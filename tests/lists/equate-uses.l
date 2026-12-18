@@ -122,6 +122,7 @@ x=y;y=a;a:;.word x-a;y=5
   exit 0
   object 436
 x=y;y=a;a:;li $2,x-a;y=5;li $2,x-a
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3

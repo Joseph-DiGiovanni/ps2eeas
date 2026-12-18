@@ -11,10 +11,12 @@ nop
   depend p.o: p.s
   exit 3
 .set noreorder;b zz;nop
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   depend p.o: p.s
   exit 3
 .word 1;.bss;.word 2
+  msg Second pass... patching
   msg p.s(5) : Error : Initialised data in bss section
   exit 3
   object 128
@@ -33,24 +35,30 @@ nop
   msg (COMMAND LINE) : Error : Multiple input files specified
   exit 3
 nop
+  msg Second pass... patching
   msg p.s(3) : Error : Could not open dependency output file .
   exit 3
 .word y+
   msg p.s(2) : Error : Unexpected end of line in expression, ".word y+"
+  msg Second pass... patching
   msg p.s(3) : Error : Could not open dependency output file .
   exit 3
 .set noreorder;b zz;nop
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Could not open dependency output file .
   exit 3
 .word 1;.bss;.word 2
+  msg Second pass... patching
   msg p.s(5) : Error : Initialised data in bss section
   exit 3
   object 128
 nop
+  msg Second pass... patching
   msg p.s(3) : Error : Could not open dependency output file .
   exit 3
 nop
+  msg Second pass... patching
   msg p.s(3) : Error : Could not open dependency output file .
   exit 3
 nop;# 1 "a b.h"

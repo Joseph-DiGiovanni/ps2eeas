@@ -74,6 +74,7 @@ x=y;y:;la $2,x
   exit 0
   object 504
 x=y;y=5;beq $2,$3,x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=y;y=5;li $2,x+1
@@ -131,6 +132,7 @@ x=b-a;a:;nop;.data;.word 0;.text;b:;li $2,x
   exit 0
   object 524
 x=b;a:;nop;b:;li $2,x
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -165,6 +167,7 @@ x=y;y=$vf3;vadd.xyz $vf1,$vf2,x
   msg p.s(4) : Error : Illegal addressing mode, "vadd.xyz"
   exit 3
 x=y;y=$3;.word x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=-y;y=5;li $2,x

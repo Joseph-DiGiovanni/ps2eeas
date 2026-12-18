@@ -900,6 +900,7 @@ y:;.extern y,0
   exit 0
   object 504
 .extern y,0;lw $2,y;y=4
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern y,0;lw $2,y;.data;y:
@@ -1007,6 +1008,7 @@ y:;.extern y,0
   exit 0
   object 368
 .extern y,4;lw $2,y;y=4
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern y,4;lw $2,y;y=x
@@ -1042,6 +1044,7 @@ y:;.extern y,0
   exit 0
   object 436
 .extern y,0;.sbss;y: .word 3
+  msg Second pass... patching
   msg p.s(5) : Error : Initialised data in bss section
   exit 3
   object 123

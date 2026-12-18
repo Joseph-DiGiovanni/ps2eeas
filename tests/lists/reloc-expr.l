@@ -1,136 +1,176 @@
 .word x*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 2-x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x*1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1.5-x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x/2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x|1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x<<1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word ~x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word !x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x==1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x-y
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (x*2)+1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -(x*2)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x*2,y*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x*2;.word y*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half x*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 2-x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte x*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte -x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte ~x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte x,y
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword x*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword -x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;r:;.word r*2
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;r:;.word 2-r
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 addiu $2,$3,x*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 li $2,x*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lui $2,x*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,x*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sw $2,x*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,x*2($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,x*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,x*2($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ld $2,x*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 l.d $f2,x*2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,-x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,~x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 dla $2,x*2($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 li $2,y;y=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Can only shift integer values
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
@@ -144,18 +184,22 @@ li $2,y;y=0x18000
   exit 0
   object 424
 li $2,y;y=-1
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 li $2,y+1;y=1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Can only shift integer values
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 addiu $2,$3,y;y=1.5
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
 addiu $2,$3,y;y=3
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 428
@@ -163,6 +207,7 @@ addiu $2,$3,y;y=0x12345
   exit 0
   object 428
 lw $2,y($3);y=1.5
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -171,10 +216,12 @@ lw $2,y($3);y=0x18000
   exit 0
   object 428
 lw $2,y;y=4
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 la $2,y;y=1.5
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -186,6 +233,7 @@ la $2,y;y=0x18000
   exit 0
   object 424
 ori $2,$3,y;y=1.5
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   msg p.s(2) : Error : Cannot perform operation on a floating point value
@@ -197,6 +245,7 @@ lui $2,y;y=1.5
   exit 0
   object 420
 lui $2,y;y=0x12345
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word y;y=1.5
@@ -206,12 +255,14 @@ lui $2,y;y=0x12345
   exit 0
   object 420
 .half y;y=70000
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .byte y;y=1.5
   exit 0
   object 420
 .byte y;y=300
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .byte y;y=-1
@@ -272,30 +323,39 @@ f:;.space f
   msg p.s(2) : Error : Value out of range, ".byte 300"
   exit 3
 y=x*2
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=x*2;.word y
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=x/2
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=-x
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=x-z
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=x*2;.word 1
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 y=~x
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=x*2;.word y+1
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 y=x*2;lw $2,y
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "y"
   exit 3
 .size x,y;y:

@@ -71,6 +71,7 @@ sw $3,r;.weak r
   exit 0
   object 492
 sw $3,r;.globl r
+  msg Second pass... patching
   msg p.s(4) : Error : Undefined local label 'r'
   exit 3
 sw $3,r;.comm r,4
@@ -86,6 +87,7 @@ sw $3,($4)
   exit 0
   object 420
 sw $3,r+0x10000
+  msg Second pass... patching
   msg p.s(4) : Error : Value out of range
   exit 3
 la $2,r

@@ -546,117 +546,154 @@ x=y+4;x=x+1;y=3;seq 5,6,cs;sdr.,($6),7;.set nomacro;li $2,x
   msg p.s(6) : Error : Illegal addressing mode, "sdr.,($6),7"
   exit 3
 a=z+5;.half a+16;z=(z)*1;x=y;a=86;b:
+  msg Second pass... patching
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:
   exit 0
   object 528
 a=z+5;.half a+16;w=(q)*1;w=86;b:
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.half a+16;w=(q)*1;w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.half a+16;w=(q)*1;w=86;nop
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.half a+16;w=(z)*1;w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.half a+16;z=(z)*1;w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 a=z+5;.half a+16;z=(q)*1;w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)*1;w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)/1;w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=1*(q);w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)*0;w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)+0;w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)+1;w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=q-1;w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=q*2;w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=-(-q);w=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)*1
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(86)*1
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)*1;q=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)*1;w=86.
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)*1;w=86;w=87
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)*1;w=.
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)*1;w=z
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)*1;w=y;y=86
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;w=(q)*1;.word 86,2
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;.word (q)*1;.word 86
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;.word (q)*1;.word 86,2
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;.word (q)*2;.word 86,2
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;.word (86)*r;.word 86;r=1
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;.word (86)*r;.word 87;r=1
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;.word (86)*r;.word 87;r=2
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;.word (86)*r;.word 87,88;r=2
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;.word (86)+r;.word 87;r=2
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;.word (86)-r;.word 87;r=2
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a;.word (86)-r;.word 87;r=2
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;b=a+16;.word a;.word (q)*1;.word 86
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;.word a;.word (q)*1;.word 86
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "a"
   exit 3
 a=z+5;.word a+16;z=1;.word (q)*1;.word 86
@@ -672,6 +709,7 @@ a=z+5;.word a+16;w=(q)*1;a=86
   exit 0
   object 512
 a=z+5;.byte a+16;w=(q)*1;a=86
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.dword a+16;w=(q)*1;a=86
@@ -714,15 +752,18 @@ a=z+5;.half a+16;.half q+1;a=1
   exit 0
   object 520
 a=z+5;.half a+16;.half q*2;a=1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.half a+16;.half q-1;a=1
   exit 0
   object 520
 a=z+5;.half a+16;.half -q;a=1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.half a+16;.half 1,2,q;a=1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.half a+16;.half 1,2,3;a=1
@@ -747,6 +788,7 @@ a=z+5;.half a+16;w=q*1;a=1;w=2
   exit 0
   object 512
 a=z+5;.half a+16;w=q*1;a=1;w=q
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;addiu $2,$3,a+16;w=(q)*1;a=86
@@ -768,103 +810,121 @@ a=z+5;la $2,a+16;w=(q)*1;a=86
   exit 0
   object 524
 a=z+5;li $2,a+16;w=(q)*1;a=86
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;j a+16;w=(q)*1;a=86
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 a=z+5;b a+16;w=(q)*1;a=86
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 z=1;a=q+5;.half a+16;w=z*1;a=86
   exit 0
   object 492
 a=z+5;.half a+16;w=q*2;a=86;b:
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;nop
   exit 0
   object 516
 a=z+5;.half a+16;w=q*2;a=86;nop
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;nop
   exit 0
   object 532
 a=z+5;.half a+16;w=q*2;a=86;b:;nop
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b: nop
   exit 0
   object 532
 a=z+5;.half a+16;w=q*2;a=86;b: nop
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.word 5
   exit 0
   object 532
 a=z+5;.half a+16;w=q*2;a=86;b:;.word 5
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b: .word 5
   exit 0
   object 532
 a=z+5;.half a+16;w=q*2;a=86;b: .word 5
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;1:
   exit 0
   object 512
 a=z+5;.half a+16;w=q*2;a=86;1:
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;c:
   exit 0
   object 548
 a=z+5;.half a+16;w=q*2;a=86;b:;c:
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.text
   exit 0
   object 512
 a=z+5;.half a+16;w=q*2;a=86;.text
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.set nomacro
   exit 0
   object 512
 a=z+5;.half a+16;w=q*2;a=86;.set nomacro
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.align 2
   exit 0
   object 512
 a=z+5;.half a+16;w=q*2;a=86;.align 2
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.globl q
   exit 0
   object 512
 a=z+5;.half a+16;w=q*2;a=86;.globl q
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;#x
   exit 0
   object 512
 a=z+5;.half a+16;w=q*2;a=86;#x
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;#x
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;b:;#x
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b: #x
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;b: #x
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.ent b
@@ -889,126 +949,149 @@ a=z+5;.half a+16;w=(q)*1;a=86;b:
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;b: 
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86; b:
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86; b:
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.text
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;b:;.text
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.align 2
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;b:;.align 2
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.globl q
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;b:;.globl q
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;d=5
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;b:;d=5
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;d=q
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.half a+16;w=q*2;a=86;b:;d=q
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;d=1+1
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;b:;d=1+1
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;syscall
   exit 0
   object 516
 a=z+5;.half a+16;w=q*2;a=86;syscall
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;eret
   exit 0
   object 516
 a=z+5;.half a+16;w=q*2;a=86;eret
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;addu $2,$3,$4
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.half a+16;w=q*2;a=86;addu $2,$3,$4
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.space 0
   exit 0
   object 512
 a=z+5;.half a+16;w=q*2;a=86;.space 0
+  msg Second pass... patching
   msg p.s(6) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.macro m;.endm
   exit 0
   object 512
 a=z+5;.half a+16;w=q*2;a=86;.macro m;.endm
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.if 1;.endif
   exit 0
   object 512
 a=z+5;.half a+16;w=q*2;a=86;.if 1;.endif
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.if 0;.endif
   exit 0
   object 512
 a=z+5;.half a+16;w=q*2;a=86;.if 0;.endif
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.if 0;.endif
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;b:;.if 0;.endif
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.macro m;.endm
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;b:;.macro m;.endm
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.macro m;b:;.endm;m
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;.macro m;b:;.endm;m
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.rept 1;b:;.endr
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;.rept 1;b:;.endr
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.rept 1;nop;.endr
   exit 0
   object 516
 a=z+5;.half a+16;w=q*2;a=86;.rept 1;nop;.endr
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.rept 1;b:;.endr;nop
   exit 0
   object 532
 a=z+5;.half a+16;w=q*2;a=86;.rept 1;b:;.endr;nop
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.include "p2"
@@ -1039,39 +1122,48 @@ a=z+5;.half a+16;w=(q)*1;a=86;.data
   exit 0
   object 512
 a=z+5;.half a+16;w=q*2;a=86;.data
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;b:;.data;c:
   exit 0
   object 548
 a=z+5;.half a+16;w=q*2;a=86;b:;.data;c:
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;.data;c:
   exit 0
   object 528
 a=z+5;.half a+16;w=q*2;a=86;.data;c:
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "w"
   exit 3
 a=z+5;.half a+16;w=(q)*1;a=86;nop;c: .word 5
   exit 0
   object 536
 .half .;b:;b 3
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 b 3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b 3;b:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte x;nop
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b:;.byte x;nop
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half %lo(x);b:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;w=(q)*1;a=86;break
@@ -1096,12 +1188,15 @@ a=z+5;.word a+16;w=(q)*1;a=86;visub $vi1,8
   exit 0
   object 516
 a=z+5;.word a+16;w=(q)*1;a=86;cfc2 $2,$3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;w=(q)*1;a=86;qmtc2 $2,$vf1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;w=(q)*1;a=86;teq $2,$3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;w=1*(q);a=86;break
@@ -1117,6 +1212,7 @@ a=z+5;.word a+16;w=1*(q);a=86;syscall
   exit 0
   object 516
 a=z+5;.word a+16;w=1*(q);a=86;syscall 3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;w=1*(q);a=86;visubi $vi1,$vi2,8
@@ -1126,11 +1222,14 @@ a=z+5;.word a+16;w=1*(q);a=86;visub $vi1,8
   exit 0
   object 516
 a=z+5;.word a+16;w=1*(q);a=86;cfc2 $2,$3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;w=1*(q);a=86;qmtc2 $2,$vf1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a=z+5;.word a+16;w=1*(q);a=86;teq $2,$3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3

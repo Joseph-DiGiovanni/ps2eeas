@@ -71,15 +71,18 @@
   exit 0
   object 560
 .sbss;.space 0x10000;.globl c;c:;.word 1;.text;lw $2,c
+  msg Second pass... patching
   msg p.s(8) : Error : Value out of range
   msg p.s(3) : Error : Initialised data in bss section
   exit 3
   object 140
 .sbss;.space 0x3ff8;.globl c;c:;.word 1;.text;lw $2,c
+  msg Second pass... patching
   msg p.s(3) : Error : Initialised data in bss section
   exit 3
   object 152
 .sbss;.space 0x4000;.globl c;c:;.word 1;.text;lw $2,c
+  msg Second pass... patching
   msg p.s(3) : Error : Initialised data in bss section
   exit 3
   object 152

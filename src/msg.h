@@ -1,11 +1,12 @@
-/* Messages: errors, warnings and the banner.
+/* Messages: errors, warnings, the banner and the progress lines.
 
    A message names the source file and line and quotes the statement:
 
        FILE(LINE) : Error : TEXT, "STATEMENT"
 
-   Nothing is printed while the assembly goes well.  The banner is
-   printed before the first message, so that a clean assembly is
+   Nothing is printed while the assembly goes well.  The banner and the
+   progress lines ("First pass...", "Second pass... patching") are held
+   and printed before the first message, so that a clean assembly is
    silent.
 
    Copyright (c) 2026 Joseph DiGiovanni
@@ -27,6 +28,8 @@ void msg_use_stdout(void);
 void msg_disable_warnings(void);
 /* Print the banner on stdout now (-V, --version). */
 void msg_banner_stdout(void);
+/* Hold a progress line; it is printed before the next message. */
+void msg_progress(const char *line);
 
 /* The statement messages quote and the place they point at. */
 void msg_set_pos(const char *file, unsigned long line);

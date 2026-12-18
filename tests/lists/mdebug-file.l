@@ -8,6 +8,7 @@ x: nop;.stabs "x",128,0,0,0
   msg p.s(5) : Error : Illegal name specified, ".stabn 192,0,0,0"
   exit 3
 .stabs "s",100,0,0,L;L: nop;.stabs "u",36,0,0,u;.stabs "v",36,0,0,L+4;.stabs "w",36,0,0,L-M;M: nop
+  msg Second pass... patching
   msg p.s(6) : Error : Could not calculate value for stab record
   exit 3
 .globl g;.ent g;g: nop;.end g;.stabs "g:F1",36,0,1,g

@@ -1,13 +1,17 @@
 x=%lo(y)
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%hi(y)
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(y);.word x
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(y);lw $2,x($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(4)
@@ -23,15 +27,19 @@ x=%lo(y);y=4;.word x
   exit 0
   object 420
 x=%lo(y);y:
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(y)+1
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(y+1)
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(y)*2
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=%gp_rel(y)
@@ -41,15 +49,19 @@ x=%lo(4);.word x
   exit 0
   object 420
 w=v+1;x=%lo(y)
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "w"
   exit 3
 x=%lo(y);w=v+1
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .word x;x=%lo(y)
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 x=%lo(x)
+  msg Second pass... patching
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=y;x=3;.word x

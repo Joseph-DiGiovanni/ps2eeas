@@ -68,6 +68,7 @@ lw $2,0x12345($0)
   msg p.s(3) : Error : Value out of range, "lw $2,0x12345($0)"
   exit 3
 lw $2,%hi(r)($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 li $2,%hi(r)
@@ -110,9 +111,11 @@ jal $2,$3
   exit 0
   object 424
 b r
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 bal r
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 beql $2,$3,f;f:
@@ -200,24 +203,30 @@ ror $2,$3,4
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot, "jal -3"
   exit 3
 .set nomacro;nop;.set macro;.set noreorder;b 2f;mtc1 $2,$f2;add.s $f1,$f2,$f2
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;nop;.set macro;.set noreorder;b 2f;bgt $2,$3,1f
   msg p.s(8) : Error : Macro expansion not allowed in a delay slot, "bgt $2,$3,1f"
   exit 3
 .set noreorder;nop;b 2f;.word 1;.word 1;nop;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;nop;b 2f;.word 1;nop;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;nop;b 2f;nop;.word 1;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;nop;b 2f;.word 1;.word 1;nop;nop;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;nop;b 2f;.word 1;.word 1;.word 1;nop;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;nop;b 2f;.set nomacro;.word -1;.word 1;mflo1 $2;div.q

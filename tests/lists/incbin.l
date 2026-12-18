@@ -29,6 +29,7 @@
   exit 0
   object 460
 .bss;.incbin "p.s"
+  msg Second pass... patching
   msg p.s(4) : Error : Initialised data in bss section
   exit 3
   object 105

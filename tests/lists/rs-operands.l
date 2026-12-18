@@ -824,6 +824,7 @@ lab .dc.b 1
   msg p.s(2) : Error : Unrecognised opcode "lab", "lab .dc.b 1"
   exit 3
 .dc.b 1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc.b 1 x
@@ -833,6 +834,7 @@ lab .dc.b 1 x
   msg p.s(2) : Error : Unrecognised opcode "lab", "lab .dc.b 1 x"
   exit 3
 .dc.b x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lab .dc.b x,1,
@@ -845,21 +847,25 @@ lab .dc.b 1,x y
   msg p.s(2) : Error : Unrecognised opcode "lab", "lab .dc.b 1,x y"
   exit 3
 .dc.b 1,.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lab .dc.b 1,.
   msg p.s(2) : Error : Unrecognised opcode "lab", "lab .dc.b 1,."
   exit 3
 .dc.b 1,x1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc.b 1,(x)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lab .dc.b 1,1x
   msg p.s(2) : Error : Unrecognised opcode "lab", "lab .dc.b 1,1x"
   exit 3
 .dc.b -1,x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lab .dcb.b 1
@@ -914,6 +920,7 @@ lab .dcb.b (1),
   msg p.s(2) : Error : Unrecognised opcode "lab", "lab .dcb.b (1),"
   exit 3
 .dcb.b 1,(x)
+  msg Second pass... patching
   msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .dcb.b 1,1x
@@ -1011,34 +1018,43 @@ s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,z+1;.word z
   exit 0
   object 420
 .dc.b \;x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc.b \; x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc.b\;x
   msg p.s(3) : Error : Illegal specifier on dc directive, ".dc.bx"
   exit 3
 .dc.b x\;,y
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc.b 1,\;x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc.b 1,\; x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc.b 1, \; x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc\;.b x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dcb.b \; 2,x
+  msg Second pass... patching
   msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .dcb.b 2,\; x
+  msg Second pass... patching
   msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .ds.b \; 4
@@ -1069,24 +1085,30 @@ s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,z+1;.word z
   msg p.s(3) : Error : Value out of range, ".dc.b"
   exit 3
 .dc.b  \; x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc.b \;  x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc \; .b x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc.b\; x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc.b\;  x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc \; \; x
   exit 0
   object 492
 .dc.b \; \; x
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .ds.b \; \; 4
@@ -1096,6 +1118,7 @@ s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,z+1;.word z
   exit 0
   object 420
 .dc.b \; \; \; x
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dcb.b \; \; 2,3
@@ -1108,10 +1131,12 @@ s .equs "a";m .macro;.endm;l:;a=q;e .equ 4;.extern x1;.rsw z,z+1;.word z
   exit 0
   object 492
 .dc.b \; x,\; y
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dc.b \; x,\; \; y
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3

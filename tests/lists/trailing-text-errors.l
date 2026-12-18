@@ -113,6 +113,7 @@ lui $2,bar+1 x
   msg p.s(2) : Error : Unexpected text at end of line, "lui $2,bar+1 x"
   exit 3
 lui $2,x=1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lui $2,4,5
@@ -125,6 +126,7 @@ li $2,bar x y
   msg p.s(2) : Error : Unexpected text at end of line, "li $2,bar x y"
   exit 3
 li $2,bar$3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -192,6 +194,7 @@ lw $2,bar+1 x
   msg p.s(2) : Error : Unexpected text at end of line, "lw $2,bar+1 x"
   exit 3
 lw $2,x=1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -208,6 +211,7 @@ j bar$3
   exit 0
   object 496
 beq $2,$3,bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,bar,
@@ -904,6 +908,7 @@ mtsah $3,%hi(bar)($4)
   msg p.s(3) : Error : Unexpected text at end of line, "andi $4,$3,4 x"
   exit 3
 .set nomacro;andi $4,$3,%hi(bar)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;andi $4,$3,'abcdefghi' x
@@ -967,6 +972,7 @@ mtsah $3,%hi(bar)($4)
   msg p.s(3) : Error : Unexpected text at end of line, "sltiu $4,$3,4 x"
   exit 3
 .set nomacro;sltiu $4,$3,%hi(bar)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;sltiu $4,$3,'abcdefghi' x
@@ -1102,6 +1108,7 @@ mtsah $3,%hi(bar)($4)
   msg p.s(3) : Error : Unexpected text at end of line, "lw $4,4 x"
   exit 3
 .set nomacro;lw $4,%hi(bar)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lw $4,'abcdefghi' x
@@ -1570,96 +1577,120 @@ sqc2 $vf1,$3,5
   exit 0
   object 496
 .set nomacro;lw $4,%hi(bar)($0)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;sw $4,%hi(bar)($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;sw $4,%hi(bar)+4
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sw $4,%hi(bar);lw $2,%lo(bar)($2)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lb $4,%lo(bar)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lb $4,%hi(4)
   exit 0
   object 420
 .set nomacro;lh $4,%hi(bar)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lh $4,%lo(bar)($3)
   exit 0
   object 496
 .set nomacro;lh $4,%hi(bar)($0)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;ld $4,%hi(bar)($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;ld $4,%hi(bar)+4
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;ld $4,%hi(bar);lw $2,%lo(bar)($2)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sd $4,%lo(bar)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sd $4,%hi(4)
   exit 0
   object 420
 .set nomacro;lwc1 $f2,%hi(bar)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lwc1 $f2,%lo(bar)($3)
   exit 0
   object 496
 .set nomacro;lwc1 $f2,%hi(bar)($0)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;swc1 $f2,%hi(bar)($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;swc1 $f2,%hi(bar)+4
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;swc1 $f2,%hi(bar);lw $2,%lo(bar)($2)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lq $4,%lo(bar)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lq $4,%hi(4)
   exit 0
   object 420
 .set nomacro;sq $4,%hi(bar)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sq $4,%lo(bar)($3)
   exit 0
   object 496
 .set nomacro;sq $4,%hi(bar)($0)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;lqc2 $vf1,%hi(bar)($3)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;lqc2 $vf1,%hi(bar)+4
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lqc2 $vf1,%hi(bar);lw $2,%lo(bar)($2)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lwl $4,%lo(bar)
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lwl $4,%hi(4)
   exit 0
   object 420
 lw $4,%hi(bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1667,22 +1698,27 @@ lw $4,%lo(bar)($3)
   exit 0
   object 496
 lw $4,%hi(bar)($0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sw $4,%hi(bar)($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sw $4,%hi(bar)+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sw $4,%hi(bar);lw $2,%lo(bar)($2)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lb $4,%lo(bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1690,6 +1726,7 @@ lb $4,%hi(4)
   exit 0
   object 420
 lh $4,%hi(bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1697,22 +1734,27 @@ lh $4,%lo(bar)($3)
   exit 0
   object 496
 lh $4,%hi(bar)($0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ld $4,%hi(bar)($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ld $4,%hi(bar)+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ld $4,%hi(bar);lw $2,%lo(bar)($2)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sd $4,%lo(bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1720,6 +1762,7 @@ sd $4,%hi(4)
   exit 0
   object 420
 lwc1 $f2,%hi(bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1727,22 +1770,27 @@ lwc1 $f2,%lo(bar)($3)
   exit 0
   object 496
 lwc1 $f2,%hi(bar)($0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 swc1 $f2,%hi(bar)($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 swc1 $f2,%hi(bar)+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 swc1 $f2,%hi(bar);lw $2,%lo(bar)($2)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lq $4,%lo(bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1750,6 +1798,7 @@ lq $4,%hi(4)
   exit 0
   object 420
 sq $4,%hi(bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1757,22 +1806,27 @@ sq $4,%lo(bar)($3)
   exit 0
   object 496
 sq $4,%hi(bar)($0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lqc2 $vf1,%hi(bar)($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lqc2 $vf1,%hi(bar)+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lqc2 $vf1,%hi(bar);lw $2,%lo(bar)($2)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lwl $4,%lo(bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

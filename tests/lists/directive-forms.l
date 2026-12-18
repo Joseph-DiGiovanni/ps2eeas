@@ -44,6 +44,7 @@
   msg p.s(2) : Error : Unexpected end of line in expression, ".word 1*"
   exit 3
 li $2,*
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -63,6 +64,7 @@ x=*
   exit 0
   object 420
 .space 2,x
+  msg Second pass... patching
   msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .space 2,0x100000000
@@ -165,6 +167,7 @@ remu $2,$3,4
   exit 0
   object 476
 li $2,.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -184,15 +187,18 @@ nop;.word .
   exit 0
   object 420
 .word **2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 2**
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word * *
   msg p.s(2) : Error : Unexpected end of line in expression, ".word * *"
   exit 3
 li $2,*+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

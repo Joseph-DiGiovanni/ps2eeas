@@ -53,6 +53,7 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   exit 0
   object 460
 1:;.if 0;$L1: x=1;f1:;.endif;b $L1;b f1;nop
+  msg Second pass... patching
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3

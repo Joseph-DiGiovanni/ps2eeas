@@ -89,6 +89,7 @@ lw .x $2,0($3)
   msg p.s(2) : Error : Illegal addressing mode, "lw .x $2,0($3)"
   exit 3
 b .x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 abs .s $f0,$f1

@@ -50,9 +50,11 @@ L: nop;M: nop;.stabs "w",100,0,0,M-L;.stabs "w",38,0,0,M-L;.stabs "w",40,0,0,M-L
   exit 0
   object 732
 .comm c,4;.stabs "w",40,0,0,c
+  msg Second pass... patching
   msg p.s(4) : Error : Could not calculate value for stab record
   exit 3
 .comm c,400;.stabs "w",40,0,0,c
+  msg Second pass... patching
   msg p.s(4) : Error : Could not calculate value for stab record
   exit 3
 .globl e;.data;e: .word 0;.stabs "e",38,0,0,e
@@ -62,12 +64,14 @@ L: nop;M: nop;.stabs "w",100,0,0,M-L;.stabs "w",38,0,0,M-L;.stabs "w",40,0,0,M-L
   exit 0
   object 720
 .extern e,4;.stabs "e",38,0,0,e
+  msg Second pass... patching
   msg p.s(4) : Error : Could not calculate value for stab record
   exit 3
 X = 5;.stabs "e",38,0,0,X
   exit 0
   object 616
 X = L;L: nop;.stabs "e",38,0,0,X
+  msg Second pass... patching
   msg p.s(6) : Error : Symbol X, set to another symbol, cannot be written to .mdebug
   exit 3
 .stabs "e",38,0,0,L;.set noreorder;L: nop

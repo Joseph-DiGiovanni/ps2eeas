@@ -1,251 +1,332 @@
 .half 0x10000|bar;.half x;x=0x10000
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 .half x;.half 0x10000|bar;x=0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .half 0x10000+bar;.half x;x=0x10000
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 .half x;.half 0x10000+bar;x=0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .half bar|1;.half x;x=0x10000
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 .half x;.half bar|1;x=0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .half 0x10000|bar;.half 0x10000+bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Value out of range
   exit 3
 .half 0x10000+bar;.half 0x10000|bar
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000|bar;.byte bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte bar;.half 0x10000|bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half -bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar-0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .half bar*1+0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .half 0x10000+bar*1
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .half (0x10000+bar)|0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half (bar+0x10000)+0
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .half (bar+0x10000)-0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half ~bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half ~bar+0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+~bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar<<0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+(bar<<0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar+bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar+bar+0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+bar-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar-bar+0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+bar-foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar-foo+0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar+foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 0x100000000|bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 0x100000000+bar
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .word 0x100000000-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar|1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword bar|1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword 0x100000000|bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword -bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte 0x100|bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte 0x100+bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte 1|bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000|L1;L1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+L1;L1:
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .half L1|0x10000;L1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000|.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+.
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .half 0x10000-.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;.half 0x10000|L1;L1:
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half (0x10000|bar)+0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0+(0x10000|bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000|bar|0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000*bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar*0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000/bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar/0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000&bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000^bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000>bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000&&bar
   msg p.s(2) : Error : Syntax error in expression, ".half 0x10000&&bar"
   exit 3
 .half x;x=0x10000|bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=0x10000+bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x+0;x=0x10000|bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=y|0x10000;y=bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=y+0x10000;y=bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half x+0x10000;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half 0x10000|x;x=bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+x;x=bar
+  msg Second pass... patching
   msg p.s(2) : Error : Value out of range
   exit 3
 .half 0x10000|x;x=bar+1
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half %lo(bar)|0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half %hi(bar)+0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000+%hi(bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000|1f;1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .text;.half 0x10000|1f;.data;1:
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm c,4;.half 0x10000|c
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm c,4;.half 0x10000|c
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm c,4;.half 0x10000+c
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 .half 0x8000|bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half -0x8001|bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half -0x8000|bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0xffff|bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 0x10000|bar;nop
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1
@@ -258,24 +339,30 @@
   exit 0
   object 496
 .word bar+1-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-1+1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-1-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (bar+1)-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (bar-1)-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (bar+1)+1
   exit 0
   object 496
 .word (bar-1)+1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1+bar
@@ -285,21 +372,25 @@
   exit 0
   object 496
 .word 1+bar-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1-1+bar
   exit 0
   object 496
 .word (1+bar)-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1+(bar-1)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1+(bar+1)
   exit 0
   object 496
 .word 2-(1-bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-0
@@ -312,12 +403,15 @@
   exit 0
   object 496
 .word (bar+0)-0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (bar-0)-0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1-0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -1+bar
@@ -339,6 +433,7 @@
   exit 0
   object 496
 .word (bar+1)-(2-1)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1*1
@@ -363,33 +458,42 @@
   exit 0
   object 496
 .word (bar+1)-x;x=1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (bar+x)-1;x=1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x-1;x=bar
   exit 0
   object 496
 .word x-1;x=bar+1
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x+1;x=bar-1
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x-1;x=bar-1
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word bar+1-1+1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-1-1-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+L1-L1;L1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-L1+L1;L1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+(L1-L1);L1:
@@ -402,15 +506,18 @@
   exit 0
   object 536
 .word (bar+(L2-L1))-1;L1:;nop;L2:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word L1-1;L1:
   exit 0
   object 492
 .word (L1+1)-1;L1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (L1+4)-1;L1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (.+1)-1
@@ -420,24 +527,30 @@
   exit 0
   object 476
 .word (bar+0x1)-0x1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1 - 1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1f+1-1;1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 1:;.word 1b+1-1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1f-1-1;1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word .+1-1+1
   exit 0
   object 476
 .word .+(.+1-1)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (.-1)+1
@@ -456,84 +569,109 @@ x=5;.word x+1-1
   exit 0
   object 420
 x=bar;.word x+1-1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=bar;.word x-1
   exit 0
   object 496
 x=bar+1;.word x-1
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=bar+1;.word x+1
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=bar-1;.word x+1
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=bar-1;.word x-1
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 .word x+1-1;x=bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x+1-1;x=L1;L1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x+1-1;x=1f;1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .equ x,bar;.word x+1-1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1-1;bar:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bar:;.word bar+1-1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;bar:;.text;.word bar+1-1
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl bar;bar:;.word bar+1-1
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm bar,4;.word bar+1-1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm bar,4;.word bar+1-1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern bar;.word bar+1-1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern bar,4;.word bar+1-1
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word $3+1-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+'a'-'a'
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1.5-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1-1.5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-1.5
   exit 0
   object 496
 .word bar+1-x;x=1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+x-1;x=1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-x+1;x=1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-x-1;x=1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+(x-1);x=1
@@ -549,9 +687,11 @@ bar:;.word bar+1-1
   exit 0
   object 496
 .word bar-1+(1-1)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1-(1-1)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1*0
@@ -561,18 +701,21 @@ bar:;.word bar+1-1
   exit 0
   object 496
 .word bar-1+1*0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1+1*0
   exit 0
   object 496
 .word (bar|0)+1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+%lo(1)
   exit 0
   object 496
 .word bar+1-%lo(1)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1+%hi(1)
@@ -582,420 +725,552 @@ bar:;.word bar+1-1
   exit 0
   object 496
 .word (bar+1)<<0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (bar+1)-(1-1)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar+1-1+0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar+0x10000-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half bar-1+0x10000
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1-x<x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (1-x)<5
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (bar|0)+(foo|0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word ((bar|0)|0)|0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -(-(-bar))
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word ~-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -bar,-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -bar;.word -bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %hi(y)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word !L1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 12,%hi(y)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %hi(y),!L1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 12,%hi(y),!L1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 12,!L1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word !L1,!L1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %hi(y),%hi(y)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %lo(y)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %lo(y),!L1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -bar,%hi(y)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word %hi(y),-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half %hi(y),-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword 1000*(y) ^ y>>z,33
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword y^z,33
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword y^z
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword (y*2)^z
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword 1000*y^z
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword 1000*(y)^y>>z
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1000*(y)^y>>z
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1000*(y)^y>>z,33
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,(bar|0)+(foo|0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,-(-bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,-(-bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 j -(-bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 li $2,(bar|0)+(foo|0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addiu $2,$3,-(-bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .float -(-bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .float -bar,-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .double (bar|0)+(foo|0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x;x=-(-bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x,x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word (bar|0)+x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word L1-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (L1-bar)|0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-L1;L1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 33-$3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 33-$3+1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 33-$3+'\n'
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 33-$3,1-x<x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word $3|0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word ($3|0)|0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -$3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -(-$3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte -bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte -(-bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte bar,bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half %hi(y),%hi(y)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (bar|0)-(foo|0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-(foo|0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (bar|0)-foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (bar|0)-L1;L1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word L1-(bar|0);L1:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1-(bar|0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (1|bar)-(2|foo)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,(bar|0)-(foo|0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,bar-foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar-foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -bar-foo
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -bar-(-foo)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (-bar)-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1-(-bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half (bar|0)-(foo|0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte (bar|0)-(foo|0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word ~x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x|0;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x+1;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word 1+x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x*2;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=bar|0
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=bar+1
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -x;nop;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x,x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word x,-x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 x=-bar;.word -x
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=-bar;.word x
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 .word -(x);x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -y;y=x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=-x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=-x;x=bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 lw $2,-x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 lw $2,x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 li $2,-x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .half -x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .byte -x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .float -x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .float x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=-bar;.word -x
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .word -x;x=1/y;y=0
+  msg Second pass... patching
   msg p.s(2) : Error : Division by zero
   exit 3
 .word y;y=x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=x+1;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=x|0;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 y=x;x=-bar;.word y
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 y=-x;x=-bar;.word y
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=-bar;y=x;.word y
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=-bar;y=-x;.word y
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .word x;x=-bar;y=x
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "x"
   exit 3
 .word y;x=-bar;y=x
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;x=-bar;y=-x
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=x;x=bar|0
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=x;x=z;z=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y,x;y=x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 .word y;y=x;x=bar+1
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "y"
   exit 3
 y=x;x=bar+1;.word y
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 .word z;z=y;y=x;x=-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Failed to evaluate "z"
   exit 3
 .word 1.5+.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -2.5+.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (-2.5)+.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (+-2.5)+.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word (+-2.5e3)+.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word +-2.5e3+.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -2.5e3+.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word .+(-2.5e3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word .+-2.5e3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word .-2.5e3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 1.5+bar
@@ -1041,56 +1316,71 @@ y=x;x=bar+1;.word y
   msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, ".word ~1.5+bar"
   exit 3
 .half (+-2.5e3)+.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half 1,(+-2.5e3)+.
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,bar|0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 j -bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 jal bar|0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 li $2,-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,%lo(-bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lui $2,%hi(-bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addiu $2,$3,%lo(-bar)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addiu $2,$3,-bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,x-1-1;x=5
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 lw $2,x+1-1;x=bar
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,x+1-1;x=5
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
@@ -1101,6 +1391,7 @@ li $2,x-1-1;x=0x12345
   exit 0
   object 424
 addiu $2,$3,x+1-1;x=5
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 428
@@ -1108,6 +1399,7 @@ addiu $2,$3,x+1-1;x=0x12345
   exit 0
   object 428
 lw $2,(L2-L1)-1;L1:;nop;L2:
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 464
@@ -1115,33 +1407,42 @@ li $2,(L2-L1)-1;L1:;nop;L2:
   exit 0
   object 464
 addiu $2,$3,(L2-L1)-1;L1:;nop;L2:
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 468
 lw $2,x+1;x=5
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 lw $2,x-1;x=5
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 j x+1-1;x=0x100
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 j bar+1-1+4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x+4-4;x:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bal x+4-4;x:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x+4;x:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,x+4-4;nop;x:
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lui $2,%hi(x+1-1);x=0x12345
@@ -1151,6 +1452,7 @@ lui $2,%hi(x+1-1);addiu $2,$2,%lo(x+1-1);x=0x12345
   exit 0
   object 424
 .word bar|0,bar|0
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1158,10 +1460,12 @@ lui $2,%hi(x+1-1);addiu $2,$2,%lo(x+1-1);x=0x12345
   exit 0
   object 420
 sw $2,bar+1-1($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lw $2,bar+1-1($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1169,18 +1473,22 @@ lw $2,bar-1($3)
   exit 0
   object 512
 lb $2,bar+1-1($0)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ld $2,bar+1-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lwc1 $f2,bar+1-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lqc2 $vf2,bar+1-1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1206,6 +1514,7 @@ la $2,($32)
   exit 0
   object 508
 li $2,($32)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
@@ -1381,6 +1690,7 @@ lw $2,($vi2++)
   msg p.s(2) : Error : Syntax error in expression, "lw $2,($vi2++)"
   exit 3
 sw $2,(--$vi2)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

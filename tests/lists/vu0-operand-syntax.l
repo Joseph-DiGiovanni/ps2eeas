@@ -464,6 +464,7 @@ addu $2,$3,$$vf1
   exit 0
   object 512
 li $2,$$vf1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3

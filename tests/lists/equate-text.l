@@ -74,6 +74,7 @@ li $2,4x
   msg p.s(2) : Error : Unexpected text at end of line, "li $2,4x"
   exit 3
 x=%lo(y)z;.word x
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x=4=;.word x

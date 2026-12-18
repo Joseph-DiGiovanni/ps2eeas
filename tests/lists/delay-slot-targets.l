@@ -140,33 +140,43 @@ b 1f;beq $2,$3,1b;1:
   msg p.s(4) : Error : Instruction is not allowed in a delay slot, "beq $2,$3,2b+4"
   exit 3
 bgeu $3,3,x;.fill 1,4,0xffffffff;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgeu $3,3,x;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgeu $3,3,x;nop
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgeu $3,3,x;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgeu $3,3,x;.word 0;addu $2,$3,$4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgeu $3,$4,x;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 blt $3,3,x;sqrt.s $f1,$f2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgeu $3,3,x;rsqrt.s $f29,$f16
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set reorder;bgeu $3,3,x;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 a:;b 1f;beq $2,$3,a+4;1:
@@ -254,45 +264,59 @@ a:;b 1f;beql $2,$3,a;1:
   msg p.s(4) : Error : Macro expansion not allowed in a delay slot, "beql $2,$3,a"
   exit 3
 b x;.word 0;rsqrt.s $f1,$f2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;sqrt.s $f1,$f2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;nop
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;mult $2,$3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;div $0,$2,$3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;mflo $2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;mfhi $2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.align 3;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;1:;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.byte 0;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.half 0;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.space 4;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.set reorder;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word 0;rsqrt.s $f29,$f16,$f11
@@ -302,45 +326,59 @@ b x;.set reorder;rsqrt.s $f29,$f16,$f11
   exit 0
   object 424
 b x;.word 0;add.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;lw $2,0($3)
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;mfc1 $2,$f1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;mtc1 $2,$f1
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;c.eq.s $f1,$f2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;madd.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;mula.s $f1,$f2
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;divu $0,$2,$3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.data;.word 0;.text;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.data;.word 0;.word 0;.word 0;.text;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,x;nop;.data;.word 0;.text;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,x;nop;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,x;nop;.data;.word 0;.word 0;.text;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 1:;b x;rsqrt.s $f29,$f16,$f11
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 nop;1:;div.s $f1,$f2,$f3
@@ -350,24 +388,31 @@ nop;1:;div.s $f1,$f2,$f3
   exit 0
   object 420
 b x;1:;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;1:;2:;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;1:;nop
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set reorder;b x;1:;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;1:;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,x;.word 0;nop;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,x;nop;.word 0;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 j x;.word 0;div.s $f1,$f2,$f3
@@ -377,24 +422,31 @@ jr $31;.word 0;div.s $f1,$f2,$f3
   exit 0
   object 428
 b x;.word 0;vdiv Q,$vf1x,$vf2y
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;mult $2,$3,$4
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.space 8;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.space 12;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.space 16;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 b x;.align 4;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;b x;.word 0;div.s $f1,$f2,$f3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,1f;nop;.data;.word 0;.text;div.s $f1,$f2,$f3;1:
@@ -599,12 +651,15 @@ b 1f;.word 0;div.s $f1,$f2,$f3;nop;1:
   exit 0
   object 432
 a:;nop;beq $2,$3,a+0;nop
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 a:;nop;beq $2,$3,a+4;nop
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 a:;nop;beq $2,$3,a-4;nop
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 a:;nop;beq $2,$3,a;nop
@@ -623,21 +678,25 @@ a:;nop;beq $2,$3,.+0;nop
   exit 0
   object 464
 2:;nop;beq $2,$3,2b+0;nop
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 x=.;nop;beq $2,$3,x;nop
   exit 0
   object 460
 a:;x=a+0;nop;beq $2,$3,x;nop
+  msg Second pass... patching
   msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 .set nomacro;a:;nop;beq $2,$3,a+0;nop
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 beq $2,$3,a*1;nop;a:
   exit 0
   object 440
 beq $2,$3,x*1;nop
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 a:;nop;beq $2,$3,1*a;nop

@@ -11,14 +11,17 @@
   exit 0
   object 572
 .size x,4;la $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 440
 .size x,4;lw $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 440
 .size x,4;la $2,x;x=y;y=3
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 440
@@ -29,6 +32,7 @@
   exit 0
   object 436
 .lcomm x,4;x=y;la $2,x;y=5
+  msg Second pass... patching
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 500
@@ -69,6 +73,7 @@
   exit 0
   object 496
 .lcomm x,4;x=y;la $2,x;y=50000
+  msg Second pass... patching
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 500
@@ -88,6 +93,7 @@ x=y;y=5;la $2,x
   exit 0
   object 420
 x=y;la $2,x;y=5
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
@@ -95,23 +101,29 @@ x=y;la $2,x;y=5
   exit 0
   object 420
 .lcomm x,4;la $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;la $2,x+4;x=3
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 500
 .lcomm x,4;lw $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;sw $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;lw $2,x($3);x=3
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 504
 .lcomm x,4;lui $2,%hi(x);x=3
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 496
@@ -143,20 +155,25 @@ x=y;la $2,x;y=5
   exit 0
   object 556
 .lcomm x,4;la $2,x;x=1.5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,4;la $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,40;la $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 500
 x=y;la $2,x;y=50000
+  msg Second pass... patching
   msg p.s(3) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 424
 lui $2,%hi(x);x=3
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 420
@@ -173,21 +190,27 @@ lui $2,%hi(x);x=0x12345
   exit 0
   object 496
 .lcomm x,4;lui $2,%hi(x)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 lui $2,%hi(x);.lcomm x,4
+  msg Second pass... patching
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 lui $2,%hi(x)
+  msg Second pass... patching
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 lui $2,%hi(x);x:
+  msg Second pass... patching
   msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 .extern x,4;la $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern x,4;lw $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern x,4;la $2,x;x:
@@ -206,28 +229,35 @@ lui $2,%hi(x);x:
   exit 0
   object 556
 .sdata;.word 0;x:;.text;la $2,x;x=3
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;la $2,x;x=y;.data;y:;.word 0
   exit 0
   object 620
 .lcomm x,4;la $2,x;x=3;la $3,x
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;la $2,x;la $3,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;la $2,x;.word 0;x=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;nop;lw $2,x;nop;x=3
+  msg Second pass... patching
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,4;lw $2,x;x=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,4;la $2,x;x=y;y=3
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;x=y*2;y=5
@@ -237,6 +267,7 @@ lui $2,%hi(x);x:
   exit 0
   object 496
 .lcomm x,4;x=y*2;la $2,x;y=5
+  msg Second pass... patching
   msg p.s(4) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 500
@@ -256,10 +287,12 @@ lui $2,%hi(x);x=0x18000
   exit 0
   object 420
 lui $2,%hi(x);x=-1
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
   object 420
 lui $2,%hi(x);x=1.5
+  msg Second pass... patching
   msg p.s(2) : Warning : Patching high word with zero, would a 16 bit instruction be better here ?
   msg p.s(2) : Error : Cannot perform operation on a floating point value
   exit 3
@@ -273,6 +306,7 @@ lui $2,%hi(x);lui $3,%hi(x);x=0x12345
   exit 0
   object 424
 lui $2,%hi(x);lui $3,%hi(y);x=0x12345
+  msg Second pass... patching
   msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 lui $2,%hi(x);addiu $2,$2,%lo(y);x=0x12345

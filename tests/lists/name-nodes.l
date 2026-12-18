@@ -83,9 +83,11 @@ a=b;.word 1.;.weak a;b=99
   msg p.s(3) : Error : Unexpected end of line in expression, ".byte 0+"
   exit 3
 .word y-x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword y-x
+  msg Second pass... patching
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword y-x;x=1

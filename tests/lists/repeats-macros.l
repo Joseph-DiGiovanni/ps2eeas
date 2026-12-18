@@ -657,6 +657,7 @@ x=3;.irp x,1;.word \x;.endr
   exit 0
   object 424
 .macro m a=1,b=2;.word \a,\b;.endm;m c=5
+  msg Second pass... patching
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .macro m a=1,b=2;.word \a,\b;.endm;m a = 5

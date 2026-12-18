@@ -41,6 +41,7 @@
   msg p.s(3) : Error : Unexpected end of line in expression, ".stabs "s"
   exit 3
 .stabs "s",36,0,0,(L)
+  msg Second pass... patching
   msg p.s(3) : Error : Could not calculate value for stab record
   exit 3
 .stabs "s",36,0,0,L;L:

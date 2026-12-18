@@ -44,18 +44,22 @@
   exit 0
   object 444
 1:;nop;beq $4,$5,1b+4;nop
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 1:;nop;beq $4,$5,1b-4;nop
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 1:;nop;beq $4,$5,foo;nop
+  msg Second pass... patching
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 1:;nop;beq $4,$5,.+4;nop
   exit 0
   object 428
 foo:;nop;.section .t2,"ax";beq $4,$5,foo;nop
+  msg Second pass... patching
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl foo;foo:;nop;beq $4,$5,foo;nop

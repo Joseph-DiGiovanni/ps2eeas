@@ -506,6 +506,7 @@ int main(int argc, char **argv)
         printf("%s%s", usage, msg_newline);
         return 1;
     }
+    msg_progress("First pass...");
     ok = read_command_line();
     /* An object with the default name is not deleted for an error up to
        here. */
@@ -537,6 +538,7 @@ int main(int argc, char **argv)
     /* An input that ends too soon leaves no dependency file. */
     if (!mdebug_end_input() || input_macro_open())
         msg_exit();
+    msg_progress("Second pass... patching");
     if (!msg_errors() && asm_settle()) {
         if (!elf_open(output)) {
             msg_error_noquote("Could not open output file %s", output);

@@ -26,6 +26,7 @@ lq $2,r($3)
   exit 0
   object 492
 .set nomacro;.globl r;sw $3,r
+  msg Second pass... patching
   msg p.s(4) : Error : Undefined local label 'r'
   exit 3
 .set nomacro;.globl r;sw $3,r+4
@@ -35,6 +36,7 @@ lq $2,r($3)
   exit 0
   object 492
 .set nomacro;.globl r;.comm r,4;sw $3,r
+  msg Second pass... patching
   msg p.s(5) : Error : $gp relative relocation against the common symbol r
   exit 3
 .set nomacro;.extern r,4;.data;r: .word 0;.text;sw $3,r
@@ -52,12 +54,14 @@ lq $2,r($3)
   exit 0
   object 492
 .set nomacro;sw $3,r-0x8001
+  msg Second pass... patching
   msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;sw $3,r+0x7fff
   exit 0
   object 492
 .set nomacro;.data;r: .word 0;.text;sw $3,r+0x8000
+  msg Second pass... patching
   msg p.s(6) : Error : Value out of range
   exit 3
 .set nomacro;sw $3,r;.set macro;sw $3,r

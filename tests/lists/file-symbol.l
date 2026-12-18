@@ -137,9 +137,11 @@ x=y;.word x
   exit 0
   object 492
 x=y+4;.word x
+  msg Second pass... patching
   msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 x:;y=x+4;.word y
+  msg Second pass... patching
   msg p.s(4) : Error : Failed to evaluate "y"
   exit 3
 .align 4;nop
