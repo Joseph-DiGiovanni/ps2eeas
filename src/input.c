@@ -28,9 +28,8 @@ struct file {
     char *path;
     char *name;
     const char *listed;     /* as the lists of calls name it */
-    char *data;             /* its text, which a NUL ends */
+    const char *data;       /* its text, which a NUL ends */
     const char *end;        /* the end of the file it was read from */
-    struct file *next;      /* the file of .include read before it */
 };
 
 /* A place in a file. */
@@ -223,7 +222,7 @@ static void update_chain(void)
     msg_set_chain(chain, n);
 }
 
-static struct file *new_file(const char *path, const char *name, char *data, const char *end)
+static struct file *new_file(const char *path, const char *name, const char *data, const char *end)
 {
     struct file *f = xcalloc(1, sizeof *f);
     f->path = xstrdup(path);
@@ -263,41 +262,36 @@ static size_t line_end(const char *p)
 /* Go past the line marker at the place of frame F, if there is one: '#',
    the decimal number of the next line, spaces before and after it or not,
    and the name of that line's file in double quotes, which a line end does
-   not close.  What follows on the line is nothing.  The name is settled
-   where it stands, each backslash gone before the character it takes, and
-   a NUL after it: a repeat, a macro or another .include of the file finds
-   the end of the text there.  Without a closing quote it is the rest of the
-   text that moves, over what it leaves behind, and the line a comment. */
+   not close and in which a backslash takes the character after it.  What
+   follows on the line is nothing. */
 static void read_marker(struct frame *f)
 {
-    char *p = f->file->data + f->pos + 1, *name, *o;
+    static struct buf name;
+    const char *p = f->file->data + f->pos + 1, *digits;
     uint32_t n = 0;
     for (; *p == ' '; p++)
         ;
-    for (name = p; *p >= '0' && *p <= '9'; p++)
+    for (digits = p; *p >= '0' && *p <= '9'; p++)
         n = n * 10 + (uint32_t)(*p - '0');
-    if (p == name)
+    if (p == digits)
         return;
     for (; *p == ' '; p++)
         ;
     if (*p != '"')
         return;
-    for (name = o = ++p; *p && *p != '"'; p++) {
-        if (*p == '\\' && ++p == f->file->end) {
-            *o = 0;
+    name.len = 0;
+    for (p++; *p && *p != '"'; p++) {
+        if (*p == '\\' && ++p == f->file->end)
             return;
-        }
-        *o++ = *p;
+        buf_putc(&name, *p);
     }
     if (!*p)
         return;
-    *o = 0;
-    p++;
     f->pos = (size_t)(p + strcspn(p, "\r\n") - f->file->data);
     f->next = n - 1;
-    if (strcmp(name, f->file->name) != 0 || f->file->listed != f->file->name) {
-        char *full = text_full_path(name);
-        f->file = new_file(full, name, f->file->data, f->file->end);
+    if (strcmp(buf_str(&name), f->file->name) != 0 || f->file->listed != f->file->name) {
+        char *full = text_full_path((const char *)name.p);
+        f->file = new_file(full, (const char *)name.p, f->file->data, f->file->end);
         f->file->listed = f->file->name;
         free(full);
     }
@@ -1650,11 +1644,9 @@ static void d_incbin(const char *p)
     free(data);
 }
 
-/* .include "NAME": the text of a file read before is the same. */
+/* .include "NAME" */
 static void d_include(const char *p)
 {
-    static struct file *included;
-    struct file *old;
     const char *e;
     char *name, *data, *path, *full;
     size_t len;
@@ -1666,17 +1658,8 @@ static void d_include(const char *p)
     full = text_full_path(path);
     free(path);
     name = xstrndup(skip(p) + 1, (size_t)(e - skip(p) - 2));
-    for (old = included; old && strcmp(old->path, full) != 0; old = old->next)
-        ;
     f = push_frame();
-    if (old)
-        free(data);
-    f->file = old ? new_file(full, name, old->data, old->end)
-                  : new_file(full, name, data, data + len);
-    if (!old) {
-        f->file->next = included;
-        included = f->file;
-    }
+    f->file = new_file(full, name, data, data + len);
     free(full);
     free(name);
     msg_set_pos(f->file->path, 1);
