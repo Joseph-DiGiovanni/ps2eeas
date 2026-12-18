@@ -634,8 +634,7 @@ pmsubh	mmi	insn	gpr:rd+rs,gpr:rt	70000509	fc0007ff	mult
 pmsubh	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000509	fc0007ff	mult		
 pmsubw	mmi	insn	gpr:rd+rs,gpr:rt	70000109	fc0007ff	mult		
 pmsubw	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000109	fc0007ff	mult		
-pmthi	mmi	insn	gpr:rd+rs,gpr:rt	70000229	fc0007ff	mthilo		
-pmthi	mmi	insn	gpr:rd,gpr:rs,gpr:rt	70000229	fc0007ff	mthilo		
+pmthi	mmi	insn	gpr:rs	70000229	fc1fffff	mthilo		
 pmthl.lw	mmi	insn	gpr:rs	70000031	fc1fffff	mthilo		
 pmtlo	mmi	insn	gpr:rs	70000269	fc1fffff	mthilo		
 pmulth	mmi	insn	gpr:rd+rs,gpr:rt	70000709	fc0007ff	mult		

@@ -2441,71 +2441,71 @@ pmfhi $2;nop
   exit 0
   object 424
 pmthi $2;addu $5,$2,$2
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;add.s $f5,$f0,$f0
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;mfc1 $5,$f0
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;swc1 $f0,0($4)
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;bc1f 1f;1:
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;mult $5,$6
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;mflo $5
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;mfhi $5
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;mthi $5
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;mtlo $5
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;div $0,$5,$6
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;mtc1 $5,$f9
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;c.lt.s $f5,$f6
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;qmfc2 $5,$vf1
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;vadd.xyzw $vf5,$vf1,$vf1
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;mfc0 $5,$12
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;mtc0 $5,$12
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;cfc1 $5,$31
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;madd $5,$6
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;mfsa $5
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;lw $5,0($2)
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 pmthi $2;nop
-  msg p.s(3) : Error : Illegal addressing mode, "pmthi $2"
-  exit 3
+  exit 0
+  object 424
 madd $2,$3;addu $5,$2,$2
   exit 0
   object 424

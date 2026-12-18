@@ -32,7 +32,7 @@ pmfhi $2,$3,$4
   msg p.s(2) : Error : Illegal addressing mode, "pmfhi $2,$3,$4"
   exit 3
 pmthi $2 $3,$4
-  msg p.s(2) : Error : Illegal addressing mode, "pmthi $2 $3,$4"
+  msg p.s(2) : Error : Unexpected text at end of line, "pmthi $2 $3,$4"
   exit 3
 pmthi ,$3,$4
   msg p.s(2) : Error : Syntax error in expression, "pmthi ,$3,$4"
@@ -164,14 +164,14 @@ t=x+1;x=q;z=z+1;.file 1;.file 1;.word t
   msg p.s(6) : Error : Failed to evaluate "t", ".file 1"
   exit 3
 pmthi $2,$3,$4
-  exit 0
-  object 420
+  msg p.s(2) : Error : Illegal addressing mode, "pmthi $2,$3,$4"
+  exit 3
 pmthi $2,$3,$4,$5
   msg p.s(2) : Error : Illegal addressing mode, "pmthi $2,$3,$4,$5"
   exit 3
 pmthi $0,$3,$4
-  exit 0
-  object 420
+  msg p.s(2) : Error : Illegal addressing mode, "pmthi $0,$3,$4"
+  exit 3
 pmthi 2,$3,$4
   msg p.s(2) : Error : Illegal addressing mode, "pmthi 2,$3,$4"
   exit 3
@@ -203,7 +203,7 @@ pmfhi $2,$3,$4
   msg p.s(2) : Error : Illegal addressing mode, "pmfhi $2,$3,$4"
   exit 3
 pmthi $2 $3,$4
-  msg p.s(2) : Error : Illegal addressing mode, "pmthi $2 $3,$4"
+  msg p.s(2) : Error : Unexpected text at end of line, "pmthi $2 $3,$4"
   exit 3
 pmthi ,$3,$4
   msg p.s(2) : Error : Syntax error in expression, "pmthi ,$3,$4"
