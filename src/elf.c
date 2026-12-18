@@ -131,13 +131,6 @@ static void pad_to(uint32_t align)
         buf_putc(&file, 0);
 }
 
-/* The size SYM is listed with.  .size gives a size only to an object,
-   or to a symbol .lcomm or .end already sized: the others keep 0. */
-static uint32_t sym_size(const struct symbol *s)
-{
-    return s->size_set && (s->sized || s->type == STT_OBJECT) ? s->size : 0;
-}
-
 /* Does the object's symbol table list SYM? */
 static int sym_written(const struct symbol *s)
 {
@@ -151,7 +144,7 @@ static int sym_written(const struct symbol *s)
         /* An equate left an expression stands for its symbol; one with a
            type or a size other than 0 is listed too. */
         return !s->tree
-               && (s->global || s->weak || opt.keep_constants || s->type || sym_size(s))
+               && (s->global || s->weak || opt.keep_constants || s->type || (s->size_set && s->size))
                && (!s->local_label || opt.keep_locals);
     case SYM_COMMON:
     case SYM_WEAKEXT:
@@ -253,7 +246,7 @@ int elf_write(const char *input, int mdebug, int limit, int stop)
     nlocal = (int)nsyms;
     for (s = symbols; s; s = s->next) {
         int bind, shndx, type = s->type;
-        uint32_t value = 0, size = sym_size(s);
+        uint32_t value = 0, size = s->size;
         s->elf_index = 0;
         if (!sym_written(s))
             continue;

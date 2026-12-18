@@ -198,7 +198,7 @@ li $2,x
   object 368
 .size x,4
   exit 0
-  object 352
+  object 368
 .type x,@object
   exit 0
   object 368

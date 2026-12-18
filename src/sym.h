@@ -72,9 +72,8 @@ struct symbol {
     struct symbol *orig;    /* of a copy: the symbol */
     struct symbol *weakext; /* SYM_WEAKEXT: the symbol .weakext named, or NULL
                                if NAME2 is no symbol */
-    uint32_t size;          /* what .size, .lcomm or .end gave */
+    uint32_t size;          /* what .size or .lcomm gave */
     int size_set;
-    unsigned sized : 1;     /* given a size by .lcomm or .end */
     uint32_t common_size;   /* SYM_COMMON: what .comm gave */
     int type;               /* STT_* */
     unsigned global : 1;    /* named by .globl */
