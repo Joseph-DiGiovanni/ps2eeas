@@ -48,8 +48,9 @@ void mdebug_statement(void);
    if it started there, starts after it. */
 void mdebug_align(uint32_t before, uint32_t after);
 
-/* At the end of the input (first pass): report a procedure left open. */
-void mdebug_end_input(void);
+/* At the end of the input (first pass): report a procedure left open.
+   Returns 0 if there is one. */
+int mdebug_end_input(void);
 /* Second pass, once the symbols are settled and before the sections'
    relocations: the stabs whose values needed the whole input are gone
    through from the last to the first, which leaves the line of the

@@ -11,6 +11,7 @@
 #include "asm.h"
 #include "dir.h"
 #include "expr.h"
+#include "depend.h"
 #include "input.h"
 #include "insn.h"
 #include "mdebug.h"
@@ -295,6 +296,7 @@ static void read_marker(struct frame *f)
         f->file->listed = f->file->name;
         free(full);
     }
+    depend_add(f->file->name);
     source_name = f->file->name;
 }
 
@@ -1625,6 +1627,7 @@ static char *read_named_file(const char *p, size_t *len, char **full, const char
     free(name);
     *full = text_full_path(found);
     free(found);
+    depend_add(*full);
     *end = e + 1;
     return data;
 }

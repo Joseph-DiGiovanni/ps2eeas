@@ -494,7 +494,7 @@ void mdebug_align(uint32_t before, uint32_t after)
         pr->lines[pr->nlines - 1].addr = after;
 }
 
-void mdebug_end_input(void)
+int mdebug_end_input(void)
 {
     /* A source with no file descriptor yet gets one here. */
     if (mdebug_wanted())
@@ -502,6 +502,7 @@ void mdebug_end_input(void)
     fdr_close(0);
     if (open_proc >= 0 && !input_macro_open())
         msg_error_at(msg_pos(), msg_quote(), "Missing .end directive at end of file");
+    return open_proc < 0;
 }
 
 /* Stabs. */

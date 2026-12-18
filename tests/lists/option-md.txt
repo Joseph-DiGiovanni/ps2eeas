@@ -1,7 +1,7 @@
-# -MD FILE (or -MDFILE) names a dependency file, which is not written,
-# whatever FILE is; naming a second one is an error of the command line.
-# It is left out of --help, and a missing name is reported as a missing
-# -o operand.
+# -MD FILE writes a rule of make: the object, the files the source read
+# and the source.  It is written after errors too, but not when the
+# object stops short at data in a NOBITS section, and not for -MD naming
+# a directory ("Could not open dependency output file").
 ## opt: -MD p.d
 nop
 .word y+

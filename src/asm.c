@@ -994,8 +994,11 @@ int asm_settle(void)
                  !take_half(&f->v))
             f->settled = 0;
     }
-    if (msg_errors() || !expr_check_equates(EQUATES_LAST))
+    if (msg_errors())
         return 0;
+    /* This too leaves no dependency file. */
+    if (!expr_check_equates(EQUATES_LAST))
+        msg_exit();
     mdebug_late_line();
     mdebug_finish();
     mdebug_check_lines();

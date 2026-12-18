@@ -12,8 +12,8 @@ with "#" are not tests.
 NAME.l gives for each test the statement, the messages (the banner left
 out, the directory of the source file cut off), the number of banners
 when it is not the usual one (one before the first message, none
-without messages), the exit status and the size of the object if one
-was written;
+without messages), the lines of the dependency file of -MD if one was
+written, the exit status and the size of the object if one was written;
 NAME.ob holds the objects one after the other.
 
 Each test passes when its lines and its object are identical to the
@@ -66,7 +66,7 @@ def parse_expected(text, tests):
             return None
         block = [lines[i]]
         i += 1
-        while i < len(lines) and lines[i].startswith(("  msg ", "  banner ", "  exit ", "  object ")):
+        while i < len(lines) and lines[i].startswith(("  msg ", "  banner ", "  depend ", "  exit ", "  object ")):
             block.append(lines[i])
             i += 1
         out.append(block)
@@ -97,6 +97,12 @@ def run_one(prog, opts, header, test, tmp):
     src.write_bytes((header + "\n" + "\n".join(test.split(";")) + "\n").encode("latin-1"))
     if obj.exists():
         obj.unlink()
+    dep = None
+    for k, o in enumerate(opts):
+        if o.startswith("-MD"):
+            dep = d / (o[3:] or (opts[k + 1] if k + 1 < len(opts) else "-"))
+    if dep is not None and dep.is_file():
+        dep.unlink()
     try:
         p = subprocess.run([prog] + opts + ["-o", "p.o", "p.s"], cwd=d,
                            capture_output=True, timeout=60,
@@ -116,6 +122,9 @@ def run_one(prog, opts, header, test, tmp):
             block.append("  msg " + SRCPATH.sub("p.s(", m))
     if banners != (1 if len(block) > 1 else 0):
         block.append("  banner %d" % banners)
+    if dep is not None and dep.is_file():
+        for m in dep.read_bytes().decode("latin-1").replace("\r", "").rstrip("\n").split("\n"):
+            block.append("  depend " + m)
     block.append("  exit %d" % status)
     data = b""
     if obj.exists():

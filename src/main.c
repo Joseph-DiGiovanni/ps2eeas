@@ -17,6 +17,7 @@
 #endif
 
 #include "asm.h"
+#include "depend.h"
 #include "dir.h"
 #include "elf.h"
 #include "input.h"
@@ -40,6 +41,7 @@ static const char *const help[] = {
     "--help               print help",
     "-I directory         specify directory to search for include files",
     "-L                   output local symbol information",
+    "-MD <filename>       produce GNU Make dependency file",
     "--keep-locals        same as -L",
     "--keep-constants     output constants in symbol table",
     "-o <output file>     specify output file name",
@@ -373,10 +375,8 @@ static int read_option(const char *w)
         return name_once(&output, "output", "-o");
     }
     if (strncmp(w, "-MD", 3) == 0) {
-        /* It names a dependency file, which is not made.  A missing one is
-           reported as a missing output file. */
         line = start + 3;
-        return name_once(&depfile, "dependency", "-o");
+        return name_once(&depfile, "dependency", "-MD");
     }
     if (strncmp(w, "-I", 2) == 0) {
         char *dir;
@@ -480,6 +480,19 @@ static int read_command_line(void)
     return ok;
 }
 
+/* Write the object; an object stopped short by data in a NOBITS
+   section ends there, with the status of errors. */
+static int write_object(void)
+{
+    sect_finish();
+    if (!elf_write(input, mdebug_wanted(), asm_partial ? asm_written : -1,
+                   asm_partial ? asm_stop : -1)) {
+        msg_error_noquote("Error writing output file. Disk full?");
+        msg_exit();
+    }
+    return asm_partial ? EXIT_ERROR : 0;
+}
+
 int main(int argc, char **argv)
 {
     char *data, *full;
@@ -521,24 +534,25 @@ int main(int argc, char **argv)
     if (msg_errors())
         return EXIT_ERROR;
     asm_run();
-    mdebug_end_input();
-    if (msg_errors() || !asm_settle())
+    /* An input that ends too soon leaves no dependency file. */
+    if (!mdebug_end_input() || input_macro_open())
         msg_exit();
-    if (!elf_open(output)) {
-        msg_error_noquote("Could not open output file %s", output);
-        msg_exit();
+    if (!msg_errors() && asm_settle()) {
+        if (!elf_open(output)) {
+            msg_error_noquote("Could not open output file %s", output);
+            msg_exit();
+        }
+        /* An equate of an earlier file leaves what is written so far. */
+        if (!expr_check_equates(EQUATES_REST))
+            return EXIT_ERROR;
+        if (asm_relocate() && asm_partial)
+            return write_object();
     }
-    /* An equate of an earlier file leaves what is written so far. */
-    if (!expr_check_equates(EQUATES_REST))
-        return EXIT_ERROR;
-    if (!asm_relocate())
+    /* The dependency file is written after errors too, though not
+       after an object stopped short. */
+    if (depfile && !depend_write(depfile, output, input))
+        msg_error_noquote("Could not open dependency output file %s", depfile);
+    if (msg_errors())
         msg_exit();
-    sect_finish();
-    /* Data in a NOBITS section stops the object where it was found. */
-    if (!elf_write(input, mdebug_wanted(), asm_partial ? asm_written : -1,
-                   asm_partial ? asm_stop : -1)) {
-        msg_error_noquote("Error writing output file. Disk full?");
-        msg_exit();
-    }
-    return asm_partial ? EXIT_ERROR : 0;
+    return write_object();
 }
