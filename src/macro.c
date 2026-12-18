@@ -1027,9 +1027,9 @@ static void branch(const char *name, struct item *it)
             /* The branch comes after an instruction of the statement. */
             insn_nomacro_made();
         } else {
+            at();
             if (!expanding())
                 return;
-            at();
         }
         if (cmp[i].swap) {
             a = it[1].reg;
@@ -1039,9 +1039,9 @@ static void branch(const char *name, struct item *it)
     } else if (it[1].v.kind != V_CONST) {
         struct value *v = &it[1].v;
         uint32_t slti = cmp[i].is_unsigned ? OP_SLTIU : OP_SLTI;
+        at();
         if (!expanding())
             return;
-        at();
         if (v->reloc && !cmp[i].swap) {
             /* A half of an address goes in the immediate as it is. */
             fixup_insn(slti | rs_(it[0].reg) | rt_(AT),
@@ -1061,13 +1061,13 @@ static void branch(const char *name, struct item *it)
         struct value v = cmp[i].swap ? plus_one(&it[1].v) : it[1].v;
         i128 k = value_int(&v);
         int fits = imm_fits(&v, k, cmp[i].is_unsigned, 0);
+        at();
+        if (!expanding())
+            return;
         if (!fits && !loadable(k)) {
             fail(out_of_range);
             return;
         }
-        if (!expanding())
-            return;
-        at();
         if (fits) {
             i_insn(cmp[i].is_unsigned ? OP_SLTIU : OP_SLTI, AT, it[0].reg, (uint32_t)k.lo);
         } else {
@@ -1533,10 +1533,7 @@ int macro_loads_at(const char *name)
 int macro_wants_at(const char *name)
 {
     static const char *const wants[] = {
-        "rol", "ror",
-        /* the branches that exist only as macros */
-        "bge", "bgeu", "bgt", "bgtu", "ble", "bleu", "blt", "bltu",
-        "bgel", "bgeul", "bgtl", "bgtul", "blel", "bleul", "bltl", "bltul", NULL
+        "rol", "ror", NULL
     };
     return is_one_of(name, wants);
 }

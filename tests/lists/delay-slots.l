@@ -448,10 +448,10 @@ b 1f;rol $2,$3;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "rol $2,$3"
   exit 3
 b 1f;bge $2,$3;1:nop
-  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "bge $2,$3"
+  msg p.s(3) : Error : Illegal addressing mode, "bge $2,$3"
   exit 3
 b 1f;bge $2,$3,1f,1:nop
-  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "bge $2,$3,1f,1:nop"
+  msg p.s(3) : Error : Illegal addressing mode, "bge $2,$3,1f,1:nop"
   exit 3
 b 1f;daddu $2,$3,0x123456789;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "daddu $2,$3,0x123456789"
@@ -658,7 +658,7 @@ b 1f;bleu $2,$0,1f;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "bleu $2,$0,1f"
   exit 3
 b 1f;bleul $2,$0,1f;1:nop
-  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "bleul $2,$0,1f"
+  msg p.s(3) : Error : Instruction is not allowed in a delay slot, "bleul $2,$0,1f"
   exit 3
 b 1f;bltul $2,$0,1f;1:nop
   msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "bltul $2,$0,1f"

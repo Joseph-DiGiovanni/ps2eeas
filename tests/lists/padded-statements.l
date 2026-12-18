@@ -134,44 +134,59 @@ cfc2 $at:,$at
   msg p.s(2) : Error : Missing / misplaced comma, "cfc2 $at:,$at"
   exit 3
 .set noat;.set nomacro;bleul $4, $5,1f;1:
-  msg p.s(4) : Error : Assembler does not have AT register available, "bleul $4, $5,1f"
-  exit 3
+  msg p.s(4) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $4, $5,1f"
+  msg p.s(4) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $4, $5,1f"
+  exit 0
+  object 428
 .set noat;bleul $4, $5,1f;1:
-  msg p.s(3) : Error : Assembler does not have AT register available, "bleul $4, $5,1f"
-  exit 3
+  msg p.s(3) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $4, $5,1f"
+  exit 0
+  object 428
 .set nomacro;bleul $4, $5,1f;1:
-  msg p.s(3) : Error : Macro expansion is disabled, "bleul $4, $5,1f"
-  exit 3
+  msg p.s(3) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $4, $5,1f"
+  exit 0
+  object 428
 .set nomacro;bleul $4, $5,1f;nop;1:
-  msg p.s(3) : Error : Macro expansion is disabled, "bleul $4, $5,1f"
-  exit 3
+  msg p.s(3) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $4, $5,1f"
+  exit 0
+  object 432
 .set nomacro;nop;bleul $4, $5,1f;nop;1:
-  msg p.s(4) : Error : Macro expansion is disabled, "bleul $4, $5,1f"
-  exit 3
+  msg p.s(4) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $4, $5,1f"
+  exit 0
+  object 436
 .set noreorder;.set nomacro;bleul $4, $5,1f;nop;1:
-  msg p.s(4) : Error : Macro expansion is disabled, "bleul $4, $5,1f"
-  exit 3
+  msg p.s(4) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $4, $5,1f"
+  exit 0
+  object 428
 .set noreorder;.set nomacro;bleul $3, $3,.;nop
+  msg p.s(4) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3, $3,."
   msg p.s(4) : Error : Macro expansion is disabled, "bleul $3, $3,."
   exit 3
 .set noreorder;.set nomacro;b 1f;bleul $3, $3,.;1: nop
-  msg p.s(5) : Error : Macro expansion is disabled, "bleul $3, $3,."
+  msg p.s(5) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3, $3,."
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot, "bleul $3, $3,."
   exit 3
 .set noreorder;b 1f;bleul $3, $3,.;1: nop
   msg p.s(4) : Error : Macro expansion not allowed in a delay slot, "bleul $3, $3,."
   exit 3
 .set noreorder;.set noat;b 1f;bleul $3, $3,.;1: nop
-  msg p.s(5) : Error : Assembler does not have AT register available, "bleul $3, $3,."
+  msg p.s(5) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $3, $3,."
+  msg p.s(5) : Error : Macro expansion not allowed in a delay slot, "bleul $3, $3,."
   exit 3
 .set nomacro;bleul $3, $3,.;nop
+  msg p.s(3) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3, $3,."
   msg p.s(3) : Error : Macro expansion is disabled, "bleul $3, $3,."
   exit 3
 .set noat;bleul $3, $3,.;nop
-  msg p.s(3) : Error : Assembler does not have AT register available, "bleul $3, $3,."
-  exit 3
+  msg p.s(3) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $3, $3,."
+  exit 0
+  object 448
 .set noat;.set nomacro;bleul $3, $3,.;nop
-  msg p.s(4) : Error : Assembler does not have AT register available, "bleul $3, $3,."
+  msg p.s(4) : Warning : Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $3, $3,."
+  msg p.s(4) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3, $3,."
+  msg p.s(4) : Error : Macro expansion is disabled, "bleul $3, $3,."
   exit 3
 .set nomacro;nop;1: nop;bleul $3, $4,1b
+  msg p.s(5) : Warning : Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3, $4,1b"
   msg p.s(5) : Error : Macro expansion is disabled, "bleul $3, $4,1b"
   exit 3

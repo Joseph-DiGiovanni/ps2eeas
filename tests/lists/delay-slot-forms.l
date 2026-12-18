@@ -5,7 +5,7 @@ b 1f;bne $2,'abcdefghi',1f;1:nop
   msg p.s(3) : Error : Illegal addressing mode, "bne $2,'abcdefghi',1f"
   exit 3
 b 1f;bge $2,'abcdefghi',1f;1:nop
-  msg p.s(3) : Error : Macro expansion not allowed in a delay slot, "bge $2,'abcdefghi',1f"
+  msg p.s(3) : Error : Illegal addressing mode, "bge $2,'abcdefghi',1f"
   exit 3
 b 1f;addu $2,$3,'abcdefghi';1:nop
   msg p.s(3) : Error : Unexpected text at end of line, "addu $2,$3,'abcdefghi'"
