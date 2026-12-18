@@ -111,7 +111,8 @@
   exit 3
 .ent f;.macro m a; \a;.endm;m;m "";$
   msg p.s(4) : Error : Syntax Error, " """
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   msg p.s(8) : Error : Unrecognised opcode "$", "$"
   msg p.s(9) : Error : Missing .end directive at end of file, "$"
   exit 3
@@ -248,7 +249,8 @@
   exit 3
 .ent f; nop;.macro m a; \a;.endm;m;m "";$
   msg p.s(5) : Error : Syntax Error, " """
-  msg   in macro called from p.s(8)
+  msg   in macro called from...
+  msg p.s(8):
   msg p.s(9) : Error : Unrecognised opcode "$", "$"
   msg p.s(10) : Error : Missing .end directive at end of file, "$"
   exit 3
@@ -385,7 +387,8 @@
   exit 3
 .ent f; nop; nop;.macro m a; \a;.endm;m;m "";$
   msg p.s(6) : Error : Syntax Error, " """
-  msg   in macro called from p.s(9)
+  msg   in macro called from...
+  msg p.s(9):
   msg p.s(10) : Error : Unrecognised opcode "$", "$"
   msg p.s(11) : Error : Missing .end directive at end of file, "$"
   exit 3
@@ -522,7 +525,8 @@
   exit 3
 .ent f; nop;; nop;.macro m a; \a;.endm;m;m "";$
   msg p.s(7) : Error : Syntax Error, " """
-  msg   in macro called from p.s(10)
+  msg   in macro called from...
+  msg p.s(10):
   msg p.s(11) : Error : Unrecognised opcode "$", "$"
   msg p.s(12) : Error : Missing .end directive at end of file, "$"
   exit 3
@@ -659,7 +663,8 @@
   exit 3
 .ent f;.align 3;.macro m a; \a;.endm;m;m "";$
   msg p.s(5) : Error : Syntax Error, " """
-  msg   in macro called from p.s(8)
+  msg   in macro called from...
+  msg p.s(8):
   msg p.s(9) : Error : Unrecognised opcode "$", "$"
   msg p.s(10) : Error : Missing .end directive at end of file, "$"
   exit 3
@@ -796,7 +801,8 @@ nop;.ent f;.align 3;.align 4;;$
   exit 3
 nop;.ent f;.align 3;.macro m a; \a;.endm;m;m "";$
   msg p.s(6) : Error : Syntax Error, " """
-  msg   in macro called from p.s(9)
+  msg   in macro called from...
+  msg p.s(9):
   msg p.s(10) : Error : Unrecognised opcode "$", "$"
   msg p.s(11) : Error : Missing .end directive at end of file, "$"
   exit 3
@@ -933,7 +939,8 @@ nop;.ent f;.align 3;.space 4;;$
   exit 3
 .ent f;.word 1;;nop;.data;.word 2;.macro m a; \a;.endm;m;m "";$
   msg p.s(9) : Error : Syntax Error, " """
-  msg   in macro called from p.s(12)
+  msg   in macro called from...
+  msg p.s(12):
   msg p.s(13) : Error : Unrecognised opcode "$", "$"
   msg p.s(14) : Error : Missing .end directive at end of file, "$"
   exit 3

@@ -300,11 +300,14 @@
   object 420
 .macro m y;.ifc \y\y ,aa;.word 1;.else;.word 2;.endif;.endm;m 'a'
   msg p.s(3) : Error : Missing / misplaced comma, ".ifc 'a''a' ,aa"
-  msg   in macro called from p.s(9)
+  msg   in macro called from...
+  msg p.s(9):
   msg p.s(5) : Error : Unexpected .else, ".else"
-  msg   in macro called from p.s(9)
+  msg   in macro called from...
+  msg p.s(9):
   msg p.s(7) : Error : Unexpected .endif, ".endif"
-  msg   in macro called from p.s(9)
+  msg   in macro called from...
+  msg p.s(9):
   exit 3
 .macro m y;.ifc \y\y ,aa;.word 1;.else;.word 2;.endif;.endm;m "a"
   exit 0
@@ -437,13 +440,16 @@
   exit 3
 .macro m y;.word '\y' junk;.endm;m a
   msg p.s(3) : Warning : Unknown escape sequence in string, ".word '\y' junk"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   msg p.s(3) : Error : Unexpected text at end of line, ".word '\y' junk"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m y;.word \y  junk;.endm;m a
   msg p.s(3) : Error : Unexpected text at end of line, ".word a junk"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .irp x,a;.word "\x" junk;.endr
   msg p.s(3) : Error : Unexpected text at end of line, ".word "a" junk"
@@ -507,12 +513,14 @@
   object 420
 .macro m y;.word '\y;.endm;m 1
   msg p.s(3) : Warning : Unknown escape sequence in string, ".word '\y"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 0
   object 420
 .macro m y;.word '\y',\y;.endm;m 1
   msg p.s(3) : Warning : Unknown escape sequence in string, ".word '\y',1"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 0
   object 424
 .macro m y;.ascii "'\y'";.endm;m 1
@@ -523,7 +531,8 @@
   object 420
 .macro m;.word '\@';.endm;m
   msg p.s(3) : Warning : Unknown escape sequence in string, ".word '\@'"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 0
   object 420
 .macro m y;.word '\1';.endm;m 1
@@ -577,7 +586,8 @@
   exit 3
 .macro m y;.word \\y;.endm;m 1
   msg p.s(3) : Error : Syntax error in expression, ".word \1"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .irp x,a;.ascii "\x\\";.endr
   exit 0
@@ -590,7 +600,8 @@
   object 420
 .macro m y;.word 1;l\y: .word 2  junk;.endm;m b
   msg p.s(4) : Error : Unexpected text at end of line, "lb: .word 2 junk"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .irp x,a;l\x: .word 2  junk;.endr
   msg p.s(3) : Error : Unexpected text at end of line, "la: .word 2 junk"
@@ -606,11 +617,13 @@
   exit 3
 .irp x,a;.macro m y;.word \x,\y junk;.endm;.endr;m b
   msg p.s(4) : Error : Unexpected text at end of line, ".word a,b junk"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   exit 3
 .macro m y;.irp x,a;.word \x,\y junk;.endr;.endm;m b
   msg p.s(4) : Error : Unexpected text at end of line, ".word a,b junk"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   exit 3
 .irp x,"a b";.ascii "\x";.ascii '\x';.endr
   msg p.s(3) : Error : Unexpected text at end of line, ".ascii ""a b"""
@@ -642,19 +655,23 @@
   exit 3
 .macro m y;.ascii "a  b\y" junk;.endm;m 1
   msg p.s(3) : Error : Unexpected text at end of line, ".ascii "a  b1" junk"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m y;.ascii "a  b"  \y  junk;.endm;m 1
   msg p.s(3) : Error : Unexpected text at end of line, ".ascii "a  b" 1 junk"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m y;.word  \y   junk;.endm;m 1
   msg p.s(3) : Error : Unexpected text at end of line, ".word 1 junk"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m y;.word  \y   junk;.endm;m a  b
   msg p.s(3) : Error : Unexpected text at end of line, ".word a b junk"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .irp x,a  b;.word  \x   junk;.endr
   msg p.s(3) : Error : Unexpected text at end of line, ".word a b junk"
@@ -676,7 +693,8 @@
   exit 3
 .macro m y;.word \y  ;.endm;m
   msg p.s(3) : Error : Unexpected end of line in expression, ".word "
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m y;.word \y\y;.endm;m " "
   exit 0
@@ -686,23 +704,28 @@
   exit 3
 .macro m;.word 1 junk ;.endm;m
   msg p.s(3) : Error : Unexpected text at end of line, ".word 1 junk"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m y;.word \y junk ;.endm;m 1
   msg p.s(3) : Error : Unexpected text at end of line, ".word 1 junk"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m y;.word 1 junk\y;.endm;m " "
   msg p.s(3) : Error : Unexpected text at end of line, ".word 1 junk" ""
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m y;.word \y;.endm;m
   msg p.s(3) : Error : Unexpected end of line in expression, ".word"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m y;.word \y ;.endm;m
   msg p.s(3) : Error : Unexpected end of line in expression, ".word "
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .irp x,1;.word \x junk ;.endr
   msg p.s(3) : Error : Unexpected text at end of line, ".word 1 junk"

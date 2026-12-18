@@ -3,7 +3,8 @@
   object 420
 .macro m.x b;.word \b;.endm;m.x 3
   msg p.s(3) : Error : Unexpected end of line in expression, ".word"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m.x,b;.word \b;.endm;m 3,4
   exit 0
@@ -48,7 +49,8 @@ x1=y+1;x2=x1+1;.word x2;y=5;.word 6
   exit 3
 .macro m.x.y b;.word \.x.y,\b;.endm;m 3,4
   msg p.s(3) : Error : Syntax error in expression, ".word \.x.y,4"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro $m.x b;.word \b;.endm;$m 3,4
   exit 0

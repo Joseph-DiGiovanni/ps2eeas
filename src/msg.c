@@ -140,9 +140,9 @@ static void vreport(struct srcpos pos, const char *quote, int calls, const char 
        comes from. */
     if (calls)
         for (i = 0; i < cur_nchain; i++) {
-            fputs("  in macro called from ", out_stream);
+            fprintf(out_stream, "  in macro called from...%s", msg_newline);
             put_name(cur_chain[i].file);
-            fprintf(out_stream, "(%ld)%s", (long)(int32_t)cur_chain[i].line, msg_newline);
+            fprintf(out_stream, "(%ld):%s", (long)(int32_t)cur_chain[i].line, msg_newline);
         }
     fflush(out_stream);
 }

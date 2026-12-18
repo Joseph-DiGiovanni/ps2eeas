@@ -74,15 +74,18 @@
   exit 3
 .macro m a,b;.word \a;.endm;m a",
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a""
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;.word \a;.endm;m a"
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a""
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;.word \a;.endm;m a",b
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a""
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;.word \a;.endm;m "a",
   exit 0
@@ -95,78 +98,97 @@
   exit 3
 .macro m a,b;.word \a;.endm;m a"b
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a"b"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;.word \a;.endm;m a"b,c
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a"b"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;.word \a;.endm;m a"b,
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a"b"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;.word \a+\b+;.endm;m a"b,c
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a"b+c+"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;.word \a+,\b;.endm;m a",b
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a"+,b"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;.word \a+,\b;.endm;m 1",2
   msg p.s(3) : Error : Unexpected text at end of line, ".word 1"+,2"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;.word \a+;.endm;m 1,
   msg p.s(3) : Error : Unexpected end of line in expression, ".word 1+"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a,b;.word \a+\b+;.endm;m 1,
   msg p.s(3) : Error : Unexpected end of line in expression, ".word 1++"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a,b;.word \a+,\b;.endm;m a"
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a"+,"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a;.word \a;.endm;m a",
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a""
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a;.word \a;.endm;m a"b,c
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a"b"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;.print "\a";.endm;m a",
   msg a
   msg p.s(3) : Error : Unexpected text at end of line, ".print "a"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;.word \a;.word \b;.endm;m 1",
   msg p.s(3) : Error : Unexpected text at end of line, ".word 1""
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   msg p.s(4) : Error : Unexpected end of line in expression, ".word"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   exit 3
 .macro m a,b;foo \a;.endm;m a",
   msg p.s(3) : Error : Unrecognised opcode "foo", "foo a""
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;foo \a;.endm;m 1",
   msg p.s(3) : Error : Unrecognised opcode "foo", "foo 1""
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,b;foo \a;.endm;m 1",2",
   msg p.s(3) : Error : Unrecognised opcode "foo", "foo 1""
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a,b;foo \a,\b;.endm;m 1",2",
   msg p.s(3) : Error : Unrecognised opcode "foo", "foo 1",2""
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a,b;foo \a \b x;.endm;m 1",
   msg p.s(3) : Error : Unrecognised opcode "foo", "foo 1"  x"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 x=a*2;a=x;.stabs"",36,0,0,a
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".stabs""
