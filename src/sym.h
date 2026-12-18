@@ -124,9 +124,6 @@ extern unsigned sym_scope;
 /* Numeric local labels "N:" and their references "Nb" and "Nf". */
 struct symbol *sym_numeric_define(unsigned n);
 struct symbol *sym_numeric_ref(unsigned n, int forward);
-/* Count a definition of N that is skipped, which makes no symbol; how
-   many there are now. */
-unsigned sym_numeric_count(unsigned n);
 /* The number of the digits at P, its low 32 bits. */
 unsigned sym_number(const char *p);
 

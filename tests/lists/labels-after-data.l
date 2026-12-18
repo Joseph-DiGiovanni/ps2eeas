@@ -38,27 +38,27 @@ nop;.type f2,@function;.size f2,12;.ent f2;nop
   msg p.s(7) : Error : Missing .end directive at end of file, "nop"
   exit 3
 1: nop;.if 0;1: nop;.endif;2: b 1b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 444
 1: nop;.if 0;1: nop;.endif;b 1f;nop;1:
   exit 0
   object 432
 b 1f;nop;.if 0;1: nop;.endif;1: nop
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 432
 b 1f;nop;.if 0;1: nop;1: nop;.endif;1: nop;1: nop
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 436
 b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 460
 1:;.if 0;$L1: x=1;f1:;.endif;b $L1;b f1;nop
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   msg p.s(8) : Error : Required relocation can't be represented in ELF format
   exit 3
 1: nop;.rept 0;1: nop;.endr;b 1b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format
-  exit 3
+  exit 0
+  object 444
 1: nop;.macro m;1: nop;.endm;b 1b
   exit 0
   object 444
@@ -237,11 +237,11 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   exit 0
   object 464
 .if 0;1: 1: nop;1 : nop;1:nop;1:nop;.endif;.word 1b
-  msg p.s(4) : Error : Syntax Error, "1 : nop"
-  exit 3
+  exit 0
+  object 496
 .if 0;1 : nop;.endif;.word 1b
-  msg p.s(3) : Error : Syntax Error, "1 : nop"
-  exit 3
+  exit 0
+  object 496
 .if 0;1001: nop; 01: nop;.endif;.word 1b;.word 1001b
   exit 0
   object 532

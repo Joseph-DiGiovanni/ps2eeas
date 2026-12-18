@@ -850,12 +850,6 @@ static void expecting(const char *want, const char *found)
               want, b->name, (long)(int32_t)b->line, found);
 }
 
-/* Is the label at P no name that starts with a digit but a number's? */
-static int valid_label(const char *p)
-{
-    return !(*p >= '0' && *p <= '9') || strspn(p, "0123456789") == word_length(p);
-}
-
 /* The name a macro is known by: up to a dot after its first
    character, in lower case. */
 static char *macro_key(const char *name, size_t n)
@@ -925,13 +919,9 @@ static void skip_statement(const char *s)
     if (!*p)
         return;
     mdebug_statement();
-    if (w > p && !valid_label(p)) {
-        msg_error("Illegal local label name");
+    /* A statement that starts with a number is not looked at. */
+    if (*p >= '0' && *p <= '9')
         return;
-    }
-    /* A numeric label counts, though it is defined nowhere. */
-    if (w > p && *p >= '0' && *p <= '9')
-        sym_numeric_count(sym_number(p));
     if (n == 0 || !is_name_start((unsigned char)*w)) {
         if (*w && w == p)
             msg_error("Syntax Error");

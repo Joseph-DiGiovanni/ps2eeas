@@ -66,14 +66,14 @@ small=4;.lcomm small,4;.word .-small
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .if 0;2: nop;2x: nop;.endif;2: b 2b;nop;.word 2f-2b;2:
-  msg p.s(4) : Error : Illegal local label name, "2x: nop"
-  exit 3
+  exit 0
+  object 452
 .if 0;2;.endif;2: b 2b
-  msg p.s(3) : Error : Syntax Error, "2"
-  exit 3
+  exit 0
+  object 444
 .if 0;2:;.endif;$2A1: nop;2: b 2b
   exit 0
   object 448
 .if 0;2 :;.endif;2: b 2b
-  msg p.s(3) : Error : Syntax Error, "2 :"
-  exit 3
+  exit 0
+  object 444

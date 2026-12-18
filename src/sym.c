@@ -101,7 +101,8 @@ static struct numeric *numeric_slot(struct numeric *t, unsigned cap, unsigned n)
     return &t[i];
 }
 
-unsigned sym_numeric_count(unsigned n)
+/* Count a definition of N; how many there are now. */
+static unsigned count_numeric(unsigned n)
 {
     struct numeric *s;
     if (nnumerics * 2 >= capnumerics) {
@@ -131,7 +132,7 @@ static struct symbol *numeric(unsigned n, unsigned instance)
 
 struct symbol *sym_numeric_define(unsigned n)
 {
-    return numeric(n, sym_numeric_count(n));
+    return numeric(n, count_numeric(n));
 }
 
 struct symbol *sym_numeric_ref(unsigned n, int forward)

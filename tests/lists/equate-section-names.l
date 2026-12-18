@@ -211,4 +211,4 @@ small=5;small:;.if small;.err;.endif
   object 496
 2147483648: nop;.if 0;2147483648: nop;.endif;.word 2147483648b
   exit 0
-  object 512
+  object 480
