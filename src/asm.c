@@ -19,8 +19,6 @@
 #include "sym.h"
 #include "util.h"
 
-#define UNREPRESENTABLE "Required relocation can't be represented in ELF format"
-
 struct options opt = {8, 0, 0, 0, 0, 0, 0};
 struct asm_state st;
 
@@ -83,14 +81,6 @@ void asm_late_error(const char *text)
 {
     struct section *s = sect_cur();
     new_record(FIX_ERROR, s, sect_offset(s))->late_error = text;
-}
-
-void asm_late_unrepresentable(int drop_quote)
-{
-    struct section *s = sect_cur();
-    struct fixup *f = new_record(FIX_ERROR, s, sect_offset(s));
-    f->late_error = UNREPRESENTABLE;
-    f->drop_quote = drop_quote;
 }
 
 int asm_fixup_mark(void)
@@ -335,7 +325,7 @@ static void add_in_place(unsigned char *p, int size, int rtype, uint64_t n)
 {
     uint32_t w;
     if (rtype == R_MIPS_GPREL16 && size == 4 && !i128_fits_s(i128_from_i64((int64_t)n), 16)) {
-        msg_error_late("Value out of range");
+        msg_error_noquote("Value out of range");
         return;
     }
     switch (rtype) {
@@ -395,12 +385,6 @@ static int evaluate(struct fixup *f)
             f->rtype != R_MIPS_HI16 && f->rtype != R_MIPS_LO16 &&
             !expr_eval_final(whole, &fin))
             return 0;
-        /* A half taken of it, other than the half of an address an
-           instruction's field holds, comes after any addition in it. */
-        if (fin.kind == V_BAD &&
-            (f->v.half || ((half || f->v.tree_reloc) && f->rtype != R_MIPS_HI16 &&
-                           f->rtype != R_MIPS_LO16)))
-            fin.sum = 0;
         if (half && fin.kind != V_BAD) {
             if (fin.kind != V_CONST && fin.reloc)
                 fin.kind = V_BAD;
@@ -440,7 +424,7 @@ static int evaluate(struct fixup *f)
                 /* An equate's half is an error once. */
                 if (f->v.whole)
                     return expr_eval_final(f->v.tree, &fin);
-                msg_error_late("Cannot perform operation on a floating point value");
+                msg_error_noquote("Cannot perform operation on a floating point value");
                 return 0;
             }
             fin = value_hi_lo(f->v.half, &fin);
@@ -450,9 +434,6 @@ static int evaluate(struct fixup *f)
             fin.kind = V_BAD;
         }
     }
-    /* What a macro added to the value counts as an addition. */
-    if (fin.kind == V_BAD && f->v.sum)
-        fin.sum = 1;
     f->v = fin;
     f->settled = 1;
     return 1;
@@ -478,18 +459,6 @@ static int place_in(const struct value *v, struct section *s, uint32_t *off)
     return 0;
 }
 
-/* A field needs a relocation the object cannot hold.  The error about
-   a field of a relocation type leaves the statement out, so that it
-   and every later message quote nothing, unless an addition made the
-   value what it is in a field of data or of an instruction other than
-   a branch (not a half that a macro instruction loads). */
-static void unrepresentable(int drop_quote)
-{
-    if (drop_quote)
-        msg_drop_quote();
-    msg_error_late(UNREPRESENTABLE);
-}
-
 #define PATCH_HIGH_ZERO \
     "Patching high word with zero, would a 16 bit instruction be better here ?"
 
@@ -499,7 +468,7 @@ static int take_half(struct value *v)
     if (!v->reloc)
         return 1;
     if (v->type == T_FLOAT || v->type == T_NONE) {
-        msg_error_late("%s", v->type == T_NONE ? EXPR_NO_NUMBER
+        msg_error_noquote("%s", v->type == T_NONE ? EXPR_NO_NUMBER
                                 : "Cannot perform operation on a floating point value");
         return 0;
     }
@@ -527,7 +496,7 @@ static void patch(struct fixup *f, unsigned char *p)
         /* A floating point number is negated before it is truncated. */
         n = i128_neg(n);
         if (v->type == T_FLOAT ? !(-v->f >= -32768.0 && -v->f < 32768.0) : !i128_fits_s(n, 16)) {
-            msg_error_late("Value out of range");
+            msg_error_noquote("Value out of range");
             return;
         }
         put_le32(p, get_le32(p) | (uint32_t)(n.lo & 0xffff));
@@ -536,7 +505,7 @@ static void patch(struct fixup *f, unsigned char *p)
     if (f->rtype == FIELD_HALF_HI || f->rtype == FIELD_HALF_LO) {
         /* li's halves of a number, which are worked out already. */
         if (i128_is_neg(n) || !i128_fits_u(n, 16)) {
-            msg_error_late("Value out of range");
+            msg_error_noquote("Value out of range");
             return;
         }
         put_le32(p, get_le32(p) | (uint32_t)n.lo);
@@ -544,7 +513,7 @@ static void patch(struct fixup *f, unsigned char *p)
     }
     if (f->size == 16) {
         if (!asm_value_fits(v, 16)) {
-            msg_error_late("Value out of range");
+            msg_error_noquote("Value out of range");
             return;
         }
         put_i128(p, n);
@@ -555,7 +524,7 @@ static void patch(struct fixup *f, unsigned char *p)
            the eighths (a fraction dropped). */
         i128 q, r;
         if (v->type == T_FLOAT && v->f < 0) {
-            msg_error_late("Value out of range");
+            msg_error_noquote("Value out of range");
             return;
         }
         if (v->type == T_I128)
@@ -563,7 +532,7 @@ static void patch(struct fixup *f, unsigned char *p)
         else
             i128_divmod_s(n, i128_from_u64(8), &q, &r);
         if (i128_is_neg(q) || i128_cmp_s(q, i128_from_u64(0x7fff)) > 0) {
-            msg_error_late("Value out of range");
+            msg_error_noquote("Value out of range");
             return;
         }
         put_le32(p, get_le32(p) | (uint32_t)q.lo << 6);
@@ -587,25 +556,25 @@ static void patch(struct fixup *f, unsigned char *p)
             /* A floating point number is no half of an address, once
                within 32 bits. */
             if (!hint && !(v->f >= -2147483648.0 && v->f < 4294967296.0)) {
-                msg_error_late("Value out of range");
+                msg_error_noquote("Value out of range");
                 return;
             }
             if (warn)
-                msg_warning_at(f->pos, msg_quote(), PATCH_HIGH_ZERO);
-            msg_error_late("Cannot perform operation on a floating point value");
+                msg_warning_at(f->pos, NULL, PATCH_HIGH_ZERO);
+            msg_error_noquote("Cannot perform operation on a floating point value");
             return;
         }
         if (!hint && !asm_value_fits(v, 4)) {
-            msg_error_late("Value out of range");
+            msg_error_noquote("Value out of range");
             return;
         }
         if (warn)
-            msg_warning_at(f->pos, msg_quote(), PATCH_HIGH_ZERO);
+            msg_warning_at(f->pos, NULL, PATCH_HIGH_ZERO);
         break;
     }
     case R_MIPS_LO16:
         if (f->size == 4 && v->type == T_FLOAT) {
-            msg_error_late("Cannot perform operation on a floating point value");
+            msg_error_noquote("Cannot perform operation on a floating point value");
             return;
         }
         /* The half is worked out as the first token of a statement. */
@@ -616,7 +585,7 @@ static void patch(struct fixup *f, unsigned char *p)
         /* The low half of a 64-bit number is signed, and may not be
            negative. */
         if ((n.lo & 0x8000) && (v->type == T_LONG || !i128_fits_s(n, 32))) {
-            msg_error_late("Value out of range");
+            msg_error_noquote("Value out of range");
             return;
         }
         break;
@@ -626,7 +595,7 @@ static void patch(struct fixup *f, unsigned char *p)
         if (f->size == 4 && v->type == T_FLOAT &&
             !(takes_unsigned(f, p) ? v->f >= 0.0 && v->f < 65536.0
                                 : v->f >= -32768.0 && v->f < 32768.0)) {
-            msg_error_late("Value out of range");
+            msg_error_noquote("Value out of range");
             return;
         }
         break;
@@ -635,14 +604,14 @@ static void patch(struct fixup *f, unsigned char *p)
     }
     if (f->size != 4 || f->rtype == R_MIPS_32) {
         if (!asm_value_fits(v, f->size)) {
-            msg_error_late("Value out of range");
+            msg_error_noquote("Value out of range");
             return;
         }
     }
     /* The 16-bit field of an instruction must hold the number. */
     if (f->rtype == R_MIPS_16 && f->size == 4 && 
         !asm_fits(v->type == T_I128, n, 16, takes_unsigned(f, p))) {
-        msg_error_late("Value out of range");
+        msg_error_noquote("Value out of range");
         return;
     }
     add_in_place(p, f->size, f->rtype, n.lo);
@@ -660,7 +629,7 @@ static void settle_value(struct fixup *f)
     if (f->rtype == R_MIPS_PC16 && place_in(&f->v, f->sect, &to)) {
         int32_t d = (int32_t)(to - (f->offset + 4));
         if (d < -0x20000 || d > 0x1fffc) {
-            msg_error_late("Value out of range");
+            msg_error_noquote("Value out of range");
             return;
         }
         /* In words, rounded towards zero for a label not on a word. */
@@ -708,7 +677,7 @@ static int reloc_section_ok(const struct section *s)
 {
     if (sect_written(s))
         return 1;
-    msg_error_late("Relocation against the empty section %s", s->name);
+    msg_error_noquote("Relocation against the empty section %s", s->name);
     stopped = 1;
     return 0;
 }
@@ -734,7 +703,7 @@ static void relocate_field(struct fixup *f)
         /* A jump or a branch to a number, or an address off $gp of a
            symbol that became one. */
         if (f->rtype == R_MIPS_PC16 || f->rtype == R_MIPS_26 || f->rtype == R_MIPS_GPREL16)
-            unrepresentable(1);
+            msg_error_noquote("Required relocation can't be represented in ELF format");
         return;
     }
     /* The high half of a symbol as the offset of pref has no
@@ -744,11 +713,7 @@ static void relocate_field(struct fixup *f)
         (f->rtype == R_MIPS_HI16 && get_le32(p) >> 26 == 0x33) ||
         (v->reloc && (f->rtype == R_MIPS_32 || f->rtype == R_MIPS_64 ||
                       f->rtype == R_DVP_U15_S3 || (f->rtype == R_MIPS_16 && f->size == 2)))) {
-        /* A byte, an octaword or a floating point field has no
-           relocation type at all. */
-        unrepresentable(!(f->size == 16 || f->rtype == R_MIPS_NONE || f->rtype == FIELD_FLOAT ||
-                          (v->kind == V_BAD && v->sum && f->rtype >= 0 &&
-                           f->rtype != R_MIPS_PC16)));
+        msg_error_noquote("Required relocation can't be represented in ELF format");
         return;
     }
     /* WHOLE counts from the start of the section for a label relocated
@@ -763,7 +728,7 @@ static void relocate_field(struct fixup *f)
     if (f->rtype == R_MIPS_26 &&
         (i128_is_neg(whole) || (whole.lo & 3) ||
          i128_cmp_s(whole, i128_from_u64(0x0fffffff)) > 0)) {
-        msg_error_late("Value out of range");
+        msg_error_noquote("Value out of range");
         return;
     }
     /* That of vcallms holds it as it is, a negative one of the 128-bit
@@ -771,7 +736,7 @@ static void relocate_field(struct fixup *f)
     if (f->rtype == R_DVP_U15_S3 &&
         (i128_is_neg(whole) ? !wide || (uint32_t)whole.lo > 0x7fff
                             : i128_cmp_s(whole, i128_from_u64(0x7fff)) > 0)) {
-        msg_error_late("Value out of range");
+        msg_error_noquote("Value out of range");
         return;
     }
     if ((f->rtype == R_MIPS_GPREL16 && v->kind == V_SYM && v->form != F_SYM &&
@@ -784,7 +749,7 @@ static void relocate_field(struct fixup *f)
          (f->rtype == R_MIPS_32 || f->rtype == R_MIPS_64 || f->rtype == R_MIPS_HI16 ||
           f->rtype == R_MIPS_LO16) &&
          !addend_fits(wide, n, INT32_MIN, INT32_MAX))) {
-        msg_error_late("Value out of range");
+        msg_error_noquote("Value out of range");
         return;
     }
     /* A doubleword holds the 32-bit addend sign-extended. */
@@ -801,13 +766,13 @@ static void relocate_field(struct fixup *f)
     if (f->rtype == R_MIPS_GPREL16 && sym->kind == SYM_COMMON && sym->global) {
         /* A common symbol declared global as well has no relocation
            from $gp the object could hold. */
-        msg_error_late("$gp relative relocation against the common symbol %s", sym->name);
+        msg_error_noquote("$gp relative relocation against the common symbol %s", sym->name);
         return;
     }
     if (f->rtype == R_MIPS_GPREL16 && v->form == F_SYM && i128_is_zero(n) &&
         sym->kind == SYM_UNDEF && sym->global && !sym->extern_seen) {
         /* A global symbol addressed from $gp must be defined here. */
-        msg_error_late("Undefined local label '%s'", sym->name);
+        msg_error_noquote("Undefined local label '%s'", sym->name);
         return;
     }
     if (f->rtype == R_MIPS_GPREL16 && v->form == F_SYM && i128_is_zero(n) &&
@@ -862,16 +827,16 @@ static void fill(struct fixup *f)
         return;
     expr_value_again(v);
     if (v->kind != V_CONST) {
-        msg_error_late("Relocation patch cannot be represented in ELF file format");
+        msg_error_noquote("Relocation patch cannot be represented in ELF file format");
         return;
     }
     if (!asm_value_fits(v, f->size)) {
-        msg_error_late("Value out of range");
+        msg_error_noquote("Value out of range");
         return;
     }
     if (f->sect->type == SHT_NOBITS) {
         if (!value_is_zero(v))
-            msg_error_late("Non zero data in bss section");
+            msg_error_noquote("Non zero data in bss section");
         return;
     }
     fill_pattern(h, f->size, v);
@@ -898,7 +863,7 @@ static int write_blocks(struct section *s, int *done, uint32_t at, size_t *kept,
     for (; *done < s->nends && s->ends[*done].off <= at; ++*done) {
         const struct block_end *b = &s->ends[*done];
         if (s->type == SHT_NOBITS && sect_nonzero(s, *kept, b->before)) {
-            msg_error_late("Initialised data in bss section");
+            msg_error_noquote("Initialised data in bss section");
             return 0;
         }
         *kept = b->before;
@@ -936,15 +901,13 @@ static int finish_section(struct section *s, const int *its, int n)
             relocate(f);
             break;
         case FIX_ERROR:
-            if (f->drop_quote)
-                msg_drop_quote();
-            msg_error_late("%s", f->late_error);
+            msg_error_noquote("%s", f->late_error);
             break;
         case FIX_FILL:
         case FIX_SPACE:
             if (nobits &&
                 (bad_data || (f->offset > from && sect_nonzero(s, kept, f->at)))) {
-                msg_error_late("Initialised data in bss section");
+                msg_error_noquote("Initialised data in bss section");
                 bad_data = 1;
             }
             from = f->offset;
@@ -958,7 +921,7 @@ static int finish_section(struct section *s, const int *its, int n)
             /* An area of 2 GB or more cannot be written, which stops
                the second pass unless an error already has. */
             if (!nobits && s->holes[f->hole].size >= 0x80000000u && msg_errors() == 0) {
-                msg_error_late("Error writing output file. Disk full?");
+                msg_error_noquote("Error writing output file. Disk full?");
                 stopped = 1;
             }
             break;
@@ -971,14 +934,14 @@ static int finish_section(struct section *s, const int *its, int n)
     if (!write_blocks(s, &done, s->size, &kept, &from))
         return 0;
     if (nobits && (bad_data || (s->size > from && sect_nonzero(s, kept, s->data.len)))) {
-        msg_error_late("Initialised data in bss section");
+        msg_error_noquote("Initialised data in bss section");
         bad_data = 1;
     }
     if (!bad_data && !sect_pair_hi_lo(s)) {
         /* Its contents were finished before that. */
         if (msg_errors() == 0)
             asm_unpaired = s;
-        msg_error_late("Could not pair all HI relocs with LOs");
+        msg_error_noquote("Could not pair all HI relocs with LOs");
     }
     return !bad_data;
 }

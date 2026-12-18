@@ -17,10 +17,10 @@ _f:;nop;f=_f;.word f
   exit 0
   object 496
 _f:;nop;f=_f+4;.word f
-  msg p.s(5) : Error : Failed to evaluate "f", ".word f"
+  msg p.s(5) : Error : Failed to evaluate "f"
   exit 3
 _f:;nop;f=_f+4
-  msg p.s(5) : Error : Failed to evaluate "f", "f=_f+4"
+  msg p.s(5) : Error : Failed to evaluate "f"
   exit 3
 f=_f;jal f
   exit 0

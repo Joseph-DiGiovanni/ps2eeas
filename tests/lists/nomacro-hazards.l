@@ -68,7 +68,7 @@ lw $2,0x12345($0)
   msg p.s(3) : Error : Value out of range, "lw $2,0x12345($0)"
   exit 3
 lw $2,%hi(r)($3)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "lw $2,%hi(r)($3)"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 li $2,%hi(r)
   msg p.s(3) : Error : Macro expansion is disabled, "li $2,%hi(r)"

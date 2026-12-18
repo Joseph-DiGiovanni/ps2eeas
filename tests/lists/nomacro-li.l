@@ -203,7 +203,7 @@ lw $2,%lo(r)($3)
   exit 0
   object 492
 lui $2,%hi(r)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "lui $2,%hi(r)"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 lw $2,%gp_rel(r)($28)
   msg p.s(3) : Error : Error in binary constant, "lw $2,%gp_rel(r)($28)"

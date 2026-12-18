@@ -2,7 +2,7 @@
   exit 0
   object 556
 .lcomm x,4;la $2,x;x=y;.globl y
-  msg p.s(3) : Error : Undefined local label 'y', ".globl y"
+  msg p.s(3) : Error : Undefined local label 'y'
   exit 3
 .lcomm x,4;la $2,x;x=y;.extern y
   exit 0
@@ -26,10 +26,10 @@
   exit 0
   object 556
 .lcomm x,4;lw $2,x;x=y;.globl y
-  msg p.s(3) : Error : Undefined local label 'y', ".globl y"
+  msg p.s(3) : Error : Undefined local label 'y'
   exit 3
 .lcomm x,4;sw $2,x;x=y;.globl y
-  msg p.s(3) : Error : Undefined local label 'y', ".globl y"
+  msg p.s(3) : Error : Undefined local label 'y'
   exit 3
 .lcomm x,4;la $2,x;x=y;.globl y;y:
   exit 0
@@ -38,7 +38,7 @@
   exit 0
   object 556
 .lcomm x,4;la $2,x;x=y;y=z;.globl z
-  msg p.s(3) : Error : Undefined local label 'z', ".globl z"
+  msg p.s(3) : Error : Undefined local label 'z'
   exit 3
 .extern x,4;la $2,x
   exit 0
@@ -53,26 +53,26 @@
   exit 0
   object 556
 .lcomm x,4;la $2,x;x=y;y=x
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "y=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 .lcomm x,4;la $2,x;la $3,x;x=y;.globl y
-  msg p.s(3) : Error : Undefined local label 'y', ".globl y"
-  msg p.s(4) : Error : Undefined local label 'y', ".globl y"
+  msg p.s(3) : Error : Undefined local label 'y'
+  msg p.s(4) : Error : Undefined local label 'y'
   exit 3
 .lcomm x,4;la $2,x;x=y;.globl y;.globl y
-  msg p.s(3) : Error : Undefined local label 'y', ".globl y"
+  msg p.s(3) : Error : Undefined local label 'y'
   exit 3
 .sdata;x:;.word 0;.text;la $2,x;x=y;.globl y
-  msg p.s(6) : Error : Undefined local label 'y', ".globl y"
+  msg p.s(6) : Error : Undefined local label 'y'
   exit 3
 .lcomm x,4;la $2,x;.globl y;x=y
-  msg p.s(3) : Error : Undefined local label 'y', "x=y"
+  msg p.s(3) : Error : Undefined local label 'y'
   exit 3
 .lcomm x,4;.globl y;la $2,x;x=y
-  msg p.s(4) : Error : Undefined local label 'y', "x=y"
+  msg p.s(4) : Error : Undefined local label 'y'
   exit 3
 .extern x,4;la $2,x;x=y;.globl y
-  msg p.s(3) : Error : Undefined local label 'y', ".globl y"
+  msg p.s(3) : Error : Undefined local label 'y'
   exit 3
 .gpword 3
   msg p.s(2) : Error : .gpword not implemented, ".gpword 3"

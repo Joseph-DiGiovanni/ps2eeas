@@ -20,7 +20,7 @@ sleu $2,$2,0x10000000000000000
   msg p.s(4) : Error : Value out of range, "sleu $2,$3,-0x10000000000000000"
   exit 3
 .fill 2,0x800000004,y
-  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format, ".fill 2,0x800000004,y"
+  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .fill 2,0x800000004,y;0x10000=x
   msg p.s(3) : Error : Syntax Error, "0x10000=x"

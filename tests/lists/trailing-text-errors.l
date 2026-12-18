@@ -904,7 +904,7 @@ mtsah $3,%hi(bar)($4)
   msg p.s(3) : Error : Unexpected text at end of line, "andi $4,$3,4 x"
   exit 3
 .set nomacro;andi $4,$3,%hi(bar)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "andi $4,$3,%hi(bar)"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;andi $4,$3,'abcdefghi' x
   msg p.s(3) : Error : Value out of range, "andi $4,$3,'abcdefghi' x"
@@ -967,7 +967,7 @@ mtsah $3,%hi(bar)($4)
   msg p.s(3) : Error : Unexpected text at end of line, "sltiu $4,$3,4 x"
   exit 3
 .set nomacro;sltiu $4,$3,%hi(bar)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "sltiu $4,$3,%hi(bar)"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;sltiu $4,$3,'abcdefghi' x
   msg p.s(3) : Error : Value out of range, "sltiu $4,$3,'abcdefghi' x"
@@ -1570,13 +1570,13 @@ sqc2 $vf1,$3,5
   exit 0
   object 496
 .set nomacro;lw $4,%hi(bar)($0)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "lw $4,%hi(bar)($0)"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;sw $4,%hi(bar)($3)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "sw $4,%hi(bar)($3)"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;sw $4,%hi(bar)+4
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "sw $4,%hi(bar)+4"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;sw $4,%hi(bar);lw $2,%lo(bar)($2)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -1594,13 +1594,13 @@ sqc2 $vf1,$3,5
   exit 0
   object 496
 .set nomacro;lh $4,%hi(bar)($0)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "lh $4,%hi(bar)($0)"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;ld $4,%hi(bar)($3)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "ld $4,%hi(bar)($3)"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;ld $4,%hi(bar)+4
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "ld $4,%hi(bar)+4"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;ld $4,%hi(bar);lw $2,%lo(bar)($2)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -1618,13 +1618,13 @@ sqc2 $vf1,$3,5
   exit 0
   object 496
 .set nomacro;lwc1 $f2,%hi(bar)($0)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "lwc1 $f2,%hi(bar)($0)"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;swc1 $f2,%hi(bar)($3)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "swc1 $f2,%hi(bar)($3)"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;swc1 $f2,%hi(bar)+4
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "swc1 $f2,%hi(bar)+4"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;swc1 $f2,%hi(bar);lw $2,%lo(bar)($2)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -1642,13 +1642,13 @@ sqc2 $vf1,$3,5
   exit 0
   object 496
 .set nomacro;sq $4,%hi(bar)($0)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "sq $4,%hi(bar)($0)"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;lqc2 $vf1,%hi(bar)($3)
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "lqc2 $vf1,%hi(bar)($3)"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;lqc2 $vf1,%hi(bar)+4
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, "lqc2 $vf1,%hi(bar)+4"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lqc2 $vf1,%hi(bar);lw $2,%lo(bar)($2)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -1675,8 +1675,8 @@ sw $4,%hi(bar)($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sw $4,%hi(bar)+4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "sw $4,%hi(bar)+4"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "sw $4,%hi(bar)+4"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 sw $4,%hi(bar);lw $2,%lo(bar)($2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1705,8 +1705,8 @@ ld $4,%hi(bar)($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ld $4,%hi(bar)+4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "ld $4,%hi(bar)+4"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "ld $4,%hi(bar)+4"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 ld $4,%hi(bar);lw $2,%lo(bar)($2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1735,8 +1735,8 @@ swc1 $f2,%hi(bar)($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 swc1 $f2,%hi(bar)+4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "swc1 $f2,%hi(bar)+4"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "swc1 $f2,%hi(bar)+4"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 swc1 $f2,%hi(bar);lw $2,%lo(bar)($2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1765,8 +1765,8 @@ lqc2 $vf1,%hi(bar)($3)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lqc2 $vf1,%hi(bar)+4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lqc2 $vf1,%hi(bar)+4"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lqc2 $vf1,%hi(bar)+4"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 lqc2 $vf1,%hi(bar);lw $2,%lo(bar)($2)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

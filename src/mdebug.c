@@ -831,7 +831,7 @@ void mdebug_check_names(void)
             continue;
         t = sym_resolve(s);
         if (t && t->kind != SYM_REG) {
-            msg_error_late("Symbol %s, set to another symbol, cannot be written to .mdebug",
+            msg_error_noquote("Symbol %s, set to another symbol, cannot be written to .mdebug",
                               s->name);
             return;
         }

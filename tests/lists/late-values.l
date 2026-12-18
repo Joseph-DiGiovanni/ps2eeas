@@ -50,7 +50,7 @@
   exit 0
   object 452
 .lcomm x,0x80000000;.sbss;.word 1
-  msg p.s(2) : Error : Initialised data in bss section, ".word 1"
+  msg p.s(2) : Error : Initialised data in bss section
   exit 3
   object 123
 .lcomm x,0x80000000;.sbss;.space 4;.lcomm y,4
@@ -118,7 +118,7 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word x-x+4
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word x-x+4"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word (x-x)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -157,7 +157,7 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;z=y-x;.word z
-  msg p.s(4) : Error : Failed to evaluate "z", ".word z"
+  msg p.s(4) : Error : Failed to evaluate "z"
   exit 3
 .comm x,8;.comm y,4;.word y-x
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -169,10 +169,10 @@
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.float y-x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".float y-x"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.byte x-x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".byte x-x"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,8;.word x-x,1
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -189,7 +189,7 @@
   msg p.s(4) : Error : Unexpected text at end of line, ".word 1 y"
   exit 3
 .comm x,8;.fill 1,4,x-x
-  msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format, ".fill 1,4,x-x"
+  msg p.s(3) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .comm x,8;.align x-x
   msg p.s(3) : Error : Constant integer expression required, ".align x-x"
@@ -225,7 +225,7 @@ a:;.word %hi(a-a)
   exit 0
   object 436
 .octa x
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".octa x"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;x=y;y=2
   exit 0
@@ -240,10 +240,10 @@ a:;.word %hi(a-a)
   exit 0
   object 436
 .octa x;x:
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "x:"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa 1,x
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".octa 1,x"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x y
   msg p.s(2) : Error : Unexpected text at end of line, ".octa x y"
@@ -261,10 +261,10 @@ a:;.word %hi(a-a)
   exit 0
   object 436
 .octa x;.comm x,4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".comm x,4"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;.extern x
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".extern x"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x-y;x:;y:
   exit 0
@@ -273,86 +273,86 @@ a:;.word %hi(a-a)
   exit 0
   object 436
 .octa x;x=$3
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "x=$3"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;x='a'
   exit 0
   object 436
 .octa x;x=.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "x=."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .octa x;.equ x,5
   exit 0
   object 436
 .bss;.octa x;x=1
-  msg p.s(3) : Error : Initialised data in bss section, "x=1"
+  msg p.s(3) : Error : Initialised data in bss section
   exit 3
   object 105
 .octa x-.;x=.+4
   exit 0
   object 452
 .word 2&x;x=1.5
-  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, "x=1.5"
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .word 2%x;x=1.5
-  msg p.s(2) : Error : Can't use remainder operator with floating point operands, "x=1.5"
+  msg p.s(2) : Error : Can't use remainder operator with floating point operands
   exit 3
 .word 2<<x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word x<<2;x=1.5
-  msg p.s(2) : Error : Can only shift integer values, "x=1.5"
+  msg p.s(2) : Error : Can only shift integer values
   exit 3
 .word 2
   exit 0
   object 420
 .word ~x;x=1.5
-  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, "x=1.5"
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .word 2/x;x=0
-  msg p.s(2) : Error : Division by zero, "x=0"
+  msg p.s(2) : Error : Division by zero
   exit 3
 .word 2>>x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 2<<x;x=y;y=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "y=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 y=2<<x;.word y;x=1.5
-  msg p.s(3) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(3) : Error : Shift count must be an integer
   exit 3
 .byte 2<<x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .half 2<<x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .dword 2<<x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 li $2,2<<x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 2<<x,3<<x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 2<<x;.word 3<<x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
-  msg p.s(3) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
+  msg p.s(3) : Error : Shift count must be an integer
   exit 3
 .space 2<<x;x=1.5
   msg p.s(2) : Error : Constant integer expression required, ".space 2<<x"
   exit 3
 .float 2<<x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 1<<y;y=2.5
-  msg p.s(2) : Error : Shift count must be an integer, "y=2.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 1>>y;y=0.0
-  msg p.s(2) : Error : Shift count must be an integer, "y=0.0"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 2<<x;x=2
   exit 0
@@ -364,7 +364,7 @@ li $2,2<<x;x=1.5
   exit 0
   object 420
 .word 2^x;x=1.5
-  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value, "x=1.5"
+  msg p.s(2) : Error : Cannot perform bitwise operation on a floating point value
   exit 3
 .word !x;x=1.5
   exit 0
@@ -376,36 +376,36 @@ li $2,2<<x;x=1.5
   msg p.s(3) : Error : Division by zero, ".word 1/0"
   exit 3
 .word 1<<x;.word z;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word y<<x;x=1.5
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addiu $2,$3,2<<x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 lw $2,2<<x($3);x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word 2<<x;x=1.5;.word 3 y
   msg p.s(4) : Error : Unexpected text at end of line, ".word 3 y"
   exit 3
 .word 2<<x;.word y<<z;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .octa 2<<x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .fill 2,4,2<<x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word %lo(2<<x);x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 .word x<<x;x=1.5
-  msg p.s(2) : Error : Shift count must be an integer, "x=1.5"
+  msg p.s(2) : Error : Shift count must be an integer
   exit 3
 cop2 $1
   msg p.s(2) : Warning : Use of AT register, "cop2 $1"

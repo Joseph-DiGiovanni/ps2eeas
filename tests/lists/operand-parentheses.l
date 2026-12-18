@@ -179,8 +179,8 @@ lqc2 $vf1,($3)x
   msg p.s(2) : Error : Unexpected text at end of line, "lqc2 $vf1,($3)x"
   exit 3
 lqc2 $vf1,($3)+4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lqc2 $vf1,($3)+4"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "lqc2 $vf1,($3)+4"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 la $2,($1)($3)
   msg p.s(2) : Warning : Use of AT register, "la $2,($1)($3)"

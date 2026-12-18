@@ -45,7 +45,7 @@ y=$3;.equ x,y
   exit 0
   object 420
 .equ x,$3+0
-  msg p.s(3) : Error : Failed to evaluate "x", ".equ x,$3+0"
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 .equ x,($3)
   msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr., ".equ x,($3)"
@@ -53,7 +53,7 @@ y=$3;.equ x,y
   exit 0
   object 352
 .equ x,-$3
-  msg p.s(3) : Error : Failed to evaluate "x", ".equ x,-$3"
+  msg p.s(3) : Error : Failed to evaluate "x"
   exit 3
 .equ x,$3;.equ x,$4
   msg p.s(2) : Warning : Setting x to a register is normally only supported by directive .equr., ".equ x,$3"

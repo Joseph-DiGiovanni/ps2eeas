@@ -29,7 +29,7 @@
   exit 0
   object 460
 .bss;.incbin "p.s"
-  msg p.s(4) : Error : Initialised data in bss section, ".incbin "p.s""
+  msg p.s(4) : Error : Initialised data in bss section
   exit 3
   object 105
 .data;.incbin "p.s",2

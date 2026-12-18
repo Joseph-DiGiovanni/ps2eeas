@@ -14,10 +14,10 @@ x=y+1;y=x;.word y
   msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word y"
   exit 3
 x=x
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "x=x"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x;nop
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "nop"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=x;li $2,x
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "li $2,x"
@@ -29,7 +29,7 @@ x=x;j x
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "j x"
   exit 3
 x=x;.word 1
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".word 1"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=-x;.word x
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".word x"
@@ -41,7 +41,7 @@ x=x;.space x
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".space x"
   exit 3
 x=x;.globl x
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., ".globl x"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 x=%lo(x);.word x
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".word x"

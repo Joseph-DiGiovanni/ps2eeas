@@ -95,7 +95,6 @@ struct value {
                                a macro takes it: taken of the value at the
                                end, before any half the field takes */
     unsigned char whole;    /* the tree still has that half at its top */
-    unsigned char sum;      /* V_BAD: an addition made it so */
 };
 
 /* The operands of a statement hold at most this many tokens: each

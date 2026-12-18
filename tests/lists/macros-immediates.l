@@ -89,10 +89,10 @@ addiu $2,$3,%lo(r)
   exit 0
   object 492
 addiu $2,$3,%hi(r)
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs, "addiu $2,$3,%hi(r)"
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 lui $2,%hi(r)
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs, "lui $2,%hi(r)"
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 ori $2,$3,%lo(r)
   exit 0

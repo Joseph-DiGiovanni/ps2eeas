@@ -63,7 +63,7 @@ x=*
   exit 0
   object 420
 .space 2,x
-  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format, ".space 2,x"
+  msg p.s(2) : Error : Relocation patch cannot be represented in ELF file format
   exit 3
 .space 2,0x100000000
   msg p.s(2) : Error : Value out of range, ".space 2,0x100000000"

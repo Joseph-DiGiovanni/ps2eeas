@@ -23,7 +23,7 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,4;.word x + +.
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word x + +."
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,4;.word x - +.
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -53,11 +53,11 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,4;.double 32-!0,x << +.,-4/33 / z+x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".double 32-!0,x << +.,-4/33 / z+x"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".double 32-!0,x << +.,-4/33 / z+x"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,4;.word -4/33/z+x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word -4/33/z+x"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm x,4;.word . << x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -96,7 +96,7 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern x;.word x + .
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word x + ."
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern x;.word x - .
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -126,7 +126,7 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern x;.double x << +.
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".double x << +."
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .extern x;.word x << +.,1
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -165,7 +165,7 @@
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x + +.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word x + +."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word x - +.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -195,11 +195,11 @@
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .double 32-!0,x << +.,-4/33 / z+x
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".double 32-!0,x << +.,-4/33 / z+x"
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".double 32-!0,x << +.,-4/33 / z+x"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word -4/33/z+x
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word -4/33/z+x"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word . << x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -238,7 +238,7 @@
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;x:;.text;.word x + .
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, ".word x + ."
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;x:;.text;.word x - .
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -268,7 +268,7 @@
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;x:;.text;.double x << +.
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, ".double x << +."
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;x:;.text;.word x << +.,1
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -307,7 +307,7 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;.word x + +.
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word x + +."
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;.word x - +.
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -337,11 +337,11 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;.double 32-!0,x << +.,-4/33 / z+x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".double 32-!0,x << +.,-4/33 / z+x"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".double 32-!0,x << +.,-4/33 / z+x"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;.word -4/33/z+x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word -4/33/z+x"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm x,4;.word . << x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -380,7 +380,7 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl x;.word x + .
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word x + ."
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl x;.word x - .
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -410,7 +410,7 @@
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl x;.double x << +.
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".double x << +."
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .globl x;.word x << +.,1
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -449,7 +449,7 @@ x:;.word x ^ +.
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x:;.word x + +.
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word x + +."
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x:;.word x - +.
   exit 0
@@ -479,11 +479,11 @@ x:;.word x >= +.
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x:;.double 32-!0,x << +.,-4/33 / z+x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".double 32-!0,x << +.,-4/33 / z+x"
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".double 32-!0,x << +.,-4/33 / z+x"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x:;.word -4/33/z+x
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word -4/33/z+x"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 x:;.word . << x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -518,14 +518,14 @@ x:;.word x << (.)
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;b:;.word a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, ".word a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;b:;lw $2,a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,a+b"
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;b:;j a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "j a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;b:;.word a*b
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -578,24 +578,24 @@ x:;.word x << (.)
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;b:;.word -a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, ".word -a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;b:;lw $2,-a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,-a+b"
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,-a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;b:;j -a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "j -a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;b:;.word a-b+4
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, ".word a-b+4"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;b:;lw $2,a-b+4
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,a-b+4"
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,a-b+4"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;b:;j a-b+4
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "j a-b+4"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;b:;.word (a-b)*2
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -677,14 +677,14 @@ x:;.word x << (.)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;b:;.word a+b
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".word a+b"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;b:;lw $2,a+b
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "lw $2,a+b"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "lw $2,a+b"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;b:;j a+b
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "j a+b"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;b:;.word a*b
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -737,24 +737,24 @@ x:;.word x << (.)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;b:;.word -a+b
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".word -a+b"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;b:;lw $2,-a+b
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "lw $2,-a+b"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "lw $2,-a+b"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;b:;j -a+b
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "j -a+b"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;b:;.word a-b+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".word a-b+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;b:;lw $2,a-b+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "lw $2,a-b+4"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "lw $2,a-b+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;b:;j a-b+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "j a-b+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;b:;.word (a-b)*2
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -836,14 +836,14 @@ x:;.word x << (.)
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.data;b:;.text;.word a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, ".word a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.data;b:;.text;lw $2,a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,a+b"
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.data;b:;.text;j a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "j a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.data;b:;.text;.word a*b
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -896,24 +896,24 @@ x:;.word x << (.)
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.data;b:;.text;.word -a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, ".word -a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.data;b:;.text;lw $2,-a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,-a+b"
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,-a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.data;b:;.text;j -a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "j -a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.data;b:;.text;.word a-b+4
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, ".word a-b+4"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.data;b:;.text;lw $2,a-b+4
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,a-b+4"
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,a-b+4"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.data;b:;.text;j a-b+4
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "j a-b+4"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.data;b:;.text;.word (a-b)*2
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -995,14 +995,14 @@ x:;.word x << (.)
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm a,4;.data;b:;.text;.word a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, ".word a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm a,4;.data;b:;.text;lw $2,a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,a+b"
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm a,4;.data;b:;.text;j a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "j a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm a,4;.data;b:;.text;.word a*b
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -1055,24 +1055,24 @@ x:;.word x << (.)
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm a,4;.data;b:;.text;.word -a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, ".word -a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm a,4;.data;b:;.text;lw $2,-a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,-a+b"
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,-a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm a,4;.data;b:;.text;j -a+b
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "j -a+b"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm a,4;.data;b:;.text;.word a-b+4
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, ".word a-b+4"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm a,4;.data;b:;.text;lw $2,a-b+4
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,a-b+4"
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "lw $2,a-b+4"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm a,4;.data;b:;.text;j a-b+4
-  msg p.s(6) : Error : Required relocation can't be represented in ELF format, "j a-b+4"
+  msg p.s(6) : Error : Required relocation can't be represented in ELF format
   exit 3
 .lcomm a,4;.data;b:;.text;.word (a-b)*2
   msg p.s(6) : Error : Required relocation can't be represented in ELF format
@@ -1154,14 +1154,14 @@ x:;.word x << (.)
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;a:;.data;b:;.text;.word a+b
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, ".word a+b"
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;a:;.data;b:;.text;lw $2,a+b
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, "lw $2,a+b"
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, "lw $2,a+b"
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;a:;.data;b:;.text;j a+b
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, "j a+b"
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;a:;.data;b:;.text;.word a*b
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
@@ -1214,24 +1214,24 @@ x:;.word x << (.)
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;a:;.data;b:;.text;.word -a+b
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, ".word -a+b"
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;a:;.data;b:;.text;lw $2,-a+b
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, "lw $2,-a+b"
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, "lw $2,-a+b"
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;a:;.data;b:;.text;j -a+b
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, "j -a+b"
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;a:;.data;b:;.text;.word a-b+4
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, ".word a-b+4"
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;a:;.data;b:;.text;lw $2,a-b+4
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, "lw $2,a-b+4"
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, "lw $2,a-b+4"
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;a:;.data;b:;.text;j a-b+4
-  msg p.s(7) : Error : Required relocation can't be represented in ELF format, "j a-b+4"
+  msg p.s(7) : Error : Required relocation can't be represented in ELF format
   exit 3
 .sdata;a:;.data;b:;.text;.word (a-b)*2
   msg p.s(7) : Error : Required relocation can't be represented in ELF format
@@ -1299,7 +1299,7 @@ x:;.word x << (.)
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;.byte a-.
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, ".byte a-."
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;.word a-.
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -1329,7 +1329,7 @@ x:;.word x << (.)
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;.word b-.+4
-  msg p.s(5) : Error : Required relocation can't be represented in ELF format, ".word b-.+4"
+  msg p.s(5) : Error : Required relocation can't be represented in ELF format
   exit 3
 .data;a:;.text;.half b-. ;.word 1
   msg p.s(5) : Error : Required relocation can't be represented in ELF format
@@ -1356,7 +1356,7 @@ b:;.half .-a
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 b:;.byte a-.
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".byte a-."
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 b:;.word a-.
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -1413,7 +1413,7 @@ b:;.set nomacro;addiu $2,$3,a-.
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.byte a-.
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".byte a-."
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.word a-.
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -1443,7 +1443,7 @@ b:;.set nomacro;addiu $2,$3,a-.
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.word b-.+4
-  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".word b-.+4"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .comm a,4;.half b-. ;.word 1
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -1470,7 +1470,7 @@ b:;.set nomacro;addiu $2,$3,a-.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .byte a-.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".byte a-."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word a-.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -1500,7 +1500,7 @@ lui $2,b-.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word b-.+4
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word b-.+4"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .half b-. ;.word 1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

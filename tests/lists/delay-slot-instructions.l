@@ -134,7 +134,7 @@ b 1f;lw $2,%lo(x)($3);1:nop
   exit 0
   object 500
 b 1f;lui $2,%hi(x);1:nop
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "1:nop"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 b 1f;addiu $2,$2,%lo(x);1:nop
   exit 0
@@ -539,7 +539,7 @@ jr $31;lw $2,%lo(x)($3);1:nop
   exit 0
   object 500
 jr $31;lui $2,%hi(x);1:nop
-  msg p.s(3) : Error : Could not pair all HI relocs with LOs, "1:nop"
+  msg p.s(3) : Error : Could not pair all HI relocs with LOs
   exit 3
 jr $31;addiu $2,$2,%lo(x);1:nop
   exit 0

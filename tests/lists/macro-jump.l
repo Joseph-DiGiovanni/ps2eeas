@@ -8,16 +8,16 @@
   exit 0
   object 520
 .text;j ext-4;fwd:
-  msg p.s(3) : Error : Value out of range, "fwd:"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .text;j ext+0x7fff;fwd:
-  msg p.s(3) : Error : Value out of range, "fwd:"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .text;j ext+0x12345;fwd:
-  msg p.s(3) : Error : Value out of range, "fwd:"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .data;.word 0;ld:	.word 0;.text;j ld+0x12345;fwd:
-  msg p.s(6) : Error : Value out of range, "fwd:"
+  msg p.s(6) : Error : Value out of range
   exit 3
 absq = 0x12345;.text;j absq;fwd:
   msg p.s(4) : Error : Value out of range, "j absq"
@@ -71,16 +71,16 @@ abss = 0x10;.text;j abss;fwd:
   exit 0
   object 516
 .text;.set noreorder;j ext-4;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .text;.set noreorder;j ext+0x7fff;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .text;.set noreorder;j ext+0x12345;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noreorder;j ld+0x12345;fwd:
-  msg p.s(7) : Error : Value out of range, "fwd:"
+  msg p.s(7) : Error : Value out of range
   exit 3
 absq = 0x12345;.text;.set noreorder;j absq;fwd:
   msg p.s(5) : Error : Value out of range, "j absq"
@@ -140,16 +140,16 @@ abss = 0x10;.text;.set noreorder;j abss;fwd:
   exit 0
   object 520
 .text;jal ext-4;fwd:
-  msg p.s(3) : Error : Value out of range, "fwd:"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .text;jal ext+0x7fff;fwd:
-  msg p.s(3) : Error : Value out of range, "fwd:"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .text;jal ext+0x12345;fwd:
-  msg p.s(3) : Error : Value out of range, "fwd:"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .data;.word 0;ld:	.word 0;.text;jal ld+0x12345;fwd:
-  msg p.s(6) : Error : Value out of range, "fwd:"
+  msg p.s(6) : Error : Value out of range
   exit 3
 absq = 0x12345;.text;jal absq;fwd:
   msg p.s(4) : Error : Value out of range, "jal absq"
@@ -203,16 +203,16 @@ abss = 0x10;.text;jal abss;fwd:
   exit 0
   object 516
 .text;.set noreorder;jal ext-4;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .text;.set noreorder;jal ext+0x7fff;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .text;.set noreorder;jal ext+0x12345;fwd:
-  msg p.s(4) : Error : Value out of range, "fwd:"
+  msg p.s(4) : Error : Value out of range
   exit 3
 .data;.word 0;ld:	.word 0;.text;.set noreorder;jal ld+0x12345;fwd:
-  msg p.s(7) : Error : Value out of range, "fwd:"
+  msg p.s(7) : Error : Value out of range
   exit 3
 absq = 0x12345;.text;.set noreorder;jal absq;fwd:
   msg p.s(5) : Error : Value out of range, "jal absq"

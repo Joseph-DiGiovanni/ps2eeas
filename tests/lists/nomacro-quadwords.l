@@ -26,7 +26,7 @@ lq $2,r($3)
   exit 0
   object 492
 .set nomacro;.globl r;sw $3,r
-  msg p.s(4) : Error : Undefined local label 'r', "sw $3,r"
+  msg p.s(4) : Error : Undefined local label 'r'
   exit 3
 .set nomacro;.globl r;sw $3,r+4
   exit 0
@@ -35,7 +35,7 @@ lq $2,r($3)
   exit 0
   object 492
 .set nomacro;.globl r;.comm r,4;sw $3,r
-  msg p.s(5) : Error : $gp relative relocation against the common symbol r, "sw $3,r"
+  msg p.s(5) : Error : $gp relative relocation against the common symbol r
   exit 3
 .set nomacro;.extern r,4;.data;r: .word 0;.text;sw $3,r
   msg p.s(5) : Warning : Symbol r previously assumed to be in section .sbss, "r: .word 0"
@@ -52,13 +52,13 @@ lq $2,r($3)
   exit 0
   object 492
 .set nomacro;sw $3,r-0x8001
-  msg p.s(3) : Error : Value out of range, "sw $3,r-0x8001"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;sw $3,r+0x7fff
   exit 0
   object 492
 .set nomacro;.data;r: .word 0;.text;sw $3,r+0x8000
-  msg p.s(6) : Error : Value out of range, "sw $3,r+0x8000"
+  msg p.s(6) : Error : Value out of range
   exit 3
 .set nomacro;sw $3,r;.set macro;sw $3,r
   exit 0

@@ -77,7 +77,7 @@
   msg p.s(3) : Error : Assembler does not have AT register available, "sgt $5,$6,%lo(sd+0xffffffffffff8000)"
   exit 3
 .set noat;seq $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(3) : Error : Value out of range, "seq $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set noat;sgt $5,$6,%lo(sd+0x8000)
   msg p.s(3) : Error : Assembler does not have AT register available, "sgt $5,$6,%lo(sd+0x8000)"
@@ -95,16 +95,16 @@
   msg p.s(3) : Error : Assembler does not have AT register available, "bgt $5,%lo(sd+0xffffffffffff8000),."
   exit 3
 .set noat;addu $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(3) : Error : Value out of range, "addu $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set noat;add $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(3) : Error : Value out of range, "add $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set noat;and $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(3) : Error : Value out of range, "and $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set noat;slt $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(3) : Error : Value out of range, "slt $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set noat;sub $5,$6,%lo(sd+0xffffffffffff8000)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
@@ -161,7 +161,7 @@ mult $5,$6,%lo(sd+0xffffffffffff8000)
   msg p.s(2) : Error : Illegal addressing mode, "mult $5,$6,%lo(sd+0xffffffffffff8000)"
   exit 3
 seq $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(2) : Error : Value out of range, "seq $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(2) : Error : Value out of range
   exit 3
 seq $5,$6,%lo(sd+0x8000)
   exit 0
@@ -174,20 +174,20 @@ beq $5,%lo(sd+0xffffffffffff8000),.
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 bgt $5,%lo(sd+0xffffffffffff8000),.
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "bgt $5,%lo(sd+0xffffffffffff8000),."
-  msg p.s(2) : Error : Required relocation can't be represented in ELF format, "bgt $5,%lo(sd+0xffffffffffff8000),."
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 addu $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(2) : Error : Value out of range, "addu $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(2) : Error : Value out of range
   exit 3
 add $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(2) : Error : Value out of range, "add $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(2) : Error : Value out of range
   exit 3
 and $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(2) : Error : Value out of range, "and $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(2) : Error : Value out of range
   exit 3
 slt $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(2) : Error : Value out of range, "slt $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(2) : Error : Value out of range
   exit 3
 sub $5,$6,%lo(sd+0xffffffffffff8000)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -313,16 +313,16 @@ dsubu $5,$6,%lo(sd+0x8000)
   msg p.s(3) : Error : Macro expansion is disabled, "bgt $5,%lo(sd+0xffffffffffff8000),."
   exit 3
 .set nomacro;addu $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(3) : Error : Value out of range, "addu $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;add $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(3) : Error : Value out of range, "add $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;and $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(3) : Error : Value out of range, "and $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;slt $5,$6,%lo(sd+0xffffffffffff8000)
-  msg p.s(3) : Error : Value out of range, "slt $5,$6,%lo(sd+0xffffffffffff8000)"
+  msg p.s(3) : Error : Value out of range
   exit 3
 .set nomacro;sub $5,$6,%lo(sd+0xffffffffffff8000)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format

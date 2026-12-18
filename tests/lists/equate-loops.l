@@ -82,7 +82,7 @@ z=z+1;bad;b 1f
   msg p.s(3) : Error : Unrecognised opcode "bad", "bad"
   exit 3
 z=z+1;nop;b 1f
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "b 1f"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=z+1;.word z+(;b 1f
   msg p.s(3) : Error : Expression is self-referencing. In infinite loop., ".word z+("
@@ -96,13 +96,13 @@ z=z+1;.word z;.align 4;b 1f
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "b 1f"
   exit 3
 z=z+1;b 1f;nop
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "nop"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 b 1f;z=z+1;b 1f;nop
-  msg p.s(4) : Error : Expression is self-referencing. In infinite loop., "nop"
+  msg p.s(4) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=z+1;jal foo;nop
-  msg p.s(3) : Error : Expression is self-referencing. In infinite loop., "nop"
+  msg p.s(3) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 z=x+y;b 1f;nop;bad
   msg p.s(5) : Error : Unrecognised opcode "bad", "bad"
@@ -114,7 +114,7 @@ x1=y+1;x2=x1+1;b 1f;nop;bad
   msg p.s(6) : Error : Unrecognised opcode "bad", "bad"
   exit 3
 x1=y+1;x2=x1+1;b 1f;nop;.word x2
-  msg p.s(6) : Error : Failed to evaluate "x1", ".word x2"
+  msg p.s(6) : Error : Failed to evaluate "x1"
   exit 3
 z=z+1;b z1;nop;bad
   msg p.s(5) : Error : Unrecognised opcode "bad", "bad"
@@ -495,40 +495,40 @@ z=z+1;q: .word z;bge $2,0x123456789abcdef123,f1
   msg p.s(4) : Error : Value out of range, "bge $2,0x123456789abcdef123,f1"
   exit 3
 x=y+4;x=x+1;.word x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x+1
-  msg p.s(4) : Error : Failed to evaluate "x", "x=x+1"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y*4;x=x+1;.word x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y*4;x=x*2;.word x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=1+x;.word x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x-1;.word x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x;.word x
-  msg p.s(4) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(4) : Error : Failed to evaluate "x"
   exit 3
 x=y+4;x=x+1;y:;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 y:;x=y+4;x=x+1;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 y:;x1=y+1;x2=x1+1;x3=x2+1
-  msg p.s(6) : Error : Expression is self-referencing. In infinite loop., "x3=x2+1"
+  msg p.s(6) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y:;x1=y+1;x2=x1+1;x3=x2+1;.word x3
   msg p.s(6) : Error : Expression is self-referencing. In infinite loop., ".word x3"
   exit 3
 x1=y+1;x2=x1+1;x3=x2+1
-  msg p.s(5) : Error : Expression is self-referencing. In infinite loop., "x3=x2+1"
+  msg p.s(5) : Error : Expression is self-referencing. In infinite loop.
   exit 3
 y=4;x1=y+1;x2=x1+1;x3=x2+1;.word x3
   exit 0
@@ -537,7 +537,7 @@ x=y+4;z=x+1;x=z+1;.word x
   msg p.s(5) : Error : Expression is self-referencing. In infinite loop., ".word x"
   exit 3
 x=y+4;z=x+1;x=z;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x:;.sbss=x;.comm cs,4;1.5
   msg p.s(4) : Error : Illegal use of .sbss as section, ".comm cs,4"

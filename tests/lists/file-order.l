@@ -3,10 +3,10 @@
   msg p.s(7) : Error : Failed to evaluate "L1", ".file 3"
   exit 3
 .word u;a=foo+1;u=y+1
-  msg p.s(2) : Error : Failed to evaluate "u", "u=y+1"
+  msg p.s(2) : Error : Failed to evaluate "u"
   exit 3
 .word u;.word a;.word u;u=y+1;a=foo+1
-  msg p.s(4) : Error : Failed to evaluate "u", "a=foo+1"
+  msg p.s(4) : Error : Failed to evaluate "u"
   exit 3
 .half u-;a=foo+1;u=y+1
   msg p.s(2) : Error : Unexpected end of line in expression, ".half u-"
@@ -56,11 +56,11 @@ u=5;L1=foo+9;.file 1"";.file 2"";u=y+z;.file 3
   msg p.s(7) : Error : Failed to evaluate "L1", ".file 3"
   exit 3
 u=5;.file 1"";.file 2"";u=y+z;.file 3
-  msg p.s(7) : Error : Failed to evaluate "u", ".file 3"
+  msg p.s(7) : Error : Failed to evaluate "u"
   exit 3
   object 52
 .word u;.file 1"";.file 2"";u=y+z;.file 3
-  msg p.s(2) : Error : Failed to evaluate "u", ".file 3"
+  msg p.s(2) : Error : Failed to evaluate "u"
   exit 3
   object 52
 .word u;.file 1"";.file 2"";u=y+z;v=y+4;.file 3

@@ -1042,7 +1042,7 @@ y:;.extern y,0
   exit 0
   object 436
 .extern y,0;.sbss;y: .word 3
-  msg p.s(5) : Error : Initialised data in bss section, "y: .word 3"
+  msg p.s(5) : Error : Initialised data in bss section
   exit 3
   object 123
 .extern y,0;.sbss;y:;.sdata;.extern z,0;z:

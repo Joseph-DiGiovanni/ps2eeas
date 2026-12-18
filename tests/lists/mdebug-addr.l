@@ -68,7 +68,7 @@ X = 5;.stabs "e",38,0,0,X
   exit 0
   object 616
 X = L;L: nop;.stabs "e",38,0,0,X
-  msg p.s(6) : Error : Symbol X, set to another symbol, cannot be written to .mdebug, ".stabs "e"
+  msg p.s(6) : Error : Symbol X, set to another symbol, cannot be written to .mdebug
   exit 3
 .stabs "e",38,0,0,L;.set noreorder;L: nop
   exit 0

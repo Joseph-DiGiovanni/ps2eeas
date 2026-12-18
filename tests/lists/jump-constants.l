@@ -279,7 +279,7 @@ jal (~((0x10000000000000000/-1)))%((18446744073709551330)/(0x2))
   exit 0
   object 436
 uld $2,%hi(ext)($gp)
-  msg p.s(2) : Error : Could not pair all HI relocs with LOs, "uld $2,%hi(ext)($gp)"
+  msg p.s(2) : Error : Could not pair all HI relocs with LOs
   exit 3
 .set nomacro;nop;j ~(0x10000000000000000/1)
   msg p.s(4) : Error : Macro expansion is disabled, "j ~(0x10000000000000000/1)"

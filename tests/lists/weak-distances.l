@@ -169,7 +169,7 @@ b L1;.weak L1;L1:nop
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .weak L1;L1:nop;x=.-L1;.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 .weak L1;L1:nop;.word L1-L1
   exit 0
@@ -249,7 +249,7 @@ L1:nop;L2:.word L2-L1;.weak L1
   exit 0
   object 440
 .weak L1;L1:nop;.byte .-L1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".byte .-L1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .ent f;.weak f;f:nop;.size f,.-f;.end f
   msg p.s(5) : Error : Constant integer expression required, ".size f,.-f"
@@ -298,7 +298,7 @@ L1:nop;L2:.word L2-L1;.weak L1
   exit 0
   object 460
 .weak L1;L1:nop;.word .-L1+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".word .-L1+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .weak L1;L1:nop;.word .+4-L1
   msg p.s(4) : Error : Required relocation can't be represented in ELF format

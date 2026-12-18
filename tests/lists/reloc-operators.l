@@ -5,19 +5,19 @@ add $2,$3,%hi(0x12345678)
   exit 0
   object 440
 add $2,$3,%hi(x)+1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "add $2,$3,%hi(x)+1"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "add $2,$3,%hi(x)+1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 add $2,$3,%lo(y)
   exit 0
   object 496
 addi $2,$3,%lo(x)+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "addi $2,$3,%lo(x)+4"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "addi $2,$3,%lo(x)+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 addi $2,$3,%hi(x)+1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "addi $2,$3,%hi(x)+1"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "addi $2,$3,%hi(x)+1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 addi $2,$3,%lo($1)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -26,8 +26,8 @@ addi $2,$3,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "addi $2,$3,%lo (x)"
   exit 3
 addiu $2,$3,%lo(x)+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "addiu $2,$3,%lo(x)+4"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "addiu $2,$3,%lo(x)+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 addiu $2,$3,%lo(0x12348000)
   exit 0
@@ -39,12 +39,12 @@ addiu $2,$3,%hi(0xffff8000)
   exit 0
   object 440
 slti $2,$3,%lo(x)+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "slti $2,$3,%lo(x)+4"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "slti $2,$3,%lo(x)+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 slti $2,$3,%hi(x)+1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "slti $2,$3,%hi(x)+1"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "slti $2,$3,%hi(x)+1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 slti $2,$3,%lo($1)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -53,12 +53,12 @@ slti $2,$3,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "slti $2,$3,%lo (x)"
   exit 3
 sltiu $2,$3,%lo(x)+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "sltiu $2,$3,%lo(x)+4"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "sltiu $2,$3,%lo(x)+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 sltiu $2,$3,%hi(x)+1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "sltiu $2,$3,%hi(x)+1"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "sltiu $2,$3,%hi(x)+1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 sltiu $2,$3,%lo($1)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -67,12 +67,12 @@ sltiu $2,$3,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "sltiu $2,$3,%lo (x)"
   exit 3
 andi $2,$3,%lo(x)+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "andi $2,$3,%lo(x)+4"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "andi $2,$3,%lo(x)+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 andi $2,$3,%hi(x)+1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "andi $2,$3,%hi(x)+1"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "andi $2,$3,%hi(x)+1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 andi $2,$3,%lo($1)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -81,8 +81,8 @@ andi $2,$3,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "andi $2,$3,%lo (x)"
   exit 3
 ori $2,$3,%lo(x)+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ori $2,$3,%lo(x)+4"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "ori $2,$3,%lo(x)+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 ori $2,$3,%hi(0x12348000)
   exit 0
@@ -94,12 +94,12 @@ ori $2,$3,%hi(0xffff8000)
   exit 0
   object 440
 xori $2,$3,%lo(x)+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "xori $2,$3,%lo(x)+4"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "xori $2,$3,%lo(x)+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 xori $2,$3,%hi(x)+1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "xori $2,$3,%hi(x)+1"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "xori $2,$3,%hi(x)+1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 xori $2,$3,%lo($1)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -108,7 +108,7 @@ xori $2,$3,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "xori $2,$3,%lo (x)"
   exit 3
 lui $2,%lo(x)+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "lui $2,%lo(x)+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 lui $2,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "lui $2,%lo (x)"
@@ -133,12 +133,12 @@ li $2,%lo(1)(2)
   msg p.s(4) : Error : Error in base register specification, "li $2,%lo(1)(2)"
   exit 3
 daddi $2,$3,%lo(x)+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "daddi $2,$3,%lo(x)+4"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "daddi $2,$3,%lo(x)+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddi $2,$3,%hi(x)+1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "daddi $2,$3,%hi(x)+1"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "daddi $2,$3,%hi(x)+1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddi $2,$3,%lo($1)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -147,12 +147,12 @@ daddi $2,$3,%lo (x)
   msg p.s(4) : Error : Error in binary constant, "daddi $2,$3,%lo (x)"
   exit 3
 daddiu $2,$3,%lo(x)+4
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "daddiu $2,$3,%lo(x)+4"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "daddiu $2,$3,%lo(x)+4"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$3,%hi(x)+1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "daddiu $2,$3,%hi(x)+1"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "daddiu $2,$3,%hi(x)+1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 daddiu $2,$3,%lo($1)
   msg p.s(4) : Error : Required relocation can't be represented in ELF format
@@ -287,8 +287,8 @@ addu $2,$3,%hi(0x12345678)
   exit 0
   object 440
 addu $2,$3,%hi(x)+1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "addu $2,$3,%hi(x)+1"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "addu $2,$3,%hi(x)+1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 addu $2,$3,%lo(y)
   exit 0
@@ -313,8 +313,8 @@ and $2,$3,%hi(0x12345678)
   exit 0
   object 440
 and $2,$3,%hi(x)+1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "and $2,$3,%hi(x)+1"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "and $2,$3,%hi(x)+1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 and $2,$3,%lo(y)
   exit 0
@@ -326,8 +326,8 @@ or $2,$3,%hi(0x12345678)
   exit 0
   object 440
 or $2,$3,%hi(x)+1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "or $2,$3,%hi(x)+1"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "or $2,$3,%hi(x)+1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 or $2,$3,%lo(y)
   exit 0
@@ -339,8 +339,8 @@ slt $2,$3,%hi(0x12345678)
   exit 0
   object 440
 slt $2,$3,%hi(x)+1
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "slt $2,$3,%hi(x)+1"
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, "slt $2,$3,%hi(x)+1"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 slt $2,$3,%lo(y)
   exit 0
@@ -544,7 +544,7 @@ pref %lo(x)x,0($2)
   exit 0
   object 440
 .byte %lo(1f)
-  msg p.s(4) : Error : Required relocation can't be represented in ELF format, ".byte %lo(1f)"
+  msg p.s(4) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword %lo(0x12348000)
   exit 0
@@ -625,7 +625,7 @@ x=%hi(z);.word x
   exit 0
   object 440
 x=%lo(y-z);.word x
-  msg p.s(5) : Error : Failed to evaluate "x", ".word x"
+  msg p.s(5) : Error : Failed to evaluate "x"
   exit 3
 x=~%lo(4);.word x
   exit 0
