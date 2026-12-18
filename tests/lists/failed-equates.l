@@ -139,7 +139,7 @@ x="ab"+;x:
   msg p.s(2) : Error : Unexpected end of line in expression, "x="ab"+"
   exit 3
 x='a'+;x:
-  msg p.s(3) : Error : Label x multiply defined, "x:"
+  msg p.s(2) : Error : Unexpected end of line in expression, "x='a'+"
   exit 3
 x='abcdefghi';x:
   msg p.s(3) : Error : Label x multiply defined, "x:"
@@ -487,8 +487,8 @@ bar:;.comm bar,16,(1
   msg p.s(3) : Error : Constant integer expression required, ".comm bar,16,1.5"
   exit 3
 .lcomm bar,0;.comm bar,16,'a'
-  msg p.s(3) : Error : Unexpected text at end of line, ".comm bar,16,'a'"
-  exit 3
+  exit 0
+  object 436
 .comm bar,16,1.5
   msg p.s(2) : Error : Constant integer expression required, ".comm bar,16,1.5"
   exit 3
@@ -508,8 +508,8 @@ bar:;.comm bar,16,(1
   exit 0
   object 372
 .comm bar,16,'abcdefghi'
-  msg p.s(2) : Error : Unexpected text at end of line, ".comm bar,16,'abcdefghi'"
-  exit 3
+  exit 0
+  object 372
 .local bar;.comm bar,16,"x"
   msg p.s(2) : Error : Unrecognised opcode ".local", ".local bar"
   exit 3

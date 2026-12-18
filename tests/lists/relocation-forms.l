@@ -513,7 +513,7 @@ bar:;.word bar+1-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+'a'-'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word bar+'a'-'a'"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+1.5-1
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -757,7 +757,7 @@ addiu $2,$3,-(-bar)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word 33-$3+1"
   exit 3
 .word 33-$3+'\n'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 33-$3+'\n'"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format, ".word 33-$3+'\n'"
   exit 3
 .word 33-$3,1-x<x
   msg p.s(2) : Error : Required relocation can't be represented in ELF format

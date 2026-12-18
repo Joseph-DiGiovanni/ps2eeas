@@ -373,17 +373,17 @@
   exit 0
   object 352
 .irp x,a;.ifc '\x' ,'a' junk;.word 1;.endif;.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".ifc 'a' ,'a' junk"
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifc '\x' ,'a' junk"
   exit 3
 .irp x,a;.ifc '\x ' ,'a' junk;.word 1;.endif;.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".ifc 'a ' ,'a' junk"
+  msg p.s(3) : Error : Unexpected text at end of line, ".ifc '\x ' ,'a' junk"
   exit 3
 .irp x,a;.ifc \x;.word 1;.endif;.endr
   msg p.s(3) : Error : Second string missing, ".ifc a"
   msg p.s(5) : Error : Unexpected .endif, ".endif"
   exit 3
 .irp x,a;.ifc '\x;.word 1;.endif;.endr
-  msg p.s(3) : Error : First string not terminated, ".ifc 'a"
+  msg p.s(3) : Error : First string not terminated, ".ifc '\x"
   msg p.s(5) : Error : Unexpected .endif, ".endif"
   exit 3
 .irp x,a;.ifc \x,'a;.word 1;.endif;.endr
@@ -403,22 +403,22 @@
   exit 0
   object 420
 .irp x,a;.byte '\x';.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".byte 'a'"
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".byte '\x'"
   exit 3
 .irp x,b;.ascii "\x";.endr
   exit 0
   object 420
 .irp n,1;.byte '\n';.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".byte '1'"
-  exit 3
-.irp x,a;.byte '\x',\x;.endr;a=3
-  msg p.s(3) : Error : Unexpected text at end of line, ".byte 'a',a"
-  exit 3
-.irp x,a;.byte '\x;.endr
   exit 0
   object 420
+.irp x,a;.byte '\x',\x;.endr;a=3
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".byte '\x',a"
+  exit 3
+.irp x,a;.byte '\x;.endr
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".byte '\x"
+  exit 3
 .irp x,a;.ascii '\x';.endr
-  msg p.s(3) : Error : Expecting string literal, ".ascii 'a'"
+  msg p.s(3) : Error : Expecting string literal, ".ascii '\x'"
   exit 3
 .irp x,ab;.ascii "\x\x";.endr
   exit 0
@@ -427,16 +427,18 @@
   msg p.s(3) : Error : Unexpected text at end of line, ".word a junk"
   exit 3
 .irp x,a;.word '\x' junk;.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'a' junk"
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word '\x' junk"
   exit 3
 .irpc x,a;.word '\x' junk;.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'a' junk"
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word '\x' junk"
   exit 3
 .irpc x,a;.word \x  junk;.endr
   msg p.s(3) : Error : Unexpected text at end of line, ".word a junk"
   exit 3
 .macro m y;.word '\y' junk;.endm;m a
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'a' junk"
+  msg p.s(3) : Warning : Unknown escape sequence in string, ".word '\y' junk"
+  msg   in macro called from p.s(5)
+  msg p.s(3) : Error : Unexpected text at end of line, ".word '\y' junk"
   msg   in macro called from p.s(5)
   exit 3
 .macro m y;.word \y  junk;.endm;m a
@@ -450,100 +452,101 @@
   msg p.s(3) : Error : Unexpected text at end of line, ".word 'b' junk"
   exit 3
 .irp x,a;.word '\x'+\x junk;.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'a'+a junk"
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word '\x'+a junk"
   exit 3
 .irp x,a;.word 'b'+\x;.endr;a=1
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'b'+a"
-  exit 3
+  exit 0
+  object 420
 .irp x,a;.word '\'',\x;.endr;a=1
-  msg p.s(3) : Error : Unexpected text at end of line, ".word '\'',a"
+  msg p.s(3) : Error : Syntax error in expression, ".word '\'',\x"
   exit 3
 .irp x,a;.word 'b\x';.endr;a=1
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'ba'"
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word 'b\x'"
   exit 3
 .irp x,a;.ascii "'\x'";.endr
   exit 0
   object 420
 .irp x,a;.word '"',\x;.endr;a=1
-  msg p.s(6) : Error : Unexpected text at end of line, ".word '"',a.endra=1"
-  exit 3
+  exit 0
+  object 424
 .irp x,a;.word '',\x;.endr;a=1
   exit 0
   object 424
 .irp x,a;.word 'bc'+\x;.endr;a=1
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'bc'+a"
-  exit 3
+  exit 0
+  object 420
 .irp x,1;.word '\x'+'\x';.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".word '1'+'1'"
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word '\x'+'\x'"
   exit 3
 .irp x,a;.word 'b\'\x';.endr;a=1
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'b\'a'"
-  exit 3
+  exit 0
+  object 420
 .irp x,a;.word 'b\\',\x;.endr;a=1
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'b\\',a"
-  exit 3
+  exit 0
+  object 424
 .irp x,a;.word "'",\x;.endr;a=1
   exit 0
   object 424
 .irp x,1;.word '\\x';.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".word '\1'"
-  exit 3
+  exit 0
+  object 420
 .irp x,1;.word '\x;.endr
-  exit 0
-  object 420
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word '\x"
+  exit 3
 .irp x,1;.word 1+'\x;.endr
-  exit 0
-  object 420
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word 1+'\x"
+  exit 3
 .irp x,1;.word '\x\x;.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".word '11"
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word '\x\x"
   exit 3
 .irp x,1;.word '\x\x';.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".word '11'"
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word '\x\x'"
   exit 3
 .macro m y;.word 'b'+\y;.endm;m 1
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'b'+1"
-  msg   in macro called from p.s(5)
-  exit 3
+  exit 0
+  object 420
 .macro m y;.word '\y;.endm;m 1
+  msg p.s(3) : Warning : Unknown escape sequence in string, ".word '\y"
+  msg   in macro called from p.s(5)
   exit 0
   object 420
 .macro m y;.word '\y',\y;.endm;m 1
-  msg p.s(3) : Error : Unexpected text at end of line, ".word '1',1"
+  msg p.s(3) : Warning : Unknown escape sequence in string, ".word '\y',1"
   msg   in macro called from p.s(5)
-  exit 3
+  exit 0
+  object 424
 .macro m y;.ascii "'\y'";.endm;m 1
   exit 0
   object 420
 .macro m y;.word '\\y';.endm;m 1
-  msg p.s(3) : Error : Unexpected text at end of line, ".word '\1'"
-  msg   in macro called from p.s(5)
-  exit 3
+  exit 0
+  object 420
 .macro m;.word '\@';.endm;m
-  msg p.s(3) : Error : Unexpected text at end of line, ".word '0'"
+  msg p.s(3) : Warning : Unknown escape sequence in string, ".word '\@'"
   msg   in macro called from p.s(5)
-  exit 3
+  exit 0
+  object 420
 .macro m y;.word '\1';.endm;m 1
-  msg p.s(3) : Error : Unexpected text at end of line, ".word '1'"
-  msg   in macro called from p.s(5)
-  exit 3
+  exit 0
+  object 420
 .irp x,a;.word '\x' ;.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'a'"
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word '\x'"
   exit 3
 .irp x,a;.word '\x'	;.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'a'"
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word '\x'"
   exit 3
 .irpc x,ab;.word '\x';.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'a'"
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'b'"
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word '\x'"
+  msg p.s(3) : Error : Missing hex digits in escape sequence in string, ".word '\x'"
   exit 3
 .irp x,a;.word 'b' ;.word 2;.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'b'"
-  exit 3
+  exit 0
+  object 424
 .irp x,a;.ascii "\"'\x";.endr
   exit 0
   object 420
 .irp x,a;.ascii "\\"'\x";.endr
-  msg p.s(5) : Error : Unexpected text at end of line, ".ascii "\\"'a".endr"
+  msg p.s(3) : Error : Unexpected text at end of line, ".ascii "\\"'\x""
   exit 3
 .irp x,a;.ascii "'"\x;.endr
   msg p.s(3) : Error : Unexpected text at end of line, ".ascii "'"a"
@@ -552,7 +555,7 @@
   exit 0
   object 420
 .irp x,a;.ascii "b";.ascii '\x';.endr
-  msg p.s(4) : Error : Expecting string literal, ".ascii 'a'"
+  msg p.s(4) : Error : Expecting string literal, ".ascii '\x'"
   exit 3
 .irp x,a;.ascii "\\x";.endr
   exit 0
@@ -611,7 +614,7 @@
   exit 3
 .irp x,"a b";.ascii "\x";.ascii '\x';.endr
   msg p.s(3) : Error : Unexpected text at end of line, ".ascii ""a b"""
-  msg p.s(4) : Error : Expecting string literal, ".ascii '"a b"'"
+  msg p.s(4) : Error : Expecting string literal, ".ascii '\x'"
   exit 3
 .irp x,a;.word 1 ;.word \x  +  1  junk;.endr
   msg p.s(4) : Error : Unexpected text at end of line, ".word a + 1 junk"
@@ -635,7 +638,7 @@
   msg p.s(3) : Error : Unexpected text at end of line, ".ascii "a  b" 1 junk"
   exit 3
 .irp x,1;.word 'a  b'  \x  junk;.endr
-  msg p.s(3) : Error : Unexpected text at end of line, ".word 'a b' 1 junk"
+  msg p.s(3) : Error : Unexpected text at end of line, ".word 'a  b' 1 junk"
   exit 3
 .macro m y;.ascii "a  b\y" junk;.endm;m 1
   msg p.s(3) : Error : Unexpected text at end of line, ".ascii "a  b1" junk"
@@ -734,8 +737,8 @@
   exit 0
   object 420
 .word 'a''b'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 'a''b'"
-  exit 3
+  exit 0
+  object 420
 .ascii "a""b"
   msg p.s(2) : Error : Unexpected text at end of line, ".ascii "a""b""
   exit 3
@@ -755,8 +758,8 @@
   msg p.s(2) : Error : Unexpected text at end of line, ".ascii """""
   exit 3
 .word ''''
-  msg p.s(2) : Error : Unexpected text at end of line, ".word ''''"
-  exit 3
+  exit 0
+  object 420
 .byte ''
   exit 0
   object 420
@@ -788,11 +791,11 @@ li $2,"a""b"
   msg p.s(2) : Error : Unexpected text at end of line, ".word "a" "b""
   exit 3
 .word 'a''
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 'a''"
-  exit 3
+  exit 0
+  object 420
 .word 'a'''
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 'a'''"
-  exit 3
+  exit 0
+  object 420
 .word "a"",1
   exit 0
   object 420
@@ -800,11 +803,11 @@ li $2,"a""b"
   exit 0
   object 428
 li $2,'a''b'
-  msg p.s(2) : Error : Unexpected text at end of line, "li $2,'a''b'"
-  exit 3
+  exit 0
+  object 424
 addiu $2,$3,'a''b'
-  msg p.s(2) : Error : Unexpected text at end of line, "addiu $2,$3,'a''b'"
-  exit 3
+  exit 0
+  object 428
 .half "a""b"
   msg p.s(2) : Error : Value out of range, ".half "a""b""
   exit 3
@@ -812,17 +815,17 @@ x="a""b";.word x
   exit 0
   object 420
 .byte '''
-  msg p.s(2) : Error : Unexpected text at end of line, ".byte '''"
-  exit 3
+  exit 0
+  object 420
 .word ''''+1
-  msg p.s(2) : Error : Unexpected text at end of line, ".word ''''+1"
-  exit 3
+  exit 0
+  object 420
 .if "a""b"==0x612262;.word 1;.endif
   exit 0
   object 420
 .word 'a'';.word 2
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 'a''"
-  exit 3
+  exit 0
+  object 424
 .word "a"";.word 2
   msg p.s(4) : Error : Value out of range, ".word "a"".word 2"
   exit 3
@@ -899,19 +902,20 @@ lw $2,"a""b"($3)
   msg p.s(2) : Error : Missing hex digits in escape sequence in string, ".word '\xg'"
   exit 3
 .word '\x1g'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word '\x1g'"
-  exit 3
+  exit 0
+  object 420
 .word '\y' junk
   msg p.s(2) : Warning : Unknown escape sequence in string, ".word '\y' junk"
   msg p.s(2) : Error : Unexpected text at end of line, ".word '\y' junk"
   exit 3
 .word '\y\y'
   msg p.s(2) : Warning : Unknown escape sequence in string, ".word '\y\y'"
-  msg p.s(2) : Error : Unexpected text at end of line, ".word '\y\y'"
-  exit 3
+  msg p.s(2) : Warning : Unknown escape sequence in string, ".word '\y\y'"
+  exit 0
+  object 420
 .word '\8'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word '\8'"
-  exit 3
+  exit 0
+  object 420
 .word '\8' junk
   msg p.s(2) : Error : Unexpected text at end of line, ".word '\8' junk"
   exit 3
@@ -959,11 +963,11 @@ x='\x' junk
   msg p.s(2) : Error : Missing hex digits in escape sequence in string, ".word '\x' ,"
   exit 3
 .word 'abc\x'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 'abc\x'"
+  msg p.s(2) : Error : Missing hex digits in escape sequence in string, ".word 'abc\x'"
   exit 3
 .word '\x01\x'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word '\x01\x'"
+  msg p.s(2) : Error : Missing hex digits in escape sequence in string, ".word '\x01\x'"
   exit 3
 .word "\x"
-  exit 0
-  object 420
+  msg p.s(2) : Error : Missing hex digits in escape sequence in string, ".word "\x""
+  exit 3

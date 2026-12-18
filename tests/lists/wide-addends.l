@@ -494,15 +494,14 @@ x=0xfffffffffffffffeffffff04;.octa -x
   exit 0
   object 436
  \; .if 1;nop;.endif
-  msg p.s(3) : Error : Syntax Error, "  .if 1"
-  msg p.s(5) : Error : Unexpected .endif, ".endif"
-  exit 3
+  exit 0
+  object 420
  \;.if 1;nop;.endif
   exit 0
   object 420
  \; nop
-  msg p.s(3) : Error : Syntax Error, "  nop"
-  exit 3
+  exit 0
+  object 420
  \;nop
   exit 0
   object 420
@@ -513,17 +512,17 @@ x=0xfffffffffffffffeffffff04;.octa -x
   msg p.s(3) : Error : Unexpected text at end of line, " nop x"
   exit 3
  \; \;nop
-  msg p.s(4) : Error : Syntax Error, "  nop"
-  exit 3
+  exit 0
+  object 420
  \; \; nop
-  msg p.s(4) : Error : Syntax Error, "   nop"
-  exit 3
+  exit 0
+  object 420
 \; nop
   exit 0
   object 420
   \; nop
-  msg p.s(3) : Error : Syntax Error, "  nop"
-  exit 3
+  exit 0
+  object 420
 \;\; nop
   exit 0
   object 420
@@ -534,32 +533,32 @@ x=0xfffffffffffffffeffffff04;.octa -x
   exit 0
   object 352
  \; .word 1
-  msg p.s(3) : Error : Syntax Error, "  .word 1"
-  exit 3
+  exit 0
+  object 420
  \; x=1
-  msg p.s(3) : Error : Syntax Error, "  x=1"
-  exit 3
+  exit 0
+  object 352
  \; x:
-  msg p.s(3) : Error : Syntax Error, "  x:"
-  exit 3
+  exit 0
+  object 368
  \; foo
-  msg p.s(3) : Error : Syntax Error, "  foo"
+  msg p.s(3) : Error : Unrecognised opcode "foo", " foo"
   exit 3
 nop;a: \; nop
-  msg p.s(4) : Error : Unexpected text at end of line, "a:  nop"
-  exit 3
+  exit 0
+  object 440
 li \; $2,1
   exit 0
   object 420
 li $2, \; 1
-  msg p.s(3) : Error : Syntax error in expression, "li $2,  1"
-  exit 3
+  exit 0
+  object 420
 .word 1, \; 2
-  msg p.s(3) : Error : Syntax error in expression, ".word 1,  2"
-  exit 3
+  exit 0
+  object 424
 .word 1 + \; 2
-  msg p.s(3) : Error : Syntax error in expression, ".word 1 +  2"
-  exit 3
+  exit 0
+  object 420
   nop
   exit 0
   object 420
@@ -567,22 +566,20 @@ li $2, \; 1
   exit 0
   object 420
  \; /**/ nop
-  msg p.s(3) : Error : Syntax Error, "  nop"
-  exit 3
+  exit 0
+  object 420
 a: \; .word 1
-  msg p.s(3) : Error : Unexpected text at end of line, "a:  .word 1"
-  exit 3
+  exit 0
+  object 436
 .if 1 \; ;.endif
   exit 0
   object 352
  \; .if 0;nop;.endif
-  msg p.s(3) : Error : Syntax Error, "  .if 0"
-  msg p.s(5) : Error : Unexpected .endif, ".endif"
-  exit 3
+  exit 0
+  object 352
 .if 0; \; foo;.endif
-  msg p.s(4) : Error : Syntax Error, "  foo"
-  exit 3
+  exit 0
+  object 352
 .macro m; \; nop;.endm;m
-  msg p.s(4) : Error : Syntax Error, "  nop"
-  msg   in macro called from p.s(6)
-  exit 3
+  exit 0
+  object 420

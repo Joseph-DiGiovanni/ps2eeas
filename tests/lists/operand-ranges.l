@@ -275,7 +275,7 @@ vlqi.xyzw $vf1,0x10000000000000000
   msg p.s(2) : Error : Illegal addressing mode, "vlqi.xyzw"
   exit 3
 vilwr.x $vi1,('abcdefghi')
-  msg p.s(2) : Error : Missing / misplaced ')' in expression, "vilwr.x"
+  msg p.s(2) : Error : Illegal addressing mode, "vilwr.x"
   exit 3
 vadd.xyz $vf1,$vf2,'abcdefghi'
   msg p.s(2) : Error : Illegal addressing mode, "vadd.xyz"

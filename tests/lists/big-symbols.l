@@ -47,8 +47,8 @@ dli $2,x;x=0x123456789abcdef0123
   exit 0
   object 436
 .dword x;x='abcdefghi'
-  exit 0
-  object 428
+  msg p.s(2) : Error : Value out of range, "x='abcdefghi'"
+  exit 3
 .octa -x;x=0xffffffffffffffff
   exit 0
   object 436

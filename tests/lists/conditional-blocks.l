@@ -30,8 +30,8 @@
   msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .if 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line, ".if 'a'"
-  exit 3
+  exit 0
+  object 424
 .if 1.5;.word 1;.else;.word 2;.endif;.word 3
   msg p.s(2) : Error : Constant integer expression required, ".if 1.5"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -98,8 +98,8 @@
   msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifeq 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line, ".ifeq 'a'"
-  exit 3
+  exit 0
+  object 424
 .ifeq 1.5;.word 1;.else;.word 2;.endif;.word 3
   msg p.s(2) : Error : Constant integer expression required, ".ifeq 1.5"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -166,8 +166,8 @@
   msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifne 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line, ".ifne 'a'"
-  exit 3
+  exit 0
+  object 424
 .ifne 1.5;.word 1;.else;.word 2;.endif;.word 3
   msg p.s(2) : Error : Constant integer expression required, ".ifne 1.5"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -234,8 +234,8 @@
   msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .iflt 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line, ".iflt 'a'"
-  exit 3
+  exit 0
+  object 424
 .iflt 1.5;.word 1;.else;.word 2;.endif;.word 3
   msg p.s(2) : Error : Constant integer expression required, ".iflt 1.5"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -302,8 +302,8 @@
   msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifle 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line, ".ifle 'a'"
-  exit 3
+  exit 0
+  object 424
 .ifle 1.5;.word 1;.else;.word 2;.endif;.word 3
   msg p.s(2) : Error : Constant integer expression required, ".ifle 1.5"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -370,8 +370,8 @@
   msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifgt 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line, ".ifgt 'a'"
-  exit 3
+  exit 0
+  object 424
 .ifgt 1.5;.word 1;.else;.word 2;.endif;.word 3
   msg p.s(2) : Error : Constant integer expression required, ".ifgt 1.5"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -438,8 +438,8 @@
   msg p.s(6) : Error : Unexpected .endif, ".endif"
   exit 3
 .ifge 'a';.word 1;.else;.word 2;.endif;.word 3
-  msg p.s(2) : Error : Unexpected text at end of line, ".ifge 'a'"
-  exit 3
+  exit 0
+  object 424
 .ifge 1.5;.word 1;.else;.word 2;.endif;.word 3
   msg p.s(2) : Error : Constant integer expression required, ".ifge 1.5"
   msg p.s(4) : Error : Unexpected .else, ".else"
@@ -2237,8 +2237,8 @@ L1:;nop;L2:;.if L2-L1;.word 1;.endif
   msg p.s(2) : Error : Unexpected text at end of line, ".if 1,"
   exit 3
 .if 'ab';.word 1;.endif
-  msg p.s(2) : Error : Unexpected text at end of line, ".if 'ab'"
-  exit 3
+  exit 0
+  object 420
 .if 0x100000000;.word 1;.endif
   exit 0
   object 352

@@ -46,14 +46,17 @@
   msg p.s(4) : Error : Instruction is not allowed in a delay slot, "eret"
   exit 3
 .word 'b\
+  msg p.s(2) : Warning : Unknown escape sequence in string, ".word 'b\"
   exit 0
   object 420
 .octa 'abc\
-  msg p.s(3) : Error : Unexpected text at end of line, ".octa 'abc"
-  exit 3
+  msg p.s(2) : Warning : Unknown escape sequence in string, ".octa 'abc\"
+  exit 0
+  object 436
 nop;.word 'ab\;nop
-  msg p.s(4) : Error : Unexpected text at end of line, ".word 'abnop"
-  exit 3
+  msg p.s(3) : Warning : Unknown escape sequence in string, ".word 'ab\"
+  exit 0
+  object 428
 teq $2,$3,-%lo(0xffffffffffffffff)
   exit 0
   object 420

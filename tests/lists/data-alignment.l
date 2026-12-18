@@ -35,7 +35,7 @@
   msg p.s(2) : Error : Value out of range, ".byte -129,1+*2"
   exit 3
 .byte 'abcdefghi',1+*2
-  msg p.s(2) : Error : Unexpected text at end of line, ".byte 'abcdefghi',1+*2"
+  msg p.s(2) : Error : Value out of range, ".byte 'abcdefghi',1+*2"
   exit 3
 .byte 256 x
   msg p.s(2) : Error : Value out of range, ".byte 256 x"

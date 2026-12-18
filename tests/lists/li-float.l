@@ -50,8 +50,8 @@ li.s $f4,inf
   msg p.s(2) : Error : Operand must be a constant, "li.s"
   exit 3
 li.s $f4,'a'
-  msg p.s(2) : Error : Unexpected text at end of line, "li.s"
-  exit 3
+  exit 0
+  object 424
 li.s $f2,1+1
   exit 0
   object 424

@@ -567,16 +567,16 @@ L:;.dword L+0x100000000
   msg p.s(2) : Error : Value out of range, ".dword bar+1.5e10"
   exit 3
 .dword bar+'abcdefghi'
-  msg p.s(2) : Error : Unexpected text at end of line, ".dword bar+'abcdefghi'"
+  msg p.s(2) : Error : Value out of range, ".dword bar+'abcdefghi'"
   exit 3
 .dword bar+'abcdefgh'
-  msg p.s(2) : Error : Unexpected text at end of line, ".dword bar+'abcdefgh'"
+  msg p.s(2) : Error : Value out of range, ".dword bar+'abcdefgh'"
   exit 3
 .dword bar+'abcde'
-  msg p.s(2) : Error : Unexpected text at end of line, ".dword bar+'abcde'"
+  msg p.s(2) : Error : Value out of range, ".dword bar+'abcde'"
   exit 3
 .word bar+'abcde'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word bar+'abcde'"
+  msg p.s(2) : Error : Value out of range, ".word bar+'abcde'"
   exit 3
 .dword bar+0x100000000-0x100000000
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
@@ -657,8 +657,8 @@ L:;.dword L+0x100000000
   exit 0
   object 420
 .word 0*x|'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".word 0*x|'a'"
-  exit 3
+  exit 0
+  object 436
 .word 0*%hi(x)
   exit 0
   object 436
@@ -693,11 +693,11 @@ L:;.dword L+0x100000000
   exit 0
   object 436
 .half 0*%hi(x)|'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".half 0*%hi(x)|'a'"
-  exit 3
+  exit 0
+  object 436
 .half 1.5,%hi(!0x1f) * %hi(x)|'a',+255
-  msg p.s(2) : Error : Unexpected text at end of line, ".half 1.5,%hi(!0x1f) * %hi(x)|'a',+255"
-  exit 3
+  exit 0
+  object 440
 .word 0*%hi(x);x=0x12345678
   exit 0
   object 420

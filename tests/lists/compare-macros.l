@@ -166,7 +166,7 @@ sle $2,$3,0x12345
   exit 0
   object 428
 seq $2,$3,'abcdefghi'
-  msg p.s(2) : Error : Unexpected text at end of line, "seq $2,$3,'abcdefghi'"
+  msg p.s(2) : Error : Value out of range, "seq $2,$3,'abcdefghi'"
   exit 3
 dseq $2,$3,x
   msg p.s(2) : Error : Unrecognised opcode "dseq", "dseq $2,$3,x"

@@ -149,8 +149,8 @@
   exit 0
   object 432
 .lcomm x,4;x='abcdefghi';.word x
-  exit 0
-  object 496
+  msg p.s(4) : Error : Value out of range, ".word x"
+  exit 3
 .lcomm x,4;x='abcd'
   exit 0
   object 432

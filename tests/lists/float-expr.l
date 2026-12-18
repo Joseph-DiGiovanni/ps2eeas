@@ -86,8 +86,8 @@
   exit 0
   object 420
 .float 'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".float 'a'"
-  exit 3
+  exit 0
+  object 420
 .float %101
   exit 0
   object 420

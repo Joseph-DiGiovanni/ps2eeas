@@ -550,7 +550,7 @@ mtsah $3,0x100000000 x
   msg p.s(2) : Error : Value out of range, "mtsah $3,0x100000000 x"
   exit 3
 mtsah $3,'abcdefghi' x
-  msg p.s(2) : Error : Unexpected text at end of line, "mtsah $3,'abcdefghi' x"
+  msg p.s(2) : Error : Value out of range, "mtsah $3,'abcdefghi' x"
   exit 3
 mtsah $3,1.5 x
   msg p.s(2) : Error : Unexpected text at end of line, "mtsah $3,1.5 x"
@@ -907,7 +907,7 @@ mtsah $3,%hi(bar)($4)
   msg p.s(3) : Error : Could not pair all HI relocs with LOs, "andi $4,$3,%hi(bar)"
   exit 3
 .set nomacro;andi $4,$3,'abcdefghi' x
-  msg p.s(3) : Error : Unexpected text at end of line, "andi $4,$3,'abcdefghi' x"
+  msg p.s(3) : Error : Value out of range, "andi $4,$3,'abcdefghi' x"
   exit 3
 .set nomacro;ori $4,$3,0x10000
   msg p.s(3) : Error : Value out of range, "ori $4,$3,0x10000"
@@ -970,7 +970,7 @@ mtsah $3,%hi(bar)($4)
   msg p.s(3) : Error : Could not pair all HI relocs with LOs, "sltiu $4,$3,%hi(bar)"
   exit 3
 .set nomacro;sltiu $4,$3,'abcdefghi' x
-  msg p.s(3) : Error : Unexpected text at end of line, "sltiu $4,$3,'abcdefghi' x"
+  msg p.s(3) : Error : Value out of range, "sltiu $4,$3,'abcdefghi' x"
   exit 3
 .set nomacro;li $4,0x10000
   exit 0
@@ -1105,7 +1105,7 @@ mtsah $3,%hi(bar)($4)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format
   exit 3
 .set nomacro;lw $4,'abcdefghi' x
-  msg p.s(3) : Error : Unexpected text at end of line, "lw $4,'abcdefghi' x"
+  msg p.s(3) : Error : Value out of range, "lw $4,'abcdefghi' x"
   exit 3
 .set nomacro;la $4,0x10000
   msg p.s(3) : Error : Macro expansion is disabled, "la $4,0x10000"
@@ -1495,8 +1495,8 @@ lqc2 $vf1,-1,2($3)
   msg p.s(2) : Error : Unexpected text at end of line, "lqc2 $vf1,-1,2($3)"
   exit 3
 lqc2 $vf1,'a,b'
-  msg p.s(2) : Error : Unexpected text at end of line, "lqc2 $vf1,'a,b'"
-  exit 3
+  exit 0
+  object 424
 lqc2 $vf1,0x10000,5
   msg p.s(2) : Error : Unexpected text at end of line, "lqc2 $vf1,0x10000,5"
   exit 3
@@ -1555,8 +1555,8 @@ sqc2 $vf1,-1,2($3)
   msg p.s(2) : Error : Unexpected text at end of line, "sqc2 $vf1,-1,2($3)"
   exit 3
 sqc2 $vf1,'a,b'
-  msg p.s(2) : Error : Unexpected text at end of line, "sqc2 $vf1,'a,b'"
-  exit 3
+  exit 0
+  object 424
 sqc2 $vf1,0x10000,5
   msg p.s(2) : Error : Unexpected text at end of line, "sqc2 $vf1,0x10000,5"
   exit 3

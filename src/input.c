@@ -311,15 +311,15 @@ static void read_marker(struct frame *f)
    A line goes on in the next one, with nothing between them, when it
    ends inside a double-quoted string, or in a backslash outside
    strings and comments (which is dropped); after the last newline of
-   the file that is an empty line.  A single quote opens no string.
-   Where each later line
-   starts is kept so that a statement can be given the line it ends
-   on.  Returns 0 at the end of the file. */
+   the file that is an empty line.  A single-quoted string has no
+   escapes and ends at the end of its line.  Where each later line
+   starts is kept so that a statement can be given the line it ends on.
+   Returns 0 at the end of the file. */
 static int read_line(struct frame *f)
 {
     struct file *file = f->file;
     struct buf b;
-    int in_dq = 0;
+    int in_dq = 0, blank = 0;
     if (!file->data[f->pos])
         return 0;
     f->empty = (char_kind[(unsigned char)file->data[f->pos]] & CHAR_NEWLINE) != 0;
@@ -335,7 +335,7 @@ static int read_line(struct frame *f)
         f->pos += strcspn(file->data + f->pos, "\r\n");
     for (;;) {
         const char *s = file->data + f->pos, *end = s + strcspn(s, "\r\n");
-        int blank = 0, joined = 0;
+        int joined = 0, in_sq = 0;
         f->next++;
         buf_reserve(&b, (size_t)(end - s) + 1);
         for (; s < end; s++) {
@@ -354,6 +354,11 @@ static int read_line(struct frame *f)
                     in_dq = 0;
                 continue;
             }
+            if (in_sq) {
+                b.p[b.len++] = (unsigned char)*s;
+                in_sq = *s != '\'';
+                continue;
+            }
             if (*s == '#')
                 break;
             if (*s == '/' && s + 1 < end && s[1] == '*') {
@@ -367,9 +372,11 @@ static int read_line(struct frame *f)
                 blank = 1;
                 continue;
             }
-            blank = 0;
             joined = *s == '\\' && s + 1 == end;
+            /* Blanks on both sides of a joint are one too. */
+            blank = blank && joined;
             in_dq = *s == '"';
+            in_sq = *s == '\'';
             if (!joined)
                 b.p[b.len++] = (unsigned char)*s;
         }
@@ -413,15 +420,20 @@ static void statement_room(size_t n)
 static const char *split_statement(struct frame *f, size_t *len)
 {
     const char *s = f->buf + f->rest, *p;
-    int in_dq = 0, i;
+    int in_dq = 0, in_sq = 0, i;
     for (p = s; *p; p++) {
         if (in_dq) {
             if (*p == '\\' && p[1])
                 p++;
             else if (*p == '"')
                 in_dq = 0;
+        } else if (in_sq) {
+            if (*p == '\'')
+                in_sq = 0;
         } else if (*p == '"') {
             in_dq = 1;
+        } else if (*p == '\'') {
+            in_sq = 1;
         } else if (*p == ';') {
             break;
         }
@@ -601,15 +613,15 @@ static size_t statement_add(size_t len, const char *s, size_t n)
 }
 
 /* Make the current statement of the N characters at RAW, with the names
-   after a backslash replaced if SUBST and one blank dropped from its
-   end.  A variable that is the character ending a text ends the
-   statement, but what comes after it is written too. */
+   after a backslash replaced if SUBST, but in single quotes, and one
+   blank dropped from its end.  A variable that is the character ending
+   a text ends the statement, but what comes after it is written too. */
 static void make_statement(const char *raw, size_t n, int subst)
 {
     const struct frame *f = top();
     const char *s = raw, *end = raw + n, *stop = raw;
     size_t len = 0;
-    int in_dq = 0, line = 0;
+    int in_dq = 0, in_sq = 0, line = 0;
     if (raw == statement) {
         len = n;
     } else if (!subst || !memchr(raw, '\\', n)) {
@@ -621,9 +633,11 @@ static void make_statement(const char *raw, size_t n, int subst)
             /* The end of the line that S is in, of those joined. */
             while (stop <= s)
                 stop = line < f->nbreaks ? f->buf + f->breaks[line++] : end;
-            if (*s != '\\') {
-                if (*s == '"')
+            if (*s != '\\' || in_sq) {
+                if (*s == '"' && !in_sq)
                     in_dq = !in_dq;
+                else if (*s == '\'' && !in_dq)
+                    in_sq = !in_sq;
                 len = statement_add(len, s++, 1);
             } else if (in_dq && s + 1 < stop && (s[1] == '\\' || s[1] == '"')) {
                 len = statement_add(len, s, 2);

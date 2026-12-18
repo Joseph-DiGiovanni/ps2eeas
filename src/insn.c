@@ -348,10 +348,7 @@ static void read_item(const char *s, const char *e, struct item *it, int vu0_reg
     }
 }
 
-/* Split ARGS into operands at commas outside parentheses, strings and
-   character constants (a single quote and the one character, or the
-   backslash and character, after it, even where that is the end of the
-   statement: see read_chars). */
+/* Split ARGS into operands at commas outside parentheses and strings. */
 static int read_items(const char *args, struct item *it, int max)
 {
     const char *p = args, *start;
@@ -363,18 +360,17 @@ static int read_items(const char *args, struct item *it, int max)
     /* The first operand's blanks are its own. */
     p = start = args;
     for (;; p++) {
-        /* A string left open runs to the end, ending the operand. */
+        /* A string left open runs to the end, ending the operand, or
+           past it after a backslash (expr.c, read_chars). */
         if (quote && *p) {
-            if (*p == '\\' && p[1])
+            if (*p == '\\')
                 p++;
             else if (*p == quote)
                 quote = 0;
             continue;
         }
-        if (*p == '"') {
+        if (*p == '"' || *p == '\'') {
             quote = *p;
-        } else if (*p == '\'') {
-            p += p[1] == '\\' ? 2 : 1;
         } else if (*p == '(') {
             depth++;
         } else if (*p == ')') {

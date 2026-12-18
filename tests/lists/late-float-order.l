@@ -200,10 +200,10 @@ li $2,7>>(0.0*x)
   msg p.s(2) : Error : Shift count must be an integer, ".word 7>>(0.0*(1+x))"
   exit 3
 .word 7>>(0.0*'a')
-  msg p.s(2) : Error : Missing / misplaced ')' in expression, ".word 7>>(0.0*'a')"
+  msg p.s(2) : Error : Shift count must be an integer, ".word 7>>(0.0*'a')"
   exit 3
 .word 7>>(0.0*'abcdefghi')
-  msg p.s(2) : Error : Missing / misplaced ')' in expression, ".word 7>>(0.0*'abcdefghi')"
+  msg p.s(2) : Error : Shift count must be an integer, ".word 7>>(0.0*'abcdefghi')"
   exit 3
 .word 7>>(0*0.0)
   exit 0
@@ -291,7 +291,8 @@ x=7>>(y*0.0)
   msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .dword y - +0xffff8000,31|(.)*'a'>'ab','a'>1
-  msg p.s(2) : Error : Unexpected text at end of line, ".dword y - +0xffff8000,31|(.)*'a'>'ab','a'>1"
+  msg p.s(2) : Error : Value out of range, ".dword y - +0xffff8000,31|(.)*'a'>'ab','a'>1"
+  msg p.s(2) : Error : Required relocation can't be represented in ELF format
   exit 3
 .word bar+0x123456789,%hi(x)*2
   msg p.s(2) : Error : Value out of range, ".word bar+0x123456789,%hi(x)*2"

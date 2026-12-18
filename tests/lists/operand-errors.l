@@ -80,29 +80,29 @@ rol $2,$3,x y
   msg p.s(2) : Error : Operand must be constant, "rol $2,$3,x y"
   exit 3
 li $2,'abcdefghi'
-  msg p.s(2) : Error : Unexpected text at end of line, "li $2,'abcdefghi'"
+  msg p.s(2) : Error : Value out of range, "li $2,'abcdefghi'"
   exit 3
 addiu $2,$3,'abcdefghij'
-  msg p.s(2) : Error : Unexpected text at end of line, "addiu $2,$3,'abcdefghij'"
+  msg p.s(2) : Error : Value out of range, "addiu $2,$3,'abcdefghij'"
   exit 3
 ori $2,$3,'abcdefghi'
-  msg p.s(2) : Error : Unexpected text at end of line, "ori $2,$3,'abcdefghi'"
+  msg p.s(2) : Error : Value out of range, "ori $2,$3,'abcdefghi'"
   exit 3
 syscall 'abcdefghi'
-  msg p.s(2) : Error : Unexpected text at end of line, "syscall 'abcdefghi'"
+  msg p.s(2) : Error : Value out of range, "syscall 'abcdefghi'"
   exit 3
 sll $2,$3,'abcdefghi'
-  msg p.s(2) : Error : Illegal operand value, "sll $2,$3,'abcdefghi'"
+  msg p.s(2) : Error : Value out of range, "sll $2,$3,'abcdefghi'"
   exit 3
 la $2,'abcdefghi'
-  msg p.s(2) : Error : Unexpected text at end of line, "la $2,'abcdefghi'"
+  msg p.s(2) : Error : Value out of range, "la $2,'abcdefghi'"
   exit 3
 li $2,'abcdefghi' x
-  msg p.s(2) : Error : Unexpected text at end of line, "li $2,'abcdefghi' x"
+  msg p.s(2) : Error : Value out of range, "li $2,'abcdefghi' x"
   exit 3
 dli $2,'abcdefghi'
-  msg p.s(2) : Error : Unexpected text at end of line, "dli $2,'abcdefghi'"
+  msg p.s(2) : Error : Value out of range, "dli $2,'abcdefghi'"
   exit 3
 teq $2,'abcdefghi'
-  msg p.s(2) : Error : Unexpected text at end of line, "teq $2,'abcdefghi'"
-  exit 3
+  exit 0
+  object 420

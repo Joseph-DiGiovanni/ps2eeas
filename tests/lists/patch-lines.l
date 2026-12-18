@@ -413,11 +413,11 @@ b:;.dword d-k;a:;.data;d:;.text;k=1;L1 = foo<<!'ab'
   msg p.s(3) : Error : Failed to evaluate "L1", "L1 = foo<<!'ab'"
   exit 3
 .byte L1 >> 'ab'*-0x8000,63 > 31*1f;x:;.equ x,!y;L1 = 1e10*'a' ^ 32 & 0x100000000
-  msg p.s(2) : Error : Unexpected text at end of line, ".byte L1 >> 'ab'*-0x8000,63 > 31*1f"
+  msg p.s(2) : Error : Failed to evaluate "x", "L1 = 1e10*'a' ^ 32 & 0x100000000"
   exit 3
 .byte L1 >> 2;L1 = 1e10*'a' ^ 32 & 0x100000000
-  msg p.s(2) : Error : Can only shift integer values, "L1 = 1e10*'a' ^ 32 & 0x100000000"
-  exit 3
+  exit 0
+  object 420
 .byte L1 >> 2;L1 = 1e10*'a' ^ 32
   msg p.s(2) : Error : Can only shift integer values, "L1 = 1e10*'a' ^ 32"
   exit 3
@@ -620,14 +620,14 @@ x=!y
   msg p.s(2) : Error : Can only shift integer values, ".word (1.5*0x10000000000000000) >> 2"
   exit 3
 .dword 1e10*'a' ^ 32 & 0x100000000
-  msg p.s(2) : Error : Unexpected text at end of line, ".dword 1e10*'a' ^ 32 & 0x100000000"
-  exit 3
+  exit 0
+  object 428
 .dword 1e10*'a' ^ 32
-  msg p.s(2) : Error : Unexpected text at end of line, ".dword 1e10*'a' ^ 32"
-  exit 3
+  exit 0
+  object 428
 .dword 1e10*'a'
-  msg p.s(2) : Error : Unexpected text at end of line, ".dword 1e10*'a'"
-  exit 3
+  exit 0
+  object 428
 .dword L1;L1 = 1e10*'a' ^ 32 & 0x100000000
   exit 0
   object 428

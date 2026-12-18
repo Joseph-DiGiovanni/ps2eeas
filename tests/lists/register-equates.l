@@ -838,8 +838,8 @@ x=$3;lw $2,x+4($4)
   msg p.s(3) : Error : Required relocation can't be represented in ELF format, "lw $2,x+4($4)"
   exit 3
 x=$3;li $2,'x'
-  msg p.s(3) : Error : Unexpected text at end of line, "li $2,'x'"
-  exit 3
+  exit 0
+  object 420
 x=$3;.ascii "x"
   exit 0
   object 420

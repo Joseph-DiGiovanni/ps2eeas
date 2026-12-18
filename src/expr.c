@@ -434,26 +434,16 @@ static i128 char_value(int c)
     return i128_from_u64((uint32_t)(int32_t)(signed char)(unsigned char)c);
 }
 
-/* A character constant.  A single quote takes the one character after
-   it, or one escape sequence (those of strings, text_escape), and no
-   closing quote: "'a" is 97 and "''" the quote itself.  At the end of
-   a statement that character is the NUL, and what is read on is what
-   the statements before left behind it (input.c).  The
-   characters of "..." make the constant, the first the most
-   significant: a doubled quote stands for the quote, a backslash is a
-   character as any other, and a constant left open takes the rest of
-   the text. */
+/* A character constant: the characters of '...' or "...", the first
+   the most significant.  A doubled quote stands for the quote; the
+   escapes are those of strings (text_escape).  A constant left open
+   takes the rest of the text.  A backslash ending the text escapes the
+   end itself, an unknown escape for a character 0, and the constant goes
+   on in what the statements before left there (input.c). */
 static struct expr *read_chars(const char **p, char quote)
 {
     const char *s = *p + 1;
     i128 n = {0, 0};
-    if (quote == '\'') {
-        int c = (unsigned char)*s++;
-        if (c == '\\' && (c = text_escape(&s)) < 0)
-            return syntax("Missing hex digits in escape sequence in string");
-        *p = s;
-        return const_node(char_value(c));
-    }
     for (;;) {
         int c = (unsigned char)*s;
         if (!c)
@@ -463,6 +453,10 @@ static struct expr *read_chars(const char **p, char quote)
             if (*s != quote)
                 break;
             s++;
+        } else if (c == '\\') {
+            c = text_escape(&s);
+            if (c < 0)
+                return syntax("Missing hex digits in escape sequence in string");
         }
         /* Each character is shifted in as a signed byte widened to an
            unsigned 32-bit word, so a byte of 0x80 or more adds a carry

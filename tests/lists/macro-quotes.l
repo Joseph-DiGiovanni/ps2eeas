@@ -58,7 +58,7 @@
   exit 3
 .macro m x,y;foo \x|\y|\2;.endm;m '"',c
   msg p.s(3) : Error : Unrecognised opcode "foo", "foo '"'|c|c"
-  msg   in macro called from p.s(6)
+  msg   in macro called from p.s(5)
   exit 3
 .macro m x,y;foo \x|\y|\2;.endm;m "a""b,c",d
   msg p.s(3) : Error : Unrecognised opcode "foo", "foo "a"|"b,c"|"b,c""

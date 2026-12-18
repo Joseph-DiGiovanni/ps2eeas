@@ -41,6 +41,7 @@
   msg p.s(2) : Error : Unexpected end of line in expression, ".stabs "abc\\"
   exit 3
 .stabn "a\w"
+  msg p.s(2) : Warning : Unknown escape sequence in string, ".stabn "a\w""
   msg p.s(2) : Error : Missing / misplaced comma, ".stabn "a\w""
   exit 3
 .ascii "a\w

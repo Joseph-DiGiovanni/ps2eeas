@@ -235,8 +235,10 @@ x=1;.word 1;y: .word 1;.data;.word y;.sbss;.word 1;.sdata;.word %hi(z)*2
   exit 3
   object 176
 .sbss;.double +1f,'ab'
-  msg p.s(3) : Error : Unexpected text at end of line, ".double +1f,'ab'"
+  msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".double +1f,'ab'"
+  msg p.s(3) : Error : Initialised data in bss section, ".double +1f,'ab'"
   exit 3
+  object 127
 .sbss;.double 1.5
   msg p.s(4) : Error : Initialised data in bss section, ".double 1.5"
   exit 3
@@ -262,17 +264,20 @@ x=1;.word 1;y: .word 1;.data;.word y;.sbss;.word 1;.sdata;.word %hi(z)*2
   msg p.s(3) : Error : Required relocation can't be represented in ELF format, "nop"
   exit 3
 .sbss;.double 'ab'
-  msg p.s(3) : Error : Unexpected text at end of line, ".double 'ab'"
+  msg p.s(4) : Error : Initialised data in bss section, ".double 'ab'"
   exit 3
+  object 105
 .sbss;.double 'ab';nop
-  msg p.s(3) : Error : Unexpected text at end of line, ".double 'ab'"
+  msg p.s(5) : Error : Initialised data in bss section, "nop"
   exit 3
+  object 105
 .sbss;.float x
   msg p.s(3) : Error : Required relocation can't be represented in ELF format, ".float x"
   exit 3
 .sbss;.float 'ab'
-  msg p.s(3) : Error : Unexpected text at end of line, ".float 'ab'"
+  msg p.s(4) : Error : Initialised data in bss section, ".float 'ab'"
   exit 3
+  object 105
 .sbss;.float 1;.word 2
   msg p.s(5) : Error : Initialised data in bss section, ".word 2"
   exit 3

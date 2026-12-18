@@ -1321,9 +1321,9 @@ y:;.extern y,0
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .bss, "y:"
   exit 3
 .extern y,'abcdefghi';.extern y,9;y:
-  msg p.s(2) : Error : Unexpected text at end of line, ".extern y,'abcdefghi'"
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .bss, "y:"
-  exit 3
+  exit 0
+  object 368
 .extern y,0x123456789abcdef0123;.extern y,9;y:
   msg p.s(4) : Warning : Symbol y previously assumed to be in section .sbss, "y:"
   exit 0
