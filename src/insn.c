@@ -951,7 +951,8 @@ static int known_place(const struct value *v, struct section *s, uint32_t *at)
         *at = (uint32_t)v->i.lo;
         return 1;
     }
-    if (v->kind == V_SYM && v->form == F_SYM && v->sym->kind == SYM_LABEL && v->sym->sect == s) {
+    if (v->kind == V_SYM && v->form == F_SYM && v->sym->kind == SYM_LABEL && v->sym->sect == s &&
+        !v->sym->weak) {
         *at = (uint32_t)value_addend(v).lo + v->sym->value;
         return 1;
     }
@@ -1232,7 +1233,7 @@ void pad_short_loop(const struct value *target)
     if (target->kind == V_SECT && target->sect == s)
         at = (uint32_t)target->i.lo;    /* a place such as ".-4" */
     else if (target->kind == V_SYM && !target->offset &&
-             target->sym->kind == SYM_LABEL && target->sym->sect == s)
+             target->sym->kind == SYM_LABEL && target->sym->sect == s && !target->sym->weak)
         at = target->sym->value;
     else
         return;

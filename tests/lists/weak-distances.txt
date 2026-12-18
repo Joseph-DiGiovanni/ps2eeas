@@ -1,0 +1,102 @@
+.weak $L1;bgeu $16,sp,1b;beql $6,3,$L1;$L1:nop
+.weak $L1;beql $6,3,$L1;$L1:nop
+.weak $L1;b $L1;$L1:nop
+.weak $L1;b $L1
+.weak $L1;$L1:nop;b $L1
+.weak $L1;$L1:nop;j $L1
+.weak $L1;j $L1;$L1:nop
+.weak $L1;.word $L1;$L1:nop
+.weak $L1;lw $2,$L1;$L1:nop
+.weak L1;b L1;L1:nop
+.weak L1;L1:b L1
+.weak $L1;b 1b;b $L1;$L1:nop
+b 1b;.weak $L1;b $L1;$L1:nop
+b 1b;b $L1;$L1:nop
+b 1f;b x;$L1:nop
+b 1f;b x;b y
+b 1f;.weak x;b x;x:nop
+b 1f;.globl x;b x;x:nop
+.word 1b;.weak $L1;b $L1;$L1:nop
+.word 1b;.weak $L1;j $L1;$L1:nop
+.word 1b;.weak $L1;.word $L1;$L1:nop
+.word 1b;.word $L1
+.weak $L1;.word $L1
+j 1b;.weak $L1;j $L1;$L1:nop
+.data;.weak $L1;.word $L1;$L1:nop;.text;b 1b
+.data;.weak $L1;.word $L1;$L1:nop
+.weak $L1;b $L1;$L1:nop;b 1b
+.weak $L1;b $L1;$L1:nop;.data;.word 1b
+L1:b L1;.weak L1
+b L1;L1:nop;.weak L1
+b L1;.weak L1;L1:nop
+.weak L1;b L1+4;L1:nop
+.weak L1;L1:nop;b L1+4
+.weak L1;L1:nop;x=L1;b x
+.weak x;L1:nop;x=L1;b x
+.weak x;b x;L1:nop;x=L1
+.weak L1;.globl L1;b L1;L1:nop
+.globl L1;.weak L1;b L1;L1:nop
+.weak L1;b L1;L1:nop;.globl L1
+.weakext L1;b L1;L1:nop
+.weak L1;bne $2,$3,L1;L1:nop
+.weak L1;bgt $2,$3,L1;L1:nop
+.weak L1;L1:nop;bgt $2,$3,L1
+.weak L1;L1:nop;nop;nop;nop;nop;nop;b L1
+.weak L1;.word L1-.;L1:nop
+.weak L1;L1:nop;.word L1-.
+.weak L1;L1:nop;.word .-L1
+.weak L1;L1:nop;2:.word 2b-L1
+.weak L1;L1:nop;2:nop;x=2b-L1;.word x
+.weak L1;.section .t2,"ax";b L1;L1:nop
+.weak L1;bc1f L1;L1:nop
+.weak L1;b L1;.data;L1:nop
+.weak f;.type f,@function;f:b f
+.ent f;.weak f;f:b f;.end f
+.weak L1;L1:nop;x=.-L1;.word x
+.weak L1;L1:nop;.word L1-L1
+.weak L1;.word L1-L1;L1:nop
+.weak L1;.word 2f-L1;L1:nop;2:
+.weak L1;.word L1-2f;L1:nop;2:
+.weak L1;.weak L2;.word L2-L1;L1:nop;L2:
+.weak L1;.weak L2;L1:nop;L2:.word L2-L1
+.weak L1;.word L2-L1;L1:nop;L2:
+.weak L1;L1:nop;L2:.word L2-L1
+.weak L1;L1:nop;L2:.word L1-L2
+.weak L1;x=L2-L1;L1:nop;L2:.word x
+L1:nop;L2:.word L2-L1;.weak L1
+.word L2-L1;L1:nop;L2:.weak L1
+.weak L1;L1:nop;.if .-L1;.byte 1;.endif
+.weak L1;L1:nop;L2:.if L2-L1;.byte 1;.endif
+.weak L1;L1:nop;.space .-L1
+.weak L1;L1:nop;.if .-L1==4;.endif
+.weak L1;L1:nop;L2:.space L2-L1
+.weak L1;L1:nop;.size L1,.-L1
+.weak L1;L1:nop;L2:.size L1,L2-L1
+.weak L1;.word L1-.-4;L1:nop
+.weak L1;L1:nop;li $2,.-L1
+.weak L1;L1:nop;li $2,L1-.
+.weak L1;L1:nop;addiu $2,$2,.-L1
+.globl L1;L1:nop;.word .-L1
+.weak L1;L1:nop;.byte .-L1
+.ent f;.weak f;f:nop;.size f,.-f;.end f
+.weak L1;L1:nop;b L1+0
+.weak L1;.weak L2;L1:nop;b L1;L2=L1;b L2
+.set nomacro;nop;.weak L1;L1:b L1
+.set nomacro;nop;.weak L1;L1:nop;nop;nop;nop;nop;b L1
+.set noreorder;.weak L1;L1:b L1;b L1
+.weak L1;L1:nop;x=x+1;.word x;b L1
+.weak L1;x=x+1;.word x;b L1;L1:nop
+.weak L1;L1:nop;.space 0x30000;b L1
+.weak L1;L1:nop;.if .-L1;.endif
+.weak L1;L1:nop;x=.-L1;L1=5
+.weak L1;L1:nop;x=.;.word x-L1
+.weak L1;L1:nop;x=.;.word L1-x
+.weak L1;L1:nop;x=.+4;.word x-L1
+.weak L1;L1:nop;.word .-L1+4
+.weak L1;L1:nop;.word .+4-L1
+.weak L1;L1:nop;.word .text-L1
+.weak L1;L1:nop;.word L1-.text
+.weak L1;L1:nop;1:.word 1b-L1
+.weak L1;L1:nop;1:.word L1-1b
+.weak L1;L1:nop;.word L1+4-.
+.weak L1;.data;.word L1-.;.text;L1:nop

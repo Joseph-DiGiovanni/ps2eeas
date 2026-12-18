@@ -468,8 +468,10 @@ static int place_in(const struct value *v, struct section *s, uint32_t *off)
         return 1;
     }
     /* A label with a constant added (even 0) is a symbol plus an
-       addend, which no branch is relocated against. */
-    if (v->kind == V_SYM && v->form == F_SYM && v->sym->kind == SYM_LABEL && v->sym->sect == s) {
+       addend, which no branch is relocated against, nor is a weak one a
+       place. */
+    if (v->kind == V_SYM && v->form == F_SYM && v->sym->kind == SYM_LABEL && v->sym->sect == s &&
+        !v->sym->weak) {
         *off = (uint32_t)value_addend(v).lo + v->sym->value;
         return 1;
     }

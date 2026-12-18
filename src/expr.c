@@ -1111,6 +1111,13 @@ static struct expr *add_into_sum(struct expr *t, struct expr *e, const struct va
     return t;
 }
 
+/* Is E a weak label?  "." is at no distance from one, though another
+   label is. */
+static int is_weak(const struct expr *e)
+{
+    return e->kind == N_SYM && definition(e->sym)->weak;
+}
+
 /* The operator E on two operands that are worked out: the expression it
    comes to, or NULL after an error. */
 static struct expr *binary(struct expr *e)
@@ -1179,7 +1186,8 @@ static struct expr *binary(struct expr *e)
                 return b;
             return move_place(e, a, i128_sub(a->i, y.i));
         }
-    } else if (op == '-' && !ca && place_of(a, &sa, &oa) && place_of(b, &sb, &ob) && sa == sb) {
+    } else if (op == '-' && !ca && place_of(a, &sa, &oa) && place_of(b, &sb, &ob) && sa == sb &&
+               !(a->kind == N_DOT && is_weak(b)) && !(b->kind == N_DOT && is_weak(a))) {
         /* The distance between two places in one section. */
         x = value_int32(0);
         x.i = i128_sub(oa, ob);
