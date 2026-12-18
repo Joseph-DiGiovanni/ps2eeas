@@ -49,7 +49,8 @@
   object 420
 .macro m a;.word \a;.endm;m a=
   msg p.s(3) : Error : Unexpected end of line in expression, ".word"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a;.word \a;.endm;m =1
   exit 0

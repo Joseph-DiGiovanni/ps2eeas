@@ -161,7 +161,8 @@
   exit 3
 .macro m a;.word \a;.endm;m
   msg p.s(3) : Error : Unexpected end of line in expression, ".word"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .irp x,a,b;.word \x\x;.endr
   exit 0
@@ -193,15 +194,19 @@
   exit 3
 .macro m;.word x y;.endm;.rept 2;m;.endr
   msg p.s(3) : Error : Unexpected text at end of line, ".word x y"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   msg p.s(3) : Error : Unexpected text at end of line, ".word x y"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m;.rept 2;.word x y;.endr;.endm;m
   msg p.s(4) : Error : Unexpected text at end of line, ".word x y"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   msg p.s(4) : Error : Unexpected text at end of line, ".word x y"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   exit 3
 .rept 2;.rept 2;.endr x;.endr y
   msg p.s(3) : Error : Unexpected text at end of line, ".endr x"
@@ -258,7 +263,8 @@
   object 436
 .macro m;.rept 2;.word 5;.endm;m;.word 1;.endr x;.word 2
   msg p.s(3) : Error : Unexpected text at end of line, ".endr x"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   msg p.s(8) : Error : Unexpected text at end of line, ".endr x"
   exit 3
 .irp x,5;.endr;.word \x
@@ -430,7 +436,8 @@
   object 436
 .macro m;.include "nofile";.word 1 x;.endm;m;.word 2 y
   msg p.s(3) : Error : Could not open file nofile, ".include "nofile""
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .ent f;.include "nofile"
   msg p.s(3) : Error : Could not open file nofile, ".include "nofile""

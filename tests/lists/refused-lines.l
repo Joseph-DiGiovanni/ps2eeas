@@ -52,10 +52,13 @@
   exit 3
 .macro x;.Macro y;.Endm;.endm;x;y
   msg p.s(3) : Error : Attempt to redefine y as a macro, ".macro y"
-  msg   in macro called from p.s(6)
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
+  msg   in macro called from...
+  msg p.s(6):
   msg p.s(8) : Error : Reached end of file in macro expansion, ".endm"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .if 0;.Endif;nop
   exit 0
@@ -241,10 +244,13 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   object 352
 .macro x;.Macro y;.endm;x;y 1
   msg p.s(3) : Error : Attempt to redefine y as a macro, ".macro y"
-  msg   in macro called from p.s(5)
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
+  msg   in macro called from...
+  msg p.s(5):
   msg p.s(7) : Error : Reached end of file in macro expansion, ".endm"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro x;.MACRO y;.ENDM;.ENDM;x;y 1
   exit 0
@@ -401,11 +407,13 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   exit 3
 .macro x;.endm$;.endm;x
   msg p.s(3) : Error : Unrecognised opcode ".endm$", ".endm$"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro x;.endmx;.endm;x
   msg p.s(3) : Error : Unrecognised opcode ".endmx", ".endmx"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro x;.endm,;.endm;x
   msg p.s(3) : Error : Unexpected text at end of line, ".endm,"
@@ -429,7 +437,8 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   exit 3
 .macro x;.ENDM5;.endm;x
   msg p.s(3) : Error : Unrecognised opcode ".endm5", ".endm5"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro x;.ENDM:;.endm;x
   msg p.s(3) : Error : Unexpected text at end of line, ".ENDM:"
@@ -445,7 +454,8 @@ addiu $5,$5,%lo(s-0.);s=0xffff
   exit 3
 .macro x;a b:.endm;.endm;x
   msg p.s(3) : Error : Unrecognised opcode "a", "a b:.endm"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .file 1 "a";j=w+4;x=x+4;.file 2
   msg p.s(5) : Error : Failed to evaluate "j", ".file 2"

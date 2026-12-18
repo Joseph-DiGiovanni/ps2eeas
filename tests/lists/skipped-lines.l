@@ -217,7 +217,8 @@ nop;.ent x;.end x;.ent x;nop;.end x;.globl x
   exit 3
 .macro m;:.macro z;.endm;.endm;m
   msg p.s(3) : Error : Syntax Error, ":.macro z"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .if 0;:.endif;.endif
   msg p.s(3) : Error : Syntax Error, ":.endif"

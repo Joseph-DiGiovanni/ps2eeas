@@ -167,15 +167,18 @@
   exit 3
 .macro m a;.section "\a";.endm;m a\
   msg p.s(3) : Error : Illegal section name specified, ".section "a""
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a;.section "\a";.endm;m a
   msg p.s(3) : Error : Illegal section name specified, ".section "a""
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a;.section \a;.endm;m a\
   msg p.s(3) : Error : Illegal section name specified, ".section a"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a;.section "\a;.endm;m a
   msg p.s(2) : Error : Unexpected end of file search for end of macro definition, ".section "\a.endmm a"

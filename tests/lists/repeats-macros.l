@@ -293,7 +293,8 @@ y=2;.rept y;.word 1;.endr
   object 420
 .macro m a;.word a;.endm;m 3
   msg p.s(3) : Error : Illegal use of macro parameter in expression, ".word a"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a,b;.word \a,\b;.endm;m 3,4
   exit 0
@@ -303,11 +304,13 @@ y=2;.rept y;.word 1;.endr
   object 424
 .macro m a,b;.word \a,\b;.endm;m 3 4
   msg p.s(3) : Error : Unexpected text at end of line, ".word 3 4,"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a,b;.word \a,\b;.endm;m 3
   msg p.s(3) : Error : Unexpected end of line in expression, ".word 3,"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a,b;.word \a+0,\b+0;.endm;m 3
   exit 0
@@ -332,7 +335,8 @@ y=2;.rept y;.word 1;.endr
   object 420
 .macro m;.word \0;.endm;m 3
   msg p.s(3) : Error : Unexpected end of line in expression, ".word"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m;.word \@;.endm;m;m
   exit 0
@@ -345,7 +349,8 @@ y=2;.rept y;.word 1;.endr
   object 496
 .macro m;.word \narg;.endm;m 3,4
   msg p.s(3) : Error : Syntax error in expression, ".word \narg"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a;.exitm;.word 1;.endm;m 1
   exit 0
@@ -450,34 +455,40 @@ y=2;.rept y;.word 1;.endr
   object 420
 .macro m;.word 1;nop x;.endm;m;m
   msg p.s(4) : Error : Unexpected text at end of line, "nop x"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   msg p.s(4) : Error : Unexpected text at end of line, "nop x"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   exit 3
 .macro m;.word 1;.endm;m;nop x
   msg p.s(6) : Error : Unexpected text at end of line, "nop x"
   exit 3
 .macro m;.word \a;.endm;m
   msg p.s(3) : Error : Syntax error in expression, ".word \a"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a;.word \a;.endm;m "1,2"
   exit 0
   object 420
 .macro m a;.word \a;.endm;m <1,2>
   msg p.s(3) : Error : Syntax error in expression, ".word <1"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a;.word \a;.endm;m (1,2)
   msg p.s(3) : Error : Missing / misplaced ')' in expression, ".word (1"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a;.ascii "\a";.endm;m xyz
   exit 0
   object 420
 .macro m a;.ascii "\a";.endm;m "xyz"
   msg p.s(3) : Error : Unexpected text at end of line, ".ascii ""xyz"""
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a;.word \a;.endm;m  5
   exit 0
@@ -487,7 +498,8 @@ y=2;.rept y;.word 1;.endr
   object 420
 .macro m a,b;.word \a;.word \b;.endm;m ,6
   msg p.s(3) : Error : Unexpected end of line in expression, ".word"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m a,a;.endm
   msg p.s(2) : Error : Parameter name a repeated, ".macro m a,a"
@@ -529,15 +541,18 @@ y=2;.rept y;.word 1;.endr
   object 420
 .macro m a;.word \ab;.endm;m 2
   msg p.s(3) : Error : Syntax error in expression, ".word \ab"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m ab;.word \a;.endm;m 2
   msg p.s(3) : Error : Syntax error in expression, ".word \a"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a;.word \A;.endm;m 2
   msg p.s(3) : Error : Syntax error in expression, ".word \A"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m;.word 1
   msg p.s(2) : Error : Unexpected end of file search for end of macro definition, ".word 1"
@@ -571,15 +586,19 @@ y=2;.rept y;.word 1;.endr
   object 424
 .macro m a;.ifb \a;.word 1;.endif;.endm;m
   msg p.s(3) : Error : Unrecognised opcode ".ifb", ".ifb"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   msg p.s(5) : Error : Unexpected .endif, ".endif"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   exit 3
 .macro m a;.ifnb \a;.word 1;.endif;.endm;m 1
   msg p.s(3) : Error : Unrecognised opcode ".ifnb", ".ifnb 1"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   msg p.s(5) : Error : Unexpected .endif, ".endif"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   exit 3
 .macro m;.word 1;.endm;x: m
   exit 0
@@ -589,7 +608,8 @@ y=2;.rept y;.word 1;.endr
   object 436
 .macro m;x:;.endm;m;m
   msg p.s(3) : Error : Label x multiply defined, "x:"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m;1:;.word 1b;.endm;m;m
   exit 0
@@ -645,7 +665,8 @@ x=3;.irp x,1;.word \x;.endr
   object 420
 .macro m,a;.word \a;.endm;m 1
   msg p.s(3) : Error : Unexpected end of line in expression, ".word"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m a b,c;.word \a,\b,\c;.endm;m 1,2,3
   exit 0
@@ -680,7 +701,8 @@ x=3;.irp x,1;.word \x;.endr
   object 420
 .macro m a;.word \a;.endm;m \a
   msg p.s(3) : Error : Syntax error in expression, ".word \a"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m;.word \9;.endm;m 1,2,3,4,5,6,7,8,9
   exit 0
@@ -705,9 +727,11 @@ x=3;.irp x,1;.word \x;.endr
   object 420
 .macro m a;.word \a;.endm;m;m 1;m
   msg p.s(3) : Error : Unexpected end of line in expression, ".word"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   msg p.s(3) : Error : Unexpected end of line in expression, ".word"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   exit 3
 .macro m;.word 1;.endm;M;m;mM
   msg p.s(7) : Error : Unrecognised opcode "mm", "mm"
@@ -736,7 +760,8 @@ x=3;.irp x,1;.word \x;.endr
   object 420
 .macro m a;.word \a;.endm;m.q 7
   msg p.s(3) : Error : Unexpected text at end of line, ".word .q 7"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro lw;.word 1;.endm;lw
   msg p.s(5) : Error : Unexpected end of line in expression, "lw"
@@ -800,25 +825,34 @@ x=3;.irp x,1;.word \x;.endr
   exit 3
 .macro m;nop x;.endm;m;.rept 2;m;.endr
   msg p.s(3) : Error : Unexpected text at end of line, "nop x"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   msg p.s(3) : Error : Unexpected text at end of line, "nop x"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   msg p.s(3) : Error : Unexpected text at end of line, "nop x"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   exit 3
 .macro m;.rept 2;nop x;.endr;.endm;m
   msg p.s(4) : Error : Unexpected text at end of line, "nop x"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   msg p.s(4) : Error : Unexpected text at end of line, "nop x"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   exit 3
 .macro m;nop x;.endm;.macro n;.rept 2;m;.endr;.endm;n
   msg p.s(3) : Error : Unexpected text at end of line, "nop x"
-  msg   in macro called from p.s(7)
-  msg   in macro called from p.s(10)
+  msg   in macro called from...
+  msg p.s(7):
+  msg   in macro called from...
+  msg p.s(10):
   msg p.s(3) : Error : Unexpected text at end of line, "nop x"
-  msg   in macro called from p.s(7)
-  msg   in macro called from p.s(10)
+  msg   in macro called from...
+  msg p.s(7):
+  msg   in macro called from...
+  msg p.s(10):
   exit 3
 .macro m;.word x;.endm;m
   exit 0
@@ -828,12 +862,14 @@ x=3;.irp x,1;.word \x;.endr
   object 428
 .macro m;.fail 600;.endm;m
   msg p.s(3) : Warning : .fail 600, ".fail 600"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 0
   object 352
 .macro m;.err;.endm;m
   msg p.s(3) : Error : .err directive, ".err"
-  msg   in macro called from p.s(5)
+  msg   in macro called from...
+  msg p.s(5):
   exit 3
 .macro m;.endm;.rept 2;.endm;.endr
   msg p.s(5) : Error : Not legal outside macro expansion, ".endm"

@@ -348,9 +348,11 @@
   exit 3
 .macro m2 a/*;*/ \; ,b;.word \a+\b;.endm;m2 5,6
   msg p.s(4) : Error : Syntax Error, " ,b"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   msg p.s(5) : Error : Syntax error in expression, ".word 5+\b"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   exit 3
 .macro m2/*;*/ \; .endm;.word 5;.endm;m2;.word 9
   msg p.s(6) : Error : Not legal outside macro expansion, ".endm"

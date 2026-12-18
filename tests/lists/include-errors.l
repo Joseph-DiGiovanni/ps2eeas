@@ -84,7 +84,8 @@ bad;.ifndef d;d=1;.include "p.s";.endif
   exit 3
 .macro x;.ifndef d;d=1;.include "p.s";.endif;.endm;x
   msg p.s(2) : Error : Attempt to redefine x as a macro, ".macro x"
-  msg   in macro called from p.s(8)
+  msg   in macro called from...
+  msg p.s(8):
   exit 3
 .ifndef d;d=1;.include "P.S";.word 7;.endif;.word d
   exit 0

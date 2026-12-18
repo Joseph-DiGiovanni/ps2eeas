@@ -47,9 +47,11 @@
   msg z
   msg q
   msg p.s(3) : Error : Unexpected text at end of line, ".print "z"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   msg p.s(3) : Error : Unexpected text at end of line, ".print "z"
-  msg   in macro called from p.s(7)
+  msg   in macro called from...
+  msg p.s(7):
   exit 3
 .rept 2/*;*/.print "u"/*;*/.endr
   msg u

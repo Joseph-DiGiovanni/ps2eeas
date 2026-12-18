@@ -34,19 +34,23 @@
   object 352
 .macro .m;:q;.endm;.if 0;.m
   msg p.s(3) : Error : Syntax Error, ":q"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro .m;:q;.endm;.ifeqs ,a;.m
   msg p.s(3) : Error : Syntax Error, ":q"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m;:q;.endm;.if 0;m
   msg p.s(3) : Error : Syntax Error, ":q"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro m;:q;.endm;.ifeqs ,a;m
   msg p.s(3) : Error : Syntax Error, ":q"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro lw;:q;.endm;.if 0;lw
   exit 0
@@ -80,7 +84,8 @@
   object 352
 .macro .local;:q;.endm;.if 0;.local
   msg p.s(3) : Error : Syntax Error, ":q"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro .purgem;:q;.endm;.if 0;.purgem
   exit 0
@@ -112,9 +117,11 @@
   object 352
 .macro .shift;:q;.endm;.if 0;.shift
   msg p.s(3) : Error : Syntax Error, ":q"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
 .macro .vu;:q;.endm;.if 0;.vu
   msg p.s(3) : Error : Syntax Error, ":q"
-  msg   in macro called from p.s(6)
+  msg   in macro called from...
+  msg p.s(6):
   exit 3
