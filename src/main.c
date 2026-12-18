@@ -49,6 +49,7 @@ static const char *const help[] = {
     "--version            print version information",
     "--stdout             print error messages on stdout rather than stderr",
     "-W                   disable warnings",
+    "-Wdivbug-on          enable warnings about auto-padding of illegal div instructions",
     "-no-align            disable data auto-alignment",
     "-no-align-warn       disable data auto-alignment, but warn about mis-aligned data",
     "",
@@ -428,6 +429,8 @@ static int read_option(const char *w)
         }
     } else if (strcmp(w, "-W") == 0) {
         msg_disable_warnings();
+    } else if (strcmp(w, "-Wdivbug-on") == 0) {
+        /* Divides are left unpadded, so there is nothing to warn of. */
     } else if (strcmp(w, "-no-align") == 0) {
         opt.no_align = 1;
     } else if (strcmp(w, "-no-align-warn") == 0) {

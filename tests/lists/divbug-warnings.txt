@@ -1,5 +1,5 @@
-# -Wdivbug-on is no option of this version: each test is an error of
-# the command line.
+# -Wdivbug-on is accepted, and divides are not padded: nothing is said
+# of them.
 ## opt: -Wdivbug-on
 f:;div.s $f0,$f1,$f2
 f: div.s $f0,$f1,$f2
