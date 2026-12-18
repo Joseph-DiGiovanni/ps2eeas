@@ -69,7 +69,7 @@ x=y;.word x;y=5;.word x;y=6;.word x
   object 428
 x=y;y=5;.size x,4;y=6;.word x
   exit 0
-  object 420
+  object 436
 x=y;y=5;.word x;.globl x;y=6
   exit 0
   object 436
@@ -78,7 +78,7 @@ x=y;y=5;.word x;y=6;.globl x
   object 436
 x=y;y=5;.word x;y=6;.size x,8
   exit 0
-  object 420
+  object 436
 x=y;y=a;a:;.word x;y=b;b:;.word x
   exit 0
   object 524

@@ -33,7 +33,7 @@ a=b;.word a;.type a,@function;b=99
   object 436
 a=b;.word a;.size a,4;b=99
   exit 0
-  object 420
+  object 436
 a=b+1;.word a;.weak a;b=99
   exit 0
   object 436
