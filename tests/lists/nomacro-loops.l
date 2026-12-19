@@ -50,11 +50,11 @@ f: nop;bne $2,$0,f
   exit 0
   object 460
 .set nomacro;nop;f: div.s $f1,$f2,$f3
-  exit 0
-  object 440
+  msg p.s(5) : error: Macro expansion is disabled, "f: div.s"
+  exit 3
 .set nomacro;nop;nop;nop;nop;f: div.s $f1,$f2,$f3
-  exit 0
-  object 452
+  msg p.s(8) : error: Macro expansion is disabled, "f: div.s"
+  exit 3
 .set nomacro;nop;f: bgez $2,f
   msg p.s(5) : error: Macro expansion is disabled, "f: bgez $2,f"
   exit 3
@@ -77,14 +77,14 @@ c.lt.s $f1,$f2;.set nomacro;bc1t f;nop;f:
   exit 0
   object 452
 beq $2,$3,f;nop;.set nomacro;f: div.s $f1,$f2,$f3
-  exit 0
-  object 448
+  msg p.s(6) : error: Macro expansion is disabled, "f: div.s"
+  exit 3
 .set nomacro;beq $2,$3,f;nop;.set macro;f: div.s $f1,$f2,$f3
   exit 0
-  object 448
+  object 456
 .set nomacro;beq $2,$3,f;.set macro;nop;f: div.s $f1,$f2,$f3
   exit 0
-  object 448
+  object 456
 .set nomacro;f: nop;nop;.set macro;nop;bgez $2,f
   exit 0
   object 460
@@ -93,4 +93,4 @@ f: nop;.set nomacro;nop;.set macro;bgez $2,f
   object 460
 .set nomacro;.word 0;f: div.s $f1,$f2,$f3
   exit 0
-  object 440
+  object 448

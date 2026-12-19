@@ -1,6 +1,6 @@
-# Divides under .set nomacro, once an instruction has been made: their
-# operands and format are read as those of any instruction, and their
-# errors reported.
+# Under .set nomacro, once an instruction has been made, a divide that
+# would be padded is refused by its mnemonic, before its operands and
+# its format are looked at.
 .set nomacro;nop;f:;div.s $f0,$f1,$f2,$f3
 .set nomacro;nop;f:;div.s $f0,$f1,x
 .set nomacro;nop;f:;div.s $f0,$at,$f2

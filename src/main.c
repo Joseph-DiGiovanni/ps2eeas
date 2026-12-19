@@ -430,7 +430,7 @@ static int read_option(const char *w)
     } else if (strcmp(w, "-W") == 0) {
         msg_disable_warnings();
     } else if (strcmp(w, "-Wdivbug-on") == 0) {
-        /* Divides are left unpadded, so there is nothing to warn of. */
+        /* Padded divides are not reported. */
     } else if (strcmp(w, "-no-align") == 0) {
         opt.no_align = 1;
     } else if (strcmp(w, "-no-align-warn") == 0) {

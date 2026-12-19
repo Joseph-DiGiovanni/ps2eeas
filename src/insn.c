@@ -1036,6 +1036,30 @@ void insn_nomacro_on(void)
     made_in_nomacro = 0;
 }
 
+/* A divide is looked at by its mnemonic, before its operands: one that
+   would need nops in a delay slot is refused as an expansion, and so
+   is one that would get nops under .set nomacro once an instruction
+   has been made there.  Returns 1 if it is refused; else its nops are
+   put before it. */
+static int divide_refused(void)
+{
+    struct section *s = sect_cur();
+    enum divide_near near;
+    for (near = NEAR_LABEL; near <= NEAR_SYNC; near++) {
+        int pads = hazard_divide_padding(s, near);
+        if (pads && (slot_open || (st.nomacro && made_in_nomacro))) {
+            msg_error("%s", no_padding(slot_open));
+            return 1;
+        }
+        if (pads) {
+            asm_align(s, 2, 0);
+            hazard_pad(s, pads);
+        }
+        hazard_divide_done(near);
+    }
+    return 0;
+}
+
 void emit_delay_slot(uint32_t flags)
 {
     if (!(flags & OPF_DELAY))
@@ -1190,7 +1214,8 @@ static void assemble_row(const char *name, const struct opcode *row, struct item
     if (in_slot && (made_branch || reorder_nop || strcmp(name, "eret") == 0 ||
                     strcmp(name, "sync.l") == 0 || strcmp(name, "sync.p") == 0)) {
         drop(s, start, mark);
-        hazard_back();
+        if (!made_branch)
+            hazard_back_in_slot();
         msg_error("Instruction is not allowed in a delay slot");
         return;
     }
@@ -1507,6 +1532,7 @@ static void encode(const struct opcode *op, struct item *it)
                 return;
             }
             w |= n >> 2 | (n & 0x80000000u ? 0xc0000000u : 0);
+            hazard_jump();
             break;
         case TOK_TARGET_SYM:
             asm_whole_number(&x->v);
@@ -1710,7 +1736,12 @@ static const struct opcode *lookup_dotted(const char *mnemonic, char *name, size
         }
         snprintf(probe, sizeof probe, "%s.s", base);
         if (known(probe)) {
-            bad_suffix(end, "Illegal format specified");
+            /* A divide meets its hazards before its format is looked
+               at. */
+            suffix_read(end);
+            if ((strcmp(base, "div") != 0 && strcmp(base, "sqrt") != 0 &&
+                 strcmp(base, "rsqrt") != 0) || !divide_refused())
+                msg_error("Illegal format specified");
             return NULL;
         }
         /* "jal.l" is "jal .l". */
@@ -2175,6 +2206,17 @@ int insn_exists(const char *mnemonic, size_t len)
     return (dot && opcode_find(name, (size_t)(dot - name), &count)) || opcode_family(name);
 }
 
+/* The floating point and VU0 divides and square roots. */
+static int is_divide_name(const char *name)
+{
+    static const char *const names[] = { "div.s", "sqrt.s", "rsqrt.s", "vdiv", "vsqrt", "vrsqrt" };
+    size_t i;
+    for (i = 0; i < ARRAY_SIZE(names); i++)
+        if (name[0] == names[i][0] && strcmp(name, names[i]) == 0)
+            return 1;
+    return 0;
+}
+
 const char *insn_suffix_end(const char *p)
 {
     size_t len = word_length(p);
@@ -2300,6 +2342,9 @@ void insn_assemble(const char *mnemonic, size_t len, const char *args)
         msg_error("Assembler does not have AT register available");
         return;
     }
+    /* So is a divide that is to be padded where it may not be. */
+    if (is_divide_name(op->name) && divide_refused())
+        return;
     /* "." in an operand is where the instruction goes. */
     asm_align(sect_cur(), 2, 0);
     vu0_reading = op->group == GROUP_VU0 && op->name[0] == 'v' &&
