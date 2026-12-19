@@ -1,5 +1,5 @@
-# -Wdivbug-on is accepted, and divides are not padded: nothing is said
-# of them.
+# -Wdivbug-on: a divide that is padded says so, with the number of
+# nops and whether a label or a branch is too near.
 ## opt: -Wdivbug-on
 f:;div.s $f0,$f1,$f2
 f: div.s $f0,$f1,$f2

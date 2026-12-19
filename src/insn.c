@@ -1040,14 +1040,24 @@ void insn_nomacro_on(void)
    would need nops in a delay slot is refused as an expansion, and so
    is one that would get nops under .set nomacro once an instruction
    has been made there.  Returns 1 if it is refused; else its nops are
-   put before it. */
+   put before it.  With -Wdivbug-on one that is padded says so then, and
+   so does a refused one after a sync.p. */
 static int divide_refused(void)
 {
     struct section *s = sect_cur();
     enum divide_near near;
     for (near = NEAR_LABEL; near <= NEAR_SYNC; near++) {
         int pads = hazard_divide_padding(s, near);
-        if (pads && (slot_open || (st.nomacro && made_in_nomacro))) {
+        int refused = pads && (slot_open || (st.nomacro && made_in_nomacro));
+        if (pads && opt.divbug_warn) {
+            if (near == NEAR_SYNC)
+                msg_warning("DIV related opcode used after SYNC.P instruction - Added padding NOP");
+            else if (!refused)
+                msg_warning("DIV related opcode too near %s - Added %d padding NOP/s",
+                            near == NEAR_BRANCH ? "branch instruction" : "possible branch destination",
+                            pads);
+        }
+        if (refused) {
             msg_error("%s", no_padding(slot_open));
             return 1;
         }
