@@ -42,13 +42,13 @@ f: nop;bne $2,$0,f
   exit 3
 .set noreorder;.p2align 3;f: bgez $2,f;nop
   exit 0
-  object 468
+  object 460
 .set noreorder;.p2align 3;f: b f;nop
   exit 0
-  object 468
+  object 460
 .set noreorder;f: bgez $2,f;nop
   exit 0
-  object 460
+  object 456
 .set nomacro;nop;f: div.s $f1,$f2,$f3
   msg p.s(5) : error: Macro expansion is disabled, "f: div.s"
   exit 3
@@ -60,7 +60,7 @@ f: nop;bne $2,$0,f
   exit 3
 .set nomacro;nop;f: nop;.set macro;bgez $2,f
   exit 0
-  object 464
+  object 460
 f: nop;.set nomacro;bgez $2,f
   msg p.s(5) : error: Macro expansion is disabled, "bgez $2,f"
   exit 3
@@ -87,10 +87,10 @@ beq $2,$3,f;nop;.set nomacro;f: div.s $f1,$f2,$f3
   object 456
 .set nomacro;f: nop;nop;.set macro;nop;bgez $2,f
   exit 0
-  object 460
+  object 456
 f: nop;.set nomacro;nop;.set macro;bgez $2,f
   exit 0
-  object 460
+  object 456
 .set nomacro;.word 0;f: div.s $f1,$f2,$f3
   exit 0
   object 448

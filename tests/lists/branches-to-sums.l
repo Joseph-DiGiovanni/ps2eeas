@@ -229,22 +229,22 @@ y=ofs+1;.word 0,0,y+4;.word 0,0,q+0x100000000;x=1;ofs=x;nop;nop;j y+3
   exit 3
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x5;x=1;ofs=x;j y+3
   exit 0
-  object 540
+  object 536
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x5;x=1;ofs=x;nop;nop;j y+3
   exit 0
-  object 548
+  object 544
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x6;x=1;ofs=x;j y+3
   exit 0
-  object 536
+  object 532
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x6;x=1;ofs=x;nop;nop;j y+3
   exit 0
-  object 544
+  object 540
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x8;x=1;ofs=x;j y+3
   exit 0
-  object 528
+  object 524
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0x8;x=1;ofs=x;nop;nop;j y+3
   exit 0
-  object 536
+  object 532
 y=ofs+1;.word 0,0,y+4;.word 0,0,q+-0xa;x=1;ofs=x;j y+3
   exit 0
   object 520

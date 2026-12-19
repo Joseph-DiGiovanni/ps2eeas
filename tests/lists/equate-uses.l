@@ -114,7 +114,7 @@ x=y;y=a;a:;.word x;x=6
   object 492
 x=y;a:;y=a;b x;nop;y=8
   exit 0
-  object 460
+  object 456
 .data;a:;.word 0;.text;x=y;y=a;.word x;.globl x
   exit 0
   object 560

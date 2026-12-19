@@ -14,7 +14,7 @@ y=x+3;.word 0,y+5;.word 0,0,0,0x500000000/0x100000000;li $2,y;x=1;a=5
   object 448
 z0=5;b=a;lab:;y=x+0x30;.word 0,y+0x500;beq $2,7,lab;li $2,y;x=0x1000;a=1
   exit 0
-  object 472
+  object 468
 z0=5;b=a;lab:;y=x+0x30;.word 0,y+0x500;.word 0,ext*1;li $2,y;x=0x1000;a=1
   msg p.s(8) : error: Expression is self-referencing. In infinite loop., "li $2,y"
   exit 3
@@ -61,7 +61,7 @@ y=x+3.;.word 0,y+5;.word 0,0,0,4;li $2,y;x=1;a=5
   object 448
 z0=5;b=a;lab:;y=x+0x30;.word 0,y+0x500;beq $2,$3,lab;li $2,y;x=0x1000;a=1
   exit 0
-  object 472
+  object 468
 y=x+0x30;.word 0,y+0x500;li $2,y;.word 0,0,0,7,0;x=1
   exit 0
   object 452
@@ -348,13 +348,13 @@ z0=5;b=a;lab:;y=x+0x30;.word 0,y+0x500;lw $2,a;li $2,y;x=0x1000;a=1
   object 460
 z0=5;b=a;lab:;y=x+0x30;.word 0,y+0x500;blt $2,7,lab;li $2,y;x=0x1000;a=1
   exit 0
-  object 472
+  object 468
 z0=5;b=a;lab:;y=x+0x30;.word 0,y+0x500;.align 3;li $2,y;x=0x1000;a=1
   exit 0
   object 452
 z0=5;b=a;lab:;y=x+0x30;.word 0,y+0x500;blt $2,$3,lab;li $2,y;x=0x1000;a=1
   exit 0
-  object 472
+  object 468
 z0=5;b=a;lab:;y=x+0x30;.word 0,y+0x500;.word 0,0,!3;li $2,y;x=0x1000;a=1
   exit 0
   object 464

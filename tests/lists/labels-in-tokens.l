@@ -64,7 +64,7 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;l:;sltu $2,$3,ofs;li $2,ofs;sltu $2,$3,ofs;ofs=8;
   object 512
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;b l;ofs=8;.word 0,ext
   exit 0
-  object 592
+  object 588
 v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;ulw $2,ofs($3);ofs=8
   msg Second pass... patching
   msg p.s(7) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
@@ -150,7 +150,7 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;u=ofs*2;l:;sltu $2,$3,ofs;ofs=8;.word ext;.file 1
   msg Second pass... patching
   msg p.s(8) : warning: Patching high word with zero, would a 16 bit instruction be better here ?
   exit 0
-  object 584
+  object 580
 l:;y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;addiu $2,$3,%lo(ofs);ofs=8;.file 1 "a.c"
   exit 0
   object 520
@@ -168,7 +168,7 @@ v=ofs+8;q=1+v;.word ofs+0x10,v;l:;.word ext;.word l-l;sltu $2,$3,ofs;ofs=8;.word
   object 552
 y=3+ofs;.word 0,0,y+0x10;.word 0,x+-4;l:;.word ext;bne $2,ofs,l;ofs=8
   exit 0
-  object 584
+  object 580
 l:;v=ofs+8;q=1+v;.word ofs+0x10,v;sltu $2,$3,ofs;ofs=8;.file 1 "a.c"
   msg Second pass... patching
   msg p.s(6) : warning: Patching high word with zero, would a 16 bit instruction be better here ?

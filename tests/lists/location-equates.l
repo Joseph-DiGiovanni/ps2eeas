@@ -30,10 +30,10 @@
   exit 3
 .=$3;b .
   exit 0
-  object 444
+  object 440
 .=$3;b *
   exit 0
-  object 444
+  object 440
 .=$3;j .
   exit 0
   object 480
@@ -105,7 +105,7 @@
   object 492
 .=x;b .
   exit 0
-  object 460
+  object 456
 .=.+4;.word .
   exit 0
   object 492
@@ -140,12 +140,12 @@
   msg p.s(2) : warning: Setting . to a register is normally only supported by directive .equr., ".equ .,$3"
   msg p.s(2) : warning:     .equr is available when -sn is used on the command line., ".equ .,$3"
   exit 0
-  object 444
+  object 440
 .equiv .,$3;b .
   msg p.s(2) : warning: Setting . to a register is normally only supported by directive .equr., ".equiv .,$3"
   msg p.s(2) : warning:     .equr is available when -sn is used on the command line., ".equiv .,$3"
   exit 0
-  object 444
+  object 440
 .set .,$3;b .
   msg p.s(2) : error: Unrecognised option in .set directive, ".set .,$3"
   exit 3

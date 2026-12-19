@@ -679,11 +679,11 @@ li.d $2,0x12345
   exit 3
 .set mips1;nop;1:blt $4,0x12345,.;.fail .-1b
   msg p.s(2) : error: Unexpected text at end of line, ".set mips1"
-  msg p.s(5) : error: .fail 28, ".fail .-1b"
+  msg p.s(5) : error: .fail 24, ".fail .-1b"
   exit 3
 .set mips1;nop;1:ble $4,1+1,.;.fail .-1b
   msg p.s(2) : error: Unexpected text at end of line, ".set mips1"
-  msg p.s(5) : error: .fail 28, ".fail .-1b"
+  msg p.s(5) : error: .fail 24, ".fail .-1b"
   exit 3
 .set mips1;nop;1:j x;.fail .-1b
   msg p.s(2) : error: Unexpected text at end of line, ".set mips1"
@@ -1078,7 +1078,7 @@ li.d $2,0x12345
   exit 3
 .set mips2;nop;1:ble $4,(x+1),.;.fail .-1b
   msg p.s(2) : error: Unexpected text at end of line, ".set mips2"
-  msg p.s(5) : error: .fail 28, ".fail .-1b"
+  msg p.s(5) : error: .fail 24, ".fail .-1b"
   exit 3
 .set mips2;nop;1:j q-1;.fail .-1b
   msg p.s(2) : error: Unexpected text at end of line, ".set mips2"
@@ -1159,7 +1159,7 @@ li.d $2,0x12345
   exit 3
 .set mips2;nop;1:bgt $2,8,.;.fail .-1b
   msg p.s(2) : error: Unexpected text at end of line, ".set mips2"
-  msg p.s(5) : error: .fail 28, ".fail .-1b"
+  msg p.s(5) : error: .fail 24, ".fail .-1b"
   exit 3
 .set mips2;nop;1:bgt $2,foo,x-3;.fail .-1b
   msg p.s(2) : error: Unexpected text at end of line, ".set mips2"

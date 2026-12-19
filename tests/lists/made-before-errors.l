@@ -110,7 +110,7 @@ ll:foo;tge $3,x;.fail .-ll
   exit 3
 .set noat;l:bleul $2,$3,.;.fail .-l
   msg p.s(3) : warning: Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "l:bleul $2,$3,."
-  msg p.s(4) : error: .fail 28, ".fail .-l"
+  msg p.s(4) : error: .fail 24, ".fail .-l"
   exit 3
 .set nomacro;nop;l:b .;.fail .-l
   msg p.s(4) : error: Macro expansion is disabled, "l:b ."
@@ -219,7 +219,7 @@ nop;1:beql $2,8,$3;.fail .-1b
   msg p.s(4) : error: .fail 0, ".fail .-1b"
   exit 3
 nop;1:bge $2,foo,.;.fail .-1b
-  msg p.s(4) : error: .fail 28, ".fail .-1b"
+  msg p.s(4) : error: .fail 24, ".fail .-1b"
   exit 3
 nop;1:bgeul $2,$3,1.5;.fail .-1b
   msg p.s(4) : error: .fail 12, ".fail .-1b"
@@ -246,7 +246,7 @@ nop;1:blel $2,$3,-x;.fail .-1b
   msg p.s(4) : error: .fail 12, ".fail .-1b"
   exit 3
 nop;1:bleul $2,foo,.;.fail .-1b
-  msg p.s(4) : error: .fail 28, ".fail .-1b"
+  msg p.s(4) : error: .fail 24, ".fail .-1b"
   exit 3
 nop;1:blezl $2,(1;.fail .-1b
   msg p.s(3) : error: Missing / misplaced ')' in expression, "1:blezl $2,(1"
@@ -1193,7 +1193,7 @@ nop;1:vmr32.x $vf1;.fail .-1b
   msg p.s(6) : error: .fail 8, ".fail .-1b"
   exit 3
 .set noreorder;b 32;nop;1:ble $2,foo,.;.fail .-1b
-  msg p.s(6) : error: .fail 24, ".fail .-1b"
+  msg p.s(6) : error: .fail 20, ".fail .-1b"
   exit 3
 .set noreorder;b 32;nop;1:bleul $2,%lo(x+3),.-32;.fail .-1b
   msg p.s(6) : error: .fail 16, ".fail .-1b"

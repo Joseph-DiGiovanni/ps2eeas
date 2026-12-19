@@ -127,7 +127,7 @@
   exit 3
 .set noreorder;1:ctc1 $2,$31;.set nomacro;bnez $2,1b
   exit 0
-  object 440
+  object 436
 .set noreorder;.set nomacro;1:ctc1 $2,$31;b 32;bc1f 1b;bnez $2,1b
   msg p.s(6) : error: Macro expansion is disabled, "bc1f 1b"
   msg p.s(7) : error: Macro expansion is disabled, "bnez $2,1b"
@@ -143,13 +143,13 @@
   exit 3
 .set noreorder;.set nomacro;1:b 1b;nop
   exit 0
-  object 444
+  object 440
 .set noreorder;.set nomacro;1:nop;b 1b;nop
   msg p.s(5) : error: Macro expansion is disabled, "b 1b"
   exit 3
 .set nomacro;1:b 1b;nop
   exit 0
-  object 448
+  object 444
 .set nomacro;1:nop;b 1b;nop
   msg p.s(4) : error: Macro expansion is disabled, "b 1b"
   exit 3

@@ -271,10 +271,10 @@ x=a+4;a:;b x
   exit 3
 x=a;a:;b x
   exit 0
-  object 456
+  object 452
 x=y;y=a;a:;b x
   exit 0
-  object 456
+  object 452
 x=a+4;a:;jal x;x=5
   exit 0
   object 492

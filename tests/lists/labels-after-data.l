@@ -21,7 +21,7 @@
   object 440
 .half 100;$L1: ;1: nop;b 1b
   exit 0
-  object 448
+  object 444
 .comm f2,16,16; .ent f2;nop
   msg p.s(5) : error: Missing .end directive at end of file, "nop"
   exit 3
@@ -39,7 +39,7 @@ nop;.type f2,@function;.size f2,12;.ent f2;nop
   exit 3
 1: nop;.if 0;1: nop;.endif;2: b 1b
   exit 0
-  object 444
+  object 440
 1: nop;.if 0;1: nop;.endif;b 1f;nop;1:
   exit 0
   object 432
@@ -51,7 +51,7 @@ b 1f;nop;.if 0;1: nop;1: nop;.endif;1: nop;1: nop
   object 436
 b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   exit 0
-  object 460
+  object 456
 1:;.if 0;$L1: x=1;f1:;.endif;b $L1;b f1;nop
   msg Second pass... patching
   msg p.s(7) : error: Required relocation can't be represented in ELF format
@@ -59,10 +59,10 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   exit 3
 1: nop;.rept 0;1: nop;.endr;b 1b
   exit 0
-  object 444
+  object 440
 1: nop;.macro m;1: nop;.endm;b 1b
   exit 0
-  object 444
+  object 440
 .half 9;f1:;g1:;nop
   exit 0
   object 460
@@ -236,7 +236,7 @@ b 1f;nop;.if 0;1:;1:;.endif;1: nop;1: nop;b 1b
   object 532
 .half 1;g1: b .
   exit 0
-  object 464
+  object 460
 .if 0;1: 1: nop;1 : nop;1:nop;1:nop;.endif;.word 1b
   exit 0
   object 496

@@ -829,7 +829,7 @@ seq $2,$3,%hi(%lo(x));x=5
   object 424
 beq $2,x,.+8;x=0x80008000
   exit 0
-  object 448
+  object 444
 beq $2,x+1,.+8
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
@@ -846,7 +846,7 @@ beq $2,%hi(x),.+8;x:
   exit 3
 beq $2,%hi(x)+1,.+8;x=5
   exit 0
-  object 448
+  object 444
 beq $2,%lo(x)+1,.+8;x=0x80008000
   msg Second pass... patching
   msg p.s(2) : error: Value out of range
@@ -858,7 +858,7 @@ beq $2,(%hi(x)),.+8
   exit 3
 beq $2,%hi(x+1),.+8;x=0x18000
   exit 0
-  object 448
+  object 444
 beq $2,%hi(%lo(x)),.+8;x:
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format

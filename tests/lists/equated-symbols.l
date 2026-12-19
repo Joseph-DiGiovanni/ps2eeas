@@ -56,7 +56,7 @@ _f:;nop;.equ f,_f;jal f
   object 480
 _f:;nop;f=_f;b f
   exit 0
-  object 460
+  object 456
 _f:;nop;f=_f;lui $2,%hi(f);addiu $2,$2,%lo(f)
   exit 0
   object 508

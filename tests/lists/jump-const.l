@@ -30,19 +30,19 @@ j "a"
   object 424
 j -1
   exit 0
-  object 444
+  object 440
 j -2
   exit 0
-  object 440
+  object 436
 j -3
   exit 0
-  object 436
+  object 432
 j -4
   exit 0
-  object 432
+  object 428
 j -5
   exit 0
-  object 428
+  object 424
 j -6
   exit 0
   object 424
@@ -102,7 +102,7 @@ jal 1
   object 424
 jal -4
   exit 0
-  object 432
+  object 428
 jal 1.5
   msg p.s(2) : error: Operand out of range, "jal 1.5"
   exit 3
@@ -111,10 +111,10 @@ jal 0x10000000
   exit 3
 nop;j -4
   exit 0
-  object 436
+  object 432
 nop;j -1
   exit 0
-  object 448
+  object 444
 nop;nop;j -8
   exit 0
   object 432
@@ -123,13 +123,13 @@ nop;nop;j 4
   object 432
 .set noreorder;j -1;nop
   exit 0
-  object 444
+  object 440
 .set nomacro;j -4
   exit 0
-  object 432
+  object 428
 j -4;j -4
   exit 0
-  object 448
+  object 440
 j r
   exit 0
   object 496

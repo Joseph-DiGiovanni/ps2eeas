@@ -75,16 +75,16 @@ dsll $2,$3,63.5
   object 420
 l:;beq $2,1e-310,l
   exit 0
-  object 460
+  object 456
 l:;beq $2,1e-307,l
   exit 0
-  object 460
+  object 456
 l:;beq $2,0.5,l
   exit 0
-  object 460
+  object 456
 l:;beq $2,-1e-310,l
   exit 0
-  object 460
+  object 456
 .word 5/1e-310
   msg p.s(2) : error: Division by zero, ".word 5/1e-310"
   exit 3
@@ -159,7 +159,7 @@ l:;beq $2,x-x,l;x=1e-310
   exit 3
 l:;beq $2,1e-310-1e-310,l
   exit 0
-  object 460
+  object 456
 .float 1e-310
   exit 0
   object 420

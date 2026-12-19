@@ -678,26 +678,26 @@ a:;nop;beq $2,$3,a-4;nop
   exit 3
 a:;nop;beq $2,$3,a;nop
   exit 0
-  object 460
+  object 456
 a:;nop;beq $2,$3,a*1;nop
   exit 0
-  object 460
+  object 456
 a:;nop;beq $2,$3,.-4;nop
   exit 0
-  object 460
+  object 456
 a:;nop;beq $2,$3,.-4+0;nop
   exit 0
-  object 460
+  object 456
 a:;nop;beq $2,$3,.+0;nop
   exit 0
-  object 464
+  object 460
 2:;nop;beq $2,$3,2b+0;nop
   msg Second pass... patching
   msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 x=.;nop;beq $2,$3,x;nop
   exit 0
-  object 460
+  object 456
 a:;x=a+0;nop;beq $2,$3,x;nop
   msg Second pass... patching
   msg p.s(5) : error: Failed to evaluate "x"
@@ -715,25 +715,25 @@ beq $2,$3,x*1;nop
   exit 3
 a:;nop;beq $2,$3,1*a;nop
   exit 0
-  object 460
+  object 456
 a:;nop;beq $2,$3,a/1;nop
   exit 0
-  object 460
+  object 456
 a:;nop;b a*1;nop
   exit 0
-  object 460
+  object 456
 a:;nop;j a*1;nop
   exit 0
   object 500
 a:;nop;beq $2,$3,(a);nop
   exit 0
-  object 460
+  object 456
 a:;nop;beq $2,$3,+a;nop
   exit 0
-  object 460
+  object 456
 a:;nop;bc1t a*1;nop
   exit 0
-  object 460
+  object 456
 a:;nop;beq $2,$3,a*z;nop;z=1
   exit 0
   object 444
@@ -742,10 +742,10 @@ a:;nop;beq $2,$3,a*z;nop;z=1
   object 492
 a:;nop;beqz $2,a*1;nop
   exit 0
-  object 460
+  object 456
 a:;nop;beql $2,$3,a*1;nop
   exit 0
-  object 460
+  object 456
 s.s $f32,1000(x)
   msg p.s(2) : error: Error in base register specification, "s.s"
   exit 3

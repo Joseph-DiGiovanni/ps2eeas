@@ -626,7 +626,7 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
   exit 3
 .set noreorder;jal-3;nop;sync.p;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 448
+  object 444
 .set noreorder;nop;sync.p;.space 4;div.s $f1,$f2,$f3
   exit 0
   object 432
@@ -727,7 +727,7 @@ nop;nop;b .-32;div.s $f1,q;div.s $f1,$f2,$f3
 .set noreorder;nop;1:b 1b;div.s $f1,$f2,$f3
   msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   exit 0
-  object 448
+  object 444
 .set noreorder;b x;1:j -4;div.s $f1,$f2,$f3
   msg p.s(4) : error: Macro expansion not allowed in a delay slot, "1:j -4"
   msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
@@ -884,7 +884,7 @@ nop;.set nomacro;sync.p;nop;div.
   exit 3
 b .;.set nomacro;sync.p;nop;div.s $f1,$f2,$f3
   exit 0
-  object 456
+  object 452
 b .;div.;.set nomacro;sync.p;nop;div.s $f1,$f2,$f3
   msg p.s(3) : error: Illegal format specified, "div."
   exit 3

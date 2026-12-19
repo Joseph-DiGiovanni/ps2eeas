@@ -180,7 +180,7 @@ cfc2 $at:,$at
 .set noat;bleul $3, $3,.;nop
   msg p.s(3) : warning: Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $3, $3,."
   exit 0
-  object 448
+  object 444
 .set noat;.set nomacro;bleul $3, $3,.;nop
   msg p.s(4) : warning: Assembler cannot use AT register. 2.96 Compiler error. Contact support@snsys.com, "bleul $3, $3,."
   msg p.s(4) : warning: Macro expansion is disabled. 2.96 Compiler error. Contact support@snsys.com, "bleul $3, $3,."

@@ -324,7 +324,7 @@ ctc1 $2,$31;bc1t 1f;nop;1:nop
   exit 3
 2:nop;b 2b;nop;b 2b;nop
   exit 0
-  object 452
+  object 448
 2:b 2b;b 2b
   msg p.s(3) : error: Instruction is not allowed in a delay slot, "b 2b"
   exit 3
@@ -369,7 +369,7 @@ b 1f;.set reorder;nop;b 1f;1:nop
   object 436
 .set reorder;2:nop;b 2b;b 1f;1:nop
   exit 0
-  object 456
+  object 452
 .set reorder;mtc1 $2,$f0;b 1f;b 1f;1:nop
   exit 0
   object 440

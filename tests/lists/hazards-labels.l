@@ -23,7 +23,7 @@ mtc1 $2,$f0;foo:;div.s $f1,$f0,$f0
 .set noreorder;1:;beq $2,$3,1b;div.s $f0,$f1,$f2
   msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   exit 0
-  object 444
+  object 440
 .set noreorder;beq $2,$3,1f;nop;div.s $f0,$f1,$f2;1:;div.s $f0,$f1,$f2
   exit 0
   object 448
@@ -53,4 +53,4 @@ nop;.section .t2,"ax";foo:;nop;.text;div.s $f0,$f1,$f2
   object 512
 1:;bnel $2,$3,1b;div.s $f0,$f1,$f2
   exit 0
-  object 456
+  object 452

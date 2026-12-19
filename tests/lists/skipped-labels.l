@@ -68,13 +68,13 @@ small=4;.lcomm small,4;.word .-small
   exit 3
 .if 0;2: nop;2x: nop;.endif;2: b 2b;nop;.word 2f-2b;2:
   exit 0
-  object 452
+  object 448
 .if 0;2;.endif;2: b 2b
   exit 0
-  object 444
+  object 440
 .if 0;2:;.endif;$2A1: nop;2: b 2b
   exit 0
-  object 448
+  object 444
 .if 0;2 :;.endif;2: b 2b
   exit 0
-  object 444
+  object 440

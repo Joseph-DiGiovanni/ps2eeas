@@ -38,7 +38,7 @@ v=x-0x10;z=100+x;tab:;l2:;.word ofs-12;li $4,v+0x40;li $4,v+0x40;.half v,w+12;.h
   object 504
 x=5;w=0x10;ofs=3;SIZE=0x10;v=ofs-16;z=0x20+v;lab:;tab:;q=(ofs+100)*2;.word z*2,z,16,0x20;bne $5,$9,lab;nop;.half 4,z,q*4;y=w-3;.float v*2;.word q+12,16,SIZE-3,12,12;lhu $6,1+q;q=SIZE+0x20;.word q,v+1,y,q+0x40
   exit 0
-  object 540
+  object 536
 v=ofs+ofs;z=x+0x7ffc;q=1+v;li $6,z+0x9000;lab:;y=z+4;tab:;l5:;jal lab;nop;w=4;ofs=0x18000;x=8;SIZE=1
   exit 0
   object 548
@@ -72,7 +72,7 @@ lab:;x=0x20;w=4;ofs=8;SIZE=0x10;y=ofs+3;q=y+16;tab:;z=q;v=x+0x20;y=SIZE+100;jal 
   object 524
 lab:;z=3+SIZE;tab:;.dword z;.word x-0x10;beq $3,$3,lab;nop;la $8,tab+4($7);x=100;SIZE=0x20;ofs=100;w=8
   exit 0
-  object 572
+  object 564
 q=ofs;z=x+0x18000;v=q;lw $4,tab($2);.word 0x8000,q,0x12345,1,v-0x10000;lab:;tab:;y=q+0x8000;.word y+0x1234,z,y,y;w=0x9000;x=0x10;SIZE=4;ofs=1
   exit 0
   object 568

@@ -136,28 +136,28 @@ mtc1 $2,$f2;.set nomacro;add $2,$3,99999;.set macro;.set nomacro;div.s $f1,$f2
   exit 3
 .set nomacro;.set push;nop;.set pop;l:bnez $2,l
   exit 0
-  object 464
+  object 460
 .set nomacro;nop;.set push;.set pop;l:bnez $2,l
   msg p.s(6) : error: Macro expansion is disabled, "l:bnez $2,l"
   exit 3
 .set push;.set nomacro;nop;.set pop;.set nomacro;l:bnez $2,l
   exit 0
-  object 464
+  object 460
 .set push;.set nomacro;nop;.set macro;.set pop;.set nomacro;l:bnez $2,l
   exit 0
-  object 464
+  object 460
 .set nomacro;nop;.set push;.set macro;.set nomacro;.set pop;l:bnez $2,l
   msg p.s(8) : error: Macro expansion is disabled, "l:bnez $2,l"
   exit 3
 .set nomacro;.set push;.set macro;.set nomacro;nop;.set pop;l:bnez $2,l
   exit 0
-  object 464
+  object 460
 .set nomacro;.set push;.set macro;nop;.set pop;l:bnez $2,l
   exit 0
-  object 464
+  object 460
 .set nomacro;nop;.set macro;.set push;.set nomacro;.set pop;.set nomacro;l:bnez $2,l
   exit 0
-  object 464
+  object 460
 .set nomacro;.set push;mtc1 $2,$f2;.set pop;div.s $f1,$f2
   exit 0
   object 428

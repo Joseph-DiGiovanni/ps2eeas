@@ -1366,7 +1366,11 @@ static struct expr *branch_words(const struct value *target, int pads)
 }
 
 /* The fewest words a loop of a branch back takes. */
-#define SHORT_LOOP 6
+#define SHORT_LOOP 5
+/* The loop length that makes a branch a padded statement: a loop of
+   fewer words than this is one, even when it is already SHORT_LOOP
+   words long and needs no nop. */
+#define PADDED_LOOP 6
 
 /* A padded statement may be refused, once it is made: it gets no nops. */
 static int may_not_pad(void)
@@ -1375,11 +1379,11 @@ static int may_not_pad(void)
 }
 
 /* A branch back to a place fewer than SHORT_LOOP - 1 words before it
-   gets nops put before it until it is that far, and is a padded
-   statement.  The place is taken as a signed 32-bit offset, so one
-   before the start of the section (".-4" as the first instruction) is
-   a short loop too.  The PADS nops that the branch gets for a hazard are
-   before it already. */
+   gets nops put before it until it is that far.  The place is taken as
+   a signed 32-bit offset, so one before the start of the section (".-4"
+   as the first instruction) is a short loop too.  A branch fewer than
+   PADDED_LOOP - 1 words after the place is a padded statement.  The PADS
+   nops that the branch gets for a hazard are before it already. */
 void pad_short_loop(const struct value *target, int pads)
 {
     struct section *s = sect_cur();
@@ -1399,9 +1403,12 @@ void pad_short_loop(const struct value *target, int pads)
     here = (int32_t)sect_offset(s);
     past = here + 4 * pads;
     want = (int64_t)(int32_t)at + (SHORT_LOOP - 1) * 4;
-    if ((int32_t)at > past || past >= want)
+    if ((int32_t)at > past)
         return;
-    padded = 1;
+    if (past < (int64_t)(int32_t)at + (PADDED_LOOP - 1) * 4)
+        padded = 1;
+    if (past >= want)
+        return;
     if (may_not_pad())
         return;
     while (here < want) {
@@ -1415,8 +1422,8 @@ void pad_short_loop(const struct value *target, int pads)
    slot, as a branch offset does, and pads a short loop the same way:
    each nop put before it takes one more word off C.  Their number, and
    the operand TARGET less that, are tokens.  Returns C as it
-   is then.  From -(SHORT_LOOP - 1) to -1 the jump is a padded
-   statement. */
+   is then.  From -(PADDED_LOOP - 1) to -1 the jump is a padded
+   statement, whether it gets a nop or not. */
 
 static int32_t pad_short_jump(int32_t c, const struct value *target)
 {
@@ -1424,7 +1431,7 @@ static int32_t pad_short_jump(int32_t c, const struct value *target)
     uint32_t here, want, pads;
     if (c >= 0)
         return c;
-    if (c >= -(SHORT_LOOP - 1))
+    if (c >= -(PADDED_LOOP - 1))
         padded = 1;
     asm_align(s, 2, 0);
     here = sect_offset(s);
