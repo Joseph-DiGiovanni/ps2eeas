@@ -113,7 +113,7 @@ f:;div.s $f0,$f1,$f2;f2:;b f2;div.s $f0,$f1,$f2
   msg p.s(3) : warning: DIV related opcode too near possible branch destination - Added 2 padding NOP/s, "div.s"
   msg p.s(6) : warning: DIV related opcode too near branch instruction - Added 2 padding NOP/s, "div.s"
   exit 0
-  object 504
+  object 500
 f:;li.s $f0,1.0;div.s $f0,$f1,$f2
   exit 0
   object 444

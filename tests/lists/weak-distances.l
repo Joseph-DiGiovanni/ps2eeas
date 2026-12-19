@@ -110,7 +110,7 @@ j 1b;.weak $L1;j $L1;$L1:nop
   exit 3
 L1:b L1;.weak L1
   exit 0
-  object 460
+  object 456
 b L1;L1:nop;.weak L1
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
@@ -133,7 +133,7 @@ b L1;.weak L1;L1:nop
   exit 3
 .weak x;L1:nop;x=L1;b x
   exit 0
-  object 460
+  object 456
 .weak x;b x;L1:nop;x=L1
   exit 0
   object 444

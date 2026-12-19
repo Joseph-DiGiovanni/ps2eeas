@@ -17,7 +17,7 @@
   exit 3
 .set nomacro;.lcomm a,1;bne $2,0,.
   exit 0
-  object 520
+  object 516
 .set nomacro;.lcomm a,1;.lcomm a,1;bne $2,0,.
   msg p.s(4) : error: Label a multiply defined, ".lcomm a,1"
   exit 3
@@ -26,7 +26,7 @@
   exit 3
 .set nomacro;.comm a,1;.comm a,1;bne $2,0,.
   exit 0
-  object 460
+  object 456
 .set nomacro;a:;a:;bne $2,0,.
   msg p.s(4) : error: Label a multiply defined, "a:"
   exit 3
@@ -44,31 +44,31 @@
   exit 3
 .set nomacro;.word 1;bne $2,0,.
   exit 0
-  object 448
+  object 444
 .set nomacro;.space 4;bne $2,0,.
   exit 0
-  object 448
+  object 444
 .set nomacro;.align 3;bne $2,0,.
   exit 0
-  object 452
+  object 444
 .set nomacro;.byte 1;.align 3;bne $2,0,.
   exit 0
-  object 460
+  object 452
 .set nomacro;.lcomm b,4;.lcomm c,4;bne $2,0,.
   exit 0
-  object 540
+  object 536
 .set nomacro;.lcomm b,8;bne $2,0,.
   exit 0
-  object 520
+  object 516
 .lcomm b,4;.set nomacro;.lcomm c,8;bne $2,0,.
   exit 0
-  object 540
+  object 536
 .lcomm b,1;.set nomacro;.lcomm c,8;bne $2,0,.
   exit 0
-  object 540
+  object 536
 .data;.word 1;.text;.set nomacro;.lcomm c,8;bne $2,0,.
   exit 0
-  object 588
+  object 584
 .lcomm a, (0x1)%(0xfffffffffffffddf);.set nomacro;nop;.lcomm a, 1;bne $2, !((2)/(3.0)),.
   msg p.s(5) : error: Label a multiply defined, ".lcomm a, 1"
   msg p.s(6) : error: Macro expansion is disabled, "bne $2, !((2)/(3.0)),."

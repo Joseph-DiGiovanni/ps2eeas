@@ -834,10 +834,10 @@ b 2f;jal -7;2:
   exit 3
 j -1
   exit 0
-  object 440
+  object 436
 j -5
   exit 0
-  object 424
+  object 420
 j -6
   exit 0
   object 420

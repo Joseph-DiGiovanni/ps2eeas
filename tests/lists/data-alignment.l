@@ -57,19 +57,19 @@
   exit 3
 .byte 1;b .
   exit 0
-  object 444
+  object 440
 .byte 1;b .-4
   exit 0
-  object 440
+  object 436
 .byte 1;bgezal $3,.-4
   exit 0
-  object 440
+  object 436
 .byte 1;bgezal $3,.
   exit 0
-  object 444
+  object 440
 .byte 1;bal .
   exit 0
-  object 444
+  object 440
 .byte 1;j .
   exit 0
   object 480
@@ -87,55 +87,55 @@
   object 492
 .byte 1;beq $2,$3,.
   exit 0
-  object 444
+  object 440
 .byte 1;bnez $2,.
   exit 0
-  object 444
+  object 440
 .half 1;b .
   exit 0
-  object 444
+  object 440
 .byte 1,2,3;b .
   exit 0
-  object 444
+  object 440
 .byte 1;x=.;b x
   exit 0
-  object 460
+  object 456
 .byte 1;b .+0
   exit 0
-  object 444
+  object 440
 .byte 1;.set reorder;b .
   exit 0
-  object 448
+  object 444
 .byte 1;.set reorder;bgezal $3,.
   exit 0
-  object 448
+  object 444
 .asciiz "\101";bgezal $3,.-4
   exit 0
-  object 440
+  object 436
 .asciiz "\101";.size x,4;bgezal $3,.-4
   exit 0
-  object 456
+  object 452
 .byte 1;x=.+0;b x
   exit 0
-  object 460
+  object 456
 .byte 3;x=.;nop;b x
   exit 0
-  object 460
+  object 456
 .byte 2;x=.;nop;b x
   exit 0
-  object 460
+  object 456
 .byte 1;x=.;beq $2,$3,x
   exit 0
-  object 460
+  object 456
 .byte 1;x=.;bal x
   exit 0
-  object 460
+  object 456
 .byte 1;x=.;bnez $2,x
   exit 0
-  object 460
+  object 456
 .byte 1;x=.;blt $2,$3,x
   exit 0
-  object 460
+  object 456
 .half 1;x=.;b x
   exit 0
-  object 460
+  object 456

@@ -66,7 +66,7 @@ f: nop;jal f;L: .align 3;nop
   object 516
 f: nop;b f;L: .align 3;nop
   exit 0
-  object 476
+  object 468
 .byte 1;.align 1<<104;.word 1;.octa 1
   exit 0
   object 436

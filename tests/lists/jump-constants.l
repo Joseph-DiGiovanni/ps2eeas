@@ -44,10 +44,10 @@ jal (0x10000000000000000/-1)
   exit 3
 jal -(1<<64)
   exit 0
-  object 444
+  object 440
 jal -(1<<65)
   exit 0
-  object 440
+  object 436
 jal -(1<<100)
   exit 0
   object 424
@@ -68,7 +68,7 @@ jal (549755813888<<70)+8
   exit 3
 beq $2,(1<<100),.
   exit 0
-  object 444
+  object 440
 .set nomacro;beq $2,(1<<100),.
   msg p.s(3) : error: Macro expansion is disabled, "beq $2,(1<<100),."
   exit 3
@@ -77,22 +77,22 @@ beq $2,(1<<100),.
   exit 3
 .set nomacro;bne $2, !(340282366920938463463374607431768210584),.
   exit 0
-  object 444
+  object 440
 .set nomacro;bne $2, (1<<100)>>100,.
   msg p.s(3) : error: Macro expansion is disabled, "bne $2, (1<<100)>>100,."
   exit 3
 .set nomacro;bne $2, 0,.
   exit 0
-  object 444
+  object 440
 .set nomacro;bne $2, 5,.
   msg p.s(3) : error: Macro expansion is disabled, "bne $2, 5,."
   exit 3
 bne $2, !(340282366920938463463374607431768210584),.
   exit 0
-  object 444
+  object 440
 .set nomacro;bne $2, 0*(1<<100),.
   exit 0
-  object 444
+  object 440
 .set nomacro;bne $2, 1<<100,.
   msg p.s(3) : error: Macro expansion is disabled, "bne $2, 1<<100,."
   exit 3
@@ -261,7 +261,7 @@ j ~0x10000000000000000
   exit 3
 j ~0
   exit 0
-  object 444
+  object 440
 j -(0x100000000)-4
   msg p.s(2) : error: Value out of range, "j -(0x100000000)-4"
   exit 3
@@ -298,7 +298,7 @@ uld $2,%hi(ext)($gp)
   exit 3
 .set nomacro;j -1
   exit 0
-  object 444
+  object 440
 .set nomacro;nop;j -(1<<65)
   msg p.s(4) : error: Macro expansion is disabled, "j -(1<<65)"
   exit 3

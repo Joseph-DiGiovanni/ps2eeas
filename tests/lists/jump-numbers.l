@@ -579,7 +579,7 @@ nop;j -0x100001
   exit 3
 nop;j -5
   exit 0
-  object 432
+  object 428
 .set noreorder;b x;j 0xffff
   msg p.s(4) : error: Value out of range, "j 0xffff"
   exit 3

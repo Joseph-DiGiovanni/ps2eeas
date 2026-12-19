@@ -207,7 +207,7 @@ lw $2,*
   object 488
 b *
   exit 0
-  object 440
+  object 436
 b *+8
   exit 0
   object 420

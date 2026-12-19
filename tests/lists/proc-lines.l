@@ -1435,7 +1435,7 @@ nop;.file 1 "a.c";.ent f;nop;.end f
   object 1000
 .set noreorder;.ent f;beq $2,$3,.;nop;li $2,0x12345678;nop;.end f
   exit 0
-  object 864
+  object 860
 .ent f;add $2,$3,x;nop;.end f;x=0x123456
   exit 0
   object 840

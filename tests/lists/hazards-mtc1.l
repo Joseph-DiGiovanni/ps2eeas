@@ -529,10 +529,10 @@ beq $2,$3,1b;vcallmsr
   object 448
 1:;nop;nop;nop;ctc1 $2,$30;bc1f 1b
   exit 0
-  object 444
+  object 440
 1:;nop;nop;nop;ctc1 $2,$0;bc1f 1b
   exit 0
-  object 444
+  object 440
 1:;nop;nop;nop;ctc1 $2,$f31;bc1f 1b
   exit 0
   object 448
@@ -541,10 +541,10 @@ beq $2,$3,1b;vcallmsr
   exit 3
 1:;nop;nop;nop;ctc1 $2,$15;bc1f 1b
   exit 0
-  object 444
+  object 440
 1:;nop;nop;nop;ctc1 $31,$2;bc1f 1b
   exit 0
-  object 444
+  object 440
 1:;nop;nop;nop;ctc1 $2,$31;nop;bc1f 1b
   exit 0
   object 448
@@ -598,4 +598,4 @@ beq $2,$3,1b;vcallmsr
   object 436
 1:;nop;nop;nop;beq $2,$3,1b;vcallmsr
   exit 0
-  object 448
+  object 444
