@@ -1,69 +1,72 @@
 f:;div.s $f0,$f1,$f2
   exit 0
-  object 436
+  object 444
 f: div.s $f0,$f1,$f2
   exit 0
-  object 436
+  object 444
 f:;nop;div.s $f0,$f1,$f2
   exit 0
-  object 440
+  object 444
 f:;nop;nop;div.s $f0,$f1,$f2
   exit 0
   object 444
 b 1f;nop;div.s $f0,$f1,$f2;1:
   exit 0
-  object 432
+  object 436
 b 1f;div.s $f0,$f1,$f2;1:
   exit 0
-  object 428
+  object 436
 b 1f;f:;div.s $f0,$f1,$f2;1:
   exit 0
-  object 444
+  object 452
 b 1f;nop;f:;div.s $f0,$f1,$f2;1:
   exit 0
-  object 448
+  object 456
 f:;b 1f;nop;div.s $f0,$f1,$f2;1:
   exit 0
-  object 448
+  object 452
 f:;vdiv Q,$vf1x,$vf2y
   exit 0
-  object 436
+  object 444
 f:;  vdiv   Q,$vf1x,$vf2y
   exit 0
-  object 436
+  object 444
 f:;vsqrt Q,$vf1x
   exit 0
-  object 436
+  object 444
 f:;vrsqrt Q,$vf1x,$vf2y
   exit 0
-  object 436
+  object 444
 f:;sqrt.s $f0,$f1
   exit 0
-  object 436
+  object 444
 f:;rsqrt.s $f0,$f1,$f2
   exit 0
-  object 436
+  object 444
 .set noreorder;f:;div.s $f0,$f1,$f2
   exit 0
-  object 436
+  object 444
 .set noreorder;b 1f;nop;div.s $f0,$f1,$f2;1:
   exit 0
-  object 428
+  object 436
 .set noreorder;b 1f;div.s $f0,$f1,$f2;1:
+  msg p.s(4) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   exit 0
   object 424
 .set noreorder;b 1f;.word 0;div.s $f0,$f1,$f2;1:
-  exit 0
-  object 428
+  msg p.s(5) : error: Macro expansion not allowed in a delay slot, "div.s"
+  exit 3
 f:;.set noreorder;b 1f;div.s $f0,$f1,$f2;1:
+  msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
+  msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   exit 0
   object 440
 mtc1 $2,$f1;f:;div.s $f0,$f1,$f1
   exit 0
-  object 444
+  object 448
 mtc1 $2,$f1;f:;nop;div.s $f0,$f1,$f1
   exit 0
-  object 444
+  object 448
 f:;mtc1 $2,$f1;div.s $f0,$f1,$f1
   exit 0
   object 444
@@ -72,40 +75,40 @@ mtc1 $2,$f1;div.s $f0,$f1,$f1
   object 428
 f:;.byte 0;div.s $f0,$f1,$f2
   exit 0
-  object 440
+  object 444
 f:;.word 0;div.s $f0,$f1,$f2
   exit 0
-  object 440
+  object 444
 .data;f:;.text;div.s $f0,$f1,$f2
   exit 0
-  object 436
+  object 444
 f:;div.s $f0,$f1,$f2;g:;div.s $f0,$f1,$f2
   exit 0
-  object 460
+  object 476
 f:;div.s $f0,$f1,$f2;f2:;b f2;div.s $f0,$f1,$f2
   exit 0
-  object 488
+  object 504
 f:;li.s $f0,1.0;div.s $f0,$f1,$f2
   exit 0
   object 444
 .set nomacro;f:;div.s $f0,$f1,$f2
   exit 0
-  object 436
+  object 444
 .set nomacro;nop;f:;div.s $f0,$f1,$f2
-  exit 0
-  object 440
+  msg p.s(5) : error: Macro expansion is disabled, "div.s"
+  exit 3
 .set nomacro;b 1f;nop;f:;div.s $f0,$f1,$f2;1:
-  exit 0
-  object 448
+  msg p.s(6) : error: Macro expansion is disabled, "div.s"
+  exit 3
 .set nomacro;nop;f:;div.s $f0,$f1,$f2,$f3
-  msg p.s(5) : error: Illegal addressing mode, "div.s"
+  msg p.s(5) : error: Macro expansion is disabled, "div.s"
   exit 3
 f:;div.s $f0,$f1,$f2 junk
   msg p.s(3) : error: Unexpected text at end of line, "div.s"
   exit 3
 f:;div.s $f0,$f1
   exit 0
-  object 436
+  object 444
 f:;div.s $f0,$f1,$f2,$f3
   msg p.s(3) : error: Illegal addressing mode, "div.s"
   exit 3

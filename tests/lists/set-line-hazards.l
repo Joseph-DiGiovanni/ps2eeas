@@ -928,7 +928,7 @@ ll:;ld $2,($2);.set nomacro;.set mips1;add.s $f2,$f2,$f2;.fail .-ll
   msg p.s(2) : error: Unexpected text at end of line, ".set mips0"
   msg p.s(4) : error: Opcode not available for this processor, "ldc3 $2,8($2)"
   msg p.s(5) : error: Unexpected text at end of line, ".set mips0"
-  msg p.s(8) : error: .fail 4, ".fail .-ll"
+  msg p.s(8) : error: .fail 12, ".fail .-ll"
   exit 3
 .set mips0;ll:;c.eq.s $f2,$f1;.set mips1;lw $2,foo;.fail .-ll
   msg p.s(2) : error: Unexpected text at end of line, ".set mips0"
@@ -1209,7 +1209,7 @@ ll:;mfc0 $2,$2;.set mips0;.word 1;prefx 1,$2($3);.fail .-ll
 .set mips2;ll:;lwl $2,8($2);.set push;.set mips2;.set pop;rsqrt.s $f2,$f2,$f2;.fail .-ll
   msg p.s(2) : error: Unexpected text at end of line, ".set mips2"
   msg p.s(6) : error: Unexpected text at end of line, ".set mips2"
-  msg p.s(9) : error: .fail 8, ".fail .-ll"
+  msg p.s(9) : error: .fail 12, ".fail .-ll"
   exit 3
 .set mips1;ll:;ldr $2,foo;.set mips1;.word 1;add.s $f1,$f2,$f2;.fail .-ll
   msg p.s(2) : error: Unexpected text at end of line, ".set mips1"
@@ -1349,7 +1349,7 @@ ll:;ldr $2,8($2);.set push;.set mips4;.set pop;vmul.x $vf1,I;.fail .-ll
 ll:;ldc3 $2,8;.set push;.set mips2;.set pop;sqrt.s $f2,$f2;.fail .-ll
   msg p.s(3) : error: Opcode not available for this processor, "ldc3 $2,8"
   msg p.s(5) : error: Unexpected text at end of line, ".set mips2"
-  msg p.s(8) : error: .fail 4, ".fail .-ll"
+  msg p.s(8) : error: .fail 12, ".fail .-ll"
   exit 3
 .set mips2;ll:;ld $2,8($2);.set mips4;x:;madd.s $f1,$f3,$f2;.fail .-ll
   msg p.s(2) : error: Unexpected text at end of line, ".set mips2"
@@ -1719,7 +1719,7 @@ ll:;lw $2,foo;.set mips3;nop;swc1 $f2,4($3);.fail .-ll
   exit 3
 ll:;c.eq.s $f2,$f1;.set mips4;rsqrt.s $f1,$f3,$f2;.fail .-ll
   msg p.s(4) : error: Unexpected text at end of line, ".set mips4"
-  msg p.s(6) : error: .fail 8, ".fail .-ll"
+  msg p.s(6) : error: .fail 12, ".fail .-ll"
   exit 3
 .set mips3;ll:;mfc1 $2,$f2;.set push;.set mips0;.set pop;swc1 $f2,4($3);.fail .-ll
   msg p.s(2) : error: Unexpected text at end of line, ".set mips3"
@@ -1756,7 +1756,7 @@ ll:;c.eq.s $f2,$f1;.set mips4;rsqrt.s $f1,$f3,$f2;.fail .-ll
 .set mips2;ll:;cfc1 $2,$2;.set mips4;div.s $f2,$f2,$f2;.fail .-ll
   msg p.s(2) : error: Unexpected text at end of line, ".set mips2"
   msg p.s(5) : error: Unexpected text at end of line, ".set mips4"
-  msg p.s(7) : error: .fail 8, ".fail .-ll"
+  msg p.s(7) : error: .fail 12, ".fail .-ll"
   exit 3
 ll:;mtc1 $2,$2;.set noreorder;.set mips1;multu $2,$2;.fail .-ll
   msg p.s(5) : error: Unexpected text at end of line, ".set mips1"
@@ -1779,7 +1779,7 @@ ll:;c.eq.s $f2,$f2;.set push;.set mips1;.set pop;nmadd.s $f1,$f2,$f3;.fail .-ll
   exit 3
 .set mips2;ll:;lq $2,($2);rsqrt.s $f2,$f2;.fail .-ll
   msg p.s(2) : error: Unexpected text at end of line, ".set mips2"
-  msg p.s(6) : error: .fail 8, ".fail .-ll"
+  msg p.s(6) : error: .fail 12, ".fail .-ll"
   exit 3
 .set mips1;ll:;lq $2,($2);.set mips4;ulw $2,8($2);.fail .-ll
   msg p.s(2) : error: Unexpected text at end of line, ".set mips1"
@@ -1789,7 +1789,7 @@ ll:;c.eq.s $f2,$f2;.set push;.set mips1;.set pop;nmadd.s $f1,$f2,$f3;.fail .-ll
 .set mips3;ll:;lwl $2,8($2);.set push;.set mips4;.set pop;div.s $f2,$f2,$f2;.fail .-ll
   msg p.s(2) : error: Unexpected text at end of line, ".set mips3"
   msg p.s(6) : error: Unexpected text at end of line, ".set mips4"
-  msg p.s(9) : error: .fail 8, ".fail .-ll"
+  msg p.s(9) : error: .fail 12, ".fail .-ll"
   exit 3
 ll:;c.lt.s cc,$f2,$f2;vmul.x $vf1,$vf1,I;.fail .-ll
   msg p.s(3) : error: Opcode not available for this processor, "c.lt.s"
@@ -2198,7 +2198,7 @@ ll:;lq $2,foo;.set mips1;vmulaw.x ACC,$vf1,$vf1;.fail .-ll
   exit 3
 ll:;lwl $2,($2);.set nomacro;.set mips1;rsqrt.s $f2,$f2,$f2;.fail .-ll
   msg p.s(5) : error: Unexpected text at end of line, ".set mips1"
-  msg p.s(7) : error: .fail 8, ".fail .-ll"
+  msg p.s(7) : error: .fail 12, ".fail .-ll"
   exit 3
 .set mips0;ll:;mtc1 $2,$f2;.set nomacro;div.s $f2,$f2;.fail .-ll
   msg p.s(2) : error: Unexpected text at end of line, ".set mips0"

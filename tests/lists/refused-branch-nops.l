@@ -1,6 +1,6 @@
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1fl .+4;vdiv
   msg p.s(5) : error: Macro expansion not allowed in a delay slot, "bc1fl .+4"
-  msg p.s(6) : error: Illegal addressing mode, "vdiv"
+  msg p.s(6) : error: Macro expansion not allowed in a delay slot, "vdiv"
   exit 3
 .set noreorder;beq $2,$3,8;bc1fl .+4;vdiv
   msg p.s(4) : error: Instruction is not allowed in a delay slot, "bc1fl .+4"
@@ -8,10 +8,12 @@
   exit 3
 .set noreorder;beq $2,$3,8;b .;vdiv
   msg p.s(4) : error: Macro expansion not allowed in a delay slot, "b ."
+  msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv"
   msg p.s(5) : error: Illegal addressing mode, "vdiv"
   exit 3
 .set noreorder;beq $2,$3,8;b .-8;vdiv
   msg p.s(4) : error: Macro expansion not allowed in a delay slot, "b .-8"
+  msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv"
   msg p.s(5) : error: Illegal addressing mode, "vdiv"
   exit 3
 .set noreorder;beq $2,$3,8;b 32;vdiv
@@ -32,14 +34,16 @@
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;vdiv
   msg p.s(5) : error: Macro expansion not allowed in a delay slot, "bc1f ."
-  msg p.s(6) : error: Illegal addressing mode, "vdiv"
+  msg p.s(6) : error: Macro expansion not allowed in a delay slot, "vdiv"
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;b .;vdiv
   msg p.s(5) : error: Macro expansion not allowed in a delay slot, "b ."
+  msg p.s(6) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv"
   msg p.s(6) : error: Illegal addressing mode, "vdiv"
   exit 3
 .set noreorder;beq $2,$3,8;j -1;vdiv
   msg p.s(4) : error: Macro expansion not allowed in a delay slot, "j -1"
+  msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv"
   msg p.s(5) : error: Illegal addressing mode, "vdiv"
   exit 3
 .set noreorder;beq $2,$3,8;b .;nop;vdiv
@@ -76,7 +80,7 @@
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;vdiv.
   msg p.s(5) : error: Macro expansion not allowed in a delay slot, "bc1f ."
-  msg p.s(6) : error: Illegal addressing mode, "vdiv."
+  msg p.s(6) : error: Macro expansion not allowed in a delay slot, "vdiv."
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .;nop;nop;nop;nop;vdiv.
   msg p.s(5) : error: Macro expansion not allowed in a delay slot, "bc1f ."
@@ -112,6 +116,7 @@
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .;vdiv.
   msg p.s(6) : error: Macro expansion not allowed in a delay slot, "bc1f ."
+  msg p.s(7) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv."
   msg p.s(7) : error: Illegal addressing mode, "vdiv."
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .;nop;vdiv.
@@ -140,6 +145,7 @@
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .+4;nop;vdiv.
   msg p.s(6) : error: Instruction is not allowed in a delay slot, "bc1f .+4"
+  msg p.s(8) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv."
   msg p.s(8) : error: Illegal addressing mode, "vdiv."
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .+4;nop;nop;vdiv.
@@ -168,7 +174,7 @@
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;vdiv.
   msg p.s(5) : error: Macro expansion not allowed in a delay slot, "bc1f .-4"
-  msg p.s(6) : error: Illegal addressing mode, "vdiv."
+  msg p.s(6) : error: Macro expansion not allowed in a delay slot, "vdiv."
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-4;nop;vdiv.
   msg p.s(5) : error: Macro expansion not allowed in a delay slot, "bc1f .-4"
@@ -196,6 +202,7 @@
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-4;vdiv.
   msg p.s(6) : error: Macro expansion not allowed in a delay slot, "bc1f .-4"
+  msg p.s(7) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv."
   msg p.s(7) : error: Illegal addressing mode, "vdiv."
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-4;nop;vdiv.
@@ -212,6 +219,7 @@
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-4;vdiv.
   msg p.s(6) : error: Macro expansion not allowed in a delay slot, "bc1f .-4"
+  msg p.s(7) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv."
   msg p.s(7) : error: Illegal addressing mode, "vdiv."
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-4;nop;vdiv.
@@ -248,6 +256,7 @@
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;vdiv.
   msg p.s(6) : error: Macro expansion not allowed in a delay slot, "bc1f .-8"
+  msg p.s(7) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv."
   msg p.s(7) : error: Illegal addressing mode, "vdiv."
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-8;nop;vdiv.
@@ -292,6 +301,7 @@
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;vdiv.
   msg p.s(6) : error: Macro expansion not allowed in a delay slot, "bc1f .-12"
+  msg p.s(7) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv."
   msg p.s(7) : error: Illegal addressing mode, "vdiv."
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-12;nop;vdiv.
@@ -316,6 +326,7 @@
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-12;vdiv.
   msg p.s(6) : error: Macro expansion not allowed in a delay slot, "bc1f .-12"
+  msg p.s(7) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv."
   msg p.s(7) : error: Illegal addressing mode, "vdiv."
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-12;nop;vdiv.
@@ -376,6 +387,7 @@
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-16;vdiv.
   msg p.s(6) : error: Macro expansion not allowed in a delay slot, "bc1f .-16"
+  msg p.s(7) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv."
   msg p.s(7) : error: Illegal addressing mode, "vdiv."
   exit 3
 .set noreorder;nop;c.lt.s $f1,$f2;beq $2,$3,8;bc1f .-16;nop;nop;nop;vdiv.
@@ -396,6 +408,7 @@
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-20;nop;vdiv.
   msg p.s(5) : error: Instruction is not allowed in a delay slot, "bc1f .-20"
+  msg p.s(7) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv."
   msg p.s(7) : error: Illegal addressing mode, "vdiv."
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f .-20;nop;nop;vdiv.
@@ -420,6 +433,7 @@
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-20;nop;vdiv.
   msg p.s(6) : error: Instruction is not allowed in a delay slot, "bc1f .-20"
+  msg p.s(8) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv."
   msg p.s(8) : error: Illegal addressing mode, "vdiv."
   exit 3
 .set noreorder;ctc1 $2,$31;nop;beq $2,$3,8;bc1f .-20;nop;nop;vdiv.
@@ -460,6 +474,7 @@
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f 32;nop;vdiv.
   msg p.s(5) : error: Instruction is not allowed in a delay slot, "bc1f 32"
+  msg p.s(7) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "vdiv."
   msg p.s(7) : error: Illegal addressing mode, "vdiv."
   exit 3
 .set noreorder;ctc1 $2,$31;beq $2,$3,8;bc1f 32;nop;nop;nop;vdiv.

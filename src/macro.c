@@ -923,6 +923,8 @@ static void rotate(const char *name, struct item *it, int n)
 /* A branch of the expansion that skips the next N instructions. */
 static void skip(uint32_t op, int rs, int rt, int n)
 {
+    if (!failed)
+        hazard_skip();
     word(op | rs_(rs) | rt_(rt) | (uint32_t)n);
 }
 

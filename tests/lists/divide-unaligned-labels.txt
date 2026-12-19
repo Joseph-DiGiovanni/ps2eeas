@@ -1,0 +1,55 @@
+# Labels inside a word before a divide.
+.string "abc";2:;div.s $f1,$f2,$f3
+.string "abcd";2:;div.s $f1,$f2,$f3
+.string "ab";2:;div.s $f1,$f2,$f3
+.string "abcdefg";2:;div.s $f1,$f2,$f3
+.ascii "abcd";2:;div.s $f1,$f2,$f3
+.asciiz "abc";2:;div.s $f1,$f2,$f3
+.ascii "abc";2:;div.s $f1,$f2,$f3
+.byte 1,2,3,4;2:;div.s $f1,$f2,$f3
+.byte 1,2,3;2:;div.s $f1,$f2,$f3
+.byte 1,2,3;2:;nop;div.s $f1,$f2,$f3
+.string "abc";2:;nop;div.s $f1,$f2,$f3
+.string "ab";2:;nop;div.s $f1,$f2,$f3
+.string "abc";2:div.s $f1,$f2,$f3
+.half 1,2;2:;div.s $f1,$f2,$f3
+.half 1;2:;div.s $f1,$f2,$f3
+.half 1;2:;nop;div.s $f1,$f2,$f3
+.half 1;2:;nop;nop;div.s $f1,$f2,$f3
+.byte 1;2:;nop;nop;div.s $f1,$f2,$f3
+.string "abc";2:;.word 1;div.s $f1,$f2,$f3
+.string "";2:;div.s $f1,$f2,$f3
+.space 3;2:;div.s $f1,$f2,$f3
+.space 4;2:;div.s $f1,$f2,$f3
+.space 1;div.s $f1,$f2,$f3
+.space 1;2:;nop;div.s $f1,$f2,$f3
+.space 1;2:;div.s $f1,$f2,$f3
+.space 5;div.s $f1,$f2,$f3
+.space 5;2:;nop;div.s $f1,$f2,$f3
+.space 5;2:;div.s $f1,$f2,$f3
+.space 1;2:;b .-32;div.s $f1,$f2,$f3
+.space 2;b .-32;div.s $f1,$f2,$f3
+.space 1;2:div.s $f1,$f2,$f3
+.space 2;2:div.s $f1,$f2,$f3
+.space 1;2:;nop;.space 1;div.s $f1,$f2,$f3
+.space 1;2:;.space 1;div.s $f1,$f2,$f3
+.space 1;2:;.space 4;div.s $f1,$f2,$f3
+.space 2;2:;.space 4;div.s $f1,$f2,$f3
+.space 3;2:;.space 4;div.s $f1,$f2,$f3
+.space 3;2:;.space 1;div.s $f1,$f2,$f3
+.space 3;2:;.word 1;div.s $f1,$f2,$f3
+2:;.space 1;div.s $f1,$f2,$f3
+2:;.space 5;div.s $f1,$f2,$f3
+2:;.space 3;div.s $f1,$f2,$f3
+eret;x4:.align 3;div.s $f1,$f2,$f3
+eret;x4:.align 4;div.s $f1,$f2,$f3
+nop;nop;nop;x4:.align 4;div.s $f1,$f2,$f3
+x4:.align 4;div.s $f1,$f2,$f3
+.byte 1;x4:.align 2;div.s $f1,$f2,$f3
+.byte 1;x4:.align 3;div.s $f1,$f2,$f3
+.byte 1;x4:;.word 1;div.s $f1,$f2,$f3
+.byte 1;x4:;.dword 1;div.s $f1,$f2,$f3
+nop;x4:;.dword 1;div.s $f1,$f2,$f3
+nop;x4:;.dword;div.s $f1,$f2,$f3
+eret;x4:.space 4;div.s $f1,$f2,$f3
+.byte 1;x4:;nop;nop;div.s $f1,$f2,$f3

@@ -18,13 +18,13 @@ ctc1 $2,$31;bc1t f;f:
   exit 3
 f: div.s $f1,$f2,$f3
   exit 0
-  object 436
+  object 444
 .set noreorder;f: div.s $f1,$f2,$f3
   exit 0
-  object 436
+  object 444
 beq $2,$3,f;nop;f: div.s $f1,$f2,$f3
-  exit 0
-  object 448
+  msg p.s(5) : error: Macro expansion is disabled, "f: div.s"
+  exit 3
 f: nop;b f
   msg p.s(4) : error: Macro expansion is disabled, "b f"
   exit 3
@@ -214,12 +214,10 @@ ror $2,$3,4
   msg p.s(5) : error: Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;nop;b 2f;.word 1;nop;div.s $f1,$f2,$f3
-  msg Second pass... patching
-  msg p.s(5) : error: Required relocation can't be represented in ELF format
+  msg p.s(8) : error: Macro expansion is disabled, "div.s"
   exit 3
 .set noreorder;nop;b 2f;nop;.word 1;div.s $f1,$f2,$f3
-  msg Second pass... patching
-  msg p.s(5) : error: Required relocation can't be represented in ELF format
+  msg p.s(8) : error: Macro expansion is disabled, "div.s"
   exit 3
 .set noreorder;nop;b 2f;.word 1;.word 1;nop;nop;div.s $f1,$f2,$f3
   msg Second pass... patching
@@ -233,13 +231,13 @@ ror $2,$3,4
   msg p.s(10) : error: Illegal format specified, "div.q"
   exit 3
 .set noreorder;nop;b 2f;.set nomacro;.word -1;mflo1 $2;div.q
-  msg p.s(9) : error: Illegal format specified, "div.q"
+  msg p.s(9) : error: Macro expansion is disabled, "div.q"
   exit 3
 .set noreorder;nop;b 2f;.set nomacro;mflo1 $2;div.q
-  msg p.s(8) : error: Illegal format specified, "div.q"
+  msg p.s(8) : error: Macro expansion is disabled, "div.q"
   exit 3
 .set noreorder;nop;b 2f;.set nomacro;nop;nop;div.q
-  msg p.s(9) : error: Illegal format specified, "div.q"
+  msg p.s(9) : error: Macro expansion is disabled, "div.q"
   exit 3
 fwd:.space 0x40000;.set noreorder;bltzl $5,fwd;div.s $f1,$f2,$f3
   msg p.s(5) : error: Value out of range, "bltzl $5,fwd"
@@ -252,12 +250,13 @@ fwd:.space 0x40000;.set noreorder;bltz $5,fwd;b 1f;nop
   exit 3
 fwd:.space 0x40000;bltz $5,fwd;b 1f;nop;div.s $f1,$f2,$f3
   msg p.s(4) : error: Value out of range, "bltz $5,fwd"
+  msg p.s(7) : error: Macro expansion is disabled, "div.s"
   exit 3
 b 1f;.bss;.space 1;.lcomm d,9;vdiv Q,$vf1x,$vf2y x
   msg p.s(7) : error: Unexpected text at end of line, "vdiv Q,$vf1x,$vf2y x"
   exit 3
 sdl $5,1b;lq $2,0($4);lw $5,0($2);b 1f;.bss;.space 1;.lcomm d,9;vdiv Q,$vf1x,$vf2y x
-  msg p.s(10) : error: Unexpected text at end of line, "vdiv Q,$vf1x,$vf2y x"
+  msg p.s(10) : error: Macro expansion is disabled, "vdiv Q,$vf1x,$vf2y x"
   exit 3
 sqc2 $vi2+1),0($2)
   msg p.s(3) : error: Illegal addressing mode, "sqc2 $vi2+1),0($2)"

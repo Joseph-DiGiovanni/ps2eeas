@@ -92,8 +92,8 @@ mtc1 $2,$f2;.set nomacro;.set macro;.set nomacro;div.s $f1,$f2
   msg p.s(7) : error: Macro expansion is disabled, "div.s"
   exit 3
 mtc1 $2,$f2;.set nomacro;b .;div.s $f1,$f2
-  exit 0
-  object 452
+  msg p.s(5) : error: Macro expansion is disabled, "div.s"
+  exit 3
 .set nomacro;.set noreorder;mtc1 $2,$f2;.set macro;.set nomacro;.set reorder;div.s $f1,$f2
   exit 0
   object 424

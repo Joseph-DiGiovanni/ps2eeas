@@ -333,10 +333,10 @@ sync.p;vwaitq
   object 424
 sync.p;vsqrt Q,$vf1x
   exit 0
-  object 424
+  object 428
 sync.p;vrsqrt Q,$vf1x,$vf1x
   exit 0
-  object 424
+  object 428
 sync.p;div $2,$3
   exit 0
   object 456
@@ -583,10 +583,10 @@ beq $2,$3,1b;vcallmsr
   object 436
 1:;nop;nop;nop;sync.p;vsqrt Q,$vf1x
   exit 0
-  object 436
+  object 440
 1:;nop;nop;nop;sync.p;vrsqrt Q,$vf1x,$vf1x
   exit 0
-  object 436
+  object 440
 1:;nop;nop;nop;sync.p;div $2,$3
   exit 0
   object 468

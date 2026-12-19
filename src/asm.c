@@ -12,6 +12,7 @@
 #include "asm.h"
 #include "dir.h"
 #include "expr.h"
+#include "hazard.h"
 #include "input.h"
 #include "insn.h"
 #include "mdebug.h"
@@ -39,6 +40,8 @@ int asm_define_label(struct symbol *sym)
     struct section *s = sect_cur();
     /* One that is defined already is the last label too. */
     last_label = sym;
+    /* One defined twice may be jumped to all the same. */
+    hazard_label(sect_offset(s));
     if (sym->kind != SYM_UNDEF) {
         msg_error("Label %s multiply defined", sym->name);
         return 0;

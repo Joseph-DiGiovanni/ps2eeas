@@ -86,21 +86,27 @@ b 1f;bgez $2,.;1:
   msg p.s(4) : error: Macro expansion not allowed in a delay slot, "beq $2,$3,1b"
   exit 3
 b 1f;rsqrt.s $f29,$f16,$f11;1:
+  msg p.s(3) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "rsqrt.s"
   exit 0
   object 424
 b 1f;rsqrt.s $f29,$f16;1:
+  msg p.s(3) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "rsqrt.s"
   exit 0
   object 424
 b 1f;div.s $f1,$f2,$f3;1:
+  msg p.s(3) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   exit 0
   object 424
 b 1f;sqrt.s $f1,$f2;1:
+  msg p.s(3) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "sqrt.s"
   exit 0
   object 424
 b 1f;div.s $f1,$f2;1:
+  msg p.s(3) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   exit 0
   object 424
 b 1f;rsqrt.s $f1,$f1,$f2;1:
+  msg p.s(3) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "rsqrt.s"
   exit 0
   object 424
 b 1f;beq $2,$3,.+4;1:
@@ -140,10 +146,10 @@ b 1f;beq $2,$3,1b;1:
   msg p.s(4) : error: Instruction is not allowed in a delay slot, "beq $2,$3,2b+4"
   exit 3
 bgeu $3,3,x;.fill 1,4,0xffffffff;rsqrt.s $f29,$f16,$f11
-  msg Second pass... patching
-  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "rsqrt.s"
   exit 3
 bgeu $3,3,x;rsqrt.s $f29,$f16,$f11
+  msg p.s(3) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "rsqrt.s"
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
@@ -152,26 +158,29 @@ bgeu $3,3,x;nop
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 bgeu $3,3,x;div.s $f1,$f2,$f3
+  msg p.s(3) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;rsqrt.s $f29,$f16,$f11
-  msg Second pass... patching
-  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "rsqrt.s"
   exit 3
 bgeu $3,3,x;.word 0;addu $2,$3,$4
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 bgeu $3,$4,x;rsqrt.s $f29,$f16,$f11
+  msg p.s(3) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "rsqrt.s"
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 blt $3,3,x;sqrt.s $f1,$f2
+  msg p.s(3) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "sqrt.s"
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 bgeu $3,3,x;rsqrt.s $f29,$f16
+  msg p.s(3) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "rsqrt.s"
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
@@ -264,16 +273,13 @@ a:;b 1f;beql $2,$3,a;1:
   msg p.s(4) : error: Macro expansion not allowed in a delay slot, "beql $2,$3,a"
   exit 3
 b x;.word 0;rsqrt.s $f1,$f2
-  msg Second pass... patching
-  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "rsqrt.s"
   exit 3
 b x;.word 0;div.s $f1,$f2,$f3
-  msg Second pass... patching
-  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "div.s"
   exit 3
 b x;.word 0;sqrt.s $f1,$f2
-  msg Second pass... patching
-  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "sqrt.s"
   exit 3
 b x;.word 0;nop
   msg Second pass... patching
@@ -296,26 +302,25 @@ b x;.word 0;mfhi $2
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b x;.align 3;rsqrt.s $f29,$f16,$f11
-  msg Second pass... patching
-  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "rsqrt.s"
   exit 3
 b x;1:;rsqrt.s $f29,$f16,$f11
+  msg p.s(4) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "rsqrt.s"
+  msg p.s(4) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "rsqrt.s"
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b x;.byte 0;rsqrt.s $f29,$f16,$f11
-  msg Second pass... patching
-  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "rsqrt.s"
   exit 3
 b x;.half 0;rsqrt.s $f29,$f16,$f11
-  msg Second pass... patching
-  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "rsqrt.s"
   exit 3
 b x;.space 4;rsqrt.s $f29,$f16,$f11
-  msg Second pass... patching
-  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "rsqrt.s"
   exit 3
 b x;.set reorder;rsqrt.s $f29,$f16,$f11
+  msg p.s(4) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "rsqrt.s"
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
@@ -358,10 +363,12 @@ b x;.word 0;divu $0,$2,$3
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b x;.data;.word 0;.text;rsqrt.s $f29,$f16,$f11
+  msg p.s(6) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "rsqrt.s"
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b x;.data;.word 0;.word 0;.word 0;.text;div.s $f1,$f2,$f3
+  msg p.s(8) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
@@ -378,20 +385,26 @@ beq $2,$3,x;nop;.data;.word 0;.word 0;.text;div.s $f1,$f2,$f3
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 1:;b x;rsqrt.s $f29,$f16,$f11
+  msg p.s(4) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "rsqrt.s"
+  msg p.s(4) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "rsqrt.s"
   msg Second pass... patching
   msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 nop;1:;div.s $f1,$f2,$f3
   exit 0
-  object 424
+  object 432
 1:;div.s $f1,$f2,$f3
   exit 0
-  object 420
+  object 428
 b x;1:;div.s $f1,$f2,$f3
+  msg p.s(4) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
+  msg p.s(4) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b x;1:;2:;div.s $f1,$f2,$f3
+  msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
+  msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
@@ -404,8 +417,8 @@ b x;1:;nop
   msg p.s(3) : error: Required relocation can't be represented in ELF format
   exit 3
 b x;.word 0;1:;div.s $f1,$f2,$f3
-  msg Second pass... patching
-  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
+  msg p.s(5) : error: Macro expansion not allowed in a delay slot, "div.s"
   exit 3
 beq $2,$3,x;.word 0;nop;div.s $f1,$f2,$f3
   msg Second pass... patching
@@ -422,16 +435,14 @@ jr $31;.word 0;div.s $f1,$f2,$f3
   exit 0
   object 428
 b x;.word 0;vdiv Q,$vf1x,$vf2y
-  msg Second pass... patching
-  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "vdiv Q,$vf1x,$vf2y"
   exit 3
 b x;.word 0;mult $2,$3,$4
   msg Second pass... patching
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 b x;.space 8;div.s $f1,$f2,$f3
-  msg Second pass... patching
-  msg p.s(2) : error: Required relocation can't be represented in ELF format
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "div.s"
   exit 3
 b x;.space 12;div.s $f1,$f2,$f3
   msg Second pass... patching
@@ -446,24 +457,23 @@ b x;.align 4;div.s $f1,$f2,$f3
   msg p.s(2) : error: Required relocation can't be represented in ELF format
   exit 3
 .data;b x;.word 0;div.s $f1,$f2,$f3
-  msg Second pass... patching
-  msg p.s(3) : error: Required relocation can't be represented in ELF format
+  msg p.s(5) : error: Macro expansion not allowed in a delay slot, "div.s"
   exit 3
 beq $2,$3,1f;nop;.data;.word 0;.text;div.s $f1,$f2,$f3;1:
   exit 0
-  object 492
+  object 500
 beq $2,$3,1f;nop;.data;.word 0;.word 0;.text;div.s $f1,$f2,$f3;1:
   exit 0
-  object 496
+  object 504
 beq $2,$3,1f;nop;div.s $f1,$f2,$f3;1:
   exit 0
-  object 428
+  object 436
 beq $2,$3,1f;nop;.space 4;div.s $f1,$f2,$f3;1:
   exit 0
-  object 432
+  object 436
 beq $2,$3,1f;nop;.word 0;div.s $f1,$f2,$f3;1:
   exit 0
-  object 432
+  object 436
 beq $2,$3,1f;nop;.align 4;div.s $f1,$f2,$f3;1:
   exit 0
   object 452
@@ -472,55 +482,58 @@ beq $2,$3,1f;nop;.space 8;div.s $f1,$f2,$f3;1:
   object 436
 nop;2:;.data;.word 0;.text;div.s $f1,$f2,$f3
   exit 0
-  object 488
+  object 496
 nop;2:;.space 4;div.s $f1,$f2,$f3
   exit 0
-  object 428
+  object 432
 nop;2:;.word 0;div.s $f1,$f2,$f3
   exit 0
-  object 428
+  object 432
 b 1f;.data;.word 0;.word 0;.word 0;.text;div.s $f1,$f2,$f3;1:
+  msg p.s(8) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   exit 0
   object 496
 b 1f;.space 8;div.s $f1,$f2,$f3;1:
-  exit 0
-  object 432
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "div.s"
+  exit 3
 b 1f;.space 4;div.s $f1,$f2,$f3;1:
-  exit 0
-  object 428
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "div.s"
+  exit 3
 b 1f;.space 12;div.s $f1,$f2,$f3;1:
   exit 0
   object 436
 b 1f;.word 0;div.s $f1,$f2,$f3;1:
-  exit 0
-  object 428
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "div.s"
+  exit 3
 b 1f;.align 4;div.s $f1,$f2,$f3;1:
   exit 0
   object 452
 b 1f;1:;div.s $f1,$f2,$f3
+  msg p.s(4) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
+  msg p.s(4) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   exit 0
   object 424
 .data;b 1f;.word 0;div.s $f1,$f2,$f3;1:
-  exit 0
-  object 428
+  msg p.s(5) : error: Macro expansion not allowed in a delay slot, "div.s"
+  exit 3
 .set reorder;beq $2,$3,1f;.data;.word 0;.text;div.s $f1,$f2,$f3;1:
   exit 0
-  object 492
+  object 500
 .set reorder;beq $2,$3,1f;.space 4;div.s $f1,$f2,$f3;1:
   exit 0
-  object 432
+  object 436
 .data;1:;.text;div.s $f1,$f2,$f3
   exit 0
-  object 420
+  object 428
 nop;.data;1:;.text;div.s $f1,$f2,$f3
   exit 0
-  object 424
+  object 428
 nop;nop;.data;1:;.text;div.s $f1,$f2,$f3
   exit 0
   object 428
 nop;nop;.data;nop;1:;.text;div.s $f1,$f2,$f3
   exit 0
-  object 492
+  object 496
 .data;beq $2,$3,1f;nop;1:;.text;div.s $f1,$f2,$f3
   exit 0
   object 488
@@ -535,10 +548,10 @@ nop;nop;nop;nop;.data;beq $2,$3,1f;nop;.word 0;.text;div.s $f1,$f2,$f3;.data;1:
   object 508
 beq $2,$3,1f;nop;.data;nop;nop;nop;nop;.text;div.s $f1,$f2,$f3;1:
   exit 0
-  object 504
+  object 512
 1:;.data;nop;nop;.text;div.s $f1,$f2,$f3
   exit 0
-  object 488
+  object 496
 a:;.space 0x20000;b 1f;beq $2,$3,a;1:
   msg p.s(5) : error: Value out of range, "beq $2,$3,a"
   exit 3
@@ -606,50 +619,51 @@ a:;b 1f;b a 1;1:
   msg p.s(4) : error: Macro expansion not allowed in a delay slot, "b a 1"
   exit 3
 b 1f;.word 0;vsqrt Q,$vf1x;1:
-  exit 0
-  object 428
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "vsqrt Q,$vf1x"
+  exit 3
 b 1f;.word 0;vrsqrt Q,$vf1x,$vf2y;1:
-  exit 0
-  object 428
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "vrsqrt Q,$vf1x,$vf2y"
+  exit 3
 b 1f;.byte 0;div.s $f1,$f2,$f3;1:
-  exit 0
-  object 428
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "div.s"
+  exit 3
 b 1f;.word 0;div.s $f1,$f2,$f3 x;1:
-  msg p.s(4) : error: Unexpected text at end of line, "div.s"
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "div.s"
   exit 3
 b 1f;.word 0;div.s $f1,$f2;1:
-  exit 0
-  object 428
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "div.s"
+  exit 3
 b 1f;.word 0;div.d $f1,$f2,$f3;1:
-  msg p.s(4) : error: Illegal format specified, "div.d"
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "div.d"
   exit 3
 b 1f;.word 0;sqrt.d $f1,$f2;1:
-  msg p.s(4) : error: Illegal format specified, "sqrt.d"
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "sqrt.d"
   exit 3
 .set nomacro;b 1f;.word 0;div.s $f1,$f2,$f3;1:
-  exit 0
-  object 428
+  msg p.s(5) : error: Macro expansion is disabled, "div.s"
+  exit 3
 b 1f;.word 0;1:;div.s $f1,$f2,$f3
-  exit 0
-  object 428
+  msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
+  msg p.s(5) : error: Macro expansion not allowed in a delay slot, "div.s"
+  exit 3
 bc1t 1f;.word 0;div.s $f1,$f2,$f3;1:
-  exit 0
-  object 428
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "div.s"
+  exit 3
 beql $2,$3,1f;.word 0;div.s $f1,$f2,$f3;1:
-  exit 0
-  object 428
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "div.s"
+  exit 3
 b 1f;.word 0;.word 0;div.s $f1,$f2,$f3;1:
-  exit 0
-  object 432
+  msg p.s(5) : error: Macro expansion not allowed in a delay slot, "div.s"
+  exit 3
 b 1f;.word 0;.word 0;.word 0;div.s $f1,$f2,$f3;1:
   exit 0
   object 436
 b 1f;nop;.word 0;div.s $f1,$f2,$f3;1:
   exit 0
-  object 432
+  object 436
 b 1f;.word 0;div.s $f1,$f2,$f3;nop;1:
-  exit 0
-  object 432
+  msg p.s(4) : error: Macro expansion not allowed in a delay slot, "div.s"
+  exit 3
 a:;nop;beq $2,$3,a+0;nop
   msg Second pass... patching
   msg p.s(4) : error: Required relocation can't be represented in ELF format

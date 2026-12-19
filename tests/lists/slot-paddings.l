@@ -184,21 +184,28 @@
   msg p.s(7) : error: Macro expansion is disabled, "bnez $2,1b"
   exit 3
 .set noreorder;1:div.s $f1,$f2,$f3;b 32;.set nomacro;div.s $f1,$f2,$f3;bnez $2,1b
-  msg p.s(7) : error: Macro expansion is disabled, "bnez $2,1b"
+  msg p.s(6) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
+  msg Second pass... patching
+  msg p.s(4) : error: Required relocation can't be represented in ELF format
   exit 3
 .set noreorder;1:b 32;.set nomacro;div.s $f1,$f2,$f3;bnez $2,1b
+  msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
+  msg p.s(5) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   msg p.s(6) : error: Macro expansion is disabled, "bnez $2,1b"
   exit 3
 .set noreorder;1:b 32;.set nomacro;b 32;div.s $f1,$f2,$f3;1:bnez $2,1b
   msg p.s(5) : error: Instruction is not allowed in a delay slot, "b 32"
+  msg p.s(6) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   msg p.s(7) : error: Macro expansion is disabled, "1:bnez $2,1b"
   exit 3
 .set noreorder;1:b 32;2:;.set nomacro;b 32;div.s $f1,$f2,$f3;bnez $2,1b
   msg p.s(6) : error: Instruction is not allowed in a delay slot, "b 32"
+  msg p.s(7) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   msg p.s(8) : error: Macro expansion is disabled, "bnez $2,1b"
   exit 3
 .set noreorder;1:b 32;.set nomacro;b 32;2:;div.s $f1,$f2,$f3;bnez $2,1b
   msg p.s(5) : error: Instruction is not allowed in a delay slot, "b 32"
+  msg p.s(7) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   msg p.s(8) : error: Macro expansion is disabled, "bnez $2,1b"
   exit 3
 .set noreorder;1:mtc1 $2,$f3;b 32;.set nomacro;add.s $f1,$f3,$f3;b 1b

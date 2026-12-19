@@ -304,6 +304,7 @@ b 1f;add.s $f0,$f1;1:nop
   exit 0
   object 428
 b 1f;div.s $f0,$f1,$f2;1:nop
+  msg p.s(3) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div.s"
   exit 0
   object 428
 mtc1 $2,$f0;b 1f;add.s $f0,$f0,$f0;1:nop

@@ -1,497 +1,641 @@
 .lcomm a,0;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 36;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 8;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 8;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 8;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 24;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 32;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 36;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 24;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 32;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 36;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,8;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 24;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 24;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 36;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 32;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 36;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,8;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,8"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,32"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 24;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,32"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,32"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,32"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,32"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 32;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,32"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,32;fwd:;.text;.set noreorder;.space 36;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,32"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,16;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,16;fwd:;.text;.set noreorder;.space 8;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 32;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 8;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 8;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,0;fwd:;.text;.set noreorder;.space 32;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 24;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,1"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 24;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,1"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,1"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,1"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,1"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 32;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,1"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,1;fwd:;.text;.set noreorder;.space 8;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,1"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 24;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,0;fwd:;.text;.set noreorder;.space 32;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,0"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,3,2"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,3,2"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 8;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,3,2"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,3,2"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,3,2"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,3,2"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,3,2"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,3,2"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,3,2"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,3,2;fwd:;.text;.set noreorder;.space 36;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,3,2"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 8;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 24;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 32;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,0,16;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,0,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 8;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,40000"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,40000"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,40000"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,40000"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,40000"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,40000"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,40000;fwd:;.text;.set noreorder;.space 36;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,40000"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,1;x=y;.lcomm x,4,3;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Alignment boundary (3) must be a power of 2, ".lcomm x,4,3"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,3;fwd:;.text;.set noreorder;.space 36;b 1b;div.
   msg p.s(4) : error: Alignment boundary (3) must be a power of 2, ".lcomm x,4,3"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,4,3;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Alignment boundary (3) must be a power of 2, ".lcomm x,4,3"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,3;fwd:;.text;.set noreorder;.space 20;b 1b;div.
   msg p.s(4) : error: Alignment boundary (3) must be a power of 2, ".lcomm x,4,3"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,4,3;fwd:;.text;.set noreorder;.space 32;b 1b;div.
   msg p.s(4) : error: Alignment boundary (3) must be a power of 2, ".lcomm x,4,3"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,9,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 8;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,9,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,0;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,9,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,9,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 0;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,9,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,9,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 24;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,9,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,8;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 36;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,9,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 12;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,9,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,12;x=y;.lcomm x,9,16;fwd:;.text;.set noreorder;.space 32;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,9,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .;.set noreorder;beq $2,3,1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(9) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(9) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;beq $2,3,1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(9) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(9) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;beq $2,$3,1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(9) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(9) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;nop;beq $2,$3,1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.set noreorder;nop;div.
@@ -528,24 +672,32 @@
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;beq $2,3,1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(9) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(9) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 4;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 8;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.text;.set noreorder;.space 16;b 1b;div.
   msg p.s(4) : error: Label x multiply defined, ".lcomm x,4,16"
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(10) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(10) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;fwd:;.set noreorder;beq $2,3,1b;div.
+  msg p.s(6) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(6) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;.sbss;fwd:;.text;.set noreorder;beq $2,3,1b;div.
+  msg p.s(8) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
+  msg p.s(8) : warning: DIV related opcode used in branch delay slot - Automatic padding cannot take place, "div."
   msg p.s(8) : error: Illegal format specified, "div."
   exit 3
 .lcomm a,4;x=y;.lcomm x,4,16;fwd:;.section .foo;.space 8;div.s $f1,$f2,$f3
