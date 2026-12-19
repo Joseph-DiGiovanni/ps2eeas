@@ -20,7 +20,7 @@
 #include "sym.h"
 #include "util.h"
 
-struct options opt = {8, 0, 0, 0, 0, 0, 0};
+struct options opt = {8, 0, 0, 0, 0, 0, 0, 0};
 struct asm_state st;
 
 /* The last label defined, which an alignment of its section still at

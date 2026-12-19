@@ -24,6 +24,7 @@ struct options {
     int sn;                 /* -sn */
     int no_align;           /* -no-align */
     int no_align_warn;      /* -no-align-warn */
+    int divbug_warn;        /* -Wdivbug-on */
 };
 extern struct options opt;
 
