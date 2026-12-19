@@ -29,8 +29,6 @@
 #define HUGE_COUNT 0x400000
 /* The bytes there may be in all. */
 #define MEMORY_MAX 0x80000000u
-/* The most characters read as one statement (cut_statement). */
-#define STATEMENT_MAX 32768
 
 /* A source file: as messages print it and as it was named. */
 struct file {
@@ -45,7 +43,6 @@ struct file {
 struct frame {
     struct file *file;
     size_t pos;             /* offset of its next line */
-    size_t cut;             /* where a statement too long left it */
     unsigned long next;     /* number of the line at POS */
     unsigned long line;     /* line of the current statement */
     char *buf;              /* the current logical line */
@@ -400,11 +397,10 @@ static void read_marker(struct frame *f)
     source_name = f->file->name;
 }
 
-/* Is frame F at the start of a line?  Where a cut statement went back to is
-   one. */
+/* Is frame F at the start of a line? */
 static int line_start(const struct frame *f)
 {
-    return !f->pos || f->pos == f->cut || char_kind[(unsigned char)f->file->data[f->pos - 1]] & CHAR_NEWLINE;
+    return !f->pos || char_kind[(unsigned char)f->file->data[f->pos - 1]] & CHAR_NEWLINE;
 }
 
 /* Read the next logical line of the file of frame F into its buffer,
@@ -538,17 +534,6 @@ static void reread(struct frame *f, size_t stop)
     read_line(f, stop);
 }
 
-/* The place in the file of the offset AT in the line of F, 0 or that after a
-   ';'.  F is left there. */
-static size_t place_of(struct frame *f, size_t at)
-{
-    if (at)
-        reread(f, at);
-    else
-        f->pos = f->start;
-    return f->pos;
-}
-
 /* Does the offset AT in the line of frame F start another line of the file?
    *I is the first of those that is not before it. */
 static int line_ends(const struct frame *f, int *i, size_t at)
@@ -556,119 +541,6 @@ static int line_ends(const struct frame *f, int *i, size_t at)
     while (*i < f->nbreaks && f->breaks[*i] < at)
         ++*i;
     return *i < f->nbreaks && f->breaks[*i] == at;
-}
-
-/* The offset in the file of the next character is kept right after the room
-   for a statement: the characters of one that go past it, and the NUL that
-   ends them, go into the bytes of the offset, and reading goes on there. */
-struct overflow {
-    char text[STATEMENT_MAX + 5];   /* the statement */
-    size_t n;                       /* its length */
-    uint32_t pos;                   /* the offset */
-};
-
-/* Put C at the end of the statement of O; 0 if it does not even go into the
-   offset. */
-static int overflow_put(struct overflow *o, int c)
-{
-    size_t n = o->n++;
-    unsigned shift = (unsigned)(n - STATEMENT_MAX) * 8;
-    if (n < STATEMENT_MAX) {
-        o->text[n] = (char)c;
-        return 1;
-    }
-    if (shift > 24)
-        return 0;
-    o->pos = (o->pos & ~((uint32_t)0xff << shift)) | (uint32_t)(unsigned char)c << shift;
-    return 1;
-}
-
-/* Read a statement into O, from its offset in the SIZE bytes of DATA, in a
-   comment if IN_COMMENT is set, as that is at the end too.  A blank, a closing
-   quote and most other characters are put there before the offset goes on,
-   those inside a string, an opening quote and a backslash before a name after
-   it.  Adds the lines to *LINE.  Returns what ended the statement, ';' or a
-   newline (or the end), or 0 if that led out of the file. */
-static int overflow_read(struct overflow *o, const char *data, size_t size, unsigned long *line)
-{
-    int in_dq = 0, escaped = 0, blank = 0;
-    while (o->pos < size) {
-        const char *p = data + o->pos;
-        int c = (unsigned char)*p, newline = char_kind[c] & CHAR_NEWLINE, after;
-        if (in_comment) {
-            if (newline)
-                return c;
-            in_comment = !(c == '*' && p[1] == '/');
-            o->pos += 2 - (uint32_t)in_comment;
-            continue;
-        }
-        if (in_dq ? newline : c == '\\' && char_kind[(unsigned char)p[1]] & CHAR_NEWLINE) {
-            o->pos += (uint32_t)(!in_dq + line_end(p + !in_dq));
-            ++*line;
-            escaped = 0;
-            continue;
-        }
-        if (in_dq) {
-            after = escaped ? is_name_start(c) : c != '"';
-            in_dq = escaped || c != '"';
-            escaped = !escaped && c == '\\';
-        } else if (newline || c == ';') {
-            return c;
-        } else if (c == '#') {
-            o->pos += (uint32_t)strcspn(p, "\r\n");
-            continue;
-        } else if (c == '/' && p[1] == '*') {
-            in_comment = 1;
-            o->pos += 2;
-            continue;
-        } else if (is_white(c) && blank) {
-            o->pos++;
-            continue;
-        } else {
-            blank = is_white(c);
-            if (blank)
-                c = ' ';
-            in_dq = c == '"';
-            after = in_dq || (c == '\\' && is_name_start((unsigned char)p[1]));
-        }
-        o->pos += (uint32_t)after;
-        if (!overflow_put(o, c))
-            return 0;
-        o->pos += !after;
-    }
-    /* Little is found past the end of the file, and nothing far from it. */
-    return o->pos < size + 0x10000 ? '\n' : 0;
-}
-
-/* The statement at the offset START of the line of F has STATEMENT_MAX
-   characters or more.  Returns what becomes of it, its length in *LEN, with F
-   left where reading goes on, or NULL for one that is taken as it is, since
-   that would lead out of the file or back to its own start. */
-static const char *cut_statement(struct frame *f, size_t start, size_t *len)
-{
-    static struct overflow o;
-    size_t size = (size_t)(f->file->end - f->file->data), begin = place_of(f, start);
-    unsigned long line = f->first;
-    int stop, i;
-    for (i = 0; i < f->nbreaks && f->breaks[i] < start; i++)
-        line++;
-    in_comment = !start && f->inside;
-    o.n = 0;
-    o.pos = (uint32_t)begin;
-    stop = overflow_read(&o, f->file->data, size, &line);
-    if (o.n > STATEMENT_MAX && (o.pos >> (o.n - 1 - STATEMENT_MAX) * 8 & 0xff) == ' ')
-        o.n--;
-    if (!stop || !overflow_put(&o, 0) || o.pos <= begin) {
-        reread(f, NONE);
-        return NULL;
-    }
-    for (i = 0; i < 4; i++)
-        o.text[STATEMENT_MAX + i] = (char)(o.pos >> 8 * i);
-    f->pos = f->cut = o.pos < size ? o.pos : size;
-    f->line = f->next = line;
-    f->rest = NONE;
-    *len = o.n - 1;
-    return o.text;
 }
 
 /* Make room for a statement of N characters. */
@@ -707,13 +579,6 @@ static const char *split_statement(struct frame *f, size_t *len)
         }
     }
     *len = (size_t)(p - s);
-    if (*len > STATEMENT_MAX || (*len == STATEMENT_MAX && p[-1] != ' ')) {
-        size_t start = f->rest, end = (size_t)(p - f->buf);
-        if ((s = cut_statement(f, start, len)) != NULL)
-            return s;
-        s = f->buf + start;
-        p = f->buf + end;
-    }
     no_statement = *len == 0 && f->blank != f->rest;
     f->line = f->first;
     for (i = 0; i < f->nbreaks && f->breaks[i] <= (size_t)(p - f->buf); i++)
@@ -776,8 +641,6 @@ static const char *read_plain_line(struct frame *f, size_t *len)
         }
     }
     *len = (size_t)(o - statement);
-    if (*len >= STATEMENT_MAX)
-        return NULL;
     f->first = f->line = f->next++;
     f->nbreaks = 0;
     f->pos = (size_t)((const char *)s - file->data);

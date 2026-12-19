@@ -10,7 +10,7 @@
 #include "msg.h"
 #include "util.h"
 
-#define VERSION "1.9.6.516"
+#define VERSION "1.9.25.758"
 
 /* Printed text uses the line ends of a Windows text stream, wherever the
    program runs; on Windows the C library adds the CR itself. */

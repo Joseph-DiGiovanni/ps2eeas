@@ -43,23 +43,18 @@ recorded ones byte for byte; the results of failing tests are left in
 
 ## Version
 
-This is the 1.9.6.516-twopass build (it names itself 1.9.6.516).  It is
-named for its second pass: an equate set to a symbol stays another name
-of that symbol until the end of the input, and messages of the second
-pass give their line without a quote.  Messages are in lower case,
-`FILE(LINE) : error: TEXT, "STATEMENT"`, after the banner and the
-progress lines, and `-MD` writes a dependency file.  Short loops are
-padded to six instructions, but divides are left as they are written:
-`-Wdivbug-on` is accepted and changes nothing.
+This is version 1.9.25.758.  Messages read
+`FILE(LINE) : error: TEXT, "STATEMENT"`, short loops are padded to six
+instructions, and floating point and VU0 divides are padded after labels
+and branches (`-Wdivbug-on` says where).
 
 ## Differences
 
 Where the original program crashes, or gives a result that depends on
 what its memory held, ps2eeas does not follow it:
 
-- A statement may have up to 32,768 characters.  A longer one makes the
-  original read on from another place, and so it does here; where that
-  crashes the original, or never ends, the statement is taken whole.
+- A statement may be of any length; the original crashes on one of
+  131,070 characters or more.
 - A macro that calls itself is an error ("Macros nested too deeply")
   after 10,000 calls; the original never ends.  A condition does not end
   it: macros named in skipped lines are expanded too.
@@ -76,6 +71,9 @@ what its memory held, ps2eeas does not follow it:
   depends on where in memory the macro was.
 - The reserved bits of the symbols in the `.mdebug` section are 0; the
   original leaves in them what its memory held.
+- A character constant that a backslash ends at the very end of the
+  input (`.word 'a\`) takes no more characters; the original takes what
+  its memory holds.
 - An equate `y=.+q` that is worked out twice has a result here; the
   original crashes.
 - Other input that the original crashes on, such as `sgt $5,$6,x+3` with
