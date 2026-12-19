@@ -43,14 +43,10 @@ recorded ones byte for byte; the results of failing tests are left in
 
 ## Version
 
-This is the 1.9.6.516-twopass build (it names itself 1.9.6.516).  It is
-named for its second pass: an equate set to a symbol stays another name
-of that symbol until the end of the input, and messages of the second
-pass give their line without a quote.  Messages are in lower case,
-`FILE(LINE) : error: TEXT, "STATEMENT"`, after the banner and the
-progress lines, and `-MD` writes a dependency file.  Short loops are
-padded to six instructions, but divides are left as they are written:
-`-Wdivbug-on` is accepted and changes nothing.
+This is version 1.9.25.758.  Messages read
+`FILE(LINE) : error: TEXT, "STATEMENT"`, short loops are padded to six
+instructions, and floating point and VU0 divides are padded after labels
+and branches (`-Wdivbug-on` says where).
 
 ## Differences
 
@@ -88,6 +84,9 @@ The two also differ in these cases:
 - After `.set mips4`, itself an error, `bc1f` with a condition code and
   the conditional moves are reported as not available; the original
   checks their operands instead.
+- An equate set to a name that `.irp` then takes as its variable is
+  left out (`y=x`, `.irp x,a`); the original reports a string in an
+  expression.
 
 ## Licence
 
