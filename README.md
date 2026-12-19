@@ -43,9 +43,14 @@ recorded ones byte for byte; the results of failing tests are left in
 
 ## Version
 
-This is version 1.9.6.516.  Messages quote the statement, short loops
-are padded to six instructions, and the banner is printed before the
-first message of an assembly.
+This is the 1.9.6.516-twopass build (it names itself 1.9.6.516).  It is
+named for its second pass: an equate set to a symbol stays another name
+of that symbol until the end of the input, and messages of the second
+pass give their line without a quote.  Messages are in lower case,
+`FILE(LINE) : error: TEXT, "STATEMENT"`, after the banner and the
+progress lines, and `-MD` writes a dependency file.  Short loops are
+padded to six instructions, but divides are left as they are written:
+`-Wdivbug-on` is accepted and changes nothing.
 
 ## Differences
 
