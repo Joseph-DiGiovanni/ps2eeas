@@ -43,10 +43,12 @@ recorded ones byte for byte; the results of failing tests are left in
 
 ## Version
 
-This is version 1.9.25.758.  Messages read
-`FILE(LINE) : error: TEXT, "STATEMENT"`, short loops are padded to six
-instructions, and floating point and VU0 divides are padded after labels
-and branches (`-Wdivbug-on` says where).
+This is the later build of 1.9.25.758 that games of 2004 and 2005 were
+assembled with: version 1.9.25.758 with short loops padded to five
+instructions rather than six (a branch closing a loop of fewer than six
+words is still a padded statement).  Messages read
+`FILE(LINE) : error: TEXT, "STATEMENT"`, and floating point and VU0
+divides are padded after labels and branches.
 
 ## Differences
 
